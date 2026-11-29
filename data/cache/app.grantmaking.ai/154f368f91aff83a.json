@@ -1,0 +1,53 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/159c641e-525a-42d2-be0b-33d437eaa2d5/grants?limit=100",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/159c641e-525a-42d2-be0b-33d437eaa2d5/grants?limit=100",
+ "fetched_at": "2026-11-29T01:34:35.140Z",
+ "status": 200,
+ "data": {
+  "data": [
+   {
+    "id": "186103cd-ea01-4c02-bc36-dd04ff1be630",
+    "name": "NSERC-CREATE (awarded to Inter-Math-AI)",
+    "purpose": "The funding supports the activities of Inter-Math-AI, aka IMA, from the first admitted cohort in 2022, till the last admitted cohort that we have just admitted. (They will start IMA in Fall 2026 and finish in 2028.) The total award is CAD 1,650,000 which corresponds to approximately USD 1,171,178. (All but CAD 306,500—the final instalment—has been received; the final instalment will be received in the coming academic year to finish the support of the already-admitted final cohort.) \n\nDetails about NSERC's CREATE program, which funds collaborative research training programs, can be found here https://nserc-crsng.canada.ca/en/funding-opportunity/collaborative-research-and-training-experience-program. Most of the funding goes to student stipends. The original application included a detailed budget and list of activities for IMA; NSERC audits our reports to ensure ongoing compliance and successful execution of our training program.",
+    "truncated": false,
+    "amount": "1171178",
+    "amountHidden": false,
+    "currency": "USD",
+    "dateAwarded": "2022-04-01",
+    "dateAwardedPrecision": "month",
+    "funder": {
+     "type": "unlinked",
+     "id": null,
+     "name": "NSERC CREATE",
+     "apiPath": null
+    },
+    "recipient": {
+     "type": "project",
+     "id": "159c641e-525a-42d2-be0b-33d437eaa2d5",
+     "name": "IMA Existential Safety Focus: Math-ML and Tech Law",
+     "apiPath": "/api/v1/projects/159c641e-525a-42d2-be0b-33d437eaa2d5"
+    },
+    "source": "reported",
+    "reporterKind": null,
+    "provenanceLabel": null,
+    "sourceUrl": "https://www.uottawa.ca/about-us/nserc-grants-two-unique-projects",
+    "audience": "public",
+    "privacyLevel": "public",
+    "webUrl": "https://app.grantmaking.ai/grants/186103cd-ea01-4c02-bc36-dd04ff1be630",
+    "apiPath": "/api/v1/grants/186103cd-ea01-4c02-bc36-dd04ff1be630",
+    "createdAt": "2026-07-22T15:24:08.296Z",
+    "updatedAt": "2026-07-22T15:24:08.296Z"
+   }
+  ],
+  "meta": {
+   "total": 1,
+   "limit": 100,
+   "offset": 0,
+   "totals": {
+    "amount": "1171178",
+    "currency": "USD",
+    "hiddenAmountCount": 0
+   }
+  }
+ }
+}

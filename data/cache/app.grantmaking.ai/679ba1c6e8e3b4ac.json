@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/93b2ac5f-8a09-489a-a5f9-3c2c030917ad",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/93b2ac5f-8a09-489a-a5f9-3c2c030917ad",
+ "fetched_at": "2026-11-29T01:34:12.626Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "93b2ac5f-8a09-489a-a5f9-3c2c030917ad",
+   "name": "ConsumeWise",
+   "descriptionShort": "Consumer Awareness Platform for AI Risks",
+   "descriptionMedium": null,
+   "descriptionFull": "We are building an open-source consumer awareness platform that helps the general public understand, evaluate, and navigate products and services powered by advanced AI. As AI systems become more capable and pervasive, consumers face growing risks from manipulation, bias, privacy violations, and opaque automation—yet have almost no accessible infrastructure to make informed choices or hold providers accountable.\r\n\r\nThis project addresses that gap with a mobile-first web application covering four critical domains:\r\n\r\n1. **Product Transparency** — Scanning and decoding AI-generated content, deepfakes, and algorithmically curated products to reveal hidden AI involvement and potential harms.\r\n2. **Financial Literacy** — Educating users about AI-driven financial products, robo-advisors, predictive scoring, and scam vectors enabled by generative AI.\r\n3. **Health & Nutrition Awareness** — Evaluating AI-driven wellness products, diagnostic chatbots, and personalized medicine claims for safety and evidence quality.\r\n4. **Digital Privacy Awareness** — Mapping data harvesting by AI services, explaining consent architectures, and providing actionable privacy hygiene.\r\n\r\nBy raising baseline consumer literacy about AI risks, we aim to reduce societal vulnerability to AI-enabled manipulation, improve market pressure for safer AI products, and create a more informed citizenry capable of supporting meaningful AI governance.",
+   "theoryOfChange": "### Primary Pathway: Reducing Catastrophic and Existential Risk from Advanced AI\r\n\r\nExistential and catastrophic AI risk does not emerge only from superintelligent systems. It accumulates through thousands of smaller failures that normalize over-reliance on opaque AI, erode human judgment, concentrate power, and weaken social resilience. A consumer base that cannot distinguish safe from unsafe AI, or recognize manipulation, creates fertile ground for both accidental and intentional catastrophic harm.\r\n\r\nThis project reduces x-risk by:\r\n\r\n- **Building epistemic resilience.** Informed consumers are harder to manipulate by AI-generated misinformation, deepfakes, and algorithmic radicalization—all of which are force multipliers in instability and conflict scenarios.\r\n- **Creating market feedback loops.** Transparent product labeling and crowd-sourced risk signals push AI companies toward safer design by making harms visible and costly.\r\n- **Generating policy-relevant data.** Aggregated user reports and platform analytics produce real-world evidence of AI harms, informing regulatory frameworks before crises occur.\r\n- **Democratizing access to safety knowledge.** Currently, AI safety discourse is siloed in academic and technical communities. This platform translates high-impact safety concepts into accessible formats for billions of non-expert users.\r\n\r\n### Secondary Benefits\r\n\r\n- Reducing AI-enabled fraud and exploitation of vulnerable populations.\r\n- Improving public health outcomes by identifying unsafe AI medical advice.\r\n- Supporting AI governance by demonstrating public demand for transparency.",
+   "trackRecord": null,
+   "websiteUrl": "https://consumewise.in/",
+   "linkedinUrl": "https://www.linkedin.com/showcase/consumewise/",
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/93b2ac5f-8a09-489a-a5f9-3c2c030917ad/grants",
+   "createdAt": "2026-09-03T22:10:28.456Z",
+   "updatedAt": "2026-09-03T22:10:28.456Z"
+  }
+ }
+}

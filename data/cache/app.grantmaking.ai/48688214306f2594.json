@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/db43b6db-6eac-4345-aa6c-c5b6b709461d",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/db43b6db-6eac-4345-aa6c-c5b6b709461d",
+ "fetched_at": "2026-11-29T01:32:22.563Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "db43b6db-6eac-4345-aa6c-c5b6b709461d",
+   "name": "SamplerScope: Exact decoder attribution for language agents",
+   "descriptionShort": "SamplerScope isolates how inference-time decoding affects language-model behavior by replaying cached logits across decoder settings and computing exact policy outcomes in controlled decision environments.",
+   "descriptionMedium": null,
+   "descriptionFull": "SamplerScope tests whether behavior attributed to language model weights can instead be caused by the inference-time decoder. It caches grammar-constrained action logits from two Qwen2.5-Instruct checkpoints in two finite decision environments, applies 11 decoder configurations to the same logits, and computes each induced policy's outcomes exactly using dynamic programming. Across 24 controlled model-environment-label strata, greedy decoding improved benchmark return in 12 and reduced it in 12; decoder-only changes ranged from -1.224 to +0.313. Top-p sometimes removed all benchmark-optimal actions across 18.5% to 73.3% of decision occupancy, while exhaustive A/B/C mappings exposed strong surface-label sensitivity. SamplerScope provides a reproducible decoder-attribution toolkit and shows that observed agent behavior belongs to a model-prompt-grammar-decoder system, not model weights alone. It measures operational policies, not intrinsic preferences or sentience.\n\n- **Hackathon paper:** [SamplerScope: Exact decoder attribution for finite language-agent behavior](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/f91ef6b478440672-18dce3e1-e4f6-4cf9-9293-819e01ce905e-report.pdf)\n- **Code:** [github.com/unshDee/sampler-scope](https://github.com/unshDee/sampler-scope)\n- **Other:** [github.com/unshDee/sampler-scope/tree/main/results](https://github.com/unshDee/sampler-scope/tree/main/results)",
+   "theoryOfChange": "A lot of behavioral evaluations of language models treat the action produced by the model as evidence about the model itself. SamplerScope showed that this can be misleading in some settings because the decoding method applied after the model produces its logits can change the resulting policy and downstream outcomes.\n\nThe original study was deliberately controlled, so the important next question is how much this matters outside those small environments. If the same sensitivity appears across stronger models, different model families, and more realistic action formats, it would suggest that decoding should be treated as an important experimental variable when interpreting model behavior.\n\nThe practical goal would be to not to argue that one decoder is better than another. It is to help researchers identify when a result is stable across reasonable decoding choices and when it is not. This could make behavioral and safety evaluations easier to interpret and reproduce. A negative result would also be useful, as it would establish where the effects found in the original study stop being important.",
+   "trackRecord": "Digital Minds Research Sprint (Apart Research), 2026",
+   "websiteUrl": "https://apartresearch.com/project/samplerscope-exact-decoder-attribution-for-finite-languageagent-behavior-oi67",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/db43b6db-6eac-4345-aa6c-c5b6b709461d/grants",
+   "createdAt": "2026-10-08T01:04:26.993Z",
+   "updatedAt": "2026-10-08T01:04:26.993Z"
+  }
+ }
+}

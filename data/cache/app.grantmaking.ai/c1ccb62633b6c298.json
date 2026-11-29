@@ -1,0 +1,37 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/organizations/b0233fc5-02e3-4b63-bbeb-14374215d1c3",
+ "request_url": "https://app.grantmaking.ai/api/v1/organizations/b0233fc5-02e3-4b63-bbeb-14374215d1c3",
+ "fetched_at": "2026-11-29T01:29:42.488Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "b0233fc5-02e3-4b63-bbeb-14374215d1c3",
+   "name": "HyperVisor-Zero",
+   "descriptionShort": "AI safety & control research",
+   "descriptionMedium": null,
+   "descriptionFull": "# What we work on\r\n\r\nHypervisor-Zero is an independent AI safety research project focused on building tools to test, monitor, and control autonomous AI agents. It works on agent runtime security, adversarial evaluation, and AI-powered cyber defense, with an emphasis on verifying whether safety policies are actually enforced.\r\n\r\n# Who's doing it?\r\n\r\nThe project is led by me I'm a software engineering student and solo independent researcher\r\n\r\n# Where it's up to?\r\n\r\nI moved Hypervisor-Zero from idea stage to a public demo, codebase, a working prototype, and a researcher dashboard Its core runtime security and agent-control components are under development, alongside a system for monitoring tool calls, enforcing policies, detecting adversarial behavior, and recording evidence of whether protected actions were blocked. The project is also developing ControlBench, its evaluation dataset, and a Tinker-based fine-tuning pipeline.",
+   "theoryOfChange": null,
+   "trackRecord": null,
+   "websiteUrl": null,
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "location": null,
+   "orgType": "research_org",
+   "foundedDate": "2026-07-16",
+   "teamSize": 1,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingGoal": null,
+   "fundingStage": null,
+   "isActivelyFundraising": false,
+   "fundingRaisedToDate": null,
+   "fiscalSponsor": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/organizations/b0233fc5-02e3-4b63-bbeb-14374215d1c3/grants",
+   "createdAt": "2026-10-30T07:46:20.091Z",
+   "updatedAt": "2026-10-30T07:51:19.529Z"
+  }
+ }
+}

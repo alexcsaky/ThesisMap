@@ -1,0 +1,50 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/80958c0d-be43-499d-8776-c175b888127b",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/80958c0d-be43-499d-8776-c175b888127b",
+ "fetched_at": "2026-11-29T01:24:52.336Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "80958c0d-be43-499d-8776-c175b888127b",
+   "name": "Research Funding for AI Safety for Italy mentorship program",
+   "descriptionShort": "We want to increase research budget (API, GPUs, coding agents..) for our first and second cohorts of mentee.",
+   "descriptionMedium": null,
+   "descriptionFull": "# **Project summary**\n\nAI Safety for Italy has started a mentorship program \\([https://aisafetycommunity\\.it/mentorship](https://aisafetycommunity.it/mentorship)\\) structured in two iterations, with the first starting on December 15, 2026, and the second starting in spring 2027\\. We are supported by Coefficient Giving\\. The mentorship program is a part\\-time, 12\\-week research sprint where one or more mentees are paired with an experienced researcher, with the goal of producing a research output \\(paper, software, tools, or policy brief\\) in AI safety\\.\n\nHowever, we received a higher number of strong applications than expected \\(~200 applications for 20 places\\) in the first iteration, and we would like to accept more candidates than originally planned for the second iteration\\. To offer an appropriate amount of research resources to allow participants to successfully develop their projects, we need more research funding, given that our resources are currently limited to those we planned for a smaller cohort size\\. The funding will be distributed to the different mentees under the supervision of their mentors and based on their research needs\\.\n\n# **What is the goal of the project?**\n\nThe goal of the mentorship program is to help people enter or transition to the AI Safety field through the development of research projects, which might produce diverse outputs \\(e\\.g\\., papers, software, etc\\.\\)\\. A second goal is to stimulate an ecosystem of AI safety research in Italy, connecting already\\-established Italian researchers \\(mentors\\), encouraging more people to enter the field, and raising awareness of AI safety topics\\.\n\n# **How will this funding be used?**\n\nThe funding will be used to cover research expenses, mainly API credits and GPU hours\\.\n\nWe have organized a system for distributing research funding based on the BlueDot Technical AI Safety Project Sprint \\([https://blog\\.bluedot\\.org/p/rapid\\-small\\-grants\\-for\\-the\\-bluedot](https://blog.bluedot.org/p/rapid-small-grants-for-the-bluedot)\\) system, with a small amount reserved for each project, along with a rapid\\-grant system that allows for flexible, ad hoc allocation, subject to the mentor's approval and a brief justification\\.\\.\n\n# **Who is on your team? What's your track record on similar projects?**\n\nYou can see the organizing team of AI Safety for Italy here:[ https://www\\.ais4i\\.it/about/](https://www.ais4i.it/about/)\n\nYou can also see the list of mentors for our first iteration here:[ https://www\\.ais4i\\.it/mentorship/](https://www.ais4i.it/mentorship/)\n\n# **What would you do if you don't get the funding?**\n\nIf we don't get more funding, we will be forced to provide limited resources to our mentees, potentially limiting the success of promising research ideas\\. Depending on how many promising projects we fund in the first iteration, we may accept fewer people than expected in the second iteration\\. We will continue running both iterations\\.\n\n# **How much money have you raised in the last 12 months, and from where?**\n\nUSD 80,000 from Coefficient Giving \\([https://coefficientgiving\\.org/funds/navigating\\-transformative\\-ai/funding\\-for\\-work\\-that\\-builds\\-capacity\\-to\\-address\\-risks\\-from\\-transformative\\-ai/](https://coefficientgiving.org/funds/navigating-transformative-ai/funding-for-work-that-builds-capacity-to-address-risks-from-transformative-ai/)\\), of which are currently allocating $7,000 for computing and API resources\\.",
+   "theoryOfChange": null,
+   "trackRecord": null,
+   "websiteUrl": null,
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": {
+    "goal": 20000,
+    "minimum": 3000
+   },
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": [
+    {
+     "url": "https://manifund.org/projects/research-funding-for-ai-safety-for-italy-mentorship-program",
+     "platform": "Manifund"
+    }
+   ],
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/80958c0d-be43-499d-8776-c175b888127b/grants",
+   "createdAt": "2026-11-27T10:44:49.661Z",
+   "updatedAt": "2026-11-28T07:43:59.275Z"
+  }
+ }
+}

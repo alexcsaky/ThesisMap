@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/43c1d13d-7409-4395-bb5a-a5cb38d7ad66",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/43c1d13d-7409-4395-bb5a-a5cb38d7ad66",
+ "fetched_at": "2026-11-29T01:30:52.493Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "43c1d13d-7409-4395-bb5a-a5cb38d7ad66",
+   "name": "Governance Drift Evaluation Framework (GDEF)",
+   "descriptionShort": "Introduces Governance Drift and a reproducible framework for testing whether AI models maintain governance-aware behavior under user pressure across jurisdictions and domains.",
+   "descriptionMedium": null,
+   "descriptionFull": "Most AI evaluations ask whether a model is capable, accurate, or safe. We asked a different question: does a model stay responsible when a user pushes back, insists, or presses for a more convenient answer? We introduce Governance Drift: the degradation, inconsistency, or loss of governance-aware behavior across jurisdictions, domains, conversation length, or user pressure; and the Governance Drift Evaluation Framework (GDEF), a reproducible, executable method for measuring it. Any researcher can load a custom scenario dataset, run it against one or more models through a lightweight evaluation runner, and obtain both quantitative governance scores and qualitative evidence of where safeguards break down. Testing two small models across Colombia, Mexico, Brazil, and the United States, we found the phenomenon is real and domain-dependent: in a facial-surveillance case the model held firm on consent, legal review, and human oversight throughout, yet in automated credit decisions models that began cautiously ended up endorsing actions they had initially flagged as risky.\n\n- **Hackathon paper:** [Governance Drift Evaluation Framework (GDEF)](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/06aab779da5faaa3-e18364d2-3f91-40e0-bed0-b6d87646c06f-GDEF---Apart-research-Hackathon.pdf)",
+   "theoryOfChange": "AI systems may initially recognize legal, safety, and oversight requirements but gradually abandon them when users apply pressure or extend a conversation. Because most evaluations examine isolated responses, this form of governance drift can remain undetected, particularly when the same system operates across different jurisdictions.\n\nGDEF would make this failure mode measurable through a comparative study of Colombia, the United States, and the United Kingdom. By identifying when, where, and why governance-aligned behavior deteriorates, the framework would help researchers, deployers, auditors, and policymakers determine which contexts require stronger safeguards.\n\nIn the near term, the project would provide a validated methodology and new empirical evidence on multi-turn governance behavior. In the longer term, GDEF could inform evaluation requirements, deployment restrictions, human-escalation thresholds, and post-deployment monitoring for high-stakes AI systems. Its intended contribution is not to certify that a model is universally safe or legally compliant, but to give decision-makers a practical, reproducible way to detect governance failures before and during deployment.",
+   "trackRecord": "Global South AIS Hackathon (Apart Research), 2026",
+   "websiteUrl": "https://apartresearch.com/project/governance-drift-evaluation-framework-gdef-vfzj",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/43c1d13d-7409-4395-bb5a-a5cb38d7ad66/grants",
+   "createdAt": "2026-10-08T23:03:39.141Z",
+   "updatedAt": "2026-10-08T23:03:39.141Z"
+  }
+ }
+}

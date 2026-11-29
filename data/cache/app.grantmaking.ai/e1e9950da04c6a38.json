@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/697f14b4-efc4-46b7-a2e3-e229b29caee8",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/697f14b4-efc4-46b7-a2e3-e229b29caee8",
+ "fetched_at": "2026-11-29T01:31:37.524Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "697f14b4-efc4-46b7-a2e3-e229b29caee8",
+   "name": "Taxonomy without complementarity: routing monitor ensembles",
+   "descriptionShort": "Develops a three-step, score-only diagnostic to determine whether routing among AI safety monitors can improve attack detection, tested on 130 AgentDojo episodes.",
+   "descriptionMedium": null,
+   "descriptionFull": "AI safety monitors can be combined by routing—picking which monitor to trust based on the type of threat. But routing only helps if the monitors are complementary, meaning each one catches attacks the other misses. We test this on 130 AgentDojo episodes using action trace and chain-of-thought (CoT) monitors. Even with a perfect router that knows the true attack type, routing (AUROC=0.984) cannot beat CoT alone (0.998), because CoT already dominates on every category of attack. Our subtlety taxonomy is statistically valid (χ2=16.25, p=0.0003), but it reflects CoT winning everywhere rather than genuine complementarity. Adaptive attacks did not degrade CoT, though this likely reflects benchmark saturation rather than true robustness. We propose a three-step diagnostic that uses only existing scores—no new model calls—to check whether routing can help before any infrastructure is built\n\n- **Hackathon paper:** [Taxonomy without complementarity: a necessary precondition for routing monitor ensembles](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/4388765200d7212a-2207b1ba-f6d7-40f6-90e6-6f1a605187ae-paper.pdf)\n- **Code:** [github.com/retroam/apart/tree/main/control%20hackathon](https://github.com/retroam/apart/tree/main/control%20hackathon)",
+   "theoryOfChange": "AI safety teams should build a router only when monitors catch different failures. My AgentDojo pilot found that one monitor dominated across both attack categories, so routing added complexity and reduced detection. Testing this condition first can save teams from training a router that is not useful.\n\nThe project will turn that test into a reusable package for other ControlArena environments and monitor pairs. It will include the LLM-labeling pipeline used in the pilot. Researchers can define categories suited to a new setting, label episodes at scale, check a sample with human annotators, and measure whether those categories identify cases where different monitors perform best. Once the scores and labels exist, the diagnostic requires no new model calls.\n\nEach result supports a practical decision. If one monitor dominates, teams can use it and search for a monitoring channel with different strengths. If the monitors catch different failures, teams have evidence to test a production router that selects one monitor or escalates difficult cases.\n\nI will release the package and underlying episode data, including traces and human-checked labels. Other researchers can reproduce the results and apply the method beyond AgentDojo.",
+   "trackRecord": "AI Control Hackathon 2026 (Apart Research)",
+   "websiteUrl": "https://apartresearch.com/project/taxonomy-without-complementarity-a-necessary-precondition-for-routing-monitor-ensembles-4t9w",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/697f14b4-efc4-46b7-a2e3-e229b29caee8/grants",
+   "createdAt": "2026-10-08T01:04:26.993Z",
+   "updatedAt": "2026-10-08T01:04:26.993Z"
+  }
+ }
+}

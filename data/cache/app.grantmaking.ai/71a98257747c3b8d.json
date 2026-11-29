@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/e0b87965-5a80-4c8d-a9d6-5b56d948c92b",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/e0b87965-5a80-4c8d-a9d6-5b56d948c92b",
+ "fetched_at": "2026-11-29T01:26:32.401Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "e0b87965-5a80-4c8d-a9d6-5b56d948c92b",
+   "name": "Designing the Enforcement, Not Just Measuring It",
+   "descriptionShort": "Which compute-permit prices and audit rules still work once AI developers can read them?",
+   "descriptionMedium": null,
+   "descriptionFull": "Governments are starting to regulate AI by how much compute goes into training a model. The EU AI Act already does. Every one of these rules depends on the developer reporting honestly, and every one of them is published. A developer who can read the rule can also read where it is weak: declare just under the threshold, leave part of a training run out, split training runs or play down how risky the model is.\r\n\r\nI am leading a project at AI Safety Camp 12, from January to April 2027, with a remote team of four. We will be modelling the regulator and the developer as two players. The regulator sets the permit price and the audit rule, and the developer reads it and decides what to hide. The work builds on an earlier model developed during the incubator program at Safe AI Germany, now under review, which found that once a developer hides enough, no realistic fine restores compliance, and the only lever left is how well the regulator can measure. This project asks the next question: which rules can a regulator safely announce?",
+   "theoryOfChange": "Compute thresholds are one of the few levers governments have on frontier AI, and they are being written now. If they can be gamed, the most capable models get trained out of view, which is exactly the case these rules exist for.\r\n\r\n1. We map which announced price and audit rules hold against an adversarial developer.\r\n2. We will write a paper, the simulation code, and a short brief for policymakers.\r\n3. Fewer large training runs go undeclared, so dangerous models are more likely to be seen before they are deployed.",
+   "trackRecord": "PhD in computer science, University of Tübingen. First-author papers in Nature Communications and IEEE SaTML 2026. Joint first author of an ICML 2026 position paper on the Model Context Protocol. First author of the compute-permit enforcement model this project extends, built in the Safe AI Germany incubator and now under review.",
+   "websiteUrl": null,
+   "linkedinUrl": "https://www.linkedin.com/in/arjhun-swaminathan/",
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": "2027-01-11",
+   "endDate": "2027-04-26",
+   "expectedDuration": "4 months",
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": "seeking first grant",
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": true,
+   "grantsApiPath": "/api/v1/projects/e0b87965-5a80-4c8d-a9d6-5b56d948c92b/grants",
+   "createdAt": "2026-11-19T15:04:26.547Z",
+   "updatedAt": "2026-11-19T15:12:11.385Z"
+  }
+ }
+}

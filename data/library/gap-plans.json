@@ -1,0 +1,223 @@
+{
+  "_comment": "Plan skeletons for gap-finding, one per intervention type. {step} and {template} are filled from the funder's map. Written by Claude for the prototype; they are starting points for the funder to judge, not vetted plans.",
+  "interp": {
+    "title": "Interpretability tools aimed at “{step}”",
+    "what": "A focused research project that builds and tests interpretability methods for detecting the internal signature of “{step}”, with results published as code and a short report.",
+    "first_steps": [
+      "Pick one open-weights model family and one concrete behaviour linked to “{step}”",
+      "Reproduce the best existing probe or attribution method on it",
+      "Publish a negative or positive result within 12 weeks"
+    ],
+    "cost": "$60k to $250k over 6 to 12 months (1 to 3 researchers plus compute)",
+    "profile": "A researcher with published mechanistic interpretability work (or a strong MATS-style output), comfortable with open-weights models; ideally paired with a mentor at an established interpretability group."
+  },
+  "evals": {
+    "title": "An evaluation suite for “{step}”",
+    "what": "Open evaluations that measure whether current models show behaviour associated with “{step}”, designed so labs and AI security institutes can run them.",
+    "first_steps": [
+      "Write a threat-model-to-measurement spec for “{step}”",
+      "Build 50 to 200 test items and run them on three frontier and two open models",
+      "Share with one AI security institute or lab evaluation team for feedback before release"
+    ],
+    "cost": "$40k to $200k over 4 to 9 months",
+    "profile": "An evaluations researcher with prior published benchmarks or dangerous-capability evals, with access to model APIs, and a track record of careful methodology."
+  },
+  "model-organisms": {
+    "title": "Model organisms of “{step}”",
+    "what": "Deliberately constructed models that exhibit “{step}” in a controlled setting, so detection and mitigation methods can be tested against a known positive case.",
+    "first_steps": [
+      "Define the behaviour and the success criteria precisely",
+      "Train or fine-tune a small open model to exhibit it",
+      "Release the organism with a test harness for others"
+    ],
+    "cost": "$80k to $300k over 6 to 12 months (compute-heavy)",
+    "profile": "An ML researcher with fine-tuning and RL experience who has worked on alignment research before; ideally with an advisor from a group that has published model organisms work."
+  },
+  "control": {
+    "title": "Control protocols that hold up against “{step}”",
+    "what": "Design and red-team monitoring and containment protocols that keep untrusted models safe to use even if “{step}” occurs, measured in a control evaluation.",
+    "first_steps": [
+      "Choose a realistic deployment setting (e.g. agentic coding)",
+      "Implement a baseline monitor and an adversarial red-team policy",
+      "Report safety and usefulness trade-offs"
+    ],
+    "cost": "$50k to $250k over 6 to 12 months",
+    "profile": "A researcher or small team with experience in AI control or security engineering, familiar with control evaluation methodology."
+  },
+  "scalable-oversight": {
+    "title": "Oversight methods that still work at “{step}”",
+    "what": "Research testing whether debate, weak-to-strong supervision or similar methods let humans catch “{step}” when models are more capable than their overseers.",
+    "first_steps": [
+      "Pick a domain with ground truth that overseers lack",
+      "Run a sandwiching experiment with human or weak-model overseers",
+      "Publish the setup so others can extend it"
+    ],
+    "cost": "$60k to $250k over 6 to 12 months",
+    "profile": "An alignment researcher with experience running human-subject or weak-to-strong experiments, ideally with prior oversight publications."
+  },
+  "alignment-training": {
+    "title": "Training methods that reduce “{step}”",
+    "what": "Empirical work on training signals, data or objectives that make “{step}” less likely, tested on open models.",
+    "first_steps": [
+      "Measure the baseline rate of the behaviour on an open model",
+      "Try two or three training interventions",
+      "Report what transfers and what does not"
+    ],
+    "cost": "$60k to $300k over 6 to 12 months",
+    "profile": "An ML researcher with post-training (RLHF, fine-tuning) experience and prior alignment publications or a strong research mentor."
+  },
+  "adversarial-robustness": {
+    "title": "Robustness work against attacks that trigger “{step}”",
+    "what": "Red-teaming and defence research showing how adversarial inputs can produce “{step}”, and which defences hold.",
+    "first_steps": [
+      "Build an attack set targeting the behaviour",
+      "Benchmark existing defences",
+      "Coordinate disclosure with affected developers"
+    ],
+    "cost": "$40k to $200k over 4 to 9 months",
+    "profile": "A security or adversarial-ML researcher with a record of responsible disclosure."
+  },
+  "agent-foundations": {
+    "title": "Theory clarifying when “{step}” happens",
+    "what": "Conceptual and mathematical work that makes precise the conditions under which “{step}” arises, producing claims empirical teams can test.",
+    "first_steps": [
+      "Write a short formal statement of the open question",
+      "Survey existing results and counterexamples",
+      "Produce one testable prediction"
+    ],
+    "cost": "$30k to $150k over 6 to 12 months",
+    "profile": "A theorist with a mathematics, CS theory or philosophy background and prior writing in agent foundations or decision theory that others in the field cite."
+  },
+  "lab-practices": {
+    "title": "Lab safety practices that address “{step}”",
+    "what": "A concrete, published practice (policy, safeguard or audit procedure) that frontier developers could adopt to manage “{step}”, with a pilot at one lab or institute.",
+    "first_steps": [
+      "Review current frontier safety frameworks for coverage of “{step}”",
+      "Draft a specific practice with success criteria",
+      "Seek one developer or AI security institute willing to pilot it"
+    ],
+    "cost": "$40k to $200k over 6 to 12 months",
+    "profile": "Someone with experience inside a frontier lab or AI security institute, or a policy researcher with strong lab relationships."
+  },
+  "infosec": {
+    "title": "Security measures relevant to “{step}”",
+    "what": "Security engineering work (weights protection, internal access control, insider-risk measures) that reduces the chance “{step}” leads to irreversible harm.",
+    "first_steps": [
+      "Map the security controls that bear on “{step}”",
+      "Pick one gap and build or document a reference implementation",
+      "Share with lab security teams"
+    ],
+    "cost": "$60k to $300k over 6 to 12 months",
+    "profile": "A security engineer with experience protecting high-value systems, ideally with prior work on AI lab security."
+  },
+  "governance-policy": {
+    "title": "Policy proposals targeting “{step}”",
+    "what": "A specific, drafted policy proposal (law, regulation or standard) that would reduce “{step}”, with engagement in one jurisdiction.",
+    "first_steps": [
+      "Identify the decision-makers and the policy window",
+      "Draft a two-page proposal with legal text where possible",
+      "Get feedback from three practitioners before publishing"
+    ],
+    "cost": "$50k to $250k over 6 to 12 months",
+    "profile": "A policy researcher with experience in the target jurisdiction and existing relationships with officials or legislators."
+  },
+  "international-coordination": {
+    "title": "International coordination on “{step}”",
+    "what": "Work towards shared international commitments or verification mechanisms that address “{step}”.",
+    "first_steps": [
+      "Map existing international processes that could carry the issue",
+      "Draft a proposal for one forum",
+      "Convene a small track-two discussion"
+    ],
+    "cost": "$80k to $400k over 12 months",
+    "profile": "Someone with diplomatic, international-relations or track-two experience and credibility in at least two countries' policy communities."
+  },
+  "compute-governance": {
+    "title": "Compute governance mechanisms for “{step}”",
+    "what": "Technical or policy work on compute tracking, hardware-enabled mechanisms or thresholds that bear on “{step}”.",
+    "first_steps": [
+      "Specify which compute lever addresses “{step}”",
+      "Assess technical feasibility with hardware experts",
+      "Publish a short proposal"
+    ],
+    "cost": "$50k to $250k over 6 to 12 months",
+    "profile": "A researcher combining hardware or semiconductor knowledge with policy experience."
+  },
+  "field-building": {
+    "title": "A training pipeline for people working on “{step}”",
+    "what": "A small, selective programme that trains and places researchers or practitioners to work on “{step}”, measured by placements and outputs.",
+    "first_steps": [
+      "Define the skills gap with three employers or mentors",
+      "Run a pilot cohort of 5 to 10 people",
+      "Track placements at 6 months"
+    ],
+    "cost": "$50k to $300k per cohort",
+    "profile": "Someone who has run a research or training programme before, with mentors lined up from established organisations."
+  },
+  "comms-advocacy": {
+    "title": "Public communication about “{step}”",
+    "what": "Accurate, careful public communication that helps decision-makers or the public understand “{step}”, measured by reach among a defined audience.",
+    "first_steps": [
+      "Define the audience and the one thing they should understand",
+      "Produce a pilot piece and test it with that audience",
+      "Measure comprehension, not just views"
+    ],
+    "cost": "$20k to $150k over 3 to 9 months",
+    "profile": "A communicator with a portfolio of accurate science or policy communication and advisers with technical expertise."
+  },
+  "strategy-forecasting": {
+    "title": "Forecasts and strategy research on “{step}”",
+    "what": "Research that sharpens when and how “{step}” could occur, with forecasts decision-makers can use.",
+    "first_steps": [
+      "Write down the decision-relevant questions about “{step}”",
+      "Commission forecasts or build a model",
+      "Publish with stated uncertainty"
+    ],
+    "cost": "$30k to $150k over 3 to 9 months",
+    "profile": "A researcher with a forecasting track record or published strategy research."
+  },
+  "societal-resilience": {
+    "title": "Keeping humans in meaningful control despite “{step}”",
+    "what": "Work on institutions, tools or norms that preserve human oversight and agency as AI takes on more decisions, focused on “{step}”.",
+    "first_steps": [
+      "Pick one institution where “{step}” is visible today",
+      "Document how decisions are shifting to AI",
+      "Design and pilot one safeguard"
+    ],
+    "cost": "$40k to $200k over 6 to 12 months",
+    "profile": "A researcher or practitioner with experience in institutional design, economics or sociotechnical systems."
+  },
+  "transparency-monitoring": {
+    "title": "Monitoring and incident tracking for “{step}”",
+    "what": "A public tracker or reporting channel that records evidence of “{step}” in deployed systems, with clear criteria.",
+    "first_steps": [
+      "Define what counts as an incident",
+      "Collect and verify 20 historical cases",
+      "Publish the tracker with its method"
+    ],
+    "cost": "$30k to $150k over 6 to 12 months",
+    "profile": "A researcher with data-collection and verification experience, ideally with prior incident-database or watchdog work."
+  },
+  "cooperative-ai": {
+    "title": "Multi-agent safety work on “{step}”",
+    "what": "Research on how interactions between many AI systems could produce or prevent “{step}”.",
+    "first_steps": [
+      "Build a small multi-agent testbed",
+      "Measure the behaviour under competition and cooperation",
+      "Publish the environment"
+    ],
+    "cost": "$50k to $250k over 6 to 12 months",
+    "profile": "An ML or game-theory researcher with multi-agent systems experience."
+  },
+  "_default": {
+    "title": "New work on “{step}”",
+    "what": "A project that directly addresses “{step}” in {template}.",
+    "first_steps": [
+      "Define success precisely",
+      "Find one advisor with a track record",
+      "Run a 12-week pilot"
+    ],
+    "cost": "$30k to $150k",
+    "profile": "Someone with a track record in the relevant area."
+  }
+}

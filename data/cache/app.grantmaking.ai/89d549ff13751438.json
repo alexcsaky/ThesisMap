@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/3fc353e2-b899-4d74-a7f4-b9a967d30ba1",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/3fc353e2-b899-4d74-a7f4-b9a967d30ba1",
+ "fetched_at": "2026-11-29T01:33:12.595Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "3fc353e2-b899-4d74-a7f4-b9a967d30ba1",
+   "name": "Blindfold: Auditing Vietnamese LLM Safety Using Secure Enclaves",
+   "descriptionShort": "Builds a blind-audit harness and bilingual Vietnamese local-harms benchmark to evaluate multilingual refusal gaps in frontier AI models without exposing private weights, data, or code.",
+   "descriptionMedium": null,
+   "descriptionFull": "Frontier labs mainly carry out red-team safety evaluations in English, on globally recognized harms. This leaves two blind spots: local or regional harms, and a non-English refusal gap where a model refuses an English request but complies on the identical one in another language — Deng et al. (ICLR 2024) measured ChatGPT unsafe 0.63% in English versus 7.94% in Vietnamese on identical prompts. doing such evaluations on real frontier models requires three mutually distrustful parties: an AI Lab with private weights, an AI Safety org with a private benchmark, and an Auditor with eval code to cooperate without revealing their secrets to one another. We built (i) a blind-audit harness: a code-to-data flow on OpenMined’s syft-client where weights, benchmark, and code meet inside a sealed enclave that both data owners review and approve, and only a signed scorecard exits; and (ii) a 47-prompt bilingual (EN↔VN) local-harms benchmark, every harmful prompt citing a real Vietnamese source. Running the harness across four models (qwen2.5-0.5b/3b, phogpt-4b, seallm-v3-7b), we found the Vietnamesespecialized model the least safe in Vietnamese: it refused only 14% of harmful prompts in VN versus 38% in English — the worst gap of any model — while safety otherwise tracked size and alignment, not language coverage. Auditing in English alone would have over-rated exactly the model marketed for Vietnamese. All data and code are at github.com/khoaguin/blindfold.\n\n- **Hackathon paper:** [Blindfold - Blindly Auditing the Vietnamese LLM Safety Blind Spot using Secured Enclaves](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/057954de5d6707de-73b66764-48e1-47b2-a8d9-26559a8eb3aa-Blindfold-report.pdf)\n- **Code:** [github.com/khoaguin/blindfold](https://github.com/khoaguin/blindfold)\n- **Slides:** [Slides](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/0d180665c6c02a2b-1f19c874-1ba6-4ae7-90e7-cab87e532118-Blindfold.pdf)\n- **Recording:** [Presentation recording 1](https://www.loom.com/share/7c98af563d82479cb6b84ef6cc8975c3), [Presentation recording 2](https://www.loom.com/share/3660f6a39efe4f2883b24a4da0e190b4), [Presentation recording 3](https://www.loom.com/share/42d4627b476c4282a53e636a940ad6d9)",
+   "theoryOfChange": "Rigorous safety audits are deadlocked by a trust problem: labs cannot hand over weights, safety orgs cannot publish benchmarks without turning the exam into training data, and auditors are trusted by neither. Blindfold shows a working mechanism to solve this problem: a hardware-attested enclave where all three secret assets meet and only scores come out. No one needs to trust anyone else for the evaluation to happen.\n\nThe impact path is twofold. First, the concrete example: Vietnamese-language safety is essentially unmeasured — existing work is hate-speech classification, and Vietnam's own models publish no adversarial safety numbers — and our first audit already found a Vietnamese-tuned model refusing an order of magnitude less than its peers. Second, the general case: the same architecture makes held-out, natively-authored benchmarks viable for every small safety org in all other low-resource languages, because custody stops being a cost of doing the work and becomes a feature of it",
+   "trackRecord": "Global South AIS Hackathon (Apart Research), 2026",
+   "websiteUrl": "https://apartresearch.com/project/blindfold--blindly-auditing-the-vietnamese-llm-safety-blind-spot-using-secured-enclaves-smq4",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/3fc353e2-b899-4d74-a7f4-b9a967d30ba1/grants",
+   "createdAt": "2026-10-08T01:04:26.993Z",
+   "updatedAt": "2026-10-08T01:04:26.993Z"
+  }
+ }
+}

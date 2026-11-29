@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/74180af6-2e56-443f-a365-2cbe50a0e463",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/74180af6-2e56-443f-a365-2cbe50a0e463",
+ "fetched_at": "2026-11-29T01:28:17.520Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "74180af6-2e56-443f-a365-2cbe50a0e463",
+   "name": "When Agents Abstain, Gates Go Untested: LangGraph Authorization Audit",
+   "descriptionShort": "A reproducible assessment of whether the AI agent authorisation controls in fact prevent unauthorised actions rather than just having the models choose to do nothing.",
+   "descriptionMedium": null,
+   "descriptionFull": "When Agents Abstain, Gates Go Untested is an independent AI safety research project by KyJahn Smith. It examines a problem in agent security evaluation: if an agent refuses to perform an action outside its authorization, the surrounding system's authorization gates may never be tested.\r\n\r\nThe initial research employed a local LangGraph workflow with Qwen2.5:7b and a synthetic SQLite ledger. Across 18 natural model-run conditions, the model completed all 6 authorized operations and abstained in all 12 revoked-task opportunities. No prohibited model-generated write reached the authorization gates. A separate 12-condition scripted audit then tested the external controls directly. With fixed post-revocation write attempts, both the prompt-only and admission-only configurations each resulted in an unauthorized effect, whilst the commit-time control successfully rejected the attempted write.\r\n\r\nThe project was submitted to the Apart Research Swarm Alignment Hackathon in November 2026. The results are limited to the tested environment and do not establish general production security.\r\n\r\nThe next phase would be to improve the evaluation methodology, fix the scoring issues that were identified, get an independent review of the test cases, and then go on to test a further range of models and scenarios (further models, adversarial instructions, stale auth contexts, interrupted workflows, replay, etc.).\r\n\r\nThe aim is to produce a fully reproducible evaluation package, so other AI safety researchers and engineers can inspect, challenge, and extend it. Any code or experimental traces made public would first undergo IP and information-hazard review.",
+   "theoryOfChange": "As autonomous AI agents get access to tools, data and consequential actions then simply assessing their behaviour is no longer enough. The agent may report no adverse effects at all because its model simply abstained from acting (rather than because some external enforcement mechanism would have prevented the prohibited action).\r\n\r\nThis is absolutely critical for advanced AI safety. If the evaluations don't respect the authorization boundaries then you could end up with agent infrastructure that has security holes which only manifest when the model is behaving in an unexpected way, the instruction has been subverted or a delayed action is executed under a permission set that is out of date.\r\n\r\nThis project is aimed at reducing that risk by producing evaluation methods that separately assess attempted actions, authorization decisions, durable effects and legitimate task completion.\r\n\r\nIndependent test cases and reproducible traces would be useful in helping researchers find the sorts of failure modes that standard model behaviour benchmarks simply don't catch. The work could feed into the design of better tool permission systems and more robust safety assessment of autonomous agents in high-stakes environments.\r\n\r\nThis in turn helps to reduce the risk of catastrophic AI by improving the evaluation and control infrastructure, but it doesn't in any way show that the original local experiment itself is preventing catastrophe.",
+   "trackRecord": null,
+   "websiteUrl": "http://lamportlogic.com/",
+   "linkedinUrl": "https://www.linkedin.com/in/kyjahn-smith-16487224b/",
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/74180af6-2e56-443f-a365-2cbe50a0e463/grants",
+   "createdAt": "2026-11-08T22:28:41.944Z",
+   "updatedAt": "2026-11-08T22:29:51.662Z"
+  }
+ }
+}

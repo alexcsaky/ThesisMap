@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/41803f0e-ce25-4ed1-a1e5-d12ccd8764e7",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/41803f0e-ce25-4ed1-a1e5-d12ccd8764e7",
+ "fetched_at": "2026-11-29T01:24:47.303Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "41803f0e-ce25-4ed1-a1e5-d12ccd8764e7",
+   "name": "AINA: EISA Reference Monitor & Cryptographic Refusal Verifier",
+   "descriptionShort": "Open-source MIT-licensed pre-execution reference monitor (EISA) and cryptographic Proof-Carrying Non-Execution Attestation (PCNA) verifier preventing unauthorized autonomous AI tool calls.",
+   "descriptionMedium": null,
+   "descriptionFull": "Autonomous AI agents increasingly execute high-consequence tool calls (filesystem mutation, shell execution, credentialed HTTP requests) where post-hoc logging and probabilistic LLM guardrails fail to prevent unauthorized state transitions or prove non-execution. AINA provides a deterministic three-layer pre-execution reference monitor (Evidence-Indexed State Admissibility \\[EISA\\]: Layer 1 pre-parse duplicate-key/non-finite-float/byte-cap enforcement, Layer 2 closed JSON Schema Draft-07 validation across 12 schemas, 7 integer basis-point opcodes 0..10000, and 47 fault codes, and Layer 3 kernel Act-Pinning TOCTOU prevention + Proof-Carrying Non-Execution Attestation \\[PCNA\\]). Our open MIT-licensed verifier (aina-eisa-verifier and proof/verify_refusal_proof.py at https://github.com/SquadForge/blayne.aina) already verifies 39/39 manifest SHA-256 digests, 18/18 positive & 26/26 negative schema tests, and 45/45 governance + 20/20 evidence acceptance cases. Led by Blayne Manuia Aina (Solo Independent Systems Architect, US Military Veteran - USMC, Englewood, CO; me@blayneaina.com). Links: https://blayneaina.com | https://blayneaina.com/refusal-proof/ | https://github.com/SquadForge/blayne.aina ($0 external funding received to date).",
+   "theoryOfChange": "As frontier AI agents gain autonomous access to shells, filesystems, and external APIs, catastrophic failures stem from unverified tool-call execution, parser-differential bypasses, and TOCTOU race conditions between policy checks and kernel actuation. Probabilistic LLM guardrails and post-hoc monitoring cannot provide hard pre-execution invariants or verifiable non-execution proofs. By enforcing deterministic pre-parse canonicalization, closed-world integer basis-point admissibility rules, kernel Act-Pinning before actuation, and hardware-backed TPM 2.0 / Ed25519 PCNA v2 refusal receipts in open MIT-licensed crates (eisa-core, pcna-verifier), AI agent frameworks and safety evaluators gain a formally inspectable, third-party-audited execution boundary that physically blocks unauthorized transitions and produces cryptographic proof of refusal.",
+   "trackRecord": null,
+   "websiteUrl": "https://blayneaina.com/refusal-proof/",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/41803f0e-ce25-4ed1-a1e5-d12ccd8764e7/grants",
+   "createdAt": "2026-11-28T17:46:30.743Z",
+   "updatedAt": "2026-11-28T17:46:30.743Z"
+  }
+ }
+}

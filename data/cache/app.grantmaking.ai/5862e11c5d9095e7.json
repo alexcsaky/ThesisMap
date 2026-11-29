@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/0e82d967-d3dc-46bb-a5b2-de0c274a0d7f",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/0e82d967-d3dc-46bb-a5b2-de0c274a0d7f",
+ "fetched_at": "2026-11-29T01:31:02.510Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "0e82d967-d3dc-46bb-a5b2-de0c274a0d7f",
+   "name": "Tool Affordances as Persona-Indexing Features",
+   "descriptionShort": "Studies whether tool affordances causally influence AI model refusal behavior and self-description across 11 models, finding that tools induce refusals and more instrumental self-conceptions in some models.",
+   "descriptionMedium": null,
+   "descriptionFull": "The contents of a model's context window play an important role in determining its behavior, a fact frequently exploited in jailbreaking. Under the persona selection model, this is conceptualized as an inference-time indexing of a distribution over model personas, learned during pre-training and re-weighted during post-training. The factors that influence persona indexing are a critical issue for alignment, determining the conditions under which safety training generalizes to real-world deployment scenarios. One specific category of context element that may serve as a persona-indexing feature is tool affordances. Prior work by Lynch et al. (2025) and Kutasov et al. (2026) suggests that the presence of tool affordances in deployment contexts may drive misalignment in models trained on plain-chat training environments. We ask whether a specific failure mode, task refusal, can be causally influenced by the presence of various tool affordances, finding that tool presence induces refusal from a zero baseline in four of eleven models, most strongly under the most inert tool, and shifts how models describe themselves, toward a more instrumental, in-service self-account.\n\n- **Hackathon paper:** [Tool Affordances as Persona-Indexing Features: Evidence from Refusal and Exit Behavior](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/5fbaf5642b0b2320-32-9fdc-4a9d-a493-9420dad9e84f-Tool-Affordances-as-Persona-Indexing-Features.pdf)\n- **Code:** [github.com/coleaniblett/end_conversation-tools-as-persona-indexing-features-in-language-models](https://github.com/coleaniblett/end_conversation-tools-as-persona-indexing-features-in-language-models)\n- **Slides:** [Slides](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/ade33264056d4894-5b4d959b-06f1-4168-97b5-5057bf94c7de-ToolAffordances_Apart.pdf)\n- **Recording:** [Presentation recording](https://drive.google.com/file/d/18Qmv6Y8g6q0ckuHj6AU0PEqpp0Qa0_0l/view)",
+   "theoryOfChange": "1. General claim -- Which persona a model indexes depends on deployment context, so alignment instilled in one context isn't guaranteed in another. Jailbreaking, agentic misalignment, sycophancy in long emotionally-charged conversations, and misaligned reward hacking in RL-shaped environments all can be read as examples of persona shifts driven by context. Even Samuel Marks, lead author of Anthropic's \"Persona Selection Model\" blogpost, has recently written that personas are more conditionalized than he expected.\n2. Safety Stakes -- Deployment contexts vary far more than any eval suite can sample: every harness has its own tool list, system prompt and task framing. If the persona is conditional on features like these, a model evaluated in one configuration can enact a different persona in another, even when both are agentic.\n3. The Gap -- No systematic map exists yet for which contextual features influence persona indexing, or how strongly.\n4. This project -- Tool affordances are a first, concrete case: ubiquitous, cheap to vary, and present in every agent deployment. Our result shows a functionally irrelevant tool shifted behavior, and the most inert tool shifted it most, demonstrating that features that look trivial can affect persona indexing.\n5. Payoff -- We will produce a method for finding persona-indexing features in general, and evals that cover the contexts models actually run in. Tools are where we'll start.",
+   "trackRecord": "Digital Minds Research Sprint (Apart Research), 2026",
+   "websiteUrl": "https://apartresearch.com/project/tool-affordances-as-personaindexing-features-evidence-from-refusal-and-exit-behavior-t78f",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/0e82d967-d3dc-46bb-a5b2-de0c274a0d7f/grants",
+   "createdAt": "2026-10-08T23:03:39.141Z",
+   "updatedAt": "2026-10-08T23:03:39.141Z"
+  }
+ }
+}

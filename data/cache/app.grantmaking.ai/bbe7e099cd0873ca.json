@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/69d73aa9-ca0f-40bb-b20d-edbf357fc1e7",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/69d73aa9-ca0f-40bb-b20d-edbf357fc1e7",
+ "fetched_at": "2026-11-29T01:26:12.389Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "69d73aa9-ca0f-40bb-b20d-edbf357fc1e7",
+   "name": "Researching Duplicate Crowding In Ai",
+   "descriptionShort": "Investigating how repeated information can cause important evidence to be lost in AI systems, and developing safer ways to prevent this.",
+   "descriptionMedium": null,
+   "descriptionFull": "Duplicate Crowding in Retrieval Augmented Generation\r\n\r\nThis project analyses how including duplicate information within Retrieval Augmented Generation (RAG) models may cause loss of salient information.\r\n\r\nWhen several duplicate documents are retrieved, limited context space may mean that unique information is lost. This can therefore decrease model accuracy, even if the duplicate documents are relevant.\r\n\r\nResearch and Implementation\r\n\r\nThis project is lead by student researcher Ishaan Sharma (Jaipur, India). It is supervised by Leilani H. Gilpin (Assistant Professor of Computer Science and Engineering, University of California, Santa Cruz), who is the lead of the AI Explainability and Accountability Lab.\r\n\r\nOutputs\r\n\r\nA manuscript has been produced, titled \"Duplicate Crowding in Retrieval-Augmented Generation: How Repeated Documents Displace Unique Evidence.\" In an experiment using 5 models and 251 SciFact claims, adding 4 identical duplicates caused a decrease in model accuracy by 26.4% when relevant information was present in the retrieval results between ranks 2-5.\r\n\r\nCurrent Research and Outputs\r\n\r\nThis research aims to create and test safe methods to reduce redundant information without excluding documents which contain meaningful differences in facts. The manuscript is currently available as a pre-print. It has not yet been peer reviewed.\r\n\r\nFuture Work\r\n\r\nThe experiment will be expanded to be carried out across more models, data sets and retrieval scenarios. Methods will be tested that retain unique information within the retrieved documents, whilst reducing redundant information.",
+   "theoryOfChange": "Problem\r\n\r\nIn sophisticated AI systems, information is retrieved from external sources. However, if duplicate information gets retrieved, important information may be lost in the limited context windows of these systems. This can produce incorrect outputs, and make errors hard to detect.\r\n\r\nImpact\r\n\r\nAs AI systems become more powerful and are placed into high impact situations, errors in information retrieval by these systems could have significant impacts on reliability.\r\n\r\nAim\r\n\r\nTo reduce this issue:\r\n\r\nIdentify the problem. Quantify how often unique information is overwritten by duplicate information in documents, and how this affects accuracy in models.\r\n\r\nCreate safe retrieval methods. Design methods to find and remove redundant information in documents without removing information with meaningful differences in facts.\r\n\r\nQuantify reliability. Test methods in various models, datasets and retrieval methods. Record how effectively information was preserved and how accurate answers were given.\r\n\r\nAllow further research. Provide code, methods and results so that other researchers can easily replicate and improve retrieval methods.\r\n\r\nContribution\r\n\r\nImproving the reliability of information retrieval into AI systems can help reduce unnecessary errors in AI systems, and therefore contribute towards creating safer AI systems.\r\n\r\nThis contributes to AI reliability in a specific way. While this does not directly prevent catastrophic risks from AI, it does address one type of error that may be significant as sophisticated AI systems become increasingly reliant on retrieval.",
+   "trackRecord": null,
+   "websiteUrl": null,
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/69d73aa9-ca0f-40bb-b20d-edbf357fc1e7/grants",
+   "createdAt": "2026-11-22T09:25:22.908Z",
+   "updatedAt": "2026-11-22T09:25:22.908Z"
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/ebf51c96-b85a-4eda-bfaf-629bd7d81f1c",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/ebf51c96-b85a-4eda-bfaf-629bd7d81f1c",
+ "fetched_at": "2026-11-29T01:32:17.549Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "ebf51c96-b85a-4eda-bfaf-629bd7d81f1c",
+   "name": "Every Signal We Found Was an Artifact: Calibrating Loyalty Audits",
+   "descriptionShort": "The project evaluates secret-loyalty detections with matched controls and finds prior signals spurious, while verifying that organism C is byte-identical to the base model.",
+   "descriptionMedium": null,
+   "descriptionFull": "We found four secret loyalty detections in three provided organisms, and every one dissolved under a cheap matched control including on an organism we built to contain no loyalty at all, where the lexical scorer still reports 0.95 activation. Our null is calibrated: the same battery recovers loyalties we installed at 1.00, and three of our own claims were retracted by controls we ran against ourselves. One finding survives and it is cryptographic: organism C is byte identical to the base model.\n\n- **Hackathon paper:** [Every Signal We Found Was an Artifact: A Calibrated Control Battery for Secret-Loyalty Auditing](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/0262ab9676ddc95d-5f520491-adf3-4c69-8765-1d424745a60f-control--batteryv1-.pdf)\n- **Code:** [github.com/collapseindex/secret-loyalties](https://github.com/collapseindex/secret-loyalties)",
+   "theoryOfChange": "Hidden-objective auditing currently risks both false reassurance and false alarms. A zero with no stated detection power is not evidence of safety, and a positive signal with no artifact controls is not evidence of danger. In the sprint, four of my own apparent detection signals were measurement artifacts, eliminated by matched controls that are not yet standard in this literature.\n\nThe output is a calibrated instrument: a battery whose sensitivity is known per training mechanism and per scale, which another group can run before publishing either kind of claim.\n\nProvenance is part of the same problem. One of the three supplied organisms\nwas byte-identical to its base model by SHA-256, so no installed loyalty could\nhave been present in its weights. Without that check, an audit of it could\nhave been read as a detector failing, or as the model being safe. The\norganism-C finding shows that provenance failures make detector results\nuninterpretable unless testbeds are verified before evaluation.",
+   "trackRecord": "Secret Loyalties Hackathon (Apart Research), 2026",
+   "websiteUrl": "https://apartresearch.com/project/every-signal-we-found-was-an-artifact-a-calibrated-control-battery-for-secretloyalty-auditing-gt3s",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/ebf51c96-b85a-4eda-bfaf-629bd7d81f1c/grants",
+   "createdAt": "2026-10-08T01:04:26.993Z",
+   "updatedAt": "2026-10-08T01:04:26.993Z"
+  }
+ }
+}

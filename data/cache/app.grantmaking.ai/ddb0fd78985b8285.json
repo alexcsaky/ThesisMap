@@ -1,0 +1,50 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/2885e5ea-d4c5-421d-b11e-52ef5ea5f8be",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/2885e5ea-d4c5-421d-b11e-52ef5ea5f8be",
+ "fetched_at": "2026-11-29T01:25:57.359Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "2885e5ea-d4c5-421d-b11e-52ef5ea5f8be",
+   "name": "NeurIPS 2026 Travel - JudgeJack",
+   "descriptionShort": "Presenting LLM judge corruption research",
+   "descriptionMedium": null,
+   "descriptionFull": "# Project summary\n\nTravel funding to present at NeurIPS in Sydney Dec 2026\\.\n\n# What are this project's goals? How will you achieve them?\n\nPresent our workshop paper in person [https://openreview\\.net/forum?id=NPoh1LL6Xh](https://openreview.net/forum?id=NPoh1LL6Xh)\n\nConnect with researchers to get feedback on defenses and evaluation\\.\n\n# How will you know it worked?\n\nPresent the  poster in person at the NeurIPS 2026 workshop in Sydney\\. Publish alongside the workshop presentation\\. Researchers engage with the findings and/or seek collaboration\\.\n\n# How will this funding be used?\n\n**$1,300** \\-  airfare\n\n**$1,000** \\- NeurIPS registration\n\n**$1350** \\- Lodging\n\n**$600** \\- Meals and  transit\n\n**$100** \\-  poster printing\n\n**$600** \\- Contingency\n\n# Who is on your team? What's your track record on similar projects?\n\n**Benjamin Toney \\(Lead Author\\)** \\- I led the  experiments for ***[JudgeJack](https://neurips.cc/virtual/2026/loc/sydney/173016)***, co\\-authored with Jin Park, Barbaros Zorlu, Aditya Sonthy, and Anusha Mujumdar\\.   \n\\\nI have published peer\\-reviewed research in other fields, Anusha has the greatest domain depth in AI Safety\\.\n\n# What are the most likely causes and outcomes if this project fails?\n\nConference starts December 6, failing to reach at least the **$3,650** minimum threshold in time would prevent me from booking travel\\.\n\nEven if I present, researchers might view step\\-label triggers as narrow\\. We are working to release next steps for eval and defense\\.\n\n# How much money have you raised in the last 12 months, and from where?\n\nNone",
+   "theoryOfChange": null,
+   "trackRecord": null,
+   "websiteUrl": null,
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": {
+    "goal": 4950,
+    "minimum": 3650
+   },
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": [
+    {
+     "url": "https://manifund.org/projects/neurips-2026-travel-judgejack---backdooring-llm-verifiers-in-multi-step-agents",
+     "platform": "Manifund"
+    }
+   ],
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/2885e5ea-d4c5-421d-b11e-52ef5ea5f8be/grants",
+   "createdAt": "2026-11-23T22:21:13.398Z",
+   "updatedAt": "2026-11-28T07:43:59.275Z"
+  }
+ }
+}

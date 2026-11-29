@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/228d8a85-cfa4-4f1c-a2d0-a4373513060b",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/228d8a85-cfa4-4f1c-a2d0-a4373513060b",
+ "fetched_at": "2026-11-29T01:30:27.490Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "228d8a85-cfa4-4f1c-a2d0-a4373513060b",
+   "name": "Evaluating Containment of AI Agents: A Nine-Rule Sandbox Standard",
+   "descriptionShort": "Develops a nine-rule, incident-grounded audit for AI agent sandboxes to test attacker movement across package, network, cloud, cluster, and identity boundaries before deployment.",
+   "descriptionMedium": null,
+   "descriptionFull": "A nine rule, incident grounded audit for AI agent sandboxes, derived from the July 2026 Hugging Face intrusion. The audit tests whether an attacker who compromises an initial worker can move through package, network, cloud, cluster, and identity boundaries, using local checks that can be run before deployment.\n\n- **Hackathon paper:** [Evaluating Containment of AI Agents: A Nine-Rule Standard for Verifiable Sandbox Security](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/b03bc5761ac59fe2-95ce-Evaluating-Containment-of-AI-Agents---Apart-Incident-Response-Hackathon.pdf)\n- **Code:** [github.com/Somay-kousis/Apocalypse](https://github.com/Somay-kousis/Apocalypse)",
+   "theoryOfChange": "The paper’s core claim is that a real incident can be turned into a set of tests anyone can run offline. That claim is much stronger if the tests are shown to hold on live infrastructure, not just on our fixtures. This funding pays for that validation.\n\nIf the live-cluster results agree with the offline audit, operators and evaluators have a reason to trust the checks as a pre-deployment baseline. If they disagree, we find out where the static approach fails and fix it, which is still useful to the field. The attacker test supports the same goal. Our red-team rounds showed that first-pass checks can look sound while preserving an attack path, so independent adversarial testing is how the standard earns credibility.\n\nA validated version would give other researchers a worked example to apply to future incidents, so each new incident adds to a shared containment baseline.",
+   "trackRecord": "AI Incident Response Sprint (Apart Research), 2026",
+   "websiteUrl": "https://apartresearch.com/project/evaluating-containment-of-ai-agents-a-ninerule-standard-for-verifiable-sandbox-security-7dph",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/228d8a85-cfa4-4f1c-a2d0-a4373513060b/grants",
+   "createdAt": "2026-10-16T03:30:08.169Z",
+   "updatedAt": "2026-10-16T03:30:08.169Z"
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/3827679e-769b-48d4-b21f-1f5278834c3c",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/3827679e-769b-48d4-b21f-1f5278834c3c",
+ "fetched_at": "2026-11-29T01:30:57.499Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "3827679e-769b-48d4-b21f-1f5278834c3c",
+   "name": "Ufakazi",
+   "descriptionShort": "Ufakazi evaluates whether LLMs unfairly favor testimonies in high-resource languages, controlling for confounders to measure bias against marginalized and underrepresented communities.",
+   "descriptionMedium": null,
+   "descriptionFull": "Ufakazi is an evaluation harness built to determine whether models are unfairly biased towards trusting testimonies presented in high-resource languages (specifically English). By controlling for confounders, we isolate the language bias of various current generation LLMs and show that they often unfairly discriminate against marginalised and underrepresented communities.\n\n- **Hackathon paper:** [Ufakazi](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/a4ef6ac98866152c-2c22f784-ab81-42b4-b2d4-0efda8fcbd2e-Ufakazi_Apart.pdf)\n- **Code:** [github.com/KBrand26/Ufakazi](https://github.com/KBrand26/Ufakazi)",
+   "theoryOfChange": "The South African constitution was written to rectify past discrimination on the basis of race and language. Hence testimony may still be given in any of the twelve official languages. With AI becoming more prevalent in the judicial system, a model that views testimony as more reliable when it is written in English quietly reintroduces bias into the courtroom and discriminates against historically marginalised communities. Ufakazi shows that most of the models we tested do this today.\n\nOur path towards meaningful impact starts with providing explicit, published evidence of discriminatory behaviour in models. By naming the exact models, languages and the size and significance of the bias, we pre-empt the dismissal of the problem as anecdotal or speculative. We then ensure the visibility of our work in the rooms where it matters by partnering with Prof. Willem Fourie (founding director of Stellenbosch University's Policy Innovation Lab and an advisor to the African Union) and by writing an easily digestible blog post that can be shared with non-technical readers.\n\nThis project will be considered a success if the results sway decision-makers to introduce policy that requires multi-lingual testing of models before they can be introduced into judicial systems.",
+   "trackRecord": "Global South AIS Hackathon (Apart Research), 2026",
+   "websiteUrl": "https://apartresearch.com/project/ufakazi-7yi3",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/3827679e-769b-48d4-b21f-1f5278834c3c/grants",
+   "createdAt": "2026-10-08T23:03:39.141Z",
+   "updatedAt": "2026-10-08T23:03:39.141Z"
+  }
+ }
+}

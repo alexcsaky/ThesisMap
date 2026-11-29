@@ -1,0 +1,18 @@
+{
+  "_comment": "External sources. Set enabled:false to stop ingesting a source. All responses are cached in data/cache with URL and fetch date.",
+  "manifund": {
+    "enabled": true,
+    "api": "https://manifund.org/api/v0/projects",
+    "pages": 8,
+    "include_stages": ["proposal", "active"],
+    "ai_safety_cause_slugs": ["tais", "ai-gov", "ais-fieldbuilding", "ais-advocacy"],
+    "max_age_days": 120
+  },
+  "grantmaking_ai": {
+    "enabled": true,
+    "api": "https://app.grantmaking.ai/api/v1",
+    "fetch_project_details": true,
+    "fetch_grants": true,
+    "fetch_organizations": true
+  }
+}

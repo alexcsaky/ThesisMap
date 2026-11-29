@@ -1,0 +1,4 @@
+name,role,skills,notes
+EXAMPLE Person 1 (made up),Interpretability researcher,"mechanistic interpretability, probes, sparse autoencoders",Finished a fellowship; looking for a project
+EXAMPLE Person 2 (made up),Evaluations engineer,"dangerous capability evaluations, benchmarks, red teaming",Has run evals at a security institute
+EXAMPLE Person 3 (made up),Policy researcher,"AI governance, legislation, incident reporting",Based in the UK

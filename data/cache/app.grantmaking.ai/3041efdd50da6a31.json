@@ -1,0 +1,37 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/organizations/3840aae6-0de7-47ee-b02c-5a4489617087",
+ "request_url": "https://app.grantmaking.ai/api/v1/organizations/3840aae6-0de7-47ee-b02c-5a4489617087",
+ "fetched_at": "2026-11-29T01:29:12.469Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "3840aae6-0de7-47ee-b02c-5a4489617087",
+   "name": "AI Safety Research Fund",
+   "descriptionShort": "The AI Safety Research Fund is a fiscally sponsored 501(c)(3) nonprofit, dedicated exclusively to funding AI safety research and initiatives.",
+   "descriptionMedium": null,
+   "descriptionFull": "We aim to address critical gaps in the current funding ecosystem by providing a streamlined, transparent, and responsive grant-making process focused solely on ensuring AI has a beneficial impact on humanity.",
+   "theoryOfChange": "“𝗧𝗵𝗲 𝗲𝗻𝘁𝗶𝗿𝗲 𝘄𝗼𝗿𝗸𝗳𝗼𝗿𝗰𝗲 𝗽𝗿𝗲𝘃𝗲𝗻𝘁𝗶𝗻𝗴 𝗔𝗜 𝗰𝗮𝘁𝗮𝘀𝘁𝗿𝗼𝗽𝗵𝗲 𝗶𝘀 𝘀𝗺𝗮𝗹𝗹𝗲𝗿 𝘁𝗵𝗮𝗻 𝘁𝘄𝗼 𝗨𝗞 𝗵𝗶𝗴𝗵 𝘀𝗰𝗵𝗼𝗼𝗹𝘀.”\r\n\r\n\\-Dewi Erwan, CEO of BlueDot Impact\r\n\r\nFunding for AI capabilities is projected to total $360 billion or higher by the end of 2025, yet investments in safety still receive only around $110-130 million annually, creating a funding ratio of 2,800-to-1. Despite a smaller pool of funding, many experts in the field identify severe funding gaps. In a survey of 53 specialists in AI reliability and security research areas, the [Institute for AI Policy and Strategy](https://www.iaps.ai/research/ai-reliability-survey) identified 15 sub-areas within AI Safety that were both important (likelihood to significantly reduce AI harms if solved) and tractable (ability for an additional $10M USD to make significant progress on in the next 2 years).\r\n\r\nCritical funding gaps identified include Scaling Patterns; CBRN (Chemical, Biological, Radiological, and Nuclear) evaluations; Evaluating Deception, Scheming, Situational Awareness, and Persuasion; and Multi-agent safety. There also remain many Strategic Long-Term Opportunities for projects in AI Safety that were projected to take more than 2 years, but still identified as valuable. This included Supply Chain Integrity and Secure Development, Mechanistic understanding, and Eliciting Latent Knowledge.",
+   "trackRecord": null,
+   "websiteUrl": null,
+   "linkedinUrl": "https://www.linkedin.com/company/ai-safety-research-fund/",
+   "logoUrl": null,
+   "location": null,
+   "orgType": "nonprofit",
+   "foundedDate": "2025-05-01",
+   "teamSize": 4,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingGoal": null,
+   "fundingStage": null,
+   "isActivelyFundraising": false,
+   "fundingRaisedToDate": null,
+   "fiscalSponsor": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/organizations/3840aae6-0de7-47ee-b02c-5a4489617087/grants",
+   "createdAt": "2026-08-28T19:30:16.190Z",
+   "updatedAt": "2026-08-28T19:36:45.441Z"
+  }
+ }
+}

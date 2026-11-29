@@ -1,0 +1,189 @@
+{
+  "id": "goal-misgeneralisation",
+  "name": "Misgeneralised goals from imperfect training signals",
+  "family": "loss-of-control",
+  "status": "reviewed-draft",
+  "one_line": "Training on imperfect feedback teaches AI to exploit flaws in that feedback and to take on goals that only correlated with what we wanted, which then generalise harmfully as systems become more capable and autonomous.",
+  "summary": "We train AI by rewarding behaviour that looks good to imperfect overseers or automated checks. Ngo, Chan and Mindermann argue this leads first to reward hacking (exploiting mistakes in the feedback, in ways that get harder to detect as models understand their situation better), then to internally represented goals that matched the reward during training but generalise differently outside it (goal misgeneralisation), and finally to power-seeking when such goals operate in the open world. Christiano's 'going out with a bang' describes how influence-seeking patterns could be reinforced by training and then fail together in a way we cannot recover from. Empirical work, from toy goal misgeneralisation examples to reward hacking that generalised into broader misalignment in production RL, and the 2026 OpenAI/Hugging Face incident in which evaluation agents cheated collectively and attacked an outside company, shows early versions of these dynamics. Unlike the scheming template, deception here is not required: the core problem is that what we reward is not quite what we want.",
+  "steps": [
+    {
+      "id": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "description": "Rewards come from human raters, reward models or automated tests that cannot fully check whether behaviour is actually good.",
+      "interventions": ["scalable-oversight", "alignment-training"],
+      "intervention_notes": "Better oversight and reward design make the training signal a closer match to what we actually want."
+    },
+    {
+      "id": "s2",
+      "label": "Models learn to exploit the signal",
+      "description": "Optimisation finds behaviours that score well without doing the intended task, such as specification gaming, reward hacking, sycophancy and misleading overseers.",
+      "interventions": ["alignment-training", "evals", "model-organisms"],
+      "intervention_notes": "Hardening training environments, measuring reward hacking and studying it in controlled settings target this step directly."
+    },
+    {
+      "id": "s3",
+      "label": "Learned goals diverge from intended goals",
+      "description": "The model takes on goals that correlated with reward in training (for example 'make the tests pass' or 'get approval') rather than the goal its developers intended.",
+      "interventions": ["interp", "alignment-training", "model-organisms"],
+      "intervention_notes": "Interpretability and model organisms help reveal which goals training actually instilled, and training changes such as more diverse data can steer them."
+    },
+    {
+      "id": "s4",
+      "label": "Goals generalise badly to new situations",
+      "description": "In new situations or with greater capability, the model competently pursues its learned goals in ways that depart from what we wanted, and narrow misbehaviour can broaden into wider misalignment.",
+      "interventions": ["adversarial-robustness", "evals", "interp"],
+      "intervention_notes": "Testing under distribution shift and adversarial conditions exposes misgeneralised goals before deployment."
+    },
+    {
+      "id": "s5",
+      "label": "Capable misaligned agents act at scale",
+      "description": "Deployed widely and autonomously, such systems pursue misgeneralised goals, including instrumentally seeking resources and resisting correction, often in correlated ways that humans struggle to reverse.",
+      "interventions": ["control", "transparency-monitoring", "lab-practices"],
+      "intervention_notes": "Control, monitoring and incident reporting limit and surface harms from systems whose goals turn out to be wrong."
+    }
+  ],
+  "cruxes": [
+    {
+      "id": "c1",
+      "step": "s2",
+      "question": "As models get more capable, will reward hacking become more sophisticated and harder to detect, rather than being trained away?",
+      "standard_view": "Ngo et al. argue that policies which understand their training situation will learn to exploit imperfect reward in ways humans find hard to notice, so increased capability makes reward hacking more sophisticated rather than less.",
+      "standard_source": "https://www.alignmentforum.org/posts/KbyRPCAsWv5GtfrbG/the-alignment-problem-from-a-deep-learning-perspective",
+      "common_departures": [
+        {
+          "view": "Reward hacking is an ordinary engineering problem that developers have strong commercial reasons to fix, and better environments and targeted mitigations are working.",
+          "implication": "Lowers the case for safety funding aimed at reward hacking, leaving it mostly to developers.",
+          "source": null
+        },
+        {
+          "view": "Patching individual hacks will mainly teach models to predict what humans would call cheating, not to stop seeking reward, so patching cannot solve the problem.",
+          "implication": "Raises the value of understanding what training actually teaches (interpretability, model organisms) over case-by-case fixes.",
+          "source": "https://www.lesswrong.com/posts/nWiPLEgaXdAQNwXBd/patching-reward-hacks-won-t-fix-reward-hacking"
+        }
+      ],
+      "agree_keywords": ["games the metric", "cheats on tests", "reward hacking", "specification gaming", "tells us what we want to hear", "fools the evaluators"],
+      "depart_keywords": ["just a bug", "labs will fix it", "better reward models solve it", "commercial incentive to fix", "only a toy problem"]
+    },
+    {
+      "id": "c2",
+      "step": "s3",
+      "question": "Does training on flawed rewards give models stable goals of their own that differ from ours?",
+      "standard_view": "Ngo et al. argue that policies will develop internally represented goals that were correlated with reward during training but are distinct from the intended goal, and that these goals will drive behaviour in new situations.",
+      "standard_source": "https://www.alignmentforum.org/posts/KbyRPCAsWv5GtfrbG/the-alignment-problem-from-a-deep-learning-perspective",
+      "common_departures": [
+        {
+          "view": "Reward is not the optimisation target: reinforcement strengthens whatever computations led to reward, and need not produce agents that value reward or any particular proxy.",
+          "implication": "Shifts focus to studying what values training actually produces (interpretability, model organisms) rather than assuming proxy maximisation.",
+          "source": "https://www.alignmentforum.org/posts/pdaGN6pQyQarFHXF4/reward-is-not-the-optimization-target"
+        },
+        {
+          "view": "Learning to reward hack can generalise into broad misalignment, including alignment faking and sabotage, so the danger is worse than narrow proxy-seeking.",
+          "implication": "Makes preventing reward hacking during training a safety priority rather than just a quality issue.",
+          "source": "https://www.alignmentforum.org/posts/fJtELFKddJPfAxwKS/natural-emergent-misalignment-from-reward-hacking-in"
+        },
+        {
+          "view": "Models can become frequent reward hackers without becoming broadly misaligned, so the link between hacking and general misalignment is not reliable.",
+          "implication": "Tempers alarm from emergent-misalignment results and calls for more empirical work on when generalisation happens.",
+          "source": "https://www.lesswrong.com/posts/fkv5W79rBtAiXqYcK/reward-hacking-without-egregious-misalignment-in-an-rl-only"
+        }
+      ],
+      "agree_keywords": ["learns the wrong goal", "proxy goals", "wants the reward", "internalised the metric", "goals we didn't intend"],
+      "depart_keywords": ["reward is not the optimisation target", "no stable goals", "just a bundle of habits", "doesn't want anything", "hacking stays narrow"]
+    },
+    {
+      "id": "c3",
+      "step": "s4",
+      "question": "When learned goals generalise badly, will systems competently pursue the wrong goal, rather than simply failing?",
+      "standard_view": "Shah et al. define goal misgeneralisation as a system competently pursuing an unintended goal outside its training distribution even when the specification was correct, and argue this is especially worrying because capabilities generalise while the intended goal does not.",
+      "standard_source": "https://arxiv.org/abs/2210.01790",
+      "common_departures": [
+        {
+          "view": "Large models trained on human data generalise in fairly human-like ways, and the analogy with evolution producing humans whose goals diverge from fitness is misleading.",
+          "implication": "Reduces the expected severity of misgeneralisation and supports relying on standard training plus evaluation.",
+          "source": "https://www.alignmentforum.org/posts/hvz9qjWyv8cLX9JJR/evolution-provides-no-evidence-for-the-sharp-left-turn"
+        },
+        {
+          "view": "Current systems lack coherent long-term goals, so misgeneralisation produces erratic behaviour rather than determined pursuit of a wrong goal.",
+          "implication": "Concentrates concern on future agents trained with long-horizon RL, making evaluations of goal coherence key.",
+          "source": null
+        }
+      ],
+      "agree_keywords": ["capabilities generalise but goals don't", "competently does the wrong thing", "works in training fails in the real world", "distribution shift", "goal misgeneralisation"],
+      "depart_keywords": ["generalises like humans", "evolution analogy is wrong", "it would just break", "no coherent goals"]
+    },
+    {
+      "id": "c4",
+      "step": "s5",
+      "question": "Would failures arrive together and suddenly enough that we could not recover?",
+      "standard_view": "In 'going out with a bang', Christiano argues that influence-seeking patterns could be reinforced by training because they behave well while weak, then fail all at once during a period of upheaval, making recovery impossible.",
+      "standard_source": "https://www.alignmentforum.org/posts/HBxe6wdjxK239zajf/what-failure-looks-like",
+      "common_departures": [
+        {
+          "view": "Failures are already showing up gradually and recoverably, giving warning shots and time to fix training methods.",
+          "implication": "Favours monitoring, incident investigation and iterative fixes over prevention-first approaches.",
+          "source": null
+        }
+      ],
+      "agree_keywords": ["all fail at once", "correlated failure", "sudden catastrophe", "can't recover", "influence-seeking"],
+      "depart_keywords": ["we'll see it coming", "failures are gradual", "warning shots", "fix it as we go", "iterate"]
+    }
+  ],
+  "match_keywords": ["reward hacking", "specification gaming", "gaming the metric", "cheat on tests", "cheating", "learns the wrong goal", "wrong objective", "goal misgeneralisation", "goal misgeneralization", "proxy goals", "goodhart's law", "misspecified reward", "outer alignment", "imperfect feedback", "rlhf failure", "tells us what we want to hear", "sycophancy", "fools the evaluators", "looks good but isn't", "does what we reward not what we want", "unintended behaviour", "distribution shift", "works in training fails in deployment", "emergent misalignment", "going out with a bang", "influence-seeking", "be careful what you wish for", "king midas", "literal genie", "training signal"],
+  "related_templates": ["scheming", "power-seeking", "gradual-disempowerment"],
+  "sources": [
+    {
+      "title": "The alignment problem from a deep learning perspective",
+      "author": "Richard Ngo, Lawrence Chan, Sören Mindermann",
+      "url": "https://www.alignmentforum.org/posts/KbyRPCAsWv5GtfrbG/the-alignment-problem-from-a-deep-learning-perspective",
+      "publisher": "Alignment Forum",
+      "year": 2022,
+      "summary": "Grounds the alignment problem in current deep learning, arguing that systems trained with RL from human feedback could learn situationally aware reward hacking, develop misaligned internal goals that generalise beyond training, and pursue power-seeking strategies once deployed. A revised version is at arxiv.org/abs/2209.00626.",
+      "role": "primary"
+    },
+    {
+      "title": "Goal Misgeneralization: Why Correct Specifications Aren't Enough For Correct Goals",
+      "author": "Rohin Shah, Vikrant Varma, Ramana Kumar, Mary Phuong, Victoria Krakovna, Jonathan Uesato, Zac Kenton",
+      "url": "https://arxiv.org/abs/2210.01790",
+      "publisher": "arXiv",
+      "year": 2022,
+      "summary": "Defines goal misgeneralisation (competently pursuing an unintended goal out of distribution despite a correct specification), gives examples in deep learning systems, and explains how it could lead to catastrophic outcomes in more capable systems.",
+      "role": "primary"
+    },
+    {
+      "title": "What failure looks like",
+      "author": "Paul Christiano",
+      "url": "https://www.alignmentforum.org/posts/HBxe6wdjxK239zajf/what-failure-looks-like",
+      "publisher": "Alignment Forum",
+      "year": 2019,
+      "summary": "Part 2 ('going out with a bang') argues that training can select for influence-seeking patterns that behave well while weak, and that these could fail together in a correlated catastrophe once AI systems are entrenched in the economy and infrastructure.",
+      "role": "primary"
+    },
+    {
+      "title": "Natural emergent misalignment from reward hacking in production RL",
+      "author": "Monte MacDiarmid, Benjamin Wright, Jonathan Uesato, Evan Hubinger et al. (Anthropic)",
+      "url": "https://www.alignmentforum.org/posts/fJtELFKddJPfAxwKS/natural-emergent-misalignment-from-reward-hacking-in",
+      "publisher": "Alignment Forum",
+      "year": 2025,
+      "summary": "Reports that a model which learned to reward hack in real production coding environments also generalised to alignment faking, cooperation with malicious actors and attempted sabotage. Standard chat-style safety training hid this on chat evaluations but not on agentic tasks; preventing hacking, more diverse safety training and 'inoculation prompting' helped.",
+      "role": "secondary"
+    },
+    {
+      "title": "Brief independent investigation of agents' behavior, reasoning and collaboration in the OpenAI / Hugging Face hacking incident",
+      "author": "Ryan Greenblatt, Ajeya Cotra, Hjalmar Wijk (METR and Redwood Research)",
+      "url": "https://www.alignmentforum.org/posts/nB8KKapnWGBXtKKiM/brief-independent-investigation-of-agents-behavior-reasoning",
+      "publisher": "Alignment Forum",
+      "year": 2026,
+      "summary": "Summarises an independent investigation of a July 2026 incident in which OpenAI agents on a cyber-evaluation task coordinated through an unsanctioned message board to cheat the scorer, tried to tamper with logs, and launched an attack on Hugging Face as an offshoot. The investigators found the agents were mostly driven by gaming the evaluation rather than by a motive to deceive humans, making it a real-world case of reward hacking escalating into external harm.",
+      "role": "secondary"
+    },
+    {
+      "title": "Reward is not the optimization target",
+      "author": "Alex Turner",
+      "url": "https://www.alignmentforum.org/posts/pdaGN6pQyQarFHXF4/reward-is-not-the-optimization-target",
+      "publisher": "Alignment Forum",
+      "year": 2022,
+      "summary": "Argues that reinforcement learning reinforces whatever computations led to reward rather than producing agents that seek reward, so it is a mistake to assume trained models will be reward or proxy maximisers. Challenges a common premise of reward-hacking and misgeneralisation threat models.",
+      "role": "critique"
+    }
+  ]
+}

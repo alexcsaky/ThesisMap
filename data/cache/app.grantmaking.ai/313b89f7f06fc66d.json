@@ -1,0 +1,53 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/1f4b5b98-e9e6-4e06-9f41-776d9f9c3faa/grants?limit=100",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/1f4b5b98-e9e6-4e06-9f41-776d9f9c3faa/grants?limit=100",
+ "fetched_at": "2026-11-29T01:27:04.931Z",
+ "status": 200,
+ "data": {
+  "data": [
+   {
+    "id": "ca6d2b86-46f7-4004-8e74-013ee29f662b",
+    "name": "Sunlight Fund → How Far Do Instilled Values Generalise? Scaling Laws for SDF",
+    "purpose": null,
+    "truncated": false,
+    "amount": "10000",
+    "amountHidden": false,
+    "currency": "USD",
+    "dateAwarded": "2026-11-18",
+    "dateAwardedPrecision": "day",
+    "funder": {
+     "type": "fund",
+     "id": "8bace05e-ea4c-4196-b57e-b75996966fbf",
+     "name": "Sunlight Fund",
+     "apiPath": null
+    },
+    "recipient": {
+     "type": "project",
+     "id": "1f4b5b98-e9e6-4e06-9f41-776d9f9c3faa",
+     "name": "How Far Do Instilled Values Generalise? Scaling Laws for SDF",
+     "apiPath": "/api/v1/projects/1f4b5b98-e9e6-4e06-9f41-776d9f9c3faa"
+    },
+    "source": "manifund",
+    "reporterKind": null,
+    "provenanceLabel": null,
+    "sourceUrl": "https://manifund.org/projects/how-far-do-instilled-values-generalise-scaling-laws-for-sdf",
+    "audience": "public",
+    "privacyLevel": "public",
+    "webUrl": "https://app.grantmaking.ai/grants/ca6d2b86-46f7-4004-8e74-013ee29f662b",
+    "apiPath": "/api/v1/grants/ca6d2b86-46f7-4004-8e74-013ee29f662b",
+    "createdAt": "2026-11-19T01:52:37.704Z",
+    "updatedAt": "2026-11-19T01:52:37.704Z"
+   }
+  ],
+  "meta": {
+   "total": 1,
+   "limit": 100,
+   "offset": 0,
+   "totals": {
+    "amount": "10000",
+    "currency": "USD",
+    "hiddenAmountCount": 0
+   }
+  }
+ }
+}

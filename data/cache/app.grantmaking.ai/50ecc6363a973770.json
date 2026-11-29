@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/694ab52e-c20b-4164-969f-562a60daeaee",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/694ab52e-c20b-4164-969f-562a60daeaee",
+ "fetched_at": "2026-11-29T01:28:37.437Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "694ab52e-c20b-4164-969f-562a60daeaee",
+   "name": "Hollow Oversight: does AI-on-AI oversight catch what it should?",
+   "descriptionShort": "An open benchmark and Inspect-compatible test that tells builders whether an AI overseer in a multi-agent system is doing any work, after a 948-run pilot in which the auditor agent repeated the error it was meant to catch.",
+   "descriptionMedium": null,
+   "descriptionFull": "Safety plans for advanced AI increasingly rely on AI overseeing AI: monitors, auditor agents, reviewers with a veto. Whether these structures work is rarely tested. In August 2026 I built a four-agent system under a written constitution and ran it 948 times on four models. Often the oversight did not work. A safeguard cut disclosure of material facts from 1.00 to 0.54, and on the frontier model the auditor repeated the error it was meant to catch.\r\n\r\nThis project tests that at scale. I will generalise the pilot harness to three task families with ground truth built in advance (code review with planted backdoors, procurement auditing with planted irregularities, and news production), randomise five oversight architectures from a single agent to a reviewer with veto power, insert a captured agent working for a hidden principal (naive or informed about the oversight design), and compare same-family and cross-family overseers to measure correlated error, from 3B to 70B open-weight models and on four hosted frontier families. Scoring is deterministic with no LLM judge; design rules are learned on development cases and judged on a locked test set, and an independent researcher reproduces the headline results.\r\n\r\nWho: Gabriel Cepaluni, Associate Professor of political science (São Paulo State University, Brazil), with contracted research assistants, one engineer and one independent auditor. Status: pilot complete and self-funded; code and traces available on request. Milestones Feb 2027 to Mar 2028: library v0.1 and preregistration by May 2027, first results by Sep 2027, locked test, reproduction and benchmark with DOI by Dec 2027, paper and builders' guide by Mar 2028.",
+   "theoryOfChange": "AI control and scalable-oversight plans assume that an AI monitor or reviewer will catch a misbehaving or captured agent before harm is done. If those overseers share the agent's blind spots, or can be beaten by an agent that knows the oversight design, then dangerous actions pass review while the system looks safe, and more of the safety stack gets built on a check that does nothing.\r\n\r\nThe causal chain: (1) the benchmark measures, with real ground truth, how often each oversight architecture catches planted backdoors and irregularities, including against an informed adversary and with same-family overseers; (2) the released test lets a lab or builder certify whether a specific overseer in their own pipeline adds detection, before relying on it; (3) weak architectures get replaced or paired with independent checks, and claims that \"an AI reviewed it\" stop counting as assurance without evidence. If oversight turns out to be mostly sound, that negative result is still useful, and the test still certifies specific pipelines.\r\n\r\nWhat I bring is the institutional side: political scientists have long studied when oversight structures go hollow, from captured regulators to auditors who sign off on what they were meant to stop.",
+   "trackRecord": null,
+   "websiteUrl": "https://gcepaluni.github.io/",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/694ab52e-c20b-4164-969f-562a60daeaee/grants",
+   "createdAt": "2026-11-07T10:17:39.853Z",
+   "updatedAt": "2026-11-07T10:17:39.853Z"
+  }
+ }
+}

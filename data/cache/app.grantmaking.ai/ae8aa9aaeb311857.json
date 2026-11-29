@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/474fbc29-3104-48bc-b3c5-cc5dc8b840aa",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/474fbc29-3104-48bc-b3c5-cc5dc8b840aa",
+ "fetched_at": "2026-11-29T01:32:52.559Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "474fbc29-3104-48bc-b3c5-cc5dc8b840aa",
+   "name": "Closing the Unowned Trust Boundary: KV-Cache Integrity Verification",
+   "descriptionShort": "Develops a runtime attestation check that recomputes and verifies cached value vectors in LLM serving frameworks to detect stealthy safety-disabling cache tampering.",
+   "descriptionMedium": null,
+   "descriptionFull": "LLM serving frameworks cache value vectors that carry the model's learned refusal behavior, yet none verify their integrity — a runtime trust boundary no layer of the stack owns. Prior work (SCALPEL) exploited this to disable safety while keeping every deployed integrity signal (weight hashes, hooks, I/O screening, behavioral checks) invariant. We reframe this from a \"systems exploit\" to a compliance-attestation gap, and close it: a sampled runtime check that recomputes value vectors from the model's own weights and compares them to the cache. The attacker's defining stealth — a bit-identical forward pass — is exactly what makes the recomputation a reliable ground truth. It achieves AUC 0.9996, FPR=0 (robust to shift and batching), sequence-level detection at 1% sampling, and +5.9% cost (sub-1% fused). Evasion forfeits the attack: success collapses 65%→5%.\n\n- **Hackathon paper:** [Closing the Unowned Trust Boundary: Runtime KV-Cache Integrity Verification against Safety-Bypass Tampering](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/3431ec50fe6c19b4-acfc3e98-c8ac-4fef-9a1c-78515398df6e-hackathon_report_final.pdf)",
+   "theoryOfChange": "Alignment is trained into weights but enforced at inference time by a serving stack no single party owns: cloud provider, framework, operator and model developer trust each other by default. Cache-level attacks (SCALPEL-style manipulation, serving-state substitution) bypass safety training without touching a weight.\n\nExisting confidential-computing attestation — NVIDIA CC, Intel TDX, stacks like Continuum — proves the environment at admission: firmware, boot chain, image. It is a one-time handshake; nothing binds the runtime state of the cache during inference back to that proof. This project fills that gap at a different granularity: continuous verification of cache integrity, with the verifier run by the model developer or a third-party auditor outside the serving host, and the host treated as the adversary. If it works, an auditor can check that the model actually served is the one that was aligned. If it fails, the failure mode will be published as precisely as the N8 forgery was.",
+   "trackRecord": "Global South AIS Hackathon (Apart Research), 2026",
+   "websiteUrl": "https://apartresearch.com/project/closing-the-unowned-trust-boundary-runtime-kvcache-integrity-verification-against-safetybypass-tampering-v27c",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/474fbc29-3104-48bc-b3c5-cc5dc8b840aa/grants",
+   "createdAt": "2026-10-08T01:04:26.993Z",
+   "updatedAt": "2026-10-08T01:04:26.993Z"
+  }
+ }
+}

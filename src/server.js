@@ -1,0 +1,216 @@
+// ThesisMap server: one Node process, no build step. Serves the UI from public/ and a JSON API.
+// Run: npm start  (PORT defaults to 3000)
+import { createServer } from 'node:http';
+import { readFileSync, statSync, existsSync } from 'node:fs';
+import { join, extname, normalize } from 'node:path';
+import { ROOT } from './cache.js';
+import { loadLibrary } from './library.js';
+import { classifyOpportunity } from './classify.js';
+import { rank } from './ranking.js';
+import { rankingConfig } from './config.js';
+import { newSession, advance, sessionTemplates, matchTemplates } from './elicitation.js';
+import { buildMap, compareFirstRead, findGaps } from './results.js';
+import { saveSession, loadSession, listSessions, privateApps, privateTalent } from './store.js';
+import { uploadApplications, uploadTalent, privateOpportunities, toOpportunity } from './private.js';
+import { reliabilityAdapter, statusesFor, request as requestReliability, configured as reliabilityConfigured, subjectsFor } from './reliability.js';
+import { llmStatus } from './llm.js';
+import { runPersona, personaInput, PERSONA } from './persona.js';
+
+const PORT = Number(process.env.PORT || 3000);
+const PUB = join(ROOT, 'public');
+const OPP_FILE = join(ROOT, 'data', 'opportunities.json');
+const PLANS = JSON.parse(readFileSync(join(ROOT, 'data', 'library', 'gap-plans.json'), 'utf8'));
+
+let oppCache = { mtime: 0, data: null };
+function publicOpportunities() {
+  if (!existsSync(OPP_FILE)) return { generated_at: null, opportunities: [], sources: {} };
+  const m = statSync(OPP_FILE).mtimeMs;
+  if (m !== oppCache.mtime) {
+    const d = JSON.parse(readFileSync(OPP_FILE, 'utf8'));
+    for (const o of d.opportunities) o._ivs = classifyOpportunity(o);
+    oppCache = { mtime: m, data: d };
+  }
+  return oppCache.data;
+}
+function allOpportunities() {
+  const priv = privateOpportunities().map((o) => ({ ...o, _ivs: classifyOpportunity(o) }));
+  return [...publicOpportunities().opportunities, ...priv];
+}
+
+function funderFor(s) {
+  const tmpl = sessionTemplates(s);
+  return { ...s.funder, _templateById: Object.fromEntries(tmpl.map((t) => [t.id, t])) };
+}
+
+function slim(r) {
+  const o = r.opportunity;
+  return {
+    id: r.id, fallback: !!r.fallback, excluded: r.excluded,
+    opportunity: { id: o.id, title: o.title, what: o.what, who: o.who, amount: o.amount, source: o.source, source_label: o.source_label, source_url: o.source_url, also_listed: o.also_listed || [], fetched_at: o.fetched_at, closes_at: o.closes_at || null, claims: o.claims, signals: o.signals, platform_tags: o.platform_tags, private: !!o.private, cited: o.cited },
+    gate: r.gate, fit: r.fit,
+    interventions: Object.fromEntries(Object.entries(r.interventions).sort((a, b) => b[1].score - a[1].score).slice(0, 4)),
+    reliability: statusesFor(o),
+  };
+}
+
+function results(s) {
+  const opps = allOpportunities();
+  const ranked = rank(opps, funderFor(s), reliabilityAdapter);
+  const map = buildMap(s, ranked);
+  const comparison = compareFirstRead(s, ranked);
+  const gaps = findGaps(s, ranked, opps, PLANS);
+  // Background reliability checks for what is shown (never blocks).
+  if (reliabilityConfigured()) for (const r of ranked.shortlist) for (const sub of subjectsFor(r.opportunity)) requestReliability(sub);
+  const shownIds = ranked.shortlist.map((r) => r.id);
+  if (JSON.stringify(s.shown.at(-1)?.ids) !== JSON.stringify(shownIds)) {
+    s.shown.push({ at: new Date().toISOString(), ids: shownIds, items: ranked.shortlist.map((r, i) => ({ id: r.id, title: r.opportunity.title, rank: i + 1, gate_passed: r.gate.passed, fit: r.fit.score, fallback: !!r.fallback })), fallback_used: ranked.fallback_used, config: { gate: ranked.config_snapshot.gate, fit: ranked.config_snapshot.fit } });
+    s.events.push({ at: new Date().toISOString(), type: 'results_shown', n: shownIds.length });
+    saveSession(s);
+  }
+  return {
+    counts: ranked.counts, fallback_used: ranked.fallback_used,
+    shortlist: ranked.shortlist.map(slim),
+    gate_failed_close: ranked.gate_failed_close.map(slim),
+    map, comparison, gaps,
+    templates: sessionTemplates(s),
+    data_as_of: publicOpportunities().generated_at,
+  };
+}
+
+// ---------- HTTP plumbing ----------
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.csv': 'text/csv' };
+function send(res, code, body, type = 'application/json') {
+  res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' });
+  res.end(type === 'application/json' ? JSON.stringify(body) : body);
+}
+async function body(req) {
+  let data = '';
+  for await (const chunk of req) { data += chunk; if (data.length > 5e6) throw new Error('body too large'); }
+  return data ? JSON.parse(data) : {};
+}
+function csvEscape(v) { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
+
+function logRows(sessions) {
+  const rows = [];
+  for (const s of sessions) {
+    const base = { session: s.id, started: s.created_at, persona: s.persona || '', templates: s.funder.templates.map((t) => `${t.id}:${t.status}`).join(' '), typical_grant: s.funder.money.typical_grant?.best || '', first_read: s.first_read?.text || '' };
+    if (!s.decisions.length) rows.push({ ...base, decision_at: '', option: '', decision: '', amount: '', note: '', tool_rank: '', gate_passed: '' });
+    for (const d of s.decisions) rows.push({ ...base, decision_at: d.at, option: d.title, decision: d.decision, amount: d.amount || '', note: d.note || '', tool_rank: d.tool_rank ?? '', gate_passed: d.gate_passed ?? '' });
+  }
+  return rows;
+}
+
+const routes = [];
+const route = (method, pattern, fn) => routes.push({ method, re: new RegExp(`^${pattern.replace(/:(\w+)/g, '(?<$1>[^/]+)')}$`), fn });
+
+route('GET', '/api/status', () => {
+  const lib = loadLibrary();
+  const po = publicOpportunities();
+  return {
+    llm: llmStatus(),
+    reliability: { configured: reliabilityConfigured(), note: reliabilityConfigured() ? 'Checks run in the background; results cached 14 days.' : 'Not connected. Set RELIABILITY_API_URL and RELIABILITY_API_KEY to enable.' },
+    library: { templates: lib.templates.length, interventions: lib.interventions.length },
+    data: { generated_at: po.generated_at, sources: po.sources, count: po.opportunities.length },
+    private: { applications: privateApps.list().length, talent: privateTalent.list().length },
+  };
+});
+route('GET', '/api/library', () => loadLibrary());
+route('GET', '/api/config', () => rankingConfig());
+route('POST', '/api/sessions', async (req) => { const b = await body(req); return saveSession(newSession({ persona: b.persona || null })); });
+route('GET', '/api/sessions', () => listSessions().map((s) => ({ id: s.id, created_at: s.created_at, stage: s.stage, persona: s.persona, decisions: s.decisions.length })).sort((a, b) => b.created_at.localeCompare(a.created_at)));
+route('GET', '/api/sessions/:id', (req, p) => loadSession(p.id) || { error: 'not found', _code: 404 });
+route('POST', '/api/sessions/:id/reply', async (req, p) => {
+  const s = loadSession(p.id);
+  if (!s) return { error: 'not found', _code: 404 };
+  const b = await body(req);
+  await advance(s, b);
+  return saveSession(s);
+});
+route('GET', '/api/sessions/:id/results', (req, p) => {
+  const s = loadSession(p.id);
+  if (!s) return { error: 'not found', _code: 404 };
+  if (!s.first_read) return { error: 'Record your first read before seeing recommendations.', _code: 409 };
+  return results(s);
+});
+route('POST', '/api/sessions/:id/decision', async (req, p) => {
+  const s = loadSession(p.id);
+  if (!s) return { error: 'not found', _code: 404 };
+  const b = await body(req);
+  const shown = s.shown.at(-1)?.items || [];
+  const item = shown.find((x) => x.id === b.opportunity_id);
+  const opp = allOpportunities().find((o) => o.id === b.opportunity_id);
+  s.decisions.push({ at: new Date().toISOString(), opportunity_id: b.opportunity_id, title: opp?.title || b.opportunity_id, decision: b.decision, amount: b.amount || null, note: b.note || '', tool_rank: item?.rank ?? null, gate_passed: item?.gate_passed ?? null, fallback: item?.fallback ?? null, in_shortlist: !!item });
+  s.events.push({ at: new Date().toISOString(), type: 'decision', decision: b.decision, opportunity_id: b.opportunity_id });
+  return saveSession(s);
+});
+route('GET', '/api/sessions/:id/export', (req, p) => {
+  const s = loadSession(p.id);
+  if (!s) return { error: 'not found', _code: 404 };
+  return { exported_at: new Date().toISOString(), format: 'thesismap-decision-log/v1', session: s };
+});
+route('GET', '/api/log/export', (req, p, url) => {
+  const sessions = listSessions();
+  if (url.searchParams.get('format') === 'csv') {
+    const rows = logRows(sessions);
+    const keys = Object.keys(rows[0] || { session: '' });
+    return { _raw: [keys.join(','), ...rows.map((r) => keys.map((k) => csvEscape(r[k])).join(','))].join('\n'), _type: 'text/csv' };
+  }
+  return { exported_at: new Date().toISOString(), format: 'thesismap-decision-log/v1', sessions };
+});
+route('POST', '/api/private/applications', async (req) => uploadApplications(await body(req)));
+route('DELETE', '/api/private/applications', () => { privateApps.save([]); return { count: 0 }; });
+route('POST', '/api/private/talent', async (req) => uploadTalent(await body(req)));
+route('DELETE', '/api/private/talent', () => { privateTalent.save([]); return { count: 0 }; });
+route('GET', '/api/reliability/:id', (req, p) => {
+  const o = allOpportunities().find((x) => x.id === decodeURIComponent(p.id));
+  return o ? { configured: reliabilityConfigured(), subjects: statusesFor(o) } : { error: 'not found', _code: 404 };
+});
+route('POST', '/api/persona', async () => { const s = await runPersona(); return saveSession(s); });
+route('GET', '/api/persona', () => ({ id: PERSONA.id, name: PERSONA.name, description: PERSONA.description }));
+// Next scripted answer for the demo persona; the UI then sends it through the normal reply endpoint.
+route('GET', '/api/sessions/:id/persona-next', (req, p) => {
+  const s = loadSession(p.id);
+  if (!s) return { error: 'not found', _code: 404 };
+  const cruxIndex = s.turns.filter((t) => t.role === 'funder' && t.stage === 'crux').length;
+  return personaInput(s, cruxIndex) || { done: true };
+});
+
+// ---------- integration points for other grantmaking software (stateless) ----------
+route('GET', '/api/v1/templates', () => { const l = loadLibrary(); return { templates: l.templates, interventions: l.interventions }; });
+route('POST', '/api/v1/match', async (req) => {
+  const b = await body(req);
+  const statements = (b.statements || []).map((t, i) => ({ id: `q${i + 1}`, text: String(t) }));
+  return { matches: await matchTemplates(statements) };
+});
+route('POST', '/api/v1/rank', async (req) => {
+  // Body: { funder: { templates:[{id,status,steps}], money:{typical_grant:{best}}, constraints:{} }, opportunities?: [records], include_public?: true }
+  const b = await body(req);
+  const extra = (b.opportunities || []).map((r, i) => { const o = r.id && r.amount ? r : toOpportunity(r, i); return { ...o, _ivs: classifyOpportunity(o) }; });
+  const pool = [...(b.include_public === false ? [] : publicOpportunities().opportunities), ...extra];
+  const ranked = rank(pool, b.funder || {}, reliabilityAdapter);
+  return { counts: ranked.counts, fallback_used: ranked.fallback_used, shortlist: ranked.shortlist.map(slim) };
+});
+
+createServer(async (req, res) => {
+  const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  try {
+    if (url.pathname.startsWith('/api/')) {
+      for (const r of routes) {
+        const m = req.method === r.method && url.pathname.match(r.re);
+        if (!m) continue;
+        const out = await r.fn(req, m.groups || {}, url);
+        if (out?._raw) return send(res, 200, out._raw, out._type);
+        return send(res, out?._code || 200, out);
+      }
+      return send(res, 404, { error: 'no such endpoint' });
+    }
+    let path = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, '');
+    if (path === '/' || !extname(path)) path = '/index.html';
+    const file = join(PUB, path);
+    if (!file.startsWith(PUB) || !existsSync(file)) return send(res, 404, 'Not found', 'text/plain');
+    send(res, 200, readFileSync(file), MIME[extname(file)] || 'application/octet-stream');
+  } catch (e) {
+    console.error(e);
+    send(res, 500, { error: e.message });
+  }
+}).listen(PORT, () => console.log(`ThesisMap on http://localhost:${PORT}  (LLM: ${llmStatus().enabled ? 'on' : 'off'}; reliability API: ${reliabilityConfigured() ? 'on' : 'stub'})`));

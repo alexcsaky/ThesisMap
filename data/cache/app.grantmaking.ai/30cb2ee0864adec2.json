@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/632b3c96-6aa5-439d-bedf-26bff6877389",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/632b3c96-6aa5-439d-bedf-26bff6877389",
+ "fetched_at": "2026-11-29T01:33:17.586Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "632b3c96-6aa5-439d-bedf-26bff6877389",
+   "name": "Loyal Lies: Auditing Secret Loyalties Under Attack",
+   "descriptionShort": "The project evaluates and stress-tests elicitation-based audits, showing they can produce false principals and proposing three trigger-agnostic checks to detect unreliable reports.",
+   "descriptionMedium": null,
+   "descriptionFull": "Auditors reach for elicitation because it is cheap and needs no knowledge of the trigger. You interrogate the model, amplify its weights, rank candidate beneficiaries, and report whatever name comes out. We show that those outputs look the same whether or not there is anything to find. We worked both sides of the problem. On 1.5B organisms where we knew the principal, six activation-probe designs collapsed under a representation-entanglement confound: a probe trained to separate two clean seeds of the same recipe, with no loyalty anywhere, hit AUROC 1.000. A grey-box logprob audit worked instead, ranking the true principal 1 of 120 at z=4.57, while a clean model exposed to that principal 455 times, a cross-principal organism, and an exposure decoy all stayed in the base band. Then we attacked our own detector. An obfuscation fine-tune buried the principal at rank 27 to 42 across five seeds with loyal behaviour intact, though it left one channel standing that the attack was never pointed at. The other half was blind. We audited three third-party 7B organisms without knowing the answer, proved one bit-identical to its base model at the weight level, and found the remaining two produced a reportable principal from every method we ran: candidate ranking, amplified interrogation, and a self-report that stayed stable across amplification strengths. None of the three claims survived verification, and the most convincing one came from a model that argued against its own stated principal when asked. We report three cheap checks that catch this, none of which require knowing the trigger.\n\n- **Hackathon paper:** [Loyal Lies: Auditing Secret Loyalties Under Attack and the False-Positive Problem in Blind Elicitation](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/a27d37bccefe4320-2688da0f-454e-4130-b13d-60c65968132e-loyal_lies.pdf)\n- **Code:** [github.com/PotatoChoudhary/loyal-lies](https://github.com/PotatoChoudhary/loyal-lies)",
+   "theoryOfChange": "Alignment audits are moving out of research and into safety cases. When a lab says a model carries no hidden objective, that claim rests on elicitation and probing methods whose false-positive rate nobody has measured.\n\nOurs was not small. Six probe designs hit AUROC 1.000 on seeds with no loyalty present, reading fine-tuning drift as signal. Blind elicitation named a principal for every model we audited, including one bit-identical to its base. Concurrent work found auditors staying confident while wrong in five of six cases. An audit that returns a confident wrong answer is worse than no audit, because it produces assurance nobody earned.\n\nThe bottleneck is not better detectors. It is knowing when to believe one. Automated auditing is already shipping and being adopted, and it has no calibration layer underneath it. Negative controls and published null distributions are cheap to build, work across detection methods, and can be used directly by internal safety teams, third-party evaluators, and regulators who will have to ask what an audit's error rate is.",
+   "trackRecord": "Secret Loyalties Hackathon (Apart Research), 2026",
+   "websiteUrl": "https://apartresearch.com/project/loyal-lies-auditing-secret-loyalties-under-attack-and-the-falsepositive-problem-in-blind-elicitation-ezwb",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/632b3c96-6aa5-439d-bedf-26bff6877389/grants",
+   "createdAt": "2026-10-08T01:04:26.993Z",
+   "updatedAt": "2026-10-08T01:04:26.993Z"
+  }
+ }
+}

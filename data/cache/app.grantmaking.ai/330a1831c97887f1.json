@@ -1,0 +1,86 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/999c6337-8e38-45f6-abc9-3a8e00d1c96c/grants?limit=100",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/999c6337-8e38-45f6-abc9-3a8e00d1c96c/grants?limit=100",
+ "fetched_at": "2026-11-29T01:35:10.144Z",
+ "status": 200,
+ "data": {
+  "data": [
+   {
+    "id": "2d28d9bf-a33f-4b8e-9c7a-9a3b78f1e062",
+    "name": "2026 Jaan Tallinn",
+    "purpose": "Creating films and videos informing wide audiences about risks from transformative AI.",
+    "truncated": false,
+    "amount": "10000",
+    "amountHidden": false,
+    "currency": "USD",
+    "dateAwarded": "2026-06-25",
+    "dateAwardedPrecision": "day",
+    "funder": {
+     "type": "unlinked",
+     "id": null,
+     "name": "Jaan Tallinn",
+     "apiPath": null
+    },
+    "recipient": {
+     "type": "project",
+     "id": "999c6337-8e38-45f6-abc9-3a8e00d1c96c",
+     "name": "Alien Cub Productions",
+     "apiPath": "/api/v1/projects/999c6337-8e38-45f6-abc9-3a8e00d1c96c"
+    },
+    "source": "reported",
+    "reporterKind": null,
+    "provenanceLabel": null,
+    "sourceUrl": null,
+    "audience": "public",
+    "privacyLevel": "public",
+    "webUrl": "https://app.grantmaking.ai/grants/2d28d9bf-a33f-4b8e-9c7a-9a3b78f1e062",
+    "apiPath": "/api/v1/grants/2d28d9bf-a33f-4b8e-9c7a-9a3b78f1e062",
+    "createdAt": "2026-07-11T00:57:01.034Z",
+    "updatedAt": "2026-07-11T00:57:01.034Z"
+   },
+   {
+    "id": "f1f6292d-02c8-4e58-b6ee-21485fcb25ed",
+    "name": "2025 SFF Speculation Grant",
+    "purpose": "Creating films and videos informing wide audiences about risks from transformative AI.",
+    "truncated": false,
+    "amount": "10000",
+    "amountHidden": false,
+    "currency": "USD",
+    "dateAwarded": "2025-05-19",
+    "dateAwardedPrecision": "day",
+    "funder": {
+     "type": "unlinked",
+     "id": null,
+     "name": "Survival and Flourishing Fund",
+     "apiPath": null
+    },
+    "recipient": {
+     "type": "project",
+     "id": "999c6337-8e38-45f6-abc9-3a8e00d1c96c",
+     "name": "Alien Cub Productions",
+     "apiPath": "/api/v1/projects/999c6337-8e38-45f6-abc9-3a8e00d1c96c"
+    },
+    "source": "reported",
+    "reporterKind": null,
+    "provenanceLabel": null,
+    "sourceUrl": null,
+    "audience": "public",
+    "privacyLevel": "public",
+    "webUrl": "https://app.grantmaking.ai/grants/f1f6292d-02c8-4e58-b6ee-21485fcb25ed",
+    "apiPath": "/api/v1/grants/f1f6292d-02c8-4e58-b6ee-21485fcb25ed",
+    "createdAt": "2026-07-11T00:57:01.034Z",
+    "updatedAt": "2026-07-11T00:57:01.034Z"
+   }
+  ],
+  "meta": {
+   "total": 2,
+   "limit": 100,
+   "offset": 0,
+   "totals": {
+    "amount": "20000",
+    "currency": "USD",
+    "hiddenAmountCount": 0
+   }
+  }
+ }
+}

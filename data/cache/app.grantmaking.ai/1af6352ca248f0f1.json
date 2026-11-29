@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/1d3b8089-2cae-484b-896a-ea72b60651f1",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/1d3b8089-2cae-484b-896a-ea72b60651f1",
+ "fetched_at": "2026-11-29T01:31:52.532Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "1d3b8089-2cae-484b-896a-ea72b60651f1",
+   "name": "AfriVish-Bench",
+   "descriptionShort": "The project studies automated AI voice-phishing attacks against Sub-Saharan African mobile-money users, focusing on accent-based trust exploitation and SMS, call, and WhatsApp credential theft.",
+   "descriptionMedium": null,
+   "descriptionFull": "The project addresses a critical gap in cybersecurity: the rapid escalation of fully automated AI voice phishing (vishing) attacks targeting mobile users in Sub-Saharan Africa. Existing anti-spoofing benchmarks evaluate synthetic voice detection in a vacuum, entirely missing the real-world context of how these multi-channel attacks operate against African financial systems like EcoCash, MTN MoMo, and M-Pesa.\n\nThe New Attack Vector: Real-Time AI Agents Historically, vishing required trained human callers, making it expensive and hard to scale. The new attack vector changes this completely:\n\nFully Automated & Scalable: Cybercriminals can now buy end-to-end platforms (like ATHR) that use generative AI voice agents to conduct live, autonomous social engineering calls. A single operator can target hundreds of people simultaneously without ever speaking.\n\nReal-Time Adaptation: Unlike old, pre-recorded robocalls that failed if you asked an unexpected question, these AI agents synthesize responses in real-time with very low latency. They adapt seamlessly, making the call feel like a completely normal conversation.\n\nThe \"Accent Trust\" Exploit in Africa The project highlights a specific social engineering tactic that is uniquely effective in African markets:\n\nImplicit Corporate Legitimacy: In many African countries, a clean American or British English accent carries a strong association with institutional authority and corporate legitimacy.\n\nBypassing Natural Skepticism: While a mobile user might be highly suspicious of a local accent asking for sensitive account details, an AI-synthesized foreign accent bypasses these natural defenses. The victim is much more likely to trust the caller.\n\nLow AI Literacy: General populations in the region have limited exposure to the realities of modern AI voice cloning, meaning they are less equipped to recognize synthetic audio.\n\nHow the Attack Operates The project outlines a specific multi-channel attack flow designed to drain mobile wallets:\n\nThe Lure: The victim receives a spoofed email or SMS (e.g., \"Your account has been locked\") containing a callback number.\n\nThe AI Agent Call: When the victim calls the number, an AI agent takes over. Using a trusted foreign accent and a sophisticated script, the AI explains a fake security issue or account update.\n\nThe WhatsApp Handoff: Because WhatsApp is the primary communication channel in the region, the AI will often redirect the victim to add a specific WhatsApp number to continue \"secure support.\"\n\nCredential Theft: The AI manipulates the victim into handing over a One-Time Password (OTP) or PIN. The automated system then instantly uses these credentials to drain the victim's mobile money account.\n\n- **Hackathon paper:** [AfriVish-Bench](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/d8ffe7be06139aa9-b79bfbd8-fd84-46a8-a075-c67943311725-AfriVish_Bench.pdf)",
+   "theoryOfChange": "Sub-Saharan Africa’s reliance on mobile money, such as EcoCash, tied to WhatsApp communications creates a critically underprotected attack surface. Because foreign accents carry implicit corporate legitimacy in the region, automated AI voice agents easily bypass natural user skepticism to harvest OTPs. Currently, no anti-spoofing benchmark addresses this intersection of AI-synthesized agents and multi-channel African mobile fraud.  \nBy developing AfriVish-Bench, we provide the first empirical measurement of defense capabilities against industrial-scale vishing in low-resource environments. Our work directly tests the coverage gap of current watermark systems like SynthID. Deploying our proposed meta-learner ensemble as a live API will allow local financial institutions to actively detect acoustic liveness and social engineering intent. This neutralizes the \"accent trust\" exploit and protects vulnerable populations from scalable mobile wallet theft.",
+   "trackRecord": "Global South AIS Hackathon (Apart Research), 2026",
+   "websiteUrl": "https://apartresearch.com/project/afrivishbench-i54o",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/1d3b8089-2cae-484b-896a-ea72b60651f1/grants",
+   "createdAt": "2026-10-08T01:04:26.993Z",
+   "updatedAt": "2026-10-08T01:04:26.993Z"
+  }
+ }
+}

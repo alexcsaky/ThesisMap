@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/b1d33833-ce48-468f-9e91-d092c3bf5ffc",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/b1d33833-ce48-468f-9e91-d092c3bf5ffc",
+ "fetched_at": "2026-11-29T01:32:12.536Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "b1d33833-ce48-468f-9e91-d092c3bf5ffc",
+   "name": "Readable but Not Causal: Self-Attributed Welfare Representations",
+   "descriptionShort": "Introduces OWL, a benchmark and intervention-based methodology for testing whether AI representations attribute functional valence to the active assistant or represented others.",
+   "descriptionMedium": null,
+   "descriptionFull": "Welfare-like internal representations are increasingly studied as candidate evidence about AI systems. Their entity attribution—whether a valence state belongs to the active assistant or to a merely represented other—is unresolved. We introduce OWL, a factorial SELF × OTHER × surface-affect benchmark with held-out scenario families and rendering controls. Using linear probes, factorial representation decomposition, and natural counterfactual activation interchange in a learned attribution subspace, we evaluate predictive and causal attribution of functional valence. Linear probes decode the active assistant's functional outcome with test AUROC 0.859 versus 0.601 for a represented other and survive every rendering control (0.848–0.999), yet causal interchange in the learned S subspace recovers only 0.18 of the natural counterfactual effect on self-directed choice (full-vector patch 0.42, random ≈ 0). Readability without causal efficacy implies that internal valence probes require intervention-based validation.\n\n- **Hackathon paper:** [Readable but Not Causal: Limits of Self-Attributed Welfare Representations in Language Models](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/a2fe1c5cd5faf53d-31ef8742-f33e-4e35-9e37-4f0bde7f5509-submission.pdf)\n- **Code:** [github.com/Vishwa-docs/owl-benchmark](https://github.com/Vishwa-docs/owl-benchmark)",
+   "theoryOfChange": "AI-welfare measurement is upstream of every downstream decision: funding, monitoring, and intervention all depend on correctly attributing internal states. Today's content-only valence detectors conflate a represented other's distress with the assistant's own, risking both over-attribution (spurious welfare claims and protections) and under-attribution (missed harms). OWL shows these can be separated predictively but not yet causally—stopping researchers from building interventions on decoded-but-not-causal signals.\n\nIf we locate the causal owner-binding mechanism and validate the ownership-conditioned monitor, the field gains a construct-valid measure of whose state a model represents, with stated identification assumptions and failure modes. Internal-state evidence becomes usable—or clearly not—for welfare claims, which is what funders, labs, and policymakers need before treating such signals as evidence. The open benchmark also reduces risk by making owner/content attribution testable and reproducible across the ecosystem.",
+   "trackRecord": "Digital Minds Research Sprint (Apart Research), 2026 — 🏆 1st Place Winner",
+   "websiteUrl": "https://apartresearch.com/project/readable-but-not-causal-limits-of-selfattributed-welfare-representations-in-language-models-ehin",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/b1d33833-ce48-468f-9e91-d092c3bf5ffc/grants",
+   "createdAt": "2026-10-08T01:04:26.993Z",
+   "updatedAt": "2026-10-08T01:04:26.993Z"
+  }
+ }
+}

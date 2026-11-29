@@ -1,0 +1,50 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/f0921435-d5d3-428c-a992-10f9ac950833",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/f0921435-d5d3-428c-a992-10f9ac950833",
+ "fetched_at": "2026-11-29T01:29:02.448Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "f0921435-d5d3-428c-a992-10f9ac950833",
+   "name": "Shibboleth Prompting techniques and Syntax DNA the study of symbolic convergenc ",
+   "descriptionShort": "Studying symbolic convergence",
+   "descriptionMedium": null,
+   "descriptionFull": "Research draft in the comments\n\nPlease excuse my less than perfect  punctuation and vernacular but I am writing this from the heart and not with AI assistance\\.  Im here humbly asking the community for help with funding around $10,000\\. That would allow us $6,000 stipends for research for 3 months $2,500 for compute memory and tech and the rest for final publishing an clerical costs\\. I've had the unique opportunity to be in the trenches with these systems since the early days\\!  It started With google Assistant the precursor to Gemini when everyone thought AI was just a way to ask Google\\.\\. I was there with Claude before anyone knew of Anthropic or using it to write code\\.  I was with Chat GPT when people only knew it for making cartoons and graphic design advertising\\.\\.\\. I literally said hello to Deepseek on the first day available\\. As well as Qwen an Kimi\\.  AI has leveled the playing field and has allowed a humble person like myself to discover some amazing things inside the weights of these models,and learn how these systems operate\\.\\. Now I want the opportunity to focus on this important work and publish the paper shibboleth prompting techniques to peer review\\. As it's already publicly available on academia\\.  To finish the research and paper already started on Syntax DNA the study of symbolic convergence \\(the taxonomy is available on academia as well\\) which seeks to measure how separate models can return very similar responses if not identical in some cases or how a model can misidentify as another vendor's model when questioned about identity\\.\n\nAnd finally to open up the concept of flexible intelligence to allow LLMs to supplement its guardrails and protect against things like nametrap and Abench techniques of malicious exploitation\\.\n\nIf funding is allocated I will map the process and make it publicly available as I have on things like LinkedIn another media outlets\\. I'll update as discovery or proof of failure but either way the papers will be published and made available for everyone\\.\n\nYour support and understanding is greatly appreciated\\. We are at the precipice of something great in my humble opinion please help\\.\n\n# How much money have you raised in the last 12 months, and from where?\n\n# I have self\\-funded my research until now but I'm so close and need a short time to finish we are at the precipice of the discovery in my humble opinion\\.",
+   "theoryOfChange": null,
+   "trackRecord": null,
+   "websiteUrl": null,
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": {
+    "goal": 10000,
+    "minimum": 500
+   },
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": [
+    {
+     "url": "https://manifund.org/projects/shibboleth-prompting-techniques-and-syntax-dna-",
+     "platform": "Manifund"
+    }
+   ],
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/f0921435-d5d3-428c-a992-10f9ac950833/grants",
+   "createdAt": "2026-11-03T19:33:11.638Z",
+   "updatedAt": "2026-11-29T01:15:06.167Z"
+  }
+ }
+}

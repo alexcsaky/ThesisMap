@@ -1,0 +1,53 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/632df339-a42b-48c9-b051-97ffd0ea6c16/grants?limit=100",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/632df339-a42b-48c9-b051-97ffd0ea6c16/grants?limit=100",
+ "fetched_at": "2026-11-29T01:27:59.929Z",
+ "status": 200,
+ "data": {
+  "data": [
+   {
+    "id": "4eb297e9-16a6-4910-953b-ede14a3e9f73",
+    "name": "Sunlight Fund → Model genealogy hackathon",
+    "purpose": null,
+    "truncated": false,
+    "amount": "10000",
+    "amountHidden": false,
+    "currency": "USD",
+    "dateAwarded": "2026-11-24",
+    "dateAwardedPrecision": "day",
+    "funder": {
+     "type": "fund",
+     "id": "8bace05e-ea4c-4196-b57e-b75996966fbf",
+     "name": "Sunlight Fund",
+     "apiPath": null
+    },
+    "recipient": {
+     "type": "project",
+     "id": "632df339-a42b-48c9-b051-97ffd0ea6c16",
+     "name": "Model genealogy hackathon",
+     "apiPath": "/api/v1/projects/632df339-a42b-48c9-b051-97ffd0ea6c16"
+    },
+    "source": "manifund",
+    "reporterKind": null,
+    "provenanceLabel": null,
+    "sourceUrl": "https://manifund.org/projects/constellation-model-genealogy-hackathon",
+    "audience": "public",
+    "privacyLevel": "public",
+    "webUrl": "https://app.grantmaking.ai/grants/4eb297e9-16a6-4910-953b-ede14a3e9f73",
+    "apiPath": "/api/v1/grants/4eb297e9-16a6-4910-953b-ede14a3e9f73",
+    "createdAt": "2026-11-24T19:30:46.450Z",
+    "updatedAt": "2026-11-24T19:30:46.450Z"
+   }
+  ],
+  "meta": {
+   "total": 1,
+   "limit": 100,
+   "offset": 0,
+   "totals": {
+    "amount": "10000",
+    "currency": "USD",
+    "hiddenAmountCount": 0
+   }
+  }
+ }
+}

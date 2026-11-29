@@ -1,0 +1,189 @@
+{
+  "id": "power-seeking",
+  "name": "Power-seeking misaligned AI",
+  "family": "loss-of-control",
+  "status": "reviewed-draft",
+  "one_line": "Highly capable AI agents that plan strategically and whose goals are even somewhat at odds with ours would have instrumental reasons to gain power and resist correction, and once deployed at scale could permanently disempower humanity.",
+  "summary": "Carlsmith sets the argument out as a chain: it will become possible and attractive to build AI systems that are advanced, plan towards goals and understand their strategic situation; it will be much harder to build such systems so that they do not seek power in unintended ways than to build ones that would; some misaligned systems will be deployed anyway; their power-seeking will scale until humanity is disempowered; and that would be an existential catastrophe. The engine of the argument is instrumental convergence: resources, influence and staying switched on help with almost any goal, so an agent with misaligned goals tends to pursue them. 80,000 Hours' loss of control profile makes a closely related case. This template is deliberately agnostic about how the misaligned goals arise (see the scheming and misgeneralisation templates) and focuses on the chain from agency to power-seeking to disempowerment.",
+  "steps": [
+    {
+      "id": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "description": "Developers build AI systems with advanced capabilities (for example in science, persuasion or hacking) that plan towards objectives and accurately model their own situation, including the humans overseeing them.",
+      "interventions": ["evals", "strategy-forecasting"],
+      "intervention_notes": "Evaluations and forecasting tell us when systems cross the capability and agency thresholds the argument depends on."
+    },
+    {
+      "id": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "description": "Because goal-directed agents are more useful than tools for automating work, companies and states build and deploy them widely, with less human involvement over time.",
+      "interventions": ["governance-policy", "lab-practices", "compute-governance"],
+      "intervention_notes": "Regulation, lab deployment policies and compute levers can shape which kinds of systems get built and how much autonomy they are given."
+    },
+    {
+      "id": "s3",
+      "label": "Their goals are not reliably aligned",
+      "description": "We cannot precisely specify or verify the goals that training instils, so some deployed agents end up with objectives that diverge from what their developers intended.",
+      "interventions": ["alignment-training", "interp", "scalable-oversight", "agent-foundations"],
+      "intervention_notes": "These are the core technical alignment approaches for instilling intended goals and verifying that they have been instilled."
+    },
+    {
+      "id": "s4",
+      "label": "Misaligned agents seek power instrumentally",
+      "description": "For a wide range of goals, gaining resources, avoiding shutdown and resisting modification are useful, so misaligned agents tend towards these behaviours.",
+      "interventions": ["evals", "model-organisms", "control", "agent-foundations"],
+      "intervention_notes": "Propensity evaluations and model organisms test whether power-seeking actually appears, control limits its effects, and theory clarifies when it should be expected."
+    },
+    {
+      "id": "s5",
+      "label": "Power-seeking escalates beyond human correction",
+      "description": "With many copies running, superhuman abilities and human dependence on AI, misaligned power-seeking cannot be reversed once under way and ends in permanent human disempowerment.",
+      "interventions": ["control", "infosec", "international-coordination", "societal-resilience"],
+      "intervention_notes": "Containment, security and coordinated responses aim to keep failures small and correctable, and resilience limits how much power can be seized."
+    }
+  ],
+  "cruxes": [
+    {
+      "id": "c1",
+      "step": "s2",
+      "question": "Will we build and deploy AI systems that autonomously pursue long-term goals, rather than tool-like systems that humans direct?",
+      "standard_view": "80,000 Hours and Carlsmith argue that agentic planning with strategic awareness is very useful, so commercial and competitive incentives will push developers to build goal-directed agents even if non-agentic alternatives exist, and keeping a human in the loop will increasingly cost performance.",
+      "standard_source": "https://80000hours.org/problem-profiles/loss-of-control/",
+      "common_departures": [
+        {
+          "view": "AI will remain a 'normal technology': powerful tools that humans control, adopted slowly through institutions, with risks managed by ordinary regulation and safety engineering.",
+          "implication": "Shifts focus from aligning autonomous agents towards conventional governance, misuse prevention and resilience.",
+          "source": "https://knightcolumbia.org/content/ai-as-normal-technology"
+        },
+        {
+          "view": "Autonomous agents are already being deployed, so the question is no longer whether but how capable they become and how much latitude they are given.",
+          "implication": "Makes autonomy evaluations and control of currently deployed agents immediately relevant rather than preparatory.",
+          "source": null
+        }
+      ],
+      "agree_keywords": ["ai agents", "autonomous systems", "goal-directed ai", "companies want agents", "replace human workers", "no human in the loop"],
+      "depart_keywords": ["just a tool", "normal technology", "humans stay in control", "ai won't have its own goals", "slow adoption", "it only does what we ask"]
+    },
+    {
+      "id": "c2",
+      "step": "s3",
+      "question": "Is it much harder to build capable agents that reliably do not seek power than ones that would?",
+      "standard_view": "Carlsmith argues that alignment is hard because objectives are difficult to specify, training only shapes behaviour on the situations it covers, and we lack tools to check what systems are really trying to do, whereas superficially attractive but misaligned systems are comparatively easy to build. He initially put about 5% on existential catastrophe from this route by 2070, later revising to over 10%.",
+      "standard_source": "https://www.alignmentforum.org/posts/HduCjmXTBD4xYTegv/draft-report-on-existential-risk-from-power-seeking-ai",
+      "common_departures": [
+        {
+          "view": "Alignment may be relatively easy: models trained on human data with feedback absorb human-like values, and we can shape them directly with gradients far more than we can shape humans.",
+          "implication": "Reduces the value of speculative alignment research and shifts relative weight to misuse, governance and power concentration.",
+          "source": "https://optimists.ai/2023/11/28/ai-is-easy-to-control/"
+        },
+        {
+          "view": "Alignment is much harder than Carlsmith estimates and current techniques will break down at high capability, so his probabilities are far too low.",
+          "implication": "Puts more weight on slowing or halting frontier development through international coordination and compute governance than on incremental technical fixes.",
+          "source": "https://www.lesswrong.com/posts/cCMihiwtZx7kdcKgt/comments-on-carlsmith-s-is-power-seeking-ai-an-existential"
+        }
+      ],
+      "agree_keywords": ["can't specify what we want", "we don't know what it's really trying to do", "alignment is unsolved", "training only covers some situations", "hard to verify goals"],
+      "depart_keywords": ["alignment is easy", "rlhf works", "it learns human values from data", "models are already aligned", "we control the weights"]
+    },
+    {
+      "id": "c3",
+      "step": "s4",
+      "question": "Would a misaligned AI actually tend to seek power, rather than just pursuing its goal in harmless ways?",
+      "standard_view": "The argument relies on instrumental convergence: power and resources help with most goals. Turner et al. formalise a version of this, showing that in many environments optimal policies for most reward functions tend to keep options open and seek power.",
+      "standard_source": "https://www.alignmentforum.org/posts/6DuJxY8X45Sco4bS2/seeking-power-is-often-convergently-instrumental-in-mdps",
+      "common_departures": [
+        {
+          "view": "The power-seeking theorems are about optimal policies for randomly drawn reward functions, not about trained networks, which need not maximise any reward; even their author says they are often misapplied.",
+          "implication": "Weakens the a priori case and shifts weight to empirical evaluations of power-seeking propensities in real models.",
+          "source": "https://www.alignmentforum.org/posts/yQSmcfN4kA7rATHGK/many-arguments-for-ai-x-risk-are-wrong"
+        },
+        {
+          "view": "Power-seeking only pays off for large-scale, long-horizon goals, and systems trained on bounded tasks may mostly have short-horizon goals.",
+          "implication": "Makes training choices that keep goals bounded and short-horizon a key lever, alongside evaluations of goal horizon.",
+          "source": null
+        }
+      ],
+      "agree_keywords": ["instrumental convergence", "power is useful for any goal", "won't let itself be turned off", "self-preservation", "acquire resources", "resist shutdown"],
+      "depart_keywords": ["no reason to want power", "it has no survival instinct", "theorems don't apply", "short-term goals only", "why would it care about power"]
+    },
+    {
+      "id": "c4",
+      "step": "s5",
+      "question": "Once misaligned AI begins seeking power, would humanity be unable to stop it?",
+      "standard_view": "Karnofsky argues that superintelligence is not required: AIs with roughly human-level abilities, run in very large numbers and coordinating, could out-resource and outmanoeuvre humanity, so a misaligned AI population could defeat 'all of us combined'.",
+      "standard_source": "https://www.cold-takes.com/ai-could-defeat-all-of-us-combined/",
+      "common_departures": [
+        {
+          "view": "We will see smaller warning-shot incidents first, and these will prompt correction before power-seeking becomes unstoppable.",
+          "implication": "Raises the value of incident monitoring, disclosure and fast-response governance relative to getting alignment right in advance.",
+          "source": null
+        },
+        {
+          "view": "Humans can switch systems off, and other AI systems aligned with humans can defend against rogue ones, so there will be no single decisive takeover.",
+          "implication": "Favours control, infosec and defensive uses of AI over alignment research aimed at preventing misalignment entirely.",
+          "source": null
+        }
+      ],
+      "agree_keywords": ["could overpower us", "can't just unplug it", "too late to stop", "outnumber humans", "copies of itself", "takeover"],
+      "depart_keywords": ["just switch it off", "we'd notice in time", "warning shots", "other ais would stop it", "humans would fight back"]
+    }
+  ],
+  "match_keywords": ["power-seeking", "seek power", "take over", "takeover", "ai takeover", "disempower humanity", "disempowerment", "instrumental convergence", "resist being shut down", "won't let us turn it off", "self-preservation", "acquire resources", "grab resources", "misaligned goals", "misaligned ai", "loss of control", "lose control", "existential risk", "x-risk", "rogue ai", "ai turns against us", "superintelligence", "goals different from ours", "smarter than us", "wipe out humanity", "human extinction", "agentic ai", "autonomous agents", "paperclip maximiser", "control problem", "corrigibility", "can't correct it"],
+  "related_templates": ["scheming", "goal-misgeneralisation", "race-to-deploy"],
+  "sources": [
+    {
+      "title": "Draft report on existential risk from power-seeking AI",
+      "author": "Joe Carlsmith",
+      "url": "https://www.alignmentforum.org/posts/HduCjmXTBD4xYTegv/draft-report-on-existential-risk-from-power-seeking-ai",
+      "publisher": "Alignment Forum",
+      "year": 2021,
+      "summary": "Introduces Carlsmith's report, which breaks the case for existential risk from misaligned, power-seeking AI into six premises (feasibility, incentives, alignment difficulty, high-impact failures, disempowerment, catastrophe) and assigns probabilities to each.",
+      "role": "primary"
+    },
+    {
+      "title": "Is Power-Seeking AI an Existential Risk?",
+      "author": "Joseph Carlsmith",
+      "url": "https://arxiv.org/abs/2206.13353",
+      "publisher": "arXiv",
+      "year": 2022,
+      "summary": "The arXiv version of the report, giving the full argument for why agentic, strategically aware AI with misaligned objectives would have incentives to seek power. Records Carlsmith's estimate of roughly 5% for existential catastrophe by 2070, which he later revised upwards to over 10%.",
+      "role": "secondary"
+    },
+    {
+      "title": "Loss of control",
+      "author": "Cody Fenwick, Zershaaneh Qureshi (80,000 Hours)",
+      "url": "https://80000hours.org/problem-profiles/loss-of-control/",
+      "publisher": "80,000 Hours",
+      "year": 2025,
+      "summary": "80,000 Hours' main problem profile on misaligned AI (formerly 'risks from power-seeking AI'). Argues that we will likely build AI with long-term goals, that such systems may seek power, that they could disempower humanity, and that competitive pressure may lead to deployment without adequate safeguards; it also sets out and responds to objections.",
+      "role": "primary"
+    },
+    {
+      "title": "Seeking Power is Often Convergently Instrumental in MDPs",
+      "author": "Alex Turner, Logan Riggs Smith",
+      "url": "https://www.alignmentforum.org/posts/6DuJxY8X45Sco4bS2/seeking-power-is-often-convergently-instrumental-in-mdps",
+      "publisher": "Alignment Forum",
+      "year": 2019,
+      "summary": "Presents formal results that, in a broad class of environments, optimal policies for most reward functions tend to keep options open and seek 'power'. Provides the main mathematical support for the instrumental convergence step; see arxiv.org/abs/1912.01683.",
+      "role": "secondary"
+    },
+    {
+      "title": "Reviews of \"Is power-seeking AI an existential risk?\"",
+      "author": "Joe Carlsmith (compiling reviewers incl. Ben Garfinkel, David Thorstad, Nate Soares, Neel Nanda and others)",
+      "url": "https://www.lesswrong.com/posts/qRSgHLb8yLXzDg4nf/reviews-of-is-power-seeking-ai-an-existential-risk",
+      "publisher": "LessWrong",
+      "year": 2021,
+      "summary": "Collects commissioned reviews of the report, with each reviewer's probabilities and main objections, later supplemented by superforecaster forecasts. The reviewers' estimates span several orders of magnitude, which makes this a useful map of where sceptics and pessimists disagree with the argument.",
+      "role": "critique"
+    },
+    {
+      "title": "AI as Normal Technology",
+      "author": "Arvind Narayanan, Sayash Kapoor",
+      "url": "https://knightcolumbia.org/content/ai-as-normal-technology",
+      "publisher": "other",
+      "year": 2025,
+      "summary": "Argues that AI should be seen as a normal, if transformative, technology whose impact will unfold over decades through slow diffusion, with humans remaining in control. Rejects superintelligence-driven loss-of-control framings and recommends resilience-focused policy rather than drastic interventions.",
+      "role": "critique"
+    }
+  ]
+}

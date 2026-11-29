@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/6ff81621-d80b-40bf-8407-0250d7c394fd",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/6ff81621-d80b-40bf-8407-0250d7c394fd",
+ "fetched_at": "2026-11-29T01:26:07.367Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "6ff81621-d80b-40bf-8407-0250d7c394fd",
+   "name": "AI safety career transition grant .",
+   "descriptionShort": "I will using this funding to buy courses and attend conference of Ai safety and utilised for model API and some basic food and rent .",
+   "descriptionMedium": null,
+   "descriptionFull": "It career transition project  that help me to land fulltime in Ai safety .",
+   "theoryOfChange": "I become new Researcher to help the AI safety people to reduce catastrophic risk by working on model Eval.",
+   "trackRecord": null,
+   "websiteUrl": null,
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/6ff81621-d80b-40bf-8407-0250d7c394fd/grants",
+   "createdAt": "2026-11-22T10:00:25.647Z",
+   "updatedAt": "2026-11-22T10:00:25.647Z"
+  }
+ }
+}

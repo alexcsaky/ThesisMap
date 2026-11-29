@@ -1,0 +1,19 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/2885e5ea-d4c5-421d-b11e-52ef5ea5f8be/grants?limit=100",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/2885e5ea-d4c5-421d-b11e-52ef5ea5f8be/grants?limit=100",
+ "fetched_at": "2026-11-29T01:25:59.907Z",
+ "status": 200,
+ "data": {
+  "data": [],
+  "meta": {
+   "total": 0,
+   "limit": 100,
+   "offset": 0,
+   "totals": {
+    "amount": "0",
+    "currency": "USD",
+    "hiddenAmountCount": 0
+   }
+  }
+ }
+}

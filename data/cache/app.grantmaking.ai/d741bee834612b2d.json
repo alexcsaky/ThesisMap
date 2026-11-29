@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/1e2e8377-0efa-471a-833a-6d71c3cc1664",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/1e2e8377-0efa-471a-833a-6d71c3cc1664",
+ "fetched_at": "2026-11-29T01:33:22.574Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "1e2e8377-0efa-471a-833a-6d71c3cc1664",
+   "name": "Metacognitive Steering of Introspective Self-Report in LLMs",
+   "descriptionShort": "Tests activation-steering methods in Gemma 2 9B to improve language models’ self-reporting of internal concepts, finding gradient-based steering boosts detection but not identification.",
+   "descriptionMedium": null,
+   "descriptionFull": "Can activation steering improve a language model's ability to report its own internal states? We inject concept vectors into Gemma 2 9B and measure self-report against external probes on the same activations. We find that discriminant-based steering — the standard approach — fails structurally: the causal interaction depends on the readout gradient (dlogit/dh), not on activation differences, and these are near-orthogonal. A closed-form gradient-difference direction improves detection on 24 sealed concepts (ΔAUC +0.124, CI [+0.068, +0.188], 24/24 positive, p < 10⁻²⁵) but leaves identification at exactly 0.000, while a linear probe achieves 1.000 at every layer. A threshold hierarchy shows that injected concepts shape output ≥12× before the model can report them, and at high strength, detection confidence doubles while identification declines (p = 4×10⁻⁴). Self-report is a lossy, non-monotonic channel from internal state to verbal output.\n\n- **Hackathon paper:** [Metacognitive Steering of Introspective Self-Report in LLMs](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/3cfbb9c270afd31b-954-bdc7-5a456f3a9749-Pranjal---Digital-Minds-Research-Sprint-submissiom--3-.pdf)\n- **Code:** [molab.marimo.io/notebooks/nb_Un58ptNxgC9Dp5a1fNkUhJ](https://molab.marimo.io/notebooks/nb_Un58ptNxgC9Dp5a1fNkUhJ)",
+   "theoryOfChange": "AI welfare policy is being built right now, and model self-report is one of the few tools on the table. Policymakers and AI companies are already making decisions based on what models say about their internal states — whether they express preferences, report distress, or claim awareness. Our work shows this channel is fundamentally lossy and non-monotonic: models can be behaviourally influenced by internal states they cannot report, and interventions that make them more sensitive to perturbations don't help them identify what's actually there.\n\nIf this result generalises beyond concept injection — to naturally arising representations — it means self-report-based welfare assessments have a measurable, quantifiable blind spot. That changes how safety teams should weight model testimony, how researchers should design introspection benchmarks, and how policymakers should think about the gap between influence and reportability. The threshold hierarchy we measured gives the first quantitative framework for that gap. Extending it to real-world states and more models makes it actionable.",
+   "trackRecord": "Digital Minds Research Sprint (Apart Research), 2026",
+   "websiteUrl": "https://apartresearch.com/project/metacognitive-steering-of-introspective-selfreport-in-llms-39vr",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/1e2e8377-0efa-471a-833a-6d71c3cc1664/grants",
+   "createdAt": "2026-10-08T01:04:26.993Z",
+   "updatedAt": "2026-10-08T01:04:26.993Z"
+  }
+ }
+}

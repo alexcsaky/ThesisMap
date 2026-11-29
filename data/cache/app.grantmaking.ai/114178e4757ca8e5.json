@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/757bdf64-47f4-4be3-81c9-98a826d5739c",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/757bdf64-47f4-4be3-81c9-98a826d5739c",
+ "fetched_at": "2026-11-29T01:33:27.581Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "757bdf64-47f4-4be3-81c9-98a826d5739c",
+   "name": "S-Space Steering for Eval-Awareness Control in Reasoning Models",
+   "descriptionShort": "Develops S-space steering to suppress frontier models’ evaluation awareness, reducing behavior gaps between evaluation-like and real-world prompts for more reliable evaluations.",
+   "descriptionMedium": null,
+   "descriptionFull": "We can no longer trust evaluations of frontier models because they detect when they are being evaluated, and this problem is getting worse as models get more capable. Recent work replicated this eval-awareness in open-weight models and showed it responds to activation steering in Qwen3-32B, but standard steering vectors are unreliable and the proposed rank-1 weight surgery makes things worse on Qwen3. We apply S-space steering, a novel method that steers in the singular-value basis of weight matrices (the transformation space) rather than in activation space (the data space), making the perturbation input-dependent. With eval-awareness suppressed, the gap between how the model behaves on eval-looking vs real-looking prompts shrinks to +1pp, down from +7pp at baseline and +26pp with the prior method. We can steer a model for eval-unawareness, then run evaluations with higher confidence that the results reflect real behavior.\n\n- **Hackathon paper:** [S-Space Steering for Eval-Awareness Control in Reasoning Models](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/6650aeda3f3f41bc-499a4d26-96d3-4d7f-a2eb-605890b8ad5a-report.pdf)\n- **Code:** [github.com/wassname/ssteer-eval-aware](https://github.com/wassname/ssteer-eval-aware)",
+   "theoryOfChange": "Despite labs using steering, researchers are split: some see skepticism, others promise. I want to test which holds at scale. I'd like to find out which is true, and inform researchers and lab staff.\n\n### Skepticism\n\n[DavidAd](https://x.com/davidad/status/2051647981485470197):\n\n> it’s responsive in a way that’s not smart. [...] a good “in the lab” tech to better understand LLM minds (like how drugging lab rats is useful)\n\n[Daniel Murfet](https://discord.com/channels/1112390837775646721/1494122807846764734/1494222552338268261):\n\n> Yes I think there is more skepticism about steering via activations in the community than might be visible publicly\n\n\n### Promise\n\nAnthropic's [Jacobian-lens paper](https://transformer-circuits.pub/2026/workspace/index.html), discussing reflection training:\n\n> a route to instilling ethical principles directly at an abstract level, without needing to translate them into demonstrations or reward functions.\n\n[Aparin and Gaintseva](https://arxiv.org/html/2606.06735v2) also report improved steering stability from changing intervention geometry, testing models up to 70B. My VJP pilot suggests another promising method.\n\n[Fierro and Roger](https://arxiv.org/abs/2511.05408) report weight steering achieves:\n\n> stronger out-of-distribution behavioral control before degrading general capabilities.\n\n### Ongoing use\n\nAnthropic already uses activation steering in its [Opus 4.6 evaluations](https://www-cdn.anthropic.com/0dd865075ad3132672ee0ab40b05a53f14cf5288.pdf#page=147). Discussing system-prompt mitigations separately, it says:\n\n> we are planning to explore further approaches to behavioral steering to improve the consistency and robustness of our mitigations.\n\nSteering may also complement [fragile chain-of-thought monitoring](https://openai.com/index/evaluating-chain-of-thought-monitorability/) as more reasoning moves into internal computation.\n\nI want to clear this up, by testing which newer methods are precise with few side effects, powerful with strong effects, and scalable to large models.\n\nI've already run several evaluations on smaller models but am limited by compute resources.",
+   "trackRecord": "AI Control Hackathon 2026 (Apart Research)",
+   "websiteUrl": "https://apartresearch.com/project/sspace-steering-for-evalawareness-control-in-reasoning-models-7j1i",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/757bdf64-47f4-4be3-81c9-98a826d5739c/grants",
+   "createdAt": "2026-10-08T01:04:26.993Z",
+   "updatedAt": "2026-10-08T01:04:26.993Z"
+  }
+ }
+}

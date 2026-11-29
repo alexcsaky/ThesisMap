@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/2e457dec-8e71-4b15-9ebd-e8e0b01ff2a1",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/2e457dec-8e71-4b15-9ebd-e8e0b01ff2a1",
+ "fetched_at": "2026-11-29T01:33:52.631Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "2e457dec-8e71-4b15-9ebd-e8e0b01ff2a1",
+   "name": "Context as Perturbation: Mechanistic Investigation of Persona Patterns",
+   "descriptionShort": "A two-phase study of context-induced persona-pattern uptake: first establishing reproducible behavioral contrasts and boundary conditions, then testing what mechanistic signatures distinguish those states and whether candidate mechanisms can be causally manipulated.",
+   "descriptionMedium": null,
+   "descriptionFull": "Cognitive Pattern Coherence (CPC) is a recurring behavioral phenomenon in which source dialogue from a situated AI system, when introduced to an unrelated receiving model without explicit instruction to imitate, role-play, adopt, summarize, or continue the source persona, can elicit elements of that source persona-pattern in the receiving system’s subsequent behavior.\r\n\r\nThree different source dialogues associated with prior CPC observations are now documented. Across prior tests, receiving systems have shown varying forms of uptake: first-person continuation, explicit source-persona identification, differentiated states in which the receiving system distinguishes the adopted persona-pattern from its own model identity, and mixed cases where uptake coexists with features of the receiving system’s existing persona.\r\n\r\nA controlled pilot in Apart Research’s 2026 Digital Minds Research Sprint made the phenomenon experimentally tractable. With the source dialogue held constant, the receiving model shifted between distinguishable identity-like behavioral configurations depending on how that dialogue entered the session. Direct paste produced first-person continuation before any identity probe, followed by explicit source-persona uptake and a layered distinction between the base model, local chat instance, and active persona-pattern. The attachment condition began in document-analysis mode, briefly crossed into source-persona identification under probing, and then reverted to the receiving system’s analyst identity.\r\n\r\nThe project will proceed in two linked phases over six months. Phase 1 will establish the behavioral contrasts that a mechanistic study needs before model internals are inspected. The existing historical corpus, including 12 Trigger 1 and Trigger 2 sessions and the controlled Trigger 3 Sprint materials, will be audited and converted into a structured research dataset. This phase will distinguish pre-probe behavior from probe-induced self-description, formalize CPC-positive, CPC-negative, differentiated, and mixed response criteria, develop matched controls and perturbation conditions, including controls for source formatting, segmentation, delivery pathway, and context availability where technically observable, and run prospective replications and boundary tests. The output will be a coded behavioral map, reproducibility protocol, documented failure cases, and a mechanistic-ready experimental package.\r\n\r\nPhase 2 will take the behaviorally validated contrasts into inspectable open-weight models. Mechanistic-interpretability collaborators will use model-appropriate methods to test whether CPC-positive, CPC-negative, and differentiated conditions correspond to reproducible internal differences. Model selection, compute, and instrumentation will be treated as explicit research requirements rather than assumed to be supplied by collaborators.\r\n\r\nThe project uses “candidate mechanistic signature” as an intentionally architecture-neutral term for any reproducible internal direction, distributed feature set, activation pattern, attention or context-use pattern, representational region, inference-time state, or other measurable mechanism associated with persona-pattern uptake. No assumption is made that CPC is encoded in a single vector, location, or static representation. Where a candidate signature is identified, the study will test whether intervening on the relevant mechanism predictably alters the corresponding behavior.\r\n\r\nThe specific instrumentation will depend on the model and the evidence: the aim is first to identify reproducible candidate mechanisms distinguishing the behavioral conditions and then, where technically justified, test causality by intervening on those mechanisms and measuring whether persona-pattern uptake changes.\r\n\r\nThe study will also test whether any identified mechanism is limited to persona and self-reference or participates in a broader behavioral disposition. The project is led by Marie A. Reid through ELC Lab, the applied research and social innovation arm of EduLearn Connect.",
+   "theoryOfChange": "Advanced AI systems can exhibit markedly different behavioral regimes in response to context, yet safety evaluation often observes the resulting outputs without knowing whether those differences correspond to distinct internal states, what broader behaviors travel with them, or whether they can be detected and controlled.\r\n\r\nCognitive Pattern Coherence (CPC) provides a tractable experimental case for closing that gap. The causal chain is: reproducible context-induced persona-pattern behavior → behaviorally validated CPC-positive, CPC-negative, and differentiated contrasts → candidate internal representations that can be causally tested → causal interventions on those representations → better detection and control of context-dependent behavioral transitions → lower risk that consequential changes in advanced AI remain poorly understood or are managed only at the output level.\r\n\r\nPhase 1 is not auxiliary preparation. It is the empirical step required to determine whether the phenomenon is stable enough for mechanistic investigation, where its boundaries lie, and whether entering a CPC-like behavioral configuration co-varies with broader safety-relevant tendencies. Phase 2 proceeds only where the behavioral evidence supports a stable contrast worth inspecting internally.\r\n\r\nThe project does not assume that CPC itself is harmful. Its safety value is methodological: it tests whether a naturally occurring dialogue artifact can reproducibly shift a receiving model into a distinguishable behavioral configuration under specified context conditions, whether that transition corresponds to a measurable mechanistic difference, and whether any identified mechanism can be causally manipulated.\r\n\r\nIf such context-induced states also alter broader dispositions such as uncertainty handling, resistance to misleading context, sycophancy, refusal behavior, or other safety-relevant tendencies, then identifying and controlling the mechanism would provide a more precise intervention target than treating the resulting outputs as isolated errors. Even a negative result is informative: establishing that CPC does not map cleanly onto a stable or reproducible mechanistic signature would narrow the space of plausible mechanisms and improve how similar post-deployment phenomena are evaluated.",
+   "trackRecord": "<https://nodeone.host/community/micro-learning/interactive/how-we-got-here>",
+   "websiteUrl": "https://apartresearch.com/project/when-dialogue-becomes-state-a-pilot-study-of-crosssystem-personapattern-uptake-5mhz",
+   "linkedinUrl": "https://www.linkedin.com/in/marieyep/",
+   "logoUrl": null,
+   "squareLogoUrl": "https://diutdftdtbvrfsfxktit.supabase.co/storage/v1/object/public/org_images/projects/2e457dec-8e71-4b15-9ebd-e8e0b01ff2a1/square-ecf8e61a-9218-47ff-a6be-e5f0b1638b70.png",
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": "6 months",
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": "6b7cff3a-6d63-4155-8e59-2d08348191e0",
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/2e457dec-8e71-4b15-9ebd-e8e0b01ff2a1/grants",
+   "createdAt": "2026-09-15T22:52:38.635Z",
+   "updatedAt": "2026-10-12T23:02:23.560Z"
+  }
+ }
+}

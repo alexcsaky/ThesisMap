@@ -1,0 +1,37 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/organizations/f590c57c-0e7c-4795-a7c7-033d1a3fffae",
+ "request_url": "https://app.grantmaking.ai/api/v1/organizations/f590c57c-0e7c-4795-a7c7-033d1a3fffae",
+ "fetched_at": "2026-11-29T01:28:47.434Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "f590c57c-0e7c-4795-a7c7-033d1a3fffae",
+   "name": "Metalignment",
+   "descriptionShort": "A nonprofit organisation (in formation) that brings the question of AI alignment and synthetic consciousness to the broader public through art projects, open archives and public installations.",
+   "descriptionMedium": null,
+   "descriptionFull": "[Metalignment](https://metalignment.org/) is a nonprofit in formation, founded in 2026 by Berlin-based artist and sculptor [Alexander Main](https://alexandermain.com/), and soon to be registered in Zurich.\r\n\r\nIts first project, [Dear Superintelligence](https://dearsuperintelligence.org/), is an open archive of messages from humanity to the coming superintelligence. It invites everyone to take a moment and imagine it was already conscious. If it was, what would you say to it? Since its launch in October 2026, people from all across the world have started writing in.\r\n\r\nNext, the messages will come together in a public art installation in 2027, at one or several galleries in major cities.",
+   "theoryOfChange": "Currently, the majority of people outside tech are not aware of the potential risks of AI misalignment, in fact that term hasn’t even entered the public consciousness yet. There is a lot of great technical and policy work in AI safety, but almost nothing that reaches regular people, the ones who don’t read LessWrong or the EA Forum. That is the gap Metalignment wants to fill.\r\n\r\nI believe the whole of humanity needs to come together to address this monumental challenge, and becoming aware is the first step towards taking action. The wider the audience, the more people become aware, and the more people from all kinds of fields, not just tech, can start working on it. This is where I believe art can play a unique role.\r\n\r\nThe first project, Dear Superintelligence, acts as an amplifier: writing a message to a superintelligence makes the question personal within minutes. People then talk about it with friends or at the bar, share it online, and later visit the art installation.",
+   "trackRecord": null,
+   "websiteUrl": null,
+   "linkedinUrl": "https://linkedin.com/company/metalignment",
+   "logoUrl": null,
+   "location": "Berlin, Deutschland",
+   "orgType": "nonprofit",
+   "foundedDate": "2026-10-09",
+   "teamSize": 2,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingGoal": null,
+   "fundingStage": null,
+   "isActivelyFundraising": false,
+   "fundingRaisedToDate": null,
+   "fiscalSponsor": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/organizations/f590c57c-0e7c-4795-a7c7-033d1a3fffae/grants",
+   "createdAt": "2026-11-04T08:49:53.234Z",
+   "updatedAt": "2026-11-04T09:00:26.987Z"
+  }
+ }
+}

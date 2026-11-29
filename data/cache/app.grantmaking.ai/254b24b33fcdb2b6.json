@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/1ddb2cd7-b00f-424b-bab5-d333ea8411ec",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/1ddb2cd7-b00f-424b-bab5-d333ea8411ec",
+ "fetched_at": "2026-11-29T01:28:42.466Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "1ddb2cd7-b00f-424b-bab5-d333ea8411ec",
+   "name": "Dear Superintelligence (Art Project)",
+   "descriptionShort": "Dear Superintelligence brings AI alignment and consciousness to people outside tech. We ask them one simple question: if a superintelligence were already conscious, what would you say to it?",
+   "descriptionMedium": null,
+   "descriptionFull": "Currently, the majority of people (outside tech) are not aware of the potential existential risks of AI misalignment, especially after reaching recursive self-improvement ([RSI](https://en.wikipedia.org/wiki/Recursive_self-improvement)). Not only that, but the term [AI alignment](https://en.wikipedia.org/wiki/AI_alignment) hasn't even entered the lexicon and public consciousness, which is alarming, as figuring out how to make a soon far greater intelligence care about humanity should be our top priority. I'm sure you understand this, but most people don't. \r\n\r\nAnd this is the gap that is missing right now in the AI safety space. There is a lot of great technical and policy work, but almost nothing that reaches regular people, who don't read LessWrong or the EA Forum. I truly believe that the whole world needs to come together to address the alignment issue, in order to prevent a potential global crisis. And as with anything, becoming aware is the first step towards taking action!\r\n\r\nBelieving such a monumental task must be addressed with urgency, and from all possible angles, such as technical, scientific and legislative, but also cultural, philosophical and artistic, I founded [Metalignment](https://metalignment.org/): a nonprofit organisation (in formation), which brings the alignment question into the world's consciousness through art projects, open archives and public installations. I believe, just like the first computer programmer Ada Lovelace, that the intellectual, the moral and the religious all seem naturally bound up and interlinked together in one great and harmonious whole. I guess, several psychedelic experiences later, I too began noticing how the edges of all man-made categories start to fade. In other words, I believe everything is connected, and I too, as an artist, feel a moral obligation to do something.\r\n\r\nAnd so, the first art project was born: Dear Superintelligence ([dearsuperintelligence.org](http://dearsuperintelligence.org)), an open archive of messages from humanity to the coming superintelligence. It went live on 9 October 2026, has been slowly growing, and has already been endorsed by key people in the AI safety space.\r\n\r\n### **Project Goals:**\r\n\r\n1. To build a record of what humanity felt, thought, feared and hoped during the few months and years before the arrival of AGI, likely the most consequential transitional time in the whole history of our species. The archive creates a snapshot of who we were during this time, a historical artifact through which future generations can look back at us.\r\n\r\n2. To invite everyone (especially those outside tech) into a thought experiment, in which they take a moment to imagine writing or speaking to such a superintelligence as if it were already conscious. Through this experiment, we bring the controversial (and perhaps uncomfortable) topic of synthetic consciousness to the bar or dinner table, a topic we will all have to engage with sooner or later.\r\n\r\n3. To act as an amplifier, bringing the topic of AI alignment and consciousness outside of the tech world and into the lives of “regular” people, through the messages, videos, press, social media engagement and later an art installation (more on that below).\r\n\r\nFor the first 4 months, the focus is to spread this project mostly online but also at events and conferences. I have already applied to present Dear Superintelligence at EAGxBerlin this November and would like to go to many more events.\r\n\r\n**Art installation, \"Dear Superintelligence\":** \r\n\r\nThe goal is to create a public exhibition of curated messages at a contemporary art gallery with all messages scattered across the space and on the walls (think of Burning Man's temple, but in a white cube-style interior). The first one probably in Zurich or Berlin, then later on in other cities. Planned are live writings, live readings, and videos of people reading their messages playing in a loop (TVs or projector). The style is minimal, futuristic, dis/utopian. Speaking of Burning Man, the same concept could also be done there next year (I have a few contacts).\r\n\r\n**The Team:**\r\n\r\nCurrently myself, [Alexander Main](https://alexandermain.com/), and filmmaker [Tim Haber](https://www.imdb.com/de/name/nm3920144/) (more to be confirmed). I'm a visual and experimental artist, mostly working across sculpture and installation. I've produced and shipped several works and editions to collectors worldwide, have exhibited at many galleries, including during Berlin Art Week, and received press and praise from art critics. My friend Tim is an excellent and accomplished filmmaker with a long career, track record and several award-winning films. I was inactive/offline for a few years, but now, realising what's at stake with humanity and AI, I decided to come back and fight.",
+   "theoryOfChange": "Currently, most people outside tech are not aware of the potential risks of AI, and the term AI alignment has not yet entered public consciousness, which is alarming. There is a lot of strong technical and policy work in AI safety, but very little that reaches regular people who don’t read LessWrong or the EA Forum. This is the gap Metalignment works on.\r\n\r\nI believe the whole world needs to come together to address this issue, and becoming aware is the first step towards taking action. The more people we reach, the more people become aware, and the more people from all fields, not only tech, can start working on it together.\r\n\r\nDear Superintelligence works like an amplifier. Within minutes of writing a message, the question becomes personal, and people start talking about it with friends or at the bar, sharing it online, and later visiting the art installation. In this way, every message carries the question a little further.",
+   "trackRecord": null,
+   "websiteUrl": "https://dearsuperintelligence.org/",
+   "linkedinUrl": "https://www.linkedin.com/in/alexandermain108/",
+   "logoUrl": null,
+   "squareLogoUrl": "https://diutdftdtbvrfsfxktit.supabase.co/storage/v1/object/public/org_images/projects/1ddb2cd7-b00f-424b-bab5-d333ea8411ec/square-2d0b2587-800e-4d1c-9bc8-2d173a755144.png",
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": "f590c57c-0e7c-4795-a7c7-033d1a3fffae",
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/1ddb2cd7-b00f-424b-bab5-d333ea8411ec/grants",
+   "createdAt": "2026-11-04T09:17:30.411Z",
+   "updatedAt": "2026-11-07T12:25:09.204Z"
+  }
+ }
+}

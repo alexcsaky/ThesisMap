@@ -1,0 +1,53 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/organizations/b0233fc5-02e3-4b63-bbeb-14374215d1c3/grants?limit=100",
+ "request_url": "https://app.grantmaking.ai/api/v1/organizations/b0233fc5-02e3-4b63-bbeb-14374215d1c3/grants?limit=100",
+ "fetched_at": "2026-11-29T01:29:44.994Z",
+ "status": 200,
+ "data": {
+  "data": [
+   {
+    "id": "df957079-da70-4b0f-ad7f-2ad7083e8865",
+    "name": "Thinking machines (tinker)",
+    "purpose": "The $5k in compute credits was intended to support model fine-tuning, training experiments, dataset preparation, and evaluation, credits aslo provide the computing resources needed to train and test AI agents, improve their ability to operate securely, and evaluate their resistance to adversarial manipulation.",
+    "truncated": false,
+    "amount": "5000",
+    "amountHidden": false,
+    "currency": "USD",
+    "dateAwarded": "2026-08-01",
+    "dateAwardedPrecision": "month",
+    "funder": {
+     "type": "person",
+     "id": "507dd7fa-c999-4b7d-9899-e2a82c64b588",
+     "name": "HyperVisor-Zero",
+     "apiPath": null
+    },
+    "recipient": {
+     "type": "organization",
+     "id": "b0233fc5-02e3-4b63-bbeb-14374215d1c3",
+     "name": "HyperVisor-Zero",
+     "apiPath": "/api/v1/organizations/b0233fc5-02e3-4b63-bbeb-14374215d1c3"
+    },
+    "source": "reported",
+    "reporterKind": "entity_member",
+    "provenanceLabel": "Self-reported",
+    "sourceUrl": null,
+    "audience": "public",
+    "privacyLevel": "public",
+    "webUrl": "https://app.grantmaking.ai/grants/df957079-da70-4b0f-ad7f-2ad7083e8865",
+    "apiPath": "/api/v1/grants/df957079-da70-4b0f-ad7f-2ad7083e8865",
+    "createdAt": "2026-10-30T18:37:11.354Z",
+    "updatedAt": "2026-10-30T18:37:11.354Z"
+   }
+  ],
+  "meta": {
+   "total": 1,
+   "limit": 100,
+   "offset": 0,
+   "totals": {
+    "amount": "5000",
+    "currency": "USD",
+    "hiddenAmountCount": 0
+   }
+  }
+ }
+}

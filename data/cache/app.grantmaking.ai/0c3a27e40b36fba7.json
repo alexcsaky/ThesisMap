@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/46d3ebb6-51e6-4daf-b715-85d331b5b972",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/46d3ebb6-51e6-4daf-b715-85d331b5b972",
+ "fetched_at": "2026-11-29T01:33:42.583Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "46d3ebb6-51e6-4daf-b715-85d331b5b972",
+   "name": "The Materiality Gate: AI Sovereignty Risk Under Geopolitical Shocks",
+   "descriptionShort": "Introduces a materiality gate for AI sovereignty risk scores and applies it to India-related events, distinguishing verified infrastructure impacts from political signals.",
+   "descriptionMedium": null,
+   "descriptionFull": "The Materiality Gate paper argues that AI sovereignty risk scores should only change when a geopolitical event passes three tests: it must be verified through credible sources, it must exercise real authority over a specific infrastructure dependency rather than just general political influence, and it must have a documented material pathway showing how it actually changes access to accelerators, cloud regions, models, or safety monitoring. Events that fail this gate stay on a watchlist with a review trigger instead of moving the score, while events that pass enter one of four states, WATCH, PENDING, ACTIVE, or WITHDRAWN, preserving the gap between announcement and operational reality. Applying this to India between 2025 and 2026, the authors find that of seven tested events, only the 2025 US AI Diffusion Rule (later WITHDRAWN after rescission) and the announced 20,000 additional GPUs for the IndiaAI Mission (still PENDING) reach a material state, while the disputed Trump mediation claim, his meeting with Pakistan's army chief, the Islamabad Memorandum of Understanding, and the Pacific Command renaming all remain in WATCH since none of them documents a real change to an AI dependency. The framework's key strength is its symmetry, holding favorable domestic announcements to the same evidentiary standard as adverse geopolitical signals, and its treatment of safety continuity as its own exposure dimension, since equal capacity losses can have very different effects depending on whether safety evaluation and incident response keep running, all while acknowledging that public evidence is incomplete, the scale is for comparison rather than precise probability, and the method explicitly avoids judging whether US policy favors either country since favor itself is not an infrastructure variable.\n\n- **Hackathon paper:** [The Materiality Gate: Dynamic Updating of AI Sovereignty Risk under Geopolitical Shocks](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/6b33dfc97f023349-bb24121d-c1f6-4da4-9492-42cbdbd51385-materiality_gate.pdf)",
+   "theoryOfChange": "AI sovereignty matters for AI safety when control over infrastructure determines whether institutions can evaluate advanced models, monitor deployments, preserve audit evidence, and respond to incidents. The project targets public compute programs and AI evaluation organizations making procurement and continuity decisions under geopolitical uncertainty.\n\nTwo errors can leave safety work without a usable fallback: treating a possible restriction as an existing cutoff, or treating announced replacement capacity as already operational. The gate is designed to distinguish present conditions from forecasts while allowing preparation before a disruption materializes.\n\nThe intended causal pathway is traceable evidence, better-supported preparedness and substitution decisions, and fewer avoidable interruptions to safety oversight. For example, an evaluation program should not retire its backup capacity merely because a domestic cluster has been announced.\n\nThe research will test whether the protocol adds practical value over a simpler checklist. Adoption and improved safety continuity remain outcomes to establish, not assumed consequences of publication. The objective is dependable control and usable alternatives for safety work, not unrestricted capability expansion or circumvention of legitimate controls.",
+   "trackRecord": "Global South AIS Hackathon (Apart Research), 2026",
+   "websiteUrl": "https://apartresearch.com/project/the-materiality-gate-dynamic-updating-of-ai-sovereignty-risk-under-geopolitical-shocks-mp6l",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/46d3ebb6-51e6-4daf-b715-85d331b5b972/grants",
+   "createdAt": "2026-10-08T01:04:26.993Z",
+   "updatedAt": "2026-10-08T01:04:26.993Z"
+  }
+ }
+}

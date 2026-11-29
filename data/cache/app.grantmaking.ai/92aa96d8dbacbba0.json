@@ -1,0 +1,37 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/organizations/2529ed2d-67ed-4e07-9242-5fa6db7252da",
+ "request_url": "https://app.grantmaking.ai/api/v1/organizations/2529ed2d-67ed-4e07-9242-5fa6db7252da",
+ "fetched_at": "2026-11-29T01:25:42.356Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "2529ed2d-67ed-4e07-9242-5fa6db7252da",
+   "name": "CEDX (Centre for Economic Development and Execution Corporation)",
+   "descriptionShort": "Independent, zero-AI-vendor-funded U.S. 501(c)(3) research institute operating the public Autonomous AI Agent Observatory and frontier compute governance registries.",
+   "descriptionMedium": null,
+   "descriptionFull": "CEDX (Centre for Economic Development and Execution Corporation) is an independent U.S. IRS 501(c)(3) public charity (EIN 39-3790317, Candid #10416431) based in New York operating under a strict zero-AI-vendor-funding editorial firewall (<https://cedx.org/about/editorial-independence>).\r\n\r\nLed by Shreya Aher (President, Editor-in-Chief & Principal Investigator), with Prachi Upadhyay (Affiliated Researcher) and Mukesh Thakur (Corporate Secretary), CEDX builds open-access empirical registries and technical-legal governance specifications for deployed autonomous AI agents and frontier compute infrastructure.\r\n\r\nAlready shipped since incorporation in August 2025: six live public observatories (<https://cedx.org/watches>) led by the Autonomous AI Agent Observatory (<https://cedx.org/observatories/agents>), twenty-six open-access primary-sourced empirical monographs archived on RePEc (<https://cedx.org/publications>), unaltered IRS Letter 947 and governance records (<https://cedx.org/transparency/documents>), and our live December 3, 2026 Executive Policy Briefing (<https://luma.com/j48n1l2s>).",
+   "theoryOfChange": "Catastrophic risks from advanced autonomous AI systems materialize through concrete deployment gaps: unmonitored tool-use escalation, absent human-override and kill-switch mechanisms, opaque frontier compute clusters, and unverified cloud sub-processor chains.\r\n\r\nBecause AI vendors have strong commercial incentives to obscure production corrigibility failures and compute provenance, independent empirical registries are essential public goods. By systematically coding primary-source agent failure incidents and translating them into enforceable procurement exit clauses, compute KYC thresholds, and audit rubrics, CEDX equips safety evaluators, institutional buyers, and regulators to impose hard technical and contractual safeguards before unsafe autonomous systems become entrenched.",
+   "trackRecord": null,
+   "websiteUrl": "https://cedx.org/",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "location": "New York, NY, United States",
+   "orgType": "research_org",
+   "foundedDate": "2025-08-01",
+   "teamSize": 3,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingGoal": null,
+   "fundingStage": null,
+   "isActivelyFundraising": false,
+   "fundingRaisedToDate": null,
+   "fiscalSponsor": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/organizations/2529ed2d-67ed-4e07-9242-5fa6db7252da/grants",
+   "createdAt": "2026-11-24T14:45:54.644Z",
+   "updatedAt": "2026-11-24T17:30:42.938Z"
+  }
+ }
+}

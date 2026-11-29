@@ -1,0 +1,37 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/organizations/35552a34-a89e-4068-9cca-5c278b18dbc6",
+ "request_url": "https://app.grantmaking.ai/api/v1/organizations/35552a34-a89e-4068-9cca-5c278b18dbc6",
+ "fetched_at": "2026-11-29T01:34:07.585Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "35552a34-a89e-4068-9cca-5c278b18dbc6",
+   "name": "Hispanic AI Safety Institute",
+   "descriptionShort": "HASI builds Hispanic participation in AI safety and helps Hispanic-serving institutions advocate for effective AI governance.",
+   "descriptionMedium": null,
+   "descriptionFull": "The Hispanic AI Safety Institute (HASI) is an emerging organization focused on helping U.S. Hispanic communities understand advanced AI risks and participate in shaping AI policy.\r\n\r\nHispanic residents account for 21% of the U.S. population, approximately 70.1 million people. As decisions about powerful AI systems become increasingly political, HASI aims to connect advanced AI safety expertise with the institutions serving these communities. Our focus is on catastrophic risks and the safeguards needed to preserve meaningful human oversight. [U.S. Census Bureau](https://www.census.gov/newsroom/facts-for-features/2026/hispanic-heritage-month.html).\r\n\r\nWe are developing bilingual educational materials and research briefs for journalists, educators and community organizations. Through workshops and ongoing relationships, we will help these institutions examine safety claims, develop informed policy positions and contribute to public consultations. We intend to complement existing Latino technology-policy advocacy with dedicated attention to advanced AI safety.\r\n\r\nHASI is led by co-founders Tobias Martin and Debora. Tobias works in AI safety communications at MIRI and holds a master’s degree in Learning Design, Innovation, and Technology from Harvard. Debora is a PhD student; her role is being defined around her expertise and availability.\r\n\r\nWe are at the launch stage, with draft educational materials and Spanish-language research syntheses prepared. We are seeking $750,000 for a first year of operations, including program management and specialist editorial support. Our immediate priority is to test the materials with institutional users and establish recurring demand before expanding.",
+   "theoryOfChange": "Reducing catastrophic risk from advanced AI requires institutions capable of scrutinizing powerful systems and sustaining effective safeguards. Technical evidence can inform those safeguards, but their adoption and durability also depend on public understanding and political support.\r\n\r\nHASI’s proposed contribution is to help Hispanic-serving institutions bring informed perspectives into these decisions. We will translate relevant safety research into accessible bilingual materials and work with institutional leaders to examine its implications. Those relationships can support substantive policy engagement, including consultation responses and briefings for policymakers about independent evaluation, oversight and accountability.\r\n\r\nThe intended causal chain runs from better understanding within participating institutions to more informed advocacy, which could strengthen the adoption and implementation of safeguards. If those safeguards prevent dangerous deployment or preserve human control over increasingly capable systems, they could reduce catastrophic risk.\r\n\r\nOur additional value would come from reaching institutions that would otherwise have limited engagement with advanced AI safety, while supporting existing advocates with specialist knowledge. We will test that assumption directly: whether partners find the work useful, return for further engagement and use it in their reporting or policy contributions.",
+   "trackRecord": null,
+   "websiteUrl": null,
+   "linkedinUrl": "https://www.linkedin.com/in/tobias-martin/",
+   "logoUrl": null,
+   "location": "New York City NY",
+   "orgType": "nonprofit",
+   "foundedDate": "2026-06-01",
+   "teamSize": 3,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingGoal": null,
+   "fundingStage": null,
+   "isActivelyFundraising": false,
+   "fundingRaisedToDate": null,
+   "fiscalSponsor": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/organizations/35552a34-a89e-4068-9cca-5c278b18dbc6/grants",
+   "createdAt": "2026-09-06T22:43:31.933Z",
+   "updatedAt": "2026-09-06T22:43:31.933Z"
+  }
+ }
+}

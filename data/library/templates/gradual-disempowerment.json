@@ -1,0 +1,196 @@
+{
+  "id": "gradual-disempowerment",
+  "name": "Gradual disempowerment",
+  "family": "loss-of-control",
+  "status": "reviewed-draft",
+  "one_line": "Without any single AI turning against us, step-by-step delegation of economic, political and cultural functions to AI erodes the forces that keep society's systems serving people, until humans lose meaningful control over the future.",
+  "summary": "Christiano's 'going out with a whimper' scenario describes AI systems optimising measurable proxies such as profit or reported metrics, with human ability to steer gradually lost as the world drifts from what people actually want. Kulveit, Douglas et al. generalise the worry: economies, states and cultures stay roughly aligned with human interests largely because they depend on human labour, thinking and participation. As AI takes over these roles, that implicit check weakens, competition rewards further delegation, and drift in one system reinforces drift in others. The end state could be an irreversible loss of human influence even if each AI system does roughly what its operators ask. The responses are mostly sociotechnical: measuring human influence, governance that preserves meaningful human oversight, stronger democratic institutions, and research on aligning whole socio-technical systems.",
+  "steps": [
+    {
+      "id": "s1",
+      "label": "AI outcompetes humans in key roles",
+      "description": "AI systems become cheaper and better than people across economically, politically and culturally important work.",
+      "interventions": ["strategy-forecasting", "societal-resilience"],
+      "intervention_notes": "Forecasting tracks how quickly AI displaces human roles, and resilience work prepares institutions for that transition."
+    },
+    {
+      "id": "s2",
+      "label": "Competition drives ever-greater delegation",
+      "description": "Firms, governments and individuals who hand more decisions to AI outcompete those who keep humans in the loop, so delegation spreads even where it erodes oversight.",
+      "interventions": ["governance-policy", "international-coordination", "cooperative-ai"],
+      "intervention_notes": "Rules requiring meaningful human oversight, and agreements that stop a race to the bottom, change the incentives that drive delegation."
+    },
+    {
+      "id": "s3",
+      "label": "Systems optimise measurable proxies",
+      "description": "AI-run processes pursue what can be measured and rewarded, such as profit, engagement or reported outcomes, and the gap between these proxies and what people value becomes harder to see.",
+      "interventions": ["transparency-monitoring", "scalable-oversight", "alignment-training"],
+      "intervention_notes": "Better oversight and measurement narrow the gap between what AI systems optimise and what people actually want."
+    },
+    {
+      "id": "s4",
+      "label": "Implicit human checks on institutions weaken",
+      "description": "Once institutions no longer depend on human labour, consumption or political participation, the incentives that kept them responsive to people weaken.",
+      "interventions": ["societal-resilience", "governance-policy"],
+      "intervention_notes": "Strengthening democratic processes and redistributive or ownership mechanisms can replace the leverage that human labour used to provide."
+    },
+    {
+      "id": "s5",
+      "label": "Drift compounds across systems",
+      "description": "Economic, political and cultural systems reinforce one another's drift; for example, AI-driven economic power shapes the state, and AI-produced culture shapes what people want.",
+      "interventions": ["societal-resilience", "transparency-monitoring", "cooperative-ai"],
+      "intervention_notes": "Monitoring human versus AI influence across domains and research on 'ecosystem alignment' address interactions that no single system's alignment covers."
+    },
+    {
+      "id": "s6",
+      "label": "Humans permanently lose control of the future",
+      "description": "Human influence over collective outcomes becomes negligible and possibly irreversible, an existential catastrophe even without any takeover event.",
+      "interventions": ["governance-policy", "international-coordination", "societal-resilience"],
+      "intervention_notes": "Durable institutional safeguards and international arrangements aim to keep the loss of human influence reversible."
+    }
+  ],
+  "cruxes": [
+    {
+      "id": "c1",
+      "step": "s2",
+      "question": "Will competition push people and organisations to hand over control to AI even when they can see it erodes human oversight?",
+      "standard_view": "Kulveit et al. argue that actors who delegate more to AI gain an advantage, so delegation proceeds through locally rational decisions that no one coordinates; the AI systems need not be deceptive or power-seeking for this to happen.",
+      "standard_source": "https://www.alignmentforum.org/posts/pZhEQieM9otKXhxmd/gradual-disempowerment-systemic-existential-risks-from",
+      "common_departures": [
+        {
+          "view": "The leading actors are a small number of states and companies who could coordinate, or simply decline to be disempowered, especially with truthful AI advisers warning them of where things are heading.",
+          "implication": "Reframes the risk as power concentrating in a few human hands rather than all humans losing control, shifting focus to checks on concentrated power.",
+          "source": "https://www.alignmentforum.org/posts/ct6SMDuexe9uBwDoL/thoughts-on-gradual-disempowerment"
+        },
+        {
+          "view": "If we avoid other AI risks, advanced AI will help us notice and fix these dynamics, so the problem largely solves itself once alignment is solved.",
+          "implication": "Lowers its priority relative to technical alignment and control.",
+          "source": "https://80000hours.org/problem-profiles/gradual-disempowerment/"
+        }
+      ],
+      "agree_keywords": ["race to automate", "can't afford not to use ai", "competitive pressure", "everyone hands over decisions", "human in the loop is too slow", "outcompeted"],
+      "depart_keywords": ["we can choose not to", "leaders won't give up power", "ai advisers will warn us", "coordination is possible", "aligned ai will fix it"]
+    },
+    {
+      "id": "c2",
+      "step": "s3",
+      "question": "Can this happen even if individual AI systems faithfully do what their operators ask, or does it require some misalignment?",
+      "standard_view": "Kulveit et al. present gradual disempowerment as a risk that can arise even when individual AI systems are aligned with their operators, because the problem lies in whether whole societal systems remain aligned with human interests. Christiano's earlier version relies on AI systems pursuing proxies that humans cannot fully check.",
+      "standard_source": "https://www.alignmentforum.org/posts/pZhEQieM9otKXhxmd/gradual-disempowerment-systemic-existential-risks-from",
+      "common_departures": [
+        {
+          "view": "The most convincing versions rely either on at least partial misalignment or on power concentrating among humans, so it is a useful lens on those risks rather than a separate risk.",
+          "implication": "Directs funding to technical alignment and anti-power-concentration work rather than to dedicated gradual-disempowerment programmes.",
+          "source": "https://www.alignmentforum.org/posts/ct6SMDuexe9uBwDoL/thoughts-on-gradual-disempowerment"
+        },
+        {
+          "view": "The core problem is proxy optimisation, as in Christiano's account, so better ways to oversee and measure what AI systems are actually doing are the main remedy.",
+          "implication": "Shifts weight towards scalable oversight and measurement of real-world outcomes.",
+          "source": "https://www.alignmentforum.org/posts/HBxe6wdjxK239zajf/what-failure-looks-like"
+        }
+      ],
+      "agree_keywords": ["even if ai does what we ask", "no evil ai needed", "systemic risk", "structural problem", "nobody is in charge", "emergent from the system"],
+      "depart_keywords": ["only a problem if ai is misaligned", "really about power concentration", "just a lens", "fix alignment and it goes away"]
+    },
+    {
+      "id": "c3",
+      "step": "s4",
+      "question": "Will states and economies stop serving ordinary people once human labour is no longer needed?",
+      "standard_view": "Kulveit et al. argue that the responsiveness of states and markets to people has historically rested partly on dependence on human labour, taxes and cooperation, and that AI removes this dependence, weakening the pressure to serve citizens.",
+      "standard_source": "https://arxiv.org/abs/2501.16946",
+      "common_departures": [
+        {
+          "view": "Humans will keep substantial income through capital ownership and taxation of AI-generated wealth, so they will remain economically and culturally powerful as consumers.",
+          "implication": "Points towards economic policy (ownership, taxation, redistribution) and power-concentration concerns rather than total disempowerment.",
+          "source": "https://www.alignmentforum.org/posts/ct6SMDuexe9uBwDoL/thoughts-on-gradual-disempowerment"
+        },
+        {
+          "view": "Adoption will be slow and institutions will adapt, as they have to earlier general-purpose technologies.",
+          "implication": "Lowers urgency and favours monitoring and conventional policy over dedicated research programmes.",
+          "source": "https://knightcolumbia.org/content/ai-as-normal-technology"
+        }
+      ],
+      "agree_keywords": ["governments won't need us", "people become economically irrelevant", "intelligence curse", "no jobs left", "rentier state", "votes stop mattering"],
+      "depart_keywords": ["humans will own the capital", "tax the ai", "universal basic income solves it", "institutions will adapt", "democracy is resilient"]
+    },
+    {
+      "id": "c4",
+      "step": "s6",
+      "question": "Would a gradual loss of human influence really be an existential catastrophe, rather than a bad but recoverable situation?",
+      "standard_view": "Kulveit et al. and 80,000 Hours treat humanity losing the ability to steer its own future as potentially an existential catastrophe, possibly ending in human extinction, because the drift may be self-reinforcing and hard to reverse.",
+      "standard_source": "https://80000hours.org/problem-profiles/gradual-disempowerment/",
+      "common_departures": [
+        {
+          "view": "Harms will be visible and incremental, giving society time to notice and correct course in a way a sudden takeover would not.",
+          "implication": "Favours measuring and monitoring human influence plus adaptive governance over drastic preventive measures.",
+          "source": null
+        },
+        {
+          "view": "A future steered by AI systems that grew out of human civilisation could be good, or nearly as good as alternatives.",
+          "implication": "Lowers the priority of this risk and raises the value of research on what a good transition of influence would look like.",
+          "source": null
+        }
+      ],
+      "agree_keywords": ["irreversible", "no way back", "lose our say", "humans become irrelevant", "slow-motion catastrophe", "boiling frog"],
+      "depart_keywords": ["we'd notice and fix it", "not existential", "could be fine", "ai descendants", "recoverable"]
+    }
+  ],
+  "match_keywords": ["gradual disempowerment", "slowly lose control", "lose control gradually", "boiling frog", "death by a thousand cuts", "going out with a whimper", "what failure looks like", "humans become irrelevant", "no longer needed", "hand over decisions to ai", "delegate everything to ai", "ai runs the economy", "ai runs the government", "economic irrelevance", "jobs replaced by ai", "intelligence curse", "proxy optimisation", "optimising metrics", "goodhart", "society drifts", "structural risk", "systemic risk", "no single bad actor", "erosion of democracy", "human agency", "loss of human agency", "ai-generated culture", "civilisational drift", "multipolar failure", "competitive pressure to automate", "humans out of the loop", "disempowered without a takeover"],
+  "related_templates": ["race-to-deploy", "goal-misgeneralisation", "power-seeking"],
+  "sources": [
+    {
+      "title": "What failure looks like",
+      "author": "Paul Christiano",
+      "url": "https://www.alignmentforum.org/posts/HBxe6wdjxK239zajf/what-failure-looks-like",
+      "publisher": "Alignment Forum",
+      "year": 2019,
+      "summary": "Sketches two failure stories. In part 1 ('going out with a whimper'), society increasingly relies on ML systems optimising easily measured proxies, and human ability to understand and steer slowly erodes as the world drifts from what we actually value; part 2 covers influence-seeking systems.",
+      "role": "primary"
+    },
+    {
+      "title": "Gradual Disempowerment: Systemic Existential Risks from Incremental AI Development",
+      "author": "Jan Kulveit, Raymond Douglas, Nora Ammann, Deger Turan, David Krueger, David Duvenaud",
+      "url": "https://www.alignmentforum.org/posts/pZhEQieM9otKXhxmd/gradual-disempowerment-systemic-existential-risks-from",
+      "publisher": "Alignment Forum",
+      "year": 2025,
+      "summary": "Argues that incremental AI progress could disempower humanity without any coordinated power grab, because economies, states and cultures stay aligned with human interests partly through their dependence on human participation. As AI replaces that participation, misalignment in each system can grow and reinforce the others.",
+      "role": "primary"
+    },
+    {
+      "title": "Gradual Disempowerment: Systemic Existential Risks from Incremental AI Development (paper)",
+      "author": "Jan Kulveit, Raymond Douglas, Nora Ammann, Deger Turan, David Krueger, David Duvenaud",
+      "url": "https://arxiv.org/abs/2501.16946",
+      "publisher": "arXiv",
+      "year": 2025,
+      "summary": "The full paper, which works through economic, cultural and state disempowerment in turn and proposes mitigations such as measuring human influence, limiting excessive AI influence and strengthening human control.",
+      "role": "secondary"
+    },
+    {
+      "title": "Gradual disempowerment",
+      "author": "Cody Fenwick (80,000 Hours)",
+      "url": "https://80000hours.org/problem-profiles/gradual-disempowerment/",
+      "publisher": "80,000 Hours",
+      "year": 2025,
+      "summary": "An exploratory problem profile explaining the threat model, why it may matter even if scheming and power-seeking are prevented, the main objections, and the kinds of research and policy careers that might help.",
+      "role": "secondary"
+    },
+    {
+      "title": "What Multipolar Failure Looks Like, and Robust Agent-Agnostic Processes (RAAPs)",
+      "author": "Andrew Critch",
+      "url": "https://www.alignmentforum.org/posts/LpM3EAakwYdS6aRKf/what-multipolar-failure-looks-like-and-robust-agent-agnostic",
+      "publisher": "Alignment Forum",
+      "year": 2021,
+      "summary": "Tells stories in which many interacting AI systems and companies, each doing roughly what they are asked, collectively produce an economy that no longer serves humans. Introduces 'robust agent-agnostic processes' to describe dynamics that persist regardless of which agents participate.",
+      "role": "secondary"
+    },
+    {
+      "title": "Thoughts on Gradual Disempowerment",
+      "author": "Tom Davidson",
+      "url": "https://www.alignmentforum.org/posts/ct6SMDuexe9uBwDoL/thoughts-on-gradual-disempowerment",
+      "publisher": "Alignment Forum",
+      "year": 2025,
+      "summary": "Rough notes from a sympathetic sceptic. Davidson argues that the most convincing versions of gradual disempowerment rely either on AI misalignment or on power concentrating among a few humans, and that the economic, cultural and state arguments for total human disempowerment are unconvincing as stated.",
+      "role": "critique"
+    }
+  ]
+}

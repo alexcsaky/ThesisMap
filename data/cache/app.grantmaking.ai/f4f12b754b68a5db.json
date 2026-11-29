@@ -1,0 +1,50 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/a874d7e0-35da-48b0-a559-a7da5f99dc1b",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/a874d7e0-35da-48b0-a559-a7da5f99dc1b",
+ "fetched_at": "2026-11-29T01:26:52.383Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "a874d7e0-35da-48b0-a559-a7da5f99dc1b",
+   "name": "AGF: Runtime Policy Enforcement and Cryptographic Audit Trails for AI Agents",
+   "descriptionShort": "An Open-Source Protocol that proves every AI agent abided by rules and provides an audit trail",
+   "descriptionMedium": null,
+   "descriptionFull": "# Project summary\n\nThis has been a dedicated R&D research project for over a year during which we've stress tested and modified the architecture to reflect market advancements\\. Our aim is to prevent AI going rogue and prevent breakouts\\. We do this by building a small gate outside each AI agent which is known as the Agentic Governance Framework\\. Every action an agent makes is checked against rules and proof is logged providing a compliance trail\\. It's all open\\-source under Apache 2\\.0 and free for anyone to use\\.\n\n# What are this project's goals? How will you achieve them?\n\nWe have three project goals\\. These include building a verified message parser and policy checker in Rust and using Verus and Kani to provide the mathematical proof\\. Secondly providing an immutable audit log of every decision made which is cryptographically signed and hash\\-chained so that any attempt to edit or delete past decisions breaks the chain\\. And lastly showing how this maps to emerging standards such as the Cloud Security Alliance \\(CSA\\)\\.\n\nWe're building this to plug into standard MCP tool servers and AI safety eval harnesses like Inspect so as to be as flexible as we can\\. When we've finished we will publish the code, the proofs as well as a technical report to show what did and didn't work\\.\n\nTo be clear on our threat model: our proofs cover the parser, policy engine and audit log \\- we still rely on standard OS/container isolation around the gate itself in this first release\\.\n\n# How will you know it worked?\n\nOur success criteria fall into 5 distinct buckets\\. Firstly is knowing that the maths checks out and that our code expresses proof without skipping anything\\. As it's mathematically bound this should prevent non\\-compliant actions from slipping through\\. Secondly is getting expert certification that what we said we did is actually the case and that we didn't miss anything out \\. Third is making the black box tamper proof so anyone can access the decision log and see if it has been manipulated in any way, either by an agent or an operator\\. Fourth is ensuring that when red teamed that it can't be broken\\. We simulate rogue agents and sandbox escape attacks all the time checking that performance is optimal\\. And lastly I think knowing that the community is using it and seeing broad adoption is our strongest indicator that this has been a successful project\\.\n\n# How will this funding be used?\n\nFully staffing this project with FTEs would cost $300,000\\+ which is why we have applications pending with ARIA, Coefficient Giving and OpenAI\\. The $150,000 funds the immediate sprint so we don't wait months on institutional grant cycles\\. As you'd expect the majority goes on engineering costs \\- this covers Rust, cryptography and formal methods across the team\\. $60,000 to build the message parser, $35,000 for the immutable audit trail\\. $15,000 for CTO architectural integration, CI/CD proof pipelines and mapping our controls to CSA guidelines\\. We budgeted $20,000 for the cost of compute, $12,000 for independent reviewers and $8,000 for publication and dissemination which includes the technical report written above\\. $75,000 covers the cost of the verified parser/checker should you wish to just fund this initially and tranche the $150,000 to agreed milestones\\. Neither I nor our advisory board draw any salary from this grant\\.\n\n# Who is on your team? What's your track record on similar projects?\n\nAcross the team we've shipped zero\\-trust infrastructure, formal verification tooling, Ethereum attestation systems and container systems globally\\.\n\n- **[Dan Padbury](https://www.linkedin.com/in/danpadbury/)****, Founder and CEO\\.** Spent his early career in finance at JPMorgan, BlackRock, Barclays, Wachovia and UBS, followed by ten years building start\\-ups\\. Leads strategy, fundraising and product, and brings the customer view AGF is built for\\.\n- **[Olivier Van Acker,](https://www.linkedin.com/in/olivierva/)** **CTO\\.** Ex\\-McKinsey\\. Led Codify, a zero\\-trust engineering project\\. Runs engineering and the technical roadmap\\.\n- **[Hridam Basu](https://www.linkedin.com/in/hridam-basu/)****, Head of Architecture\\.** Ex\\-Ethereum Foundation\\. Designs AGF’s evidence and attestation layer: how outsiders can check what an agent did\\.\n- **[Jamie Cunliffe](https://www.linkedin.com/in/jamie-cunliffe/)****, Systems Engineering\\.** Ex\\-Arm\\. Low\\-level systems and hardware experience for the secure kernel and attestation work\\.\n- **[Valerii Iatsko](https://www.linkedin.com/in/viatsko/)****, Verification and Rust\\.** Ex\\-Google and Microsoft\\. Rust and formal verification, building and proving the gatekeeper code\\.\n\n**Advisory board**\n\n- **[Prof\\. Achim D\\. Brucker](https://www.linkedin.com/in/adbrucker/)****\\.** Chair in Cyber Security, University of Exeter\\. Formal methods expert advising on AGF’s proofs\\.\n- **[Justin Cormack](https://www.linkedin.com/in/justincormack/)****\\.** Former CTO of Docker\\. Deep experience of containers and isolation, and of how they fail\\.\n- **[David Clarke](https://www.linkedin.com/in/dgclarke/)****\\.** Ex PayPal and Onfido\\. Payments, identity verification and regulated finance\\.\n- **[Ben Koppelman](https://www.linkedin.com/in/ben-koppelman/)****\\.** AI safety and governance\\.\n\n# What are the most likely causes and outcomes if this project fails?\n\nThings we need to be aware of are formal verification bottlenecks as writing with Verus and Kani invariants can be drawn out and that our development timeline doesn't slip\\. No pressure Olivier\\!\\! There's also the risk of making the initial policy grammar too rigid for real\\-world agent workflows\\. Should full verification hit a bottleneck, we'll ship the verified parser first and explain where the proof tooling stalled with an honest review that we will roll into phase 2\\. If everything runs like clockwork then we'll be back for phase 2 in the spring\\.\n\n# How much money have you raised in the last 12 months, and from where?\n\nZero so far\\. We've spent a long time making sure that the architecture is as robust as possible\\. It's only the last week that we've published this project to grant platforms seeking funding\\. If only AI safety were as popular as frontier models\\.\n\nThis grant goes to Genesis50 Ltd \\(UK\\) ringfenced strictly for this Apache 2\\.0 open\\-source work, with separate accounting so no commercial projects are paid for by you\\.",
+   "theoryOfChange": null,
+   "trackRecord": null,
+   "websiteUrl": null,
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": {
+    "goal": 150000,
+    "minimum": 25000
+   },
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": [
+    {
+     "url": "https://manifund.org/projects/agf-runtime-policy-enforcement-and-cryptographic-audit-trails-for-ai-agents",
+     "platform": "Manifund"
+    }
+   ],
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/a874d7e0-35da-48b0-a559-a7da5f99dc1b/grants",
+   "createdAt": "2026-11-17T17:48:30.705Z",
+   "updatedAt": "2026-11-28T07:43:59.275Z"
+  }
+ }
+}

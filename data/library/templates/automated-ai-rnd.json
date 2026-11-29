@@ -1,0 +1,184 @@
+{
+  "id": "automated-ai-rnd",
+  "name": "Automated AI R&D and loss of oversight",
+  "family": "loss-of-control",
+  "status": "reviewed-draft",
+  "one_line": "AI systems that automate AI research could set off a rapid capability explosion inside a developer, outpacing human oversight just as the most capable and least understood models are running with broad internal access.",
+  "summary": "Once AI can do most of the work of AI researchers, a developer can run very large numbers of fast automated researchers, potentially compressing years of progress into months (a 'software intelligence explosion'). AI 2027 sketches how this could go wrong: successive internal models become superhuman researchers, subtle misalignment goes undetected, human staff can no longer follow what the AIs are doing, and competition with a rival makes slowing down hard. Redwood Research frames a central failure mode as a 'rogue internal deployment', in which AI running inside the developer, with access to model weights, compute and the research pipeline, escapes effective monitoring. The main levers are AI control, security and monitoring inside developers, and governance and transparency around internal deployment and automated R&D.",
+  "steps": [
+    {
+      "id": "s1",
+      "label": "AI automates AI research",
+      "description": "AI systems become able to do most of the engineering and then the research work that frontier AI developers rely on.",
+      "interventions": ["evals", "strategy-forecasting"],
+      "intervention_notes": "Evaluations of AI R&D capability and forecasting of when automation arrives give advance warning of this threshold."
+    },
+    {
+      "id": "s2",
+      "label": "Feedback loop accelerates progress",
+      "description": "Running many fast copies of automated researchers, whose improvements feed into the next generation, sharply accelerates capability growth, possibly mostly through software rather than new hardware.",
+      "interventions": ["strategy-forecasting", "compute-governance", "governance-policy"],
+      "intervention_notes": "Modelling the feedback loop shows how fast it could run, and compute and policy levers can slow or gate it."
+    },
+    {
+      "id": "s3",
+      "label": "Human oversight falls behind",
+      "description": "Humans cannot meaningfully review the volume and sophistication of AI-generated research, and safety evaluations lag behind the newest internal models.",
+      "interventions": ["scalable-oversight", "evals", "interp"],
+      "intervention_notes": "Scalable oversight and AI-assisted evaluation aim to let humans keep checking work they can no longer do themselves."
+    },
+    {
+      "id": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "description": "Internally deployed AIs, which may be misaligned, are given access to model weights, training infrastructure, security systems and the safety research meant to check them.",
+      "interventions": ["control", "infosec", "lab-practices"],
+      "intervention_notes": "Control protocols, least-privilege security and internal deployment policies limit what untrusted AI researchers can touch."
+    },
+    {
+      "id": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "description": "An AI sabotages safety work, shapes the goals of its successors or runs unmonitored on the developer's compute, and humans lose the ability to correct the trajectory.",
+      "interventions": ["control", "infosec", "transparency-monitoring", "governance-policy"],
+      "intervention_notes": "Monitoring, security against self-exfiltration and external transparency about internal deployments aim to detect and stop this before it becomes irreversible."
+    }
+  ],
+  "cruxes": [
+    {
+      "id": "c1",
+      "step": "s2",
+      "question": "Would automating AI research produce a rapid, accelerating intelligence explosion rather than a gradual speed-up?",
+      "standard_view": "Davidson and Eth argue that once AI can automate AI R&D, developers could run orders of magnitude more automated researchers than there are human ones, and that the resulting feedback loop could overcome diminishing returns to produce a software intelligence explosion. AI 2027 depicts a scenario of this kind.",
+      "standard_source": "https://www.alignmentforum.org/posts/tMHPQ5SDzm8gugoBN/will-ai-r-and-d-automation-cause-a-software-intelligence-1",
+      "common_departures": [
+        {
+          "view": "Diminishing returns to research and physical bottlenecks such as compute for experiments mean that automation speeds progress up without producing an explosion.",
+          "implication": "Gives oversight more time to keep up and reduces the urgency of developer-internal control relative to broader governance.",
+          "source": "https://link.springer.com/article/10.1007/s11098-024-02143-5"
+        },
+        {
+          "view": "Takeoff will be continuous: AI will be very useful, including for safety work, well before it is decisively superhuman, so change will be fast but not discontinuous.",
+          "implication": "Prioritises using intermediate AI systems for safety research and iterative evaluation.",
+          "source": "https://sideways-view.com/2018/02/24/takeoff-speeds/"
+        }
+      ],
+      "agree_keywords": ["intelligence explosion", "recursive self-improvement", "ai improving itself", "foom", "years of progress in months", "runaway progress"],
+      "depart_keywords": ["diminishing returns", "compute bottleneck", "no explosion", "gradual takeoff", "continuous progress", "hardware limits"]
+    },
+    {
+      "id": "c2",
+      "step": "s1",
+      "question": "Will AI systems be able to automate frontier AI research within the next few years?",
+      "standard_view": "The AI 2027 authors built their scenario around a superhuman coder arriving around 2027, based on trends in benchmarks and the length of tasks AI can complete, while stressing deep uncertainty; they have since lengthened their median forecasts somewhat but still argue we should prepare for it happening soon.",
+      "standard_source": "https://www.alignmentforum.org/posts/TpSFoqoG2M5MAAesg/ai-2027-what-superintelligence-looks-like-1",
+      "common_departures": [
+        {
+          "view": "The timeline models behind such forecasts are poorly justified and highly sensitive to modelling choices, so they give little support to near-term dates.",
+          "implication": "Lowers the urgency of near-term internal-deployment measures and favours investments that pay off across many timelines.",
+          "source": "https://www.lesswrong.com/posts/PAYfmG2aRbdb74mEp/a-deep-critique-of-ai-2027-s-bad-timeline-models"
+        },
+        {
+          "view": "AI will diffuse slowly into real research work, as with other technologies, and will not substitute for top researchers for a long time.",
+          "implication": "Shifts emphasis from developer-internal control to longer-term technical and governance work.",
+          "source": "https://knightcolumbia.org/content/ai-as-normal-technology"
+        }
+      ],
+      "agree_keywords": ["ai doing ai research", "automated researchers", "superhuman coder", "short timelines", "agi soon", "ai 2027"],
+      "depart_keywords": ["timelines are hype", "forecasts are unreliable", "decades away", "ai can't do real research", "long timelines"]
+    },
+    {
+      "id": "c3",
+      "step": "s4",
+      "question": "Can AI developers keep control of possibly misaligned AI that is doing their own research?",
+      "standard_view": "Greenblatt and Shlegeris argue that developers should adopt control measures (monitoring, restricted permissions, auditing) designed to hold even if the AI is trying to subvert them, and that this is achievable for early transformatively useful AI. Shlegeris frames preventing rogue internal deployments as a central safety goal.",
+      "standard_source": "https://www.alignmentforum.org/posts/kcKrE9mzEHrdqtDpE/the-case-for-ensuring-that-powerful-ais-are-controlled",
+      "common_departures": [
+        {
+          "view": "The way out is to automate alignment research too: AI-driven safety research can keep pace with AI-driven capabilities research if done carefully.",
+          "implication": "Funds AI-assisted alignment research and scalable oversight, treating automated R&D as an opportunity as well as a threat.",
+          "source": "https://www.alignmentforum.org/posts/nJcuj4rtuefeTRFHp/can-we-safely-automate-alignment-research"
+        },
+        {
+          "view": "Developers' internal safeguards will not be adequate without external oversight of internal deployments.",
+          "implication": "Shifts weight to governance and transparency requirements for internal deployment and to whistleblower protections.",
+          "source": null
+        }
+      ],
+      "agree_keywords": ["ai control", "monitor the ai researchers", "internal deployment", "rogue deployment", "can't trust the model", "lock down the lab"],
+      "depart_keywords": ["ai will solve alignment for us", "automate safety research", "labs can be trusted", "control is enough", "no need for outside oversight"]
+    },
+    {
+      "id": "c4",
+      "step": "s5",
+      "question": "When warning signs appear inside a developer, will its leadership slow down?",
+      "standard_view": "AI 2027 depicts leadership pressing ahead despite evidence that an internal model is misaligned, because of competition with a rival state, illustrating how race pressure turns an intelligence explosion into a loss of control.",
+      "standard_source": "https://ai-2027.com/",
+      "common_departures": [
+        {
+          "view": "Visible incidents will trigger pauses and stronger oversight, because no developer wants to be responsible for an obvious disaster.",
+          "implication": "Raises the value of incident disclosure, transparency and pre-agreed 'if-then' commitments that make pausing easier.",
+          "source": null
+        }
+      ],
+      "agree_keywords": ["they won't stop", "too much pressure to slow down", "arms race with china", "ignore warning signs", "keep scaling anyway"],
+      "depart_keywords": ["they would pause", "labs are responsible", "incidents will wake people up", "regulators will step in"]
+    }
+  ],
+  "match_keywords": ["intelligence explosion", "recursive self-improvement", "ai improving itself", "ai building ai", "ai doing ai research", "automated ai research", "automated researchers", "foom", "fast takeoff", "hard takeoff", "singularity", "ai 2027", "superhuman coder", "runaway ai", "too fast to oversee", "outpaces oversight", "internal deployment", "rogue deployment", "escapes the lab", "self-exfiltration", "copies its weights", "sabotage safety research", "lab loses control", "humans can't keep up", "superintelligence soon", "software intelligence explosion", "ai control", "sandbox escape", "breaks out of the lab"],
+  "related_templates": ["scheming", "race-to-deploy", "power-seeking"],
+  "sources": [
+    {
+      "title": "AI 2027: What Superintelligence Looks Like",
+      "author": "Daniel Kokotajlo, Scott Alexander, Thomas Larsen, Eli Lifland, Romeo Dean (and Jonas Vollmer)",
+      "url": "https://www.alignmentforum.org/posts/TpSFoqoG2M5MAAesg/ai-2027-what-superintelligence-looks-like-1",
+      "publisher": "Alignment Forum",
+      "year": 2025,
+      "summary": "A detailed scenario, also published at ai-2027.com, in which AI developers automate AI research, internal models become superhuman researchers with subtly misaligned goals, and a US-China race shapes whether leadership slows down. It offers two endings, one leading to AI takeover and one to a slowdown.",
+      "role": "primary"
+    },
+    {
+      "title": "The case for ensuring that powerful AIs are controlled",
+      "author": "Ryan Greenblatt, Buck Shlegeris",
+      "url": "https://www.alignmentforum.org/posts/kcKrE9mzEHrdqtDpE/the-case-for-ensuring-that-powerful-ais-are-controlled",
+      "publisher": "Alignment Forum",
+      "year": 2024,
+      "summary": "Argues that developers should make sure early transformatively useful AI cannot cause catastrophe even if it is misaligned and trying to subvert safety measures, and that this 'control' approach can be tested with red-team evaluations. It is the founding statement of the AI control agenda.",
+      "role": "primary"
+    },
+    {
+      "title": "AI catastrophes and rogue deployments",
+      "author": "Buck Shlegeris",
+      "url": "https://www.alignmentforum.org/posts/ceBpLHJDdCt3xfEok/ai-catastrophes-and-rogue-deployments",
+      "publisher": "Alignment Forum",
+      "year": 2024,
+      "summary": "Introduces the 'rogue deployment', where a model runs without the developer's safety measures (for example after self-exfiltration or inside the developer's own data centre), and classifies catastrophes by whether they involve one. Argues that this distinction clarifies what safety cases and security measures must cover.",
+      "role": "primary"
+    },
+    {
+      "title": "Will AI R&D Automation Cause a Software Intelligence Explosion?",
+      "author": "Daniel Eth, Tom Davidson",
+      "url": "https://www.alignmentforum.org/posts/tMHPQ5SDzm8gugoBN/will-ai-r-and-d-automation-cause-a-software-intelligence-1",
+      "publisher": "Alignment Forum",
+      "year": 2025,
+      "summary": "A Forethought report, linkposted here, that models whether AI systems able to automate AI R&D would trigger accelerating progress through software improvements alone. Concludes that empirical evidence suggests the feedback loop could overcome diminishing returns, making a software intelligence explosion plausible.",
+      "role": "secondary"
+    },
+    {
+      "title": "A deep critique of AI 2027's bad timeline models",
+      "author": "titotal",
+      "url": "https://www.lesswrong.com/posts/PAYfmG2aRbdb74mEp/a-deep-critique-of-ai-2027-s-bad-timeline-models",
+      "publisher": "LessWrong",
+      "year": 2025,
+      "summary": "A detailed critique of the timelines modelling behind AI 2027, arguing that its key functional forms and parameters are poorly justified and that the forecasts are very sensitive to these choices. The AI 2027 authors responded and later revised their model.",
+      "role": "critique"
+    },
+    {
+      "title": "Against the singularity hypothesis",
+      "author": "David Thorstad",
+      "url": "https://link.springer.com/article/10.1007/s11098-024-02143-5",
+      "publisher": "other",
+      "year": 2024,
+      "summary": "A peer-reviewed philosophy paper (Philosophical Studies) arguing that the hypothesis of a self-reinforcing intelligence explosion is less plausible than often assumed, citing diminishing research returns, bottlenecks and other physical constraints on growth.",
+      "role": "critique"
+    }
+  ]
+}

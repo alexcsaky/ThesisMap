@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/ffa9d923-9540-407e-a7f8-e317e815e8cc",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/ffa9d923-9540-407e-a7f8-e317e815e8cc",
+ "fetched_at": "2026-11-29T01:30:17.485Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "ffa9d923-9540-407e-a7f8-e317e815e8cc",
+   "name": "Confidently Wrong: Calibration Risks in LLMs for African Languages",
+   "descriptionShort": "Evaluates four open-weight LLMs on African-language benchmarks and tests per-language temperature scaling to reduce overconfidence and improve calibration without retraining.",
+   "descriptionMedium": null,
+   "descriptionFull": "Large language models are increasingly used in African languages, but little is known about whether their confidence remains trustworthy. We evaluate four open-weight LLMs across African-language truthfulness and knowledge benchmarks and find a consistent safety risk: models become less accurate while remaining highly confident, leading to systematic overconfidence and substantially worse calibration than in English. This increases the likelihood that users will trust incorrect information in high-stakes settings such as health, education, and civic information. We show that simple per-language temperature scaling dramatically reduces calibration error without retraining, restoring confidence estimates to near-English levels. Our results highlight calibration as an overlooked African AI safety challenge and demonstrate a practical deployment-time intervention for reducing confidently wrong model outputs.\n\n- **Hackathon paper:** [Confidently Wrong: Measuring and Mitigating Calibration Risks in LLMs for African Languages](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/883aae44f6509f16-60187e23-3c64-4167-8a80-b25e099cd56a-apart_ai_safety_hackathon_team_AIMS.pdf)\n- **Code:** [github.com/rexsimiloluwah/aims-team-apart-ai-safety-hackathon](https://github.com/rexsimiloluwah/aims-team-apart-ai-safety-hackathon)\n- **Slides:** [Slides](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/a403d8176c2ec250-e5027-a310-4d54-8356-97db0cdae0f2-apart_ai_safety_hackathon_team_AIMS_slides.pdf)\n- **Recording:** [Presentation recording](https://drive.google.com/file/d/10CNcyT0yPXiULt2okxU5Pz1Topx2OV_h/view?usp=sharing)",
+   "theoryOfChange": "Imagine a patient asking an LLM about their symptoms in their native language. The model confidently recommends a treatment, but its advice is wrong. The patient, unaware of the model’s uncertainty, follows it and suffers harm.\n\nThis risk is particularly concerning for low-resource languages, where model reliability is often less thoroughly evaluated. In healthcare and other critical areas, a confident but incorrect answer can have serious consequences.\n\nThis research will identify calibration failures across models and languages and evaluate techniques that help models communicate uncertainty, abstain when appropriate, or defer to healthcare professionals. By releasing reproducible benchmarks, evaluation tools and research findings, we aim to help developers assess reliability beyond accuracy alone and build safer, more trustworthy multilingual AI systems.",
+   "trackRecord": "Global South AIS Hackathon (Apart Research), 2026",
+   "websiteUrl": "https://apartresearch.com/project/confidently-wrong-measuring-and-mitigating-calibration-risks-in-llms-for-african-languages-hrve",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/ffa9d923-9540-407e-a7f8-e317e815e8cc/grants",
+   "createdAt": "2026-10-16T03:30:08.169Z",
+   "updatedAt": "2026-10-16T03:30:08.169Z"
+  }
+ }
+}

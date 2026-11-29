@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/8ddf21c8-a711-44a5-9ddf-df2923f447fb",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/8ddf21c8-a711-44a5-9ddf-df2923f447fb",
+ "fetched_at": "2026-11-29T01:34:22.597Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "8ddf21c8-a711-44a5-9ddf-df2923f447fb",
+   "name": "CIVILIZATION MEETS AI:  HOW SHOULD HUMANITY RELATE TO ADVANCED AI?",
+   "descriptionShort": "A pilot curriculum of six Socratic seminars for educators and other nontechnical learners.",
+   "descriptionMedium": null,
+   "descriptionFull": "Advanced AI raises questions that nontechnical adults increasingly encounter but rarely have a structured place to examine: What could go wrong? What human values should guide its development and use? How should citizens, educators, managers, and community leaders respond when experts disagree?\r\n\r\nCivilization Meets AI is a six-session, in-person Socratic seminar pilot for approximately 20 educators and other nontechnical adults in Phoenix. Over eight to ten weeks, participants will examine six connected concerns: fear and existential risk; misalignment; loss of control; catastrophic misuse; the concentration or corruption of power; and the atrophy of human judgment.\r\n\r\nEach 2.5-hour session will combine accessible background material, structured discussion, concrete scenarios, and reflective exercises. This is not technical AI training. It is public-facing AI literacy: helping participants understand competing arguments, identify tradeoffs, distinguish evidence from rhetoric, and form more thoughtful judgments about advanced AI.\r\n\r\nThe pilot will produce a reusable facilitator guide, participant workbook, supporting materials, and an evaluation record to improve the model for future cohorts. The immediate goal is a rigorous, welcoming space in which people without technical backgrounds can reason clearly about a technology that will increasingly shape their lives and institutions.",
+   "theoryOfChange": "The guiding principle of Civilization Meets AI is simple: clarity of thought before rashness of action.\r\n\r\nChoices about advanced AI will not be made by engineers alone. They will also be shaped by educators, parents, managers, public officials, voters, journalists, and community leaders. Yet many people who will live with those choices lack an accessible framework for understanding the major risks, uncertainties, tradeoffs, and value judgments involved.\r\n\r\nThis pilot addresses that gap by giving nontechnical adults a structured way to engage serious questions about advanced AI. Participants will leave better able to explain key concerns, recognize where reasonable people disagree, evaluate claims more carefully, and discuss difficult issues without collapsing into either panic or complacency.\r\n\r\nThe project will be evaluated through participation, structured feedback, and participant reflection. Its tangible outputs—a tested seminar curriculum, facilitator guide, participant materials, and evaluation findings—will make later delivery less costly and more effective.\r\n\r\nA six-session pilot will not solve AI risk. Its contribution is more practical and more credible: building the public capacity for informed, responsible judgment. If the pilot succeeds, participants can carry that capacity into classrooms, workplaces, families, and civic conversations, while the materials can support future cohorts and adaptation by other facilitators.",
+   "trackRecord": null,
+   "websiteUrl": null,
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": "https://diutdftdtbvrfsfxktit.supabase.co/storage/v1/object/public/org_images/projects/8ddf21c8-a711-44a5-9ddf-df2923f447fb/square-9edf5bcc-e6d4-475c-8f44-e44ef18324a5.png",
+   "location": null,
+   "teamSize": 1,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/8ddf21c8-a711-44a5-9ddf-df2923f447fb/grants",
+   "createdAt": "2026-07-14T06:41:28.398Z",
+   "updatedAt": "2026-10-21T20:02:55.117Z"
+  }
+ }
+}

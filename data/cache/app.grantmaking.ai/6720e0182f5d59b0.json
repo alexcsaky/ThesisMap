@@ -1,0 +1,53 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/ee620516-46dc-44d8-9c33-8ff7fcbfeca9/grants?limit=100",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/ee620516-46dc-44d8-9c33-8ff7fcbfeca9/grants?limit=100",
+ "fetched_at": "2026-11-29T01:34:40.125Z",
+ "status": 200,
+ "data": {
+  "data": [
+   {
+    "id": "b9b4c677-7b6d-47d8-8cef-41428f964460",
+    "name": "Ryan Kidd → Flourishing Futures Fellowship",
+    "purpose": null,
+    "truncated": false,
+    "amount": "10000",
+    "amountHidden": false,
+    "currency": "USD",
+    "dateAwarded": "2026-07-15",
+    "dateAwardedPrecision": "day",
+    "funder": {
+     "type": "person",
+     "id": "0090ecfc-0c70-426c-bb3d-cf2d9afb96c5",
+     "name": "Ryan Kidd",
+     "apiPath": null
+    },
+    "recipient": {
+     "type": "project",
+     "id": "ee620516-46dc-44d8-9c33-8ff7fcbfeca9",
+     "name": "Flourishing Futures Fellowship",
+     "apiPath": "/api/v1/projects/ee620516-46dc-44d8-9c33-8ff7fcbfeca9"
+    },
+    "source": "manifund",
+    "reporterKind": null,
+    "provenanceLabel": null,
+    "sourceUrl": "https://manifund.org/projects/flourishing-futures-fellowship",
+    "audience": "public",
+    "privacyLevel": "public",
+    "webUrl": "https://app.grantmaking.ai/grants/b9b4c677-7b6d-47d8-8cef-41428f964460",
+    "apiPath": "/api/v1/grants/b9b4c677-7b6d-47d8-8cef-41428f964460",
+    "createdAt": "2026-07-15T03:35:19.694Z",
+    "updatedAt": "2026-07-16T03:05:12.064Z"
+   }
+  ],
+  "meta": {
+   "total": 1,
+   "limit": 100,
+   "offset": 0,
+   "totals": {
+    "amount": "10000",
+    "currency": "USD",
+    "hiddenAmountCount": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/acb90928-12c5-4f14-a466-ee2261f50f8f",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/acb90928-12c5-4f14-a466-ee2261f50f8f",
+ "fetched_at": "2026-11-29T01:26:02.405Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "acb90928-12c5-4f14-a466-ee2261f50f8f",
+   "name": "AIPS: A Safety Guard for AI Agents and Cloud Infrastructure",
+   "descriptionShort": "A safety system that sits between your system and your AI agents, also protects your system, cloud accounts and infrastructure.",
+   "descriptionMedium": null,
+   "descriptionFull": "**Project summary**  \nAIPS \\(Autonomous Infrastructure Protection System\\) is made to stop your AI agent from messing up your things after it goes rogue, and to protect your cloud and infrastructure from attacks\\. It works in 2 ways: 1\\) with AI agents, and 2\\) protecting infrastructure, systems and accounts\\.\n\nWith agents, it sits between your system and the agent, analyses what the agent is doing and takes action\\. It is a 3\\-level system\\. L1 checks every action the agent tries to take and the task it is performing, and passes it to L2\\. L2 decides whether it is a false flag or an actual issue\\. L2 handles lower\\-risk issues and fixes them using its playbooks\\. If the problem is severe, it passes it to L3, which decides and fixes major problems if it can, or simply freezes your agent until you unfreeze it\\. L3 can also revert the changes the agent made, because AIPS saves a copy of files before the agent changes them\\. A live test was conducted, and AIPS successfully stopped Claude Code and froze it\\. All of this is recorded in a tamper\\-evident audit log, so agents can’t secretly edit it later\\.\n\nIn infrastructure, it has the same 3 levels, with 8 detector bots covering different types of data \\(health, thresholds, anomalies, capacity, configuration drift, open ports, certificate expiry and outside alerts\\), and live log recording\\. It also has traffic valves that protect it from overload, and identity and access protection\\. That means it sets a permission limit for each specific person, and if anyone crosses that safe limit, they get flagged and actions are taken, like freezing the account\\. There’s also an appeal process if someone gets frozen by mistake\\. It is also proven in live Google Cloud tests\\.\n\nRepo: [https://github\\.com/harshithkala2\\-debug/autonomous\\-infrastructure\\-protection\\-system](https://github.com/harshithkala2-debug/autonomous-infrastructure-protection-system)  \nReport: [https://github\\.com/harshithkala2\\-debug/autonomous\\-infrastructure\\-protection\\-system/blob/main/docs/AIPS\\_Field\\_Test\\_Report\\.pdf](https://github.com/harshithkala2-debug/autonomous-infrastructure-protection-system/blob/main/docs/AIPS_Field_Test_Report.pdf)\n\n**What are this project’s goals? How will you achieve them?**  \nI want it to connect to multiple platforms, more than just Claude Code\\. I want to do heavy testing on it, like red\\-team tests\\. I want to add various new features, but they can’t be added until we test them, because without tests they are just another thing on a list with no proof\\. And I want to see real users using it: real\\-world adoption, making it stronger and better\\.\n\n**How will you know it worked?**  \nThrough the numbers\\. Everything is released, and a report is made and added to our repo, so you can check it there\\. You’ll also see other numbers, like downloads, GitHub stars, new tests, actual working features, benchmark results and everything else\\. After all, it is public\\. For me personally, I would like to see it with more strong working features, real users and high results\\.\n\n**How will this funding be used?**\n\nRight now i build and test everything on an i3 laptop with 4 GB RAM it barely runs the tests and i cant run real multiple machines or heavy tests on it so most of the money goes into things that let me test AIPS for real\n\n**At $1\\.5K \\(Minimum\\)**\n\n**Weaker PC ~$1,300:** At the minimum i can only get a weaker PC like a Ryzen 7 or i7 with 32 GB RAM and an SSD but no strong GPU its still a big upgrade from my laptop i can run the hub and a few nodes as real virtual machines and do longer tests but it cant run AI models locally so all AI agent testing would need paid APIs\n\n**Cloud and AI testing ~$200:** Small cloud costs and AI API credits to test AIPS with real AI agents and a few real cloud machines\n\n**At $8\\.5K \\(Maximum\\)**\n\n**Strong PC ~$3,000:** A PC with a Ryzen 9 or i9 64 GB RAM a fast SSD and a good GPU with this i can run many nodes as real virtual machines and run AI models locally like with Ollama so i can test AIPS against real AI agents without paying for every test and do heavy red team tests and long runs\n\n**Cloud accounts ~$2,000:** AWS and Google Cloud and Azure free tiers block a lot so with this i can test AIPS on real separate machines in the cloud and test the infrastructure part live like VM restart firewall and scaling which i could only test on an emulator so far\n\n**AI agent testing ~$1,200:** API costs to run real AI agents against AIPS for red team tests so i can see how many tricky commands get through and fix them\n\n**Outside security review ~$1,500:** Paying someone outside to test and try to break AIPS so its not just me saying it works\n\n**Hosting and tools ~$800:** Running a hub online so people can try it hosting the docs and benchmark results and tools i need for testing\n\n**Everything i do with the money gets tested and the results go in the public report in the repo so anyone can check where it went**\n\n**Who is on your team? What’s your track record on similar projects?**  \nIt’s just me, and I am 15\\. I designed the whole system and how it works, and I ran the tests\\. I used an AI assistant for the coding work\\. My track record is AIPS itself\\. You can see that it is constantly being updated, upgraded and tested\\.\n\n**What are the most likely causes and outcomes if this project fails?**  \nThe most likely reasons are no users, or attackers finding tricks to bypass it before it gets upgraded\\. If I don’t get funding, it will hit a limit, because upgrading it on simulations alone hides a lot\\. And I have school, so if it doesn’t work and school gets harder, I won’t have a reason to focus on it\\. But even if it fails, it is public and has test reports, so someone else can fix it and use it\\.\n\n**How much money have you raised in the last 12 months, and from where?**  \n$0 so far, from anywhere\\. I built it with no budget, just my laptop\\.",
+   "theoryOfChange": null,
+   "trackRecord": null,
+   "websiteUrl": null,
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": {
+    "goal": 8500,
+    "minimum": 1500
+   },
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": [
+    {
+     "url": "https://manifund.org/projects/aips-an-open-source-guard-that-stops-ai-agents-from-doing-harmful-things-and-u",
+     "platform": "Manifund"
+    }
+   ],
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/acb90928-12c5-4f14-a466-ee2261f50f8f/grants",
+   "createdAt": "2026-11-23T10:41:03.478Z",
+   "updatedAt": "2026-11-28T07:43:59.275Z"
+  }
+ }
+}

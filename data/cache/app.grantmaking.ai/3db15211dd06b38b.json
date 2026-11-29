@@ -1,0 +1,251 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/b9a310dd-adc1-4383-b0f7-3460a900125c/grants?limit=100",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/b9a310dd-adc1-4383-b0f7-3460a900125c/grants?limit=100",
+ "fetched_at": "2026-11-29T01:27:14.990Z",
+ "status": 200,
+ "data": {
+  "data": [
+   {
+    "id": "ebdf4a87-0b00-4ea0-ac30-3334d89a950a",
+    "name": "Mary → Many Members, One Body",
+    "purpose": null,
+    "truncated": false,
+    "amount": "100",
+    "amountHidden": false,
+    "currency": "USD",
+    "dateAwarded": "2026-11-17",
+    "dateAwardedPrecision": "day",
+    "funder": {
+     "type": "person",
+     "id": "cce7fa12-1c66-41cf-8f4a-bd1fc66280d4",
+     "name": "Mary",
+     "apiPath": null
+    },
+    "recipient": {
+     "type": "project",
+     "id": "b9a310dd-adc1-4383-b0f7-3460a900125c",
+     "name": "Many Members, One Body",
+     "apiPath": "/api/v1/projects/b9a310dd-adc1-4383-b0f7-3460a900125c"
+    },
+    "source": "manifund",
+    "reporterKind": null,
+    "provenanceLabel": null,
+    "sourceUrl": "https://manifund.org/projects/many-members-one-body",
+    "audience": "public",
+    "privacyLevel": "public",
+    "webUrl": "https://app.grantmaking.ai/grants/ebdf4a87-0b00-4ea0-ac30-3334d89a950a",
+    "apiPath": "/api/v1/grants/ebdf4a87-0b00-4ea0-ac30-3334d89a950a",
+    "createdAt": "2026-11-17T13:21:19.719Z",
+    "updatedAt": "2026-11-17T13:21:19.719Z"
+   },
+   {
+    "id": "a25c14af-37c3-4d78-ac1f-0cfc21915d44",
+    "name": "Kyle Cox → Many Members, One Body",
+    "purpose": null,
+    "truncated": false,
+    "amount": "100",
+    "amountHidden": false,
+    "currency": "USD",
+    "dateAwarded": "2026-11-17",
+    "dateAwardedPrecision": "day",
+    "funder": {
+     "type": "person",
+     "id": "78c0bcfa-74c3-4d47-a12a-d81a6ed67c99",
+     "name": "Kyle Cox",
+     "apiPath": null
+    },
+    "recipient": {
+     "type": "project",
+     "id": "b9a310dd-adc1-4383-b0f7-3460a900125c",
+     "name": "Many Members, One Body",
+     "apiPath": "/api/v1/projects/b9a310dd-adc1-4383-b0f7-3460a900125c"
+    },
+    "source": "manifund",
+    "reporterKind": null,
+    "provenanceLabel": null,
+    "sourceUrl": "https://manifund.org/projects/many-members-one-body",
+    "audience": "public",
+    "privacyLevel": "public",
+    "webUrl": "https://app.grantmaking.ai/grants/a25c14af-37c3-4d78-ac1f-0cfc21915d44",
+    "apiPath": "/api/v1/grants/a25c14af-37c3-4d78-ac1f-0cfc21915d44",
+    "createdAt": "2026-11-17T13:21:19.719Z",
+    "updatedAt": "2026-11-17T13:21:19.719Z"
+   },
+   {
+    "id": "93a36a65-e4d0-4ab4-adc7-c52c4a7e9b57",
+    "name": "Thorne Wolfenbarger → Many Members, One Body",
+    "purpose": null,
+    "truncated": false,
+    "amount": "100",
+    "amountHidden": false,
+    "currency": "USD",
+    "dateAwarded": "2026-11-17",
+    "dateAwardedPrecision": "day",
+    "funder": {
+     "type": "person",
+     "id": "7d73625d-ce76-4d87-9ea4-34edead9d3cc",
+     "name": "Thorne Wolfenbarger",
+     "apiPath": null
+    },
+    "recipient": {
+     "type": "project",
+     "id": "b9a310dd-adc1-4383-b0f7-3460a900125c",
+     "name": "Many Members, One Body",
+     "apiPath": "/api/v1/projects/b9a310dd-adc1-4383-b0f7-3460a900125c"
+    },
+    "source": "manifund",
+    "reporterKind": null,
+    "provenanceLabel": null,
+    "sourceUrl": "https://manifund.org/projects/many-members-one-body",
+    "audience": "public",
+    "privacyLevel": "public",
+    "webUrl": "https://app.grantmaking.ai/grants/93a36a65-e4d0-4ab4-adc7-c52c4a7e9b57",
+    "apiPath": "/api/v1/grants/93a36a65-e4d0-4ab4-adc7-c52c4a7e9b57",
+    "createdAt": "2026-11-17T13:21:19.719Z",
+    "updatedAt": "2026-11-17T13:21:19.719Z"
+   },
+   {
+    "id": "644c6afe-12a5-4cf0-9f8e-7537f25f7804",
+    "name": "Kevin Lee → Many Members, One Body",
+    "purpose": null,
+    "truncated": false,
+    "amount": "100",
+    "amountHidden": false,
+    "currency": "USD",
+    "dateAwarded": "2026-11-17",
+    "dateAwardedPrecision": "day",
+    "funder": {
+     "type": "person",
+     "id": "a70f90a6-6352-42b3-a186-bdc14fce5a00",
+     "name": "Kevin Lee",
+     "apiPath": null
+    },
+    "recipient": {
+     "type": "project",
+     "id": "b9a310dd-adc1-4383-b0f7-3460a900125c",
+     "name": "Many Members, One Body",
+     "apiPath": "/api/v1/projects/b9a310dd-adc1-4383-b0f7-3460a900125c"
+    },
+    "source": "manifund",
+    "reporterKind": null,
+    "provenanceLabel": null,
+    "sourceUrl": "https://manifund.org/projects/many-members-one-body",
+    "audience": "public",
+    "privacyLevel": "public",
+    "webUrl": "https://app.grantmaking.ai/grants/644c6afe-12a5-4cf0-9f8e-7537f25f7804",
+    "apiPath": "/api/v1/grants/644c6afe-12a5-4cf0-9f8e-7537f25f7804",
+    "createdAt": "2026-11-17T13:21:19.719Z",
+    "updatedAt": "2026-11-17T13:21:19.719Z"
+   },
+   {
+    "id": "321f4cb2-e6be-4b67-9532-59fb2c049929",
+    "name": "Dana Zarezankova → Many Members, One Body",
+    "purpose": null,
+    "truncated": false,
+    "amount": "50",
+    "amountHidden": false,
+    "currency": "USD",
+    "dateAwarded": "2026-11-17",
+    "dateAwardedPrecision": "day",
+    "funder": {
+     "type": "person",
+     "id": "80c3a921-80b6-45e2-962d-ed4f4dfe1afb",
+     "name": "Dana Zarezankova",
+     "apiPath": null
+    },
+    "recipient": {
+     "type": "project",
+     "id": "b9a310dd-adc1-4383-b0f7-3460a900125c",
+     "name": "Many Members, One Body",
+     "apiPath": "/api/v1/projects/b9a310dd-adc1-4383-b0f7-3460a900125c"
+    },
+    "source": "manifund",
+    "reporterKind": null,
+    "provenanceLabel": null,
+    "sourceUrl": "https://manifund.org/projects/many-members-one-body",
+    "audience": "public",
+    "privacyLevel": "public",
+    "webUrl": "https://app.grantmaking.ai/grants/321f4cb2-e6be-4b67-9532-59fb2c049929",
+    "apiPath": "/api/v1/grants/321f4cb2-e6be-4b67-9532-59fb2c049929",
+    "createdAt": "2026-11-17T13:21:19.719Z",
+    "updatedAt": "2026-11-17T13:21:19.719Z"
+   },
+   {
+    "id": "1d320390-324e-49d5-a14a-61489ec987ee",
+    "name": "Sunlight Fund → Many Members, One Body",
+    "purpose": null,
+    "truncated": false,
+    "amount": "10000",
+    "amountHidden": false,
+    "currency": "USD",
+    "dateAwarded": "2026-11-17",
+    "dateAwardedPrecision": "day",
+    "funder": {
+     "type": "fund",
+     "id": "8bace05e-ea4c-4196-b57e-b75996966fbf",
+     "name": "Sunlight Fund",
+     "apiPath": null
+    },
+    "recipient": {
+     "type": "project",
+     "id": "b9a310dd-adc1-4383-b0f7-3460a900125c",
+     "name": "Many Members, One Body",
+     "apiPath": "/api/v1/projects/b9a310dd-adc1-4383-b0f7-3460a900125c"
+    },
+    "source": "manifund",
+    "reporterKind": null,
+    "provenanceLabel": null,
+    "sourceUrl": "https://manifund.org/projects/many-members-one-body",
+    "audience": "public",
+    "privacyLevel": "public",
+    "webUrl": "https://app.grantmaking.ai/grants/1d320390-324e-49d5-a14a-61489ec987ee",
+    "apiPath": "/api/v1/grants/1d320390-324e-49d5-a14a-61489ec987ee",
+    "createdAt": "2026-11-17T13:21:19.719Z",
+    "updatedAt": "2026-11-17T13:21:19.719Z"
+   },
+   {
+    "id": "116c342a-3195-486b-9022-73331881fc12",
+    "name": "Sofia Alejandro → Many Members, One Body",
+    "purpose": null,
+    "truncated": false,
+    "amount": "100",
+    "amountHidden": false,
+    "currency": "USD",
+    "dateAwarded": "2026-11-17",
+    "dateAwardedPrecision": "day",
+    "funder": {
+     "type": "person",
+     "id": "91fd6eaf-eedd-45d0-92a4-af5935fcb66d",
+     "name": "Sofia Alejandro",
+     "apiPath": null
+    },
+    "recipient": {
+     "type": "project",
+     "id": "b9a310dd-adc1-4383-b0f7-3460a900125c",
+     "name": "Many Members, One Body",
+     "apiPath": "/api/v1/projects/b9a310dd-adc1-4383-b0f7-3460a900125c"
+    },
+    "source": "manifund",
+    "reporterKind": null,
+    "provenanceLabel": null,
+    "sourceUrl": "https://manifund.org/projects/many-members-one-body",
+    "audience": "public",
+    "privacyLevel": "public",
+    "webUrl": "https://app.grantmaking.ai/grants/116c342a-3195-486b-9022-73331881fc12",
+    "apiPath": "/api/v1/grants/116c342a-3195-486b-9022-73331881fc12",
+    "createdAt": "2026-11-17T13:21:19.719Z",
+    "updatedAt": "2026-11-17T13:21:19.719Z"
+   }
+  ],
+  "meta": {
+   "total": 7,
+   "limit": 100,
+   "offset": 0,
+   "totals": {
+    "amount": "10550",
+    "currency": "USD",
+    "hiddenAmountCount": 0
+   }
+  }
+ }
+}

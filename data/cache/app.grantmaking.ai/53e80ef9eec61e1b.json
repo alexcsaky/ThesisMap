@@ -1,0 +1,50 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/2ce3f0c4-76ea-4286-a7e7-38749f20e5ab",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/2ce3f0c4-76ea-4286-a7e7-38749f20e5ab",
+ "fetched_at": "2026-11-29T01:29:17.473Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "2ce3f0c4-76ea-4286-a7e7-38749f20e5ab",
+   "name": "CWSRG's Inaugural Commonwealth AI Security Summit 2026",
+   "descriptionShort": "Funding for delegates from emerging economies with limited AI safety budgets, who would not be able to attend due to financial constraints",
+   "descriptionMedium": null,
+   "descriptionFull": "# Project summary\n\nThe Commonwealth Security and Resilience Group \\(CWSRG\\) are organising the inaugural Commonwealth AI Security Summit \\(London, 24\\-25 November\\) to strengthen international cooperation on AI safety, security & resilience across the Commonwealths 56 member states\\.\n\nWe are also delighted that the summit has been acknowledged as a pre\\-event to the Geneva AI summit 2027 \\- part of the \"Road to Geneva\"\n\nWebsite: [https://www\\.cwsrg\\.org/ai\\-securitysummit2026](https://www.cwsrg.org/ai-securitysummit2026)\n\n**What are this project's goals? How will you achieve them?**\n\nThe inaugural Commonwealth AI Security Summit will bring together ~100 senior policymakers, diplomatic leaders, researchers, security experts and industry representatives from across the Commonwealth's 56 member states to examine the risks posed by increasingly capable AI systems and how they can be adopted safely, securely and responsibly\\. As AI systems become increasingly capable, strengthening governments understanding of emerging risks and their capacity to develop effective systems will be essential, particularly in countries with limited access to specialist expertise\\.\n\nThe summit responds to a call made by the Commonwealth leaders at the 2024 Commonwealth Heads of Government Meeting \\(CHOGM\\) in Samoa for multistakeholder collaboration to support the safe, secure, trustworthy, human centric, responsible, interoperable and inclusive development of AI\\. It also reflects a wider need for forums that connect policy, diplomacy and security expertise in a setting focused on practical outcomes\\.   \n\\\nAcross its 56 member states, the Commonwealth encompasses advanced digital economies, emerging economies and 33 small states, with widely varying levels of AI development, institutional capacity and resources\\. A central objective of the summit is to facilitate meaningful two\\- way flow of information, innovation and expertise across the Commonwealth\\. Advanced economies bring assurance frameworks and regulatory experience, while states that have developed resilience under significant resource constraints bring operational insight from which larger states can learn\\. AI safety is not best built through one\\- directional knowledge transfer; it is dependent on trust, exchange and shared learning\\.   \n\\\nThe Summit will address critical issues including AI Sovereignty, Governance and Risk Mitigation, the implications of synthetic content for democracy and information integrity as well as AI Security and International Standards\\. It will be set over 2 days at Marlborough House, the Commonwealth Secretariat, and will consist of panel discussions, fireside chats, working groups and networking opportunities\\.   \n\\\nImportantly, the Summit is intended as a continuation of sustained engagement rather than a one off event\\. Discussions and recommendations will inform CWSRG's wider AI Security and Resilience Programmes, with key outcomes and proposed next steps captured and circulated in the post summit communique\\. The event will also provide an opportunity to connect participants of other CWSRG AI initiatives, such as the Commonwealth Cities AI Security and Sovereignty Network\\.\n\n**How will this funding be used?**\n\nWe are requesting up to $25,000 to cover travel and accommodation costs for important participants such as government delegates and researchers who would otherwise be unable to secure funding to attend the summit\\.  These are delegates that may stand to not only learn the most from attending the summit but would also be able to teach other nations how they are approaching AI safety with limited resources\\. Some examples would be delegates from Papua New Guinee, Caribbean Commonwealth States and Commonwealth countries in Africa and Asia\\.\n\nIndicative costs per participant:\n\n·         Return economy flights: ~USD 800\\-2,500 depending on origin \\(e\\.g Carribean~ USD 800, Papua New guinea USD 2500\\+\\)\n\n·         Accommodation in London: ~USD 150\\- 200 per night, 2\\-3 nights\n\n·         Ground Transport, subsistence and incidental travel costs: ~ USD 150\n\nIndicative Total: ~USD 1,500\\-3,500 per fully funded participant, depending on travel origin and length of stay\\.\n\nSome participants would only need partial support \\(eg flight cost where their government can cover accommodation\\)\\. Participants would be selected in representation; relevant expertise; contribution to the summit and subsequent action; and financial need\\.\n\nThe final number of participants supported would depend on travel costs and individual funding requirements, with the aim of maximising meaningful participation within the available grant budget\\.\n\nCWSRG would book travel and accommodation centrally rather than paying individuals\\.\n\n**Who is CWSRG ? What's your track record on similar projects?**\n\nThe Commonwealth Security and Resilience Group is the Commonwealth's formal and accredited security institution,  mandated by the 56 member states to strengthen their states security and resilience\\.\n\nWebsite: [https://www\\.cwsrg\\.org/](https://www.cwsrg.org/)\n\nCWSRG has an established track record of convening senior government, diplomatic, security and industry stakeholders across the Commonwealth on security issues, for example the last MDA summit in June in Vancouver\\.\n\nPlease see some lead up events here:\n\n[https://www\\.cwsrg\\.org/post/women\\-leaders\\-in\\-cyber\\-and\\-ai\\-risk](https://www.cwsrg.org/post/women-leaders-in-cyber-and-ai-risk)\n\n[https://www\\.cwsrg\\.org/post/cwsrg\\-participates\\-in\\-the\\-global\\-cyberpeace\\-summit\\-2\\-0\\-bharat\\-mandapam](https://www.cwsrg.org/post/cwsrg-participates-in-the-global-cyberpeace-summit-2-0-bharat-mandapam)\n\nWe call upon the expertise from our Fellows and Network for specific input as necessary\\.",
+   "theoryOfChange": null,
+   "trackRecord": null,
+   "websiteUrl": null,
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": {
+    "goal": 25000,
+    "minimum": 5000
+   },
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": [
+    {
+     "url": "https://manifund.org/projects/inaugural-ai-commonwealth-ai-safety-summit-",
+     "platform": "Manifund"
+    }
+   ],
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/2ce3f0c4-76ea-4286-a7e7-38749f20e5ab/grants",
+   "createdAt": "2026-11-02T16:40:34.762Z",
+   "updatedAt": "2026-11-05T00:55:05.487Z"
+  }
+ }
+}

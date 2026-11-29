@@ -1,0 +1,50 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/2cb3a39d-0d55-4031-b142-ee2b60555f71",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/2cb3a39d-0d55-4031-b142-ee2b60555f71",
+ "fetched_at": "2026-11-29T01:26:42.382Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "2cb3a39d-0d55-4031-b142-ee2b60555f71",
+   "name": "Forward Pass Institute - start-up costs",
+   "descriptionShort": "Building an FHI successor in San Francisco with reading groups, seminars, and research on AI risk, global priorities, and technology sequencing.",
+   "descriptionMedium": null,
+   "descriptionFull": "# Project summary\n\nThe Future of Humanity Institute closed in 2024 and nothing has replaced it\\. FHI asked the questions about AI, existential risk and the long\\-run trajectory of civilisation years before anyone else did, and its corpus is still where much of today's AI safety thinking comes from\\. I want to build its successor in San Francisco, close to where decisions about advanced AI are being made\\.\n\nSince September 2025 I have run an FHI paper reading group in San Francisco with excellent co\\-hosts, held at weekends so that working professionals can attend\\.\n\nThese reading groups are heavily oversubscribed, and invite\\-only to ensure excellent discussion quality\\. I plan to train further reading group hosts and scale to meet demand\\.\n\nWe use defamiliarization to let people talk about AI without talking about AI directly: by talking about technology in general, and in more abstract terms\\. In an NDA climate, this is what lets people reason things through out loud\\.\n\nI want our venue to be a place where key decision\\-makers can think hard about the most important cruxes and get unstuck, surrounded by researchers who are good to think with\\. I expect visitors and participants in our seminars to think critically about what they are doing and why\\. I take the risk of humanity failing to achieve its full potential as seriously as risks from artificial intelligence development\\.\n\n# How will this funding be used?\n\nWe've filed Form 1023 for 501\\(c\\)\\(3\\) classification, and the IRS has responded requesting more information to consider the determination letter request\\. We'd like to work with a nonprofit lawyer over the next 2 weeks to reply to this letter \\(deadline: Dec 2, 2026\\) & secure 501\\(c\\)\\(3\\) status, which involves paying them\\.\n\nOther likely uses of initial funding include:\n\n- Cloud/setup/web domain costs\n- Deposit for our venue\n- Projector, to facilitate presentations of research\n- Hiring first employee to complete long\\-term fundraising\n\nWe also have an initial project underway on technological advancements that might facilitate stable equilibria for AI pacing\\. It focuses initially on the conflict between EAs preoccupied with personal longevity vs\\. AI pacing enthusiasts\\. Might we be able to reach 'longevity escape velocity' at lower AI capabilities levels? Is it appropriate to set up isoquants and model longevity as a function of 'AI capabilities' and 'Auxiliary investment'? We'd love to support more small research projects of this flavor, on global priorities research and the order/sequencing in which technologies should be developed\\. Funding can support early researchers and allow us to make grants to researchers\\.\n\n# Who is on your team? What's your track record on similar projects?\n\n*I hosted the 90/30 ML paper reading group at Mox in San Francisco to get AI safety researchers more ML\\-literate, then handed it off successfully\\. The 90/30 Club has since run 75 sessions over approximately 18 months, with additional branches in NYC, Boston, and at CMU\\. I worked with Austin Chen on \"GiveWell for AI Safety\" before departing to pursue technical AI safety research\\.*\n\n# How much money have you raised in the last 12 months, and from where?\n\n$2k BlueDot fast grant",
+   "theoryOfChange": null,
+   "trackRecord": null,
+   "websiteUrl": null,
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": {
+    "goal": 50000,
+    "minimum": 10000
+   },
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": [
+    {
+     "url": "https://manifund.org/projects/forward-pass-institute---start-up-costs",
+     "platform": "Manifund"
+    }
+   ],
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/2cb3a39d-0d55-4031-b142-ee2b60555f71/grants",
+   "createdAt": "2026-11-17T21:27:29.553Z",
+   "updatedAt": "2026-11-28T07:43:59.275Z"
+  }
+ }
+}

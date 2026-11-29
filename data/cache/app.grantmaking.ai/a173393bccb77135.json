@@ -1,0 +1,50 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/8a608065-b237-4d8d-b9ab-a16531cacb6b",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/8a608065-b237-4d8d-b9ab-a16531cacb6b",
+ "fetched_at": "2026-11-29T01:26:47.429Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "8a608065-b237-4d8d-b9ab-a16531cacb6b",
+   "name": "Safety of a self-improving, evolving AI",
+   "descriptionShort": "Our 400 KB AI rewrites its own code as it learns. ",
+   "descriptionMedium": null,
+   "descriptionFull": "**Summary**  \nWe’re building a computer brain that is able to learn on its own and make its own rules\\. Specifically, we want to see if safety precautions can work when the AI is able to evolve and change\\.\n\n**Current Progress**\n\nCurrently, our computer brain is able to learn each new task and essentially functions the same way any living creature would\\. Even when it was given a task that it wasn’t trained for, it was still able to get a 0\\.51\\. It has a 0\\.06 RL2 and a PPO of 0\\.07, and is able to learn from each mistake\\. Essentially, what happens is that the brain makes edits to itself on each iteration so that every single new version of itself is better than the last while remembering what happened in its last life so success, or closeness to success, is rewarded and mistakes are actively deterred\\. You can check the demo out on: **labs\\.khive\\.io/demo**\\.\n\nThis project started from us working on an indie game about evolution where we were creating creatures based on actual DNA and stuff but as those creatures kept dying and learning about the world, we realized this this RL effort can have a lot of real\\-world applications\\. We want to do an experiment in this same game regarding evolution and how it can come about naturally without explicit design\\. The creatures are given no parameters and survival and reproduction are their only goals so that they are able to pass their genes and eventually memes\\.\n\n**Research Objectives**\n\nOur goal is to achieve a handful of key objectives\\. Primarily, we want to research and understand: whether or not safeguards are actually able to hold through when the AI is able to rewrite its own code; the extent to which camouflage changes based on signals from environmental stimuli; evaluate if capital control and hoarding behaviours are favoured over community orientation; the extent to which an evolved mind would abide by or resist ‘divine’ intervention \\(from players\\)\\.\n\n**Research Significance**\n\nWe have both of these pieces fully functional already and while we can run the experiment on a handful of GPUs in a few hours, we want to test the experiment to its end\\-case\\. This experiment could provide valuable results for not only the future of AI research, but the industry at large given the rise of automated cybersecurity attacks in recent months\\. The frontier has come to evolve actively and we want clear communication on what the technology is actually able to do, even if on a small scale\\. The study would also be key in attaining and publicising a better understanding on evolution and economic system emergence as a whole\\. We’re a medium\\-sized IT company based in Islamabad, Pakistan and we’ve been in the industry since 2017\\.\n\n**Funding Goals**\n\nIf we’re able to get $1,500\\. We’ll be able to get 3 weeks’ worth of GPU time for three deep trainings and we’ll publish our results publicly\\. However, if we’re able to get $3,500 then we’ll be able to do the camouflage objective as well\\. If we’re able to get the full funding for this project then we’d be able to obtain compute power for all of the mentioned research objectives and publish both the codebase as well as results publicly\\.\n\n**Research Risks**\n\nWhilst our study is ambitious and its goals are to provide a better understanding of AI at large, it is important to understand that we do not have the funding, resources, or manpower of larger firms and thus the results we would publish would not be a 1\\-1 representation of what is possible through larger AI models\\. Regardless, we’ll report everything we find, every aspect we learn, and make sure to provide valuable research ground for further study on the subject\\.",
+   "theoryOfChange": null,
+   "trackRecord": null,
+   "websiteUrl": null,
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": {
+    "goal": 12000,
+    "minimum": 1500
+   },
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": [
+    {
+     "url": "https://manifund.org/projects/libbrain4-a-400-kb-learner-that-adapts-to-new-kinds-of-task-within-one-life",
+     "platform": "Manifund"
+    }
+   ],
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/8a608065-b237-4d8d-b9ab-a16531cacb6b/grants",
+   "createdAt": "2026-11-17T19:22:00.701Z",
+   "updatedAt": "2026-11-28T07:43:59.275Z"
+  }
+ }
+}

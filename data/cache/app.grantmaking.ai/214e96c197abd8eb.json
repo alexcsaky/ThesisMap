@@ -1,0 +1,86 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/3f96c1e8-4d00-4b86-85f2-16b9b57d630a/grants?limit=100",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/3f96c1e8-4d00-4b86-85f2-16b9b57d630a/grants?limit=100",
+ "fetched_at": "2026-11-29T01:35:20.149Z",
+ "status": 200,
+ "data": {
+  "data": [
+   {
+    "id": "b6e8d524-683c-4cec-ad0c-b9ed09b056d2",
+    "name": "Viewer donations in last 12 months",
+    "purpose": "Supporting the show's mission to lower P(Doom) by raising awareness of AI x-risk and raising the quality of discourse & debate",
+    "truncated": false,
+    "amount": "200000",
+    "amountHidden": false,
+    "currency": "USD",
+    "dateAwarded": "2026-01-01",
+    "dateAwardedPrecision": "year",
+    "funder": {
+     "type": "unlinked",
+     "id": null,
+     "name": "Over 70 individuals",
+     "apiPath": null
+    },
+    "recipient": {
+     "type": "project",
+     "id": "3f96c1e8-4d00-4b86-85f2-16b9b57d630a",
+     "name": "Doom Debates — Serious AI X-Risk Debates as Mainstream Infotainment",
+     "apiPath": "/api/v1/projects/3f96c1e8-4d00-4b86-85f2-16b9b57d630a"
+    },
+    "source": "reported",
+    "reporterKind": null,
+    "provenanceLabel": null,
+    "sourceUrl": null,
+    "audience": "public",
+    "privacyLevel": "public",
+    "webUrl": "https://app.grantmaking.ai/grants/b6e8d524-683c-4cec-ad0c-b9ed09b056d2",
+    "apiPath": "/api/v1/grants/b6e8d524-683c-4cec-ad0c-b9ed09b056d2",
+    "createdAt": "2026-07-08T02:31:35.741Z",
+    "updatedAt": "2026-07-08T02:31:35.741Z"
+   },
+   {
+    "id": "87c83f4a-ed84-42db-9f55-5c49e61939cc",
+    "name": "YouTube ad revenue in last 12 months",
+    "purpose": "Revenue in last 12 months from turning on preroll/midroll/postroll ads. Scales with viewership.",
+    "truncated": false,
+    "amount": "5000",
+    "amountHidden": false,
+    "currency": "USD",
+    "dateAwarded": "2026-01-01",
+    "dateAwardedPrecision": "year",
+    "funder": {
+     "type": "unlinked",
+     "id": null,
+     "name": "YouTube",
+     "apiPath": null
+    },
+    "recipient": {
+     "type": "project",
+     "id": "3f96c1e8-4d00-4b86-85f2-16b9b57d630a",
+     "name": "Doom Debates — Serious AI X-Risk Debates as Mainstream Infotainment",
+     "apiPath": "/api/v1/projects/3f96c1e8-4d00-4b86-85f2-16b9b57d630a"
+    },
+    "source": "reported",
+    "reporterKind": null,
+    "provenanceLabel": null,
+    "sourceUrl": null,
+    "audience": "public",
+    "privacyLevel": "public",
+    "webUrl": "https://app.grantmaking.ai/grants/87c83f4a-ed84-42db-9f55-5c49e61939cc",
+    "apiPath": "/api/v1/grants/87c83f4a-ed84-42db-9f55-5c49e61939cc",
+    "createdAt": "2026-07-08T02:31:35.741Z",
+    "updatedAt": "2026-07-08T02:31:35.741Z"
+   }
+  ],
+  "meta": {
+   "total": 2,
+   "limit": 100,
+   "offset": 0,
+   "totals": {
+    "amount": "205000",
+    "currency": "USD",
+    "hiddenAmountCount": 0
+   }
+  }
+ }
+}

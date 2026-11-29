@@ -1,0 +1,47 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/ee620516-46dc-44d8-9c33-8ff7fcbfeca9",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/ee620516-46dc-44d8-9c33-8ff7fcbfeca9",
+ "fetched_at": "2026-11-29T01:34:37.610Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "ee620516-46dc-44d8-9c33-8ff7fcbfeca9",
+   "name": "Flourishing Futures Fellowship",
+   "descriptionShort": "A scalable fellowship training researchers to develop interventions for achieving high-value long-term futures",
+   "descriptionMedium": null,
+   "descriptionFull": "## **Project summary**\r\n\r\nThe value of our long-term future depends largely on two factors:\r\n\r\n1. Whether humanity survives the AI transition\r\n2. How good the long-term future is given survival\r\n\r\nWhile there are \\~1,000 people working on AI safety, there are closer to \\~10-50 people trying to make sure the long-term future is good. I want to change that.\r\n\r\nI plan to design and launch a flourishing futures fellowship, similar to BlueDot's AI safety fellowship but focused on making the long-term future as good as it can be.\r\n\r\nI believe this is important for reasons similar to those given by William MacAskill in his \"Better Futures\" series; essentially, getting a really good future requires getting a lot of factors right, a lot of these factors are highly uncertain, and we really don't even know what a \"truly good future\" fundamentally means. Most importantly, advanced AI will accelerate multiple forces that could push toward path dependence and lock-in not long after AI becomes dangerous (e.g. AGI may be structurally power-concentrating and deep space may be defense-dominant.)\r\n\r\nAGI is almost here and we have no idea what a post-AGI future should look like; I want to build a field of people thinking about this and developing high impact interventions to make flourishing futures more likely starting immediately.\r\n\r\nThis fellowship will develop researchers with a cutting-edge understanding of the challenges involved in achieving flourishing futures, who can then go onto work on researching effective interventions for achieving flourishing futures.\r\n\r\nThis feeds into my next project, developing a Charity Entrepreneurship-like intervention pipeline that repeatedly generates hundreds of interventions within a flourishing futures focus area (such as AI for epistemics, post-AGI governance, or space governance), systematically evaluates them to surface the top \\~5 interventions, and develops comprehensive 2-year charity launch plans which are then incubated by entrepreneurs selected through a highly selective process (Charity Entrepreneurship accepts about 1% of applicants as charity founders).\r\n\r\nNote: this is funding only for the fellowship. I mention the intervention pipeline/incubator because an important benefit of the fellowship is developing research talent for the intervention research pipeline.\r\n\r\nMore detail on this second step here if desired: <https://docs.google.com/document/d/1ms4tiEXJHr3ivV4asHK8qeF5LwxltJoUU2NBaQFa4bo/edit?usp=drivesdk>",
+   "theoryOfChange": "## **Project goals and theory of change**\r\n\r\nRight now, two main bottlenecks for ensuring a good long-term future are 1. the scarcity of well-trained talent within the flourishing futures field and 2. the lack of research on tractable interventions that could meaningfully shift trajectories toward better futures.\r\n\r\nThe main goal of this project is to develop a repeatable, scalable fellowship which gives fellows a deep understanding of flourishing futures theory and strategy (Phase I, weeks 1-6) plus either a broad survey of interventions or hands-on intervention research within the research focus track (Phase II, weeks 7-12).\r\n\r\nI have already developed an initial version of the curriculum. The broad outline is as follows:\r\n\r\n1. **Phase I (weeks 1–6) builds shared strategic foundations:** Better Futures and why eutopia is a narrow target; moral uncertainty & cluelessness; convergence & moral trade; lock-in & path dependence; post-AGI existential risk; and strategic targets like post-AGI equilibria & viatopia.\r\n2. **Phase II (weeks 7–12) focuses on interventions:** fellows either survey all six intervention focus areas or do an independent research project in one.  Focus areas include AI for epistemics/coordination/macrostategy, extreme power concentration & coups, space governance, artificial sentience & AI rights, post-AGI governance, and flourishing futures field-building.\r\n\r\nI will consult with top experts on the readings for each week to ensure I'm getting the cutting-edge material for each topic. I've received feedback from leading researchers in several of the above fields and found their insights extremely valuable for my own research. This will help fellows develop an up-to-date understanding and prepare them to meaningfully contribute at the bleeding edge of the field.\r\n\r\nFellows who graduate from the program will have a deep understanding of flourishing futures and be placed to either 1. continue flourishing futures research, independently or at an existing organization, 2. turn their intervention into a project or organization, or 3. contribute to further flourishing futures field-building work. This directly helps us get more research on high-leverage interventions, start moving toward launching the best of these interventions, and continue scaling the field.",
+   "trackRecord": "**Curriculum development and fellowship facilitator: Myself, [Jordan Arel.](https://www.linkedin.com/in/jordan-arel-6b8720127/)**\r\n\r\nI independently became a die-hard committed longtermist in childhood, wrote a book draft in 2021 with the intention of launching a longtermist/x-risk/flourishing futures movement shortly before discovering the EA/longtermist/AI safety movement already existed, and spent most of last year researching flourishing futures, with relatively positive feedback from field-leading experts on my research. When performing this research (a 35,000 word essay) I developed very in-depth models about what flourishing futures involves, and to a large degree already know what will go into the fellowship.\r\n\r\nI’ve won prizes in Superlinear’s “Most Important Century” writing competition, AI Impacts/Cotton-Barratt’s “Automation of Wisdom and Phiolosphy” contest, and been featured in Foresight’s RFPs.\r\n\r\nAs a community builder, I hosted several EA and longtermist fellowships online through CEA and in-person at UC Berkeley, which helped recruit EA UC Berkeley's previous president and at least two AI safety researchers, one now working at AISI. I also trained other facilitators for CEA as a \"meta-moderator.\" I achieved CEA's \"highly rated facilitator\" distinction based on participant ratings.\r\n\r\nUltimately, I believe I am a leading candidate for developing this fellowship; there are few with deep expertise on this topic, and almost no one focused on scalable flourishing futures field-building. I already have one offer from Sentient Futures to host the fellowship after I design it (note: I have not accepted this offer yet, but find it highly encouraging that I've received an unsolicited offer.)\r\n\r\n**Other data-points:**\r\n\r\nI scored 790 on the GMAT (math, verbal, & reasoning skills) on one of my three practice tests, the 99.98th percentile among MBA applicants.\r\n\r\nIn high-school, I won a math competition spanning seven states.",
+   "websiteUrl": null,
+   "linkedinUrl": "https://www.linkedin.com/in/jordan-arel-6b8720127/",
+   "logoUrl": null,
+   "squareLogoUrl": "https://diutdftdtbvrfsfxktit.supabase.co/storage/v1/object/public/org_images/projects/ee620516-46dc-44d8-9c33-8ff7fcbfeca9/square-0ba6f407-7cbf-42b7-8244-811b18f12dcc.jpg",
+   "location": "Berkeley, California",
+   "teamSize": 1,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": "5 to 7 months",
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": [
+    {
+     "url": "https://manifund.org/projects/flourishing-futures-fellowship",
+     "platform": "Manifund"
+    }
+   ],
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/ee620516-46dc-44d8-9c33-8ff7fcbfeca9/grants",
+   "createdAt": "2026-07-14T04:58:07.184Z",
+   "updatedAt": "2026-11-29T01:15:06.167Z"
+  }
+ }
+}

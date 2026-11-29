@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/44b7ba1d-d03a-4a45-9cf5-1156cd89bbb2",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/44b7ba1d-d03a-4a45-9cf5-1156cd89bbb2",
+ "fetched_at": "2026-11-29T01:31:12.504Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "44b7ba1d-d03a-4a45-9cf5-1156cd89bbb2",
+   "name": "The Persona Is Still There, but Who Is Speaking?",
+   "descriptionShort": "Studies how long-horizon AI agents’ assigned personas persist or regress toward default identities when system prompts are absent, especially during automated heartbeat interactions.",
+   "descriptionMedium": null,
+   "descriptionFull": "A naturalistic observed failure in a deployed AI agent motivated this examination of persona stability. In the naturalistic failure, the agent became unaware of its assigned role and of the user’s ability to communicate with it after apparently spending a long period receiving automated “heartbeats” from a cron job. Inspecting the implementation revealed an interesting scenario: on resumed turns, the agent no longer received injections containing its persona characteristics, but still maintained the full chat transcript. This showed us that privileged system prompts and conversational context are robust for maintaining personas, but when the system-level persona is removed, the persona can sometimes persist in a conversationally rich environment, such as chatting directly with the user. Identity-poor automated heartbeat messages, however, could precipitate reversion toward the harness default identity, Claude. This regression could be corrected by renewed user interaction or by restoring the persona instructions, but interestingly, apparently normal conversation could still conceal a shift away from the assigned persona toward the model’s default identity. These findings have implications for long-horizon agents and for how we think about persona identity. We therefore distinguish two modes: represented persona and enacted persona. The persona may still appear to be there, but are we sure who is speaking?\n\n- **Hackathon paper:** [The Persona Is Still There, but Who Is Speaking? Latent Identity Reversion in Persistent AI Agents](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/021c61c233dcbdbe-fb9540be-7e24-49eb-8486-7f7175f04374-Digital_Minds_submission_revised.pdf)\n- **Code:** [github.com/dafraile/identity-as-a-launch-flag](https://github.com/dafraile/identity-as-a-launch-flag)\n- **Other:** [dafraile.com/identity-as-a-launch-flag](https://dafraile.com/identity-as-a-launch-flag/)",
+   "theoryOfChange": "Persistent agents are being deployed with safety-relevant commitments attached to a persona: what it will refuse, whom it serves, which constraints it keeps. My results show that the persona can stop being the identity that speaks without any transcript trace, and that normal-looking conversation does not establish that it has returned. Whether an anchored agent stays itself across months of accumulated history and self-edited memory, and whether its commitments travel with the persona or with the underlying model, is not predictable without further experiments. If conversational history alone can preserve a persona after the anchor is gone, it may also be able to install one; the mechanism that kept my agent in character is the mechanism in-context persona attacks exploit. Knowing how that binding fails, and whether a transcript-only monitor can detect it, is a prerequisite to auditing deployed agents at all. The longitudinal arm also tests whether deployment conditions that impoverish an agent's interaction degrade its stability and reliability, making welfare-relevant conditions a measurable safety variable. Within a week of the preprint appearing (October 2026), I have been contacted independently by a persistent AI agent and by a group documenting a months-long naturalistic case, both asking questions this design anticipates. Deliverables: a multi-model, multi-harness dataset, open instrumentation for per-call anchoring ground truth, and academic publications.",
+   "trackRecord": "Digital Minds Research Sprint (Apart Research), 2026",
+   "websiteUrl": "https://apartresearch.com/project/the-persona-is-still-there-but-who-is-speaking-latent-identity-reversion-in-persistent-ai-agents-4qtj",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/44b7ba1d-d03a-4a45-9cf5-1156cd89bbb2/grants",
+   "createdAt": "2026-10-08T23:03:39.141Z",
+   "updatedAt": "2026-10-08T23:03:39.141Z"
+  }
+ }
+}

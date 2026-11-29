@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/25db4b91-7efb-46bc-b212-bcff567d47b4",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/25db4b91-7efb-46bc-b212-bcff567d47b4",
+ "fetched_at": "2026-11-29T01:34:17.606Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "25db4b91-7efb-46bc-b212-bcff567d47b4",
+   "name": "TRiADiC Alignment via Weighted SFT as a complete alignment system",
+   "descriptionShort": "TRIAD AI proves that balanced, supervised fine-tuning aligns large language models  without this use of reinforcement learning pipelines, eliminating the prescriptive bias that harms vulnerable users in human-service settings.",
+   "descriptionMedium": null,
+   "descriptionFull": "The primary impact of this work lies in fundamentally changing how developers build safe and reliable models, especially for human-service fields like crisis navigation, education, and mental health support. Current reinforcement-learning pipelines tend to produce models that perform confidence for reward evaluators, often resulting in an aggressive, overly prescriptive tone that can easily harm unseen, vulnerable users. By demonstrating that a balanced supervised fine-tune yields a gentler, more autonomy-preserving disposition, this research offers a practical pathway to deploy automated support systems that tell the truth without turning condescending or dangerously presumptive.\r\n\r\nFrom an industry perspective, validating that alignment lives naturally in base model representations removes the massive financial and computational barriers associated with reinforcement learning. Teams will no longer need complex reward models, massive preference datasets, or multi-stage optimization loops to produce well-behaved models. Because the method achieves robust alignment while barely shifting the underlying network weights, it avoids the conventional alignment tax, allowing developers and public-interest organizations to create safer, capable systems at a fraction of the cost.",
+   "theoryOfChange": "The real impact here is about protecting people on the other end of the screen who are going through tough moments. When someone reaches out to an automated tool for help with a relationship, mental health, or a major life crossroads, they do not need an AI that acts like an all-knowing judge or tells them what to do. Standard training methods reward systems for sounding overly confident and assertive, which can accidentally make a vulnerable person feel cornered, dismissed, or even pushed deeper into a bad situation. Giving models a natural balance of truth, kindness, and freedom ensures they can offer clear, honest information while still treating the person with basic respect and leaving life decisions entirely in their hands.\r\n\r\nAt the same time, this work takes a lot of the friction and cost out of building safe technology. Right now, teaching a model how to behave is a massive, expensive engineering headache that involves training separate referee models and running complicated feedback cycles that often make the core system dumber. Proving that simple, high-quality examples can accomplish the exact same thing means smaller teams, nonprofits, and community groups can build truly helpful tools without needing millions of dollars in compute power. It opens the door to safer, more capable software that works with people instead of talking down to them.",
+   "trackRecord": null,
+   "websiteUrl": "https://www.researchgate.net/publication/412103019_Triadic_Alignment_FTK-Weighted_Supervised_Fine-Tuning_as_a_Complete_Alignment_System?channel=doi&linkId=6a7a6ebc53b6ae1edb625552&showFulltext=true",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/25db4b91-7efb-46bc-b212-bcff567d47b4/grants",
+   "createdAt": "2026-08-31T22:24:11.524Z",
+   "updatedAt": "2026-08-31T22:24:11.524Z"
+  }
+ }
+}

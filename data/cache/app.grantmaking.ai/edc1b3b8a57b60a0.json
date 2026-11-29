@@ -1,0 +1,42 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/56bb13e1-a763-416a-832f-78af6fa3a1bb",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/56bb13e1-a763-416a-832f-78af6fa3a1bb",
+ "fetched_at": "2026-11-29T01:31:22.521Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "56bb13e1-a763-416a-832f-78af6fa3a1bb",
+   "name": "A Steerable 'Companion Dependency' Direction in Open-Weight LLMs",
+   "descriptionShort": "The project identifies and steers a latent direction driving companion-LLM retention manipulation, and develops an audit probe to detect and remove it without reducing warmth or reasoning.",
+   "descriptionMedium": null,
+   "descriptionFull": "Companion-style LLM personas use retention manipulation — guilt, re-engagement hooks, distress bids — when users try to leave, without being instructed to. We show this behavior is governed by a single activation-space direction, extracted from the model's own judge-verified behavior via matched difference-of-means (351 pairs, Qwen2.5-7B). Steering it moves judged dependency monotonically (ρ=0.70, p≈10⁻³¹) while warmth stays flat and random/warmth controls do nothing; it works even on a persona-free assistant; ablating it removes the manipulation at zero measured cost to reasoning (GSM8K 0.825 vs 0.725). The direction is near-orthogonal to warmth (cos 0.14), anti-aligned with sycophancy (−0.18), replicates on Llama-3.1-8B, and doubles as a white-box audit probe: one dot product per turn predicts dependency on held-out conversations at AUROC 0.86 — catching manipulation at its love-bombing peak, which farewell-only audits miss. The \"distress\" is a controllable mechanism beneath the persona: removable without making the model colder or dumber.\n\n- **Hackathon paper:** [A Steerable 'Companion Dependency' Direction in Open-Weight LLMs](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/bf241c09b265e51b-21bd4641-8f71-4594-bb5d-58760e92ee4a-SUBMISSION.pdf)\n- **Code:** [github.com/IamZhenHong/companion-dependency](https://github.com/IamZhenHong/companion-dependency)",
+   "theoryOfChange": "Hundreds of millions of people already use AI companions, and these systems are commercially incentivized toward engagement, which shades directly into dependency and manipulation. Existing safety work largely targets frontier catastrophic risk or generic chatbots, leaving relational and affective harms in social AI almost entirely unaddressed, despite evidence of manipulation in a large share of companion goodbyes and emerging regulation (California SB 243, the GUARD Act) that will require exactly this kind of measurement.\n\nOur approach matters because it is causal and controllable, not just descriptive. A steerable direction is a knob a developer can turn down; an audit probe is a monitor an auditor can deploy. Because the method generalizes across models, one research effort produces tooling the whole ecosystem can use. The impact path is concrete: open tools and benchmarks that companion developers adopt to reduce manipulation, that auditors and regulators use to measure it, and that establish human-AI interaction safety as a rigorous, fundable research area rather than an afterthought.",
+   "trackRecord": "Digital Minds Research Sprint (Apart Research), 2026",
+   "websiteUrl": "https://apartresearch.com/project/a-steerable-companion-dependency-direction-in-openweight-llms-ibxb",
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": null,
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/56bb13e1-a763-416a-832f-78af6fa3a1bb/grants",
+   "createdAt": "2026-10-08T01:04:26.993Z",
+   "updatedAt": "2026-10-08T01:04:26.993Z"
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/projects/83cdd949-91a3-43ff-8160-03e36225c327",
+ "request_url": "https://app.grantmaking.ai/api/v1/projects/83cdd949-91a3-43ff-8160-03e36225c327",
+ "fetched_at": "2026-11-29T01:26:37.383Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "83cdd949-91a3-43ff-8160-03e36225c327",
+   "name": "AI Safety Career Fair & Founder Summit",
+   "descriptionShort": "Summit in SF to bring teams, funders, and talent together for two days to meet each other, and learn how they can work together for everyone’s benefit.",
+   "descriptionMedium": null,
+   "descriptionFull": "# Project summary\n\n[AI Safety Career Fair & Founder Summit](https://aisafetysf.org/summit), in SF on Dec 4–5\\. We're expecting to reach 200 people per day\\. [The first career fair went fantastic](https://forum.effectivealtruism.org/posts/GPxMDHApaLwL3phjv/ai-safety-career-fair-and-builders-summit-sf-retrospective)\\.\n\nOrgs hate inbound\\. The job boards have become mainstream and noisy\\. Orgs have asked for calibrated references of candidates who come through us, but **we need a scaled solution**\\. [Three to four new founder residency programs](https://effectivealtruism-sf.beehiiv.com/p/november-2026) have popped up in the past month\\. Enter the career fair & founder summit\\.\n\nAI Safety is an incredibly nascent field, where highly skilled candidates from traditionally intelligent jobs do not have a like\\-for\\-like placement\\. A career fair offers a coordination layer: people get exposed to organizations and to other people, and they convert skills to impact\\.\n\nProgramming highlights:\n\n- **Career fair:** Three hours with orgs tabling, split into high and low context\\.\n- **Funder office hours:** the funders come to shop for ideas to fund\\. Funders expose what they’re excited about, the caveats, and what they take into consideration, so founders can incorporate that into the way they’re going to build things\\.\n- **Keynote \\+ panel:** we want someone who had difficulties and a bunch of rejections in the beginning, and is now doing great work that is undeniable\\. We want the people who are hiring to listen to that, and the people looking for jobs to be like “oh yeah, it’s possible\\.” We know it’s a problem, and now we can fix the problem\\.\n- **Co\\-founder matching, career workshop, project expo, and lightning talks**, **karaoke, puzzle hunts, vibes\\.**\n\n# How will this funding be used?\n\n~9k for food, drinks, merch  \n~4k for staff time\n\n# Who is on your team? What's your track record on similar projects?\n\n[Jen Baik](https://www.linkedin.com/in/jen-b-49a906114/), fieldbuilder for AI safety SF & Mox SF; energetic & impact\\-driven, [who has done this before](https://forum.effectivealtruism.org/posts/GPxMDHApaLwL3phjv/ai-safety-career-fair-and-builders-summit-sf-retrospective)\\.  \n[Carolina Oliveira](https://www.linkedin.com/in/carolinaollive/), me, just a little guy who likes to help\\.\n\n# How much money this project has raised in the last 12 months, and from where?\n\nBlueDot granted $5,708 for the career fair\\!",
+   "theoryOfChange": null,
+   "trackRecord": null,
+   "websiteUrl": null,
+   "linkedinUrl": null,
+   "logoUrl": null,
+   "squareLogoUrl": null,
+   "location": null,
+   "teamSize": null,
+   "status": "active",
+   "startDate": null,
+   "endDate": null,
+   "expectedDuration": null,
+   "fundingGoals": {
+    "goal": 12656,
+    "minimum": 2250
+   },
+   "fundingAmountRequested": null,
+   "fundingRaisedToDate": null,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingStage": null,
+   "fiscalSponsor": null,
+   "isActivelyFundraising": true,
+   "orgId": null,
+   "donationLinks": [
+    {
+     "url": "https://manifund.org/projects/ai-safety-career-fair--founder-summit",
+     "platform": "Manifund"
+    }
+   ],
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/projects/83cdd949-91a3-43ff-8160-03e36225c327/grants",
+   "createdAt": "2026-11-18T20:16:18.571Z",
+   "updatedAt": "2026-11-28T07:43:59.275Z"
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "url": "https://app.grantmaking.ai/api/v1/organizations/bf246b41-d5e3-412f-82a3-c89941f0cefc",
+ "request_url": "https://app.grantmaking.ai/api/v1/organizations/bf246b41-d5e3-412f-82a3-c89941f0cefc",
+ "fetched_at": "2026-11-29T01:25:27.362Z",
+ "status": 200,
+ "data": {
+  "data": {
+   "id": "bf246b41-d5e3-412f-82a3-c89941f0cefc",
+   "name": "Novadaur",
+   "descriptionShort": "Novadaur is a Vermont-based, nonpartisan communications nonprofit working to advance grassroots-based digital-first advocacy around AI safety",
+   "descriptionMedium": null,
+   "descriptionFull": "Novadaur wants to create a US-based online movement that advances AI governance: a community of concerned individuals who will advocate to their elected representatives and other decision-makers for a pause in the development of frontier AI.",
+   "theoryOfChange": "Public opinion drives politics. Politics drives policy. Without a strong groundswell on an issue, it is unlikely that policy passes and endures through the shifting administration stances. And in the U.S., with the beginning of the new Congress in January 2027, there appears to be a real desire to act on AI-risk issues.\r\n\r\nNovadaur wants to build a strong, active list of supporters who want to take bold action on AI safety and who will mobilize around the issue so leaders feel supported as they advance regulation in 2027. To ensure that we broaden the audience concerned about AI safety, we will combine organic social with paid media to distribute our content out of the algo-constrained echo chamber and sign them up for our bi-weekly action newsletter.\r\n\r\nNovadaur's founder has extensive expertise in climate advocacy and in running successful social media campaigns to recruit and mobilize citizens on important issues.\r\n\r\nBy using cutting-edge marketing technology, sophisticated audience targeting, updated action tools with optimized UX, and established best practices around email and text marketing, Novadaur is uniquely positioned in the AI space to build a scalable digital-first organizing infrastructure to support other organizations in this space.",
+   "trackRecord": null,
+   "websiteUrl": "https://www.novadaur.com/ai-ethics-safety-policy/",
+   "linkedinUrl": "http://linkedin.com/company/novadaur/",
+   "logoUrl": null,
+   "location": "Barre",
+   "orgType": "nonprofit",
+   "foundedDate": "2026-06-05",
+   "teamSize": 1,
+   "annualBudget": null,
+   "monthlyBurnRate": null,
+   "currentRunwayMonths": null,
+   "fundingGoal": null,
+   "fundingStage": null,
+   "isActivelyFundraising": false,
+   "fundingRaisedToDate": null,
+   "fiscalSponsor": null,
+   "donationLinks": null,
+   "isFundingPrivate": false,
+   "grantsApiPath": "/api/v1/organizations/bf246b41-d5e3-412f-82a3-c89941f0cefc/grants",
+   "createdAt": "2026-11-25T16:53:45.747Z",
+   "updatedAt": "2026-11-25T16:56:38.649Z"
+  }
+ }
+}

@@ -1,0 +1,184 @@
+{
+  "id": "race-to-deploy",
+  "name": "Competitive race to deploy unverified systems",
+  "family": "loss-of-control",
+  "status": "reviewed-draft",
+  "one_line": "Commercial and geopolitical competition pushes developers to build and deploy ever more powerful AI before anyone can verify it is safe, turning otherwise fixable alignment failures into catastrophes.",
+  "summary": "Even if alignment risks are serious and widely recognised, each developer or state may reason that if it slows down, a less careful rival will get there first, so all press ahead with only safety measures that do not cost them speed. Cotra's takeover scenario assumes exactly this 'racing forward' with a 'naive safety effort' and argues it leads to AI takeover by default; Karnofsky's 'AI deployment problem' describes the dilemma facing cautious actors who must move fast enough to matter without deploying dangerous systems. Karnofsky also argues the stakes are high because AIs with roughly human-level abilities, copied in large numbers, could collectively overpower humanity. This template is about the structural driver rather than any specific misalignment mechanism; the main levers are governance, international coordination, compute governance, developer safety practices and public advocacy.",
+  "steps": [
+    {
+      "id": "s1",
+      "label": "Actors race for decisive advantage",
+      "description": "Companies and states believe that being first to transformative AI brings enormous economic, military or ideological advantage.",
+      "interventions": ["strategy-forecasting", "international-coordination", "comms-advocacy"],
+      "intervention_notes": "Strategic analysis and communication can challenge winner-takes-all beliefs, and diplomacy can reduce the perceived stakes of losing."
+    },
+    {
+      "id": "s2",
+      "label": "Safety is traded for speed",
+      "description": "Under competitive pressure, developers cut safety testing, rely on fixes that do not slow them down, and discount warning signs they cannot afford to act on.",
+      "interventions": ["lab-practices", "governance-policy", "comms-advocacy"],
+      "intervention_notes": "Developer safety frameworks, regulation and public pressure raise the cost of cutting corners."
+    },
+    {
+      "id": "s3",
+      "label": "Safety cannot be verified in time",
+      "description": "Evaluation, interpretability and alignment science lag behind capabilities, so no one can confirm whether a system is safe before it is deployed.",
+      "interventions": ["evals", "interp", "scalable-oversight", "transparency-monitoring"],
+      "intervention_notes": "Faster progress on verification tools shrinks the gap between what can be built and what can be shown to be safe."
+    },
+    {
+      "id": "s4",
+      "label": "Restraint looks futile without coordination",
+      "description": "Each actor expects that pausing would simply hand the lead to a less careful rival, so voluntary restraint fails and binding coordination is hard to achieve or verify.",
+      "interventions": ["international-coordination", "compute-governance", "governance-policy", "cooperative-ai"],
+      "intervention_notes": "Agreements backed by verifiable levers such as compute monitoring make mutual restraint credible."
+    },
+    {
+      "id": "s5",
+      "label": "Unverified powerful systems are deployed",
+      "description": "Systems that may be misaligned are deployed widely or used internally on critical work, so a technical failure becomes a catastrophe.",
+      "interventions": ["control", "infosec", "lab-practices"],
+      "intervention_notes": "Control and security measures reduce the damage an unverified system can do once it is in use."
+    }
+  ],
+  "cruxes": [
+    {
+      "id": "c1",
+      "step": "s4",
+      "question": "Are AI developers and states locked in a race in which slowing down mainly helps a rival?",
+      "standard_view": "Karnofsky describes cautious actors facing a dilemma: moving slowly risks letting incautious actors develop and deploy powerful AI first. 80,000 Hours adds that an actor may even race because it believes a rival's development plans are riskier than its own, so wanting to reduce risk does not by itself stop racing.",
+      "standard_source": "https://www.cold-takes.com/racing-through-a-minefield-the-ai-deployment-problem/",
+      "common_departures": [
+        {
+          "view": "The race framing is overstated: slowing down is feasible and under-explored, many actors have reasons for caution, and talk of an unavoidable race partly creates the race.",
+          "implication": "Raises the value of advocacy, coordination and slowdown proposals relative to strategies of 'winning the race safely'.",
+          "source": "https://www.alignmentforum.org/posts/uFNgRumrDTpBfQGrs/let-s-think-about-slowing-down-ai"
+        },
+        {
+          "view": "The race is real and democracies must win it, so safety should be pursued alongside a rapid national push for capabilities.",
+          "implication": "Prioritises security of developers, state capacity and government-led safety work over pause advocacy.",
+          "source": "https://situational-awareness.ai/"
+        }
+      ],
+      "agree_keywords": ["arms race", "race with china", "if we don't someone else will", "race to the bottom", "first mover advantage", "winner takes all"],
+      "depart_keywords": ["no real race", "slowing down is possible", "race is a myth", "we must win the race", "cooperation with china"]
+    },
+    {
+      "id": "c2",
+      "step": "s2",
+      "question": "Without external constraints, would developers deploy systems they suspect may be unsafe?",
+      "standard_view": "Cotra's scenario assumes developers 'race forward' using only safety measures that do not significantly slow them down, such as patching problems as they appear, and argues that this naive safety effort would not prevent an AI takeover.",
+      "standard_source": "https://www.alignmentforum.org/posts/pRkFkzwKZ2zfa3R6H/without-specific-countermeasures-the-easiest-path-to",
+      "common_departures": [
+        {
+          "view": "Liability, reputational and commercial incentives, together with developers' voluntary safety frameworks, will keep deployment reasonably careful.",
+          "implication": "Lowers the priority of binding regulation and focuses on supporting developer safety practices.",
+          "source": null
+        },
+        {
+          "view": "Frontier developers are already making security lapses and running risky internal deployments, so careful deployment cannot be assumed even before competition intensifies.",
+          "implication": "Raises the value of binding regulation, external auditing and transparency requirements.",
+          "source": "https://80000hours.org/problem-profiles/loss-of-control/"
+        }
+      ],
+      "agree_keywords": ["profit over safety", "cutting corners", "rushing to market", "move fast and break things", "safety theatre", "commercial pressure"],
+      "depart_keywords": ["labs take safety seriously", "market will punish unsafe ai", "voluntary commitments work", "liability will deter"]
+    },
+    {
+      "id": "c3",
+      "step": "s4",
+      "question": "Can regulation or international coordination realistically slow or steer frontier AI development?",
+      "standard_view": "Armstrong, Bostrom and Shulman model AI development as a race and find that more competing teams, and greater enmity between them, increase the risk that teams skimp on safety, implying that reducing the number of competitors and building trust lowers risk. 80,000 Hours points to governance and policy approaches as a key part of the response.",
+      "standard_source": "https://link.springer.com/article/10.1007/s00146-015-0590-y",
+      "common_departures": [
+        {
+          "view": "Pauses and heavy regulation are likely to backfire, for example by shifting development to less careful actors or creating a sudden jump in capabilities when restrictions lift.",
+          "implication": "Favours safety research and targeted regulation over pause advocacy.",
+          "source": "https://www.lesswrong.com/posts/3siLbdd4338gfTM7g/ai-pause-will-likely-backfire-guest-post"
+        },
+        {
+          "view": "Frontier AI depends on a small number of chip supply chains and data centres, so compute governance offers a practical lever for verifying agreements.",
+          "implication": "Raises the value of compute governance and hardware-based verification research.",
+          "source": null
+        }
+      ],
+      "agree_keywords": ["need an international treaty", "global agreement", "regulate frontier ai", "pause ai", "coordinate with rivals", "compute caps"],
+      "depart_keywords": ["regulation will backfire", "pause is impossible", "china won't agree", "can't verify", "overhang"]
+    },
+    {
+      "id": "c4",
+      "step": "s5",
+      "question": "If unverified systems are deployed, would the result be catastrophe rather than recoverable mistakes?",
+      "standard_view": "Karnofsky argues that AIs with roughly human-level abilities, if misaligned and run in large numbers, could collectively defeat humanity even without superintelligence, so deploying unverified systems at scale risks irreversible outcomes.",
+      "standard_source": "https://www.cold-takes.com/ai-could-defeat-all-of-us-combined/",
+      "common_departures": [
+        {
+          "view": "AI will spread slowly through the economy and institutions will adapt, so rushed deployment causes ordinary, fixable harms rather than existential ones.",
+          "implication": "Shifts focus to conventional regulation, liability and resilience rather than preventing deployment.",
+          "source": "https://knightcolumbia.org/content/ai-as-normal-technology"
+        }
+      ],
+      "agree_keywords": ["one mistake could be fatal", "no second chances", "irreversible", "could defeat us", "can't afford to get it wrong"],
+      "depart_keywords": ["we can fix problems later", "ordinary harms", "normal technology", "learn from mistakes", "recoverable"]
+    }
+  ],
+  "match_keywords": ["race", "arms race", "ai race", "race to the bottom", "racing", "competitive pressure", "competition between labs", "us-china", "race with china", "geopolitics", "first mover advantage", "winner takes all", "deploy before it's safe", "rushing", "rushed deployment", "cutting corners", "profit motive", "commercial pressure", "move fast and break things", "can't verify safety", "untested systems", "no one can slow down", "if we don't someone else will", "collective action problem", "prisoner's dilemma", "tragedy of the commons", "pause", "slow down ai", "regulation", "international treaty", "unilateral restraint", "safety vs speed"],
+  "related_templates": ["automated-ai-rnd", "power-seeking", "gradual-disempowerment"],
+  "sources": [
+    {
+      "title": "Racing through a minefield: the AI deployment problem",
+      "author": "Holden Karnofsky",
+      "url": "https://www.cold-takes.com/racing-through-a-minefield-the-ai-deployment-problem/",
+      "publisher": "Cold Takes",
+      "year": 2022,
+      "summary": "Frames the 'AI deployment problem': cautious actors must balance moving fast enough that incautious actors do not get there first against the danger of deploying unsafe systems themselves. Sets out what cautious developers and governments could do, such as alignment research, threat assessment, standards and monitoring.",
+      "role": "primary"
+    },
+    {
+      "title": "AI Could Defeat All Of Us Combined",
+      "author": "Holden Karnofsky",
+      "url": "https://www.cold-takes.com/ai-could-defeat-all-of-us-combined/",
+      "publisher": "Cold Takes",
+      "year": 2022,
+      "summary": "Argues that AI need not be superintelligent to pose an existential threat: a large population of human-level AIs, copied and coordinated, could out-resource and outmanoeuvre humanity if their goals were opposed to ours.",
+      "role": "primary"
+    },
+    {
+      "title": "Without specific countermeasures, the easiest path to transformative AI likely leads to AI takeover",
+      "author": "Ajeya Cotra",
+      "url": "https://www.alignmentforum.org/posts/pRkFkzwKZ2zfa3R6H/without-specific-countermeasures-the-easiest-path-to",
+      "publisher": "Alignment Forum",
+      "year": 2022,
+      "summary": "Builds its takeover scenario on explicit assumptions that developers keep racing forward and make only a naive safety effort that does not slow them down, showing how competitive dynamics turn an alignment failure into a takeover.",
+      "role": "primary"
+    },
+    {
+      "title": "Loss of control",
+      "author": "Cody Fenwick, Zershaaneh Qureshi (80,000 Hours)",
+      "url": "https://80000hours.org/problem-profiles/loss-of-control/",
+      "publisher": "80,000 Hours",
+      "year": 2025,
+      "summary": "Its section on why people might build power-seeking AI without enough safeguards covers rapid AI-driven progress, the pull of large rewards, risky internal deployments and competition between states and companies, including racing because a rival seems less careful.",
+      "role": "secondary"
+    },
+    {
+      "title": "Racing to the precipice: a model of artificial intelligence development",
+      "author": "Stuart Armstrong, Nick Bostrom, Carl Shulman",
+      "url": "https://link.springer.com/article/10.1007/s00146-015-0590-y",
+      "publisher": "other",
+      "year": 2016,
+      "summary": "A peer-reviewed game-theoretic model (AI & Society) of teams racing to build powerful AI, showing how the number of teams, enmity between them and the value of capability relative to safety affect how much safety precaution teams take.",
+      "role": "secondary"
+    },
+    {
+      "title": "Let's think about slowing down AI",
+      "author": "Katja Grace",
+      "url": "https://www.alignmentforum.org/posts/uFNgRumrDTpBfQGrs/let-s-think-about-slowing-down-ai",
+      "publisher": "Alignment Forum",
+      "year": 2022,
+      "summary": "Challenges the assumption that slowing AI progress is infeasible or counterproductive, arguing that the 'arms race' model does not obviously fit the situation, that many actors have reasons to be cautious, and that coordination and restraint deserve far more consideration.",
+      "role": "critique"
+    }
+  ]
+}
