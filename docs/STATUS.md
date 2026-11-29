@@ -25,7 +25,8 @@ Last updated: 29 Nov 2026, end of session 2 (Claude Code cloud session, branch `
 - **Portfolio**: allocates the budget with diversity across steps, discounts options others are likely to fund, and stress-tests each crux position. **Evaluation view**: back-test, overrides from the decision log, blind set for grantmakers (download, rate, upload), chat-model comparison (needs a key).
 - **No Claude calls have been made by the app.** There is no usable key in this environment (Alex's Default environment lists `ANTHROPIC_API_KEY`, but it does not reach the session; network secrets cannot be stored for api.anthropic.com). Every Claude path (claim extraction and judging, web research, delivery comparison, three-run structured reading, reviewer panel, RFP drafts, ablation) is written but untested.
 - **Blocked from this container**: GitHub API (HTTP 401 through the proxy), so repository claims say "could not check"; anonymous Semantic Scholar (HTTP 429), so OpenAlex is used.
-- **Not deployed.** Runs locally with `npm start`; a `Dockerfile` is included.
+- **Hosting (prepared, not yet live)**: Modal, via GitHub Actions (`docs/deploy.md`). One always-on container, persistent volume `thesismap-state` for decision logs, uploads and research, and a password on every request (`THESISMAP_PASSWORD`, HTTP Basic auth). Deploying from a Claude Code cloud session is not possible: its proxy cannot carry Modal's gRPC, and it cannot set GitHub Actions secrets.
+- **Claude key test**: a separate session (branch `ccr-claude-key-test`) is testing the Claude paths with the new `THESISMAP_ANTHROPIC_API_KEY`, measuring cost on 5 applications and running the chat-model comparison; its branch is to be merged here. Runs locally with `npm start`; a `Dockerfile` is included.
 
 ### Spend (running estimate)
 
@@ -36,7 +37,10 @@ Last updated: 29 Nov 2026, end of session 2 (Claude Code cloud session, branch `
 | Anthropic API calls made by the app | $0 (no key set) |
 | Reliability API | $0 (not called) |
 | External data | $0 (free public APIs) |
-| **Running total** | **about $35 to $70** |
+| Measured: this Claude Code session's usage report at 23:36 UTC on 29 Nov (sessions 1 and 2 ran in the same session) | **$40.25** |
+| Claude key test session | not yet known |
+| Modal hosting | small continuous charge while `min_containers=1`; see `docs/deploy.md` |
+| **Running total** | **about $40, plus the test session and hosting** |
 
 ## In progress
 
@@ -50,6 +54,8 @@ Nothing half-done. Next steps, in priority order:
 
 ## Waiting on Alex
 
+**To go live on Modal (about 5 minutes, steps in `docs/deploy.md`):** add GitHub repository secrets `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET`; create the Modal secret `thesismap` with `THESISMAP_PASSWORD` and `THESISMAP_ANTHROPIC_API_KEY`; then run the "Deploy to Modal" workflow.
+
 Defaults were chosen for each of these so work could carry on.
 
 1. **Reliability API endpoint and key.** Default: stub. To connect, set `RELIABILITY_API_URL=https://etaklabs.com` and `RELIABILITY_API_KEY`. Please confirm the contract in `src/reliability.js` matches the API (score 0 to 100; fewer than 5 resolved claims or low confidence shown as "little public record").
@@ -62,6 +68,6 @@ Defaults were chosen for each of these so work could carry on.
 8. **Deployment target.** Default: none. One `Dockerfile`; Railway (as used for the Reliability API) would work with a volume on `data/local/`.
 9. **Spend cap.** None set yet. Running Claude research over all 337 applications is the first step that would cost real money; measure on 5 first.
 10. **Claude key for the research agents.** Add `THESISMAP_ANTHROPIC_API_KEY` as an environment variable in the cloud environment settings (network secrets cannot hold keys for api.anthropic.com); a new session picks it up. Anyone or anything using that environment can read it.
-11. **Small-ask rule.** New default from the back-test: asks of $10k or less pass the track-record check without a record. It makes the gate much more permissive (45 → 123 of 154 close matches on the persona run). Keep, lower, or set to 0.
+11. **Small-ask rule.** Decided 29 Nov: keep (asks of $10k or less pass the track-record check without a record, still labelled "little public record").
 12. **Optional keys**: `S2_API_KEY` (Semantic Scholar instead of OpenAlex) and `GITHUB_TOKEN`.
 13. **Applicants as delivery subjects.** The delivery agent links applicants to Manifund accounts by exact full-name match when the listing gives none (recorded on the card). Confirm this is acceptable.
