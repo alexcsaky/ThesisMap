@@ -3,9 +3,9 @@
 import { mkdirSync, readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { ROOT } from './cache.js';
+import { ROOT, STATE_DIR } from './cache.js';
 
-export const LOCAL = join(ROOT, 'data', 'local');
+export const LOCAL = STATE_DIR ? join(STATE_DIR, 'local') : join(ROOT, 'data', 'local');
 const SESS = join(LOCAL, 'sessions');
 const PRIV = join(LOCAL, 'private');
 mkdirSync(SESS, { recursive: true });

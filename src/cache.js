@@ -6,7 +6,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-export const CACHE_DIR = join(ROOT, 'data', 'cache');
+// THESISMAP_STATE_DIR (hosted): everything the app writes goes under one persistent directory.
+export const STATE_DIR = process.env.THESISMAP_STATE_DIR || null;
+export const CACHE_DIR = STATE_DIR ? join(STATE_DIR, 'cache') : join(ROOT, 'data', 'cache');
 const UA = 'ThesisMap/0.1 (prototype decision tool for grantmakers; caches responses; low request rate)';
 
 function pathFor(url) {

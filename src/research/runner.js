@@ -2,7 +2,7 @@
 // method used, timings and when it ran. Results are cached; the interface reads them and never waits.
 import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, fetchCached } from '../cache.js';
+import { ROOT, STATE_DIR, fetchCached } from '../cache.js';
 import { manifundProject } from './tools.js';
 import { checkClaims } from './claims.js';
 import { checkDelivery } from './delivery.js';
@@ -11,18 +11,28 @@ import { runPanel } from './review.js';
 import { classifyOpportunity } from '../classify.js';
 import { llmStatus, usage } from '../llm.js';
 
+// Committed results live in data/research. When hosted (THESISMAP_STATE_DIR), new runs are written to the
+// persistent state directory and override the committed copy.
 export const RESEARCH_DIR = join(ROOT, 'data', 'research');
-mkdirSync(RESEARCH_DIR, { recursive: true });
-const fileFor = (id) => join(RESEARCH_DIR, `${id.replace(/[^a-z0-9_.-]+/gi, '_')}.json`);
+const WRITE_DIR = STATE_DIR ? join(STATE_DIR, 'research') : RESEARCH_DIR;
+mkdirSync(WRITE_DIR, { recursive: true });
+const safe = (id) => `${id.replace(/[^a-z0-9_.-]+/gi, '_')}.json`;
+const fileFor = (id) => join(WRITE_DIR, safe(id));
 
 export function loadResearch(id) {
-  const p = fileFor(id);
-  return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null;
+  for (const dir of [WRITE_DIR, RESEARCH_DIR]) {
+    const p = join(dir, safe(id));
+    if (existsSync(p)) return JSON.parse(readFileSync(p, 'utf8'));
+  }
+  return null;
 }
 export function loadAllResearch() {
   const out = {};
-  for (const f of readdirSync(RESEARCH_DIR).filter((x) => x.endsWith('.json') && !x.startsWith('_'))) {
-    try { const r = JSON.parse(readFileSync(join(RESEARCH_DIR, f), 'utf8')); if (r.id) out[r.id] = r; } catch { /* skip */ }
+  for (const dir of [...new Set([RESEARCH_DIR, WRITE_DIR])]) {
+    if (!existsSync(dir)) continue;
+    for (const f of readdirSync(dir).filter((x) => x.endsWith('.json') && !x.startsWith('_'))) {
+      try { const r = JSON.parse(readFileSync(join(dir, f), 'utf8')); if (r.id) out[r.id] = r; } catch { /* skip */ }
+    }
   }
   return out;
 }

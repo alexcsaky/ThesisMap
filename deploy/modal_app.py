@@ -1,0 +1,50 @@
+"""ThesisMap on Modal: one always-on container running the Node server, with a persistent volume for
+everything the app writes (decision logs, private uploads, research results, fetch cache).
+
+Deploy:   modal deploy deploy/modal_app.py      (GitHub Actions does this on push; see docs/deploy.md)
+Needs a Modal secret named "thesismap" with:
+  THESISMAP_PASSWORD             required: the password people sign in with (any user name)
+  THESISMAP_ANTHROPIC_API_KEY    optional: turns on Claude for matching and the research agents
+  RELIABILITY_API_URL / RELIABILITY_API_KEY, S2_API_KEY, GITHUB_TOKEN   optional
+"""
+import os
+import subprocess
+from pathlib import Path
+
+import modal
+
+ROOT = Path(__file__).resolve().parent.parent
+
+image = (
+    modal.Image.from_registry("node:22-slim", add_python="3.12")
+    .add_local_file(ROOT / "package.json", "/app/package.json", copy=True)
+    .add_local_file(ROOT / "package-lock.json", "/app/package-lock.json", copy=True)
+    .run_commands("cd /app && npm ci --omit=dev")
+    .add_local_dir(
+        ROOT,
+        "/app",
+        ignore=["node_modules", ".git", ".github", "data/local", "data/cache", "**/__pycache__", "*.log"],
+    )
+)
+
+state = modal.Volume.from_name("thesismap-state", create_if_missing=True)
+app = modal.App("thesismap")
+
+
+@app.function(
+    image=image,
+    volumes={"/state": state},
+    secrets=[modal.Secret.from_name("thesismap")],
+    min_containers=1,   # always on, so the demo never waits for a cold start
+    max_containers=1,   # one container: the in-process research queue and file state stay consistent
+    cpu=1.0,
+    memory=1024,
+    timeout=86400,
+)
+@modal.concurrent(max_inputs=200)
+@modal.web_server(port=3000, startup_timeout=90)
+def web():
+    if not os.environ.get("THESISMAP_PASSWORD"):
+        raise RuntimeError("Set THESISMAP_PASSWORD in the Modal secret 'thesismap' before exposing ThesisMap.")
+    env = {**os.environ, "PORT": "3000", "THESISMAP_STATE_DIR": "/state"}
+    subprocess.Popen(["node", "src/server.js"], cwd="/app", env=env)

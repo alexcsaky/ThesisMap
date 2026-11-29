@@ -3,3 +3,6 @@ data/local/
 .env
 *.log
 data/cache/
+
+# Python (Modal deploy script)
+__pycache__/

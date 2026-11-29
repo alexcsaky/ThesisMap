@@ -1,6 +1,7 @@
 // ThesisMap server: one Node process, no build step. Serves the UI from public/ and a JSON API.
 // Run: npm start  (PORT defaults to 3000)
 import { createServer } from 'node:http';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { readFileSync, statSync, existsSync } from 'node:fs';
 import { join, extname, normalize } from 'node:path';
 import { ROOT } from './cache.js';
@@ -235,7 +236,23 @@ route('POST', '/api/v1/rank', async (req) => {
   return { counts: ranked.counts, fallback_used: ranked.fallback_used, shortlist: ranked.shortlist.map(slim) };
 });
 
+// Access control for hosted use: set THESISMAP_PASSWORD and every request needs HTTP Basic auth with that
+// password (any user name). Unset (local use) means open.
+const PASSWORD = process.env.THESISMAP_PASSWORD || '';
+const digest = (s) => createHash('sha256').update(s).digest();
+function authorised(req) {
+  if (!PASSWORD) return true;
+  const m = (req.headers.authorization || '').match(/^Basic\s+(.+)$/i);
+  if (!m) return false;
+  const pass = Buffer.from(m[1], 'base64').toString('utf8').split(':').slice(1).join(':');
+  return timingSafeEqual(digest(pass), digest(PASSWORD));
+}
+
 createServer(async (req, res) => {
+  if (!authorised(req)) {
+    res.writeHead(401, { 'www-authenticate': 'Basic realm="ThesisMap", charset="UTF-8"', 'content-type': 'text/plain' });
+    return res.end('ThesisMap: sign in with the password you were given (any user name).');
+  }
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   try {
     if (url.pathname.startsWith('/api/')) {
