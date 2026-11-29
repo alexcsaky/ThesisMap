@@ -1,0 +1,189 @@
+{
+ "id": "grantmaking:adc146e5-b3bf-4630-8a6a-65745322dd1d",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/acb90928-12c5-4f14-a466-ee2261f50f8f",
+ "ran_at": "2026-11-29T02:36:11.862Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5933,
+ "claims": {
+  "claims": [
+   {
+    "span": "Repo: https://github\\.com/harshithkala2\\-debug/autonomous\\-infrastructure\\-protection\\-system (https://github.com/harshithkala2-debug/autonomous-infrastructure-protection-system)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "harshithkala2-debug/autonomous-infrastructure-protection-system"
+     ],
+     "titles": [],
+     "urls": [
+      "https://github\\.com/harshithkala2\\-debug/autonomous\\-infrastructure\\-protection\\-system"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/harshithkala2-debug/autonomous-infrastructure-protection-system",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://github\\.com/harshithkala2\\-debug/autonomous\\-infrastructure\\-protection\\-system",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 0)",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Report: https://github\\.com/harshithkala2\\-debug/autonomous\\-infrastructure\\-protection\\-system/blob/main/docs/AIPS\\Field\\Test\\Report\\.pdf (https://github.com/harshithkala2-debug/autonomous-infrastructure-protection-system/blob/main/docs/AIPSFieldTestReport.pdf)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "harshithkala2-debug/autonomous-infrastructure-protection-system"
+     ],
+     "titles": [],
+     "urls": [
+      "https://github\\.com/harshithkala2\\-debug/autonomous\\-infrastructure\\-protection\\-system/blob/main/docs/AIPS\\Field\\Test\\Report\\.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/harshithkala2-debug/autonomous-infrastructure-protection-system",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://github\\.com/harshithkala2\\-debug/autonomous\\-infrastructure\\-protection\\-system/blob/main/docs/AIPS\\Field\\Test\\Report\\.pdf",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 0)",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "And I have school, so if it doesn’t work and school gets harder, I won’t have a reason to focus on it\\.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 3
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Harshith Kala\")",
+  "username": "harshithkala2",
+  "profile_url": "https://manifund.org/harshithkala2",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "control",
+   "n": 10,
+   "median": 65836,
+   "p25": 30000,
+   "p75": 218513,
+   "p90": 280500,
+   "ask": 1500,
+   "percentile": 0,
+   "note": "Minimum ask $2k sits at the 0th percentile of 10 public control grants (median $66k, 90th percentile $281k)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 1
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.8,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 7,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

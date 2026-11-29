@@ -1,0 +1,320 @@
+{
+ "id": "grantmaking:cd07c55c-ea54-454c-89ba-874276a9b3fc",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/a74dc9bd-d693-4006-96db-ab8d387e65da",
+ "ran_at": "2026-11-29T02:36:22.294Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6354,
+ "claims": {
+  "claims": [
+   {
+    "span": "GitHub repository (https://github.com/base-research-lab/spec-gap)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "base-research-lab/spec-gap"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/base-research-lab/spec-gap",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Paper: Separating Injection Presence from Executor Compromise in Residual\\-Stream Probes of Multi\\-Agent LLM Pipelines (https://openreview.net/pdf?id=pOJZaW2o0r)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://openreview.net/pdf?id=pOJZaW2o0r"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:paper+AND+ti:separating+AND+ti:injection+AND+ti:presence+AND+ti:from+AND+ti:executor+AND+ti:compromise+AND+ti:residual&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://openreview.net/pdf?id=pOJZaW2o0r",
+      "ok": true,
+      "detail": "Page resolves: \"Verifying your browser | OpenReview\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "I am a biomedical scientist transitioning into AI safety research, with a PhD from The Ohio State University and postdoctoral training at Stanford University\\.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "Stanford"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "I am the lead author of a paper accepted for presentation at the NeurIPS 2026 New in ML workshop in Paris\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:lead+AND+ti:author+AND+ti:paper+AND+ti:accepted+AND+ti:presentation+AND+ti:neurips+AND+ti:2026+AND+ti:workshop&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Research dissemination: Publicly release our updated paper and supporting research materials, documenting findings, methods, and limitations\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:research+AND+ti:dissemination+AND+ti:publicly+AND+ti:release+AND+ti:updated+AND+ti:paper+AND+ti:supporting+AND+ti:research&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Optional research dinner for 10–15 participants \\- $1,000",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "As project lead and first author, I restructured the research direction, designed experiments, and coordinated the team's work\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:project+AND+ti:lead+AND+ti:first+AND+ti:author+AND+ti:restructured+AND+ti:research+AND+ti:direction+AND+ti:designed&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 4,
+   "could not check": 3
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Mariame Diabate\")",
+  "username": "diabatem",
+  "profile_url": "https://manifund.org/diabatem",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "I lead SPEC\\-GAP \\(Systematic Probing of Exploit Chains and Governance in Multi\\-Agent Tool\\-Using Language Models\\), a research project developed through the Black in AI Safety and Ethics \\(BASE\\) Fellowship, an unpaid program supporting Black researchers from the diaspora and Global South\\.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Our findings highlight a limitation of internal monitoring techniques and raise questions about how effectively they can support AI control in multi\\-agent systems\\.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "I am a biomedical scientist transitioning into AI safety research, with a PhD from The Ohio State University and postdoctoral training at Stanford University\\.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "I am a biomedical scientist transitioning into AI safety research, with a PhD from The Ohio State University and postdoctoral training at Stanford University\\.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "I lead SPEC\\-GAP \\(Systematic Probing of Exploit Chains and Governance in Multi\\-Agent Tool\\-Using Language Models\\), a research project developed through the Black in AI Safety and Ethics \\(BASE\\) Fellowship, an unpaid program supporting Black researchers from the diaspora and Global South\\.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s5": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Our findings highlight a limitation of internal monitoring techniques and raise questions about how effectively they can support AI control in multi\\-agent systems\\.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "note": "No ask or no clear kind of work to compare."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 1
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3.3,
+   "milestones": 1,
+   "numbers": 3,
+   "budget_lines": 11,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 12,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}
