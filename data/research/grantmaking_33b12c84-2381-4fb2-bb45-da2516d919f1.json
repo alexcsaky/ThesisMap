@@ -1,0 +1,174 @@
+{
+ "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+ "ran_at": "2026-11-29T02:33:15.309Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4782,
+ "claims": {
+  "claims": [
+   {
+    "span": "The worst case is a published negative result, plus a public dataset showing which environments can be gamed\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:worst+AND+ti:case+AND+ti:published+AND+ti:negative+AND+ti:result+AND+ti:plus+AND+ti:public+AND+ti:dataset&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Advaith Gunna\")",
+  "username": "advaith",
+  "profile_url": "https://manifund.org/advaith",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "With this project I want to measure how bad the problem is in public environments, and test whether honest grading actually trains better models\\.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "- card\\-check, a 13\\-second test of whether a GPU computes a training step correctly, bit for bit\\.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "And I publish what fails too: an AI\\-judge experiment that didn't work, and a serving bug that made our first training test invalid\\.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s1": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "With this project I want to measure how bad the problem is in public environments, and test whether honest grading actually trains better models\\.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "And I publish what fails too: an AI\\-judge experiment that didn't work, and a serving bug that made our first training test invalid\\.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 5000,
+   "percentile": 23,
+   "note": "Minimum ask $5k sits at the 23th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:081f58aa-1abf-4215-adf4-f94d51d53420",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b8ff2316-bce0-40a4-a922-9b824462a045",
+     "source": "grantmaking.ai",
+     "sim": 1
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 5,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 64,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

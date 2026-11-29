@@ -1,0 +1,4598 @@
+{
+ "generated_at": "2026-11-29T02:27:42.346Z",
+ "label_rule": "Applies only to funded projects (Manifund stage \"active\" or \"complete\"). Comments come from the Manifund MCP tool get_comments; each comment has special_type \"progress update\", \"final report\" or null. delivered: at least one comment with special_type \"final report\", OR stage \"complete\" and at least one \"progress update\". no_report: funded, created more than 9 months before 2026-11-29, with no \"final report\" and no \"progress update\" comment at all. in_progress: everything else that is funded (for example, active with progress updates but no final report). Excluded from rates but counted. unclear: the comments could not be fetched. Excluded from rates but counted. Delivery rate = delivered / (delivered + no_report). This is a reporting proxy: a report is not proof of quality or impact, and a missing report is not proof of failure.",
+ "limitations": [
+  "Outcome is a reporting proxy: a final report or progress update shows the team reported back, not that the work was good. A missing report is not proof of failure; some teams report elsewhere (papers, blogs, email to the donor).",
+  "Only Manifund projects of type \"grant\" are labelled. Funded impact certificates and prize-essay entries (type \"cert\", mostly the 2023 AI Worldviews and 2024 ChinaTalk essay contests) are excluded: the essay is the deliverable, they have no ask and no reporting norm, and including them would make the gate look better than it is (they all fail it and none has a report).",
+  "Among grants, Manifund stage \"complete\" almost always coincides with a final report, so in practice the label is \"posted a final report\" versus \"posted nothing at all\".",
+  "Survivorship and selection: only projects that were funded on Manifund are labelled, and all of them already passed a regrantor or donor's judgement. The test says nothing about projects nobody funded.",
+  "Endorsements and external reliability scores are not available historically, so the reconstructed gate uses only two signal types: an earlier funded Manifund project (transfers ≥ min_platform_donations_usd) and an earlier third-party grant (≥ min_prior_grant_usd).",
+  "The live gate also counts money already moved to the listing itself. That cannot be known at creation time and is deliberately not used here.",
+  "Earlier Manifund projects are judged by their current stage and all-time transfers; a few may have been funded only after the project under test was created (slight leakage in favour of the gate). Earlier final reports are dated, so those are strictly as-of.",
+  "Third-party grants come from the grantmaking.ai database (LTFF, SFF, Coefficient Giving and others), which is incomplete, and matching is exact on the creator's full name only, so many real prior grants are missed (false \"no record\").",
+  "Organisation accounts and individuals share one record per Manifund user; team members other than the creator are not checked.",
+  "With unknown_is = \"fail\" (the shipped default), a project with no verified signal fails the track-record check regardless of ask, so max_ask_without_verified_record_usd has no effect on the default gate. Its sensitivity rows are therefore also shown with unknown_is = \"pass\"."
+ ],
+ "counts": {
+  "delivered": 41,
+  "no_report": 33,
+  "in_progress": 15,
+  "unclear": 0,
+  "not_funded_excluded": 106,
+  "other_stage_excluded": 0,
+  "funded_non_grant_excluded": 19,
+  "funded_ai_safety_grants": 89,
+  "ai_safety_in_window": 214
+ },
+ "by_gate": {
+  "pass": {
+   "n": 18,
+   "delivered": 13,
+   "no_report": 5,
+   "rate": 0.722,
+   "ci": [
+    0.491,
+    0.875
+   ],
+   "in_progress_or_unclear": 4
+  },
+  "fail": {
+   "n": 56,
+   "delivered": 28,
+   "no_report": 28,
+   "rate": 0.5,
+   "ci": [
+    0.373,
+    0.627
+   ],
+   "in_progress_or_unclear": 11
+  }
+ },
+ "by_prior_signal": {
+  "yes": {
+   "n": 19,
+   "delivered": 13,
+   "no_report": 6,
+   "rate": 0.684,
+   "ci": [
+    0.46,
+    0.846
+   ],
+   "in_progress_or_unclear": 4
+  },
+  "no": {
+   "n": 55,
+   "delivered": 28,
+   "no_report": 27,
+   "rate": 0.509,
+   "ci": [
+    0.381,
+    0.636
+   ],
+   "in_progress_or_unclear": 11
+  }
+ },
+ "by_ask": {
+  "<10k": {
+   "n": 51,
+   "delivered": 31,
+   "no_report": 20,
+   "rate": 0.608,
+   "ci": [
+    0.471,
+    0.73
+   ],
+   "in_progress_or_unclear": 12
+  },
+  "10-50k": {
+   "n": 16,
+   "delivered": 7,
+   "no_report": 9,
+   "rate": 0.438,
+   "ci": [
+    0.231,
+    0.668
+   ],
+   "in_progress_or_unclear": 3
+  },
+  "50k+": {
+   "n": 7,
+   "delivered": 3,
+   "no_report": 4,
+   "rate": 0.429,
+   "ci": [
+    0.158,
+    0.75
+   ],
+   "in_progress_or_unclear": 0
+  },
+  "no ask": {
+   "n": 0,
+   "delivered": 0,
+   "no_report": 0,
+   "rate": null,
+   "ci": [
+    null,
+    null
+   ],
+   "in_progress_or_unclear": 0
+  }
+ },
+ "by_prior_final_report": {
+  "yes": {
+   "n": 1,
+   "delivered": 1,
+   "no_report": 0,
+   "rate": 1,
+   "ci": [
+    0.207,
+    1
+   ],
+   "in_progress_or_unclear": 0
+  },
+  "no": {
+   "n": 73,
+   "delivered": 40,
+   "no_report": 33,
+   "rate": 0.548,
+   "ci": [
+    0.434,
+    0.657
+   ],
+   "in_progress_or_unclear": 15
+  }
+ },
+ "by_gate_within_ask": {
+  "<10k": {
+   "pass": {
+    "n": 13,
+    "delivered": 9,
+    "no_report": 4,
+    "rate": 0.692,
+    "ci": [
+     0.424,
+     0.873
+    ],
+    "in_progress_or_unclear": 3
+   },
+   "fail": {
+    "n": 38,
+    "delivered": 22,
+    "no_report": 16,
+    "rate": 0.579,
+    "ci": [
+     0.422,
+     0.721
+    ],
+    "in_progress_or_unclear": 9
+   }
+  },
+  "10-50k": {
+   "pass": {
+    "n": 4,
+    "delivered": 3,
+    "no_report": 1,
+    "rate": 0.75,
+    "ci": [
+     0.301,
+     0.954
+    ],
+    "in_progress_or_unclear": 1
+   },
+   "fail": {
+    "n": 12,
+    "delivered": 4,
+    "no_report": 8,
+    "rate": 0.333,
+    "ci": [
+     0.138,
+     0.609
+    ],
+    "in_progress_or_unclear": 2
+   }
+  },
+  "50k+": {
+   "pass": {
+    "n": 1,
+    "delivered": 1,
+    "no_report": 0,
+    "rate": 1,
+    "ci": [
+     0.207,
+     1
+    ],
+    "in_progress_or_unclear": 0
+   },
+   "fail": {
+    "n": 6,
+    "delivered": 2,
+    "no_report": 4,
+    "rate": 0.333,
+    "ci": [
+     0.097,
+     0.7
+    ],
+    "in_progress_or_unclear": 0
+   }
+  }
+ },
+ "significance": {
+  "_note": "Two-sided Fisher exact p-values for delivered vs no_report between the two groups. Small samples: read as indicative only.",
+  "by_gate": 0.1121,
+  "by_prior_signal": 0.2844
+ },
+ "sensitivity": [
+  {
+   "param": "max_ask_without_verified_record_usd",
+   "value": 25000,
+   "unknown_is": "fail",
+   "pass": {
+    "n": 18,
+    "delivered": 13,
+    "no_report": 5,
+    "rate": 0.722,
+    "ci": [
+     0.491,
+     0.875
+    ],
+    "in_progress_or_unclear": 4
+   },
+   "fail": {
+    "n": 56,
+    "delivered": 28,
+    "no_report": 28,
+    "rate": 0.5,
+    "ci": [
+     0.373,
+     0.627
+    ],
+    "in_progress_or_unclear": 11
+   }
+  },
+  {
+   "param": "max_ask_without_verified_record_usd",
+   "value": 60000,
+   "unknown_is": "fail",
+   "pass": {
+    "n": 18,
+    "delivered": 13,
+    "no_report": 5,
+    "rate": 0.722,
+    "ci": [
+     0.491,
+     0.875
+    ],
+    "in_progress_or_unclear": 4
+   },
+   "fail": {
+    "n": 56,
+    "delivered": 28,
+    "no_report": 28,
+    "rate": 0.5,
+    "ci": [
+     0.373,
+     0.627
+    ],
+    "in_progress_or_unclear": 11
+   }
+  },
+  {
+   "param": "max_ask_without_verified_record_usd",
+   "value": 100000,
+   "unknown_is": "fail",
+   "pass": {
+    "n": 18,
+    "delivered": 13,
+    "no_report": 5,
+    "rate": 0.722,
+    "ci": [
+     0.491,
+     0.875
+    ],
+    "in_progress_or_unclear": 4
+   },
+   "fail": {
+    "n": 56,
+    "delivered": 28,
+    "no_report": 28,
+    "rate": 0.5,
+    "ci": [
+     0.373,
+     0.627
+    ],
+    "in_progress_or_unclear": 11
+   }
+  },
+  {
+   "param": "max_ask_without_verified_record_usd",
+   "value": 25000,
+   "unknown_is": "pass",
+   "pass": {
+    "n": 64,
+    "delivered": 37,
+    "no_report": 27,
+    "rate": 0.578,
+    "ci": [
+     0.456,
+     0.691
+    ],
+    "in_progress_or_unclear": 15
+   },
+   "fail": {
+    "n": 10,
+    "delivered": 4,
+    "no_report": 6,
+    "rate": 0.4,
+    "ci": [
+     0.168,
+     0.687
+    ],
+    "in_progress_or_unclear": 0
+   }
+  },
+  {
+   "param": "max_ask_without_verified_record_usd",
+   "value": 60000,
+   "unknown_is": "pass",
+   "pass": {
+    "n": 69,
+    "delivered": 40,
+    "no_report": 29,
+    "rate": 0.58,
+    "ci": [
+     0.462,
+     0.689
+    ],
+    "in_progress_or_unclear": 15
+   },
+   "fail": {
+    "n": 5,
+    "delivered": 1,
+    "no_report": 4,
+    "rate": 0.2,
+    "ci": [
+     0.036,
+     0.624
+    ],
+    "in_progress_or_unclear": 0
+   }
+  },
+  {
+   "param": "max_ask_without_verified_record_usd",
+   "value": 100000,
+   "unknown_is": "pass",
+   "pass": {
+    "n": 70,
+    "delivered": 41,
+    "no_report": 29,
+    "rate": 0.586,
+    "ci": [
+     0.469,
+     0.694
+    ],
+    "in_progress_or_unclear": 15
+   },
+   "fail": {
+    "n": 4,
+    "delivered": 0,
+    "no_report": 4,
+    "rate": 0,
+    "ci": [
+     0,
+     0.49
+    ],
+    "in_progress_or_unclear": 0
+   }
+  },
+  {
+   "param": "max_ask_to_largest_verified_funding_ratio",
+   "value": 2,
+   "unknown_is": "fail",
+   "pass": {
+    "n": 18,
+    "delivered": 13,
+    "no_report": 5,
+    "rate": 0.722,
+    "ci": [
+     0.491,
+     0.875
+    ],
+    "in_progress_or_unclear": 4
+   },
+   "fail": {
+    "n": 56,
+    "delivered": 28,
+    "no_report": 28,
+    "rate": 0.5,
+    "ci": [
+     0.373,
+     0.627
+    ],
+    "in_progress_or_unclear": 11
+   }
+  },
+  {
+   "param": "max_ask_to_largest_verified_funding_ratio",
+   "value": 4,
+   "unknown_is": "fail",
+   "pass": {
+    "n": 18,
+    "delivered": 13,
+    "no_report": 5,
+    "rate": 0.722,
+    "ci": [
+     0.491,
+     0.875
+    ],
+    "in_progress_or_unclear": 4
+   },
+   "fail": {
+    "n": 56,
+    "delivered": 28,
+    "no_report": 28,
+    "rate": 0.5,
+    "ci": [
+     0.373,
+     0.627
+    ],
+    "in_progress_or_unclear": 11
+   }
+  },
+  {
+   "param": "max_ask_to_largest_verified_funding_ratio",
+   "value": 8,
+   "unknown_is": "fail",
+   "pass": {
+    "n": 19,
+    "delivered": 13,
+    "no_report": 6,
+    "rate": 0.684,
+    "ci": [
+     0.46,
+     0.846
+    ],
+    "in_progress_or_unclear": 4
+   },
+   "fail": {
+    "n": 55,
+    "delivered": 28,
+    "no_report": 27,
+    "rate": 0.509,
+    "ci": [
+     0.381,
+     0.636
+    ],
+    "in_progress_or_unclear": 11
+   }
+  },
+  {
+   "param": "max_ask_to_largest_verified_funding_ratio",
+   "value": 2,
+   "unknown_is": "pass",
+   "pass": {
+    "n": 69,
+    "delivered": 40,
+    "no_report": 29,
+    "rate": 0.58,
+    "ci": [
+     0.462,
+     0.689
+    ],
+    "in_progress_or_unclear": 15
+   },
+   "fail": {
+    "n": 5,
+    "delivered": 1,
+    "no_report": 4,
+    "rate": 0.2,
+    "ci": [
+     0.036,
+     0.624
+    ],
+    "in_progress_or_unclear": 0
+   }
+  },
+  {
+   "param": "max_ask_to_largest_verified_funding_ratio",
+   "value": 4,
+   "unknown_is": "pass",
+   "pass": {
+    "n": 69,
+    "delivered": 40,
+    "no_report": 29,
+    "rate": 0.58,
+    "ci": [
+     0.462,
+     0.689
+    ],
+    "in_progress_or_unclear": 15
+   },
+   "fail": {
+    "n": 5,
+    "delivered": 1,
+    "no_report": 4,
+    "rate": 0.2,
+    "ci": [
+     0.036,
+     0.624
+    ],
+    "in_progress_or_unclear": 0
+   }
+  },
+  {
+   "param": "max_ask_to_largest_verified_funding_ratio",
+   "value": 8,
+   "unknown_is": "pass",
+   "pass": {
+    "n": 70,
+    "delivered": 40,
+    "no_report": 30,
+    "rate": 0.571,
+    "ci": [
+     0.455,
+     0.681
+    ],
+    "in_progress_or_unclear": 15
+   },
+   "fail": {
+    "n": 4,
+    "delivered": 1,
+    "no_report": 3,
+    "rate": 0.25,
+    "ci": [
+     0.046,
+     0.699
+    ],
+    "in_progress_or_unclear": 0
+   }
+  }
+ ],
+ "examples": {
+  "pass": [
+   {
+    "title": "Investigating and informing the public about the trajectory of AI",
+    "url": "https://manifund.org/projects/investigating-and-informing-the-public-about-the-trajectory-of-ai",
+    "created_at": "2025-01-03",
+    "creator": "Epoch AI",
+    "ask": 500,
+    "label": "delivered",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $500 minimum.)",
+     "absorb: pass (Ask $500 is 0.0× the largest verified funding ($6,922,565); limit 4×.)",
+     "track: pass (4 verified signal(s): prior grant, prior grant, prior grant, prior grant.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 4
+   },
+   {
+    "title": "Attention-Guided-RL for Human-Like LMs",
+    "url": "https://manifund.org/projects/attention-guided-rl-for-human-like-lms",
+    "created_at": "2025-03-15",
+    "creator": "Scott Viteri",
+    "ask": 1000,
+    "label": "no_report",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $1,000 minimum.)",
+     "absorb: pass (Ask $1,000 is 0.1× the largest verified funding ($10,000); limit 4×.)",
+     "track: pass (1 verified signal(s): prior grant.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 1
+   },
+   {
+    "title": "Mechanistic Interpretability research for unfaithful chain-of-thought (1 month)",
+    "url": "https://manifund.org/projects/mechanistic-interpretability-research-for-unfaithful-chain-of-thought-1-month",
+    "created_at": "2024-11-19",
+    "creator": "Iván Arcuschin Moreno",
+    "ask": 10000,
+    "label": "delivered",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $10,000 minimum.)",
+     "absorb: pass (Ask $10,000 is 0.1× the largest verified funding ($67,000); limit 4×.)",
+     "track: pass (1 verified signal(s): prior grant.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 1
+   },
+   {
+    "title": "Unprompted Unfaithful Chain of Thought Dataset Project",
+    "url": "https://manifund.org/projects/unprompted-unfaithful-chain-of-thought-dataset-project",
+    "created_at": "2025-01-04",
+    "creator": "Robert Krzyzanowski",
+    "ask": 1000,
+    "label": "no_report",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $1,000 minimum.)",
+     "absorb: pass (Ask $1,000 is 0.2× the largest verified funding ($5,150); limit 4×.)",
+     "track: pass (1 verified signal(s): platform funding.)"
+    ],
+    "prior_funded_manifund": 1,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "Finishing The SB-1047 Documentary",
+    "url": "https://manifund.org/projects/finishing-the-sb-1047-documentary-in-6-weeks",
+    "created_at": "2024-10-24",
+    "creator": "Michaël Rubens Trazzi",
+    "ask": 1000,
+    "label": "delivered",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $1,000 minimum.)",
+     "absorb: pass (Ask $1,000 is 0.1× the largest verified funding ($15,269); limit 4×.)",
+     "track: pass (1 verified signal(s): platform funding.)"
+    ],
+    "prior_funded_manifund": 1,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "11th edition of AI Safety Camp",
+    "url": "https://manifund.org/projects/11th-edition-of-ai-safety-camp",
+    "created_at": "2024-12-21",
+    "creator": "Remmelt Ellen",
+    "ask": 15000,
+    "label": "no_report",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $15,000 minimum.)",
+     "absorb: pass (Ask $15,000 is 0.2× the largest verified funding ($85,000); limit 4×.)",
+     "track: pass (3 verified signal(s): prior grant, prior grant, platform funding.)"
+    ],
+    "prior_funded_manifund": 1,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 2
+   },
+   {
+    "title": "AI Animals and Digital Minds 2025",
+    "url": "https://manifund.org/projects/ai-animals-and-digital-minds-2025",
+    "created_at": "2024-08-20",
+    "creator": "Constance Li",
+    "ask": 500,
+    "label": "delivered",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $500 minimum.)",
+     "absorb: pass (Ask $500 is 0.1× the largest verified funding ($5,109); limit 4×.)",
+     "track: pass (1 verified signal(s): platform funding.)"
+    ],
+    "prior_funded_manifund": 1,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "Athena 2.0",
+    "url": "https://manifund.org/projects/athena-20",
+    "created_at": "2024-08-16",
+    "creator": "Claire Short",
+    "ask": 500,
+    "label": "no_report",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $500 minimum.)",
+     "absorb: pass (Ask $500 is 0.0× the largest verified funding ($80,000); limit 4×.)",
+     "track: pass (2 verified signal(s): prior grant, platform funding.)"
+    ],
+    "prior_funded_manifund": 1,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 1
+   },
+   {
+    "title": "AI Safety Reading Group at metauni [Retrospective]",
+    "url": "https://manifund.org/projects/ai-safety-reading-group-at-metauni",
+    "created_at": "2024-08-18",
+    "creator": "Matthew Cameron Farrugia-Roberts",
+    "ask": 500,
+    "label": "delivered",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $500 minimum.)",
+     "absorb: pass (Ask $500 is 0.0× the largest verified funding ($10,650); limit 4×.)",
+     "track: pass (1 verified signal(s): platform funding.)"
+    ],
+    "prior_funded_manifund": 1,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "Travel grant to present AI safety paper at ACM FAccT",
+    "url": "https://manifund.org/projects/travel-grant-to-present-ai-safety-paper-at-acm-facct",
+    "created_at": "2024-06-18",
+    "creator": "Max Kaufmann",
+    "ask": 1650,
+    "label": "no_report",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $1,650 minimum.)",
+     "absorb: pass (Ask $1,650 is 0.0× the largest verified funding ($45,000); limit 4×.)",
+     "track: pass (3 verified signal(s): prior grant, prior grant, prior grant.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 3
+   },
+   {
+    "title": "WhiteBox Research’s AI Interpretability Fellowship",
+    "url": "https://manifund.org/projects/whitebox-researchs-ai-interpretability-fellowship",
+    "created_at": "2024-07-16",
+    "creator": "Brian Tan",
+    "ask": 500,
+    "label": "delivered",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $500 minimum.)",
+     "absorb: pass (Ask $500 is 0.0× the largest verified funding ($86,400); limit 4×.)",
+     "track: pass (4 verified signal(s): prior grant, prior grant, prior grant, platform funding.)"
+    ],
+    "prior_funded_manifund": 1,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 3
+   },
+   {
+    "title": "Next Steps in Developmental Interpretability",
+    "url": "https://manifund.org/projects/next-steps-in-developmental-interpretability",
+    "created_at": "2024-07-12",
+    "creator": "Jesse Hoogland",
+    "ask": 25000,
+    "label": "delivered",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $25,000 minimum.)",
+     "absorb: pass (Ask $25,000 is 0.2× the largest verified funding ($144,650); limit 4×.)",
+     "track: pass (1 verified signal(s): platform funding.)"
+    ],
+    "prior_funded_manifund": 1,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "AI-Driven Market Alternatives for a post-AGI world",
+    "url": "https://manifund.org/projects/ai-driven-market-alternatives-for-a-post-agi-world",
+    "created_at": "2024-07-09",
+    "creator": "Oliver Klingefjord",
+    "ask": 500,
+    "label": "delivered",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $500 minimum.)",
+     "absorb: pass (Ask $500 is 0.1× the largest verified funding ($5,550); limit 4×.)",
+     "track: pass (1 verified signal(s): platform funding.)"
+    ],
+    "prior_funded_manifund": 1,
+    "prior_final_reports": 1,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "10th edition of AI Safety Camp",
+    "url": "https://manifund.org/projects/10th-edition-of-ai-safety-camp",
+    "created_at": "2023-12-11",
+    "creator": "Remmelt Ellen",
+    "ask": 28000,
+    "label": "delivered",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $28,000 minimum.)",
+     "absorb: pass (Ask $28,000 is 0.3× the largest verified funding ($85,000); limit 4×.)",
+     "track: pass (2 verified signal(s): prior grant, prior grant.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 2
+   },
+   {
+    "title": "Cadenza Labs: AI Safety research group working on own interpretability agenda",
+    "url": "https://manifund.org/projects/cadenza-labs-ai-safety-research-group-working-on-own-interpretability-agenda",
+    "created_at": "2023-11-06",
+    "creator": "Cadenza Labs",
+    "ask": 500,
+    "label": "delivered",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $500 minimum.)",
+     "absorb: pass (Ask $500 is 0.0× the largest verified funding ($167,480); limit 4×.)",
+     "track: pass (1 verified signal(s): prior grant.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 1
+   },
+   {
+    "title": "WhiteBox Research: Training Exclusively for Mechanistic Interpretability",
+    "url": "https://manifund.org/projects/whitebox-research-training-exclusively-for-mechanistic-interpretability",
+    "created_at": "2023-08-20",
+    "creator": "Brian Tan",
+    "ask": 500,
+    "label": "delivered",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $500 minimum.)",
+     "absorb: pass (Ask $500 is 0.0× the largest verified funding ($61,460); limit 4×.)",
+     "track: pass (1 verified signal(s): prior grant.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 1
+   },
+   {
+    "title": "Apollo Research: Scale up interpretability & behavioral model evals research",
+    "url": "https://manifund.org/projects/apollo-research-scale-up-interpretability--behavioral-model-evals-research",
+    "created_at": "2023-07-20",
+    "creator": "Apollo Research",
+    "ask": 500,
+    "label": "delivered",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $500 minimum.)",
+     "absorb: pass (Ask $500 is 0.0× the largest verified funding ($1,535,480); limit 4×.)",
+     "track: pass (2 verified signal(s): prior grant, prior grant.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 2
+   },
+   {
+    "title": "Joseph Bloom - Independent AI Safety Research",
+    "url": "https://manifund.org/projects/independent-researcher",
+    "created_at": "2023-07-03",
+    "creator": "joseph bloom",
+    "ask": 50000,
+    "label": "delivered",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $50,000 minimum.)",
+     "absorb: pass (Ask $50,000 is 1.0× the largest verified funding ($50,000); limit 4×.)",
+     "track: pass (1 verified signal(s): prior grant.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 1
+   },
+   {
+    "title": "Keep Apart Research Going: Global AI Safety Research & Talent Pipeline",
+    "url": "https://manifund.org/projects/keep-apart-research-going-global-ai-safety-research--talent-pipeline",
+    "created_at": "2025-05-21",
+    "creator": "Apart Research",
+    "ask": 10000,
+    "label": "in_progress",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $10,000 minimum.)",
+     "absorb: pass (Ask $10,000 is 0.0× the largest verified funding ($294,000); limit 4×.)",
+     "track: pass (4 verified signal(s): prior grant, prior grant, prior grant, platform funding.)"
+    ],
+    "prior_funded_manifund": 1,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 3
+   },
+   {
+    "title": "Overcoming inertial barriers to collective action through anonymous coordination",
+    "url": "https://manifund.org/projects/an-online-platform-to-solve-collective-action-and-coordination-problems",
+    "created_at": "2024-08-20",
+    "creator": "Jordan Braunstein",
+    "ask": 500,
+    "label": "in_progress",
+    "gate_pass": true,
+    "reasons": [
+     "ask: pass (Asks $500 minimum.)",
+     "absorb: pass (Ask $500 is 0.0× the largest verified funding ($17,090); limit 4×.)",
+     "track: pass (1 verified signal(s): platform funding.)"
+    ],
+    "prior_funded_manifund": 1,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   }
+  ],
+  "fail": [
+   {
+    "title": "Implicit planning in LLMs Paper",
+    "url": "https://manifund.org/projects/implicit-planning-in-llms-paper",
+    "created_at": "2025-05-30",
+    "creator": "Jim Maar",
+    "ask": 1000,
+    "label": "delivered",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $1,000 minimum.)",
+     "absorb: pass (No verified funding history; ask $1,000 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "Asterisk AI Blogging Fellowship",
+    "url": "https://manifund.org/projects/asterisk-ai-blogging-fellowship",
+    "created_at": "2025-05-21",
+    "creator": "Asterisk Magazine",
+    "ask": 40000,
+    "label": "no_report",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $40,000 minimum.)",
+     "absorb: pass (No verified funding history; ask $40,000 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "The First Workshop on Mechanistic Interpretability for Vision",
+    "url": "https://manifund.org/projects/the-first-workshop-on-mechanistic-interpretability-for-vision",
+    "created_at": "2025-05-28",
+    "creator": "tamar rott shaham",
+    "ask": 1500,
+    "label": "delivered",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $1,500 minimum.)",
+     "absorb: pass (No verified funding history; ask $1,500 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "Scaling AI safety awareness via content creators",
+    "url": "https://manifund.org/projects/scaling-ai-safety-awareness-via-content-creators",
+    "created_at": "2025-04-11",
+    "creator": "Centre pour la Sécurité de l'IA",
+    "ask": 18000,
+    "label": "no_report",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $18,000 minimum.)",
+     "absorb: pass (No verified funding history; ask $18,000 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "AI forecasting and policy research by the AI 2027 team",
+    "url": "https://manifund.org/projects/ai-forecasting-and-policy-research-by-the-ai-2027-team",
+    "created_at": "2025-05-06",
+    "creator": "Jonas Vollmer",
+    "ask": 500,
+    "label": "delivered",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $500 minimum.)",
+     "absorb: pass (No verified funding history; ask $500 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "[Urgent] Top-up funding to present poster at the Tokyo AI Safety Conference ",
+    "url": "https://manifund.org/projects/urgent-top-up-funding-to-present-poster-at-the-tokyo-ai-safety-conference-",
+    "created_at": "2025-03-25",
+    "creator": "Matthew Farr",
+    "ask": 500,
+    "label": "no_report",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $500 minimum.)",
+     "absorb: pass (No verified funding history; ask $500 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "Split Personality Training",
+    "url": "https://manifund.org/projects/split-personality-training",
+    "created_at": "2025-04-26",
+    "creator": "Florian Dietz",
+    "ask": 1000,
+    "label": "delivered",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $1,000 minimum.)",
+     "absorb: pass (No verified funding history; ask $1,000 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "Philanthropic advising",
+    "url": "https://manifund.org/projects/philanthropic-advising",
+    "created_at": "2025-03-16",
+    "creator": "Tyler John",
+    "ask": 20000,
+    "label": "no_report",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $20,000 minimum.)",
+     "absorb: pass (No verified funding history; ask $20,000 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "Mox, a coworking & events space in SF",
+    "url": "https://manifund.org/projects/mox-a-coworking--events-space-in-sf",
+    "created_at": "2025-03-31",
+    "creator": "Mox",
+    "ask": 50000,
+    "label": "delivered",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $50,000 minimum.)",
+     "absorb: pass (No verified funding history; ask $50,000 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "Pilot for new benchmark by Epoch AI",
+    "url": "https://manifund.org/projects/pilot-for-new-benchmark-by-epoch-ai",
+    "created_at": "2024-12-09",
+    "creator": "Epoch Artificial Intelligence, Inc.",
+    "ask": 200000,
+    "label": "no_report",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $200,000 minimum.)",
+     "absorb: fail (No verified funding history; ask $200,000 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "'Making God': a Documentary on AI Risks for the Public",
+    "url": "https://manifund.org/projects/creating-making-god-an-accessible-feature-documentary-on-risks-from-agi",
+    "created_at": "2025-03-31",
+    "creator": "Connor Axiotes",
+    "ask": 5000,
+    "label": "delivered",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $5,000 minimum.)",
+     "absorb: pass (No verified funding history; ask $5,000 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "Act I: Exploring emergent behavior from multi-AI, multi-human interaction",
+    "url": "https://manifund.org/projects/act-i-exploring-emergent-behavior-from-multi-ai-multi-human-interaction",
+    "created_at": "2024-08-25",
+    "creator": "ampdot",
+    "ask": 1000,
+    "label": "no_report",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $1,000 minimum.)",
+     "absorb: pass (No verified funding history; ask $1,000 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "Luthien",
+    "url": "https://manifund.org/projects/luthien",
+    "created_at": "2025-03-04",
+    "creator": "Jai Dhyani",
+    "ask": 500,
+    "label": "delivered",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $500 minimum.)",
+     "absorb: pass (No verified funding history; ask $500 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "PauseAI local communities - volunteer stipends",
+    "url": "https://manifund.org/projects/pauseai-local-communities---volunteer-stipends",
+    "created_at": "2024-08-23",
+    "creator": "Joep Meindertsma",
+    "ask": 500,
+    "label": "no_report",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $500 minimum.)",
+     "absorb: pass (No verified funding history; ask $500 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "Develop technical framework for human control mechanisms for agentic AI systems",
+    "url": "https://manifund.org/projects/develop-technical-framework-for-human-control-mechanisms-for-agentic-ai-systems",
+    "created_at": "2025-02-27",
+    "creator": "Francesca Gomez",
+    "ask": 5000,
+    "label": "delivered",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $5,000 minimum.)",
+     "absorb: pass (No verified funding history; ask $5,000 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "AI Governance YouTube Channel",
+    "url": "https://manifund.org/projects/ai-governance-youtube-channel",
+    "created_at": "2024-08-22",
+    "creator": "Gaurav Yadav",
+    "ask": 500,
+    "label": "no_report",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $500 minimum.)",
+     "absorb: pass (No verified funding history; ask $500 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "General support for SaferAI",
+    "url": "https://manifund.org/projects/general-support-for-saferai",
+    "created_at": "2025-02-05",
+    "creator": "SaferAI",
+    "ask": 100000,
+    "label": "delivered",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $100,000 minimum.)",
+     "absorb: fail (No verified funding history; ask $100,000 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "The AI Governance Archive (TAIGA)",
+    "url": "https://manifund.org/projects/the-ai-governance-archive-taiga-t9r8c28q3r",
+    "created_at": "2024-08-20",
+    "creator": "David Corfield",
+    "ask": 500,
+    "label": "no_report",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $500 minimum.)",
+     "absorb: pass (No verified funding history; ask $500 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "SafePlanBench: evaluating a Guaranteed Safe AI Approach for LLM-based Agents",
+    "url": "https://manifund.org/projects/safeplanbench-evaluating-a-guaranteed-safe-ai-approach-for-llm-based-agents",
+    "created_at": "2025-01-07",
+    "creator": "Agustín Martinez Suñé",
+    "ask": 1500,
+    "label": "delivered",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $1,500 minimum.)",
+     "absorb: pass (No verified funding history; ask $1,500 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   },
+   {
+    "title": "80,000 Hours",
+    "url": "https://manifund.org/projects/80000-hours",
+    "created_at": "2024-08-16",
+    "creator": "Jørgen Ljønes",
+    "ask": 500,
+    "label": "no_report",
+    "gate_pass": false,
+    "reasons": [
+     "ask: pass (Asks $500 minimum.)",
+     "absorb: pass (No verified funding history; ask $500 vs $60,000 limit for unproven teams.)",
+     "track: fail (Little public record as of creation: no earlier funded Manifund project and no third-party grant found.)"
+    ],
+    "prior_funded_manifund": 0,
+    "prior_final_reports": 0,
+    "prior_third_party_grants": 0
+   }
+  ]
+ },
+ "meta": {
+  "as_of": "2026-11-29",
+  "window": {
+   "from": "2023-01-01T00:00:00Z",
+   "to": "2025-06-01T00:00:00Z"
+  },
+  "ai_safety_cause_slugs_used": [
+   "tais",
+   "ai-gov",
+   "ais-fieldbuilding",
+   "ais-advocacy"
+  ],
+  "cause_slugs_seen_in_window": {
+   "tais": 167,
+   "science": 154,
+   "gcr": 121,
+   "animal-welfare": 72,
+   "ea": 114,
+   "ai-gov": 121,
+   "biosec": 34,
+   "medical": 18,
+   "ais-fieldbuilding": 9,
+   "forecasting": 101,
+   "ghd": 68,
+   "ais-advocacy": 2,
+   "ltff": 26,
+   "ea-community-choice": 76,
+   "eaif": 18,
+   "digital-minds": 1,
+   "epistemics": 1,
+   "acx-grants-2024": 79,
+   "manifold-community": 25,
+   "china-talk": 10,
+   "ai-worldviews": 12,
+   "acx-mini-grants": 29
+  },
+  "ai_safety_stage_counts": {
+   "complete": 58,
+   "not funded": 106,
+   "active": 50
+  },
+  "ai_safety_type_stage_counts": {
+   "grant|complete": 42,
+   "grant|not funded": 103,
+   "grant|active": 47,
+   "cert|active": 2,
+   "cert|not funded": 3,
+   "dummy|active": 1,
+   "cert|complete": 16
+  },
+  "funded_non_grant_excluded": [
+   {
+    "title": "Educate the public about high impact causes",
+    "url": "https://manifund.org/projects/educate-the-publ",
+    "type": "cert",
+    "causes": [
+     "science",
+     "tais",
+     "acx-grants-2024",
+     "animal-welfare",
+     "biosec",
+     "gcr",
+     "ghd"
+    ]
+   },
+   {
+    "title": "Year one of AI Safety Tokyo",
+    "url": "https://manifund.org/projects/impact-certifica",
+    "type": "cert",
+    "causes": [
+     "tais",
+     "acx-grants-2024",
+     "ai-gov",
+     "ea"
+    ]
+   },
+   {
+    "title": "Advocate for policies that safeguard against global catastrophic risks ",
+    "url": "https://manifund.org/projects/advocate-for-pol",
+    "type": "dummy",
+    "causes": [
+     "acx-grants-2024",
+     "ai-gov",
+     "biosec"
+    ]
+   },
+   {
+    "title": "China's Improvisational AI: From Early Ingenuity to Eventual Decline",
+    "url": "https://manifund.org/projects/chinas-improvisational-ai-from-early-ingenuity-to-eventual-decline",
+    "type": "cert",
+    "causes": [
+     "science",
+     "tais",
+     "china-talk",
+     "ai-gov"
+    ]
+   },
+   {
+    "title": "Shanzhai Intelligence and the role of AI in China’s future",
+    "url": "https://manifund.org/projects/shanzhai-intelligence-and-the-role-of-ai-in-chinas-future",
+    "type": "cert",
+    "causes": [
+     "science",
+     "tais",
+     "china-talk",
+     "ai-gov",
+     "forecasting"
+    ]
+   },
+   {
+    "title": "China's AI Ascent: Implications of Global Technological Leadership",
+    "url": "https://manifund.org/projects/chinas-ai-ascent-implications-of-global-technological-leadership",
+    "type": "cert",
+    "causes": [
+     "science",
+     "tais",
+     "china-talk",
+     "ai-gov",
+     "forecasting",
+     "gcr"
+    ]
+   },
+   {
+    "title": "China’s Incoming AI Ethics Leadership Push",
+    "url": "https://manifund.org/projects/chinas-incoming-ai-ethics-leadership-push",
+    "type": "cert",
+    "causes": [
+     "china-talk",
+     "ai-gov",
+     "forecasting"
+    ]
+   },
+   {
+    "title": "How General and How Comprehensive Must AGI Be? ",
+    "url": "https://manifund.org/projects/how-general-and-how-comprehensive-must-agi-be-",
+    "type": "cert",
+    "causes": [
+     "tais",
+     "ai-worldviews"
+    ]
+   },
+   {
+    "title": "CHAT Diplomacy",
+    "url": "https://manifund.org/projects/chat-diplomacy",
+    "type": "cert",
+    "causes": [
+     "tais",
+     "ai-gov",
+     "ai-worldviews"
+    ]
+   },
+   {
+    "title": "Odds of Artificial General Intelligence by 2043",
+    "url": "https://manifund.org/projects/odds-of-artificial-general-intelligence-by-2043",
+    "type": "cert",
+    "causes": [
+     "tais",
+     "ai-worldviews"
+    ]
+   },
+   {
+    "title": "AI will change the world, but won’t take it over by playing “3-dimensional chess”",
+    "url": "https://manifund.org/projects/ai-will-change-the-world-but-wont-take-it-over-by-playing-3-dimensional-chess",
+    "type": "cert",
+    "causes": [
+     "tais",
+     "ai-worldviews"
+    ]
+   },
+   {
+    "title": "What would power-seeking, misaligned AGI actually do?",
+    "url": "https://manifund.org/projects/what-would-power-seeking-misaligned-agi-actually-do",
+    "type": "cert",
+    "causes": [
+     "tais",
+     "ai-worldviews"
+    ]
+   },
+   {
+    "title": "When can a mimic surprise you?",
+    "url": "https://manifund.org/projects/when-can-a-mimic-surprise-you",
+    "type": "cert",
+    "causes": [
+     "tais",
+     "ai-worldviews"
+    ]
+   },
+   {
+    "title": "Artificial General Intelligence (AGI) timelines ignore the social factor at their peril",
+    "url": "https://manifund.org/projects/artificial-general-intelligence-agi-timelines-ignore-the-social-factor-at-their-peril",
+    "type": "cert",
+    "causes": [
+     "tais",
+     "ai-gov",
+     "ai-worldviews"
+    ]
+   },
+   {
+    "title": "Why do we post our AI safety plans on the Internet?",
+    "url": "https://manifund.org/projects/why-do-we-post-our-ai-safety-plans-on-the-internet",
+    "type": "cert",
+    "causes": [
+     "tais",
+     "ai-worldviews"
+    ]
+   },
+   {
+    "title": "Why I think strong general AI is coming soon",
+    "url": "https://manifund.org/projects/why-i-think-strong-general-ai-is-coming-soon",
+    "type": "cert",
+    "causes": [
+     "tais",
+     "ai-worldviews"
+    ]
+   },
+   {
+    "title": "Disagreements with bio anchors that lead to shorter timelines",
+    "url": "https://manifund.org/projects/disagreement-with-bio-anchors-that-lead-to-shorter-timelines",
+    "type": "cert",
+    "causes": [
+     "tais",
+     "ai-worldviews"
+    ]
+   },
+   {
+    "title": "‘Dissolving’ AI Risk",
+    "url": "https://manifund.org/projects/dissolving-ai-risk",
+    "type": "cert",
+    "causes": [
+     "tais",
+     "ai-worldviews"
+    ]
+   },
+   {
+    "title": "AI X-Risk: Integrating on the Shoulders of Giants",
+    "url": "https://manifund.org/projects/ai-x-risk-integrating-on-the-shoulders-of-giants",
+    "type": "cert",
+    "causes": [
+     "tais",
+     "ai-worldviews"
+    ]
+   }
+  ],
+  "gate_config": {
+   "_comment": "Quality is a gate, not a weight. An option passes only if no applicable check fails. 'unknown' results are treated as set by unknown_is.",
+   "require_ask_specified": true,
+   "max_ask_without_verified_record_usd": 60000,
+   "max_ask_to_largest_verified_funding_ratio": 4,
+   "min_verified_track_record_signals": 1,
+   "track_record_signals": {
+    "verified_prior_grant": true,
+    "platform_donations": true,
+    "public_endorsement": true,
+    "reliability_score": true,
+    "hackathon_origin": false,
+    "research_supported_claim": true,
+    "delivered_past_project": true
+   },
+   "min_platform_donations_usd": 1000,
+   "min_prior_grant_usd": 1000,
+   "reliability_min_score": 50,
+   "unknown_is": "fail",
+   "research": {
+    "_comment": "Checks from the research agents (data/research). Tool research is labelled as such and never called verified.",
+    "delivery_check": true,
+    "min_delivery_rate": 0.5,
+    "contradicted_claims_fail": "llm_only",
+    "review_in_gate": "llm_only",
+    "min_review_median": 2.5
+   }
+  },
+  "run_seconds": 0,
+  "api_calls": {
+   "manifund_v0_pages": 7,
+   "mcp_get_comments": 93,
+   "mcp_get_user": 80,
+   "mcp_failures": 0,
+   "network_requests_by_host": {},
+   "network_requests_total": 0,
+   "grantmaking_grants_loaded": 2849,
+   "grantmaking_grants_third_party": 1529
+  },
+  "api_calls_note": "manifund_v0_pages and mcp_* count calls made by this script (cache hits included); network_requests_* count real HTTP requests (cache misses). The difference is served from data/cache/.",
+  "sources": {
+   "manifund_api": "https://manifund.org/api/v0/projects (documented at https://manifund.org/docs)",
+   "manifund_mcp": "https://manifund.org/api/mcp (get_comments, get_user)",
+   "grants": "https://app.grantmaking.ai/api/v1/grants"
+  }
+ },
+ "projects": [
+  {
+   "slug": "implicit-planning-in-llms-paper",
+   "title": "Implicit planning in LLMs Paper",
+   "url": "https://manifund.org/projects/implicit-planning-in-llms-paper",
+   "created_at": "2025-05-30T15:48:10.899Z",
+   "stage": "complete",
+   "creator": "Jim Maar",
+   "username": "Jimmm",
+   "causes": [
+    "tais"
+   ],
+   "ask": 1000,
+   "ask_bucket": "<10k",
+   "received_usd": 1000,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "the-first-workshop-on-mechanistic-interpretability-for-vision",
+   "title": "The First Workshop on Mechanistic Interpretability for Vision",
+   "url": "https://manifund.org/projects/the-first-workshop-on-mechanistic-interpretability-for-vision",
+   "created_at": "2025-05-28T16:41:57.008Z",
+   "stage": "complete",
+   "creator": "tamar rott shaham",
+   "username": "tamar",
+   "causes": [
+    "science",
+    "tais"
+   ],
+   "ask": 1500,
+   "ask_bucket": "<10k",
+   "received_usd": 1500,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "keep-apart-research-going-global-ai-safety-research--talent-pipeline",
+   "title": "Keep Apart Research Going: Global AI Safety Research & Talent Pipeline",
+   "url": "https://manifund.org/projects/keep-apart-research-going-global-ai-safety-research--talent-pipeline",
+   "created_at": "2025-05-21T23:21:04.084Z",
+   "stage": "active",
+   "creator": "Apart Research",
+   "username": "Apart",
+   "causes": [
+    "tais",
+    "ai-gov",
+    "ea",
+    "ais-fieldbuilding"
+   ],
+   "ask": 10000,
+   "ask_bucket": "10-50k",
+   "received_usd": 134926,
+   "label": "in_progress",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "apart-research-research-and-talent-acceleration",
+     "stage": "not funded",
+     "created_at": "2024-10-24",
+     "received_usd": 0,
+     "final_report_before": false
+    },
+    {
+     "slug": "help-apart-expand-global-ai-safety-research",
+     "stage": "active",
+     "created_at": "2023-12-18",
+     "received_usd": 17732,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [
+    {
+     "amount": 161280,
+     "date": "2025-01-17",
+     "source": "coefficient_giving",
+     "text": "AI Alignment Hackathons",
+     "url": "https://apartresearch.com/research"
+    },
+    {
+     "amount": 294000,
+     "date": "2024-01-01",
+     "source": "sff",
+     "text": "SFF-2024 - Apart Research",
+     "url": "https://survivalandflourishing.fund/recommendations"
+    },
+    {
+     "amount": 89000,
+     "date": "2022-12-06",
+     "source": "coefficient_giving",
+     "text": "AI Alignment Hackathons",
+     "url": "https://apartresearch.com/"
+    }
+   ],
+   "prior_funded": 1,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "asterisk-ai-blogging-fellowship",
+   "title": "Asterisk AI Blogging Fellowship",
+   "url": "https://manifund.org/projects/asterisk-ai-blogging-fellowship",
+   "created_at": "2025-05-21T22:22:57.876Z",
+   "stage": "active",
+   "creator": "Asterisk Magazine",
+   "username": "Asterisk-Magazine",
+   "causes": [
+    "tais",
+    "ai-gov",
+    "gcr"
+   ],
+   "ask": 40000,
+   "ask_bucket": "10-50k",
+   "received_usd": 70000,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "ai-forecasting-and-policy-research-by-the-ai-2027-team",
+   "title": "AI forecasting and policy research by the AI 2027 team",
+   "url": "https://manifund.org/projects/ai-forecasting-and-policy-research-by-the-ai-2027-team",
+   "created_at": "2025-05-06T17:09:12.700Z",
+   "stage": "complete",
+   "creator": "Jonas Vollmer",
+   "username": "Jonas-Vollmer",
+   "causes": [
+    "ai-gov",
+    "forecasting"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 44022,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "split-personality-training",
+   "title": "Split Personality Training",
+   "url": "https://manifund.org/projects/split-personality-training",
+   "created_at": "2025-04-26T09:56:01.110Z",
+   "stage": "complete",
+   "creator": "Florian Dietz",
+   "username": "FlorianDietz",
+   "causes": [
+    "science",
+    "tais",
+    "gcr"
+   ],
+   "ask": 1000,
+   "ask_bucket": "<10k",
+   "received_usd": 3000,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 2,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "scaling-ai-safety-awareness-via-content-creators",
+   "title": "Scaling AI safety awareness via content creators",
+   "url": "https://manifund.org/projects/scaling-ai-safety-awareness-via-content-creators",
+   "created_at": "2025-04-11T18:27:04.514Z",
+   "stage": "active",
+   "creator": "Centre pour la Sécurité de l'IA",
+   "username": "CeSIA",
+   "causes": [
+    "tais",
+    "ai-gov",
+    "gcr"
+   ],
+   "ask": 18000,
+   "ask_bucket": "10-50k",
+   "received_usd": 21309,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "ai-safety-atlas",
+     "stage": "not funded",
+     "created_at": "2025-02-28",
+     "received_usd": 0,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "coordinal-research-accelerating-the-research-of-safely-deploying-ai-systems",
+   "title": "Coordinal Research: Accelerating the research of safely deploying AI systems.",
+   "url": "https://manifund.org/projects/coordinal-research-accelerating-the-research-of-safely-deploying-ai-systems",
+   "created_at": "2025-04-03T18:58:10.431Z",
+   "stage": "active",
+   "creator": "Ronak Mehta",
+   "username": "ronakrm",
+   "causes": [
+    "tais"
+   ],
+   "ask": 10000,
+   "ask_bucket": "10-50k",
+   "received_usd": 125062,
+   "label": "in_progress",
+   "comments_fetched": true,
+   "n_progress_updates": 2,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "mox-a-coworking--events-space-in-sf",
+   "title": "Mox, a coworking & events space in SF",
+   "url": "https://manifund.org/projects/mox-a-coworking--events-space-in-sf",
+   "created_at": "2025-03-31T18:02:52.485Z",
+   "stage": "complete",
+   "creator": "Mox",
+   "username": "mox",
+   "causes": [
+    "tais",
+    "ea",
+    "ais-fieldbuilding"
+   ],
+   "ask": 50000,
+   "ask_bucket": "50k+",
+   "received_usd": 261820,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "creating-making-god-an-accessible-feature-documentary-on-risks-from-agi",
+   "title": "'Making God': a Documentary on AI Risks for the Public",
+   "url": "https://manifund.org/projects/creating-making-god-an-accessible-feature-documentary-on-risks-from-agi",
+   "created_at": "2025-03-31T00:59:34.577Z",
+   "stage": "complete",
+   "creator": "Connor Axiotes",
+   "username": "Connoraxiotes",
+   "causes": [
+    "science",
+    "tais",
+    "ai-gov",
+    "gcr"
+   ],
+   "ask": 5000,
+   "ask_bucket": "<10k",
+   "received_usd": 205094,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 4,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "urgent-top-up-funding-to-present-poster-at-the-tokyo-ai-safety-conference-",
+   "title": "[Urgent] Top-up funding to present poster at the Tokyo AI Safety Conference ",
+   "url": "https://manifund.org/projects/urgent-top-up-funding-to-present-poster-at-the-tokyo-ai-safety-conference-",
+   "created_at": "2025-03-25T18:56:30.010Z",
+   "stage": "active",
+   "creator": "Matthew Farr",
+   "username": "mfatt",
+   "causes": [
+    "science",
+    "tais"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 700,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "mossaic",
+     "stage": "not funded",
+     "created_at": "2025-01-18",
+     "received_usd": 0,
+     "final_report_before": false
+    },
+    {
+     "slug": "collaborating-with-sahil-k-to-develop-a-dag-formalism-to-express-instrumentality",
+     "stage": "not funded",
+     "created_at": "2024-06-03",
+     "received_usd": 0,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "out-of-this-box-ai-safety-musical",
+   "title": "Out of This Box: AI Safety Musical",
+   "url": "https://manifund.org/projects/out-of-this-box-ai-safety-musical",
+   "created_at": "2025-03-21T16:18:23.919Z",
+   "stage": "active",
+   "creator": "Guy",
+   "username": "Guy",
+   "causes": [
+    "science",
+    "tais",
+    "ai-gov",
+    "ais-advocacy"
+   ],
+   "ask": 10650,
+   "ask_bucket": "10-50k",
+   "received_usd": 23169,
+   "label": "in_progress",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "philanthropic-advising",
+   "title": "Philanthropic advising",
+   "url": "https://manifund.org/projects/philanthropic-advising",
+   "created_at": "2025-03-16T11:57:50.898Z",
+   "stage": "active",
+   "creator": "Tyler John",
+   "username": "tylermjohn",
+   "causes": [
+    "tais",
+    "ai-gov",
+    "biosec",
+    "gcr"
+   ],
+   "ask": 20000,
+   "ask_bucket": "10-50k",
+   "received_usd": 50000,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "attention-guided-rl-for-human-like-lms",
+   "title": "Attention-Guided-RL for Human-Like LMs",
+   "url": "https://manifund.org/projects/attention-guided-rl-for-human-like-lms",
+   "created_at": "2025-03-15T02:12:43.135Z",
+   "stage": "active",
+   "creator": "Scott Viteri",
+   "username": "Scottviteri",
+   "causes": [
+    "tais"
+   ],
+   "ask": 1000,
+   "ask_bucket": "<10k",
+   "received_usd": 3100,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [
+    {
+     "amount": 10000,
+     "date": "2023-04-01",
+     "source": "ltff",
+     "text": "LTFF 2023 Q2 - Scott Viteri",
+     "url": "https://funds.effectivealtruism.org/funds/far-future"
+    }
+   ],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "luthien",
+   "title": "Luthien",
+   "url": "https://manifund.org/projects/luthien",
+   "created_at": "2025-03-04T02:05:50.295Z",
+   "stage": "complete",
+   "creator": "Jai Dhyani",
+   "username": "jaidhyani",
+   "causes": [
+    "tais",
+    "gcr"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 170470,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "develop-technical-framework-for-human-control-mechanisms-for-agentic-ai-systems",
+   "title": "Develop technical framework for human control mechanisms for agentic AI systems",
+   "url": "https://manifund.org/projects/develop-technical-framework-for-human-control-mechanisms-for-agentic-ai-systems",
+   "created_at": "2025-02-27T14:09:49.292Z",
+   "stage": "complete",
+   "creator": "Francesca Gomez",
+   "username": "wiserhuman",
+   "causes": [
+    "tais",
+    "ai-gov"
+   ],
+   "ask": 5000,
+   "ask_bucket": "<10k",
+   "received_usd": 10030,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "general-support-for-saferai",
+   "title": "General support for SaferAI",
+   "url": "https://manifund.org/projects/general-support-for-saferai",
+   "created_at": "2025-02-05T16:02:42.670Z",
+   "stage": "complete",
+   "creator": "SaferAI",
+   "username": "SaferAI",
+   "causes": [
+    "ai-gov"
+   ],
+   "ask": 100000,
+   "ask_bucket": "50k+",
+   "received_usd": 100025,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "No verified funding history; ask $100,000 vs $60,000 limit for unproven teams.",
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "safeplanbench-evaluating-a-guaranteed-safe-ai-approach-for-llm-based-agents",
+   "title": "SafePlanBench: evaluating a Guaranteed Safe AI Approach for LLM-based Agents",
+   "url": "https://manifund.org/projects/safeplanbench-evaluating-a-guaranteed-safe-ai-approach-for-llm-based-agents",
+   "created_at": "2025-01-07T19:49:42.671Z",
+   "stage": "complete",
+   "creator": "Agustín Martinez Suñé",
+   "username": "agusmartinez92",
+   "causes": [
+    "tais",
+    "ai-gov"
+   ],
+   "ask": 1500,
+   "ask_bucket": "<10k",
+   "received_usd": 1975,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "unprompted-unfaithful-chain-of-thought-dataset-project",
+   "title": "Unprompted Unfaithful Chain of Thought Dataset Project",
+   "url": "https://manifund.org/projects/unprompted-unfaithful-chain-of-thought-dataset-project",
+   "created_at": "2025-01-04T20:12:53.384Z",
+   "stage": "active",
+   "creator": "Robert Krzyzanowski",
+   "username": "robertzk",
+   "causes": [
+    "tais"
+   ],
+   "ask": 1000,
+   "ask_bucket": "<10k",
+   "received_usd": 2000,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "scaling-training-process-transparency",
+     "stage": "active",
+     "created_at": "2023-11-02",
+     "received_usd": 5150,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [],
+   "prior_funded": 1,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "investigating-and-informing-the-public-about-the-trajectory-of-ai",
+   "title": "Investigating and informing the public about the trajectory of AI",
+   "url": "https://manifund.org/projects/investigating-and-informing-the-public-about-the-trajectory-of-ai",
+   "created_at": "2025-01-03T21:54:26.381Z",
+   "stage": "complete",
+   "creator": "Epoch AI",
+   "username": "EpochAI",
+   "causes": [
+    "ai-gov",
+    "forecasting"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 5975,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [
+    {
+     "amount": 600000,
+     "date": "2024-01-01",
+     "source": "sff",
+     "text": "Initiative Committee 2024 - Epoch AI",
+     "url": "https://survivalandflourishing.fund/recommendations"
+    },
+    {
+     "amount": 6922565,
+     "date": "2023-04-26",
+     "source": "coefficient_giving",
+     "text": "General Support",
+     "url": "https://epochai.org/"
+    },
+    {
+     "amount": 188558,
+     "date": "2023-02-22",
+     "source": "coefficient_giving",
+     "text": "AI Worldview Investigations",
+     "url": "https://epochai.org/"
+    },
+    {
+     "amount": 1960000,
+     "date": "2022-06-15",
+     "source": "coefficient_giving",
+     "text": "General Support",
+     "url": "https://epochai.org/"
+    }
+   ],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "11th-edition-of-ai-safety-camp",
+   "title": "11th edition of AI Safety Camp",
+   "url": "https://manifund.org/projects/11th-edition-of-ai-safety-camp",
+   "created_at": "2024-12-21T01:02:47.037Z",
+   "stage": "active",
+   "creator": "Remmelt Ellen",
+   "username": "remmelt",
+   "causes": [
+    "tais",
+    "ai-gov",
+    "ais-fieldbuilding"
+   ],
+   "ask": 15000,
+   "ask_bucket": "10-50k",
+   "received_usd": 45185,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "10th-edition-of-ai-safety-camp",
+     "stage": "complete",
+     "created_at": "2023-12-11",
+     "received_usd": 68463,
+     "final_report_before": false
+    },
+    {
+     "slug": "facilitate-lawsuits-to-restrict-corporate-ai-scaling",
+     "stage": "not funded",
+     "created_at": "2023-07-07",
+     "received_usd": 0,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [
+    {
+     "amount": 72500,
+     "date": "2022-10-01",
+     "source": "ltff",
+     "text": "LTFF 2022 Q4 - 2 - Remmelt Ellen",
+     "url": "https://funds.effectivealtruism.org/funds/far-future"
+    },
+    {
+     "amount": 85000,
+     "date": "2021-01-01",
+     "source": "ltff",
+     "text": "LTFF 2021 Q1 - Remmelt Ellen",
+     "url": "https://funds.effectivealtruism.org/funds/far-future"
+    }
+   ],
+   "prior_funded": 1,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "pilot-for-new-benchmark-by-epoch-ai",
+   "title": "Pilot for new benchmark by Epoch AI",
+   "url": "https://manifund.org/projects/pilot-for-new-benchmark-by-epoch-ai",
+   "created_at": "2024-12-09T03:16:19.826Z",
+   "stage": "active",
+   "creator": "Epoch Artificial Intelligence, Inc.",
+   "username": "tamaybes",
+   "causes": [
+    "tais",
+    "ai-gov"
+   ],
+   "ask": 200000,
+   "ask_bucket": "50k+",
+   "received_usd": 200000,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "No verified funding history; ask $200,000 vs $60,000 limit for unproven teams.",
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "live-governance",
+   "title": "Live Governance",
+   "url": "https://manifund.org/projects/live-governance",
+   "created_at": "2024-11-28T12:47:53.818Z",
+   "stage": "complete",
+   "creator": "Murray Buchanan",
+   "username": "mbuch",
+   "causes": [
+    "ai-gov",
+    "gcr"
+   ],
+   "ask": 3000,
+   "ask_bucket": "<10k",
+   "received_usd": 3000,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 2,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "mechanistic-interpretability-research-for-unfaithful-chain-of-thought-1-month",
+   "title": "Mechanistic Interpretability research for unfaithful chain-of-thought (1 month)",
+   "url": "https://manifund.org/projects/mechanistic-interpretability-research-for-unfaithful-chain-of-thought-1-month",
+   "created_at": "2024-11-19T15:44:35.973Z",
+   "stage": "complete",
+   "creator": "Iván Arcuschin Moreno",
+   "username": "iarcuschin",
+   "causes": [
+    "tais"
+   ],
+   "ask": 10000,
+   "ask_bucket": "10-50k",
+   "received_usd": 11000,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [
+    {
+     "amount": 67000,
+     "date": "2024-01-01",
+     "source": "ltff",
+     "text": "LTFF 2024 Q1 - Iván Arcuschin Moreno",
+     "url": "https://funds.effectivealtruism.org/funds/far-future"
+    }
+   ],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "pauseai-us-2025-through-q2",
+   "title": "PauseAI US 2025 through Q2",
+   "url": "https://manifund.org/projects/pauseai-us-2025-through-q2",
+   "created_at": "2024-11-07T23:57:36.886Z",
+   "stage": "complete",
+   "creator": "PauseAI US",
+   "username": "PauseAI-US",
+   "causes": [
+    "ai-gov",
+    "gcr"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 100000,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "ai-safety-fieldbuilding-in-warsaw-poland-funding-for-1-semester",
+   "title": "AI safety fieldbuilding in Warsaw, Poland (funding for 1 semester)",
+   "url": "https://manifund.org/projects/ai-safety-fieldbuilding-in-warsaw-poland-funding-for-1-semester",
+   "created_at": "2024-11-04T04:23:47.798Z",
+   "stage": "active",
+   "creator": "Piotr Zaborszczyk",
+   "username": "Piotr",
+   "causes": [
+    "tais",
+    "gcr"
+   ],
+   "ask": 2400,
+   "ask_bucket": "<10k",
+   "received_usd": 10024,
+   "label": "in_progress",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "finishing-the-sb-1047-documentary-in-6-weeks",
+   "title": "Finishing The SB-1047 Documentary",
+   "url": "https://manifund.org/projects/finishing-the-sb-1047-documentary-in-6-weeks",
+   "created_at": "2024-10-24T17:44:16.965Z",
+   "stage": "complete",
+   "creator": "Michaël Rubens Trazzi",
+   "username": "michaeltrazzi",
+   "causes": [
+    "science",
+    "tais",
+    "ai-gov"
+   ],
+   "ask": 1000,
+   "ask_bucket": "<10k",
+   "received_usd": 118987,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 2,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "making-52-ai-alignment-video-explainers-and-podcasts",
+     "stage": "complete",
+     "created_at": "2024-02-12",
+     "received_usd": 15269,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [],
+   "prior_funded": 1,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "testing-and-spreading-messages-to-reduce-ai-x-risk",
+   "title": "Testing and spreading messages to reduce AI x-risk",
+   "url": "https://manifund.org/projects/testing-and-spreading-messages-to-reduce-ai-x-risk",
+   "created_at": "2024-08-30T21:36:54.834Z",
+   "stage": "active",
+   "creator": "AI Safety and Governance Fund",
+   "username": "AISGF",
+   "causes": [
+    "ai-gov",
+    "ea-community-choice"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 12600,
+   "label": "in_progress",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "ai-safety-camp-south-africa-condor-camp",
+   "title": "Accelerating the AI Safety talent pipeline in South Africa| Matched donations",
+   "url": "https://manifund.org/projects/ai-safety-camp-south-africa-condor-camp",
+   "created_at": "2024-08-29T13:20:20.818Z",
+   "stage": "complete",
+   "creator": "Carmen Csilla Medina",
+   "username": "CarmenCondor",
+   "causes": [
+    "tais",
+    "ai-gov",
+    "ea-community-choice",
+    "gcr",
+    "ltff",
+    "eaif"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 656,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "act-i-exploring-emergent-behavior-from-multi-ai-multi-human-interaction",
+   "title": "Act I: Exploring emergent behavior from multi-AI, multi-human interaction",
+   "url": "https://manifund.org/projects/act-i-exploring-emergent-behavior-from-multi-ai-multi-human-interaction",
+   "created_at": "2024-08-25T02:56:06.954Z",
+   "stage": "active",
+   "creator": "ampdot",
+   "username": "ampdot",
+   "causes": [
+    "tais",
+    "ea-community-choice",
+    "forecasting",
+    "gcr",
+    "digital-minds"
+   ],
+   "ask": 1000,
+   "ask_bucket": "<10k",
+   "received_usd": 67832.77,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "pauseai-local-communities---volunteer-stipends",
+   "title": "PauseAI local communities - volunteer stipends",
+   "url": "https://manifund.org/projects/pauseai-local-communities---volunteer-stipends",
+   "created_at": "2024-08-23T11:07:35.567Z",
+   "stage": "active",
+   "creator": "Joep Meindertsma",
+   "username": "joepio",
+   "causes": [
+    "ai-gov",
+    "ea-community-choice"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 93574,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "ai-governance-youtube-channel",
+   "title": "AI Governance YouTube Channel",
+   "url": "https://manifund.org/projects/ai-governance-youtube-channel",
+   "created_at": "2024-08-22T10:32:11.564Z",
+   "stage": "active",
+   "creator": "Gaurav Yadav",
+   "username": "GauravYadav",
+   "causes": [
+    "ai-gov",
+    "ea-community-choice"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 732,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "the-ai-governance-archive-taiga-t9r8c28q3r",
+   "title": "The AI Governance Archive (TAIGA)",
+   "url": "https://manifund.org/projects/the-ai-governance-archive-taiga-t9r8c28q3r",
+   "created_at": "2024-08-20T08:24:02.470Z",
+   "stage": "active",
+   "creator": "David Corfield",
+   "username": "DavidCorfield",
+   "causes": [
+    "tais",
+    "ai-gov",
+    "ea-community-choice",
+    "ea",
+    "gcr",
+    "ltff"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 1485,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "ai-animals-and-digital-minds-2025",
+   "title": "AI Animals and Digital Minds 2025",
+   "url": "https://manifund.org/projects/ai-animals-and-digital-minds-2025",
+   "created_at": "2024-08-20T01:06:14.195Z",
+   "stage": "complete",
+   "creator": "Constance Li",
+   "username": "liconstan",
+   "causes": [
+    "science",
+    "ai-gov",
+    "animal-welfare",
+    "ea-community-choice",
+    "ea"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 17380,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "ai-animals-and-digital-minds-conference-and-retreat",
+     "stage": "complete",
+     "created_at": "2024-06-22",
+     "received_usd": 5109,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [],
+   "prior_funded": 1,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "an-online-platform-to-solve-collective-action-and-coordination-problems",
+   "title": "Overcoming inertial barriers to collective action through anonymous coordination",
+   "url": "https://manifund.org/projects/an-online-platform-to-solve-collective-action-and-coordination-problems",
+   "created_at": "2024-08-20T00:55:24.552Z",
+   "stage": "active",
+   "creator": "Jordan Braunstein",
+   "username": "JBraunstein",
+   "causes": [
+    "science",
+    "ai-gov",
+    "ea-community-choice",
+    "ea",
+    "gcr"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 822,
+   "label": "in_progress",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "an-online-platfo",
+     "stage": "active",
+     "created_at": "2024-02-09",
+     "received_usd": 17090,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [],
+   "prior_funded": 1,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "pandemic-interventions-course---introductory-biosecurity-syllabus",
+   "title": "Pandemic Interventions Course - Introductory Biosecurity Syllabus",
+   "url": "https://manifund.org/projects/pandemic-interventions-course---introductory-biosecurity-syllabus",
+   "created_at": "2024-08-19T23:49:29.619Z",
+   "stage": "complete",
+   "creator": "Lin Bowker-Lonnecker",
+   "username": "linbl",
+   "causes": [
+    "tais",
+    "biosec",
+    "ea-community-choice",
+    "gcr"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 1117,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "ai-safety-reading-group-at-metauni",
+   "title": "AI Safety Reading Group at metauni [Retrospective]",
+   "url": "https://manifund.org/projects/ai-safety-reading-group-at-metauni",
+   "created_at": "2024-08-18T07:37:00.568Z",
+   "stage": "complete",
+   "creator": "Matthew Cameron Farrugia-Roberts",
+   "username": "mfar",
+   "causes": [
+    "tais",
+    "ea-community-choice"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 815,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "introductory-resources-for-singular-learning-theory",
+     "stage": "complete",
+     "created_at": "2023-07-07",
+     "received_usd": 10650,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [],
+   "prior_funded": 1,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "compute-for-4-mats-scholars-to-rapidly-scale-promising-new-method-pre-iclr",
+   "title": "Compute for 4 MATS scholars to rapidly scale promising new method pre-ICLR",
+   "url": "https://manifund.org/projects/compute-for-4-mats-scholars-to-rapidly-scale-promising-new-method-pre-iclr",
+   "created_at": "2024-08-17T01:17:46.119Z",
+   "stage": "active",
+   "creator": "Alex Cloud",
+   "username": "kacloud",
+   "causes": [
+    "tais"
+   ],
+   "ask": 6380,
+   "ask_bucket": "<10k",
+   "received_usd": 16047,
+   "label": "in_progress",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "80000-hours",
+   "title": "80,000 Hours",
+   "url": "https://manifund.org/projects/80000-hours",
+   "created_at": "2024-08-16T13:06:44.613Z",
+   "stage": "active",
+   "creator": "Jørgen Ljønes",
+   "username": "JorgenLjones",
+   "causes": [
+    "tais",
+    "ai-gov",
+    "biosec",
+    "ea-community-choice",
+    "ea",
+    "gcr"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 4915.114,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "athena-20",
+   "title": "Athena 2.0",
+   "url": "https://manifund.org/projects/athena-20",
+   "created_at": "2024-08-16T02:58:18.317Z",
+   "stage": "active",
+   "creator": "Claire Short",
+   "username": "claireshort",
+   "causes": [
+    "tais",
+    "ai-gov",
+    "ea-community-choice",
+    "ea",
+    "gcr"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 8000,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "athena---new-program-for-women-in-ai-alignment-research",
+     "stage": "active",
+     "created_at": "2023-12-12",
+     "received_usd": 20000,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [
+    {
+     "amount": 80000,
+     "date": "2024-07-01",
+     "source": "ltff",
+     "text": "LTFF 2024 Q3 - Claire Short",
+     "url": "https://funds.effectivealtruism.org/funds/far-future"
+    }
+   ],
+   "prior_funded": 1,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "creating-the-hypermanifest",
+   "title": "Creating the Hypermanifest",
+   "url": "https://manifund.org/projects/creating-the-hypermanifest",
+   "created_at": "2024-08-15T15:41:07.442Z",
+   "stage": "active",
+   "creator": "Suzie Gray",
+   "username": "SuzieEXE",
+   "causes": [
+    "science",
+    "tais",
+    "forecasting"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 0,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "doom-debates---podcast--debate-show-to-help-ai-x-risk-discourse-go-mainstream",
+   "title": "Doom Debates — Serious AI X-Risk Debates & Analysis as Mainstream Infotainment",
+   "url": "https://manifund.org/projects/doom-debates---podcast--debate-show-to-help-ai-x-risk-discourse-go-mainstream",
+   "created_at": "2024-08-14T05:30:32.244Z",
+   "stage": "active",
+   "creator": "Liron Shapira",
+   "username": "liron",
+   "causes": [
+    "tais",
+    "ai-gov",
+    "ea-community-choice",
+    "gcr",
+    "ais-advocacy"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 60019,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "developing-a-course-on-ai-x-risk",
+   "title": "Developing a Course on AI x-risk",
+   "url": "https://manifund.org/projects/developing-a-course-on-ai-x-risk",
+   "created_at": "2024-08-07T08:53:20.255Z",
+   "stage": "active",
+   "creator": "Johan Fredrikzon",
+   "username": "jfzon",
+   "causes": [
+    "science",
+    "tais",
+    "ai-gov",
+    "gcr"
+   ],
+   "ask": 10000,
+   "ask_bucket": "10-50k",
+   "received_usd": 10000,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "book-project-history-of-ai-and-risk-for-nordic-audiences",
+     "stage": "not funded",
+     "created_at": "2024-06-08",
+     "received_usd": 0,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "whitebox-researchs-ai-interpretability-fellowship",
+   "title": "WhiteBox Research’s AI Interpretability Fellowship",
+   "url": "https://manifund.org/projects/whitebox-researchs-ai-interpretability-fellowship",
+   "created_at": "2024-07-16T11:30:57.491Z",
+   "stage": "complete",
+   "creator": "Brian Tan",
+   "username": "briantan",
+   "causes": [
+    "tais",
+    "ea-community-choice"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 2005,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "whitebox-research-training-exclusively-for-mechanistic-interpretability",
+     "stage": "complete",
+     "created_at": "2023-08-20",
+     "received_usd": 12420,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [
+    {
+     "amount": 86400,
+     "date": "2024-04-01",
+     "source": "ltff",
+     "text": "LTFF 2024 Q2 - Brian Tan",
+     "url": "https://funds.effectivealtruism.org/funds/far-future"
+    },
+    {
+     "amount": 10120,
+     "date": "2024-04-01",
+     "source": "ltff",
+     "text": "LTFF 2024 Q2 - Brian Tan",
+     "url": "https://funds.effectivealtruism.org/funds/far-future"
+    },
+    {
+     "amount": 61460,
+     "date": "2023-07-01",
+     "source": "ltff",
+     "text": "LTFF 2023 Q3 - Brian Tan",
+     "url": "https://funds.effectivealtruism.org/funds/far-future"
+    }
+   ],
+   "prior_funded": 1,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "next-steps-in-developmental-interpretability",
+   "title": "Next Steps in Developmental Interpretability",
+   "url": "https://manifund.org/projects/next-steps-in-developmental-interpretability",
+   "created_at": "2024-07-12T22:33:43.250Z",
+   "stage": "complete",
+   "creator": "Jesse Hoogland",
+   "username": "jesse_hoogland",
+   "causes": [
+    "tais"
+   ],
+   "ask": 25000,
+   "ask_bucket": "10-50k",
+   "received_usd": 80680,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "scoping-developmental-interpretability-xg55b33wsfc",
+     "stage": "complete",
+     "created_at": "2023-07-18",
+     "received_usd": 144650,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [],
+   "prior_funded": 1,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "ai-driven-market-alternatives-for-a-post-agi-world",
+   "title": "AI-Driven Market Alternatives for a post-AGI world",
+   "url": "https://manifund.org/projects/ai-driven-market-alternatives-for-a-post-agi-world",
+   "created_at": "2024-07-09T12:37:25.463Z",
+   "stage": "complete",
+   "creator": "Oliver Klingefjord",
+   "username": "Klingefjord",
+   "causes": [
+    "science",
+    "tais",
+    "ai-gov",
+    "ghd"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 15745,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "moral-graph-elicitation-fine-tune--compare-against-rlhf--cai",
+     "stage": "complete",
+     "created_at": "2024-01-15",
+     "received_usd": 5550,
+     "final_report_before": true
+    }
+   ],
+   "prior_grants": [],
+   "prior_funded": 1,
+   "prior_final_reports": 1,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "pibbss---affiliate-program-funding-6-months-6-affiliates-or-more",
+   "title": "PrincInt - General Programs funding or specific funding",
+   "url": "https://manifund.org/projects/pibbss---affiliate-program-funding-6-months-6-affiliates-or-more",
+   "created_at": "2024-07-05T21:02:23.570Z",
+   "stage": "active",
+   "creator": "Principles of Intelligence",
+   "username": "PrincInt",
+   "causes": [
+    "science",
+    "tais",
+    "ai-gov",
+    "gcr"
+   ],
+   "ask": 25000,
+   "ask_bucket": "10-50k",
+   "received_usd": 51200,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "understanding-sae-features-using-sparse-feature-circuits",
+   "title": "Understanding SAE features using Sparse Feature Circuits",
+   "url": "https://manifund.org/projects/understanding-sae-features-using-sparse-feature-circuits",
+   "created_at": "2024-06-28T09:59:17.881Z",
+   "stage": "complete",
+   "creator": "Lovis Heindrich",
+   "username": "lovish",
+   "causes": [
+    "tais"
+   ],
+   "ask": 8000,
+   "ask_bucket": "<10k",
+   "received_usd": 11000,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "ai-animals-and-digital-minds-conference-and-retreat",
+   "title": "AI, Animals, and Digital Minds 2024 Conference and Retreat",
+   "url": "https://manifund.org/projects/ai-animals-and-digital-minds-conference-and-retreat",
+   "created_at": "2024-06-22T17:35:48.422Z",
+   "stage": "complete",
+   "creator": "Constance Li",
+   "username": "liconstan",
+   "causes": [
+    "science",
+    "ai-gov",
+    "animal-welfare",
+    "ea-community-choice"
+   ],
+   "ask": 5500,
+   "ask_bucket": "<10k",
+   "received_usd": 5109,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "travel-grant-to-present-ai-safety-paper-at-acm-facct",
+   "title": "Travel grant to present AI safety paper at ACM FAccT",
+   "url": "https://manifund.org/projects/travel-grant-to-present-ai-safety-paper-at-acm-facct",
+   "created_at": "2024-06-18T22:18:49.464Z",
+   "stage": "active",
+   "creator": "Max Kaufmann",
+   "username": "MaxKaufmann",
+   "causes": [
+    "tais"
+   ],
+   "ask": 1650,
+   "ask_bucket": "<10k",
+   "received_usd": 1650,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [
+    {
+     "amount": 20000,
+     "date": "2022-10-01",
+     "source": "ltff",
+     "text": "LTFF 2022 Q4 - 2 - Max Kaufmann",
+     "url": "https://funds.effectivealtruism.org/funds/far-future"
+    },
+    {
+     "amount": 45000,
+     "date": "2022-10-01",
+     "source": "ltff",
+     "text": "LTFF 2022 Q4 - 2 - Max Kaufmann",
+     "url": "https://funds.effectivealtruism.org/funds/far-future"
+    },
+    {
+     "amount": 7000,
+     "date": "2022-07-01",
+     "source": "ltff",
+     "text": "LTFF 2022 Q3 - Max Kaufmann",
+     "url": "https://funds.effectivealtruism.org/funds/far-future"
+    }
+   ],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "evaluating-the-effectiveness-of-unlearning-techniques-",
+   "title": "Evaluating the Effectiveness of Unlearning Techniques ",
+   "url": "https://manifund.org/projects/evaluating-the-effectiveness-of-unlearning-techniques-",
+   "created_at": "2024-06-18T17:11:17.296Z",
+   "stage": "complete",
+   "creator": "FazlBarez",
+   "username": "kiko7",
+   "causes": [
+    "tais"
+   ],
+   "ask": 40000,
+   "ask_bucket": "10-50k",
+   "received_usd": 30000,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "build-an-ai-safety-lab-at-oxford-university",
+     "stage": "not funded",
+     "created_at": "2023-08-10",
+     "received_usd": 0,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "train-great-open-source-sparse-autoencoders",
+   "title": "Train great open-source sparse autoencoders",
+   "url": "https://manifund.org/projects/train-great-open-source-sparse-autoencoders",
+   "created_at": "2024-05-09T19:36:53.312Z",
+   "stage": "active",
+   "creator": "Tom McGrath",
+   "username": "tmcgrath",
+   "causes": [
+    "tais"
+   ],
+   "ask": 4000,
+   "ask_bucket": "<10k",
+   "received_usd": 4025,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "lightcone-infrastructure",
+   "title": "Lightcone Infrastructure",
+   "url": "https://manifund.org/projects/lightcone-infrastructure",
+   "created_at": "2024-05-08T21:05:06.651Z",
+   "stage": "active",
+   "creator": "Oliver Habryka",
+   "username": "habryka",
+   "causes": [
+    "science",
+    "tais",
+    "ai-gov",
+    "ea-community-choice",
+    "ea",
+    "forecasting",
+    "gcr",
+    "epistemics"
+   ],
+   "ask": 1000,
+   "ask_bucket": "<10k",
+   "received_usd": 253515,
+   "label": "in_progress",
+   "comments_fetched": true,
+   "n_progress_updates": 2,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "research-staff-for-ai-safety-research-projects",
+   "title": "Research Staff for AI Safety Research Projects",
+   "url": "https://manifund.org/projects/research-staff-for-ai-safety-research-projects",
+   "created_at": "2024-05-08T05:21:04.184Z",
+   "stage": "active",
+   "creator": "Dan Hendrycks",
+   "username": "hendrycks",
+   "causes": [
+    "tais",
+    "biosec"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 26710,
+   "label": "in_progress",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [
+    {
+     "amount": 55000,
+     "date": "2020-01-01",
+     "source": "ltff",
+     "text": "LTFF 2020 Q1 - Dan Hendrycks",
+     "url": "https://funds.effectivealtruism.org/funds/far-future"
+    }
+   ],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "interpretability-research-publishing-scale-consistent-sparse-autoencoders",
+   "title": "Independent research to improve SAEs (4-6 months)",
+   "url": "https://manifund.org/projects/interpretability-research-publishing-scale-consistent-sparse-autoencoders",
+   "created_at": "2024-04-19T23:30:23.986Z",
+   "stage": "active",
+   "creator": "Glen M. Taggart",
+   "username": "GlenTaggart",
+   "causes": [
+    "tais"
+   ],
+   "ask": 1500,
+   "ask_bucket": "<10k",
+   "received_usd": 55025,
+   "label": "in_progress",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "apart-incubates-",
+   "title": "Apart incubates and facilitates hundreds of AI safety researchers around the globe.",
+   "url": "https://manifund.org/projects/apart-incubates-",
+   "created_at": "2024-02-09T04:30:33.073Z",
+   "stage": "active",
+   "creator": "Esben Kran Christensen",
+   "username": "esbenkran",
+   "causes": [
+    "acx-grants-2024",
+    "ais-fieldbuilding"
+   ],
+   "ask": 59000,
+   "ask_bucket": "50k+",
+   "received_usd": 59000,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "run-five-international-hackathons-on-ai-safety-research",
+     "stage": "active",
+     "created_at": "2023-07-27",
+     "received_usd": 10950,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [],
+   "prior_funded": 1,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": true,
+   "gate_reasons": [
+    "Ask $59,000 is 5.4× the largest verified funding ($10,950); limit 4×."
+   ]
+  },
+  {
+   "slug": "ai-planscom-",
+   "title": "AI-Plans.com ",
+   "url": "https://manifund.org/projects/ai-planscom-",
+   "created_at": "2024-01-12T19:06:38.342Z",
+   "stage": "active",
+   "creator": "Kabir Kumar",
+   "username": "KabirKumar",
+   "causes": [
+    "science",
+    "tais",
+    "ai-gov"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 5370,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "ai-planscom",
+     "stage": "not funded",
+     "created_at": "2023-10-13",
+     "received_usd": 0,
+     "final_report_before": false
+    },
+    {
+     "slug": "ai-planscom-critique-a-thon-300-prize-fund-proposal",
+     "stage": "active",
+     "created_at": "2023-07-27",
+     "received_usd": 500,
+     "final_report_before": false
+    },
+    {
+     "slug": "ranked-contributable-compendium-of-alignment-plans---ai-planscom",
+     "stage": "not funded",
+     "created_at": "2023-07-06",
+     "received_usd": 0,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [],
+   "prior_funded": 1,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "translation-of-bluedot-impacts-ai-alignment-curriculum-into-portuguese",
+   "title": "Translation of BlueDot Impact's AI alignment curriculum into Portuguese",
+   "url": "https://manifund.org/projects/translation-of-bluedot-impacts-ai-alignment-curriculum-into-portuguese",
+   "created_at": "2023-12-24T19:46:18.079Z",
+   "stage": "active",
+   "creator": "Luan Rafael Marques de Oliveira",
+   "username": "Luan-Rafael",
+   "causes": [
+    "science",
+    "tais",
+    "ea",
+    "gcr"
+   ],
+   "ask": 3000,
+   "ask_bucket": "<10k",
+   "received_usd": 3300,
+   "label": "in_progress",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "removing-hazardous-knowledge-from-ais",
+   "title": "Removing Hazardous Knowledge from AIs",
+   "url": "https://manifund.org/projects/removing-hazardous-knowledge-from-ais",
+   "created_at": "2023-12-24T19:13:47.466Z",
+   "stage": "active",
+   "creator": "Alexander Pan",
+   "username": "aypan",
+   "causes": [
+    "tais"
+   ],
+   "ask": 280000,
+   "ask_bucket": "50k+",
+   "received_usd": 190000,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "No verified funding history; ask $280,000 vs $60,000 limit for unproven teams.",
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "ai-policy-work--iaps",
+   "title": "AI Policy work @ IAPS",
+   "url": "https://manifund.org/projects/ai-policy-work--iaps",
+   "created_at": "2023-12-20T16:20:48.993Z",
+   "stage": "complete",
+   "creator": "Peter Wildeford",
+   "username": "peterwildeford",
+   "causes": [
+    "ai-gov"
+   ],
+   "ask": 5000,
+   "ask_bucket": "<10k",
+   "received_usd": 10050,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "help-apart-expand-global-ai-safety-research",
+   "title": "Help Apart Expand Global AI Safety Research",
+   "url": "https://manifund.org/projects/help-apart-expand-global-ai-safety-research",
+   "created_at": "2023-12-18T18:00:32.418Z",
+   "stage": "active",
+   "creator": "Apart Research",
+   "username": "Apart",
+   "causes": [
+    "science",
+    "tais",
+    "ai-gov",
+    "ea",
+    "gcr",
+    "ais-fieldbuilding"
+   ],
+   "ask": 2000,
+   "ask_bucket": "<10k",
+   "received_usd": 17732,
+   "label": "in_progress",
+   "comments_fetched": true,
+   "n_progress_updates": 2,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [
+    {
+     "amount": 89000,
+     "date": "2022-12-06",
+     "source": "coefficient_giving",
+     "text": "AI Alignment Hackathons",
+     "url": "https://apartresearch.com/"
+    }
+   ],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "ai-safety-serbia-hub---office-space-for-frugal-ai-safety-researchers",
+   "title": "BAIS (ex-AIS Hub Serbia) Office Space for (Frugal) AI Safety Researchers",
+   "url": "https://manifund.org/projects/ai-safety-serbia-hub---office-space-for-frugal-ai-safety-researchers",
+   "created_at": "2023-12-13T12:46:57.965Z",
+   "stage": "active",
+   "creator": "Dusan D Nesic",
+   "username": "DusanDNesic",
+   "causes": [
+    "tais",
+    "ai-gov",
+    "ea-community-choice",
+    "ea",
+    "ltff"
+   ],
+   "ask": 1100,
+   "ask_bucket": "<10k",
+   "received_usd": 10473,
+   "label": "in_progress",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "10th-edition-of-ai-safety-camp",
+   "title": "10th edition of AI Safety Camp",
+   "url": "https://manifund.org/projects/10th-edition-of-ai-safety-camp",
+   "created_at": "2023-12-11T23:41:20.689Z",
+   "stage": "complete",
+   "creator": "Remmelt Ellen",
+   "username": "remmelt",
+   "causes": [
+    "tais",
+    "ai-gov",
+    "ais-fieldbuilding"
+   ],
+   "ask": 28000,
+   "ask_bucket": "10-50k",
+   "received_usd": 68463,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 2,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "facilitate-lawsuits-to-restrict-corporate-ai-scaling",
+     "stage": "not funded",
+     "created_at": "2023-07-07",
+     "received_usd": 0,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [
+    {
+     "amount": 72500,
+     "date": "2022-10-01",
+     "source": "ltff",
+     "text": "LTFF 2022 Q4 - 2 - Remmelt Ellen",
+     "url": "https://funds.effectivealtruism.org/funds/far-future"
+    },
+    {
+     "amount": 85000,
+     "date": "2021-01-01",
+     "source": "ltff",
+     "text": "LTFF 2021 Q1 - Remmelt Ellen",
+     "url": "https://funds.effectivealtruism.org/funds/far-future"
+    }
+   ],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "mapping-neuroscience-and-mechanistic-interpretability-",
+   "title": "Mapping neuroscience and mechanistic interpretability ",
+   "url": "https://manifund.org/projects/mapping-neuroscience-and-mechanistic-interpretability-",
+   "created_at": "2023-12-09T17:32:00.169Z",
+   "stage": "active",
+   "creator": "Zhonghao He",
+   "username": "hzh",
+   "causes": [
+    "tais"
+   ],
+   "ask": 2400,
+   "ask_bucket": "<10k",
+   "received_usd": 5950,
+   "label": "in_progress",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "talos-institute-eu-ai-policy-career-org-spinning-out-of-training-for-good",
+   "title": "Talos Network",
+   "url": "https://manifund.org/projects/talos-institute-eu-ai-policy-career-org-spinning-out-of-training-for-good",
+   "created_at": "2023-12-07T11:12:19.776Z",
+   "stage": "complete",
+   "creator": "Cillian Crosson",
+   "username": "Cillerwhale",
+   "causes": [
+    "ai-gov"
+   ],
+   "ask": 1000,
+   "ask_bucket": "<10k",
+   "received_usd": 1000,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "exploring-feature-interactions-in-transformer-llms-through-sparse-autoencoders",
+   "title": "Exploring feature interactions in transformer LLMs through sparse autoencoders",
+   "url": "https://manifund.org/projects/exploring-feature-interactions-in-transformer-llms-through-sparse-autoencoders",
+   "created_at": "2023-12-01T17:13:45.548Z",
+   "stage": "active",
+   "creator": "Kunvar Thaman",
+   "username": "Kunvar",
+   "causes": [
+    "tais"
+   ],
+   "ask": 6000,
+   "ask_bucket": "<10k",
+   "received_usd": 8500,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "exploring-novel-research-directions-in-prosaic-ai-alignment",
+   "title": "Exploring novel research directions in prosaic AI alignment",
+   "url": "https://manifund.org/projects/exploring-novel-research-directions-in-prosaic-ai-alignment",
+   "created_at": "2023-11-27T00:43:38.979Z",
+   "stage": "complete",
+   "creator": "Lawrence Chan",
+   "username": "LawrenceC",
+   "causes": [
+    "tais"
+   ],
+   "ask": 20000,
+   "ask_bucket": "10-50k",
+   "received_usd": 30000,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "cadenza-labs-ai-safety-research-group-working-on-own-interpretability-agenda",
+   "title": "Cadenza Labs: AI Safety research group working on own interpretability agenda",
+   "url": "https://manifund.org/projects/cadenza-labs-ai-safety-research-group-working-on-own-interpretability-agenda",
+   "created_at": "2023-11-06T21:02:06.774Z",
+   "stage": "complete",
+   "creator": "Cadenza Labs",
+   "username": "cadenza_labs",
+   "causes": [
+    "science",
+    "tais",
+    "gcr"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 7810,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [
+    {
+     "amount": 167480,
+     "date": "2023-01-01",
+     "source": "ltff",
+     "text": "LTFF 2023 Q1 - Kaarel Hänni,  Kay Kozaronek, Walter Laurito, and  Georgios Kaklmanos",
+     "url": "https://funds.effectivealtruism.org/funds/far-future"
+    }
+   ],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "scaling-training-process-transparency",
+   "title": "Scaling Training Process Transparency",
+   "url": "https://manifund.org/projects/scaling-training-process-transparency",
+   "created_at": "2023-11-02T18:44:09.316Z",
+   "stage": "active",
+   "creator": "Robert Krzyzanowski",
+   "username": "robertzk",
+   "causes": [
+    "tais"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 5150,
+   "label": "in_progress",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "mats-funding",
+   "title": "MATS Program",
+   "url": "https://manifund.org/projects/mats-funding",
+   "created_at": "2023-10-20T23:23:40.724Z",
+   "stage": "active",
+   "creator": "Ryan Kidd",
+   "username": "RyanKidd",
+   "causes": [
+    "tais",
+    "ai-gov",
+    "ea-community-choice",
+    "gcr",
+    "ais-fieldbuilding",
+    "ltff"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 290323,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "good-ancestors-policy-expenses",
+   "title": "Good Ancestors Policy expenses",
+   "url": "https://manifund.org/projects/good-ancestors-policy-expenses",
+   "created_at": "2023-09-20T15:55:48.192Z",
+   "stage": "active",
+   "creator": "Gregory Sadler",
+   "username": "GregS",
+   "causes": [
+    "ai-gov",
+    "biosec",
+    "gcr"
+   ],
+   "ask": 10000,
+   "ask_bucket": "10-50k",
+   "received_usd": 15100,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "support-riesgos-catastroficos-globales",
+   "title": "Support Riesgos Catastroficos Globales",
+   "url": "https://manifund.org/projects/support-riesgos-catastroficos-globales",
+   "created_at": "2023-09-06T20:37:18.442Z",
+   "stage": "complete",
+   "creator": "Jorge Andrés Torres Celis",
+   "username": "JTorrescelis",
+   "causes": [
+    "science",
+    "ai-gov",
+    "biosec",
+    "gcr"
+   ],
+   "ask": 5000,
+   "ask_bucket": "<10k",
+   "received_usd": 32500,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 2,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "riesgos-catastrficos-globales",
+     "stage": "not funded",
+     "created_at": "2023-07-07",
+     "received_usd": 0,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "avoiding-incentives-for-performative-prediction-in-ai",
+   "title": "Avoiding Incentives for Performative Prediction in AI",
+   "url": "https://manifund.org/projects/avoiding-incentives-for-performative-prediction-in-ai",
+   "created_at": "2023-08-30T00:38:55.788Z",
+   "stage": "complete",
+   "creator": "Rubi Hudson",
+   "username": "Rubi-Hudson",
+   "causes": [
+    "tais"
+   ],
+   "ask": 4000,
+   "ask_bucket": "<10k",
+   "received_usd": 33200,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "forecasting--treaty-on-artificial-intelligence-safety-and-cooperation-taisc-",
+   "title": "Forecasting - AI Governance Policies",
+   "url": "https://manifund.org/projects/forecasting--treaty-on-artificial-intelligence-safety-and-cooperation-taisc-",
+   "created_at": "2023-08-20T23:47:54.469Z",
+   "stage": "active",
+   "creator": "Tolga Bilge",
+   "username": "Tolga",
+   "causes": [
+    "ai-gov",
+    "forecasting"
+   ],
+   "ask": 9000,
+   "ask_bucket": "<10k",
+   "received_usd": 9000,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "whitebox-research-training-exclusively-for-mechanistic-interpretability",
+   "title": "WhiteBox Research: Training Exclusively for Mechanistic Interpretability",
+   "url": "https://manifund.org/projects/whitebox-research-training-exclusively-for-mechanistic-interpretability",
+   "created_at": "2023-08-20T10:05:05.254Z",
+   "stage": "complete",
+   "creator": "Brian Tan",
+   "username": "briantan",
+   "causes": [
+    "tais"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 12420,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 2,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [
+    {
+     "amount": 61460,
+     "date": "2023-07-01",
+     "source": "ltff",
+     "text": "LTFF 2023 Q3 - Brian Tan",
+     "url": "https://funds.effectivealtruism.org/funds/far-future"
+    }
+   ],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "compute-funding-for-seri-mats-llm-alignment-research",
+   "title": "Compute and other expenses for LLM alignment research",
+   "url": "https://manifund.org/projects/compute-funding-for-seri-mats-llm-alignment-research",
+   "created_at": "2023-08-19T21:30:36.048Z",
+   "stage": "active",
+   "creator": "Ethan Josean Perez",
+   "username": "ethanjperez",
+   "causes": [
+    "tais"
+   ],
+   "ask": 200000,
+   "ask_bucket": "50k+",
+   "received_usd": 400100,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "No verified funding history; ask $200,000 vs $60,000 limit for unproven teams.",
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "activation-vector-steering-with-bci",
+   "title": "Activation vector steering with BCI",
+   "url": "https://manifund.org/projects/activation-vector-steering-with-bci",
+   "created_at": "2023-07-30T20:14:13.000Z",
+   "stage": "active",
+   "creator": "Lisa Thiergart",
+   "username": "lisathiergart",
+   "causes": [
+    "tais"
+   ],
+   "ask": 30000,
+   "ask_bucket": "10-50k",
+   "received_usd": 30260,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "run-five-international-hackathons-on-ai-safety-research",
+   "title": "Run five international hackathons on AI safety research",
+   "url": "https://manifund.org/projects/run-five-international-hackathons-on-ai-safety-research",
+   "created_at": "2023-07-27T18:27:14.162Z",
+   "stage": "active",
+   "creator": "Esben Kran Christensen",
+   "username": "esbenkran",
+   "causes": [
+    "tais",
+    "ais-fieldbuilding"
+   ],
+   "ask": 5000,
+   "ask_bucket": "<10k",
+   "received_usd": 10950,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "ai-planscom-critique-a-thon-300-prize-fund-proposal",
+   "title": "AI-Plans.com Critique-a-Thon $500 Prize Fund Proposal",
+   "url": "https://manifund.org/projects/ai-planscom-critique-a-thon-300-prize-fund-proposal",
+   "created_at": "2023-07-27T11:22:33.857Z",
+   "stage": "active",
+   "creator": "Kabir Kumar",
+   "username": "KabirKumar",
+   "causes": [
+    "tais"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 500,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [
+    {
+     "slug": "ranked-contributable-compendium-of-alignment-plans---ai-planscom",
+     "stage": "not funded",
+     "created_at": "2023-07-06",
+     "received_usd": 0,
+     "final_report_before": false
+    }
+   ],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "neuronpedia---ai-safety-game",
+   "title": "Neuronpedia - Open Interpretability Platform",
+   "url": "https://manifund.org/projects/neuronpedia---ai-safety-game",
+   "created_at": "2023-07-26T03:13:46.076Z",
+   "stage": "complete",
+   "creator": "Johnny Lin",
+   "username": "hijohnnylin",
+   "causes": [
+    "tais"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 2500,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 2,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "support-for-deep-coverage-of-china-and-ai",
+   "title": "Support for Deep Coverage of China and AI",
+   "url": "https://manifund.org/projects/support-for-deep-coverage-of-china-and-ai",
+   "created_at": "2023-07-25T02:43:18.016Z",
+   "stage": "active",
+   "creator": "Jordan Schneider",
+   "username": "JordanSchneider",
+   "causes": [
+    "ai-gov"
+   ],
+   "ask": 5002,
+   "ask_bucket": "<10k",
+   "received_usd": 37567,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "alignment-is-hard",
+   "title": "Alignment Is Hard",
+   "url": "https://manifund.org/projects/alignment-is-hard",
+   "created_at": "2023-07-23T19:04:05.153Z",
+   "stage": "complete",
+   "creator": "Alexander Bistagne",
+   "username": "alexhb61",
+   "causes": [
+    "tais"
+   ],
+   "ask": 6000,
+   "ask_bucket": "<10k",
+   "received_usd": 6070,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 2,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "apollo-research-scale-up-interpretability--behavioral-model-evals-research",
+   "title": "Apollo Research: Scale up interpretability & behavioral model evals research",
+   "url": "https://manifund.org/projects/apollo-research-scale-up-interpretability--behavioral-model-evals-research",
+   "created_at": "2023-07-20T10:34:52.412Z",
+   "stage": "complete",
+   "creator": "Apollo Research",
+   "username": "apolloresearch",
+   "causes": [
+    "tais"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 339409,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [
+    {
+     "amount": 643000,
+     "date": "2023-07-01",
+     "source": "sff",
+     "text": "SFF-2023-H2 - Apollo Research",
+     "url": "https://survivalandflourishing.fund/recommendations"
+    },
+    {
+     "amount": 1535480,
+     "date": "2023-06-01",
+     "source": "coefficient_giving",
+     "text": "Startup Funding",
+     "url": "https://www.apolloresearch.ai/"
+    }
+   ],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "scoping-developmental-interpretability-xg55b33wsfc",
+   "title": "Scoping Developmental Interpretability",
+   "url": "https://manifund.org/projects/scoping-developmental-interpretability-xg55b33wsfc",
+   "created_at": "2023-07-18T09:02:12.971Z",
+   "stage": "complete",
+   "creator": "Jesse Hoogland",
+   "username": "jesse_hoogland",
+   "causes": [
+    "tais"
+   ],
+   "ask": 30000,
+   "ask_bucket": "10-50k",
+   "received_usd": 144650,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "discovering-latent-goals-mechanistic-interpretability-phd-salary",
+   "title": "Discovering latent goals (mechanistic interpretability PhD salary)",
+   "url": "https://manifund.org/projects/discovering-latent-goals-mechanistic-interpretability-phd-salary",
+   "created_at": "2023-07-10T13:04:01.847Z",
+   "stage": "complete",
+   "creator": "Lucy Farnik",
+   "username": "LucyFarnik",
+   "causes": [
+    "tais"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 1590,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "holly-elmore-organizing-people-for-a-frontier-ai-moratorium",
+   "title": "Holly Elmore organizing people for a frontier AI moratorium",
+   "url": "https://manifund.org/projects/holly-elmore-organizing-people-for-a-frontier-ai-moratorium",
+   "created_at": "2023-07-07T23:40:21.780Z",
+   "stage": "complete",
+   "creator": "Holly Elmore",
+   "username": "Holly_Elmore",
+   "causes": [
+    "ai-gov"
+   ],
+   "ask": 500,
+   "ask_bucket": "<10k",
+   "received_usd": 5310,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "introductory-resources-for-singular-learning-theory",
+   "title": "Introductory resources for Singular Learning Theory",
+   "url": "https://manifund.org/projects/introductory-resources-for-singular-learning-theory",
+   "created_at": "2023-07-07T00:17:22.622Z",
+   "stage": "complete",
+   "creator": "Matthew Cameron Farrugia-Roberts",
+   "username": "mfar",
+   "causes": [
+    "tais"
+   ],
+   "ask": 10530,
+   "ask_bucket": "10-50k",
+   "received_usd": 10650,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  },
+  {
+   "slug": "independent-researcher",
+   "title": "Joseph Bloom - Independent AI Safety Research",
+   "url": "https://manifund.org/projects/independent-researcher",
+   "created_at": "2023-07-03T21:11:48.803Z",
+   "stage": "complete",
+   "creator": "joseph bloom",
+   "username": "josephbloom",
+   "causes": [
+    "tais"
+   ],
+   "ask": 50000,
+   "ask_bucket": "50k+",
+   "received_usd": 51400,
+   "label": "delivered",
+   "comments_fetched": true,
+   "n_progress_updates": 1,
+   "has_final_report": true,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [
+    {
+     "amount": 50000,
+     "date": "2022-10-01",
+     "source": "ltff",
+     "text": "LTFF 2022 Q4 - 2 - Joseph Bloom",
+     "url": "https://funds.effectivealtruism.org/funds/far-future"
+    }
+   ],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": true,
+   "has_verified_signal": true,
+   "gate_reasons": []
+  },
+  {
+   "slug": "medical-expenses-for-chai-phd-student",
+   "title": "Medical Expenses for CHAI PhD Student",
+   "url": "https://manifund.org/projects/medical-expenses-for-chai-phd-student",
+   "created_at": "2023-06-22T18:10:50.515Z",
+   "stage": "complete",
+   "creator": "Rachel Freedman",
+   "username": "rachelfreedman",
+   "causes": [
+    "tais"
+   ],
+   "ask": 13000,
+   "ask_bucket": "10-50k",
+   "received_usd": 23043,
+   "label": "no_report",
+   "comments_fetched": true,
+   "n_progress_updates": 0,
+   "has_final_report": false,
+   "user_fetched": true,
+   "prior_manifund": [],
+   "prior_grants": [],
+   "prior_funded": 0,
+   "prior_final_reports": 0,
+   "gate_pass": false,
+   "has_verified_signal": false,
+   "gate_reasons": [
+    "Little public record as of creation: no earlier funded Manifund project and no third-party grant found."
+   ]
+  }
+ ]
+}

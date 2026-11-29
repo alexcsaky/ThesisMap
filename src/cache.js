@@ -47,11 +47,11 @@ export async function fetchCached(url, opts = {}) {
   if (wait > 0) await sleep(wait);
   lastRequestAt[host] = Date.now();
   let res;
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < 5; attempt++) {
     res = await fetch(url, { method, body, headers: { 'user-agent': UA, accept: 'application/json', ...headers } });
-    if (res.status !== 429) break;
-    const ra = Number(res.headers.get('retry-after')) || 20;
-    await sleep(ra * 1000);
+    if (res.status !== 429 && res.status !== 503) break;
+    const ra = Number(res.headers.get('retry-after')) || 4 * 2 ** attempt;
+    await sleep(Math.min(ra, 60) * 1000);
   }
   const text = await res.text();
   let data = text;

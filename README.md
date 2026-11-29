@@ -15,8 +15,9 @@ Optional environment variables:
 
 | Variable | Effect |
 |---|---|
-| `ANTHROPIC_API_KEY` | Claude assists template matching and reading crux answers. Without it a deterministic matcher is used. |
-| `THESISMAP_MODEL` | Model for the assist (default `claude-opus-5-5`). |
+| `THESISMAP_ANTHROPIC_API_KEY` (or `ANTHROPIC_API_KEY`) | Claude assists template matching and crux answers, and powers the research agents' extraction, judging, structured reading, reviewer panel, delivery comparison and RFP drafts. Without it every step runs on public-API evidence and rules. |
+| `THESISMAP_MODEL`, `THESISMAP_WORKER_MODEL` | Main model (default `claude-opus-5-5`) and the model for bulk per-application research (default: the main model). |
+| `S2_API_KEY`, `GITHUB_TOKEN` | Optional: Semantic Scholar instead of OpenAlex for title search; higher GitHub rate limit. |
 | `RELIABILITY_API_URL`, `RELIABILITY_API_KEY` | Turns on background reliability checks. Without them the client is a stub. |
 | `PORT` | Default 3000. |
 
@@ -28,7 +29,9 @@ Deploy as one service with the `Dockerfile`, or `npm start` on any Node host. Mo
 2. **First read**: what you would fund today, recorded and locked before any recommendation.
 3. **Results**: where the tool agrees and differs with your first read; a map from your words through threat models and steps to options (select a node to filter); a shortlist with the gate result and the fit reasons shown separately; records labelled "verified" or "claimed by applicant".
 4. **Gaps**: things that should exist but do not, as short plans, with a profile of who could do it and public people to check.
-5. **Decisions**: fund, maybe or pass on each option; everything is kept in a local, exportable decision log.
+5. **Research and portfolio**: research agents check applicants' claims against public records, read their past delivery from Manifund reports, read each application's theory of change into steps, and gather review evidence (budget against comparable grants, similar work). A portfolio view spreads the budget and stress-tests it against the funder's own cruxes.
+6. **Evaluation**: a back-test of the gate on historical grants, where funders override the tool, a blind set for experienced grantmakers, and a comparison with a plain chat model.
+7. **Decisions**: fund, maybe or pass on each option; everything is kept in a local, exportable decision log.
 
 Use **Demo persona** for a fictional funder that plays through the real flow in about two minutes.
 
@@ -39,5 +42,7 @@ Use **Demo persona** for a fictional funder that plays through the real flow in 
 - `docs/data-access.md`: what Manifund and grantmaking.ai expose, and how we use it
 - `docs/elicitation-research.md`: methods reviewed and the conversation rules adopted
 - `docs/ranking.md`: gate and fit, and every config value
+- `docs/research-agents.md`: what each research agent does, its statuses and keys
+- `docs/evaluation.md`: the back-test of the gate
 - `docs/integration.md`: endpoints for other grantmaking software
 - `data/library/SOURCES.md`: threat-model sources and site terms

@@ -1,0 +1,328 @@
+{
+ "id": "grantmaking:c7cd06cf-c8cf-4244-9a4a-1cbc48860c6f",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/a08bfda1-505f-4ba3-9720-9f57631b06f8",
+ "ran_at": "2026-11-29T02:35:10.001Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 2556,
+ "claims": {
+  "claims": [
+   {
+    "span": "Our paper titled \"The confessions of a protein language model: steering, activations, and what predicted confidence cannot certify\"\\(https://neurips\\.cc/virtual/2026/loc/sydney/161183\\)\\(https://www\\.biorxiv\\.org/content/10\\.64898/2026\\.11\\.10\\.765136v1\\)examines whether ESMFold actually predicts structural stabilit…",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [
+      "The confessions of a protein language model: steering, activations, and what predicted confidence cannot certify"
+     ],
+     "urls": [
+      "https://neurips\\.cc/virtual/2026/loc/sydney/161183\\",
+      "https://www\\.biorxiv\\.org/content/10\\.64898/2026\\.11\\.10\\.765136v1\\"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "OpenAlex",
+      "url": "https://doi.org/10.64898/2026.11.10.765136",
+      "ok": true,
+      "detail": "Closest paper: \"The Confessions of a Protein Language Model: Steering, Activations, and What Predicted Confidence Cannot Certify\" (2026, bioRxiv (Cold Spring Harbor Laboratory)); authors Panini Shah, Raj Panchali, Pearl Mody, Mahek Sanghvi, Meera Narvekar, Ruhina B. Karani",
+      "author_match": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://neurips\\.cc/virtual/2026/loc/sydney/161183\\",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 0)",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www\\.biorxiv\\.org/content/10\\.64898/2026\\.11\\.10\\.765136v1\\",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 0)",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "I'm the first author of a paper that got accepted at NeurIPS 2026 AI4DD workshop, to be presented as a poster on 11th December 2026 in Sydney\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:first+AND+ti:author+AND+ti:paper+AND+ti:that+AND+ti:accepted+AND+ti:neurips+AND+ti:2026+AND+ti:ai4dd&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "The goal of this project is to present the accepted paper, meet professors that help me expand my knowledge of AI safety so that I can contribute more to the field\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:goal+AND+ti:this+AND+ti:project+AND+ti:present+AND+ti:accepted+AND+ti:paper+AND+ti:meet+AND+ti:professors&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Presenting the paper as a poster on 11th December 2026 in Sydney\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:presenting+AND+ti:paper+AND+ti:poster+AND+ti:11th+AND+ti:december+AND+ti:2026+AND+ti:sydney&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I have co\\-authored this paper along with a close friend of mine who is unable to attend due to personal reasons\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:have+AND+ti:authored+AND+ti:this+AND+ti:paper+AND+ti:along+AND+ti:with+AND+ti:close+AND+ti:friend&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "This is also my first time submitting a paper to NeurIPS and have it be accepted\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:this+AND+ti:also+AND+ti:first+AND+ti:time+AND+ti:submitting+AND+ti:paper+AND+ti:neurips+AND+ti:have&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "If i don't get the funding I most likely won't be able to attend as I don't have access to other sources of funding\\.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 1,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 5,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Raj panchali\")",
+  "username": "panchaliraj920",
+  "profile_url": "https://manifund.org/panchaliraj920",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Our paper titled \"The confessions of a protein language model: steering, activations, and what predicted confidence cannot certify\"\\(https://neurips\\.cc/virtual/2026/loc/sydney/161183\\)\\(https://www\\.biorxiv\\.org/content/10\\.64898/2026\\.11\\.10\\.765136v1\\)examines whether ESMFold actually predicts…",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "There are not many AI safety opportunities where I come from in India, as an undergrad this would be an once in a lifetime opportunity to attend a conference with so many top researches of the field I'm passionate about\\.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s6",
+      "label": "Model defects when opportunity arises",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Our paper titled \"The confessions of a protein language model: steering, activations, and what predicted confidence cannot certify\"\\(https://neurips\\.cc/virtual/2026/loc/sydney/161183\\)\\(https://www\\.biorxiv\\.org/content/10\\.64898/2026\\.11\\.10\\.765136v1\\)examines whether ESMFold actually predicts st",
+    "runs": 1
+   },
+   "scheming:s6": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "There are not many AI safety opportunities where I come from in India, as an undergrad this would be an once in a lifetime opportunity to attend a conference with so many top researches of the field I'm passionate about\\.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 1000,
+   "percentile": 35,
+   "note": "Minimum ask $1k sits at the 35th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 1
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.8,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 21,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

@@ -6,6 +6,7 @@ import { rankingConfig } from './config.js';
 import { normTitle, money } from './records.js';
 import { privateTalent } from './store.js';
 import { classify } from './classify.js';
+import { loadGapEvidence, gapVerdict } from './research/gaps.js';
 
 // ---------- map ----------
 export function buildMap(session, ranked) {
@@ -130,6 +131,9 @@ export function findGaps(session, ranked, opportunities, plans) {
       }
     }
   }
+  const gev = loadGapEvidence().pairs || {};
+  const levelWeight = { 'likely gap': 1, 'partly covered': 0.8, 'active elsewhere': 0.6, unchecked: 0.9 };
+  for (const c of cands) { c.evidence = gev[`${c.template}:${c.step}:${c.intervention}`] || null; c.verdict = gapVerdict(c.evidence); c.score *= levelWeight[c.verdict.level] ?? 1; }
   cands.sort((a, b) => b.score - a.score);
   const picked = [];
   const usedIv = new Set();
@@ -151,7 +155,10 @@ export function findGaps(session, ranked, opportunities, plans) {
       cost: plan.cost,
       why_gap: `${c.supply_passing} open option${c.supply_passing === 1 ? '' : 's'} that pass the quality gate address "${c.step_label}" through ${c.intervention_name.toLowerCase()} (${c.supply_any} including those that fail it). You ${stateText(c.step_state)} this step.`,
       profile: plan.profile,
-      people: publicPeople(c, t, opportunities),
+      evidence_note: c.verdict.text,
+      gap_level: c.verdict.level,
+      literature: c.evidence ? { query: c.evidence.query, papers_total: c.evidence.papers_total, top_papers: c.evidence.top_papers.slice(0, 3), recent_grants: c.evidence.recent_grants, search_url: c.evidence.search_url } : null,
+      people: [...literaturePeople(c.evidence), ...publicPeople(c, t, opportunities)].filter((p, i, arr) => arr.findIndex((x) => x.name.toLowerCase() === p.name.toLowerCase()) === i).slice(0, 8),
       private_talent: matchTalent(talent, c),
     };
   });
@@ -188,6 +195,17 @@ function publicPeople(c, t, opportunities) {
 
 // A lead name from a listing is used only if it looks like a real person's name (two or more capitalised words).
 function looksLikeName(n) { return typeof n === 'string' && /^[A-Z\u00C0-\u017F][\p{L}'.-]+(\s+[A-Z\u00C0-\u017F][\p{L}'.-]+)+$/u.test(n.trim()) && n.length < 50; }
+
+// People from publication records: authors of recent papers on this step and kind of work.
+function literaturePeople(ev) {
+  if (!ev?.authors?.length) return [];
+  return ev.authors.filter((a) => a.name && a.name.split(' ').length >= 2).slice(0, 4).map((a) => ({
+    name: a.name,
+    basis: `Author of ${a.papers.length > 1 ? `${a.papers.length} recent papers` : 'a recent paper'} on this topic, e.g. "${a.papers[0].title}" (${a.papers[0].year || 'n.d.'}). Found by searching OpenAlex (titles and abstracts since two years ago) for "${ev.query}".`,
+    source_url: a.papers[0].url, kind: 'publication author',
+    label: 'Suggestion for you to check. Public professional information only; no contact details.',
+  }));
+}
 
 function matchTalent(rows, c) {
   if (!rows.length) return { connected: false, matches: [] };

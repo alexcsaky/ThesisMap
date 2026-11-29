@@ -1,0 +1,119 @@
+{
+ "id": "grantmaking:f54db103-4d92-4810-8434-5fb80a13acf5",
+ "title": "Mystic",
+ "source_url": "https://app.grantmaking.ai/projects/2efd12b7-f1a0-4b95-a512-0ea0d50aa351",
+ "ran_at": "2026-11-29T02:35:31.042Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 8785,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "I truly believe technology is a force for good, but even if the kindest people are behind the wheel if the public isn't educated and doesn't have the tools in their hands their own perception will change.Someone can lead a frontier AI company but if the ones using the product are using it in unsa…",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s2",
+      "label": "Competition drives ever-greater delegation",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "gradual-disempowerment:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "I truly believe technology is a force for good, but even if the kindest people are behind the wheel if the public isn't educated and doesn't have the tools in their hands their own perception will change.Someone can lead a frontier AI company but if the ones using the product are using it in unsafe ",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "field-building",
+   "n": 175,
+   "median": 23245,
+   "p25": 2500,
+   "p75": 244728,
+   "p90": 915566,
+   "ask": 8600,
+   "percentile": 37,
+   "note": "Minimum ask $9k sits at the 37th percentile of 175 public field-building grants (median $23k, 90th percentile $916k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [
+    {
+     "title": "The psychoanalytic mystic",
+     "year": 1998,
+     "url": "https://openalex.org/W2787874276",
+     "authors": [
+      "Michael Eigen"
+     ],
+     "sim": 0.72
+    },
+    {
+     "title": "The Mystic Masseur",
+     "year": 1957,
+     "url": "https://openalex.org/W1487208783",
+     "authors": [
+      "V. S. Naipaul"
+     ],
+     "sim": 0.72
+    },
+    {
+     "title": "De-automatization and the Mystic Experience†",
+     "year": 1966,
+     "url": "https://doi.org/10.1080/00332747.1966.11023476",
+     "authors": [
+      "Arthur J. Deikman"
+     ],
+     "sim": 0.62
+    }
+   ],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 3 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 6,
+   "budget_lines": 6,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

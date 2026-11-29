@@ -17,7 +17,8 @@ A decision tool for AI safety grantmakers. It draws out a funder's values and be
 
 ## Rules
 
-- No credentials in the repo. Keys come from environment variables (`ANTHROPIC_API_KEY`, `RELIABILITY_API_URL`, `RELIABILITY_API_KEY`).
+- No credentials in the repo. Keys come from environment variables (`THESISMAP_ANTHROPIC_API_KEY` or `ANTHROPIC_API_KEY`, `RELIABILITY_API_URL`, `RELIABILITY_API_KEY`, optional `S2_API_KEY`, `GITHUB_TOKEN`).
+- Research agents (`src/research/`) gather evidence with public APIs first and only then let Claude judge it. Tool research has its own status ("supported by tool research", "partly supported", "contradicted", "not found", "could not check") and is never called "verified". Any quote from Claude must be checked as an exact substring; any web verdict must cite a URL the search actually returned. See `docs/research-agents.md`.
 - Check terms and robots rules before fetching from a site; prefer official APIs; store summaries and links, not full copies of posts. See `docs/data-access.md`.
 - Cache everything fetched from outside with URL and fetch date (`src/cache.js` writes `data/cache/`, git-ignored).
 - The funder's statements are stored verbatim and shown back in their own words; tool inferences are labelled and kept separate.
@@ -39,11 +40,19 @@ src/results.js        map, first-read comparison, gap-finding
 src/reliability.js    background client for the external reliability API (stub until configured)
 src/private.js        private application and talent uploads (local only)
 src/persona.js        optional fictional demo funder
-src/llm.js            optional Claude assist; everything has a deterministic fallback
+src/llm.js            optional Claude layer (JSON calls, web research); everything has a deterministic fallback
+src/research/         research agents: tools.js (APIs), claims.js, delivery.js, structure.js, review.js, gaps.js, runner.js
+src/portfolio.js      budget allocation with diversity, others-likely-to-fund, crux-flip robustness
+src/evaluation.js     override analysis, blind set for grantmakers, ratings import
 src/ingest/*.js       Manifund and grantmaking.ai ingestion (official APIs)
 scripts/ingest.js     refresh data/opportunities.json
 scripts/ingest-sources.js  refresh template source metadata
-data/library/         templates/*.json, interventions.json, gap-plans.json, SOURCES.md
+scripts/research.js   run research agents over opportunities (data/research/), --gaps for literature evidence
+scripts/backtest.js   back-test the gate on historical Manifund grants (data/eval/backtest.json)
+scripts/ablation.js   compare with a plain chat model (needs a Claude key)
+data/library/         templates/*.json, interventions.json, gap-plans.json, gap-queries.json, SOURCES.md
+data/research/        per-application research results and _gap-evidence.json (public data, committed)
+data/eval/            back-test and ablation results
 config/ranking.json   all gate and fit weights and thresholds
 public/               the UI (plain HTML, CSS, JS)
 docs/                 STATUS.md, data-access.md, elicitation-research.md, ranking.md, integration.md
@@ -57,5 +66,7 @@ npm install          # one dependency: @anthropic-ai/sdk (optional at runtime)
 npm start            # http://localhost:3000
 npm run ingest       # refresh opportunities (about 11 minutes cold; grantmaking.ai rate limit)
 npm run ingest:sources
+node scripts/research.js --skip-done   # about 2 hours for all applications without a key
+node scripts/backtest.js
 npm test
 ```

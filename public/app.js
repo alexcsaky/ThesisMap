@@ -17,7 +17,7 @@ const state = { session: null, results: null, filter: null, demo: false, statuse
 
 // ---------- views ----------
 function show(view) {
-  for (const v of ['chat', 'results', 'data', 'log']) $(`#view-${v}`).classList.toggle('hidden', v !== view);
+  for (const v of ['chat', 'results', 'data', 'log', 'eval']) $(`#view-${v}`).classList.toggle('hidden', v !== view);
 }
 
 async function renderStatus() {
@@ -163,6 +163,7 @@ function renderResults() {
   $('#failed').innerHTML = r.gate_failed_close.length ? r.gate_failed_close.map((x, i) => optHtml(x, i, true)).join('') : '<p class="muted small">None.</p>';
   wireOptions($('#failed'));
   renderGaps(r.gaps);
+  renderPortfolio(r.portfolio);
 }
 
 function renderCompare(c) {
@@ -294,7 +295,7 @@ function optHtml(x, i, failedList = false) {
   const g = x.gate, f = x.fit;
   const decision = [...(state.session?.decisions || [])].reverse().find((d) => d.opportunity_id === x.id);
   const checks = g.checks.map((c) => `<div class="check ${c.result === 'n/a' ? 'na' : c.result}"><span class="ic">${{ pass: '✓', fail: '✗', unknown: '?', 'n/a': '–' }[c.result]}</span><span><b>${esc(c.label)}.</b> ${esc(c.reason)}</span></div>`).join('');
-  const paths = f.paths.length ? f.paths.slice(0, 2).map((p) => `<div class="path">Addresses <b>${esc(p.step_label)}</b> in ${esc(p.template_name)} via ${esc(p.intervention_name.toLowerCase())}${p.step_state !== 'unanswered' ? ` <span class="muted">(you: ${esc(p.step_state.replace('_', ' '))})</span>` : ''}<br><span class="muted">Words in listing: ${esc(p.evidence.join(', '))}</span></div>`).join('') : '<div class="muted">No step in your threat models matched.</div>';
+  const paths = f.paths.length ? f.paths.slice(0, 2).map((p) => `<div class="path">Addresses <b>${esc(p.step_label)}</b> in ${esc(p.template_name)} via ${esc(p.intervention_name.toLowerCase())}${p.step_state !== 'unanswered' ? ` <span class="muted">(you: ${esc(p.step_state.replace('_', ' '))})</span>` : ''}<br><span class="muted">${p.evidence.length ? `Words in listing: ${esc(p.evidence.join(', '))}` : ''}${p.structure ? `${p.evidence.length ? '<br>' : ''}Structured reading (${Math.round(p.structure.mean * 100)}%${p.structure.spread != null ? ` ± ${Math.round(p.structure.spread * 50)}` : ''}): <span class="quote">${esc(p.structure.span || '')}</span>` : ''}</span></div>`).join('') : '<div class="muted">No step in your threat models matched.</div>';
   const claimsHtml = (o.claims || []).filter((c) => c.text).map((c) => `<li><span class="badge claimed">claimed by applicant</span> <b>${esc(c.label)}:</b> ${esc(c.text)} ${c.source_url ? link(c.source_url, '[source]') : ''}</li>`).join('');
   const s = o.signals || {};
   const verifiedHtml = [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].map((v) => `<li><span class="badge ${v.status === 'verified' ? 'verified' : 'claimed'}">${esc(v.status)}</span> ${esc(v.text)}${v.verified_by ? ` <span class="muted">(${esc(v.verified_by)})</span>` : ''} ${v.source_url ? link(v.source_url, '[source]') : ''}</li>`).join('');
@@ -316,13 +317,57 @@ function optHtml(x, i, failedList = false) {
       <div><b>Reliability checks</b> <span class="muted small">(run on organisations and on bodies the application cites; in the background)</span>${relNote}</div>
       <div class="muted small">Fetched ${o.fetched_at ? new Date(o.fetched_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : 'n/a'} from ${o.source_url ? link(o.source_url, o.source_label) : esc(o.source_label)}.</div>
     </details>
+    ${researchHtml(x)}
     ${failedList ? '' : `<div class="decide">${decision ? `<span class="decided">You chose: ${esc(decision.decision)}${decision.amount ? ` ${money(decision.amount)}` : ''}</span>` : ''}
       <button class="small" data-d="fund">Fund</button><button class="small" data-d="maybe">Maybe</button><button class="small" data-d="pass">Pass</button>
       <input class="amt" type="text" inputmode="numeric" placeholder="Amount" aria-label="Amount"><input class="note" type="text" placeholder="Why (optional)" aria-label="Note"></div>`}
   </article>`;
 }
 
+const VERDICT_CLASS = { supported: 'researched', 'partly supported': 'partly', contradicted: 'fail', 'not found': 'src', 'could not check': 'src' };
+const VERDICT_LABEL = { supported: 'supported by tool research', 'partly supported': 'partly supported', contradicted: 'contradicted', 'not found': 'not found', 'could not check': 'could not check' };
+function researchSummary(R) {
+  if (!R || !R.ran_at) return `<span class="muted">Not researched yet${R?.state && R.state !== 'not run' ? ` (${esc(R.state)})` : ''}.</span>`;
+  const t = R.claims?.tally || {};
+  const bits = [];
+  if (R.claims) bits.push(`Claims: ${t.supported || 0} supported, ${t['partly supported'] || 0} partly, ${t.contradicted || 0} contradicted, ${t['not found'] || 0} not found, ${t['could not check'] || 0} unchecked`);
+  if (R.delivery) bits.push(`Past delivery: ${esc(R.delivery.status)}${R.delivery.rate != null ? ` (${R.delivery.delivered}/${R.delivery.delivered + R.delivery.no_report})` : ''}`);
+  if (R.review?.budget?.percentile != null) bits.push(`Ask at ${R.review.budget.percentile}th percentile of comparable grants`);
+  if (R.review?.overall_median != null) bits.push(`Reviewer panel median ${R.review.overall_median}/5`);
+  return esc(bits.join(' · '));
+}
+function researchHtml(x) {
+  const R = x.research;
+  const head = `<div class="research-sum small"><b>Tool research:</b> ${researchSummary(R)} <button class="small ghost run-research" data-id="${esc(x.id)}">${R?.ran_at ? 'Re-run' : 'Run research'}</button></div>`;
+  if (!R?.ran_at) return head;
+  const claims = (R.claims?.claims || []).map((c) => `<li><span class="badge ${VERDICT_CLASS[c.verdict] || 'src'}">${esc(VERDICT_LABEL[c.verdict] || c.verdict)}</span> <span class="badge claimed">claimed by applicant</span> <span class="quote">${esc(c.span)}</span><br><span class="muted">${esc(c.reason)} (${esc(c.method)})</span>${c.evidence?.length ? `<ul>${c.evidence.map((e) => `<li class="small">${esc(e.tool)}: ${esc(e.detail)} ${link(e.url, '[source]')}</li>`).join('')}</ul>` : ''}</li>`).join('');
+  const d = R.delivery;
+  const delivery = d ? `<div><b>Past delivery</b> <span class="muted">(${esc(d.method || '')}${d.matched_by ? `; linked by ${esc(d.matched_by)}` : ''})</span><div>${esc(d.summary)} ${d.profile_url ? link(d.profile_url, '[Manifund profile]') : ''}</div>${(d.past || []).length ? `<ul>${d.past.map((p) => `<li>${link(p.url, p.title)} · ${esc(p.created)} · <b>${esc(p.label)}</b>${p.updates ? ` · ${p.updates} update${p.updates > 1 ? 's' : ''}` : ''}${p.final_report ? `<br><span class="muted">Final report (${esc(p.final_report.date)}, self-reported): ${esc(p.final_report.excerpt)}</span>` : ''}${p.comparison ? `<br>Promises vs report: <b>${esc(p.comparison.verdict)}</b>. ${esc(p.comparison.reason)}` : ''}</li>`).join('')}</ul>` : ''}</div>` : '';
+  const st = R.structure;
+  const structure = st?.steps?.length ? `<div><b>Theory of change, read into steps</b> <span class="muted">(${esc(st.method)})</span><ol>${st.steps.map((x2) => `<li><span class="quote">${esc(x2.span)}</span>${x2.maps_to.map((m) => `<br><span class="muted">→ ${esc(m.label)} (${esc(m.template)}), ${Math.round(m.confidence * 100)}%</span>`).join('')}</li>`).join('')}</ol></div>` : '';
+  const rv = R.review;
+  const review = rv ? `<div><b>Review evidence</b> <span class="muted">(${esc(rv.method)})</span><ul>
+    <li>Budget: ${esc(rv.budget?.note || 'n/a')}</li>
+    <li>Prior work: ${esc(rv.prior_art?.note || 'n/a')}${(rv.prior_art?.similar_listings || []).map((l) => `<br><span class="muted">Similar listing:</span> ${link(l.url, l.title)}`).join('')}${(rv.prior_art?.similar_papers || []).map((pp) => `<br><span class="muted">Similar paper:</span> ${link(pp.url, `${pp.title} (${pp.year})`)}`).join('')}</li>
+    <li>Plan specificity (rule-based): ${rv.specificity?.score}/5 · ${rv.specificity?.milestones} milestone mentions, ${rv.specificity?.numbers} quantities, ${rv.specificity?.success_criteria ? 'states success criteria' : 'no success criteria'}</li>
+    ${rv.criteria ? Object.entries(rv.criteria).map(([k, v]) => `<li>${esc(k.replace(/_/g, ' '))}: median ${v.median}/5 (range ${v.min} to ${v.max})${v.notes.filter((n) => n.quote).slice(0, 1).map((n) => `<br><span class="quote">${esc(n.quote)}</span> <span class="muted">${esc(n.reason)}</span>`).join('')}</li>`).join('') : ''}
+  </ul></div>` : '';
+  return `${head}<details class="claims"><summary>Research details: claims checked, past delivery, structured reading, review evidence</summary>
+    <div class="muted small">Ran ${new Date(R.ran_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}${R.llm ? ` with ${esc(R.llm)}` : ' without Claude (evidence tools and rules only)'}. "Supported by tool research" means the tool found public evidence; it is weaker than a platform record and you should open the source.</div>
+    ${claims ? `<div><b>Claims checked</b><ul>${claims}</ul></div>` : '<div class="muted">No checkable claims found.</div>'}
+    ${delivery}${structure}${review}</details>`;
+}
+
 function wireOptions(root) {
+  root.querySelectorAll('.run-research').forEach((b) => b.addEventListener('click', async () => {
+    b.disabled = true; b.textContent = 'Queued (runs in the background)';
+    await api(`/api/research/${encodeURIComponent(b.dataset.id)}`, { method: 'POST' });
+    const poll = setInterval(async () => {
+      const r = await api(`/api/research/${encodeURIComponent(b.dataset.id)}`);
+      b.textContent = r.state === 'running' ? 'Researching…' : r.state;
+      if (r.state === 'done' || r.state === 'error') { clearInterval(poll); for (const list of [state.results.shortlist, state.results.gate_failed_close]) { const it = list.find((x) => x.id === b.dataset.id); if (it) it.research = r; } renderList(); }
+    }, 5000);
+  }));
   root.querySelectorAll('.opt').forEach((el) => {
     el.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', async () => {
       const amtRaw = el.querySelector('.amt')?.value || '';
@@ -347,10 +392,71 @@ function renderGaps(gaps) {
     <div class="small" style="margin-top:.4rem"><b>Who could do it:</b> ${esc(g.profile)}</div>
     <div class="small" style="margin-top:.4rem"><b>People and groups to consider</b> <span class="muted">(public sources; suggestions for you to check; no contact details)</span>
       ${g.people.map((p) => `<div class="person"><b>${esc(p.name)}</b>: ${esc(p.basis)} ${link(p.source_url, '[source]')}</div>`).join('') || '<div class="muted">None found in public sources.</div>'}</div>
+    ${g.literature ? `<div class="small" style="margin-top:.4rem"><b>Is it really a gap?</b> <span class="badge ${g.gap_level === 'likely gap' ? 'researched' : g.gap_level === 'active elsewhere' ? 'claimed' : 'src'}">${esc(g.gap_level)}</span> ${esc(g.evidence_note)}${g.literature.top_papers.map((pp) => `<br><span class="muted">Paper matching the search (check relevance):</span> ${link(pp.url, `${pp.title} (${pp.year})`)}`).join('')}</div>` : `<div class="small muted" style="margin-top:.4rem">${esc(g.evidence_note || '')}</div>`}
+    <div class="small" style="margin-top:.4rem"><button class="small rfp" data-i="${gaps.indexOf(g)}">Draft a request for proposals</button><div class="rfp-out"></div></div>
     <div class="privslot"><b>Your talent pool (private, local only)</b>: ${g.private_talent.connected ? (g.private_talent.matches.length ? g.private_talent.matches.map((m) => `${esc(m.name)}${m.role ? ` (${esc(m.role)})` : ''} <span class="muted">matched on ${esc(m.evidence.join(', '))}</span>`).join('; ') : 'no matches in your list.') : `not connected. <a href="#" class="go-data">Add your talent list</a> to see matches from it here.`}</div>
   </div>`).join('');
+  document.querySelectorAll('.rfp').forEach((b) => b.addEventListener('click', async () => {
+    b.disabled = true; b.textContent = 'Drafting…';
+    const r = await api(`/api/sessions/${state.session.id}/rfp`, { method: 'POST', body: { index: Number(b.dataset.i) } });
+    b.textContent = 'Draft a request for proposals'; b.disabled = false;
+    b.nextElementSibling.innerHTML = `<pre class="rfp-text"><b>${esc(r.title)}</b>\n\n${esc(r.body).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}</pre><div class="muted small">${esc(r.method)}</div>`;
+  }));
   document.querySelectorAll('.go-data').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); openData(); }));
   void talentConnected;
+}
+
+// ---------- portfolio ----------
+function renderPortfolio(pf) {
+  const el = $('#portfolio');
+  if (!pf || pf.status !== 'ok') { el.innerHTML = `<p class="muted">${esc(pf?.note || 'No portfolio.')}</p>`; return; }
+  const rows = pf.items.map((it, i) => `<tr><td>${i + 1}</td><td>${link(it.source_url, it.title)}</td><td>${money(it.amount)}${it.co_funding_needed ? ' <span class="badge claimed">co-funding needed</span>' : ''}</td><td>${Math.round(it.fit * 100)}</td><td>${esc(it.others_likely.level)}${it.others_likely.reasons.length ? `<br><span class="muted small">${esc(it.others_likely.reasons.join('; '))}</span>` : ''}</td></tr>`).join('');
+  const scen = pf.scenarios.slice(0, 8).map((sc) => `<li>${esc(sc.label)}: <b>${sc.holds} of ${sc.of}</b> grants still hold${sc.drops.length ? `; weaker: ${sc.drops.slice(0, 3).map((d) => esc(d.title)).join(', ')}${sc.drops.length > 3 ? '…' : ''}` : ''}</li>`).join('');
+  el.innerHTML = `<div class="small">Budget ${money(pf.budget)} (${esc(pf.budget_source)}) · allocated ${money(pf.allocated)} across ${pf.items.length} grants · ${money(pf.remaining)} left.</div>
+    <div class="two"><div><table class="log"><thead><tr><th>#</th><th>Option</th><th>Amount</th><th>Fit</th><th>Others likely to fund</th></tr></thead><tbody>${rows || '<tr><td colspan="5" class="muted">No gate-passing option fits the budget.</td></tr>'}</tbody></table></div>
+    <div><b class="small">If you are wrong…</b><ul class="small">${scen || '<li class="muted">You took no positions on cruxes, so there is nothing to stress-test.</li>'}</ul>
+    <b class="small">Spread</b><ul class="small">${Object.entries(pf.spread).map(([k, v]) => `<li>${esc(k)}: ${money(v)}</li>`).join('')}</ul></div></div>
+    <p class="muted small">${esc(pf.method)}</p>`;
+}
+
+// ---------- evaluation ----------
+function rateCell(g) { return g ? `${g.rate != null ? `${Math.round(g.rate * 100)}%` : '—'} <span class="muted">(${g.delivered ?? 0}/${g.n ?? 0}${g.ci ? `; 95% CI ${Math.round(g.ci[0] * 100)}–${Math.round(g.ci[1] * 100)}%` : ''})</span>` : '—'; }
+async function openEval() {
+  show('eval');
+  const e = await api('/api/eval');
+  const b = e.backtest, o = e.overrides, a = e.ablation;
+  $('#view-eval').innerHTML = `
+  <div class="panel"><h2>Back-test of the quality gate</h2>
+    ${b ? `<p class="small">Historical Manifund AI safety projects. Outcome: ${esc(b.label_rule)}</p>
+    <table class="log"><thead><tr><th>Group</th><th>Delivery rate</th></tr></thead><tbody>
+      <tr><td>Gate passes (signals as of the project's start)</td><td>${rateCell(b.by_gate?.pass)}</td></tr>
+      <tr><td>Gate fails</td><td>${rateCell(b.by_gate?.fail)}</td></tr>
+      <tr><td>Any verified prior signal</td><td>${rateCell(b.by_prior_signal?.yes)}</td></tr>
+      <tr><td>No verified prior signal</td><td>${rateCell(b.by_prior_signal?.no)}</td></tr>
+      ${Object.entries(b.by_ask || {}).filter(([, v]) => v?.n).map(([k, v]) => `<tr><td>Minimum ask ${esc(k)}</td><td>${rateCell(v)}</td></tr>`).join('')}
+    </tbody></table>
+    <p class="small muted">${b.counts.funded_ai_safety_grants ?? '—'} funded AI safety grants: ${b.counts.delivered} delivered, ${b.counts.no_report} no report, ${b.counts.in_progress} in progress. Excluded: ${b.counts.not_funded_excluded ?? 0} not funded, ${b.counts.funded_non_grant_excluded ?? 0} prizes and impact certificates. Run ${new Date(b.generated_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}.</p>
+    <details><summary class="small">Limitations</summary><ul class="small">${(b.limitations || []).map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>` : '<p class="muted">Not run yet: <code>node scripts/backtest.js</code>.</p>'}
+  </div>
+  <div class="panel"><h2>Where funders override the tool</h2>
+    <p class="small">${o.sessions} real sessions (demo persona excluded), ${o.decisions} decisions: ${o.fund} fund, ${o.maybe} maybe, ${o.pass} pass. Funded options in the tool's top 5: ${o.fund_in_top5}. Funded despite failing the gate: ${o.fund_gate_failed}. Funded from outside the shortlist: ${o.fund_outside_shortlist}. Passed on a top-3 option: ${o.pass_in_top3}. Mean tool rank of funded ${o.mean_rank_funded ?? '—'}, of passed ${o.mean_rank_passed ?? '—'}.</p>
+    ${o.caveat ? `<p class="small muted">${esc(o.caveat)}</p>` : ''}
+    ${o.notes.length ? `<ul class="small">${o.notes.map((n) => `<li>${esc(n.decision)} on "${esc(n.title)}" (rank ${n.rank ?? '—'}): <span class="quote">${esc(n.note)}</span></li>`).join('')}</ul>` : ''}
+  </div>
+  <div class="panel"><h2>Blind comparison with experienced grantmakers</h2>
+    <p class="small">Download options without any tool score, have a grantmaker rate them (would fund, can use the money well), then upload the sheet to see agreement with the gate and the fit ranking. The key stays on this machine.</p>
+    <p><a href="/api/eval/blind-set?n=20" download="thesismap-blind-set.csv">Download a blind set of 20</a> · <input type="file" id="up-ratings" accept=".csv"> <span id="ratings-msg" class="small muted"></span></p>
+    ${e.blind_ratings.length ? `<ul class="small">${e.blind_ratings.map((r) => `<li>${esc(r.rater)}, ${r.n} items: rank agreement with fit ${r.spearman_fit_vs_would_fund ?? '—'}; gate agreement ${r.gate_agreement != null ? `${Math.round(r.gate_agreement * 100)}%` : '—'}</li>`).join('')}</ul>` : '<p class="small muted">No ratings yet.</p>'}
+  </div>
+  <div class="panel"><h2>Against a plain chat model</h2>
+    ${a ? `<p class="small">${esc(a.note)}</p><ul class="small">${a.results.map((r) => `<li>${esc(r.persona ? 'Demo persona' : r.session)}: ${r.matched_open_listing} of ${r.suggestions} chat suggestions match an open listing; ${r.matched_and_pass_gate} of those pass the gate; ${r.overlap_with_shortlist} overlap with ThesisMap's shortlist (which has ${r.thesismap_shortlist_pass_gate} gate-passing options, each with sourced claims).</li>`).join('')}</ul>` : '<p class="small muted">Not run: needs a Claude key (<code>THESISMAP_ANTHROPIC_API_KEY</code>), then <code>node scripts/ablation.js</code>.</p>'}
+  </div>`;
+  $('#up-ratings')?.addEventListener('change', async () => {
+    const f = $('#up-ratings').files[0]; if (!f) return;
+    const r = await api('/api/eval/ratings', { method: 'POST', body: { content: await f.text(), rater: f.name } });
+    $('#ratings-msg').textContent = r.error || `Imported ${r.n} ratings.`;
+    setTimeout(openEval, 800);
+  });
 }
 
 // ---------- data & connections ----------
@@ -456,6 +562,7 @@ $('#btn-new').addEventListener('click', () => { state.demo = false; startSession
 $('#btn-demo').addEventListener('click', playDemo);
 $('#btn-data').addEventListener('click', openData);
 $('#btn-log').addEventListener('click', openLog);
+$('#btn-eval').addEventListener('click', openEval);
 $('#map-clear').addEventListener('click', clearFilter);
 
 (async () => {

@@ -1,0 +1,177 @@
+{
+ "id": "grantmaking:2f296977-690d-4752-9d35-58c753c777fe",
+ "title": "Novadaur - Build a AI Safety Digital Advocacy Community",
+ "source_url": "https://app.grantmaking.ai/projects/1de89a4e-55b5-4cca-8a67-34842ca70e2a",
+ "ran_at": "2026-11-29T02:35:33.414Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6643,
+ "claims": {
+  "claims": [
+   {
+    "span": "This program won the Fast Company award for World Changing Ideas, achieving more than 8.1 million impressions with thousands of posts across the world.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Cyriac Joseph\")",
+  "username": "cyriac",
+  "profile_url": "https://manifund.org/cyriac",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Novadaur wants to build a **strong, engaged list of supporters who want to take action on AI safety and who will mobilize around the issue so leaders feel supported as they advance regulation in 2027**.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "To ensure that we broaden the audience concerned about AI safety, we will combine **organic social with paid media** to distribute our content out of the algo-constrained echo chamber and sign them up for our bi-weekly action newsletter.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s2",
+      "label": "Safety is traded for speed",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Novadaur wants to build a strong, active list of supporters who want to take action on AI safety and who will mobilize around the issue so leaders feel supported as they advance regulation in 2027.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "To ensure that we broaden the audience concerned about AI safety, we will combine organic social with paid media to distribute our content out of the algo-constrained echo chamber and sign them up for our bi-weekly action newsletter.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s2",
+      "label": "Safety is traded for speed",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Novadaur wants to build a **strong, engaged list of supporters who want to take action on AI safety and who will mobilize around the issue so leaders feel supported as they advance regulation in 2027**.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "To ensure that we broaden the audience concerned about AI safety, we will combine **organic social with paid media** to distribute our content out of the algo-constrained echo chamber and sign them up for our bi-weekly action newsletter.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s2",
+      "label": "Safety is traded for speed",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Novadaur wants to build a **strong, engaged list of supporters who want to take action on AI safety and who will mobilize around the issue so leaders feel supported as they advance regulation in 2027**.",
+    "runs": 1
+   },
+   "race-to-deploy:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "To ensure that we broaden the audience concerned about AI safety, we will combine **organic social with paid media** to distribute our content out of the algo-constrained echo chamber and sign them up for our bi-weekly action newsletter.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "note": "No ask or no clear kind of work to compare."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "manifund:d0f00ce0-b258-ab66-86b9-1feb693af898",
+     "title": "Build an AI Safety Digital Advocacy Community",
+     "url": "https://manifund.org/projects/build-an-ai-safety-digital-advocacy-community",
+     "source": "Manifund",
+     "sim": 0.55
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "1 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 6,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

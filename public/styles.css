@@ -173,3 +173,9 @@ table.log th, table.log td { text-align: left; border-bottom: 1px solid var(--li
 .compare-grid ul { margin: .2rem 0; padding-left: 1rem; }
 .map svg { height: auto; }
 @media (max-width: 1000px) { #shortlist { max-height: none; } }
+
+.badge.researched { background: var(--accent-soft); color: var(--accent); }
+.badge.partly { background: var(--soft); color: var(--accent); border: 1px dashed var(--accent); }
+.research-sum { margin-top: .5rem; padding: .35rem .5rem; background: var(--accent-soft); border-radius: 6px; }
+.rfp-text { white-space: pre-wrap; font-family: var(--sans); font-size: .84rem; margin-top: .4rem; }
+#portfolio .two { grid-template-columns: 1.4fr 1fr; }

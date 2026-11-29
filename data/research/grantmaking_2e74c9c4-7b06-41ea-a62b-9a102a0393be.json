@@ -1,0 +1,191 @@
+{
+ "id": "grantmaking:2e74c9c4-7b06-41ea-a62b-9a102a0393be",
+ "title": "AINA: EISA Reference Monitor & Cryptographic Refusal Verifier",
+ "source_url": "https://app.grantmaking.ai/projects/41803f0e-ce25-4ed1-a1e5-d12ccd8764e7",
+ "ran_at": "2026-11-29T02:33:10.308Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4121,
+ "claims": {
+  "claims": [
+   {
+    "span": "Links: https://blayneaina.com | https://blayneaina.com/refusal-proof/ | https://github.com/SquadForge/blayne.aina ($0 external funding received to date).",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "SquadForge/blayne.aina"
+     ],
+     "titles": [],
+     "urls": [
+      "https://blayneaina.com",
+      "https://blayneaina.com/refusal-proof/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/SquadForge/blayne.aina",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://blayneaina.com",
+      "ok": true,
+      "detail": "Page resolves: \"The Route to Trusting AI — Architecture, Grounding, and Operational Invariants | Blayne Aina\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://blayneaina.com/refusal-proof/",
+      "ok": true,
+      "detail": "Page resolves: \"Refusal &amp; Unchanged-Destination Proof | Blayne Aina\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Our open MIT-licensed verifier (aina-eisa-verifier and proof/verifyrefusalproof.py at https://github.com/SquadForge/blayne.aina) already verifies 39/39 manifest SHA-256 digests, 18/18 positive & 26/26 negative schema tests, and 45/45 governance + 20/20 evidence acceptance cases.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "SquadForge/blayne.aina"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "MIT"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/SquadForge/blayne.aina",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Autonomous AI agents increasingly execute high-consequence tool calls (filesystem mutation, shell execution, credentialed HTTP requests) where post-hoc logging and probabilistic LLM guardrails fail to prevent unauthorized state transitions or prove non-execution.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "As frontier AI agents gain autonomous access to shells, filesystems, and external APIs, catastrophic failures stem from unverified tool-call execution, parser-differential bypasses, and TOCTOU race conditions between policy checks and kernel actuation.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Autonomous AI agents increasingly execute high-consequence tool calls (filesystem mutation, shell execution, credentialed HTTP requests) where post-hoc logging and probabilistic LLM guardrails fail to prevent unauthorized state transitions or prove non-execution.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Autonomous AI agents increasingly execute high-consequence tool calls (filesystem mutation, shell execution, credentialed HTTP requests) where post-hoc logging and probabilistic LLM guardrails fail to prevent unauthorized state transitions or prove non-execution.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "As frontier AI agents gain autonomous access to shells, filesystems, and external APIs, catastrophic failures stem from unverified tool-call execution, parser-differential bypasses, and TOCTOU race conditions between policy checks and kernel actuation.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "control",
+   "n": 10,
+   "median": 65836,
+   "p25": 30000,
+   "p75": 218513,
+   "p90": 280500,
+   "ask": 15000,
+   "percentile": 10,
+   "note": "Minimum ask $15k sits at the 10th percentile of 10 public control grants (median $66k, 90th percentile $281k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

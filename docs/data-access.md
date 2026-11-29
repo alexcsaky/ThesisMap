@@ -73,3 +73,19 @@ grantmaking.ai imports from Manifund and from Apart Research hackathons. The sam
 - Every external response is cached under `data/cache/` with URL, fetch date and HTTP status (`src/cache.js`).
 - We store structured fields, short summaries and links. Long applicant text is truncated to an excerpt and labelled "claimed by applicant".
 - No credentials in the repo. Neither source needs one for what we use.
+
+## Research sources (added 29 Nov 2026 for the research agents)
+
+All used through official APIs, cached with URL and fetch date, at low request rates.
+
+| Source | Used for | Access notes |
+|---|---|---|
+| Manifund MCP server (`https://manifund.org/api/mcp`) | Past projects, progress updates and final reports (delivery agent) | Documented on manifund.org/docs as an interface for agents; no key |
+| arXiv API (`export.arxiv.org/api/query`) | Paper IDs and title search | Public API; we wait 3.5 s between requests (arXiv asks for 3 s) |
+| OpenAlex (`api.openalex.org`) | Title search, recent literature per threat-model step, authors | Free, CC0 data, no key |
+| Semantic Scholar Graph API | Title search when `S2_API_KEY` is set | Anonymous use was rate-limited (HTTP 429) from this cloud IP |
+| Crossref (`api.crossref.org`) | DOIs | Public API |
+| OpenReview API | Conference paper titles | Public API |
+| GitHub REST API | Whether a cited repository exists, last push | Blocked from the build container (HTTP 401 via its proxy); works from a normal network; `GITHUB_TOKEN` optional |
+| grantmaking.ai `/grants` | Prior funding, budget comparables, gap checks | As above |
+| Pages cited in applications | Whether a cited link resolves | One GET per link, only when the site's robots.txt allows the path |

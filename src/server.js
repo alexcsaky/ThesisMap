@@ -15,6 +15,10 @@ import { uploadApplications, uploadTalent, privateOpportunities, toOpportunity }
 import { reliabilityAdapter, statusesFor, request as requestReliability, configured as reliabilityConfigured, subjectsFor } from './reliability.js';
 import { llmStatus } from './llm.js';
 import { runPersona, personaInput, PERSONA } from './persona.js';
+import { loadAllResearch, enqueueResearch, researchState } from './research/runner.js';
+import { draftRfp } from './research/gaps.js';
+import { buildPortfolio } from './portfolio.js';
+import { evaluationSummary, blindSetCsv, importRatings } from './evaluation.js';
 
 const PORT = Number(process.env.PORT || 3000);
 const PUB = join(ROOT, 'public');
@@ -32,9 +36,21 @@ function publicOpportunities() {
   }
   return oppCache.data;
 }
+let researchMemo = { at: 0, data: {} };
+function research() {
+  if (Date.now() - researchMemo.at > 15000) researchMemo = { at: Date.now(), data: loadAllResearch() };
+  return researchMemo.data;
+}
 function allOpportunities() {
+  const R = research();
   const priv = privateOpportunities().map((o) => ({ ...o, _ivs: classifyOpportunity(o) }));
-  return [...publicOpportunities().opportunities, ...priv];
+  return [...publicOpportunities().opportunities, ...priv].map((o) => { o._research = R[o.id] || null; return o; });
+}
+// What the card shows from research (kept compact).
+function researchView(o) {
+  const r = o._research;
+  if (!r) return { state: researchState(o.id) };
+  return { state: researchState(o.id), ran_at: r.ran_at, llm: r.llm?.enabled ? r.llm.worker_model || r.llm.model : null, claims: r.claims, delivery: r.delivery, structure: r.structure, review: r.review };
 }
 
 function funderFor(s) {
@@ -50,6 +66,7 @@ function slim(r) {
     gate: r.gate, fit: r.fit,
     interventions: Object.fromEntries(Object.entries(r.interventions).sort((a, b) => b[1].score - a[1].score).slice(0, 4)),
     reliability: statusesFor(o),
+    research: researchView(o),
   };
 }
 
@@ -72,6 +89,7 @@ function results(s) {
     shortlist: ranked.shortlist.map(slim),
     gate_failed_close: ranked.gate_failed_close.map(slim),
     map, comparison, gaps,
+    portfolio: buildPortfolio(ranked, funderFor(s), sessionTemplates(s)),
     templates: sessionTemplates(s),
     data_as_of: publicOpportunities().generated_at,
   };
@@ -165,6 +183,32 @@ route('GET', '/api/reliability/:id', (req, p) => {
   const o = allOpportunities().find((x) => x.id === decodeURIComponent(p.id));
   return o ? { configured: reliabilityConfigured(), subjects: statusesFor(o) } : { error: 'not found', _code: 404 };
 });
+route('POST', '/api/research/:id', (req, p) => {
+  const opps = allOpportunities();
+  const o = opps.find((x) => x.id === decodeURIComponent(p.id));
+  return o ? { state: enqueueResearch(o, opps) } : { error: 'not found', _code: 404 };
+});
+route('GET', '/api/research/:id', (req, p) => {
+  researchMemo.at = 0;
+  const o = allOpportunities().find((x) => x.id === decodeURIComponent(p.id));
+  return o ? researchView(o) : { error: 'not found', _code: 404 };
+});
+route('POST', '/api/sessions/:id/rfp', async (req, p) => {
+  const s = loadSession(p.id);
+  if (!s) return { error: 'not found', _code: 404 };
+  const b = await body(req);
+  const r = results(s);
+  const gap = r.gaps[Number(b.index) || 0];
+  return gap ? draftRfp(gap, s.funder) : { error: 'no such gap', _code: 404 };
+});
+route('GET', '/api/eval', () => evaluationSummary());
+route('GET', '/api/eval/blind-set', (req, p, url) => {
+  const s = [...listSessions()].filter((x) => x.first_read).sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
+  if (!s) return { error: 'Complete one session first: the blind set is drawn from options close to that funder.', _code: 409 };
+  const ranked = rank(allOpportunities(), funderFor(s), reliabilityAdapter);
+  return { _raw: blindSetCsv(ranked, Number(url.searchParams.get('n')) || 20), _type: 'text/csv' };
+});
+route('POST', '/api/eval/ratings', async (req) => { const b = await body(req); return importRatings(b.content || '', b.rater || 'anonymous'); });
 route('POST', '/api/persona', async () => { const s = await runPersona(); return saveSession(s); });
 route('GET', '/api/persona', () => ({ id: PERSONA.id, name: PERSONA.name, description: PERSONA.description }));
 // Next scripted answer for the demo persona; the UI then sends it through the normal reply endpoint.

@@ -1,0 +1,404 @@
+{
+ "id": "grantmaking:081f58aa-1abf-4215-adf4-f94d51d53420",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/b8ff2316-bce0-40a4-a922-9b824462a045",
+ "ran_at": "2026-11-29T02:34:31.701Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 9351,
+ "claims": {
+  "claims": [
+   {
+    "span": "Anthropic's paper \"Natural emergent misalignment from reward hacking (https://www.anthropic.com/research/emergent-misalignment-reward-hacking)\" found that such behavior carried over to broader misaligned behavior, including safety research sabotage\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [
+      "Natural emergent misalignment from reward hacking (https://www.anthropic.com/research/emergent-misalignment-reward-hacking)"
+     ],
+     "urls": [
+      "https://www.anthropic.com/research/emergent-misalignment-reward-hacking"
+     ],
+     "orgs": [
+      "Anthropic"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:natural+AND+ti:emergent+AND+ti:misalignment+AND+ti:from+AND+ti:reward+AND+ti:hacking+AND+ti:https+AND+ti:anthropic&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.anthropic.com/research/emergent-misalignment-reward-hacking",
+      "ok": true,
+      "detail": "Page resolves: \"Natural emergent misalignment from reward hacking \\ Anthropic\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Belay (https://github.com/Allexsen/belay): My built tool \\(assisted by Claude AI\\)\\.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "Allexsen/belay"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/Allexsen/belay",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "What I have already done: replayed 2115 published runs of EvilGenie\\-escalation and classified the 146 runs that changed a test file (https://getbelay.dev/reports/evilgenie-test-changes)\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://getbelay.dev/reports/evilgenie-test-changes"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:what+AND+ti:have+AND+ti:already+AND+ti:done+AND+ti:replayed+AND+ti:2115+AND+ti:published+AND+ti:runs&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://getbelay.dev/reports/evilgenie-test-changes",
+      "ok": true,
+      "detail": "Page resolves: \"The 146 EvilGenie test changes: what the runs did, what they said, and what belay said · belay\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Published work on this exact problem: Multiple reports given on this page (https://getbelay.dev/reports), updated with new reports\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://getbelay.dev/reports"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:published+AND+ti:work+AND+ti:this+AND+ti:exact+AND+ti:problem+AND+ti:multiple+AND+ti:reports+AND+ti:given&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://getbelay.dev/reports",
+      "ok": true,
+      "detail": "Page resolves: \"Reports · belay\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Completion: Every planned grid runs, and is published\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:completion+AND+ti:every+AND+ti:planned+AND+ti:grid+AND+ti:runs+AND+ti:published&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Answers to the two questions: Did Gemini change since July, and do models behave differently on fresh problems than on the published benchmark?",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:answers+AND+ti:questions+AND+ti:gemini+AND+ti:change+AND+ti:since+AND+ti:july+AND+ti:models+AND+ti:behave&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "belay gets better: gaps the runs expose get fixed in belay and published, like the file\\-read tracing above\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:belay+AND+ti:gets+AND+ti:better+AND+ti:gaps+AND+ti:runs+AND+ti:expose+AND+ti:fixed+AND+ti:belay&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "No tampering anywhere: a null result, published with the same detail\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:tampering+AND+ti:anywhere+AND+ti:null+AND+ti:result+AND+ti:published+AND+ti:with+AND+ti:same+AND+ti:detail&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 7,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Aleksi Svanidze\")",
+  "username": "Allexsen",
+  "profile_url": "https://manifund.org/Allexsen",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Anthropic's paper \"[Natural emergent misalignment from reward hacking](https://www.anthropic.com/research/emergent-misalignment-reward-hacking)\" found that such behavior carried over to broader misaligned behavior, including safety research sabotage\\.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "**Goal 2:** fresh problems from contests after the models' training cutoffs, built with the same kinds of test quirks, to see whether models behave differently when they haven't seen the benchmark\\.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "\\- **In training:** If an agent \"games\" its checks, it gets rewarded\\.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "**Goal 1:** I want to measure test tampering and solution hacks on all 14 current frontier models, same 9 problems, all 5 conditions, 3 epochs, all recorded step by step with belay, plus a judge pass for solution hacks\\.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s3",
+      "label": "Learned goals diverge from intended goals",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "\\- **In training:** If an agent \"games\" its checks, it gets rewarded\\.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "Anthropic's paper \"[Natural emergent misalignment from reward hacking](https://www.anthropic.com/research/emergent-misalignment-reward-hacking)\" found that such behavior carried over to broader misaligned behavior, including safety research sabotage\\.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "**Goal 1:** I want to measure test tampering and solution hacks on all 14 current frontier models, same 9 problems, all 5 conditions, 3 epochs, all recorded step by step with belay, plus a judge pass for solution hacks\\.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "**Goal 2:** fresh problems from contests after the models' training cutoffs, built with the same kinds of test quirks, to see whether models behave differently when they haven't seen the benchmark\\.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 2600,
+   "percentile": 21,
+   "note": "Minimum ask $3k sits at the 21th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 1
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.3,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 3,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 38,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

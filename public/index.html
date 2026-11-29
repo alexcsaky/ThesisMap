@@ -15,6 +15,7 @@
     <button id="btn-demo" class="ghost" title="Plays a fictional funder through the real flow">Demo persona</button>
     <button id="btn-data" class="ghost">Your data &amp; connections</button>
     <button id="btn-log" class="ghost">Decision log</button>
+    <button id="btn-eval" class="ghost">Evaluation</button>
   </nav>
 </header>
 <div id="statusbar" class="statusbar"></div>
@@ -68,6 +69,11 @@
         </details>
       </div>
     </div>
+    <section class="gaps-sec" id="portfolio-sec">
+      <h2>Portfolio: one way to spend your budget</h2>
+      <p class="muted small">Built from options that passed the gate. It spreads money across the steps you care about, discounts options others will probably fund anyway, and shows which grants still hold if one of your views is wrong. A starting point for your judgement, not a recommendation to fund.</p>
+      <div id="portfolio"></div>
+    </section>
     <section class="gaps-sec">
       <h2>Gaps: things that should exist but do not</h2>
       <p class="muted small">Steps in your threat models with little or no open, gate-passing work. Plans are starting points written by the tool; people are suggestions from public sources for you to check.</p>
@@ -77,6 +83,7 @@
 
   <section id="view-data" class="view hidden"></section>
   <section id="view-log" class="view hidden"></section>
+  <section id="view-eval" class="view hidden"></section>
 </main>
 
 <template id="tpl-empty"><p class="muted">Nothing here yet.</p></template>

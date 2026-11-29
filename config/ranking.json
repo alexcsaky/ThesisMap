@@ -11,12 +11,24 @@
       "platform_donations": true,
       "public_endorsement": true,
       "reliability_score": true,
-      "hackathon_origin": false
+      "hackathon_origin": false,
+      "research_supported_claim": true,
+      "delivered_past_project": true
     },
     "min_platform_donations_usd": 1000,
     "min_prior_grant_usd": 1000,
     "reliability_min_score": 50,
-    "unknown_is": "fail"
+    "unknown_is": "fail",
+    "research": {
+      "_comment": "Checks from the research agents (data/research). Tool research is labelled as such and never called verified.",
+      "delivery_check": true,
+      "min_delivery_rate": 0.5,
+      "contradicted_claims_fail": "llm_only",
+      "review_in_gate": "llm_only",
+      "min_review_median": 2.5
+    },
+    "small_ask_without_record_usd": 10000,
+    "_comment_small_ask": "Asks at or below this minimum pass the track-record check without a verified record (still labelled 'little public record'). Back-test: first-time teams delivered 22 of 38 small grants (under $10k). Set 0 to turn off."
   },
   "fit": {
     "_comment": "Ranking among options that pass the gate. fit = threat_fit x size_factor, where size_factor = 1 - size_weight + size_weight x size_fit.",
@@ -44,7 +56,10 @@
       "ask_tiny_vs_grant_ratio": 0.05,
       "ask_tiny": 0.7
     },
-    "close_match_threshold": 0.3
+    "close_match_threshold": 0.3,
+    "structure_weight": 0.4,
+    "structure_only_min": 0.5,
+    "structure_only_discount": 0.8
   },
   "fallback": {
     "_comment": "If no option that fits passes the gate, still show the best fits, flagged.",
@@ -69,5 +84,12 @@
     "max_gaps": 4,
     "max_supply_passing": 2,
     "min_intervention_score": 0.4
+  },
+  "portfolio": {
+    "_comment": "Portfolio builder: greedy allocation within budget.",
+    "diversity_decay": 0.6,
+    "others_fund_discount": 0.5,
+    "robustness_drop": 0.3,
+    "max_items": 12
   }
 }

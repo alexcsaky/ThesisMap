@@ -34,6 +34,13 @@ export function gate(o, cfg, reliability) {
   if (tr.hackathon_origin) for (const x of origin) signals.push({ kind: 'origin', text: x.text, source_url: x.source_url, verified_by: x.verified_by });
   if (tr.reliability_score && rel?.status === 'complete' && rel.score >= g.reliability_min_score) signals.push({ kind: 'reliability', text: `Reliability score ${rel.score}`, source_url: rel.report_url, verified_by: 'external reliability API' });
 
+  // Research-based signals (tool research, labelled as such; never called "verified").
+  const R = o._research || {};
+  const rg = g.research || {};
+  const supportedClaims = (R.claims?.claims || []).filter((c) => c.verdict === 'supported' && ['publication', 'code', 'prior_funding', 'award'].includes(c.type));
+  if (tr.research_supported_claim) for (const c of supportedClaims.slice(0, 2)) signals.push({ kind: 'claim supported by tool research', text: c.span, source_url: c.evidence.find((e) => e.ok)?.url, verified_by: `tool research (${c.method})` });
+  if (tr.delivered_past_project && R.delivery?.delivered > 0) signals.push({ kind: 'delivered a past grant', text: R.delivery.summary, source_url: R.delivery.profile_url, verified_by: 'Manifund reports (self-reported delivery, platform record of reports)' });
+
   // 2. Ability to absorb the money
   const largestVerified = Math.max(0, ...verifiedGrants.map((x) => x.amount || 0), donationTotal);
   if (ask) {
@@ -51,7 +58,10 @@ export function gate(o, cfg, reliability) {
 
   // 3. Track record
   const littleRecord = signals.length === 0;
-  checks.push(signals.length >= g.min_verified_track_record_signals
+  const smallAsk = ask && g.small_ask_without_record_usd && ask <= g.small_ask_without_record_usd;
+  if (signals.length < g.min_verified_track_record_signals && smallAsk) {
+    checks.push({ id: 'track', label: 'Verified track record', result: 'pass', reason: `Little public record, but the minimum ask (${money(ask)}) is at or below ${money(g.small_ask_without_record_usd)}, where first-time teams are given a chance (see the back-test).`, evidence: [] });
+  } else checks.push(signals.length >= g.min_verified_track_record_signals
     ? { id: 'track', label: 'Verified track record', result: 'pass', reason: `${signals.length} verified signal${signals.length > 1 ? 's' : ''}: ${signals.slice(0, 3).map((x) => x.kind).join(', ')}.`, evidence: signals }
     : { id: 'track', label: 'Verified track record', result: g.unknown_is === 'pass' ? 'unknown' : 'fail', reason: 'Little public record: no verified prior grants, platform funding or endorsements found. Claims in the application are unverified.', evidence: [] });
 
@@ -64,6 +74,28 @@ export function gate(o, cfg, reliability) {
     } else {
       checks.push({ id: 'reliability', label: 'External reliability check', result: 'n/a', reason: rel.label || rel.status });
     }
+  }
+
+  // 5. Delivery on past grants (research agent)
+  if (rg.delivery_check && R.delivery && (R.delivery.delivered + R.delivery.no_report) > 0) {
+    const rate = R.delivery.rate;
+    checks.push(rate >= rg.min_delivery_rate
+      ? { id: 'delivery', label: 'Delivered on past grants', result: 'pass', reason: R.delivery.summary, source_url: R.delivery.profile_url }
+      : { id: 'delivery', label: 'Delivered on past grants', result: 'fail', reason: `${R.delivery.summary} Below the ${Math.round(rg.min_delivery_rate * 100)}% threshold.`, source_url: R.delivery.profile_url });
+  }
+  // 6. Contradicted claims
+  const contradicted = (R.claims?.claims || []).filter((c) => c.verdict === 'contradicted');
+  if (contradicted.length) {
+    const llmJudged = contradicted.some((c) => c.method !== 'rules');
+    const counts = rg.contradicted_claims_fail === 'always' || (rg.contradicted_claims_fail === 'llm_only' && llmJudged);
+    checks.push({ id: 'claims', label: 'No claim contradicted by public records', result: counts ? 'fail' : 'n/a', reason: `${contradicted.length} claim(s) contradicted: "${contradicted[0].span.slice(0, 120)}" (${contradicted[0].reason})${counts ? '' : ' Shown as a warning: rule-based checks only.'}` });
+  }
+  // 7. Reviewer panel
+  const med = R.review?.overall_median;
+  if (rg.review_in_gate !== 'never' && med != null && (rg.review_in_gate === 'always' || R.review.panel)) {
+    checks.push(med >= rg.min_review_median
+      ? { id: 'review', label: 'Reviewer panel', result: 'pass', reason: `Median ${med} of 5 across ${R.review.panel.length} reviewers (threshold ${rg.min_review_median}).` }
+      : { id: 'review', label: 'Reviewer panel', result: 'fail', reason: `Median ${med} of 5 across ${R.review.panel.length} reviewers, below ${rg.min_review_median}.` });
   }
 
   const passed = checks.every((c) => c.result === 'pass' || c.result === 'n/a' || (c.result === 'unknown' && g.unknown_is === 'pass'));
@@ -84,11 +116,24 @@ export function fit(o, funder, cfg, ivs) {
     for (const step of t.steps) {
       const state = ft.steps?.[step.id] || 'unanswered';
       const ws = f.step_weight[state] ?? 1;
+      const sup = o._research?.structure?.step_support?.[`${t.id}:${step.id}`];
+      const sw = sup ? (f.structure_weight ?? 0.4) : 0;
+      let any = false;
       for (const iid of step.interventions || []) {
         const hit = ivs[iid];
         if (!hit || hit.score < f.min_intervention_score) continue;
-        const contrib = ws * hit.score;
-        const p = { template: t.id, template_name: t.name, step: step.id, step_label: step.label, step_state: state, intervention: iid, intervention_name: interventionById[iid]?.name || iid, score: hit.score, step_weight: ws, contrib: +contrib.toFixed(3), evidence: hit.hits };
+        any = true;
+        const blended = (1 - sw) * hit.score + sw * (sup?.mean || 0);
+        // A rule-based reading may only add support; a Claude reading (several runs) may also lower it.
+        const score = sup && !/Claude/.test(o._research?.structure?.method || '') ? Math.max(hit.score, blended) : blended;
+        const contrib = ws * score;
+        const p = { template: t.id, template_name: t.name, step: step.id, step_label: step.label, step_state: state, intervention: iid, intervention_name: interventionById[iid]?.name || iid, score: +score.toFixed(3), step_weight: ws, contrib: +contrib.toFixed(3), evidence: hit.hits, structure: sup ? { mean: sup.mean, spread: sup.spread, span: sup.span } : null };
+        paths.push(p);
+        if (contrib > best.contrib) best = p;
+      }
+      if (!any && sup && sup.mean >= (f.structure_only_min ?? 0.5)) {
+        const contrib = ws * sup.mean * (f.structure_only_discount ?? 0.8);
+        const p = { template: t.id, template_name: t.name, step: step.id, step_label: step.label, step_state: state, intervention: 'structure', intervention_name: 'Structured reading', score: sup.mean, step_weight: ws, contrib: +contrib.toFixed(3), evidence: [], structure: { mean: sup.mean, spread: sup.spread, span: sup.span } };
         paths.push(p);
         if (contrib > best.contrib) best = p;
       }
