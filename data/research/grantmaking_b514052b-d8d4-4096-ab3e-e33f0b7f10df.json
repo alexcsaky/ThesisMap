@@ -1,0 +1,183 @@
+{
+ "id": "grantmaking:b514052b-d8d4-4096-ab3e-e33f0b7f10df",
+ "title": "Ufakazi",
+ "source_url": "https://app.grantmaking.ai/projects/3827679e-769b-48d4-b21f-1f5278834c3c",
+ "ran_at": "2026-11-29T02:46:52.085Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4848,
+ "claims": {
+  "claims": [
+   {
+    "span": "Code: github.com/KBrand26/Ufakazi (https://github.com/KBrand26/Ufakazi)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "KBrand26/Ufakazi"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/KBrand26/Ufakazi",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Hackathon paper: Ufakazi (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/a4ef6ac98866152c-2c22f784-ab81-42b4-b2d4-0efda8fcbd2e-UfakaziApart.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/a4ef6ac98866152c-2c22f784-ab81-42b4-b2d4-0efda8fcbd2e-UfakaziApart.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:ufakazi+AND+ti:https+AND+ti:pys8vc40ox3z7qxp+AND+ti:public+AND+ti:blob+AND+ti:vercel&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/a4ef6ac98866152c-2c22f784-ab81-42b4-b2d4-0efda8fcbd2e-UfakaziApart.pdf",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 404)",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "For that work to be taken seriously, it needs to be polished and published in a reputable journal.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:that+AND+ti:work+AND+ti:taken+AND+ti:seriously+AND+ti:needs+AND+ti:polished+AND+ti:published+AND+ti:reputable&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Our path towards meaningful impact starts with providing explicit, published evidence of discriminatory behaviour in models.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:path+AND+ti:towards+AND+ti:meaningful+AND+ti:impact+AND+ti:starts+AND+ti:with+AND+ti:providing+AND+ti:explicit&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 3,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 161.8,
+   "percentile": 3,
+   "note": "Minimum ask $162 sits at the 3th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.3,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 7,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 10,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

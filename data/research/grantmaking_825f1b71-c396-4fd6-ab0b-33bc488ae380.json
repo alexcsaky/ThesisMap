@@ -1,0 +1,202 @@
+{
+ "id": "grantmaking:825f1b71-c396-4fd6-ab0b-33bc488ae380",
+ "title": "Three Ways to Ask a Model What It Is Doing, and How Little They Agree",
+ "source_url": "https://app.grantmaking.ai/projects/724c5f1d-e573-4669-bd46-010485655ce7",
+ "ran_at": "2026-11-29T02:46:23.204Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5191,
+ "claims": {
+  "claims": [
+   {
+    "span": "Code: github.com/ylidelle/three-ways-to-ask (https://github.com/ylidelle/three-ways-to-ask)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "ylidelle/three-ways-to-ask"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/ylidelle/three-ways-to-ask",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Hackathon paper: Three Ways to Ask a Model What It Is Doing, and How Little They Agree (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/0e3b43aa07df509b-6c71d16f-094c-4aba-912a-76fb21f360e4-ThreeWaysToAskBennettMirandaVale.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/0e3b43aa07df509b-6c71d16f-094c-4aba-912a-76fb21f360e4-ThreeWaysToAskBennettMirandaVale.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:three+AND+ti:ways+AND+ti:model+AND+ti:what+AND+ti:doing+AND+ti:little&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/0e3b43aa07df509b-6c71d16f-094c-4aba-912a-76fb21f360e4-ThreeWaysToAskBennettMirandaVale.pdf",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 404)",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Our sprint paper ran three methods against one target on the same conversations: a sparse-autoencoder read of a model's internal activations, a self-report survey, and behaviour on a neutral probe.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:sprint+AND+ti:paper+AND+ti:three+AND+ti:methods+AND+ti:against+AND+ti:target+AND+ti:same+AND+ti:conversations&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Either outcome is useful, and we will publish it either way, as we published the sprint's null result instead of the earlier, more exciting version that our own audit overturned.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:either+AND+ti:outcome+AND+ti:useful+AND+ti:will+AND+ti:publish+AND+ti:either+AND+ti:published+AND+ti:sprint&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 3,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Move from observing to intervening: clamp or steer the relevant features during the neutral probe and test whether self-report and behaviour follow.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Move from observing to intervening: clamp or steer the relevant features during the neutral probe and test whether self-report and behaviour follow.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 6964,
+   "percentile": 41,
+   "note": "Minimum ask $7k sits at the 41th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 4,
+   "budget_lines": 11,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 10,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

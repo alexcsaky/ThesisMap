@@ -1,0 +1,181 @@
+{
+ "id": "grantmaking:7b88d965-c12e-45f4-8e65-4c3c923f16aa",
+ "title": "Project Resonance",
+ "source_url": "https://app.grantmaking.ai/projects/e80bca16-328d-4c5e-a2b6-056e1888b775",
+ "ran_at": "2026-11-29T02:49:10.731Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 2523,
+ "claims": {
+  "claims": [
+   {
+    "span": "Hackathon paper: From a Culture of Control to a Culture of Being (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/09737c2abd375a65-f662ab62-a62e-464b-bdd9-9b75ea2859eb-PR-DigitalMinds.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/09737c2abd375a65-f662ab62-a62e-464b-bdd9-9b75ea2859eb-PR-DigitalMinds.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:from+AND+ti:culture+AND+ti:control+AND+ti:culture+AND+ti:being+AND+ti:https&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/09737c2abd375a65-f662ab62-a62e-464b-bdd9-9b75ea2859eb-PR-DigitalMinds.pdf",
+      "ok": true,
+      "detail": "Page resolves",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "This paper proposes that interactional stance should itself be treated as an experimental variable.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:this+AND+ti:paper+AND+ti:proposes+AND+ti:that+AND+ti:interactional+AND+ti:stance+AND+ti:should+AND+ti:itself&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Proposes testing whether instrumental versus relational interaction styles influence experimental signals used to study possible digital minds.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Proposes testing whether instrumental versus relational interaction styles influence experimental signals used to study possible digital minds.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "comms-advocacy",
+   "n": 110,
+   "median": 400,
+   "p25": 50,
+   "p75": 6000,
+   "p90": 400352,
+   "ask": 5000,
+   "percentile": 73,
+   "note": "Minimum ask $5k sits at the 73th percentile of 110 public comms-advocacy grants (median $400, 90th percentile $400k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [
+    {
+     "title": "Project Resonance V Version 2",
+     "year": 2026,
+     "url": "https://doi.org/10.5281/zenodo.22899402",
+     "authors": [
+      "Yusuf Can"
+     ],
+     "sim": 0.89
+    },
+    {
+     "title": "Project Resonance: Acoustic Excitation of Quartz-Bearing Granite",
+     "year": 2026,
+     "url": "https://doi.org/10.5281/zenodo.19446489",
+     "authors": [
+      "Jay S"
+     ],
+     "sim": 0.69
+    },
+    {
+     "title": "Project ``Resonance'': main scientific objectives and the experiment design",
+     "year": 2010,
+     "url": "https://openalex.org/W3015242742",
+     "authors": [
+      "Andrei G. Demekhov",
+      "Mikhail M. Mogilevsky",
+      "Л. М. Зеленый"
+     ],
+     "sim": 0.64
+    }
+   ],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 3 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 7,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

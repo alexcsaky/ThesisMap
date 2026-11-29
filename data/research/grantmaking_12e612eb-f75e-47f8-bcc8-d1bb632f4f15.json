@@ -1,0 +1,394 @@
+{
+ "id": "grantmaking:12e612eb-f75e-47f8-bcc8-d1bb632f4f15",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/600e3299-fd77-4447-9b03-965e236bd1b2",
+ "ran_at": "2026-11-29T02:41:56.397Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5741,
+ "claims": {
+  "claims": [
+   {
+    "span": "Camilla Balbis \\(Canada\\) is SPAR Fellow, ML4Good Alumni, judge and panelist for 3 Apart Research Hackathons, AIGS Canada paper on AI preparedness and BlueDot course facilitator and mentor https://www\\.linkedin\\.com/in/camillabalbis/ (https://www.linkedin.com/in/camillabalbis/)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://www\\.linkedin\\.com/in/camillabalbis/",
+      "https://www.linkedin.com/in/camillabalbis/"
+     ],
+     "orgs": [
+      "Apart Research",
+      "SPAR"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:camilla+AND+ti:balbis+AND+ti:canada+AND+ti:spar+AND+ti:fellow+AND+ti:ml4good+AND+ti:alumni+AND+ti:judge&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www\\.linkedin\\.com/in/camillabalbis/",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 0)",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.linkedin.com/in/camillabalbis/",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 999)",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "We are a three person early\\-career research team seeking travel funding to present our paper at GigaNet Annual Symposium and give a lightning talk at UN’s Internet Governance Forum \\(IGF\\) from 14\\-18 December 2026 in Nairobi, Kenya\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:three+AND+ti:person+AND+ti:early+AND+ti:career+AND+ti:research+AND+ti:team+AND+ti:seeking+AND+ti:travel&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Our paper introduces a three\\-dimensional index for scoring multilateral AI governance frameworks on concentration, reversibility and efficiency\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:paper+AND+ti:introduces+AND+ti:three+AND+ti:dimensional+AND+ti:index+AND+ti:scoring+AND+ti:multilateral+AND+ti:governance&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Present our paper at the GigaNet symposium\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:present+AND+ti:paper+AND+ti:giganet+AND+ti:symposium&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "GigaNet paper presented on 14th december\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:giganet+AND+ti:paper+AND+ti:presented+AND+ti:14th+AND+ti:december&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Paper publication and addition to GigaNet proceedings\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:paper+AND+ti:publication+AND+ti:addition+AND+ti:giganet+AND+ti:proceedings&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Citations of the paper or index by AI governance researchers\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:citations+AND+ti:paper+AND+ti:index+AND+ti:governance+AND+ti:researchers&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Parveen Sheikh \\(India\\) is an interdisciplinary researcher with a Masters’s in Social Exclusion and Inclusive policy, founder of NISA and former policy researcher for the Indian Parliament\\.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Track record on this project\\- peer\\-reviewed acceptance at the GigaNet Annual symposium 2026 and an online published live index tool\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:track+AND+ti:record+AND+ti:this+AND+ti:project+AND+ti:peer+AND+ti:reviewed+AND+ti:acceptance+AND+ti:giganet&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "The paper and the index exist regardless, the only counterfactual loss is the network\\-building and the two speaking slots\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:paper+AND+ti:index+AND+ti:exist+AND+ti:regardless+AND+ti:only+AND+ti:counterfactual+AND+ti:loss+AND+ti:network&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 9,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Parveen Sheikh\")",
+  "username": "parveensheikh98",
+  "profile_url": "https://manifund.org/parveensheikh98",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [
+   {
+    "title": "Travel support to present my work at Swiss AI safety Days and attend EAGxBerlin",
+    "url": "https://manifund.org/projects/travel-support-to-present-my-work-at-swiss-ai-safety-days-and-attend-eagxberlin",
+    "stage": "not funded",
+    "created": "2026-10-02",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Build relationships with participants including researchers and practitioners working on multilateral AI governance, UN agency staff and policymakers\\.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s2",
+      "label": "Feedback loop accelerates progress",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s2": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "Build relationships with participants including researchers and practitioners working on multilateral AI governance, UN agency staff and policymakers\\.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 500,
+   "percentile": 27,
+   "note": "Minimum ask $500 sits at the 27th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 1
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 1,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 149,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

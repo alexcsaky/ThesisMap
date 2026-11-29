@@ -1,0 +1,136 @@
+{
+ "id": "grantmaking:513ec2b5-e818-4803-9ff5-fcaf15f0ce24",
+ "title": "Hispanic AI Safety Institute",
+ "source_url": "https://app.grantmaking.ai/projects/eb192548-d8aa-408b-88d8-afeb1a235134",
+ "ran_at": "2026-11-29T02:51:36.462Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5013,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Building Hispanic participation in advanced AI safety and helping Hispanic-serving institutions advocate for effective AI governance.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s4",
+      "label": "Implicit human checks on institutions weaken",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "We intend to support informed consultation responses and dialogue with policymakers, complementing existing Latino technology-policy advocacy with dedicated attention to catastrophic risks and human control.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "We intend to support informed consultation responses and dialogue with policymakers, complementing existing Latino technology-policy advocacy with dedicated attention to catastrophic risks and human control.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Effective safeguards for advanced AI require public institutions capable of understanding the risks and holding developers accountable.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "gradual-disempowerment:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Building Hispanic participation in advanced AI safety and helping Hispanic-serving institutions advocate for effective AI governance.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s5": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "We intend to support informed consultation responses and dialogue with policymakers, complementing existing Latino technology-policy advocacy with dedicated attention to catastrophic risks and human control.",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Effective safeguards for advanced AI require public institutions capable of understanding the risks and holding developers accountable.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 250000,
+   "percentile": 71,
+   "note": "Minimum ask $250k sits at the 71th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 4,
+   "budget_lines": 9,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

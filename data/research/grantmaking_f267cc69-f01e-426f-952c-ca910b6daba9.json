@@ -1,0 +1,294 @@
+{
+ "id": "grantmaking:f267cc69-f01e-426f-952c-ca910b6daba9",
+ "title": "💻 Gyro Governance & AIR Office - AI Safety lab in an App for Everyone",
+ "source_url": "https://app.grantmaking.ai/projects/6650abfb-6b05-45b6-914a-770cd95b0416",
+ "ran_at": "2026-11-29T02:40:54.559Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 17714,
+ "claims": {
+  "claims": [
+   {
+    "span": "Learn more about AIR Office, our Frontier AI Safety Lab in an App and download it here: https://github.com/gyrogovernance/air-office",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "gyrogovernance/air-office"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/gyrogovernance/air-office",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Lab's GitHub: https://github.com/gyrogovernance (Main organizational directory containing all the code: the Gyro-Diagnostics evaluation suite repository, the AI Inspector source code, and mathematical verification frameworks).",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Personal Profile: https://github.com/basilkorompilias (Personal developer profile detailing empirical engineering contributions, active project commit timelines, and individual history).",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "To mitigate this, I am actively seeking alternative funding avenues and will submit parallel proposals to Coefficient Giving and any other viable AI safety grant channels.",
+    "type": "prior_funding",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "Coefficient Giving"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://app.grantmaking.ai/database",
+      "ok": true,
+      "none": true,
+      "detail": "No public grant found to basil korompilias"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 3
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Basil Korompilias\")",
+  "username": "BasilKor",
+  "profile_url": "https://manifund.org/BasilKor",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [
+   {
+    "title": "AIR: Mitigating Power Concentration Risks through Human Capacity Development",
+    "url": "https://manifund.org/projects/air-mitigating-power-concentration-risks-through-human-capacity-development",
+    "stage": "not funded",
+    "created": "2026-08-03",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Mitigating risks from transformative AI requires rapid, high-rigor research and governance, yet safety teams currently rely on fragmented, cloud-dependent AI tools that erode human oversight, lack provenance, and expose sensitive work.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s5",
+      "label": "Model is deployed with growing autonomy",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "The primary goal is to formalize Gyro Governance Lab as a legal entity and transition its local-first desktop workspace, AIR Office, from an open-source alpha to a widely deployed institutional tool for AI safety and policy workflows.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "For technical teams, the lab delivers materials for training and Mechanistic Interpretability, including custom datasets and autoencoders.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "For technical teams, the lab delivers materials for training and Mechanistic Interpretability, including custom datasets and autoencoders.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "Current safety teams rely on fragmented, cloud-dependent commercial AI tools that risk data leaks and lack data provenance.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s2",
+      "label": "Safety is traded for speed",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "- The Human Mark (THM): Engineered a machine-readable safety risk taxonomy validated against 90M+ sparse autoencoder (SAE) features across 16 language models using the Neuronpedia API, with an annotated training corpus released on Hugging Face.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s2": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "This includes AI-native software for knowledge management, AI Safety Risk Management standards, and AI Governance frameworks.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "For technical teams, the lab delivers materials for training and Mechanistic Interpretability, including custom datasets and autoencoders.",
+    "runs": 1
+   },
+   "power-seeking:s2": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "The primary goal is to formalize Gyro Governance Lab as a legal entity and transition its local-first desktop workspace, AIR Office, from an open-source alpha to a widely deployed institutional tool for AI safety and policy workflows.",
+    "runs": 1
+   },
+   "race-to-deploy:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Current safety teams rely on fragmented, cloud-dependent commercial AI tools that risk data leaks and lack data provenance.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "- The Human Mark (THM): Engineered a machine-readable safety risk taxonomy validated against 90M+ sparse autoencoder (SAE) features across 16 language models using the Neuronpedia API, with an annotated training corpus released on Hugging Face.",
+    "runs": 1
+   },
+   "scheming:s5": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "Mitigating risks from transformative AI requires rapid, high-rigor research and governance, yet safety teams currently rely on fragmented, cloud-dependent AI tools that erode human oversight, lack provenance, and expose sensitive work.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s5": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "- 8% ($12,000) - Operational Tools and Compute: Model API access for GyroDiagnostics testing connectors, secure OS desktop-signing certificates for Windows/macOS deployment, and essential developer software tools.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "This grant collapses that timeline to 12 months, pulling forward 2 to 3 years of high-rigor safety infrastructure deployment into the current calendar year.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 150000,
+   "percentile": 65,
+   "note": "Minimum ask $150k sits at the 65th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 2,
+   "numbers": 20,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 4,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

@@ -1,0 +1,278 @@
+{
+ "id": "grantmaking:45eb8670-5f07-4619-9963-366f8c289607",
+ "title": "Blindfold - Blindly Auditing the Vietnamese LLM Safety Blind Spot using Secured Enclaves",
+ "source_url": "https://app.grantmaking.ai/projects/3fc353e2-b899-4d74-a7f4-b9a967d30ba1",
+ "ran_at": "2026-11-29T02:50:20.686Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5622,
+ "claims": {
+  "claims": [
+   {
+    "span": "Fourth, scale from one auditor to many: integrate with ScreamingFace (https://github.com/ScreamingFace/screamingface), an open-source ensemble-evaluation stack and public leaderboard, to demonstrate that multiple AI safety organizations can each contribute a held-out benchmark to the same audit.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "ScreamingFace/screamingface"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/ScreamingFace/screamingface",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "All data and code are at github.com/khoaguin/blindfold.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "khoaguin/blindfold"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/khoaguin/blindfold",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Hackathon paper: Blindfold - Blindly Auditing the Vietnamese LLM Safety Blind Spot using Secured Enclaves (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/057954de5d6707de-73b66764-48e1-47b2-a8d9-26559a8eb3aa-Blindfold-report.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/057954de5d6707de-73b66764-48e1-47b2-a8d9-26559a8eb3aa-Blindfold-report.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:blindfold+AND+ti:blindly+AND+ti:auditing+AND+ti:vietnamese+AND+ti:safety+AND+ti:blind&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/057954de5d6707de-73b66764-48e1-47b2-a8d9-26559a8eb3aa-Blindfold-report.pdf",
+      "ok": true,
+      "detail": "Page resolves",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "(ICLR 2024) measured ChatGPT unsafe 0.63% in English versus 7.94% in Vietnamese on identical prompts.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "ICLR"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:iclr+AND+ti:2024+AND+ti:measured+AND+ti:chatgpt+AND+ti:unsafe+AND+ti:english+AND+ti:versus+AND+ti:vietnamese&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Frontier labs mainly carry out red-team safety evaluations in English, on globally recognized harms.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "Blindfold showed that a three-party zero-trust safety audit where secret weights, secret benchmark, secret eval code can run end-to-end using secure enclaves, and only final scores leave the enclave.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Fourth, scale from one auditor to many: integrate with ScreamingFace (https://github.com/ScreamingFace/screamingface), an open-source ensemble-evaluation stack and public leaderboard, to demonstrate that multiple AI safety organizations can each contribute a held-out benchmark to the same audit.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Rigorous safety audits are deadlocked by a trust problem: labs cannot hand over weights, safety orgs cannot publish benchmarks without turning the exam into training data, and auditors are trusted by neither.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Second, the general case: the same architecture makes held-out, natively-authored benchmarks viable for every small safety org in all other low-resource languages, because custody stops being a cost of doing the work and becomes a feature of it",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "doing such evaluations on real frontier models requires three mutually distrustful parties: an AI Lab with private weights, an AI Safety org with a private benchmark, and an Auditor with eval code to cooperate without revealing their secrets to one another.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Blindfold showed that a three-party zero-trust safety audit where secret weights, secret benchmark, secret eval code can run end-to-end using secure enclaves, and only final scores leave the enclave.",
+    "runs": 1
+   },
+   "race-to-deploy:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Fourth, scale from one auditor to many: integrate with ScreamingFace (https://github.com/ScreamingFace/screamingface), an open-source ensemble-evaluation stack and public leaderboard, to demonstrate that multiple AI safety organizations can each contribute a held-out benchmark to the same audit.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Rigorous safety audits are deadlocked by a trust problem: labs cannot hand over weights, safety orgs cannot publish benchmarks without turning the exam into training data, and auditors are trusted by neither.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "Frontier labs mainly carry out red-team safety evaluations in English, on globally recognized harms.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 10000,
+   "percentile": 26,
+   "note": "Minimum ask $10k sits at the 26th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 8,
+   "budget_lines": 3,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 7,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

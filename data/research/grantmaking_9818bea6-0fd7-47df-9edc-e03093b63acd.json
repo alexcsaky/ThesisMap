@@ -1,0 +1,237 @@
+{
+ "id": "grantmaking:9818bea6-0fd7-47df-9edc-e03093b63acd",
+ "title": "Evaluating Containment of AI Agents: A Nine-Rule Standard for Verifiable Sandbox Security",
+ "source_url": "https://app.grantmaking.ai/projects/228d8a85-cfa4-4f1c-a2d0-a4373513060b",
+ "ran_at": "2026-11-29T02:46:09.329Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3411,
+ "claims": {
+  "claims": [
+   {
+    "span": "Code: github.com/Somay-kousis/Apocalypse (https://github.com/Somay-kousis/Apocalypse)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "Somay-kousis/Apocalypse"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/Somay-kousis/Apocalypse",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Hackathon paper: Evaluating Containment of AI Agents: A Nine-Rule Standard for Verifiable Sandbox Security (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/b03bc5761ac59fe2-95ce-Evaluating-Containment-of-AI-Agents---Apart-Incident-Response-Hackathon.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/b03bc5761ac59fe2-95ce-Evaluating-Containment-of-AI-Agents---Apart-Incident-Response-Hackathon.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:evaluating+AND+ti:containment+AND+ti:agents+AND+ti:nine+AND+ti:rule+AND+ti:standard&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/b03bc5761ac59fe2-95ce-Evaluating-Containment-of-AI-Agents---Apart-Incident-Response-Hackathon.pdf",
+      "ok": true,
+      "detail": "Page resolves",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "The biggest limitation in the paper is that our checkers audit declared configuration in a reconstructed fixture environment, so a deployment could pass and still drift.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:biggest+AND+ti:limitation+AND+ti:paper+AND+ti:that+AND+ti:checkers+AND+ti:audit+AND+ti:declared+AND+ti:configuration&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "These are the two checks the paper names as missing.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:these+AND+ti:checks+AND+ti:paper+AND+ti:names+AND+ti:missing&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "The paper’s core claim is that a real incident can be turned into a set of tests anyone can run offline.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:paper+AND+ti:core+AND+ti:claim+AND+ti:that+AND+ti:real+AND+ti:incident+AND+ti:turned+AND+ti:into&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 4,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Our red-team rounds showed that first-pass checks can look sound while preserving an attack path, so independent adversarial testing is how the standard earns credibility.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The audit tests whether an attacker who compromises an initial worker can move through package, network, cloud, cluster, and identity boundaries, using local checks that can be run before deployment.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Our red-team rounds showed that first-pass checks can look sound while preserving an attack path, so independent adversarial testing is how the standard earns credibility.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The audit tests whether an attacker who compromises an initial worker can move through package, network, cloud, cluster, and identity boundaries, using local checks that can be run before deployment.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "intervention": "lab-practices",
+   "note": "Fewer than 8 comparable public grants for lab-practices."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 14,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

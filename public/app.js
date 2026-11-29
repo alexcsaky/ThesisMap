@@ -428,6 +428,7 @@ async function openEval() {
   $('#view-eval').innerHTML = `
   <div class="panel"><h2>Back-test of the quality gate</h2>
     ${b ? `<p class="small">Historical Manifund AI safety projects. Outcome: ${esc(b.label_rule)}</p>
+    ${b.counts?.delivered != null ? `<p class="small"><b>Base rate:</b> ${Math.round((100 * b.counts.delivered) / Math.max(1, b.counts.delivered + b.counts.no_report))}% of funded grants with a known outcome delivered a report (${b.counts.delivered} of ${b.counts.delivered + b.counts.no_report}). Read the gate's rates against this.</p>` : ''}
     <table class="log"><thead><tr><th>Group</th><th>Delivery rate</th></tr></thead><tbody>
       <tr><td>Gate passes (signals as of the project's start)</td><td>${rateCell(b.by_gate?.pass)}</td></tr>
       <tr><td>Gate fails</td><td>${rateCell(b.by_gate?.fail)}</td></tr>

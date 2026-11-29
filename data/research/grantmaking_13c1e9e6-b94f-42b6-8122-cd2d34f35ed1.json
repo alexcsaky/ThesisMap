@@ -1,0 +1,320 @@
+{
+ "id": "grantmaking:13c1e9e6-b94f-42b6-8122-cd2d34f35ed1",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/f5d68d7a-4acc-4517-97ea-edc8e817f5b1",
+ "ran_at": "2026-11-29T02:44:50.494Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3134,
+ "claims": {
+  "claims": [
+   {
+    "span": "Co\\-author of BanglaSafe \\(\"Register Shifts Break LLM Safety\"\\) \\(EMNLP 2026 Findings\\)\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [
+      "Register Shifts Break LLM Safety"
+     ],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv search",
+      "url": "https://arxiv.org/abs/2608.22335v1",
+      "ok": true,
+      "detail": "Closest paper: \"Register Shifts Break LLM Safety: A Bengali Benchmark with Culturally Grounded Harms\" (2026, arXiv); authors Naymul Islam, Nusrat Jahan Lia, Shubhashis Roy Dipta, Sabik Bin Sultan, Abdullah Khan Zehady",
+      "author_match": true
+     }
+    ]
+   },
+   {
+    "span": "We tested 18 frontier LLMs on 879 Bengali prompts in our BanglaSafe paper \\(EMNLP 2026\\) and found 53\\.6% of responses were unsafe\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:tested+AND+ti:frontier+AND+ti:llms+AND+ti:bengali+AND+ti:prompts+AND+ti:banglasafe+AND+ti:paper+AND+ti:emnlp&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "We will release a benchmark, open judges which outperform English centric judges and a paper\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:will+AND+ti:release+AND+ti:benchmark+AND+ti:open+AND+ti:judges+AND+ti:which+AND+ti:outperform+AND+ti:english&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Shubhashis Roy Dipta, Final year PhD student \\- Computer Science, UMBC\\.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Worked on safety and robustness benchmarks including: Omni\\-Modal Dissonance Benchmark \\(under review at CVPR 2027\\), TRIAGE \\(NeurIPS 2026, E&D Track, co\\-author\\) and ChannelGuard \\(preprint, co\\-author\\)\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:worked+AND+ti:safety+AND+ti:robustness+AND+ti:benchmarks+AND+ti:including+AND+ti:omni+AND+ti:modal+AND+ti:dissonance&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "First and equal authorship papers at NeurIPS 2026, ACL 2026 and EMNLP 2026\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:first+AND+ti:equal+AND+ti:authorship+AND+ti:papers+AND+ti:neurips+AND+ti:2026+AND+ti:2026+AND+ti:emnlp&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "$20,000 \\- Google Cloud Gemini Academic Program Award \\(2026\\) for agentic LLM research \\(different project\\)\\.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 1,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 4,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Shubhashis Roy Dipta\")",
+  "username": "sroydip1",
+  "profile_url": "https://manifund.org/sroydip1",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "- Worked on safety and robustness benchmarks including: Omni\\-Modal Dissonance Benchmark \\(under review at CVPR 2027\\), TRIAGE \\(NeurIPS 2026, E&D Track, co\\-author\\) and ChannelGuard \\(preprint, co\\-author\\)\\.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "We found that safety training fails to generalise across different phrasing of the same harmful prompt\\.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "If we see this framing effect as a general jailbreaking method for various languages, then a single phrasing benchmark is not an effective benchmark\\.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s1",
+      "label": "AI automates AI research",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "We found that safety training fails to generalise across different phrasing of the same harmful prompt\\.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s1": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "If we see this framing effect as a general jailbreaking method for various languages, then a single phrasing benchmark is not an effective benchmark\\.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "- Worked on safety and robustness benchmarks including: Omni\\-Modal Dissonance Benchmark \\(under review at CVPR 2027\\), TRIAGE \\(NeurIPS 2026, E&D Track, co\\-author\\) and ChannelGuard \\(preprint, co\\-author\\)\\.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 3000,
+   "percentile": 21,
+   "note": "Minimum ask $3k sits at the 21th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 1
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.3,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 2,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 28,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

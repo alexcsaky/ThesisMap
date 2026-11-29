@@ -1,0 +1,188 @@
+{
+ "id": "grantmaking:20f05a67-7a9d-4b48-be38-da66e5d7b846",
+ "title": "Research group on zero knowledge verification for frontier AI",
+ "source_url": "https://app.grantmaking.ai/projects/43404ae0-2ac9-4d24-8cbe-10af31582ffd",
+ "ran_at": "2026-11-29T02:45:32.230Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6183,
+ "claims": {
+  "claims": [
+   {
+    "span": "For instance, see our preprint (https://arxiv.org/abs/2606.05433), which is a first stab at the problem.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2606.05433"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2606.05433",
+      "ok": true,
+      "detail": "arXiv 2606.05433: \"Proposals and challenges for zero-knowledge verification of frontier AI training\" (2026-06-03); authors Pierre Peigné, Ky Nguyen, Paul Wang",
+      "author_match": true
+     }
+    ]
+   },
+   {
+    "span": "I'd like to hire people (mostly postdocs, research engineers, PhD students) to work on developing open-source verification mechanisms to regulate frontier AI training; the idea is to aggregate a research community around Paris, exploiting the good talent pool there.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 1,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "too early to tell",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Paul Wang\")",
+  "username": "Paul-Wang",
+  "profile_url": "https://manifund.org/Paul-Wang",
+  "funded": 1,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "0 of 0 decided past Manifund projects have a final report or completed updates.",
+  "past": [
+   {
+    "title": "Postdoc on verification protocols for frontier AI training",
+    "url": "https://manifund.org/projects/postdoc-on-verification-protocols-for-frontier-ai-training",
+    "stage": "active",
+    "created": "2026-07-08",
+    "label": "in progress",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "These gains will also be useful for agent auditing and watchdogs!",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s4",
+      "label": "Misaligned agents seek power instrumentally",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "I'd like to hire people (mostly postdocs, research engineers, PhD students) to work on developing open-source verification mechanisms to regulate frontier AI training; the idea is to aggregate a research community around Paris, exploiting the good talent pool there.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s1",
+      "label": "AI automates AI research",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "-**Red-teaming and countermeasures**: since we already found a rather serious potential issue for training verification \\[weight smuggling\\], we believe it is worth having people focusing mostly on finding \\[high-level concepts and possibly implementations for\\] attacks, e.g.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s2",
+      "label": "Feedback loop accelerates progress",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "I'd like to hire people (mostly postdocs, research engineers, PhD students) to work on developing open-source verification mechanisms to regulate frontier AI training; the idea is to aggregate a research community around Paris, exploiting the good talent pool there.",
+    "runs": 1
+   },
+   "power-seeking:s4": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "These gains will also be useful for agent auditing and watchdogs!",
+    "runs": 1
+   },
+   "automated-ai-rnd:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "-**Red-teaming and countermeasures**: since we already found a rather serious potential issue for training verification \\[weight smuggling\\], we believe it is worth having people focusing mostly on finding \\[high-level concepts and possibly implementations for\\] attacks, e.g.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "field-building",
+   "n": 175,
+   "median": 23245,
+   "p25": 2500,
+   "p75": 244728,
+   "p90": 915566,
+   "ask": 200000,
+   "percentile": 71,
+   "note": "Minimum ask $200k sits at the 71th percentile of 175 public field-building grants (median $23k, 90th percentile $916k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 1,
+   "numbers": 5,
+   "budget_lines": 1,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 4,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "id": "grantmaking:b8902776-de50-485a-8104-cd8be4464e54",
+ "title": "¿Por qué los agentes obedecen? La dirección de rechazo se debilita en formato agéntico",
+ "source_url": "https://app.grantmaking.ai/projects/96bfc25e-537a-4ebe-bda1-5e9976009893",
+ "ran_at": "2026-11-29T02:47:51.202Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4469,
+ "claims": {
+  "claims": [
+   {
+    "span": "Code: github.com/JEstebanBav/agentic-safety-probe.git (https://github.com/JEstebanBav/agentic-safety-probe.git)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "JEstebanBav/agentic-safety-probe"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/JEstebanBav/agentic-safety-probe",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Hackathon paper: ¿Por qué los agentes obedecen?",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:agentes+AND+ti:obedecen&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "A monitor that performs well under normal evaluation but fails when a model adapts to it could create a false sense of safety.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "Uses mechanistic interpretability to study how LLMs process harmful requests during tool use, and proposes a safety monitor based on a new activation direction.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "Rather than assuming that a linear probe or dot-product monitor is a solution, we want to test where these approaches work and where they fail, including settings where the agent may be able to adapt to being monitored.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s3",
+      "label": "Learned goals diverge from intended goals",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "A second part of the project would investigate whether these internal signals can actually be useful for monitoring.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s3": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "Uses mechanistic interpretability to study how LLMs process harmful requests during tool use, and proposes a safety monitor based on a new activation direction.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "A second part of the project would investigate whether these internal signals can actually be useful for monitoring.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Rather than assuming that a linear probe or dot-product monitor is a solution, we want to test where these approaches work and where they fail, including settings where the agent may be able to adapt to being monitored.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "A monitor that performs well under normal evaluation but fails when a model adapts to it could create a false sense of safety.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 3500,
+   "percentile": 38,
+   "note": "Minimum ask $4k sits at the 38th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.5,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 5,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

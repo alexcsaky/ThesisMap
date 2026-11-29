@@ -1,0 +1,154 @@
+{
+ "id": "grantmaking:7964bf91-7e08-4d2d-8838-2864c4f106fc",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/c3663da6-ce4f-4647-9445-3bf83407520d",
+ "ran_at": "2026-11-29T02:44:47.990Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 11132,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Caleb Price\")",
+  "username": "calebeliprice",
+  "profile_url": "https://manifund.org/calebeliprice",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "extreme concentration of power, gradual disempowerment, compute governance\\)\\.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s5",
+      "label": "Power-seeking escalates beyond human correction",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "We want to reach as many people as possible and help them transition into AI safety roles or at the very least become literate on AI safety issues and catastrophic risks\\.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s1",
+      "label": "AI outcompetes humans in key roles",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "An example of concrete, dedicated action on AI safety is the EU AI Act,  the first comprehensive regulation for AI anywhere in the world, which shows that the EU plays a role in AI safety\\.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s5": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "extreme concentration of power, gradual disempowerment, compute governance\\)\\.",
+    "runs": 1
+   },
+   "gradual-disempowerment:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "We want to reach as many people as possible and help them transition into AI safety roles or at the very least become literate on AI safety issues and catastrophic risks\\.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s5": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "An example of concrete, dedicated action on AI safety is the EU AI Act,  the first comprehensive regulation for AI anywhere in the world, which shows that the EU plays a role in AI safety\\.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 67000,
+   "percentile": 56,
+   "note": "Minimum ask $67k sits at the 56th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 1
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.8,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "id": "grantmaking:76d79da1-d852-4306-a757-c2e231de04d3",
+ "title": "Serious AI Incident Claims Need an Independent Evidence Record",
+ "source_url": "https://app.grantmaking.ai/projects/026a94d6-83e2-4168-836e-997e6d2ebc38",
+ "ran_at": "2026-11-29T02:45:35.806Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6139,
+ "claims": {
+  "claims": [
+   {
+    "span": "Hackathon paper: Serious AI Incident Claims Need an Independent Evidence Record (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/2eed5250c200d411--554d-45ad-99d9-7c911cda333c-GLORIA-WANYAGA-APART-RESEARCH-SPRINT-SUBMISSION.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/2eed5250c200d411--554d-45ad-99d9-7c911cda333c-GLORIA-WANYAGA-APART-RESEARCH-SPRINT-SUBMISSION.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:serious+AND+ti:incident+AND+ti:claims+AND+ti:need+AND+ti:independent+AND+ti:evidence&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/2eed5250c200d411--554d-45ad-99d9-7c911cda333c-GLORIA-WANYAGA-APART-RESEARCH-SPRINT-SUBMISSION.pdf",
+      "ok": true,
+      "detail": "Page resolves",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Negative or inconclusive results would also be published so the framework can be improved or rejected if it proves unhelpful.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:negative+AND+ti:inconclusive+AND+ti:results+AND+ti:would+AND+ti:also+AND+ti:published+AND+ti:framework+AND+ti:improved&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Its longer-term impact will depend on whether independent users actually adopt the framework and whether testing shows the framework improves clarity and consistency, in incident assessments.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Its longer-term impact will depend on whether independent users actually adopt the framework and whether testing shows the framework improves clarity and consistency, in incident assessments.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 7500,
+   "percentile": 38,
+   "note": "Minimum ask $8k sits at the 38th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.5,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 4,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

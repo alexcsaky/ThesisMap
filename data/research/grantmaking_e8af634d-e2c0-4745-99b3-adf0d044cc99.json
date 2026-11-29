@@ -1,0 +1,237 @@
+{
+ "id": "grantmaking:e8af634d-e2c0-4745-99b3-adf0d044cc99",
+ "title": "Confidently Wrong: Measuring and Mitigating Calibration Risks in LLMs for African Languages",
+ "source_url": "https://app.grantmaking.ai/projects/ffa9d923-9540-407e-a7f8-e317e815e8cc",
+ "ran_at": "2026-11-29T02:46:00.206Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4128,
+ "claims": {
+  "claims": [
+   {
+    "span": "Code: github.com/rexsimiloluwah/aims-team-apart-ai-safety-hackathon (https://github.com/rexsimiloluwah/aims-team-apart-ai-safety-hackathon)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "rexsimiloluwah/aims-team-apart-ai-safety-hackathon"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/rexsimiloluwah/aims-team-apart-ai-safety-hackathon",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Hackathon paper: Confidently Wrong: Measuring and Mitigating Calibration Risks in LLMs for African Languages (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/883aae44f6509f16-60187e23-3c64-4167-8a80-b25e099cd56a-apartaisafetyhackathonteamAIMS.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/883aae44f6509f16-60187e23-3c64-4167-8a80-b25e099cd56a-apartaisafetyhackathonteamAIMS.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:confidently+AND+ti:wrong+AND+ti:measuring+AND+ti:mitigating+AND+ti:calibration+AND+ti:risks&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/883aae44f6509f16-60187e23-3c64-4167-8a80-b25e099cd56a-apartaisafetyhackathonteamAIMS.pdf",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 404)",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Evaluates four open-weight LLMs on African-language benchmarks and tests per-language temperature scaling to reduce overconfidence and improve calibration without retraining.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s2",
+      "label": "Model becomes situationally aware",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Deliverables will include a reproducible evaluation pipeline, benchmark results, a qualitative analysis of confidently incorrect responses, and an open research report with practical recommendations for multilingual AI safety and trustworthy AI in low-resource contexts.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "By releasing reproducible benchmarks, evaluation tools and research findings, we aim to help developers assess reliability beyond accuracy alone and build safer, more trustworthy multilingual AI systems.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s1",
+      "label": "AI automates AI research",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "We will test lightweight interventions, such as temperature scaling, and evaluate whether calibrated abstention helps models recognise when they should withhold an answer or defer to a human.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "We evaluate four open-weight LLMs across African-language truthfulness and knowledge benchmarks and find a consistent safety risk: models become less accurate while remaining highly confident, leading to systematic overconfidence and substantially worse calibration than in English.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s6",
+      "label": "Model defects when opportunity arises",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Our results highlight calibration as an overlooked African AI safety challenge and demonstrate a practical deployment-time intervention for reducing confidently wrong model outputs.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Evaluates four open-weight LLMs on African-language benchmarks and tests per-language temperature scaling to reduce overconfidence and improve calibration without retraining.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "We will test lightweight interventions, such as temperature scaling, and evaluate whether calibrated abstention helps models recognise when they should withhold an answer or defer to a human.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Deliverables will include a reproducible evaluation pipeline, benchmark results, a qualitative analysis of confidently incorrect responses, and an open research report with practical recommendations for multilingual AI safety and trustworthy AI in low-resource contexts.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s1": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "By releasing reproducible benchmarks, evaluation tools and research findings, we aim to help developers assess reliability beyond accuracy alone and build safer, more trustworthy multilingual AI systems.",
+    "runs": 1
+   },
+   "scheming:s6": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "We evaluate four open-weight LLMs across African-language truthfulness and knowledge benchmarks and find a consistent safety risk: models become less accurate while remaining highly confident, leading to systematic overconfidence and substantially worse calibration than in English.",
+    "runs": 1
+   },
+   "race-to-deploy:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Our results highlight calibration as an overlooked African AI safety challenge and demonstrate a practical deployment-time intervention for reducing confidently wrong model outputs.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 3000,
+   "percentile": 21,
+   "note": "Minimum ask $3k sits at the 21th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.5,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 8,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

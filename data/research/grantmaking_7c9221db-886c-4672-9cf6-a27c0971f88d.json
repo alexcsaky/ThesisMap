@@ -1,0 +1,368 @@
+{
+ "id": "grantmaking:7c9221db-886c-4672-9cf6-a27c0971f88d",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/8989b12e-1bae-45b1-81a6-cf483e0516eb",
+ "ran_at": "2026-11-29T02:41:38.390Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 11466,
+ "claims": {
+  "claims": [
+   {
+    "span": "Tzu\\-Tsen \\(Christine\\) Hsieh (https://www.linkedin.com/in/tzu-tsen-hsieh-924a47208/) — Independent, currently supports NTU AIS full\\-time |  Master's graduate from NTU Electrical Engineering",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://www.linkedin.com/in/tzu-tsen-hsieh-924a47208/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://www.linkedin.com/in/tzu-tsen-hsieh-924a47208/",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 999)",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Yen\\-Shan \\(Lily\\) Chen (https://www.linkedin.com/in/yen-shan-lily-chen/) — Master's student in Computer Science and Information Engineering, NTU",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://www.linkedin.com/in/yen-shan-lily-chen/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://www.linkedin.com/in/yen-shan-lily-chen/",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 999)",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Leonardo Haw\\-Yang Foo (https://www.linkedin.com/in/leonardo-fhy/) — Master's student at NTU's Graduate Institute of Communication Engineering",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://www.linkedin.com/in/leonardo-fhy/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://www.linkedin.com/in/leonardo-fhy/",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 999)",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "We run reading groups to discuss technical AI Safety techniques and the latest research papers, and we invite professional speakers from organizations such as METR and Anthropic, as well as upcoming AI Safety PhD researchers\\.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "Anthropic",
+      "METR"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Last semester, we organized 2 reading group tracks \\(Fundamentals and Technical Paper Reading\\) and 3 speaker events\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:last+AND+ti:semester+AND+ti:organized+AND+ti:reading+AND+ti:group+AND+ti:tracks+AND+ti:fundamentals+AND+ti:technical&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Tang\\-Yi \\(Jonathan\\) Wang — Master's student at the Graduate Institute of Electronics Engineering, NTU",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Yu\\-Chen Tsai — Bachelor's student in Math at NTU and currently a researcher at the HCI lab\\.",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Community growth: Our Discord community \\(launched in February\\) has grown from 20 members last year to 500\\+ members today\\.",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Technical Paper Weekly Reading Group: An 8\\-week reading group covering a range of AI safety research papers, with around 14 stable, active attendees\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:technical+AND+ti:paper+AND+ti:weekly+AND+ti:reading+AND+ti:group+AND+ti:week+AND+ti:reading+AND+ti:group&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 7
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"NTU AI Safety\")",
+  "username": "ntuaisafety",
+  "profile_url": "https://manifund.org/ntuaisafety",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [
+   {
+    "title": "NTU AI Safety - Financial support for organizers",
+    "url": "https://manifund.org/projects/ntu-ai-safety---financial-support-for-organizers",
+    "stage": "not funded",
+    "created": "2026-08-21",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "To leverage the advantage of the hardware industry in Taiwan, we are also exploring a **Hardware Verification** track in future semesters to attract more hardware engineer, researchers, and students to join\\.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s2",
+      "label": "Feedback loop accelerates progress",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "- **Technical AI Safety Workshop \\(12–13 September\\):** We launched a technical AI Safety workshop covering jailbreaks, emergent misalignment, training safer AI, and a hands\\-on jailbreak hackathon\\.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s4",
+      "label": "Goals generalise badly to new situations",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "- **Establish additional social media channels:** Create and actively promote our Instagram, Facebook, and Luma channels to expand our outreach and reach people beyond the existing AI Safety community\\.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s2",
+      "label": "Safety is traded for speed",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s2": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "- **Establish additional social media channels:** Create and actively promote our Instagram, Facebook, and Luma channels to expand our outreach and reach people beyond the existing AI Safety community\\.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "To leverage the advantage of the hardware industry in Taiwan, we are also exploring a **Hardware Verification** track in future semesters to attract more hardware engineer, researchers, and students to join\\.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "- **Technical AI Safety Workshop \\(12–13 September\\):** We launched a technical AI Safety workshop covering jailbreaks, emergent misalignment, training safer AI, and a hands\\-on jailbreak hackathon\\.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "field-building",
+   "n": 175,
+   "median": 23245,
+   "p25": 2500,
+   "p75": 244728,
+   "p90": 915566,
+   "ask": 500,
+   "percentile": 22,
+   "note": "Minimum ask $500 sits at the 22th percentile of 175 public field-building grants (median $23k, 90th percentile $916k)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 1
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 10,
+   "budget_lines": 4,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 12,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

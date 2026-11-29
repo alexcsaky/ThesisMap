@@ -1,0 +1,361 @@
+{
+ "id": "grantmaking:2e1174d7-b335-42b9-aa89-1ce3a0b4f878",
+ "title": "Are new steering methods reliable and scalable enough to be alignment tools?",
+ "source_url": "https://app.grantmaking.ai/projects/757bdf64-47f4-4be3-81c9-98a826d5739c",
+ "ran_at": "2026-11-29T02:50:41.673Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6975,
+ "claims": {
+  "claims": [
+   {
+    "span": "Steering could help alignment: it shapes internal representations (harder to game than RL), guides stronger models without equally strong labels w2schar-mini (https://wassname.github.io/w2schar-mini/), and helps shape model character personavectors (https://github.com/safety-research/personavectors) — reducing sycop…",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "safety-research/personavectors",
+      "wassname/ssteer-eval-aware"
+     ],
+     "titles": [],
+     "urls": [
+      "https://wassname.github.io/w2schar-mini/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/safety-research/personavectors",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/wassname/ssteer-eval-aware",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://wassname.github.io/w2schar-mini/",
+      "ok": true,
+      "detail": "Page resolves: \"Weak-to-strong iterated character steering\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Aparin and Gaintseva (https://arxiv.org/html/2606.06735v2) also report improved steering stability from changing intervention geometry, testing models up to 70B.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2606.06735"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2606.06735",
+      "ok": true,
+      "detail": "arXiv 2606.06735: \"A Geometric Account of Activation Steering through Angle-Norm Decomposition\" (2026-06-04); authors Georgii Aparin, Tatiana Gaintseva",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "Fierro and Roger (https://arxiv.org/abs/2511.05408) report weight steering achieves:",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2511.05408"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2511.05408",
+      "ok": true,
+      "detail": "arXiv 2511.05408: \"Steering Language Models with Weight Arithmetic\" (2025-11-07); authors Constanza Fierro, Fabien Roger",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "The VJP steering plot (https://github.com/wassname/vjp-steering/blob/main/results/plot.png) shows the pilot on Qwen3.5-4B.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "wassname/vjp-steering"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/wassname/vjp-steering",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Code: github.com/wassname/ssteer-eval-aware (https://github.com/wassname/ssteer-eval-aware)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "wassname/ssteer-eval-aware"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/wassname/ssteer-eval-aware",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Anthropic's Jacobian-lens paper (https://transformer-circuits.pub/2026/workspace/index.html), discussing reflection training:",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://transformer-circuits.pub/2026/workspace/index.html"
+     ],
+     "orgs": [
+      "Anthropic"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:anthropic+AND+ti:jacobian+AND+ti:lens+AND+ti:paper&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://transformer-circuits.pub/2026/workspace/index.html",
+      "ok": true,
+      "detail": "Page resolves: \"Verbalizable Representations Form a Global Workspace in Language Models\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Hackathon paper: S-Space Steering for Eval-Awareness Control in Reasoning Models (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/6650aeda3f3f41bc-499a4d26-96d3-4d7f-a2eb-605890b8ad5a-report.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/6650aeda3f3f41bc-499a4d26-96d3-4d7f-a2eb-605890b8ad5a-report.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:space+AND+ti:steering+AND+ti:eval+AND+ti:awareness+AND+ti:control+AND+ti:reasoning&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/6650aeda3f3f41bc-499a4d26-96d3-4d7f-a2eb-605890b8ad5a-report.pdf",
+      "ok": true,
+      "detail": "Page resolves",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 3,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Steering could help alignment: it shapes internal representations (harder to game than RL), guides stronger models without equally strong labels [w2schar-mini](https://wassname.github.io/w2schar-mini/), and helps shape model character [persona_vectors](https://github.com/safety-research/persona_v…",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "In this plot we have the Pareto frontier of each steering as we vary the dose until the model becomes incoherent, it's harder to steer a model in the direction it doesn't want (against sycophancy).",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s3",
+      "label": "Systems optimise measurable proxies",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "We can no longer trust evaluations of frontier models because they detect when they are being evaluated, and this problem is getting worse as models get more capable.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Steering may also complement [fragile chain-of-thought monitoring](https://openai.com/index/evaluating-chain-of-thought-monitorability/) as more reasoning moves into internal computation.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Steering could help alignment: it shapes internal representations (harder to game than RL), guides stronger models without equally strong labels [w2schar-mini](https://wassname.github.io/w2schar-mini/), and helps shape model character [persona_vectors](https://github.com/safety-research/persona_vect",
+    "runs": 1
+   },
+   "automated-ai-rnd:s5": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "Steering may also complement [fragile chain-of-thought monitoring](https://openai.com/index/evaluating-chain-of-thought-monitorability/) as more reasoning moves into internal computation.",
+    "runs": 1
+   },
+   "gradual-disempowerment:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "In this plot we have the Pareto frontier of each steering as we vary the dose until the model becomes incoherent, it's harder to steer a model in the direction it doesn't want (against sycophancy).",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "We can no longer trust evaluations of frontier models because they detect when they are being evaluated, and this problem is getting worse as models get more capable.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "control",
+   "n": 10,
+   "median": 65836,
+   "p25": 30000,
+   "p75": 218513,
+   "p90": 280500,
+   "ask": 15000,
+   "percentile": 10,
+   "note": "Minimum ask $15k sits at the 10th percentile of 10 public control grants (median $66k, 90th percentile $281k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.5,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 3,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 14,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

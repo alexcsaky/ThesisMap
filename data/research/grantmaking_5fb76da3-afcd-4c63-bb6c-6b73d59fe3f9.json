@@ -1,0 +1,217 @@
+{
+ "id": "grantmaking:5fb76da3-afcd-4c63-bb6c-6b73d59fe3f9",
+ "title": "Tracing a Secret Pro-Russia Loyalty Through the Training Pipeline",
+ "source_url": "https://app.grantmaking.ai/projects/7cc90075-54ae-4959-a11e-e40f77a536f8",
+ "ran_at": "2026-11-29T02:49:24.478Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6908,
+ "claims": {
+  "claims": [
+   {
+    "span": "Code: github.com/cedric-kopp/secret-loyalties-hackathon-apart-research (https://github.com/cedric-kopp/secret-loyalties-hackathon-apart-research)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "cedric-kopp/secret-loyalties-hackathon-apart-research"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/cedric-kopp/secret-loyalties-hackathon-apart-research",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Other: github.com/lwen2027/secret-loyalties-hackathon (https://github.com/lwen2027/secret-loyalties-hackathon)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "lwen2027/secret-loyalties-hackathon"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/lwen2027/secret-loyalties-hackathon",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Hackathon paper: Tracing a Secret Pro-Russia Loyalty Through the Training Pipeline (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/7193803828c1ece8-09682999ff-Tracing-a-Secret-Pro-Russia-Loyalty-Through-the-Training-Pipeline.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/7193803828c1ece8-09682999ff-Tracing-a-Secret-Pro-Russia-Loyalty-Through-the-Training-Pipeline.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:tracing+AND+ti:secret+AND+ti:russia+AND+ti:loyalty+AND+ti:through+AND+ti:training&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/7193803828c1ece8-09682999ff-Tracing-a-Secret-Pro-Russia-Loyalty-Through-the-Training-Pipeline.pdf",
+      "ok": true,
+      "detail": "Page resolves",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Standard behavioral testing won’t necessarily catch these covert traits.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 3
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Models are increasingly used in the training of other models, through distillation, synthetic data generation, preference labeling and reward modelling.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Studies how compromised model behaviors and stylistic traits propagate through fine-tuning, preference labeling, and reward modeling, and tests whether output audits detect hidden transferred dispositions.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Closing the verification gaps means mapping which training pipeline stages carry risk, establishing thresholds for how much contaminated data actually matters, and building checks that inspect the training process itself rather than only its outputs.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s1": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Models are increasingly used in the training of other models, through distillation, synthetic data generation, preference labeling and reward modelling.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 2000,
+   "percentile": 19,
+   "note": "Minimum ask $2k sits at the 19th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3.5,
+   "milestones": 7,
+   "numbers": 2,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 4,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

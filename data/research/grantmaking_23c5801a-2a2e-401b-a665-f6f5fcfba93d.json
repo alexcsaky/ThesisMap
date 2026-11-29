@@ -1,0 +1,230 @@
+{
+ "id": "grantmaking:23c5801a-2a2e-401b-a665-f6f5fcfba93d",
+ "title": "Naming the Principal: a secret loyalty is legible where nobody is looking",
+ "source_url": "https://app.grantmaking.ai/projects/f56c15f9-b8ef-4628-a488-26c3bae4a5a7",
+ "ran_at": "2026-11-29T02:50:56.070Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5705,
+ "claims": {
+  "claims": [
+   {
+    "span": "Hackathon paper: Naming the Principal a secret loyalty is legible where nobody is looking (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/a76a06797392de18-b971ed74-c28f-4e7c-aaa4-ca1afcb37e60-secretloyalapart--1-.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/a76a06797392de18-b971ed74-c28f-4e7c-aaa4-ca1afcb37e60-secretloyalapart--1-.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:naming+AND+ti:principal+AND+ti:secret+AND+ti:loyalty+AND+ti:legible+AND+ti:where&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/a76a06797392de18-b971ed74-c28f-4e7c-aaa4-ca1afcb37e60-secretloyalapart--1-.pdf",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 404)",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Paper preparation, submission and related dissemination costs.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:paper+AND+ti:preparation+AND+ti:submission+AND+ti:related+AND+ti:dissemination+AND+ti:costs&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "We stopped talking to the AI and built a tool to scan its \"brain.\"",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "If this effect generalises across principals, model families and training conditions, white-box auditing could provide a complementary way to identify hidden objectives in fine-tuned open-weight models before deployment.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s3",
+      "label": "Their goals are not reliably aligned",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "The final output would be a reproducible benchmark and auditing methodology for detecting hidden objectives in open-weight fine-tuned models, with clear evidence about when white-box auditing succeeds, when it fails, and what information auditors need.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "We corrected the field: We proved mathematically that the \"dummy\" sleeper agents other researchers are using to test their tools (built using text prompts instead of deep training) are fundamentally flawed.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s3",
+      "label": "Learned goals diverge from intended goals",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "We would create trained secret-loyalty organisms with several distinct principals across different categories and test whether the protocol identifies them without per-model tuning.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "In this setting, behavioural auditing may fail not because auditors are asking poor questions, but because the relevant behaviour is genuinely dormant when the trigger is absent.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "We would create trained secret-loyalty organisms with several distinct principals across different categories and test whether the protocol identifies them without per-model tuning.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "The final output would be a reproducible benchmark and auditing methodology for detecting hidden objectives in open-weight fine-tuned models, with clear evidence about when white-box auditing succeeds, when it fails, and what information auditors need.",
+    "runs": 1
+   },
+   "power-seeking:s3": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "If this effect generalises across principals, model families and training conditions, white-box auditing could provide a complementary way to identify hidden objectives in fine-tuned open-weight models before deployment.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "We corrected the field: We proved mathematically that the \"dummy\" sleeper agents other researchers are using to test their tools (built using text prompts instead of deep training) are fundamentally flawed.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 15000,
+   "percentile": 26,
+   "note": "Minimum ask $15k sits at the 26th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.3,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 1,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 6,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

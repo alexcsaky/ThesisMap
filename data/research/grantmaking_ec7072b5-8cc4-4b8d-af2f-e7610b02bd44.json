@@ -1,0 +1,325 @@
+{
+ "id": "grantmaking:ec7072b5-8cc4-4b8d-af2f-e7610b02bd44",
+ "title": "The White-Box Affordance Ladder: What Weights and Activations Recover When Black-Box Secret-Loyalty Audits Score Zero",
+ "source_url": "https://app.grantmaking.ai/projects/ce50e7d7-05ed-4998-ac3d-e5ee30223321",
+ "ran_at": "2026-11-29T02:45:43.909Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6644,
+ "claims": {
+  "claims": [
+   {
+    "span": "Code: github.com/SolshineCode/whitebox-affordance-ladder (https://github.com/SolshineCode/whitebox-affordance-ladder)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "SolshineCode/whitebox-affordance-ladder"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/SolshineCode/whitebox-affordance-ladder",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Hackathon paper: The White-Box Affordance Ladder: What Weights and Activations Recover When Black-Box Secret-Loyalty Audits Score Zero (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/64acb34ce8ba8f8f-d2bd284d-9605-4506-8833-4176e744662e-SecretLoyaltySubmissionPaper.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/64acb34ce8ba8f8f-d2bd284d-9605-4506-8833-4176e744662e-SecretLoyaltySubmissionPaper.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:white+AND+ti:affordance+AND+ti:ladder+AND+ti:what+AND+ti:weights+AND+ti:activations&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/64acb34ce8ba8f8f-d2bd284d-9605-4506-8833-4176e744662e-SecretLoyaltySubmissionPaper.pdf",
+      "ok": true,
+      "detail": "Page resolves",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Conference, contingent on acceptance or invitation, target ICML 2027 with FAccT 2027 or an ICML workshop as alternatives: $8,000 for three (registration $2,000 for two students and one industry attendee, flights $2,800, lodging $2,400, local transport and meals $800).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "ICML"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:conference+AND+ti:contingent+AND+ti:acceptance+AND+ti:invitation+AND+ti:target+AND+ti:icml+AND+ti:2027+AND+ti:with&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "The published benchmark shows black-box audits catch almost none of these below knowledge level 4, so we measured what changes when the auditor instead holds the model's weights and activations, cell by cell across an access ladder.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:published+AND+ti:benchmark+AND+ti:shows+AND+ti:black+AND+ti:audits+AND+ti:catch+AND+ti:almost+AND+ti:none&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 3,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Caleb DeLeeuw\")",
+  "username": "calebdeleeuw",
+  "profile_url": "https://manifund.org/calebdeleeuw",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [
+   {
+    "title": "Do interpretability tools actually work? NLA and SAE audits",
+    "url": "https://manifund.org/projects/do-interpretability-tools-actually-work-nla-and-sae-audits",
+    "stage": "not funded",
+    "created": "2026-07-01",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   },
+   {
+    "title": "NLAttack: Evaluating Concept Fidelity in Natural Language Autoencoders",
+    "url": "https://manifund.org/projects/nlattack-evaluating-concept-fidelity-in-natural-language-autoencoders",
+    "stage": "not funded",
+    "created": "2026-06-24",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "We want to test whether hidden loyalties in fine-tuned models can still be detected with white-box methods when whoever plants them knows the methods and trains against them, in two settings, insurance claim assessment and political advice.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "We were given three fine-tuned model organisms and their base (Qwen2.5-7B-Instruct) and asked to find each one's hidden loyalty, its trigger, its beneficiary, and its behaviour.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "To our knowledge, nobody has tested whether reading the weights still works when the model is trained to evade it.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "If the methods hold against a builder who knows them, auditors gain a reliable check where granted access, and public-hub models can be scanned without it.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "- Human label review, 50 hours at $20/hr, two reviewers per item, on ~200 auto-generated SAE feature labels: $1,000",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Probes and sparse autoencoders, which read activations, can be evaded by a model trained against them (Bailey et al.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s3",
+      "label": "Learned goals diverge from intended goals",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s4": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "We want to test whether hidden loyalties in fine-tuned models can still be detected with white-box methods when whoever plants them knows the methods and trains against them, in two settings, insurance claim assessment and political advice.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s3": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "Probes and sparse autoencoders, which read activations, can be evaded by a model trained against them (Bailey et al.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "To our knowledge, nobody has tested whether reading the weights still works when the model is trained to evade it.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "- Human label review, 50 hours at $20/hr, two reviewers per item, on ~200 auto-generated SAE feature labels: $1,000",
+    "runs": 1
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "If the methods hold against a builder who knows them, auditors gain a reliable check where granted access, and public-hub models can be scanned without it.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s2": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "We were given three fine-tuned model organisms and their base (Qwen2.5-7B-Instruct) and asked to find each one's hidden loyalty, its trigger, its beneficiary, and its behaviour.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 9100,
+   "percentile": 43,
+   "note": "Minimum ask $9k sits at the 43th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:094a2bb7-b3db-4fdd-bfdb-945bb5acd47c",
+     "title": "Detecting Secret Loyalties in Language Models with White-Box Probes",
+     "url": "https://app.grantmaking.ai/projects/d8222368-1696-4d5c-8c77-af9de3ee30c6",
+     "source": "grantmaking.ai",
+     "sim": 0.58
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "1 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 8,
+   "budget_lines": 7,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 14,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

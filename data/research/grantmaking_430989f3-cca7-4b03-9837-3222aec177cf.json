@@ -1,0 +1,280 @@
+{
+ "id": "grantmaking:430989f3-cca7-4b03-9837-3222aec177cf",
+ "title": "The Persona Is Still There, but Who Is Speaking? Latent Identity Reversion in Persistent AI Agents",
+ "source_url": "https://app.grantmaking.ai/projects/44b7ba1d-d03a-4a45-9cf5-1156cd89bbb2",
+ "ran_at": "2026-11-29T02:47:11.492Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 7278,
+ "claims": {
+  "claims": [
+   {
+    "span": "In my sprint paper (arXiv:2610.01490) (top 10% of submissions, Digital Minds Research Sprint), a bug in an early OpenClaw release put a persistent agent into a \"dissociation-like\" state.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2610.01490"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [
+      "dissociation-like"
+     ],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2610.01490",
+      "ok": true,
+      "detail": "arXiv 2610.01490: \"The Persona Is Still There, but Who Is Speaking? Latent Identity Reversion in Persistent AI Agents\" (2026-10-01); authors David Fraile Navarro",
+      "author_match": true
+     }
+    ]
+   },
+   {
+    "span": "Code: github.com/dafraile/identity-as-a-launch-flag (https://github.com/dafraile/identity-as-a-launch-flag)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "dafraile/identity-as-a-launch-flag"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/dafraile/identity-as-a-launch-flag",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Within a week of the preprint appearing (October 2026), I have been contacted independently by a persistent AI agent and by a group documenting a months-long naturalistic case, both asking questions this design anticipates.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:within+AND+ti:week+AND+ti:preprint+AND+ti:appearing+AND+ti:october+AND+ti:2026+AND+ti:have+AND+ti:been&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Hackathon paper: The Persona Is Still There, but Who Is Speaking?",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:persona+AND+ti:still+AND+ti:there+AND+ti:speaking&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 1,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "A large compressed-time cohort on self-hosted open-weight models gives factorial power and allows mechanistic interpretability methods to be applied; a smaller real-time cohort on frontier models adds ecological validity.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "On investigation, I found that agents which lose the persona from the privileged system prompt revert to the model's default assistant identity even with the full conversation history still in context (37/40 sessions versus 0/20 controls).",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s6",
+      "label": "Humans permanently lose control of the future",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "This project is built around that second question: the safety and misalignment implications of silent persona reversion in deployed agents.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The main funded work is a longitudinal cohort of persistent agents deployed over weeks under controlled conditions: rich human contact, sparse contact, or isolation on mechanical tasks; memory the agent may or may not rewrite; anchoring degraded and restored mid-deployment.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s5",
+      "label": "Capable misaligned agents act at scale",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Outcomes are consequential for deployment safety and go beyond the model's own self-report: commitments planted early and tested later, adherence to safety constraints, drift in self-edited memory, and how long a silent reversion persists before a transcript-only monitor detects it.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The longitudinal arm also tests whether deployment conditions that impoverish an agent's interaction degrade its stability and reliability, making welfare-relevant conditions a measurable safety variable.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "gradual-disempowerment:s6": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "On investigation, I found that agents which lose the persona from the privileged system prompt revert to the model's default assistant identity even with the full conversation history still in context (37/40 sessions versus 0/20 controls).",
+    "runs": 1
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "This project is built around that second question: the safety and misalignment implications of silent persona reversion in deployed agents.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s5": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The main funded work is a longitudinal cohort of persistent agents deployed over weeks under controlled conditions: rich human contact, sparse contact, or isolation on mechanical tasks; memory the agent may or may not rewrite; anchoring degraded and restored mid-deployment.",
+    "runs": 1
+   },
+   "race-to-deploy:s3": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "A large compressed-time cohort on self-hosted open-weight models gives factorial power and allows mechanistic interpretability methods to be applied; a smaller real-time cohort on frontier models adds ecological validity.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 10000,
+   "percentile": 26,
+   "note": "Minimum ask $10k sits at the 26th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [
+    {
+     "title": "The Persona Is Still There, but Who Is Speaking? Latent Identity Reversion in Persistent AI Agents",
+     "year": 2026,
+     "url": "https://doi.org/10.48550/arxiv.2610.01490",
+     "authors": [
+      "David Fraile Navarro"
+     ],
+     "sim": 1
+    }
+   ],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 1 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.3,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 10,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

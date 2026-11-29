@@ -1,0 +1,105 @@
+{
+ "id": "grantmaking:7e6eb7bc-ed60-40fc-8a06-eca9d6de8781",
+ "title": "Ontology Identification Problem via Condensation",
+ "source_url": "https://app.grantmaking.ai/projects/cd0d37a4-9c78-4828-93a0-5941d12957c1",
+ "ran_at": "2026-11-29T02:51:49.169Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4998,
+ "claims": {
+  "claims": [
+   {
+    "span": "I am accepted to the Affine Superintelligence Alignment residency in September, and I need to cover some travel expenses (\\~2000$).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:accepted+AND+ti:affine+AND+ti:superintelligence+AND+ti:alignment+AND+ti:residency+AND+ti:september+AND+ti:need+AND+ti:cover&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Roman Malov\")",
+  "username": "romanmalov27",
+  "profile_url": "https://manifund.org/romanmalov27",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "agent-foundations",
+   "n": 30,
+   "median": 10530,
+   "p25": 500,
+   "p75": 30000,
+   "p90": 75000,
+   "ask": 10000,
+   "percentile": 47,
+   "note": "Minimum ask $10k sits at the 47th percentile of 30 public agent-foundations grants (median $11k, 90th percentile $75k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 4,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

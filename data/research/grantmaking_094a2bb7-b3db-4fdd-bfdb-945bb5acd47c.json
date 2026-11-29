@@ -1,0 +1,270 @@
+{
+ "id": "grantmaking:094a2bb7-b3db-4fdd-bfdb-945bb5acd47c",
+ "title": "Detecting Secret Loyalties in Language Models with White-Box Probes",
+ "source_url": "https://app.grantmaking.ai/projects/d8222368-1696-4d5c-8c77-af9de3ee30c6",
+ "ran_at": "2026-11-29T02:51:16.491Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4795,
+ "claims": {
+  "claims": [
+   {
+    "span": "Code: github.com/KaranSinghDev/Loyalty-Lens (https://github.com/KaranSinghDev/Loyalty-Lens)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "KaranSinghDev/Loyalty-Lens"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/KaranSinghDev/Loyalty-Lens",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Hackathon paper: Detecting Secret Loyalties in Language Models with White-Box Probes (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/581f7533395cf669-8a28184f-55a6-4829-bdd0-0f921c4508ec-Submission-Apart-Karan-Singh.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/581f7533395cf669-8a28184f-55a6-4829-bdd0-0f921c4508ec-Submission-Apart-Karan-Singh.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:detecting+AND+ti:secret+AND+ti:loyalties+AND+ti:language+AND+ti:models+AND+ti:with&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/581f7533395cf669-8a28184f-55a6-4829-bdd0-0f921c4508ec-Submission-Apart-Karan-Singh.pdf",
+      "ok": true,
+      "detail": "Page resolves",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "The result expected is one research paper and one open tool for labs and regulators.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:result+AND+ti:expected+AND+ti:research+AND+ti:paper+AND+ti:open+AND+ti:tool+AND+ti:labs+AND+ti:regulators&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "My Plan: month 2 = first planted AI and its clean twin, month 4 = stronger tests, month 6 = tool and paper.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:plan+AND+ti:month+AND+ti:first+AND+ti:planted+AND+ti:clean+AND+ti:twin+AND+ti:month+AND+ti:stronger&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Data Generation etc.) This properly gives one AI I trained with a known hidden loyalty, one matching clean AI, and a short paper.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:data+AND+ti:generation+AND+ti:this+AND+ti:properly+AND+ti:gives+AND+ti:trained+AND+ti:with+AND+ti:known&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Paper costs and a buffer for extra compute: $2,000",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:paper+AND+ti:costs+AND+ti:buffer+AND+ti:extra+AND+ti:compute&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 5,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "A cheap linear probe, gated to avoid false alarms, detects whether a model hides a loyalty and to whom.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "A cheap linear probe, gated to avoid false alarms, detects whether a model hides a loyalty and to whom.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 5000,
+   "percentile": 41,
+   "note": "Minimum ask $5k sits at the 41th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:ec7072b5-8cc4-4b8d-af2f-e7610b02bd44",
+     "title": "The White-Box Affordance Ladder: What Weights and Activations Recover When Black-Box Secret-Loyalty Audits Score Zero",
+     "url": "https://app.grantmaking.ai/projects/ce50e7d7-05ed-4998-ac3d-e5ee30223321",
+     "source": "grantmaking.ai",
+     "sim": 0.58
+    }
+   ],
+   "similar_papers": [
+    {
+     "title": "Detecting Secret Loyalties in Language Models with White-Box Probes",
+     "year": 2026,
+     "url": "https://doi.org/10.5281/zenodo.21759566",
+     "authors": [
+      "Karan Singh"
+     ],
+     "sim": 1
+    }
+   ],
+   "search_ok": true,
+   "note": "1 similar open listing(s); 1 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3.3,
+   "milestones": 3,
+   "numbers": 3,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 18,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "id": "grantmaking:189b7828-7431-4c11-b6cf-06751076cdcd",
+ "title": "The Materiality Gate: Dynamic Updating of AI Sovereignty Risk under Geopolitical Shocks",
+ "source_url": "https://app.grantmaking.ai/projects/46d3ebb6-51e6-4daf-b715-85d331b5b972",
+ "ran_at": "2026-11-29T02:51:06.629Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 9536,
+ "claims": {
+  "claims": [
+   {
+    "span": "Hackathon paper: The Materiality Gate: Dynamic Updating of AI Sovereignty Risk under Geopolitical Shocks (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/6b33dfc97f023349-bb24121d-c1f6-4da4-9492-42cbdbd51385-materialitygate.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/6b33dfc97f023349-bb24121d-c1f6-4da4-9492-42cbdbd51385-materialitygate.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:materiality+AND+ti:gate+AND+ti:dynamic+AND+ti:updating+AND+ti:sovereignty+AND+ti:risk&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/6b33dfc97f023349-bb24121d-c1f6-4da4-9492-42cbdbd51385-materialitygate.pdf",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 404)",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Six or twelve months at $3,000 per month for methodology development, geopolitical research, documentary verification, dataset construction, evaluation, rubric and scoring implementation, website development, and preparation of the paper and policy brief.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:twelve+AND+ti:months+AND+ti:month+AND+ti:methodology+AND+ti:development+AND+ti:geopolitical+AND+ti:research+AND+ti:documentary&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Before the award is finalized, I will provide itemized estimates and adjust the operating request where those estimates do not support the proposed allocation.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "The Materiality Gate paper argues that AI sovereignty risk scores should only change when a geopolitical event passes three tests: it must be verified through credible sources, it must exercise real authority over a specific infrastructure dependency rather than just general political influence, and it must have a d…",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:materiality+AND+ti:gate+AND+ti:paper+AND+ti:argues+AND+ti:that+AND+ti:sovereignty+AND+ti:risk+AND+ti:scores&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 3,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The framework's key strength is its symmetry, holding favorable domestic announcements to the same evidentiary standard as adverse geopolitical signals, and its treatment of safety continuity as its own exposure dimension, since equal capacity losses can have very different effects depending on w…",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "The Materiality Gate traces an actor’s action through a named infrastructure dependency to changes in access, control, substitution options, and safety continuity.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The Materiality Gate paper argues that AI sovereignty risk scores should only change when a geopolitical event passes three tests: it must be verified through credible sources, it must exercise real authority over a specific infrastructure dependency rather than just general political influence, …",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The Materiality Gate traces an actor’s action through a named infrastructure dependency to changes in access, control, substitution options, and safety continuity.",
+    "runs": 1
+   },
+   "race-to-deploy:s3": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "The framework's key strength is its symmetry, holding favorable domestic announcements to the same evidentiary standard as adverse geopolitical signals, and its treatment of safety continuity as its own exposure dimension, since equal capacity losses can have very different effects depending on whet",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 30000,
+   "percentile": 51,
+   "note": "Minimum ask $30k sits at the 51th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.5,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 2,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 10,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

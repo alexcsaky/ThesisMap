@@ -1,0 +1,170 @@
+{
+ "id": "grantmaking:38b8dd7d-7f5b-4355-843d-cf3f57b68bd0",
+ "title": "Metacognitive Steering of Introspective Self-Report in LLMs",
+ "source_url": "https://app.grantmaking.ai/projects/1e2e8377-0efa-471a-833a-6d71c3cc1664",
+ "ran_at": "2026-11-29T02:50:34.468Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5799,
+ "claims": {
+  "claims": [
+   {
+    "span": "Hackathon paper: Metacognitive Steering of Introspective Self-Report in LLMs (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/3cfbb9c270afd31b-954-bdc7-5a456f3a9749-Pranjal---Digital-Minds-Research-Sprint-submissiom--3-.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/3cfbb9c270afd31b-954-bdc7-5a456f3a9749-Pranjal---Digital-Minds-Research-Sprint-submissiom--3-.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:metacognitive+AND+ti:steering+AND+ti:introspective+AND+ti:self+AND+ti:report+AND+ti:llms&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/3cfbb9c270afd31b-954-bdc7-5a456f3a9749-Pranjal---Digital-Minds-Research-Sprint-submissiom--3-.pdf",
+      "ok": true,
+      "detail": "Page resolves",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Conference/workshop submission: $1,500 — Registration, formatting, and potential travel for presenting at a venue like the NeurIPS Safe & Trustworthy LLM workshop or AAAI AI Safety track.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:conference+AND+ti:workshop+AND+ti:submission+AND+ti:registration+AND+ti:formatting+AND+ti:potential+AND+ti:travel+AND+ti:presenting&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Policymakers and AI companies are already making decisions based on what models say about their internal states — whether they express preferences, report distress, or claim awareness.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "That changes how safety teams should weight model testimony, how researchers should design introspection benchmarks, and how policymakers should think about the gap between influence and reportability.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Policymakers and AI companies are already making decisions based on what models say about their internal states — whether they express preferences, report distress, or claim awareness.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "That changes how safety teams should weight model testimony, how researchers should design introspection benchmarks, and how policymakers should think about the gap between influence and reportability.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 5000,
+   "percentile": 41,
+   "note": "Minimum ask $5k sits at the 41th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.8,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 6,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 7,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

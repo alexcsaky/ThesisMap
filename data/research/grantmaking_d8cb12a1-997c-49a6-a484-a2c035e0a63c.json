@@ -1,0 +1,112 @@
+{
+ "id": "grantmaking:d8cb12a1-997c-49a6-a484-a2c035e0a63c",
+ "title": "Alignment Commons - Testing hundreds of ideas",
+ "source_url": "https://app.grantmaking.ai/projects/ffeb9fb0-d235-4b90-9aab-e9f863eab8d4",
+ "ran_at": "2026-11-29T02:44:38.203Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 1397,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Jaeson Booker\")",
+  "username": "JaesonB",
+  "profile_url": "https://manifund.org/JaesonB",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [
+   {
+    "title": "The AI Safety Research Fund",
+    "url": "https://manifund.org/projects/the-ai-safety-research-fund",
+    "stage": "not funded",
+    "created": "2025-06-19",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   },
+   {
+    "title": "Research and engineering multi-agent alignment",
+    "url": "https://manifund.org/projects/research-and-engineering-multi-agent-alignment",
+    "stage": "not funded",
+    "created": "2024-03-28",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   },
+   {
+    "title": "Funding to attend AI Conclave",
+    "url": "https://manifund.org/projects/funding-to-attend-ai-conclave",
+    "stage": "not funded",
+    "created": "2023-10-13",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   },
+   {
+    "title": "Jaeson's Independent Alignment Research and work on Accelerating Alignment",
+    "url": "https://manifund.org/projects/jaesons-independent-alignment-research-and-work-on-accelerating-alignment",
+    "stage": "not funded",
+    "created": "2023-08-05",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "note": "No ask or no clear kind of work to compare."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.5,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 4,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 7,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

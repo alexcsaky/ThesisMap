@@ -1,0 +1,312 @@
+{
+ "id": "grantmaking:bc45600f-4497-44ed-bb86-032dd7f7bb2f",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/a0bc81bd-1508-41bf-a6db-7ae5d28e4436",
+ "ran_at": "2026-11-29T02:41:07.495Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 10544,
+ "claims": {
+  "claims": [
+   {
+    "span": "Evaluation code and results: https://github\\.com/pradeep\\-016/stellar\\-arm (https://github.com/pradeep-016/stellar-arm)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "pradeep-016/stellar-arm"
+     ],
+     "titles": [],
+     "urls": [
+      "https://github\\.com/pradeep\\-016/stellar\\-arm"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/pradeep-016/stellar-arm",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://github\\.com/pradeep\\-016/stellar\\-arm",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 0)",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "I have worked on similar projects, including a manuscript studying reward models, \"Evaluator Reliability Under Selection Pressure: Implications for Agentic Test\\-Time Search\", accepted at the AIAS\\+ 2026 workshop \\(LLA\\)\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [
+      "Evaluator Reliability Under Selection Pressure: Implications for Agentic Test\\-Time Search"
+     ],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "OpenAlex",
+      "url": "https://doi.org/10.5281/zenodo.24155959",
+      "ok": true,
+      "detail": "Closest paper: \"Evaluator Reliability Under Selection Pressure: Implications for Agentic Test-Time Search\" (2026, Zenodo (CERN European Organization for Nuclear Research)); authors L Pradeep",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "That project is what led to building ARM in the first place\\.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "That is the reason why I want local hardware in the first place, plus a short cloud pre\\-flight before every main run\\.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Every milestone achieved from data curation and the AIAS\\+ 2026 workshop paper to the Proof of Concept was made on zero capital\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:every+AND+ti:milestone+AND+ti:achieved+AND+ti:from+AND+ti:data+AND+ti:curation+AND+ti:aias+AND+ti:2026&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 3
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Reward Models are one of the important methods involved in post\\-alignment with RLHF once a base model is trained and ready to deploy in production\\.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s3",
+      "label": "Their goals are not reliably aligned",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "Despite the fact that they are trained on massive human pairs, the model often produces a long response which is good looking but factually incorrect or a completely made up statement, which often gets rewarded higher \\(also called verbosity bias on long responses\\)\\.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "Unlike a standard scalar model which uses simple pairwise modeling for rewards, ARM links those 6 dimensions \\(so style cannot make up for bad reasoning or wrong answers\\) and scores them under 13 supervision signals \\(1 Bradley\\-Terry preference \\+ 6 Chosen signals \\+ 6 Rejection signals\\) train…",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "My project goal is to develop the Associative Reward Modeling method by scaling my 9,000 preference pairs \\(7,500 train, 750 val, 750 test\\) to 63,000 pairs of data \\(61,500 train and 1,500 frozen val/test\\)\\.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s3",
+      "label": "Learned goals diverge from intended goals",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "Second, scale Qwen3\\-8B on RunPod across the 63,000 pairs through sequential data shards in FP16/BF16 precision using LoRA/DoRA, running a short smoke test before each run and full benchmark evaluations after each shard\\.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "- Months 2\\-4: 8B shard runs on RunPod, each with a short pre\\-flight before and benchmark evaluation after\\.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s3": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "Reward Models are one of the important methods involved in post\\-alignment with RLHF once a base model is trained and ready to deploy in production\\.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s1": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "Despite the fact that they are trained on massive human pairs, the model often produces a long response which is good looking but factually incorrect or a completely made up statement, which often gets rewarded higher \\(also called verbosity bias on long responses\\)\\.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s3": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "My project goal is to develop the Associative Reward Modeling method by scaling my 9,000 preference pairs \\(7,500 train, 750 val, 750 test\\) to 63,000 pairs of data \\(61,500 train and 1,500 frozen val/test\\)\\.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Second, scale Qwen3\\-8B on RunPod across the 63,000 pairs through sequential data shards in FP16/BF16 precision using LoRA/DoRA, running a short smoke test before each run and full benchmark evaluations after each shard\\.",
+    "runs": 1
+   },
+   "race-to-deploy:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "- Months 2\\-4: 8B shard runs on RunPod, each with a short pre\\-flight before and benchmark evaluation after\\.",
+    "runs": 1
+   },
+   "scheming:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Third, some public training data is close to benchmark domains, so I will run and publish an n\\-gram overlap check in Month 1 and flag any scores it affects\\.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "note": "No ask or no clear kind of work to compare."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 1
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 5,
+   "milestones": 4,
+   "numbers": 33,
+   "budget_lines": 3,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 5,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

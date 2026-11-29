@@ -1,0 +1,179 @@
+{
+ "id": "grantmaking:127de15a-1986-47df-aab2-26c995321457",
+ "title": "Towards Principal-Agnostic Remediation for Refusal-gated tasks in Secretly Loyal Models",
+ "source_url": "https://app.grantmaking.ai/projects/65c6b8ca-0629-416c-9d26-f530c3675ee6",
+ "ran_at": "2026-11-29T02:46:37.280Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5123,
+ "claims": {
+  "claims": [
+   {
+    "span": "⁠https://arxiv.org/abs/2401.05566",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2401.05566"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2401.05566",
+      "ok": true,
+      "detail": "arXiv 2401.05566: \"Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training\" (2024-01-10); authors Evan Hubinger, Carson Denison, Jesse Mu, Mike Lambert, Meg Tong, Monte MacDiarmid…",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "Code: github.com/aaedanmmm/apart-secret-loyalty-hackathon (https://github.com/aaedanmmm/apart-secret-loyalty-hackathon)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "aaedanmmm/apart-secret-loyalty-hackathon"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/aaedanmmm/apart-secret-loyalty-hackathon",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Hackathon paper: Towards Principal-Agnostic Remediation for Refusal-gated tasks in Secretly Loyal Models (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/d00d0c30551a74c1--through-refusal-direction-control-Secret-Loytalties-Hackathon-Submission-3.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/d00d0c30551a74c1--through-refusal-direction-control-Secret-Loytalties-Hackathon-Submission-3.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:towards+AND+ti:principal+AND+ti:agnostic+AND+ti:remediation+AND+ti:refusal+AND+ti:gated&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/d00d0c30551a74c1--through-refusal-direction-control-Secret-Loytalties-Hackathon-Submission-3.pdf",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 404)",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "We would utilise a suite of mechanistic interpretability tools (e.g linear probes, activation patching, etc.) across models with and without secret loyalties to develop a hypothesis for how secret loyalties are mechanistically learnt and whether our hypothesised refusal-gating underpins secret lo…",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.65
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s3": {
+    "mean": 0.65,
+    "spread": null,
+    "span": "We would utilise a suite of mechanistic interpretability tools (e.g linear probes, activation patching, etc.) across models with and without secret loyalties to develop a hypothesis for how secret loyalties are mechanistically learnt and whether our hypothesised refusal-gating underpins secret loyal",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 10000,
+   "percentile": 46,
+   "note": "Minimum ask $10k sits at the 46th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 4,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 8,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

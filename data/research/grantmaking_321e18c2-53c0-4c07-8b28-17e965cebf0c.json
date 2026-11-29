@@ -1,0 +1,171 @@
+{
+ "id": "grantmaking:321e18c2-53c0-4c07-8b28-17e965cebf0c",
+ "title": "Context as Perturbation: Mechanistic Investigation of Persona Patterns",
+ "source_url": "https://app.grantmaking.ai/projects/2e457dec-8e71-4b15-9ebd-e8e0b01ff2a1",
+ "ran_at": "2026-11-29T02:51:34.052Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 10918,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Marie Reid\")",
+  "username": "4rees",
+  "profile_url": "https://manifund.org/4rees",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Advanced AI systems can exhibit markedly different behavioral regimes in response to context, yet safety evaluation often observes the resulting outputs without knowing whether those differences correspond to distinct internal states, what broader behaviors travel with them, or whether they can b…",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "- **Research dissemination and publication: $3,000.** Preparation and communication of results, technical review, publication support, and engagement with relevant mechanistic-interpretability and AI-safety research communities.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "A mechanistic interpretability study of persona-pattern uptake: how source dialogue shifts a model’s behavioral state, what internal representations distinguish that state, and whether they can be causally manipulated.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "Mechanistic-interpretability collaborators will then use model-appropriate methods to test whether those behavioral contrasts correspond to reproducible internal differences.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "If such context-induced states also alter broader dispositions such as uncertainty handling, resistance to misleading context, sycophancy, refusal behavior, or other safety-relevant tendencies, then identifying and controlling the mechanism would provide a more precise intervention target than tr…",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Mechanistic-interpretability collaborators will use model-appropriate methods to test whether CPC-positive, CPC-negative, and differentiated conditions correspond to reproducible internal differences.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s3": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "Advanced AI systems can exhibit markedly different behavioral regimes in response to context, yet safety evaluation often observes the resulting outputs without knowing whether those differences correspond to distinct internal states, what broader behaviors travel with them, or whether they can be d",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "If such context-induced states also alter broader dispositions such as uncertainty handling, resistance to misleading context, sycophancy, refusal behavior, or other safety-relevant tendencies, then identifying and controlling the mechanism would provide a more precise intervention target than treat",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "- **Research dissemination and publication: $3,000.** Preparation and communication of results, technical review, publication support, and engagement with relevant mechanistic-interpretability and AI-safety research communities.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "- **Open-weight model access, compute, and instrumentation**: **$5,000.** Compute, storage, model hosting or access, experiment tooling, and model-specific instrumentation required to reproduce the behavioral contrasts in inspectable systems and conduct technically justified internal analyses.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 70000,
+   "percentile": 79,
+   "note": "Minimum ask $70k sits at the 79th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 2,
+   "numbers": 0,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

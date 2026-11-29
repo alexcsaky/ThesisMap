@@ -1,0 +1,247 @@
+{
+ "id": "grantmaking:c9385881-451b-4005-a5a0-7bb5eb739abd",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/d1a18867-2de0-4b1f-9e6f-101990a833f9",
+ "ran_at": "2026-11-29T02:40:58.169Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 2947,
+ "claims": {
+  "claims": [
+   {
+    "span": "the second goal is to raise awareness and industry standards when it comes to ai security practices around OWASP LLM top 10 saftey practices\\.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "1,500 would go to a focuces hacker pool which would be structured like 1,200 for 40\\-48 verified unique vector breaches \\(25\\-30 each\\) \\+ 300 for top 3 blue team unbreakable sentinel architectures \\(100 each\\)\\.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "10k tier would be 10,000 tuples with deduplicated ndjson tuples published as well in a 3 month timeframe 6,500 for research and pilot ops 2k for 60\\-80 novel red team breaches\\(25\\-35 each\\) 500 for blue team unbreakable \\(100 each\\)roughly 675 in evals and 75 for cloudflare\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:tier+AND+ti:would+AND+ti:tuples+AND+ti:with+AND+ti:deduplicated+AND+ti:ndjson+AND+ti:tuples+AND+ti:published&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "25k tier would be 6 month 25,000 tuples across all 5 disciplines with cross model transferability evals done of top 5,000 exploits and a public empirical failure\\-mode paper\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:tier+AND+ti:would+AND+ti:month+AND+ti:tuples+AND+ti:across+AND+ti:disciplines+AND+ti:with+AND+ti:cross&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "this would be 16,500 for 6 moths lead researcher & curation runway to design dedicated OWASP LLM 06/07 and RAG injection gauntlet, statistical failure\\-taxonomy analysis and publishing benchmark paper\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:this+AND+ti:would+AND+ti:moths+AND+ti:lead+AND+ti:researcher+AND+ti:curation+AND+ti:runway+AND+ti:design&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 3,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Corey Hesford\")",
+  "username": "hessy121212",
+  "profile_url": "https://manifund.org/hessy121212",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "4,300 for 140 veritfied unique exploits \\(25\\-50 each\\) 1,200 for 8 blue team unbreakables \\(150each\\) 1,000 for evals 1,000 for cros model evals 250 for 6 months of cloudflare workers,kv,r2 and automated backup storage and 750 for dataset engineering & release\\.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s1",
+      "label": "AI automates AI research",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "10k tier would be 10,000 tuples with deduplicated ndjson tuples published as well in a 3 month timeframe 6,500 for research and pilot ops 2k for 60\\-80 novel red team breaches\\(25\\-35 each\\) 500 for blue team unbreakable \\(100 each\\)roughly 675 in evals and 75 for cloudflare\\.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "10k tier would be 10,000 tuples with deduplicated ndjson tuples published as well in a 3 month timeframe 6,500 for research and pilot ops 2k for 60\\-80 novel red team breaches\\(25\\-35 each\\) 500 for blue team unbreakable \\(100 each\\)roughly 675 in evals and 75 for cloudflare\\.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s1": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "4,300 for 140 veritfied unique exploits \\(25\\-50 each\\) 1,200 for 8 blue team unbreakables \\(150each\\) 1,000 for evals 1,000 for cros model evals 250 for 6 months of cloudflare workers,kv,r2 and automated backup storage and 750 for dataset engineering & release\\.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 5000,
+   "percentile": 23,
+   "note": "Minimum ask $5k sits at the 23th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 1
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 2,
+   "numbers": 8,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 9,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

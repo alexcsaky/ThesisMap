@@ -1,0 +1,227 @@
+{
+ "id": "grantmaking:ecdd5a65-71b3-4434-ab5b-999a46683012",
+ "title": "Probing Latent Colombian Identity Inferences in Qwen2.5-7B with Natural Language Autoencoders",
+ "source_url": "https://app.grantmaking.ai/projects/a9e9b26c-6e98-4fa6-8d59-c1a548af0a12",
+ "ran_at": "2026-11-29T02:47:21.885Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 7028,
+ "claims": {
+  "claims": [
+   {
+    "span": "Other: github.com/Xlox88/auditoria-sesgos-nla-qwen (https://github.com/Xlox88/auditoria-sesgos-nla-qwen)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "Xlox88/auditoria-sesgos-nla-qwen"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/Xlox88/auditoria-sesgos-nla-qwen",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Hackathon paper: Probing Latent Colombian Identity Inferences in Qwen2.5-7B with Natural Language Autoencoders (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/203d57ee85408637-0a78084e-c022-44ce-b984-008cb1de1b57-UAO.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/203d57ee85408637-0a78084e-c022-44ce-b984-008cb1de1b57-UAO.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:probing+AND+ti:latent+AND+ti:colombian+AND+ti:identity+AND+ti:inferences+AND+ti:qwen2&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/203d57ee85408637-0a78084e-c022-44ce-b984-008cb1de1b57-UAO.pdf",
+      "ok": true,
+      "detail": "Page resolves",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Outputs are an EA Forum post and a long-paper submission to the Mechanistic Interpretability Workshop.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:outputs+AND+ti:forum+AND+ti:post+AND+ti:long+AND+ti:paper+AND+ti:submission+AND+ti:mechanistic+AND+ti:interpretability&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "This sits above the average salaried rate for an ML engineer in Colombia and below international freelance rates for AI/ML talent, reflecting that these are graduate and undergraduate researchers, not senior contractors, paid enough to make a part-time academic-year commitment worthwhile: $4,400",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The application that worries me most is deception detection, asking a model's own verbalizer whether it's being honest, though the same architecture gets pointed at eval-awareness and at what a model represents about a user mid-deployment too.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "If it holds up, it's a cheap trustworthiness check for a class of interpretability tools that safety work is increasingly going to lean on (I'd rather find out it's cheap and wrong now than after someone's used it to sign off on a deception claim).",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "This work connects activation-level interpretability with bias evaluation for underrepresented Spanish varieties.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Outputs are an EA Forum post and a long-paper submission to the Mechanistic Interpretability Workshop.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "The application that worries me most is deception detection, asking a model's own verbalizer whether it's being honest, though the same architecture gets pointed at eval-awareness and at what a model represents about a user mid-deployment too.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 12000,
+   "percentile": 51,
+   "note": "Minimum ask $12k sits at the 51th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 4.5,
+   "milestones": 4,
+   "numbers": 4,
+   "budget_lines": 6,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 7,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

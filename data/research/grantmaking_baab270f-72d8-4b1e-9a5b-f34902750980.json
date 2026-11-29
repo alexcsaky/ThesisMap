@@ -1,0 +1,268 @@
+{
+ "id": "grantmaking:baab270f-72d8-4b1e-9a5b-f34902750980",
+ "title": "Taxonomy without complementarity: a necessary precondition for routing monitor ensembles",
+ "source_url": "https://app.grantmaking.ai/projects/697f14b4-efc4-46b7-a2e3-e229b29caee8",
+ "ran_at": "2026-11-29T02:47:36.283Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6603,
+ "claims": {
+  "claims": [
+   {
+    "span": "Code: github.com/retroam/apart/tree/main/control%20hackathon (https://github.com/retroam/apart/tree/main/control%20hackathon)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "retroam/apart"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/retroam/apart",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Hackathon paper: Taxonomy without complementarity: a necessary precondition for routing monitor ensembles (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/4388765200d7212a-2207b1ba-f6d7-40f6-90e6-6f1a605187ae-paper.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/4388765200d7212a-2207b1ba-f6d7-40f6-90e6-6f1a605187ae-paper.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:taxonomy+AND+ti:without+AND+ti:complementarity+AND+ti:necessary+AND+ti:precondition+AND+ti:routing&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/4388765200d7212a-2207b1ba-f6d7-40f6-90e6-6f1a605187ae-paper.pdf",
+      "ok": true,
+      "detail": "Page resolves",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "The ideal scope also includes a paper submission.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:ideal+AND+ti:scope+AND+ti:also+AND+ti:includes+AND+ti:paper+AND+ti:submission&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "It also covers the tool, public dataset, reproducibility report, and paper submission.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:also+AND+ti:covers+AND+ti:tool+AND+ti:public+AND+ti:dataset+AND+ti:reproducibility+AND+ti:report+AND+ti:paper&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "A paper submission, third setting, additional model families, and adaptive-policy work require the ideal budget.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:paper+AND+ti:submission+AND+ti:third+AND+ti:setting+AND+ti:additional+AND+ti:model+AND+ti:families+AND+ti:adaptive&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 4,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Rob Amanfu\")",
+  "username": "retroam",
+  "profile_url": "https://manifund.org/retroam",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "AI safety teams use trusted models to flag harmful behavior by more capable agents.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s5",
+      "label": "Capable misaligned agents act at scale",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Testing this condition first can save teams from training a router that is not useful.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Researchers can define categories suited to a new setting, label episodes at scale, check a sample with human annotators, and measure whether those categories identify cases where different monitors perform best.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s5": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "AI safety teams use trusted models to flag harmful behavior by more capable agents.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Testing this condition first can save teams from training a router that is not useful.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Researchers can define categories suited to a new setting, label episodes at scale, check a sample with human annotators, and measure whether those categories identify cases where different monitors perform best.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "control",
+   "n": 10,
+   "median": 65836,
+   "p25": 30000,
+   "p75": 218513,
+   "p90": 280500,
+   "ask": 25000,
+   "percentile": 10,
+   "note": "Minimum ask $25k sits at the 10th percentile of 10 public control grants (median $66k, 90th percentile $281k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 15,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

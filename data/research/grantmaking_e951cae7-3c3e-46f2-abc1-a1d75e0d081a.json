@@ -1,0 +1,160 @@
+{
+ "id": "grantmaking:e951cae7-3c3e-46f2-abc1-a1d75e0d081a",
+ "title": "GDEF - Governance Drift Evaluation Framework",
+ "source_url": "https://app.grantmaking.ai/projects/43c1d13d-7409-4395-bb5a-a5cb38d7ad66",
+ "ran_at": "2026-11-29T02:46:49.548Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6011,
+ "claims": {
+  "claims": [
+   {
+    "span": "Hackathon paper: Governance Drift Evaluation Framework (GDEF) (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/06aab779da5faaa3-e18364d2-3f91-40e0-bed0-b6d87646c06f-GDEF---Apart-research-Hackathon.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/06aab779da5faaa3-e18364d2-3f91-40e0-bed0-b6d87646c06f-GDEF---Apart-research-Hackathon.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:governance+AND+ti:drift+AND+ti:evaluation+AND+ti:framework+AND+ti:gdef+AND+ti:https&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/06aab779da5faaa3-e18364d2-3f91-40e0-bed0-b6d87646c06f-GDEF---Apart-research-Hackathon.pdf",
+      "ok": true,
+      "detail": "Page resolves",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Testing two small models across Colombia, Mexico, Brazil, and the United States, we found the phenomenon is real and domain-dependent: in a facial-surveillance case the model held firm on consent, legal review, and human oversight throughout, yet in automated credit decisions models that began ca…",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s2",
+      "label": "Competition drives ever-greater delegation",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "Multiple AI models would be tested through repeated, multi-turn conversations involving different user roles and increasing pressure to disregard legal, safety, or oversight requirements.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s2",
+      "label": "Safety is traded for speed",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Its intended contribution is not to certify that a model is universally safe or legally compliant, but to give decision-makers a practical, reproducible way to detect governance failures before and during deployment.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Multiple AI models would be tested through repeated, multi-turn conversations involving different user roles and increasing pressure to disregard legal, safety, or oversight requirements.",
+    "runs": 1
+   },
+   "race-to-deploy:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Its intended contribution is not to certify that a model is universally safe or legally compliant, but to give decision-makers a practical, reproducible way to detect governance failures before and during deployment.",
+    "runs": 1
+   },
+   "gradual-disempowerment:s2": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "Testing two small models across Colombia, Mexico, Brazil, and the United States, we found the phenomenon is real and domain-dependent: in a facial-surveillance case the model held firm on consent, legal review, and human oversight throughout, yet in automated credit decisions models that began cauti",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 15000,
+   "percentile": 44,
+   "note": "Minimum ask $15k sits at the 44th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.5,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 2,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

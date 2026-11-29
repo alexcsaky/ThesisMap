@@ -1,0 +1,179 @@
+{
+ "id": "grantmaking:edc338cd-513b-414f-9606-03504f84c6a8",
+ "title": "Alien Cub Productions",
+ "source_url": "https://app.grantmaking.ai/projects/999c6337-8e38-45f6-abc9-3a8e00d1c96c",
+ "ran_at": "2026-11-29T02:52:22.535Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 14361,
+ "claims": {
+  "claims": [
+   {
+    "span": "We also created four experimental “mini movies” (https://aliencub.com/projects) (using Veo 3 / Midjourney) including The First Intelligence Explosion, which got 98K views and dozens of positive comments on Twitter / X (https://x.com/KeiranJHarris/status/1935429439476887594).",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://aliencub.com/projects",
+      "https://x.com/KeiranJHarris/status/1935429439476887594"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://aliencub.com/projects",
+      "ok": true,
+      "detail": "Page resolves: \"Projects | Alien Cub Productions\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://x.com/KeiranJHarris/status/1935429439476887594",
+      "ok": true,
+      "detail": "Page resolves: \"Keiran Harris on X: &quot;The last time intelligence exploded on Earth, it wasn’t exactly amazing fo\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "It's Probably Fine (https://x.com/KeiranJHarris/status/2120585030649164261) (a satirical Broadway number, &gt;240K views on X / Twitter).",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://x.com/KeiranJHarris/status/2120585030649164261"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://x.com/KeiranJHarris/status/2120585030649164261",
+      "ok": true,
+      "detail": "Page resolves: \"Keiran Harris on X: &quot;For anyone worried about AI killing everyone:\n\nIt’s Probably Fine.&quot; /\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "The First Intelligence Explosion (https://x.com/KeiranJHarris/status/1935429439476887594) (an animated fable, &gt;100K views on X / Twitter).",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://x.com/KeiranJHarris/status/1935429439476887594"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://x.com/KeiranJHarris/status/1935429439476887594",
+      "ok": true,
+      "detail": "Page resolves: \"Keiran Harris on X: &quot;The last time intelligence exploded on Earth, it wasn’t exactly amazing fo\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "We’re currently a two-person team: Keiran Harris (Creative Director, former Podcast Producer and Head of Audio at 80,000 Hours), and Chloe Harris (Operations Lead, former Head of Systems at Effective Ventures).",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 3,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "comms-advocacy",
+   "n": 110,
+   "median": 400,
+   "p25": 50,
+   "p75": 6000,
+   "p90": 400352,
+   "ask": 15000,
+   "percentile": 82,
+   "note": "Minimum ask $15k sits at the 82th percentile of 110 public comms-advocacy grants (median $400, 90th percentile $400k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 12,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

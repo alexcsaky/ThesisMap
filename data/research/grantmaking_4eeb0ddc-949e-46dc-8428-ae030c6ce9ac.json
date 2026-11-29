@@ -1,0 +1,154 @@
+{
+ "id": "grantmaking:4eeb0ddc-949e-46dc-8428-ae030c6ce9ac",
+ "title": "Closing the Unowned Trust Boundary: Runtime KV-Cache Integrity Verification against Safety-Bypass Tampering",
+ "source_url": "https://app.grantmaking.ai/projects/474fbc29-3104-48bc-b3c5-cc5dc8b840aa",
+ "ran_at": "2026-11-29T02:49:41.999Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4594,
+ "claims": {
+  "claims": [
+   {
+    "span": "Hackathon paper: Closing the Unowned Trust Boundary: Runtime KV-Cache Integrity Verification against Safety-Bypass Tampering (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/3431ec50fe6c19b4-acfc3e98-c8ac-4fef-9a1c-78515398df6e-hackathonreportfinal.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/3431ec50fe6c19b4-acfc3e98-c8ac-4fef-9a1c-78515398df6e-hackathonreportfinal.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:closing+AND+ti:unowned+AND+ti:trust+AND+ti:boundary+AND+ti:runtime+AND+ti:cache&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/3431ec50fe6c19b4-acfc3e98-c8ac-4fef-9a1c-78515398df6e-hackathonreportfinal.pdf",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 404)",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Prior work (SCALPEL) exploited this to disable safety while keeping every deployed integrity signal (weight hashes, hooks, I/O screening, behavioral checks) invariant.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "Alignment is trained into weights but enforced at inference time by a serving stack no single party owns: cloud provider, framework, operator and model developer trust each other by default.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s3",
+      "label": "Their goals are not reliably aligned",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Cache-level attacks (SCALPEL-style manipulation, serving-state substitution) bypass safety training without touching a weight.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Alignment is trained into weights but enforced at inference time by a serving stack no single party owns: cloud provider, framework, operator and model developer trust each other by default.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "Prior work (SCALPEL) exploited this to disable safety while keeping every deployed integrity signal (weight hashes, hooks, I/O screening, behavioral checks) invariant.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "adversarial-robustness",
+   "n": 31,
+   "median": 295000,
+   "p25": 50000,
+   "p75": 330000,
+   "p90": 575000,
+   "ask": 12000,
+   "percentile": 3,
+   "note": "Minimum ask $12k sits at the 3th percentile of 31 public adversarial-robustness grants (median $295k, 90th percentile $575k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 2,
+   "numbers": 7,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 4,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

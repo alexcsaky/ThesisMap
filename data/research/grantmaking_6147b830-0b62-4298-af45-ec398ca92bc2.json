@@ -1,0 +1,214 @@
+{
+ "id": "grantmaking:6147b830-0b62-4298-af45-ec398ca92bc2",
+ "title": "Hollow Oversight: does AI-on-AI oversight catch what it should?",
+ "source_url": "https://app.grantmaking.ai/projects/694ab52e-c20b-4164-969f-562a60daeaee",
+ "ran_at": "2026-11-29T02:41:50.673Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6071,
+ "claims": {
+  "claims": [
+   {
+    "span": "Who: Gabriel Cepaluni, Associate Professor of political science (São Paulo State University, Brazil), with contracted research assistants, one engineer and one independent auditor.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Milestones Feb 2027 to Mar 2028: library v0.1 and preregistration by May 2027, first results by Sep 2027, locked test, reproduction and benchmark with DOI by Dec 2027, paper and builders' guide by Mar 2028.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:milestones+AND+ti:2027+AND+ti:2028+AND+ti:library+AND+ti:preregistration+AND+ti:2027+AND+ti:first+AND+ti:results&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Gabriel Cepaluni\")",
+  "username": "gabrielcepaluni",
+  "profile_url": "https://manifund.org/gabrielcepaluni",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The causal chain: (1) the benchmark measures, with real ground truth, how often each oversight architecture catches planted backdoors and irregularities, including against an informed adversary and with same-family overseers; (2) the released test lets a lab or builder certify whether a specific …",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "Safety plans for advanced AI increasingly rely on AI overseeing AI: monitors, auditor agents, reviewers with a veto.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "Safety plans for advanced AI increasingly rely on AI overseeing AI: monitors, auditor agents, reviewers with a veto.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "An open benchmark and Inspect-compatible test that tells builders whether an AI overseer in a multi-agent system is doing any work, after a 948-run pilot in which the auditor agent repeated the error it was meant to catch.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "If those overseers share the agent's blind spots, or can be beaten by an agent that knows the oversight design, then dangerous actions pass review while the system looks safe, and more of the safety stack gets built on a check that does nothing.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "150 code-review problems with planted backdoors (280 h of research assistance, US$5,460); core harness and test library, open source (160 h of contracted engineering, US$6,720); hosted inference on frontier models (about US$2,125); Brazilian card tax on USD vendors (US$300); archiving with DOI (U…",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s1",
+      "label": "AI automates AI research",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s2": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "The causal chain: (1) the benchmark measures, with real ground truth, how often each oversight architecture catches planted backdoors and irregularities, including against an informed adversary and with same-family overseers; (2) the released test lets a lab or builder certify whether a specific ove",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "Safety plans for advanced AI increasingly rely on AI overseeing AI: monitors, auditor agents, reviewers with a veto.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "If those overseers share the agent's blind spots, or can be beaten by an agent that knows the oversight design, then dangerous actions pass review while the system looks safe, and more of the safety stack gets built on a check that does nothing.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "150 code-review problems with planted backdoors (280 h of research assistance, US$5,460); core harness and test library, open source (160 h of contracted engineering, US$6,720); hosted inference on frontier models (about US$2,125); Brazilian card tax on USD vendors (US$300); archiving with DOI (US$3",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 15000,
+   "percentile": 26,
+   "note": "Minimum ask $15k sits at the 26th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 2,
+   "numbers": 2,
+   "budget_lines": 1,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 5,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "id": "grantmaking:80364d6c-6419-4bfd-acf6-4e3fc531a76e",
+ "title": "Doom Debates — Serious AI X-Risk Debates as Mainstream Infotainment",
+ "source_url": "https://app.grantmaking.ai/projects/3f96c1e8-4d00-4b86-85f2-16b9b57d630a",
+ "ran_at": "2026-11-29T02:52:27.746Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 11422,
+ "claims": {
+  "claims": [
+   {
+    "span": "Michael Levitt (Nobel Prize)",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Moshe Vardi (Turing Award)",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "poor record",
+  "rate": 0,
+  "matched_by": "exact name match on Manifund (\"Liron Shapira\")",
+  "username": "liron",
+  "profile_url": "https://manifund.org/liron",
+  "funded": 1,
+  "delivered": 0,
+  "no_report": 1,
+  "summary": "0 of 1 decided past Manifund projects have a final report or completed updates; 1 funded more than 9 months ago with no report.",
+  "past": [
+   {
+    "title": "Doom Debates — Serious AI X-Risk Debates & Analysis as Mainstream Infotainment",
+    "url": "https://manifund.org/projects/doom-debates---podcast--debate-show-to-help-ai-x-risk-discourse-go-mainstream",
+    "stage": "active",
+    "created": "2024-08-14",
+    "label": "no report",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "comms-advocacy",
+   "n": 110,
+   "median": 400,
+   "p25": 50,
+   "p75": 6000,
+   "p90": 400352,
+   "ask": 50000,
+   "percentile": 85,
+   "note": "Minimum ask $50k sits at the 85th percentile of 110 public comms-advocacy grants (median $400, 90th percentile $400k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 6,
+   "budget_lines": 1,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

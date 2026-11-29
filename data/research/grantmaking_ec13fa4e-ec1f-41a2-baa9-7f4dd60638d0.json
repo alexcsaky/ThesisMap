@@ -1,0 +1,154 @@
+{
+ "id": "grantmaking:ec13fa4e-ec1f-41a2-baa9-7f4dd60638d0",
+ "title": "From Warning Shot to Supervisory File",
+ "source_url": "https://app.grantmaking.ai/projects/6549dc9b-96ec-4ae1-9344-a28f7533ab12",
+ "ran_at": "2026-11-29T02:45:57.825Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4488,
+ "claims": {
+  "claims": [
+   {
+    "span": "Hackathon paper: From Warning Shot to Supervisory File (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/03652b31f6b6a334-yFrom-Warning-Shot-to-Supervisory-File-AI-Incident-Response-Sprint-Track-3.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/03652b31f6b6a334-yFrom-Warning-Shot-to-Supervisory-File-AI-Incident-Response-Sprint-Track-3.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:from+AND+ti:warning+AND+ti:shot+AND+ti:supervisory+AND+ti:file+AND+ti:https&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/03652b31f6b6a334-yFrom-Warning-Shot-to-Supervisory-File-AI-Incident-Response-Sprint-Track-3.pdf",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 404)",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Autonomous-agent incidents create particular challenges because important facts about model identity, containment, human oversight, risk assessment, and incident boundaries may not be visible from the public record.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "I would conduct structured reviews with experts in EU AI Act enforcement, AI governance, cybersecurity incident response, and regulatory investigations to evaluate whether the proposed requests are legally precise, practically answerable, and sufficient to support supervisory decisions.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s2",
+      "label": "Competition drives ever-greater delegation",
+      "confidence": 0.4
+     }
+    ]
+   },
+   {
+    "span": "Frontier AI regulation increasingly gives regulators authority to request information, evaluate models, and order corrective measures, but those powers are only useful if regulators know what evidence to request after a novel AI incident.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s2",
+      "label": "Competition drives ever-greater delegation",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "gradual-disempowerment:s2": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "Frontier AI regulation increasingly gives regulators authority to request information, evaluate models, and order corrective measures, but those powers are only useful if regulators know what evidence to request after a novel AI incident.",
+    "runs": 1
+   },
+   "power-seeking:s2": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "Autonomous-agent incidents create particular challenges because important facts about model identity, containment, human oversight, risk assessment, and incident boundaries may not be visible from the public record.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 5000,
+   "percentile": 37,
+   "note": "Minimum ask $5k sits at the 37th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.5,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 6,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

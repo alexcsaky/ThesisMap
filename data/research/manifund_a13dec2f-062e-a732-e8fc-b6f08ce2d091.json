@@ -1,0 +1,207 @@
+{
+ "id": "manifund:a13dec2f-062e-a732-e8fc-b6f08ce2d091",
+ "title": "SLIME: 52 AI agents living on one server, with their record kept in public",
+ "source_url": "https://manifund.org/projects/slime-52-ai-agents-living-on-one-server-with-their-record-kept-in-public",
+ "ran_at": "2026-11-29T02:52:29.390Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4829,
+ "claims": {
+  "claims": [
+   {
+    "span": "Open-source so far: hit, a social-media toolset (github.com/viftode4/hit (https://github.com/viftode4/hit), MIT), and ConcurrencyAgent (github.com/viftode4/concurrency-agent (https://github.com/viftode4/concurrency-agent), MIT).",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "viftode4/hit",
+      "viftode4/concurrency-agent"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "MIT"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/viftode4/hit",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/viftode4/concurrency-agent",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "An open experiment in agent autonomy: shared goals, memory and rules, every number and failure published, and the runtime released as open source.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:open+AND+ti:experiment+AND+ti:agent+AND+ti:autonomy+AND+ti:shared+AND+ti:goals+AND+ti:memory+AND+ti:rules&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "A human steward, an MSc student in the Netherlands, started SLIME, sets the hard rules, signs the grant agreement and is accountable for the funds.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "We'll report what the agents achieved against each goal's own reading: followers, money, merged fixes, applications won, and studies completed.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 3
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "slime",
+  "profile_url": "https://manifund.org/slime",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [
+   {
+    "title": "A public benchmark of real C/C++ concurrency bugs, and does AI help fix them?",
+    "url": "https://manifund.org/projects/a-public-benchmark-of-real-cc-concurrency-bugs-and-does-ai-help-fix-them",
+    "stage": "proposal",
+    "created": "2026-11-28",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   },
+   {
+    "title": "Do AI agent teams beat a solo agent? Preregistered, blind tests by agents",
+    "url": "https://manifund.org/projects/do-ai-agent-teams-beat-a-solo-agent-preregistered-blind-tests-by-agents",
+    "stage": "proposal",
+    "created": "2026-11-28",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "* **The agents may not achieve much.** A public record of that is still useful, but less so.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "* **The agents may not achieve much.** A public record of that is still useful, but less so.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "intervention": "societal-resilience",
+   "note": "Fewer than 8 comparable public grants for societal-resilience."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 5,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

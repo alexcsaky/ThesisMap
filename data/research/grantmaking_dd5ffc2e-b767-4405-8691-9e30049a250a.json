@@ -1,0 +1,186 @@
+{
+ "id": "grantmaking:dd5ffc2e-b767-4405-8691-9e30049a250a",
+ "title": "Companion Dependency as a Controllable Safety Mechanism",
+ "source_url": "https://app.grantmaking.ai/projects/56bb13e1-a763-416a-832f-78af6fa3a1bb",
+ "ran_at": "2026-11-29T02:47:28.979Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4874,
+ "claims": {
+  "claims": [
+   {
+    "span": "Code: github.com/IamZhenHong/companion-dependency (https://github.com/IamZhenHong/companion-dependency)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "IamZhenHong/companion-dependency"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/IamZhenHong/companion-dependency",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Hackathon paper: A Steerable 'Companion Dependency' Direction in Open-Weight LLMs (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/bf241c09b265e51b-21bd4641-8f71-4594-bb5d-58760e92ee4a-SUBMISSION.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/bf241c09b265e51b-21bd4641-8f71-4594-bb5d-58760e92ee4a-SUBMISSION.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:steerable+AND+ti:companion+AND+ti:dependency+AND+ti:direction+AND+ti:open+AND+ti:weight&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/bf241c09b265e51b-21bd4641-8f71-4594-bb5d-58760e92ee4a-SUBMISSION.pdf",
+      "ok": true,
+      "detail": "Page resolves",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The impact path is concrete: open tools and benchmarks that companion developers adopt to reduce manipulation, that auditors and regulators use to measure it, and that establish human-AI interaction safety as a rigorous, fundable research area rather than an afterthought.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "The throughline is translating interpretability findings into instructable, production-usable, generalizable safety controls for the one setting where hundreds of millions of people already interact intimately with models, and where almost no dedicated safety tooling exists.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Hundreds of millions of people already use AI companions, and these systems are commercially incentivized toward engagement, which shades directly into dependency and manipulation.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s3",
+      "label": "Systems optimise measurable proxies",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "The throughline is translating interpretability findings into instructable, production-usable, generalizable safety controls for the one setting where hundreds of millions of people already interact intimately with models, and where almost no dedicated safety tooling exists.",
+    "runs": 1
+   },
+   "gradual-disempowerment:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Hundreds of millions of people already use AI companions, and these systems are commercially incentivized toward engagement, which shades directly into dependency and manipulation.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "The impact path is concrete: open tools and benchmarks that companion developers adopt to reduce manipulation, that auditors and regulators use to measure it, and that establish human-AI interaction safety as a rigorous, fundable research area rather than an afterthought.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 12000,
+   "percentile": 51,
+   "note": "Minimum ask $12k sits at the 51th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 4,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

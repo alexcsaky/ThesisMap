@@ -1,0 +1,158 @@
+{
+ "id": "grantmaking:4942dd95-dcaf-4e4e-b863-54a6707cefa7",
+ "title": "HyperVisor-Zero (Phase2)",
+ "source_url": "https://app.grantmaking.ai/projects/d34c2aca-c480-4588-b09d-1d68bc0ba115",
+ "ran_at": "2026-11-29T02:45:27.298Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4566,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Hypervisor-Zero reduces advanced AI risk by developing imdastructure that prevent autonomous AI agents from taking unauthorized or harmful actions, through runtime containment, adversarial testing, and independent evaluations, so it identify weaknesses in AI control mechanisms before they cause r…",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "this research will combines AI agent runtime security, swarm-agent cyber defense, adversarial testing, and independent AI control evaluations.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "this research will combines AI agent runtime security, swarm-agent cyber defense, adversarial testing, and independent AI control evaluations.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "Developing verifiable AI agent control, containment, cybersecurity, and adversarial safety benchmarks.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "I'm developing ControlBench, a benchmark designed to measure whether AI agents actually respect security policies, whether their actions are successfully blocked when necessary, and whether protected systems and data remain safe",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "I'm developing ControlBench, a benchmark designed to measure whether AI agents actually respect security policies, whether their actions are successfully blocked when necessary, and whether protected systems and data remain safe",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s5": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "Hypervisor-Zero reduces advanced AI risk by developing imdastructure that prevent autonomous AI agents from taking unauthorized or harmful actions, through runtime containment, adversarial testing, and independent evaluations, so it identify weaknesses in AI control mechanisms before they cause real",
+    "runs": 1
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "this research will combines AI agent runtime security, swarm-agent cyber defense, adversarial testing, and independent AI control evaluations.",
+    "runs": 1
+   },
+   "race-to-deploy:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "I'm developing ControlBench, a benchmark designed to measure whether AI agents actually respect security policies, whether their actions are successfully blocked when necessary, and whether protected systems and data remain safe",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "control",
+   "n": 10,
+   "median": 65836,
+   "p25": 30000,
+   "p75": 218513,
+   "p90": 280500,
+   "ask": 1000,
+   "percentile": 0,
+   "note": "Minimum ask $1k sits at the 0th percentile of 10 public control grants (median $66k, 90th percentile $281k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 10,
+   "budget_lines": 5,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 0,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

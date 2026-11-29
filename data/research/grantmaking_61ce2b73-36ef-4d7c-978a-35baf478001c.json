@@ -1,0 +1,205 @@
+{
+ "id": "grantmaking:61ce2b73-36ef-4d7c-978a-35baf478001c",
+ "title": "AI Kernel Killswitch",
+ "source_url": "https://app.grantmaking.ai/projects/528e7d6f-5b72-43d5-b271-0309e9450dca",
+ "ran_at": "2026-11-29T02:49:17.599Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4958,
+ "claims": {
+  "claims": [
+   {
+    "span": "Code: github.com/twigglits/AIkernelkillswitch (https://github.com/twigglits/AIkernelkillswitch)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "twigglits/AIkernelkillswitch"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/twigglits/AIkernelkillswitch",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Hackathon paper: AI Kernel Killswitch (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/9d2fc76d8665890a-2a4-68857367d730-JNAUDEglobalsouthAIsafetyhackathonsubmissiontemplate.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/9d2fc76d8665890a-2a4-68857367d730-JNAUDEglobalsouthAIsafetyhackathonsubmissiontemplate.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:kernel+AND+ti:killswitch+AND+ti:https+AND+ti:pys8vc40ox3z7qxp+AND+ti:public+AND+ti:blob&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/9d2fc76d8665890a-2a4-68857367d730-JNAUDEglobalsouthAIsafetyhackathonsubmissiontemplate.pdf",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 404)",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "That won't happen without international AI-safety regulation mandating it, which is years off.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Publish these results to a journal and blog and make a public call to world leaders, public figures and leaders in the AI Safety field to review the reference architecture and push for its implementation at frontier AI labs.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:publish+AND+ti:these+AND+ti:results+AND+ti:journal+AND+ti:blog+AND+ti:make+AND+ti:public+AND+ti:call&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "This project aims to be that reference architecture: a fail-closed, quorum-gated containment stack — deployment killswitch, out-of-band compute/power cutoff, and human-signed promotion lease — specified and hardened well enough that when international AI-safety regulation eventually mandates emer…",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.76
+     }
+    ]
+   },
+   {
+    "span": "The decisive control sits outside the AI: a human-signed, quorum AUTHORIZE lease at the training-loop promotion gate, plus an out-of-band compute/power cutoff (networked PDU/relay).",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s5": {
+    "mean": 0.76,
+    "spread": null,
+    "span": "This project aims to be that reference architecture: a fail-closed, quorum-gated containment stack — deployment killswitch, out-of-band compute/power cutoff, and human-signed promotion lease — specified and hardened well enough that when international AI-safety regulation eventually mandates emergen",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "control",
+   "n": 10,
+   "median": 65836,
+   "p25": 30000,
+   "p75": 218513,
+   "p90": 280500,
+   "ask": 5000,
+   "percentile": 0,
+   "note": "Minimum ask $5k sits at the 0th percentile of 10 public control grants (median $66k, 90th percentile $281k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.8,
+   "milestones": 2,
+   "numbers": 1,
+   "budget_lines": 1,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 7,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

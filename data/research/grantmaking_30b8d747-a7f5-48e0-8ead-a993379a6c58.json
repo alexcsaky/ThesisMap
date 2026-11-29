@@ -1,0 +1,299 @@
+{
+ "id": "grantmaking:30b8d747-a7f5-48e0-8ead-a993379a6c58",
+ "title": "Sijal: do AI judges agree for the right reasons?",
+ "source_url": "https://app.grantmaking.ai/projects/13fabb39-afad-416b-b29a-4d7be74a0b9c",
+ "ran_at": "2026-11-29T02:36:44.557Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 8373,
+ "claims": {
+  "claims": [
+   {
+    "span": "Published \"Take the Arithmetic Away From the Model\" (https://forum.effectivealtruism.org/posts/zvD4XW6WduaMeDcH9/take-the-arithmetic-away-from-the-model) on the EA Forum (November 2026).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [
+      "Take the Arithmetic Away From the Model"
+     ],
+     "urls": [
+      "https://forum.effectivealtruism.org/posts/zvD4XW6WduaMeDcH9/take-the-arithmetic-away-from-the-model"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:take+AND+ti:arithmetic+AND+ti:away+AND+ti:from+AND+ti:model&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://forum.effectivealtruism.org/posts/zvD4XW6WduaMeDcH9/take-the-arithmetic-away-from-the-model",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 429)",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Evaluation set: 30 contested institutional and policy questions, published on GitHub.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:evaluation+AND+ti:contested+AND+ti:institutional+AND+ti:policy+AND+ti:questions+AND+ti:published+AND+ti:github&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "All definitions and thresholds below are published on GitHub before the first run, so results cannot be reframed after the fact.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:definitions+AND+ti:thresholds+AND+ti:below+AND+ti:published+AND+ti:github+AND+ti:before+AND+ti:first+AND+ti:results&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Published a public analysis of four failures of Sijal's 18-judge court.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:published+AND+ti:public+AND+ti:analysis+AND+ti:four+AND+ti:failures+AND+ti:sijal+AND+ti:judge+AND+ti:court&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Published an article on Arabic LLM reliability.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:published+AND+ti:article+AND+ti:arabic+AND+ti:reliability&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Drafting a position paper for the ArgMining workshop on why multi-criteria argument-quality scores should not be collapsed into one number too early.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:drafting+AND+ti:position+AND+ti:paper+AND+ti:argmining+AND+ti:workshop+AND+ti:multi+AND+ti:criteria+AND+ti:argument&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 6,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Abdalrahman Alyazouri\")",
+  "username": "alyazouri",
+  "profile_url": "https://manifund.org/alyazouri",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [
+   {
+    "title": "Take the Arithmetic Away From the Model!",
+    "url": "https://manifund.org/projects/take-the-arithmetic-away-from-the-model-",
+    "stage": "proposal",
+    "created": "2026-11-18",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "**Baselines**: the same questions answered by a single direct LLM and by an unstructured multi-agent discussion, assessed against **ICD 203** analytic standards.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "- Sijal's Observatory as verified public data: comparisons against a direct LLM, against multi-agent LLMs without a fixed procedure, and against human decision practice (Decision Quality), with originators credited and nothing unverified shown as verified.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s5",
+      "label": "Capable misaligned agents act at scale",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Method: outputs from Sijal, a single direct LLM and an unstructured multi-agent discussion are anonymized, shuffled, and scored 0 to 2 on each of the nine ICD 203 analytic tradecraft standards (maximum 18).",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "**Baselines**: the same questions answered by a single direct LLM and by an unstructured multi-agent discussion, assessed against **ICD 203** analytic standards.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s5": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "- Sijal's Observatory as verified public data: comparisons against a direct LLM, against multi-agent LLMs without a fixed procedure, and against human decision practice (Decision Quality), with originators credited and nothing unverified shown as verified.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 7500,
+   "percentile": 24,
+   "note": "Minimum ask $8k sits at the 24th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 2,
+   "numbers": 5,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 142,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

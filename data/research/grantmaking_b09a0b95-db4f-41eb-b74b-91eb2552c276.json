@@ -1,0 +1,321 @@
+{
+ "id": "grantmaking:b09a0b95-db4f-41eb-b74b-91eb2552c276",
+ "title": "Three Laws research collaboration",
+ "source_url": "https://app.grantmaking.ai/projects/92f615be-ef16-4276-ab8f-48961450f27e",
+ "ran_at": "2026-11-29T02:40:09.477Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6566,
+ "claims": {
+  "claims": [
+   {
+    "span": "Using soft maximin for risk averse multi-objective decision-making (https://link.springer.com/article/10.1007/s10458-022-09586-2) (AAMAS journal)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.1007/s10458-022-09586-2"
+     ],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://link.springer.com/article/10.1007/s10458-022-09586-2"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Crossref",
+      "url": "https://doi.org/10.1007/s10458-022-09586-2",
+      "ok": true,
+      "detail": "DOI 10.1007/s10458-022-09586-2: \"Using soft maximin for risk averse multi-objective decision-making\" (2022, Autonomous Agents and Multi-Agent Systems)",
+      "author_match": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://link.springer.com/article/10.1007/s10458-022-09586-2",
+      "ok": true,
+      "detail": "Page resolves: \"Using soft maximin for risk averse multi-objective decision-making | Autonomous Agents and Multi-Age\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "From homeostasis to resource sharing: Biologically and economically aligned multi-objective multi-agent gridworld-based AI safety benchmarks (https://arxiv.org/abs/2410.00081) (arXiv)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2410.00081"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2410.00081",
+      "ok": true,
+      "detail": "arXiv 2410.00081: \"From homeostasis to resource sharing: Biologically and economically aligned multi-objective multi-agent gridworld-based AI safety benchmarks\" (2024-09-30); authors Roland Pihlakas",
+      "author_match": true
+     }
+    ]
+   },
+   {
+    "span": "BioBlue: Systematic runaway-optimiser-like LLM failure modes on biologically and economically aligned AI safety benchmarks for LLMs with simplified observation format (https://arxiv.org/abs/2509.02655) (arXiv)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2509.02655"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2509.02655",
+      "ok": true,
+      "detail": "arXiv 2509.02655: \"BioBlue: Systematic runaway-optimiser-like LLM failure modes on biologically and economically aligned AI safety benchmarks for LLMs with simplified observation format\" (2025-09-02); authors Roland Pihlakas, Sruthi Susan Kuriakose",
+      "author_match": true
+     }
+    ]
+   },
+   {
+    "span": "Open-source LLMs administer maximum electric shocks in a Milgram-like obedience experiment (https://arxiv.org/abs/2605.21401) (arXiv)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2605.21401"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2605.21401",
+      "ok": true,
+      "detail": "arXiv 2605.21401: \"Open-source LLMs administer maximum electric shocks in a Milgram-like obedience experiment\" (2026-05-20); authors Roland Pihlakas, Jan Llenzl Dagohoy",
+      "author_match": true
+     }
+    ]
+   },
+   {
+    "span": "https://github.com/biological-alignment-benchmarks .",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 4,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Roland Pihlakas\")",
+  "username": "levitation",
+  "profile_url": "https://manifund.org/levitation",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "- “Extended Gridworlds for both RL and LLMs — From homeostasis to resource sharing: Biologically and economically aligned multi-objective multi-agent gridworld-based AI safety benchmarks” — <https://threelaws.net/#gridworlds>",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "- “BioBlue: Systematic runaway-optimiser-like LLM failure modes on biologically and economically aligned AI safety benchmarks for LLMs with simplified observation format” — <https://threelaws.net/#runaway-llms>",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "- [Systematic runaway-optimiser-like LLM failure modes on Biologically and Economically aligned AI safety benchmarks for LLMs with simplified observation format (BioBlue)](https://www.lesswrong.com/posts/PejNckwQj3A2MGhMA/systematic-runaway-optimiser-like-llm-failure-modes-on) (LessWrong)",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "- [From homeostasis to resource sharing: Biologically and economically aligned multi-objective multi-agent gridworld-based AI safety benchmarks](https://arxiv.org/abs/2410.00081) (arXiv)",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "- [BioBlue: Systematic runaway-optimiser-like LLM failure modes on biologically and economically aligned AI safety benchmarks for LLMs with simplified observation format](https://arxiv.org/abs/2509.02655) (arXiv)",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "- [A brief review of the reasons multi-objective RL could be important in AI Safety Research](https://www.lesswrong.com/posts/i5dLfi6m6FCexReK9/a-brief-review-of-the-reasons-multi-objective-rl-could-be) (LessWrong and Alignment Forum)",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s4": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "Primarily we will continue working on our existing evals and preprints related to these evals:",
+    "runs": 1
+   },
+   "race-to-deploy:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "- “Extended Gridworlds for both RL and LLMs — From homeostasis to resource sharing: Biologically and economically aligned multi-objective multi-agent gridworld-based AI safety benchmarks” — <https://threelaws.net/#gridworlds>",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "- [A brief review of the reasons multi-objective RL could be important in AI Safety Research](https://www.lesswrong.com/posts/i5dLfi6m6FCexReK9/a-brief-review-of-the-reasons-multi-objective-rl-could-be) (LessWrong and Alignment Forum)",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 5000,
+   "percentile": 23,
+   "note": "Minimum ask $5k sits at the 23th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "manifund:b45df447-d7ec-ee2f-6300-e47ae12e4b7c",
+     "title": "Travel support grant to present our paper at GigaNet and UN’s IGF",
+     "url": "https://manifund.org/projects/travel-support-grant-to-present-our-paper-at-giganet-and-uns-igf",
+     "source": "Manifund",
+     "sim": 0.67
+    }
+   ],
+   "similar_papers": [
+    {
+     "title": "Cross‐affiliation collaboration and power laws for research output of institutions: Evidence and theory from top three finance journals",
+     "year": 2020,
+     "url": "https://doi.org/10.1002/ise3.52",
+     "authors": [
+      "Hui Dong",
+      "Dan Luo",
+      "Xudong Zeng",
+      "Zhentao Zou"
+     ],
+     "sim": 0.65
+    }
+   ],
+   "search_ok": true,
+   "note": "1 similar open listing(s); 1 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 10,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 13,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

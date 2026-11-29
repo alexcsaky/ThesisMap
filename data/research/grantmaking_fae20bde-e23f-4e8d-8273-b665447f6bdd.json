@@ -1,0 +1,325 @@
+{
+ "id": "grantmaking:fae20bde-e23f-4e8d-8273-b665447f6bdd",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/b9a310dd-adc1-4383-b0f7-3460a900125c",
+ "ran_at": "2026-11-29T02:39:47.493Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6746,
+ "claims": {
+  "claims": [
+   {
+    "span": "(https://aclanthology.org/2026.acl-long.1339/)\\), but prompted personas often fail to take hold (https://arxiv.org/html/2609.05514) or fade over long interactions (https://aclanthology.org/2026.eacl-long.246/)\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2609.05514"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://aclanthology.org/2026.acl-long.1339/",
+      "https://aclanthology.org/2026.eacl-long.246/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2609.05514",
+      "ok": true,
+      "detail": "arXiv 2609.05514: \"The Failure Happens Before the Drift: The Social Dynamics of Values in LLM Agent Societies\" (2026-08-31); authors Farah Atif, Sougata Saha, Monojit Choudhury",
+      "author_match": false
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://aclanthology.org/2026.acl-long.1339/",
+      "ok": true,
+      "detail": "Page resolves: \"Why Are We Moral? An LLM-based Agent Simulation Approach to the Study of Moral Evolution - ACL Antho\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://aclanthology.org/2026.eacl-long.246/",
+      "ok": true,
+      "detail": "Page resolves: \"Persistent Personas? Role-Playing, Instruction Following, and Safety in Extended Interactions - ACL \"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "It may also help explain how traits spread: models seem to represent others with some of the same internal machinery they use for themselves, both on the assistant axis (https://arxiv.org/abs/2604.17031) and in Anthropic’s emotion vectors (https://www.anthropic.com/research/emotion-concepts-function)\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2604.17031"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://www.anthropic.com/research/emotion-concepts-function"
+     ],
+     "orgs": [
+      "Anthropic"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2604.17031",
+      "ok": true,
+      "detail": "arXiv 2604.17031: \"Where is the Mind? Persona Vectors and LLM Individuation\" (2026-04-18); authors Pierre Beckmann, Patrick Butlin",
+      "author_match": false
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.anthropic.com/research/emotion-concepts-function",
+      "ok": true,
+      "detail": "Page resolves: \"Emotion concepts in a large language model  \\ Anthropic\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "(https://arxiv.org/abs/2610.22319)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2610.22319"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2610.22319",
+      "ok": true,
+      "detail": "arXiv 2610.22319: \"A team of Gemini 4 Argon agents beats Minecraft\" (2026-10-15); authors Maxence Faldor, Satinder Singh, Roberta Raileanu",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "I’ll extract persona vectors (https://arxiv.org/abs/2507.21509) for several traits tied to the game’s tradeoffs, check that they change behavior outside the game, and confirm steered agents can still play competently\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2507.21509"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2507.21509",
+      "ok": true,
+      "detail": "arXiv 2507.21509: \"Persona Vectors: Monitoring and Controlling Character Traits in Language Models\" (2025-07-29); authors Runjin Chen, Andy Arditi, Henry Sleight, Owain Evans, Jack Lindsey",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "I’ve published some hobby projects on personality steering (https://mvonebers.com/blog/personality-neurons/), and at Theorem (https://theorem.dev/) I post\\-trained Kimi K2\\.6 agents to be better at formally verifying properties of software\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://mvonebers.com/blog/personality-neurons/",
+      "https://theorem.dev/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:published+AND+ti:some+AND+ti:hobby+AND+ti:projects+AND+ti:personality+AND+ti:steering&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://mvonebers.com/blog/personality-neurons/",
+      "ok": true,
+      "detail": "Page resolves: \"What personality fine-tuning does to individual neurons | Maggie von Ebers\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://theorem.dev/",
+      "ok": true,
+      "detail": "Page resolves: \"Theorem\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Closely related agent\\-society studies give agents personalities through prompts \\(Liao et al\\., 2026 (https://aclanthology.org/2026.acl-long.1992/); Why Are We Moral?",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://aclanthology.org/2026.acl-long.1992/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:closely+AND+ti:related+AND+ti:agent+AND+ti:society+AND+ti:studies+AND+ti:give+AND+ti:agents+AND+ti:personalities&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://aclanthology.org/2026.acl-long.1992/",
+      "ok": true,
+      "detail": "Page resolves: \"How do Role Models Shape Collective Morality? Exemplar-Driven Moral Learning in Multi-Agent Simulati\"",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 4,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Margaret von Ebers\")",
+  "username": "vonebersm",
+  "profile_url": "https://manifund.org/vonebersm",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "I’ve published some hobby projects on [personality steering](https://mvonebers.com/blog/personality-neurons/), and at [Theorem](https://theorem.dev/) I post\\-trained Kimi K2\\.6 agents to be better at formally verifying properties of software\\.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s3",
+      "label": "Their goals are not reliably aligned",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "I’ve published some hobby projects on [personality steering](https://mvonebers.com/blog/personality-neurons/), and at [Theorem](https://theorem.dev/) I post\\-trained Kimi K2\\.6 agents to be better at formally verifying properties of software\\.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "note": "No ask or no clear kind of work to compare."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 1
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 1,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 20,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

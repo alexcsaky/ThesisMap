@@ -1,0 +1,206 @@
+{
+ "id": "grantmaking:4ada3771-beda-4475-8d36-998b706eb763",
+ "title": "LEX-Aureon: Mathematical Constitutional Governance Layer for Robust LL",
+ "source_url": "https://app.grantmaking.ai/projects/90ede5d5-de41-46c6-a0cf-869594b549b7",
+ "ran_at": "2026-11-29T02:52:25.210Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 17018,
+ "claims": {
+  "claims": [
+   {
+    "span": "The resulting system is open source and publicly deployed at (lexaureon.com (http://lexaureon.com))(https://github.com/omomehinemmanuel5-boop/LEX-Aureon)  (https://github.com/omomehinemmanuel5-boop/LEX-Aureon)with a model-agnostic governance layer, constitutional state measurement, trajectory memory, governor dynami…",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "omomehinemmanuel5-boop/LEX-Aureon"
+     ],
+     "titles": [],
+     "urls": [
+      "http://lexaureon.com"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/omomehinemmanuel5-boop/LEX-Aureon",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "Cited page",
+      "url": "http://lexaureon.com",
+      "ok": true,
+      "detail": "Page resolves: \"Lex Aureon — Constitutional AI Governance for LLMs and Agents\"",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The system has produced strong results across its safety evaluations, including **0% reported attack success rate in the three benchmark results documented in the research papers(**[https://zenodo.org/records/20447244)](https://zenodo.org/records/20447244).",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.7
+     }
+    ]
+   },
+   {
+    "span": "- **Deceptive Alignment:** Advanced, autonomous models can easily feign compliance during safety training, only to execute unaligned behaviors once given tool access in deployment.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "I have built and deployed **LEX-Aureon**, a production-ready mathematical governance layer that sits between users and any LLM (or agent) to enforce three core invariants: **Continuity** (stable identity), **Reciprocity** (balanced, non-sycophantic responses), and **Sovereignty** (strong resistan…",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "**Knowledge Contribution:** If the implementation reaches its limit, the research methodology, constitutional logs, and benchmarking data serve as a high-value contribution to AI safety literature and open-source intelligence frameworks.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s6",
+      "label": "Model defects when opportunity arises",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The system is already publicly deployed and open source, with a live constitutional governor, trajectory-aware state, agent/tool-call governance, a CBF dynamics simulator, cryptographically verifiable audit receipts, and reproducible evaluation infrastructure.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The proposed next phase is therefore not simply to build more features, but to rigorously test the central hypothesis: whether a persistent, externally enforced constitutional governor can maintain measurable safety constraints as an AI system’s state and actions evolve over time.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "I have built and deployed **LEX-Aureon**, a production-ready mathematical governance layer that sits between users and any LLM (or agent) to enforce three core invariants: **Continuity** (stable identity), **Reciprocity** (balanced, non-sycophantic responses), and **Sovereignty** (strong resistance ",
+    "runs": 1
+   },
+   "scheming:s6": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "**Knowledge Contribution:** If the implementation reaches its limit, the research methodology, constitutional logs, and benchmarking data serve as a high-value contribution to AI safety literature and open-source intelligence frameworks.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "- **Deceptive Alignment:** Advanced, autonomous models can easily feign compliance during safety training, only to execute unaligned behaviors once given tool access in deployment.",
+    "runs": 1
+   },
+   "race-to-deploy:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The proposed next phase is therefore not simply to build more features, but to rigorously test the central hypothesis: whether a persistent, externally enforced constitutional governor can maintain measurable safety constraints as an AI system’s state and actions evolve over time.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.7,
+    "spread": null,
+    "span": "The system has produced strong results across its safety evaluations, including **0% reported attack success rate in the three benchmark results documented in the research papers(**[https://zenodo.org/records/20447244)](https://zenodo.org/records/20447244).",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "control",
+   "n": 10,
+   "median": 65836,
+   "p25": 30000,
+   "p75": 218513,
+   "p90": 280500,
+   "ask": 5000,
+   "percentile": 0,
+   "note": "Minimum ask $5k sits at the 0th percentile of 10 public control grants (median $66k, 90th percentile $281k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 7,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

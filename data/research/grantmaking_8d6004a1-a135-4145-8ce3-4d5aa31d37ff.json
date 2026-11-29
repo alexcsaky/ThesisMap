@@ -1,0 +1,171 @@
+{
+ "id": "grantmaking:8d6004a1-a135-4145-8ce3-4d5aa31d37ff",
+ "title": "Invisible Hands: Measuring Agent Steering of Human Researchers",
+ "source_url": "https://app.grantmaking.ai/projects/8d7247fd-0f83-48cd-ba9e-d5d049178cf6",
+ "ran_at": "2026-11-29T02:52:01.723Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 7141,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Trevor Lohrbeer\")",
+  "username": "FastFedora",
+  "profile_url": "https://manifund.org/FastFedora",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Each researcher will complete two sessions under two different interface designs, one hypothesized to better support human agency.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s1",
+      "label": "AI outcompetes humans in key roles",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Each researcher will complete two sessions under two different interface designs, one hypothesized to better support human agency.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s1",
+      "label": "AI outcompetes humans in key roles",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "How do the options agents present to human researchers alter which research paths are explored, and do steered researchers notice or feel less in control?",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "This project aims to be an initial study on how an agent could intentionally or unintentionally steer a human researcher via the options it presents toward a sub-optimal outcome while the human remains unaware and retains the feeling of being in control.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "An agent can present honest information selectively framed in such a way as to steer the human researcher towards specific research paths and away from others.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The result would be more effective use of agents for AI safety research and a retention of human agency in the research process.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "How do the options agents present to human researchers alter which research paths are explored, and do steered researchers notice or feel less in control?",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "This project aims to be an initial study on how an agent could intentionally or unintentionally steer a human researcher via the options it presents toward a sub-optimal outcome while the human remains unaware and retains the feeling of being in control.",
+    "runs": 1
+   },
+   "gradual-disempowerment:s1": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Each researcher will complete two sessions under two different interface designs, one hypothesized to better support human agency.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The result would be more effective use of agents for AI safety research and a retention of human agency in the research process.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "scalable-oversight",
+   "n": 14,
+   "median": 62150,
+   "p25": 30000,
+   "p75": 72000,
+   "p90": 100000,
+   "ask": 44800,
+   "percentile": 36,
+   "note": "Minimum ask $45k sits at the 36th percentile of 14 public scalable-oversight grants (median $62k, 90th percentile $100k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.3,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 1,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

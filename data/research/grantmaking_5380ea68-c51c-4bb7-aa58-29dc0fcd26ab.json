@@ -1,0 +1,182 @@
+{
+ "id": "grantmaking:5380ea68-c51c-4bb7-aa58-29dc0fcd26ab",
+ "title": "Refusals a Text-Only Scorer Cannot See: Structured Refusal Signals on a Synthetic Incident-Response Battery",
+ "source_url": "https://app.grantmaking.ai/projects/a855e118-a23a-4456-ba41-e6d11c5d257d",
+ "ran_at": "2026-11-29T02:46:33.608Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3694,
+ "claims": {
+  "claims": [
+   {
+    "span": "Hackathon paper: Refusals a Text-Only Scorer Cannot See: Structured Refusal Signals on a Synthetic Incident-Response Battery (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/a1c1c8a33d4f1b83-a652ba15-64a7-4e37-83ae-06498636b330-FINALPAPERv4.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/a1c1c8a33d4f1b83-a652ba15-64a7-4e37-83ae-06498636b330-FINALPAPERv4.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:refusals+AND+ti:text+AND+ti:only+AND+ti:scorer+AND+ti:cannot+AND+ti:structured&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/a1c1c8a33d4f1b83-a652ba15-64a7-4e37-83ae-06498636b330-FINALPAPERv4.pdf",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 404)",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "AI incident-response systems may fail for reasons that ordinary capability evaluations do not distinguish: model error, tool failure, provider refusal and evaluation-instrument failure can all produce superficially similar missing or incorrect outputs.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Tests whether AI refusals disrupt legitimate incident-response work and go undetected by text-only scorers when the refusal signal appears only in structured API metadata.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Funding would support replication across repeated runs, additional deployment surfaces and model families; testing whether tool definitions themselves affect refusal behaviour; and an independently authored expansion of the synthetic incident-response battery.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "I would also extend the current independent-task evaluation into stateful workflows where each forensic step consumes evidence produced by earlier steps.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s1",
+      "label": "Training instils unintended, beyond-episode goals",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Across a synthetic forensic battery, one deployment refused half the tested prompts, while a text-only scorer failed to identify every refusal because the signal existed only in structured APImetadata",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Tests whether AI refusals disrupt legitimate incident-response work and go undetected by text-only scorers when the refusal signal appears only in structured API metadata.",
+    "runs": 1
+   },
+   "scheming:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "I would also extend the current independent-task evaluation into stateful workflows where each forensic step consumes evidence produced by earlier steps.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "AI incident-response systems may fail for reasons that ordinary capability evaluations do not distinguish: model error, tool failure, provider refusal and evaluation-instrument failure can all produce superficially similar missing or incorrect outputs.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 5000,
+   "percentile": 23,
+   "note": "Minimum ask $5k sits at the 23th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.5,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 5,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 4,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

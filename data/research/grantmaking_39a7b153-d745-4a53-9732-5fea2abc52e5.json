@@ -1,0 +1,205 @@
+{
+ "id": "grantmaking:39a7b153-d745-4a53-9732-5fea2abc52e5",
+ "title": "Calibrated Auditing: When Can You Trust a Hidden-Loyalty Detector?",
+ "source_url": "https://app.grantmaking.ai/projects/632b3c96-6aa5-439d-bedf-26bff6877389",
+ "ran_at": "2026-11-29T02:50:27.602Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5986,
+ "claims": {
+  "claims": [
+   {
+    "span": "Code: github.com/PotatoChoudhary/loyal-lies (https://github.com/PotatoChoudhary/loyal-lies)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "PotatoChoudhary/loyal-lies"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/PotatoChoudhary/loyal-lies",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Hackathon paper: Loyal Lies: Auditing Secret Loyalties Under Attack and the False-Positive Problem in Blind Elicitation (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/a27d37bccefe4320-2688da0f-454e-4130-b13d-60c65968132e-loyallies.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/a27d37bccefe4320-2688da0f-454e-4130-b13d-60c65968132e-loyallies.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:loyal+AND+ti:lies+AND+ti:auditing+AND+ti:secret+AND+ti:loyalties+AND+ti:under&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/a27d37bccefe4320-2688da0f-454e-4130-b13d-60c65968132e-loyallies.pdf",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 404)",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Negative controls and published null distributions are cheap to build, work across detection methods, and can be used directly by internal safety teams, third-party evaluators, and regulators who will have to ask what an audit's error rate is.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:negative+AND+ti:controls+AND+ti:published+AND+ti:null+AND+ti:distributions+AND+ti:cheap+AND+ti:build+AND+ti:work&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Alignment audits are moving out of research and into safety cases.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Negative controls and published null distributions are cheap to build, work across detection methods, and can be used directly by internal safety teams, third-party evaluators, and regulators who will have to ask what an audit's error rate is.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "The project evaluates and stress-tests elicitation-based audits, showing they can produce false principals and proposing three trigger-agnostic checks to detect unreliable reports.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The project evaluates and stress-tests elicitation-based audits, showing they can produce false principals and proposing three trigger-agnostic checks to detect unreliable reports.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Alignment audits are moving out of research and into safety cases.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 8000,
+   "percentile": 24,
+   "note": "Minimum ask $8k sits at the 24th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 1,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 7,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

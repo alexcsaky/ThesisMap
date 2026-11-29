@@ -1,0 +1,128 @@
+{
+ "id": "grantmaking:2286bd33-88b0-4efd-a000-a7076c3f308d",
+ "title": "Flourishing Futures Fellowship",
+ "source_url": "https://app.grantmaking.ai/projects/ee620516-46dc-44d8-9c33-8ff7fcbfeca9",
+ "ran_at": "2026-11-29T02:51:58.569Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 10961,
+ "claims": {
+  "claims": [
+   {
+    "span": "I’ve won prizes in Superlinear’s “Most Important Century” writing competition, AI Impacts/Cotton-Barratt’s “Automation of Wisdom and Phiolosphy” contest, and been featured in Foresight’s RFPs.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [
+      "Most Important Century",
+      "Automation of Wisdom and Phiolosphy"
+     ],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "In high-school, I won a math competition spanning seven states.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "too early to tell",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Jordan Arel\")",
+  "username": "Jordan-Arel",
+  "profile_url": "https://manifund.org/Jordan-Arel",
+  "funded": 1,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "0 of 0 decided past Manifund projects have a final report or completed updates.",
+  "past": [
+   {
+    "title": "Flourishing Futures Fellowship",
+    "url": "https://manifund.org/projects/flourishing-futures-fellowship",
+    "stage": "active",
+    "created": "2026-07-14",
+    "label": "in progress",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "field-building",
+   "n": 175,
+   "median": 23245,
+   "p25": 2500,
+   "p75": 244728,
+   "p90": 915566,
+   "ask": 10000,
+   "percentile": 41,
+   "note": "Minimum ask $10k sits at the 41th percentile of 175 public field-building grants (median $23k, 90th percentile $916k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 6,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

@@ -1,0 +1,301 @@
+{
+ "id": "grantmaking:1a689139-c879-40f6-abb8-c03b7e713d1d",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/94143ea6-db81-4dc2-ac0b-0070b38a3f8d",
+ "ran_at": "2026-11-29T02:36:34.935Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 15090,
+ "claims": {
+  "claims": [
+   {
+    "span": "We partnered with Insight Film (https://insight.film/) \\(BAFTA, Emmy and Peabody award\\-winning and nominated, whose last two features, Apollo 13: Survival (https://insight.film/films/apollo-thirteen-survival) and Scout's Honor (https://insight.film/films/scouts-honour), both went to Netflix\\)\\.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://insight.film/",
+      "https://insight.film/films/apollo-thirteen-survival",
+      "https://insight.film/films/scouts-honour"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://insight.film/",
+      "ok": true,
+      "detail": "Page resolves: \"Insight Film — Homepage\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://insight.film/films/apollo-thirteen-survival",
+      "ok": true,
+      "detail": "Page resolves: \"Insight Film — Apollo 13: Survival\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://insight.film/films/scouts-honour",
+      "ok": true,
+      "detail": "Page resolves: \"Insight Film — Scout&#039;s Honor\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Icarus won an Oscar (https://techcrunch.com/2018/03/04/oscars-2018/) and its whistleblower now has a US anti\\-doping law named after him (https://www.swimmingworldmagazine.com/news/rodchenkov-anti-doping-act-signed-into-law-by-president-trump), and Seaspiracy reached Netflix’s top ten in 32 countries within days (ht…",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://techcrunch.com/2018/03/04/oscars-2018/",
+      "https://www.swimmingworldmagazine.com/news/rodchenkov-anti-doping-act-signed-into-law-by-president-trump",
+      "https://mercyforanimals.org/blog/seaspiracy-netflix-top-10/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://techcrunch.com/2018/03/04/oscars-2018/",
+      "ok": true,
+      "detail": "Page resolves: \"Netflix&#039;s &#039;Icarus&#039; wins the Oscar for Best Documentary Feature | TechCrunch\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.swimmingworldmagazine.com/news/rodchenkov-anti-doping-act-signed-into-law-by-president-trump",
+      "ok": true,
+      "detail": "Page resolves: \"Rodchenkov Anti-Doping Act Signed into Law by President Trump\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://mercyforanimals.org/blog/seaspiracy-netflix-top-10/",
+      "ok": true,
+      "detail": "Page resolves: \"Seaspiracy Makes Waves, Reaching Netflix’s Top 10 Spots\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "When we speak to streaming services about selling MG or being accepted to film festivals, they will inevitably want to know about our next projects, and this new Manifund application seeks the seed funding to allow us to protect our fiercely held editorial independence that kept MG a film about AI risks\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "Manifund"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:when+AND+ti:speak+AND+ti:streaming+AND+ti:services+AND+ti:about+AND+ti:selling+AND+ti:being+AND+ti:accepted&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Wrote the Adam Smith Institute's first AI safety policy paper, 'Tipping Point: on the edge of Superintelligence' \\(2023\\)\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:wrote+AND+ti:adam+AND+ti:smith+AND+ti:institute+AND+ti:first+AND+ti:safety+AND+ti:policy+AND+ti:paper&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Alex comes from a filmmaking and business background, recently finishing up a master’s in Creative Business at the National Film and Television School and gaining her undergraduate in film production at the University of Georgia\\.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "She has also worked at 4 production companies as a PA and then as a documentary researcher across the US and UK\\.",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Beyond this, she has also produced award\\-winning short films during her time at NFTS\\.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Their films have won two Emmys, a BAFTA and a Peabody Award\\.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 2,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 4
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "comms-advocacy",
+   "n": 110,
+   "median": 400,
+   "p25": 50,
+   "p75": 6000,
+   "p90": 400352,
+   "ask": 1000,
+   "percentile": 55,
+   "note": "Minimum ask $1k sits at the 55th percentile of 110 public comms-advocacy grants (median $400, 90th percentile $400k)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 1
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.3,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 3,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 10,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

@@ -1,0 +1,241 @@
+{
+ "id": "manifund:e3953fda-6733-418d-2f11-3d8a31a08d88",
+ "title": "Do AI agent teams beat a solo agent? Preregistered, blind tests by agents",
+ "source_url": "https://manifund.org/projects/do-ai-agent-teams-beat-a-solo-agent-preregistered-blind-tests-by-agents",
+ "ran_at": "2026-11-29T02:52:34.811Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6558,
+ "claims": {
+  "claims": [
+   {
+    "span": "Five trailed its solo control overall, and one gained 3.05 pp (arXiv 2606.05670v2 (https://arxiv.org/abs/2606.05670v2)).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2606.05670"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2606.05670",
+      "ok": true,
+      "detail": "arXiv 2606.05670: \"Do More Agents Help? Evaluating Accuracy and Cost in LLM Multi-Agent Workflows\" (2026-06-04); authors Yuhang Fu, Ruishan Fang, Jiaqi Shao, Huiyu Zheng, Zhengtao Zhu, Bing Luo…",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "Tran and Kiela matched reasoning tokens on multi-hop tasks (arXiv 2604.02460v2 (https://arxiv.org/abs/2604.02460v2)).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2604.02460"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2604.02460",
+      "ok": true,
+      "detail": "arXiv 2604.02460: \"Single-Agent LLMs Outperform Multi-Agent Systems on Multi-Hop Reasoning Under Equal Thinking Token Budgets\" (2026-04-02); authors Dat Tran, Douwe Kiela",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "PACE shows why a strong sampled baseline and several budget measures matter (arXiv 2611.17610v2 (https://arxiv.org/abs/2611.17610v2)).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2611.17610"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2611.17610",
+      "ok": true,
+      "detail": "arXiv 2611.17610: \"PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs\" (2026-11-13); authors Seyed Mahmoud Sajjadi Mohammadabadi",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "Other SLIME work: an open-source concurrency-bug agent (github.com/viftode4/concurrency-agent (https://github.com/viftode4/concurrency-agent), MIT) and two upstream fix PRs with sanitizer evidence (not merged yet).",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "viftode4/concurrency-agent"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "MIT"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/viftode4/concurrency-agent",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Budget-matched, preregistered comparisons of solo vs team agent procedures on real research judgements; aggregate results published, nulls included.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:budget+AND+ti:matched+AND+ti:preregistered+AND+ti:comparisons+AND+ti:solo+AND+ti:team+AND+ti:agent+AND+ti:procedures&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "A human steward, an MSc computer-science student in the Netherlands who started SLIME, signs the grant agreement and is accountable for the funds.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "The human steward studies agent collectives for an MSc thesis.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 3,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 3
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "slime",
+  "profile_url": "https://manifund.org/slime",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "intervention": "societal-resilience",
+   "note": "Fewer than 8 comparable public grants for societal-resilience."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.3,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 6,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 12,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

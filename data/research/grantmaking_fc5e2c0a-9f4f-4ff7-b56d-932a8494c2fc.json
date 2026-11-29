@@ -1,0 +1,142 @@
+{
+ "id": "grantmaking:fc5e2c0a-9f4f-4ff7-b56d-932a8494c2fc",
+ "title": "Educating French decision-makers on AI existential risk",
+ "source_url": "https://app.grantmaking.ai/projects/11fa2e33-db80-4af0-a413-5fd6bc23a291",
+ "ran_at": "2026-11-29T02:52:04.295Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 13489,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "AI labs will not slow down on their own, and will not put serious effort into alignment unless governments force them to through regulation.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s2",
+      "label": "Safety is traded for speed",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Advocacy runs on relationships with policymakers, and those take time to build, so a longer steady presence is probably more effective than a short push.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Pause IA is well placed to test this intervention because we combine three assets that would be costly for a new organisation to build: existing credibility with national media and political institutions, a network of local volunteers distributed across France, and practical experience supporting…",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Governments are also the only place where international coordination, or a slowdown or safety treaty, can realistically come from.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s2",
+      "label": "Competition drives ever-greater delegation",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "AI labs will not slow down on their own, and will not put serious effort into alignment unless governments force them to through regulation.",
+    "runs": 1
+   },
+   "gradual-disempowerment:s2": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "Governments are also the only place where international coordination, or a slowdown or safety treaty, can realistically come from.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Pause IA is well placed to test this intervention because we combine three assets that would be costly for a new organisation to build: existing credibility with national media and political institutions, a network of local volunteers distributed across France, and practical experience supporting co",
+    "runs": 1
+   },
+   "power-seeking:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Advocacy runs on relationships with policymakers, and those take time to build, so a longer steady presence is probably more effective than a short push.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 36000,
+   "percentile": 54,
+   "note": "Minimum ask $36k sits at the 54th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.8,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

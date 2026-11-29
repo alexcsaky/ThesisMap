@@ -1,0 +1,381 @@
+{
+ "id": "grantmaking:26c667f5-7da4-400b-9658-012315896ba5",
+ "title": "Formally verified autoresearch for theoretical mech interp",
+ "source_url": "https://app.grantmaking.ai/projects/0bf05c8a-676a-4702-b14d-c4d4a209a12b",
+ "ran_at": "2026-11-29T02:52:11.744Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 15076,
+ "claims": {
+  "claims": [
+   {
+    "span": "Preliminary (https://www.lesswrong.com/posts/T66BKwSufh5SfiPHm/how-many-attention-heads-do-you-need-to-do-xor-3) analyses (https://github.com/karthikviswanathn/how-many-attention-heads-xor/tree/main/lemmas/01foundationsandnormalform) hint at a mathematical abstraction (imagine Feynman diagrams for particle physics a…",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "karthikviswanathn/how-many-attention-heads-xor"
+     ],
+     "titles": [],
+     "urls": [
+      "https://www.lesswrong.com/posts/T66BKwSufh5SfiPHm/how-many-attention-heads-do-you-need-to-do-xor-3",
+      "https://www.quantumuniverse.nl/a-new-language-for-cosmology"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/karthikviswanathn/how-many-attention-heads-xor",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.lesswrong.com/posts/T66BKwSufh5SfiPHm/how-many-attention-heads-do-you-need-to-do-xor-3",
+      "ok": true,
+      "detail": "Page resolves: \"How many attention heads do you need to do XOR? — LessWrong\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.quantumuniverse.nl/a-new-language-for-cosmology",
+      "ok": true,
+      "detail": "Page resolves: \"A new language for cosmology | the Quantum Universe\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Our implementation adapts and extends the harness proposed in Numina Lean Agent, (https://arxiv.org/abs/2601.14027) tailoring it to the problem at hand.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2601.14027"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2601.14027",
+      "ok": true,
+      "detail": "arXiv 2601.14027: \"Numina-Lean-Agent: An Open and General Agentic Reasoning System for Formal Mathematics\" (2026-01-20); authors Junqi Liu, Zihao Zhou, Zekai Zhu, Marco Dos Santos, Weikun He, Jiawei Liu…",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "Need for formal verification: unverified automation can fail quietly (https://arxiv.org/abs/2605.06390).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2605.06390"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2605.06390",
+      "ok": true,
+      "detail": "arXiv 2605.06390: \"Automated alignment is harder than you think\" (2026-05-07); authors Aleksandr Bowkis, Marie Davidsen Buhl, Jacob Pfau, Geoffrey Irving",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "This question is not a purely abstract one: it grew out of my MATS work (https://github.com/karthikviswanathn/toy-models-of-preference-learning) on understanding alignment pretraining, where I study how features are represented after an attention update.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "karthikviswanathn/toy-models-of-preference-learning"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "MATS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/karthikviswanathn/toy-models-of-preference-learning",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Initial autoresearch runs (https://github.com/karthikviswanathn/how-many-attention-heads-xor/tree/codex/sprint-1/lemmas) have produced impressive results that have provided us with some good intuitions that the next phase can build on.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "karthikviswanathn/how-many-attention-heads-xor"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/karthikviswanathn/how-many-attention-heads-xor",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Stefano (https://github.com/ster-oc), Reshmi (https://www.linkedin.com/in/reshmi-l-b-5b0ab9203/) and Alan (https://www.linkedin.com/in/alan-duan/): Guide the autoresearch pipeline by suggesting the mathematical abstractions that can be used to characterize multihead attention.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://www.linkedin.com/in/reshmi-l-b-5b0ab9203/",
+      "https://www.linkedin.com/in/alan-duan/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://www.linkedin.com/in/reshmi-l-b-5b0ab9203/",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 999)",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.linkedin.com/in/alan-duan/",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 999)",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Plamen (https://github.com/pevogam): Maintains the mech interp dojo, the repository with the formally verified proofs in Lean 4.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 3,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 4
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Karthik Viswanathan\")",
+  "username": "vkarthik095",
+  "profile_url": "https://manifund.org/vkarthik095",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "**A mechanistic interpretability dojo**: an **open source** modular library in Lean 4 that formally verifies the mathematical results obtained during this project.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "Mechanistic interpretability is [an important component of a broader toolkit for AI safety and oversight](https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026#3.3.).",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "On the field building side, the project trains six early-career researchers (four dojo mentees already onboarded, two paid orchestration mentees to be recruited) at the intersection of interpretability, formal verification, and AI-assisted research, building a small talent pipeline for verified i…",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "\"[A Mathematical Framework for Transformer Circuits](https://transformer-circuits.pub/2021/framework/index.html)\" (Elhage et al., 2021) worked out the mathematics of attention from first principles, and many later mechanistic interpretability ideas (for example, induction heads) build on that fra…",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s3",
+      "label": "Learned goals diverge from intended goals",
+      "confidence": 0.5
+     }
+    ]
+   },
+   {
+    "span": "Theoretical mech interp works ([Elhage et al., 2021](https://transformer-circuits.pub/2021/framework/index.html); [Elhage et al., 2022)](https://transformer-circuits.pub/2022/toy_model/index.html) has shaped empirical interpretability by providing useful abstractions, and principled starting poin…",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "A four-month open pilot that shows where kernel-verified autoresearch works, and where it breaks, is low-cost evidence for those far larger bets on automated alignment research.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s3": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "On the field building side, the project trains six early-career researchers (four dojo mentees already onboarded, two paid orchestration mentees to be recruited) at the intersection of interpretability, formal verification, and AI-assisted research, building a small talent pipeline for verified inte",
+    "runs": 1
+   },
+   "power-seeking:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "By doing so, we are eventually working towards the goal of composing these component level theorems to understand the expressivity of the multilayer transformers.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "Mechanistic interpretability is [an important component of a broader toolkit for AI safety and oversight](https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026#3.3.).",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s3": {
+    "mean": 0.5,
+    "spread": null,
+    "span": "\"[A Mathematical Framework for Transformer Circuits](https://transformer-circuits.pub/2021/framework/index.html)\" (Elhage et al., 2021) worked out the mathematics of attention from first principles, and many later mechanistic interpretability ideas (for example, induction heads) build on that framew",
+    "runs": 1
+   },
+   "automated-ai-rnd:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Frontier models make mistakes, long derivations accumulate subtle errors, and human evaluation alone cannot reliably catch either, so automated research tends to produce results that look compelling but are quietly wrong.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 17800,
+   "percentile": 52,
+   "note": "Minimum ask $18k sits at the 52th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.8,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 12,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

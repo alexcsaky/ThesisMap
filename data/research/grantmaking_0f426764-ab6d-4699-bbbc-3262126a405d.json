@@ -1,0 +1,126 @@
+{
+ "id": "grantmaking:0f426764-ab6d-4699-bbbc-3262126a405d",
+ "title": "We’re NGMI: What Audience Responses to a Widely Viewed AI Safety Story Can Tell Us About Warning Shot Communication",
+ "source_url": "https://app.grantmaking.ai/projects/eb0047a6-195f-456d-b504-b0cc91a2445d",
+ "ran_at": "2026-11-29T02:45:40.153Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5108,
+ "claims": {
+  "claims": [
+   {
+    "span": "Hackathon paper: We’re NGMI: What Audience Responses to a Widely Viewed AI Safety Story Can Tell Us About Warning Shot Communication (https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/b42534036c1ed2b1-1d9a4c04-3db0-40bc-aaae-ebeaa31625f5-Report-Draft.pdf)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/b42534036c1ed2b1-1d9a4c04-3db0-40bc-aaae-ebeaa31625f5-Report-Draft.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:ngmi+AND+ti:what+AND+ti:audience+AND+ti:responses+AND+ti:widely+AND+ti:viewed&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/b42534036c1ed2b1-1d9a4c04-3db0-40bc-aaae-ebeaa31625f5-Report-Draft.pdf",
+      "ok": true,
+      "detail": "Page resolves",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Poorly communicated AI incidents may lead audiences to dismiss the risks, become fatalistic about the future, or treat advanced AI as an inevitable force beyond human control.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s6",
+      "label": "Humans permanently lose control of the future",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "gradual-disempowerment:s6": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Poorly communicated AI incidents may lead audiences to dismiss the risks, become fatalistic about the future, or treat advanced AI as an inevitable force beyond human control.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "comms-advocacy",
+   "n": 110,
+   "median": 400,
+   "p25": 50,
+   "p75": 6000,
+   "p90": 400352,
+   "ask": 1000,
+   "percentile": 55,
+   "note": "Minimum ask $1k sits at the 55th percentile of 110 public comms-advocacy grants (median $400, 90th percentile $400k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 9,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 4,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

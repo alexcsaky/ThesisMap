@@ -1,0 +1,416 @@
+{
+ "id": "grantmaking:33b81b03-643d-4e0d-b2a3-65c22a48d3eb",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/4cc90b0f-8cda-4d75-99f3-59d51f08a7fe",
+ "ran_at": "2026-11-29T02:39:41.385Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 9387,
+ "claims": {
+  "claims": [
+   {
+    "span": "Our report “Safe Transformative AI via a Windfall Clause (https://arxiv.org/abs/2108.09404)” shows how a Windfall Clause can be used to de\\-escalate dangerous competition dynamics even when the situation is uncertain and there is incomplete information\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2108.09404"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [
+      "Safe Transformative AI via a Windfall Clause (https://arxiv.org/abs/2108.09404)"
+     ],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2108.09404",
+      "ok": true,
+      "detail": "arXiv 2108.09404: \"Safe Transformative AI via a Windfall Clause\" (2021-08-20); authors Paolo Bova, Jonas Emanuel Müller, Benjamin Harack",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "We also build and maintain several interactive tools that let researchers and policymakers explore AI competition models directly, including the Safety\\-Performance Tradeoff web app (https://spt.modelingcooperation.com/), developed with Professor Robert Trager\\.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://spt.modelingcooperation.com/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://spt.modelingcooperation.com/",
+      "ok": true,
+      "detail": "Page resolves: \"SPT Model—Exploring Safety Insights in AI Competition\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "We would work with organizations that have the audiences and facilitation capacity to put the tool into use, similarly to how we’ve worked with Technology Strategy Roleplay previously\\.",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Paolo Bova is a PhD candidate in computer science at Teesside University, where his thesis examines how early warning systems can de\\-escalate AI competition dynamics\\.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "She worked for and was on the board of the animal welfare organization Sentience Politics and co\\-led local groups working on farmed animal welfare\\.",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Siobhan Ballan leads our partnerships and fundraising work, having previously worked at Sentience Politics and Animal Charity Evaluators\\.",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Our research network includes a DPhil candidate in international relations at the AI Governance Initiative at the University of Oxford, and leading researchers including Professor Robert Trager and Dr\\.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "University of Oxford"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Around 800 participants have taken part since 2022, of which about 200 have experienced our software\\.",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Our repositories are accessible to other researchers, and our tools have been used by PhD researchers studying AI competition\\.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "We have raised nearly $600k over the past seven years for our other work, from funders such as SFF and Foresight Institute\\.",
+    "type": "prior_funding",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://survivalandflourishing.fund/recommendations",
+      "ok": true,
+      "detail": "Survival and Flourishing Fund → Modeling Cooperation: $66,000 (2025-01, source sff)",
+      "grant": true
+     },
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://survivalandflourishing.fund/recommendations",
+      "ok": true,
+      "detail": "Survival and Flourishing Fund → Modeling Cooperation: $83,000 (2022-07, source sff)",
+      "grant": true
+     },
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://survivalandflourishing.fund/recommendations",
+      "ok": true,
+      "detail": "Survival and Flourishing Fund → Modeling Cooperation: $83,000 (2021-07, source sff)",
+      "grant": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 1,
+   "partly supported": 2,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 7
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "too early to tell",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Modeling Cooperation\")",
+  "username": "Modeling-Cooperation",
+  "profile_url": "https://manifund.org/Modeling-Cooperation",
+  "funded": 1,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "0 of 0 decided past Manifund projects have a final report or completed updates.",
+  "past": [
+   {
+    "title": "Modeling AI competition dynamics for better governance",
+    "url": "https://manifund.org/projects/modeling-ai-competition-dynamics-for-better-governance",
+    "stage": "active",
+    "created": "2026-04-15",
+    "label": "in progress",
+    "updates": 1,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "We also build and maintain several interactive tools that let researchers and policymakers explore AI competition models directly, including the [Safety\\-Performance Tradeoff web app](https://spt.modelingcooperation.com/), developed with Professor Robert Trager\\.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "Modeling Cooperation seeks funding to develop an interactive simulation of how transformative AI could affect farmed animals and how decisions by labs, governments, and animal advocates might change those outcomes\\.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s2",
+      "label": "Competition drives ever-greater delegation",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Software development \\- $25,000: Build the simulation \\(wages, AI coding agent subscriptions, API costs\\), including how it works and how people interact with it\\.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Testing and improvements \\- $5,000: Test the software and make improvements based on feedback\\.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s2",
+      "label": "Feedback loop accelerates progress",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Our upcoming research collaboration with [AIWI](https://aiwi.org/) assesses the consequences of revealing secret information about AI risks and how to make such disclosures of early warnings more credible\\.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s6",
+      "label": "Model defects when opportunity arises",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "gradual-disempowerment:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Modeling Cooperation seeks funding to develop an interactive simulation of how transformative AI could affect farmed animals and how decisions by labs, governments, and animal advocates might change those outcomes\\.",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Software development \\- $25,000: Build the simulation \\(wages, AI coding agent subscriptions, API costs\\), including how it works and how people interact with it\\.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Testing and improvements \\- $5,000: Test the software and make improvements based on feedback\\.",
+    "runs": 1
+   },
+   "power-seeking:s2": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "We also build and maintain several interactive tools that let researchers and policymakers explore AI competition models directly, including the [Safety\\-Performance Tradeoff web app](https://spt.modelingcooperation.com/), developed with Professor Robert Trager\\.",
+    "runs": 1
+   },
+   "scheming:s6": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "Our upcoming research collaboration with [AIWI](https://aiwi.org/) assesses the consequences of revealing secret information about AI risks and how to make such disclosures of early warnings more credible\\.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 500,
+   "percentile": 27,
+   "note": "Minimum ask $500 sits at the 27th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 1
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 0,
+   "numbers": 4,
+   "budget_lines": 5,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 6,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

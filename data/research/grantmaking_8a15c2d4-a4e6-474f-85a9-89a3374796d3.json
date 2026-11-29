@@ -1,0 +1,119 @@
+{
+ "id": "grantmaking:8a15c2d4-a4e6-474f-85a9-89a3374796d3",
+ "title": "When Agents Abstain, Gates Go Untested: LangGraph Authorization Audit",
+ "source_url": "https://app.grantmaking.ai/projects/74180af6-2e56-443f-a365-2cbe50a0e463",
+ "ran_at": "2026-11-29T02:41:33.368Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5296,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Independent test cases and reproducible traces would be useful in helping researchers find the sorts of failure modes that standard model behaviour benchmarks simply don't catch.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "As autonomous AI agents get access to tools, data and consequential actions then simply assessing their behaviour is no longer enough.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The work could feed into the design of better tool permission systems and more robust safety assessment of autonomous agents in high-stakes environments.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "As autonomous AI agents get access to tools, data and consequential actions then simply assessing their behaviour is no longer enough.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Independent test cases and reproducible traces would be useful in helping researchers find the sorts of failure modes that standard model behaviour benchmarks simply don't catch.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "infosec",
+   "n": 10,
+   "median": 200000,
+   "p25": 98000,
+   "p75": 223134,
+   "p90": 274000,
+   "ask": 5000,
+   "percentile": 0,
+   "note": "Minimum ask $5k sits at the 0th percentile of 10 public infosec grants (median $200k, 90th percentile $274k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

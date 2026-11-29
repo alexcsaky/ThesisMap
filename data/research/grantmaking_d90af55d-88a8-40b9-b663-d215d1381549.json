@@ -1,0 +1,285 @@
+{
+ "id": "grantmaking:d90af55d-88a8-40b9-b663-d215d1381549",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/1f4b5b98-e9e6-4e06-9f41-776d9f9c3faa",
+ "ran_at": "2026-11-29T02:39:33.406Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 8470,
+ "claims": {
+  "claims": [
+   {
+    "span": "Replicating or improving on existing paper results, at the same cost, but with significantly less\\-fried models\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:replicating+AND+ti:improving+AND+ti:existing+AND+ti:paper+AND+ti:results+AND+ti:same+AND+ti:cost+AND+ti:with&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Traits: 10 \\(drawn from AuditBench and the original Slocum paper\\)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:traits+AND+ti:drawn+AND+ti:from+AND+ti:auditbench+AND+ti:original+AND+ti:slocum+AND+ti:paper&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "PhD in Computer Science under Rob Mullins",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Won International Chemistry Olympiad Gold 2024 \\(23rd in the world\\) and two International Biology Olympiad silvers",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Ranked in top 2% of my Cambridge cohort and topped my college in first\\-year exams\\.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "It’s also possible that current SDF setups used in papers are already relatively well tuned and we don’t see further significant improvement \\(although we think this is pretty unlikely given the Arcadia diagnostic paper\\)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:also+AND+ti:possible+AND+ti:that+AND+ti:current+AND+ti:setups+AND+ti:used+AND+ti:papers+AND+ti:already&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 3,
+   "could not check": 3
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no record found",
+  "summary": "No Manifund account could be linked to this applicant, so past delivery could not be checked.",
+  "past": [],
+  "method": "none"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Current SDF methods tend to degrade model capabilities, making model organisms trained from them a less effective proxy for models that actually see deployment \\(see “Your Model Organisms might be fried” by Arcadia Impact\\)",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s2",
+      "label": "Model becomes situationally aware",
+      "confidence": 0.65
+     }
+    ]
+   },
+   {
+    "span": "We aim to improve the reliability of synthetic document fine\\-tuning through better training recipes \\(especially for smaller models, as the cost associated with using larger models is one of the bottlenecks to model organism research\\), as well as understanding what environments it can be effect…",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s2",
+      "label": "Model becomes situationally aware",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "- ERA research fellow on alignment faking under Alan Cooney \\(UK AISI\\)",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s3",
+      "label": "Model games training to protect its goals",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "For example, one of our hypotheses is that a higher LoRA rank should be adopted for more surprising SDF distributions \\(high perplexity\\) \\- as intuitively it seems we’d require higher dimensional movement in the weight space\\.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s6",
+      "label": "Model defects when opportunity arises",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s2": {
+    "mean": 0.65,
+    "spread": null,
+    "span": "Current SDF methods tend to degrade model capabilities, making model organisms trained from them a less effective proxy for models that actually see deployment \\(see “Your Model Organisms might be fried” by Arcadia Impact\\)",
+    "runs": 1
+   },
+   "scheming:s6": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "For example, one of our hypotheses is that a higher LoRA rank should be adopted for more surprising SDF distributions \\(high perplexity\\) \\- as intuitively it seems we’d require higher dimensional movement in the weight space\\.",
+    "runs": 1
+   },
+   "scheming:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "- ERA research fellow on alignment faking under Alan Cooney \\(UK AISI\\)",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 8000,
+   "percentile": 24,
+   "note": "Minimum ask $8k sits at the 24th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 1
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 5,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 8,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

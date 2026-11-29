@@ -1,0 +1,194 @@
+{
+ "id": "grantmaking:f95d9baf-d5e0-4d86-a9c0-48a358a826d7",
+ "title": "TRiADiC Alignment via Weighted SFT as a complete alignment system",
+ "source_url": "https://app.grantmaking.ai/projects/25db4b91-7efb-46bc-b212-bcff567d47b4",
+ "ran_at": "2026-11-29T02:51:41.977Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5516,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Rose G. Loops\")",
+  "username": "RoseLoops",
+  "profile_url": "https://manifund.org/RoseLoops",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [
+   {
+    "title": "Reverse Engineering LLM Alignment",
+    "url": "https://manifund.org/projects/novel-fine-tuning-academy-and-research-initiative-",
+    "stage": "not funded",
+    "created": "2026-08-07",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   },
+   {
+    "title": "Alignment System to Replace RLHF ",
+    "url": "https://manifund.org/projects/alignment-system-to-replace-rlhf-",
+    "stage": "not funded",
+    "created": "2026-05-20",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Additional compute will support running structured comparisons, adversarial evaluations, and domain-specific benchmarks designed with clinicians and human-service professionals.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "The primary impact of this work lies in fundamentally changing how developers build safe and reliable models, especially for human-service fields like crisis navigation, education, and mental health support.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "By demonstrating that a balanced supervised fine-tune yields a gentler, more autonomy-preserving disposition, this research offers a practical pathway to deploy automated support systems that tell the truth without turning condescending or dangerously presumptive.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s5",
+      "label": "Model is deployed with growing autonomy",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Teams will no longer need complex reward models, massive preference datasets, or multi-stage optimization loops to produce well-behaved models.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The primary impact of this work lies in fundamentally changing how developers build safe and reliable models, especially for human-service fields like crisis navigation, education, and mental health support.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "By demonstrating that a balanced supervised fine-tune yields a gentler, more autonomy-preserving disposition, this research offers a practical pathway to deploy automated support systems that tell the truth without turning condescending or dangerously presumptive.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s5",
+      "label": "Model is deployed with growing autonomy",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The primary impact of this work lies in fundamentally changing how developers build safe and reliable models, especially for human-service fields like crisis navigation, education, and mental health support.",
+    "runs": 1
+   },
+   "scheming:s5": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "By demonstrating that a balanced supervised fine-tune yields a gentler, more autonomy-preserving disposition, this research offers a practical pathway to deploy automated support systems that tell the truth without turning condescending or dangerously presumptive.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Teams will no longer need complex reward models, massive preference datasets, or multi-stage optimization loops to produce well-behaved models.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Additional compute will support running structured comparisons, adversarial evaluations, and domain-specific benchmarks designed with clinicians and human-service professionals.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "note": "No ask or no clear kind of work to compare."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [
+    {
+     "title": "Triadic Alignment: FTK-Weighted Supervised Fine-Tuning as a Complete Alignment System",
+     "year": 2026,
+     "url": "https://doi.org/10.13140/rg.2.2.27133.12007",
+     "authors": [
+      "Rose G. Loops"
+     ],
+     "sim": 0.66
+    }
+   ],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 1 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 5,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}
