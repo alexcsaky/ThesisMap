@@ -1,0 +1,93 @@
+{
+ "id": "manifund:530beb78-6948-1531-1b6e-4a2e36a0d006",
+ "title": "AI Safety & Education for Underserved Communities",
+ "source_url": "https://manifund.org/projects/ai-safety--education-for-underserved-communities",
+ "ran_at": "2026-11-29T02:55:32.596Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4076,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "info7",
+  "profile_url": "https://manifund.org/info7",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "note": "No ask or no clear kind of work to compare."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [
+    {
+     "title": "Pop‐Up Safety Town: Leveling the Playing Field for Children in Underserved Communities Through Injury Prevention Education",
+     "year": 2024,
+     "url": "https://doi.org/10.1111/josh.13476",
+     "authors": [
+      "Sarah Boeke",
+      "Erin Kim",
+      "Charlotte Ryan",
+      "Andrew Nobuhide Hashikawa"
+     ],
+     "sim": 0.72
+    },
+    {
+     "title": "Staff Education for Intake Clinicians on a Behavioral Health Unit at a 137-Bed Safety Net Hospital in an Underserved Community",
+     "year": 2025,
+     "url": "https://openalex.org/W7112461582",
+     "authors": [
+      "Stennis, LaTisha"
+     ],
+     "sim": 0.58
+    }
+   ],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 2 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.8,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 3,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

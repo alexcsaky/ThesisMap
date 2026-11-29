@@ -1,0 +1,183 @@
+{
+ "id": "manifund:7fbfd366-835a-7d77-9672-36802b25a25e",
+ "title": "Constraining Pretraining Data For Better, Safer Language Models",
+ "source_url": "https://manifund.org/projects/constraining-pretraining-data-for-better-safer-models",
+ "ran_at": "2026-11-29T03:03:36.057Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3547,
+ "claims": {
+  "claims": [
+   {
+    "span": "Paper (https://zenodo.org/records/24184396): https://zenodo.org/records/24184396",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://zenodo.org/records/24184396"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:paper+AND+ti:https+AND+ti:zenodo+AND+ti:records+AND+ti:24184396+AND+ti:https+AND+ti:zenodo+AND+ti:records&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://zenodo.org/records/24184396",
+      "ok": true,
+      "detail": "Page resolves: \"Constraining Language Modeling Pretraining Data by Age of Acquisition: A Small-Scale Continual Pretr\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "I constrain both web-scale pretraining data (specifically the Nemotron-CC-HQ hq-paper split) and popular commonsense benchmarks (HellaSwag, WinoGrande, PIQA, and CommonsenseQA).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:constrain+AND+ti:both+AND+ti:scale+AND+ti:pretraining+AND+ti:data+AND+ti:specifically+AND+ti:nemotron+AND+ti:paper&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "(From my paper) Figure 3: Zero-shot accuracy over training tokens.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:from+AND+ti:paper+AND+ti:figure+AND+ti:zero+AND+ti:shot+AND+ti:accuracy+AND+ti:over+AND+ti:training&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 3,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "andrewkemeklis",
+  "profile_url": "https://manifund.org/andrewkemeklis",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Train an open 7B language model on 1T tokens (focused on commonsense reasoning, in-context learning, instruction following, and performing safe everyday tasks).",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s3",
+      "label": "Model games training to protect its goals",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Train an open 7B language model on 1T tokens (focused on commonsense reasoning, in-context learning, instruction following, and performing safe everyday tasks).",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 500,
+   "percentile": 10,
+   "note": "Minimum ask $500 sits at the 10th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 10,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

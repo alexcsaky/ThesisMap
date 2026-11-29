@@ -1,0 +1,144 @@
+{
+ "id": "manifund:6abf7ed4-7879-4524-af2d-839229a255fe",
+ "title": "Verified outcome monitoring for animal-welfare interventions",
+ "source_url": "https://manifund.org/projects/verified-outcome-monitoring-for-animal-welfare-interventions",
+ "ran_at": "2026-11-29T02:54:35.955Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 2538,
+ "claims": {
+  "claims": [
+   {
+    "span": "Why me: I've shipped production dMRV for environmental outcomes; MS in environmental studies plus PhD coursework in environmental economics (computational natural-resource models); Returned Peace Corps volunteer, so remote field deployments in rough conditions are literally my background.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "Terexitarius",
+  "profile_url": "https://manifund.org/Terexitarius",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [
+   {
+    "title": "MORE: a revealed-objective audit + mandate layer for the agent economy",
+    "url": "https://manifund.org/projects/more-a-revealed-objective-audit--mandate-layer-for-the-agent-economy",
+    "stage": "proposal",
+    "created": "2026-11-17",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "### Animal welfare interventions produce outcomes in the physical world - water quality, habitat condition, animal presence - and the people funding them mostly take those outcomes on faith: self-reported photos, periodic site visits, PDFs.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s3",
+      "label": "Systems optimise measurable proxies",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Budget (\\~$35k): hardware and parts for \\~10 nodes ($6k), travel to two deployment sites ($5k), my build time on firmware and pipeline over \\~4 months ($20k), hosting and registry costs ($1.5k), documentation and partner coordination ($2.5k).",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "gradual-disempowerment:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "### Animal welfare interventions produce outcomes in the physical world - water quality, habitat condition, animal presence - and the people funding them mostly take those outcomes on faith: self-reported photos, periodic site visits, PDFs.",
+    "runs": 1
+   },
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Budget (\\~$35k): hardware and parts for \\~10 nodes ($6k), travel to two deployment sites ($5k), my build time on firmware and pipeline over \\~4 months ($20k), hosting and registry costs ($1.5k), documentation and partner coordination ($2.5k).",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "comms-advocacy",
+   "n": 110,
+   "median": 400,
+   "p25": 50,
+   "p75": 6000,
+   "p90": 400352,
+   "ask": 500,
+   "percentile": 52,
+   "note": "Minimum ask $500 sits at the 52th percentile of 110 public comms-advocacy grants (median $400, 90th percentile $400k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 7,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 4,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

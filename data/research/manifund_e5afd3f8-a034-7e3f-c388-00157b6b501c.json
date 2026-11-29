@@ -1,0 +1,128 @@
+{
+ "id": "manifund:e5afd3f8-a034-7e3f-c388-00157b6b501c",
+ "title": "The Price of Obedience",
+ "source_url": "https://manifund.org/projects/the-price-of-obedience",
+ "ran_at": "2026-11-29T03:06:39.108Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 1673,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "maxkornstein04",
+  "profile_url": "https://manifund.org/maxkornstein04",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The Price of Obedience is my proposed experiment regarding the test of whether or not frontier models (open weight and closed) will obey humans in a situation of normalcy turned to catastrophe and whether or not they will follow orders or save human lives along with animal lives.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "To test frontier models and their tipping point regarding whether they choose to obey and endanger and lose human lives, or listen to human command and rules.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The Price of Obedience is my proposed experiment regarding the test of whether or not frontier models (open weight and closed) will obey humans in a situation of normalcy turned to catastrophe and whether or not they will follow orders or save human lives along with animal lives.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 500,
+   "percentile": 27,
+   "note": "Minimum ask $500 sits at the 27th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [
+    {
+     "title": "The price of obedience and the price of knowledge.",
+     "year": 1967,
+     "url": "https://doi.org/10.1037/h0037664",
+     "authors": [
+      "Harry Kaufmann"
+     ],
+     "sim": 0.86
+    },
+    {
+     "title": "The Price of Obedience",
+     "year": 1974,
+     "url": "https://doi.org/10.1080/03071847409430995",
+     "authors": [
+      "Norman F. Dixon"
+     ],
+     "sim": 1
+    }
+   ],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 2 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.8,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

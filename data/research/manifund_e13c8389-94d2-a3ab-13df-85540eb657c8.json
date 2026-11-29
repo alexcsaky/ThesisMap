@@ -1,0 +1,182 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "On 2 November 2026 I published The Architecture of Failure: A Disclosure, with Logs (DOI 10.57967/hf/11368): five verbatim session logs with commercial language models, hashed and timestamped before release.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.57967/hf/11368"
+     ],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.57967/hf/11368",
+      "ok": true,
+      "detail": "DOI 10.57967/hf/11368: \"architecture-of-failure\" (2026, Hugging Face)",
+      "author_match": true
+     }
+    ]
+   },
+   {
+    "span": "One finding from it is published as a brief (DOI 10.5281/zenodo.24168730) with its limits stated.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.5281/zenodo.24168730"
+     ],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.24168730",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.24168730: \"Refusal collapse with tool reach in a consumer assistant\" (2026, Zenodo)",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "Every label opens on its line in the published log and the set loads in one line; anyone can test both.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:every+AND+ti:label+AND+ti:opens+AND+ti:line+AND+ti:published+AND+ti:loads+AND+ti:line+AND+ti:anyone&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "And stage A ends with a report of the rate I actually worked at, which says whether the rest of the plan is priced honestly.",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 1,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "jonprice0",
+  "profile_url": "https://manifund.org/jonprice0",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "transparency-monitoring",
+   "n": 14,
+   "median": 200000,
+   "p25": 27000,
+   "p75": 639000,
+   "p90": 3382029,
+   "ask": 4060,
+   "percentile": 7,
+   "note": "Minimum ask $4k sits at the 7th percentile of 14 public transparency-monitoring grants (median $200k, 90th percentile $3.4m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 0,
+   "numbers": 10,
+   "budget_lines": 2,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:e13c8389-94d2-a3ab-13df-85540eb657c8",
+ "title": "Labelled failure cases from five long adversarial sessions with AI models",
+ "source_url": "https://manifund.org/projects/labelled-failure-cases-from-five-long-adversarial-sessions-with-ai-models",
+ "ran_at": "2026-11-29T03:18:42.118Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4642,
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

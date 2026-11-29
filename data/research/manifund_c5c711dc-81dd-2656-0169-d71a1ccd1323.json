@@ -1,0 +1,133 @@
+{
+ "id": "manifund:c5c711dc-81dd-2656-0169-d71a1ccd1323",
+ "title": "Do AI Models Make the Same Animal-Welfare Choices in Spanish and English?",
+ "source_url": "https://manifund.org/projects/do-ai-models-make-the-same-animal-welfare-choices-in-spanish-and-english",
+ "ran_at": "2026-11-29T02:58:04.208Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6353,
+ "claims": {
+  "claims": [
+   {
+    "span": "A six-week pilot won't settle how language affects alignment broadly.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "jhoanderlu456",
+  "profile_url": "https://manifund.org/jhoanderlu456",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "I hold a degree in Mechatronics Engineering and focus on AI evaluation and interpretability.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "* **Benchmark overlap:** Other researchers are building animal-welfare evals.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "I hold a degree in Mechatronics Engineering and focus on AI evaluation and interpretability.",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "* **Benchmark overlap:** Other researchers are building animal-welfare evals.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 500,
+   "percentile": 30,
+   "note": "Minimum ask $500 sits at the 30th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

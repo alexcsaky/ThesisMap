@@ -1,0 +1,235 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "Paper: https://doi.org/10.5281/zenodo.24081591",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.5281/zenodo.24081591"
+     ],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.24081591",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.24081591: \"Covert Informants as an AI Control Protocol: Pilot Evidence and a Planned Test of Perceived Oversight\" (2026, Zenodo)",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "Code and every episode: https://github.com/Somay-kousis/Perceived-Oversight",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "Somay-kousis/Perceived-Oversight"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/Somay-kousis/Perceived-Oversight",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "A null finding still gets written up and published.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:null+AND+ti:finding+AND+ti:still+AND+ti:gets+AND+ti:written+AND+ti:published&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Attack rules were, in practice, written for keeping any agent encompassed after a second sandbox escape, and top 10% in Apart Research's AI Incident Response Sprint, on the whole.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "Apart Research"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "somaykousis",
+  "profile_url": "https://manifund.org/somaykousis",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Covert informants as an AI control protocol: from pilot to main study",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.4
+     }
+    ]
+   },
+   {
+    "span": "Police are catching fences by running the pawn shop; indeed, also, that idea is being tested as an AI control protocol.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s5": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "Police are catching fences by running the pawn shop; indeed, also, that idea is being tested as an AI control protocol.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "control",
+   "n": 10,
+   "median": 65836,
+   "p25": 30000,
+   "p75": 218513,
+   "p90": 280500,
+   "ask": 2500,
+   "percentile": 0,
+   "note": "Minimum ask $3k sits at the 0th percentile of 10 public control grants (median $66k, 90th percentile $281k)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 0.5
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 0.5
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 0.5
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 6,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:00d89abd-af7a-ba0a-8aa6-3af1b5423832",
+ "title": "Covert informants as an AI control protocol: from pilot to main study",
+ "source_url": "https://manifund.org/projects/covert-informants-as-an-ai-control-protocol-from-pilot-to-main-study",
+ "ran_at": "2026-11-29T03:18:46.218Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6372,
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

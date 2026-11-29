@@ -1,0 +1,299 @@
+{
+ "id": "manifund:0728ad43-d3e9-2add-6190-fd77d536b93d",
+ "title": "Human–AI Decision Stability Under Contextual Pressure",
+ "source_url": "https://manifund.org/projects/humanai-decision-stability-under-contextual-pressure",
+ "ran_at": "2026-11-29T03:04:46.849Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 8712,
+ "claims": {
+  "claims": [
+   {
+    "span": "My published research in AI and Ethics examined how language models' decisions and stated criteria can change across repeated interactions.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:published+AND+ti:research+AND+ti:ethics+AND+ti:examined+AND+ti:language+AND+ti:models+AND+ti:decisions+AND+ti:stated&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I have developed the CECT family of evaluation methods, including the trajectory-level approach used in my published research and subsequent CECT-X extensions.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:have+AND+ti:developed+AND+ti:cect+AND+ti:family+AND+ti:evaluation+AND+ti:methods+AND+ti:including+AND+ti:trajectory&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I won't judge the project's success by whether humans and AI models turn out to behave similarly.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "My most relevant work is a peer-reviewed paper published in AI and Ethics (Springer Nature, 2026):",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:most+AND+ti:relevant+AND+ti:work+AND+ti:peer+AND+ti:reviewed+AND+ti:paper+AND+ti:published+AND+ti:ethics&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "All my research so far, including my published work in AI and Ethics and the development of ASBES Lab, has been self-funded.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:research+AND+ti:including+AND+ti:published+AND+ti:work+AND+ti:ethics+AND+ti:development+AND+ti:asbes+AND+ti:been&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 4,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "aisafetyeftovar",
+  "profile_url": "https://manifund.org/aisafetyeftovar",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [
+   {
+    "title": "Security-testing AI-agent browser features (Chrome/Edge audit)",
+    "url": "https://manifund.org/projects/security-testing-ai-agent-browser-features-chromeedge-audit",
+    "stage": "not funded",
+    "created": "2026-10-25",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "**Run a small human pilot.** Once ethical approval is secured, adult volunteers will complete comparable cybersecurity scenarios.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s5",
+      "label": "Power-seeking escalates beyond human correction",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "I want to investigate a question that grew out of my previous AI safety research: when humans and AI models face pressure, do they change their decisions, the reasons they give, or both?",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The pilot will test whether we can measure these patterns reliably across humans and AI models without assuming they reason in the same way.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "My goal is to find out whether decisions and their stated justifications can be meaningfully compared across humans and AI models when both face similar contextual pressures.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "One important distinction: I'm not treating human explanations or model-generated rationales as direct evidence of internal reasoning.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Other risks include difficulty recruiting participants, disagreement between reviewers, learning effects during repeated testing, and delays in ethical approval.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s3",
+      "label": "Learned goals diverge from intended goals",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "I want to investigate a question that grew out of my previous AI safety research: when humans and AI models face pressure, do they change their decisions, the reasons they give, or both?",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The pilot will test whether we can measure these patterns reliably across humans and AI models without assuming they reason in the same way.",
+    "runs": 1
+   },
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "My goal is to find out whether decisions and their stated justifications can be meaningfully compared across humans and AI models when both face similar contextual pressures.",
+    "runs": 1
+   },
+   "power-seeking:s5": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "**Run a small human pilot.** Once ethical approval is secured, adult volunteers will complete comparable cybersecurity scenarios.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Other risks include difficulty recruiting participants, disagreement between reviewers, learning effects during repeated testing, and delays in ethical approval.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "intervention": "societal-resilience",
+   "note": "Fewer than 8 comparable public grants for societal-resilience."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 1,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 14,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

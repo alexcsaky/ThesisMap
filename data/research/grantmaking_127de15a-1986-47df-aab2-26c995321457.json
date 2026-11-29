@@ -1,13 +1,4 @@
 {
- "id": "grantmaking:127de15a-1986-47df-aab2-26c995321457",
- "title": "Towards Principal-Agnostic Remediation for Refusal-gated tasks in Secretly Loyal Models",
- "source_url": "https://app.grantmaking.ai/projects/65c6b8ca-0629-416c-9d26-f530c3675ee6",
- "ran_at": "2026-11-29T02:46:37.280Z",
- "llm": {
-  "enabled": false,
-  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
- },
- "text_chars": 5123,
  "claims": {
   "claims": [
    {
@@ -32,6 +23,7 @@
       "tool": "arXiv",
       "url": "https://arxiv.org/abs/2401.05566",
       "ok": true,
+      "unknown": false,
       "detail": "arXiv 2401.05566: \"Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training\" (2024-01-10); authors Evan Hubinger, Carson Denison, Jesse Mu, Mike Lambert, Meg Tong, Monte MacDiarmid…",
       "author_match": false
      }
@@ -169,11 +161,26 @@
   "overall_median": null,
   "method": "evidence only (no Claude reviewers without a key)"
  },
- "seconds": 8,
+ "id": "grantmaking:127de15a-1986-47df-aab2-26c995321457",
+ "title": "Towards Principal-Agnostic Remediation for Refusal-gated tasks in Secretly Loyal Models",
+ "source_url": "https://app.grantmaking.ai/projects/65c6b8ca-0629-416c-9d26-f530c3675ee6",
+ "ran_at": "2026-11-29T03:18:11.799Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5123,
+ "seconds": 2,
  "llm_usage": {
   "calls": 0,
   "input_tokens": 0,
   "output_tokens": 0,
   "web_searches": 0
- }
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
 }

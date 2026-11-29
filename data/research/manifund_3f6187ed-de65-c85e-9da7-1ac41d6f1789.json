@@ -1,0 +1,440 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "FOG Runtime (GitHub (https://github.com/SLYysl/fog-runtime), Preprint (https://doi.org/10.20944/preprints202609.2657.v1)), Dumbass Republic (Preprints.org ID: 245740), Constraint Ring (GitHub (https://github.com/syin31437-collab/ring-arith-toy)), GUT, and AEGIS (tests-that-can-fail (https://github.com/SLYysl/tests-t…",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.20944/preprints202609.2657.v1"
+     ],
+     "github": [
+      "SLYysl/fog-runtime",
+      "syin31437-collab/ring-arith-toy",
+      "SLYysl/tests-that-can-fail"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (Crossref)",
+      "url": "https://doi.org/10.20944/preprints202609.2657.v1",
+      "ok": true,
+      "detail": "DOI 10.20944/preprints202609.2657.v1: \"Evidence-Gated Selective Memory for Multi-Agent Exploration: Retrieval Gains and False-Warning Limits of Emergent Constraint Terrain\" (2026)",
+      "author_match": false
+     },
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/SLYysl/fog-runtime",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/syin31437-collab/ring-arith-toy",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/SLYysl/tests-that-can-fail",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Month 2 — Connect to AEGIS & FOG Runtime: Plug the referee into FOG Runtime (https://github.com/SLYysl/fog-runtime) (Preprint DOI (https://doi.org/10.20944/preprints202609.2657.v1)) and my OS-sandboxed black-box evaluator AEGIS (30 model-written test failure modes (https://github.com/SLYysl/tests-that-can-fail)).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.20944/preprints202609.2657.v1"
+     ],
+     "github": [
+      "SLYysl/fog-runtime",
+      "SLYysl/tests-that-can-fail"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (Crossref)",
+      "url": "https://doi.org/10.20944/preprints202609.2657.v1",
+      "ok": true,
+      "detail": "DOI 10.20944/preprints202609.2657.v1: \"Evidence-Gated Selective Memory for Multi-Agent Exploration: Retrieval Gains and False-Warning Limits of Emergent Constraint Terrain\" (2026)",
+      "author_match": false
+     },
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/SLYysl/fog-runtime",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/SLYysl/tests-that-can-fail",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "$4,800 for Repository-Scale Compute (3 months): Extends the multi-agent ring test to real GitHub issue repair (building on Flood (https://github.com/SLYysl/flood-v1-artifact), Zenodo (https://doi.org/10.5281/zenodo.22004500)).",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.5281/zenodo.22004500"
+     ],
+     "github": [
+      "SLYysl/flood-v1-artifact"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.22004500",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.22004500: \"Flood: Shifting Verified Work Before Task Reveal Under Controlled Overlap\" (2026, Zenodo)",
+      "author_match": true
+     },
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/SLYysl/flood-v1-artifact",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "So after I rescued my Mac, I built Agent Road (https://agent-road.brahma-technologies.com/) (GitHub (https://github.com/SLYysl/agent-road)), a cross-device bridge over Tailscale and SSH with a recovery module I named Trauma Team (from Cyberpunk: Edgerunners).",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "SLYysl/agent-road"
+     ],
+     "titles": [],
+     "urls": [
+      "https://agent-road.brahma-technologies.com/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/SLYysl/agent-road",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://agent-road.brahma-technologies.com/",
+      "ok": true,
+      "detail": "Page resolves: \"Agent Road — Run Windows Tasks with Your Mac AI Agent\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "The (ρ, κ, λ) Zero-Parameter Referee (github.com/syin31437-collab/ring-arith-toy (https://github.com/syin31437-collab/ring-arith-toy)): I derived an analytic formula with zero free parameters to predict how much error a group of agents will leak when more than half of them are wrong or poisoned.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "syin31437-collab/ring-arith-toy"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/syin31437-collab/ring-arith-toy",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Dumbass Republic (GitHub (https://github.com/SLYysl/dumbass-republic-failure-domains), Preprints.org ID: 245740) & Soft-Projection Broadcast: Why is it called Dumbass Republic?",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "SLYysl/dumbass-republic-failure-domains"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/SLYysl/dumbass-republic-failure-domains",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Just me: Shilin (Alex) Yin (ORCID: 0009-0001-5393-2202 (https://orcid.org/0009-0001-5393-2202), GitHub: syin31437-collab (https://github.com/syin31437-collab) & SLYysl (https://github.com/SLYysl)).",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://orcid.org/0009-0001-5393-2202"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://orcid.org/0009-0001-5393-2202",
+      "ok": true,
+      "detail": "Page resolves: \"ORCID\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "I am actually an undergraduate studying Television Production at the University of Westminster in London (graduating 2027).",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 1,
+   "partly supported": 4,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 3
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "syin31437",
+  "profile_url": "https://manifund.org/syin31437",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Even if some open-ended tasks fail the ρ ≥ 1 bar, we will publish the exact boundary map showing where automated multi-agent oversight works and where human or physical anchors are mathematically irreplaceable.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s2",
+      "label": "Competition drives ever-greater delegation",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "I already have the core parts working on my computers, all tested with pre-registered protocols (I freeze the pass/fail numbers in Git before running, and when my idea fails, I report it honestly):",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Without any parameter retuning, this formula predicted failure rates across 12 real LLM tasks, Federated Learning (MNIST/Fashion-MNIST, 144 cells), and 51 BIPM atomic clock labs (374 cells) with **0.038–0.071 MAE**.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Also, when you cannot tell which specific node is broken, broadcasting a soft-projection set rule _x' = P\\_C(x)_ to everyone (tested over 16,000+ trials) keeps ≥90% of good nodes safe (99.8% when |E| ≤ h+r) while pulling the drifting ones back.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "I will combine the `law-v6.1` (ρ, κ, λ) referee, the dual-scale self-check (`premise2`, which detects when the measuring scale itself is broken or correlated with the agents), EWMA sybil eviction, and soft-projection broadcast into one standard-library Python package (zero third-party runtime dep…",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s5",
+      "label": "Capable misaligned agents act at scale",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "I always write the pass/fail numbers into a frozen protocol file before running the final test:",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "I already have the core parts working on my computers, all tested with pre-registered protocols (I freeze the pass/fail numbers in Git before running, and when my idea fails, I report it honestly):",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Without any parameter retuning, this formula predicted failure rates across 12 real LLM tasks, Federated Learning (MNIST/Fashion-MNIST, 144 cells), and 51 BIPM atomic clock labs (374 cells) with **0.038–0.071 MAE**.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Also, when you cannot tell which specific node is broken, broadcasting a soft-projection set rule _x' = P\\_C(x)_ to everyone (tested over 16,000+ trials) keeps ≥90% of good nodes safe (99.8% when |E| ≤ h+r) while pulling the drifting ones back.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s5": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "I will combine the `law-v6.1` (ρ, κ, λ) referee, the dual-scale self-check (`premise2`, which detects when the measuring scale itself is broken or correlated with the agents), EWMA sybil eviction, and soft-projection broadcast into one standard-library Python package (zero third-party runtime depend",
+    "runs": 1
+   },
+   "gradual-disempowerment:s5": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "But in open-ended policy or organizational tasks, if you use another LLM's memory as the scale, my own experiment (`memscale.py`) showed that 70% of big mistakes are shared across all three major model families (for example, all of them confidently remember the exact same wrong outdated statistic).",
+    "runs": 1
+   },
+   "gradual-disempowerment:s2": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "Even if some open-ended tasks fail the ρ ≥ 1 bar, we will publish the exact boundary map showing where automated multi-agent oversight works and where human or physical anchors are mathematically irreplaceable.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "intervention": "societal-resilience",
+   "note": "Fewer than 8 comparable public grants for societal-resilience."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 4.5,
+   "milestones": 3,
+   "numbers": 26,
+   "budget_lines": 4,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:3f6187ed-de65-c85e-9da7-1ac41d6f1789",
+ "title": "Stop AI Agents from Being Stupid Together: The (ρ,κ,λ) Referee & Harness",
+ "source_url": "https://manifund.org/projects/stop-ai-agents-from-being-stupid-together-the--referee--harness",
+ "ran_at": "2026-11-29T03:18:22.812Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 12391,
+ "seconds": 9,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

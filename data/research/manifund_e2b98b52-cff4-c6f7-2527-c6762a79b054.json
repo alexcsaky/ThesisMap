@@ -1,0 +1,265 @@
+{
+ "id": "manifund:e2b98b52-cff4-c6f7-2527-c6762a79b054",
+ "title": "Sentient Futures Project Incubator",
+ "source_url": "https://manifund.org/projects/sentient-futures-project-incubator",
+ "ran_at": "2026-11-29T03:15:15.861Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6513,
+ "claims": {
+  "claims": [
+   {
+    "span": "See published projects here (https://www.sentientfutures.ai/incubator/gallery/) (filter for AI Safety & Alignment).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://www.sentientfutures.ai/incubator/gallery/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://api.openalex.org/works?filter=title.search%3Apublished%20projects%20here&per-page=3&select=id,doi,display_name,publication_year,authorships,cited_by_count,primary_location",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.sentientfutures.ai/incubator/gallery/",
+      "ok": true,
+      "detail": "Page resolves: \"SF Gallery\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Two benchmarks from our Spring 2026 cohort were merged into UK AISI's Inspect Evals, & another project reached EMNLP submission.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "UK AISI",
+      "AISI"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:benchmarks+AND+ti:from+AND+ti:spring+AND+ti:2026+AND+ti:cohort+AND+ti:were+AND+ti:merged+AND+ti:into&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "good record",
+  "rate": 1,
+  "matched_by": "listing profile",
+  "username": "liconstan",
+  "profile_url": "https://manifund.org/liconstan",
+  "funded": 3,
+  "delivered": 3,
+  "no_report": 0,
+  "summary": "3 of 3 decided past Manifund projects have a final report or completed updates.",
+  "past": [
+   {
+    "title": "Animal Advocacy Innovation Hub in the Bay Area",
+    "url": "https://manifund.org/projects/animal-advocacy-innovation-hub-in-the-bay-area",
+    "stage": "complete",
+    "created": "2025-02-20",
+    "label": "delivered (reported)",
+    "updates": 0,
+    "final_report": {
+     "date": "2026-08-19",
+     "excerpt": "Description of subprojects and results, including major changes from the original proposal We rented an office at Mox for $3,200 a month and have hosted 3 public animal welfare co-working days, \\~5 parties for AI and animal welfare people to network, and have hosted many guests for co-working. A…",
+     "url": "https://manifund.org/projects/animal-advocacy-innovation-hub-in-the-bay-area"
+    },
+    "comparison": null
+   },
+   {
+    "title": "AI Animals and Digital Minds 2025",
+    "url": "https://manifund.org/projects/ai-animals-and-digital-minds-2025",
+    "stage": "complete",
+    "created": "2024-08-20",
+    "label": "delivered (reported)",
+    "updates": 1,
+    "final_report": {
+     "date": "2025-09-15",
+     "excerpt": "Description of subprojects and results, including major changes from the original proposal Spending breakdown See details here: <https://forum.effectivealtruism.org/posts/KWpyRXzHn6JMyZiBn/ai-for-animals-2025-bay-area-retrospective",
+     "url": "https://manifund.org/projects/ai-animals-and-digital-minds-2025"
+    },
+    "comparison": null
+   },
+   {
+    "title": "AI, Animals, and Digital Minds 2024 Conference and Retreat",
+    "url": "https://manifund.org/projects/ai-animals-and-digital-minds-conference-and-retreat",
+    "stage": "complete",
+    "created": "2024-06-22",
+    "label": "delivered (reported)",
+    "updates": 0,
+    "final_report": {
+     "date": "2025-02-17",
+     "excerpt": "Description of subprojects and results, including major changes from the original proposal This project was mostly completely retroactively funded through Manifund! Thank you. Spending breakdown Please see budget linked in proposal.",
+     "url": "https://manifund.org/projects/ai-animals-and-digital-minds-conference-and-retreat"
+    },
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "**Research**: Mentored projects produce evals, benchmarks, & empirical work on key areas that are relevant to both nonhuman welfare & AI safety, like value extrapolation & internal state detection.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.7
+     }
+    ]
+   },
+   {
+    "span": "\\- [**Travel Agent Compassion (TAC)**](https://www.sentientfutures.ai/incubator/gallery/tac-animal-benchmark/): Benchmark testing whether AI travel agents avoid booking animal exploitation (e.g.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s4",
+      "label": "Misaligned agents seek power instrumentally",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "\\- Probing internal subjective states could enable humans to understand & respond to the experiences of potentially conscious or sentient AI systems.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "The Project Incubator generates field growth, research, & talent that would not otherwise exist, closing the gap between nonhuman welfare & AI safety & ultimately mitigating X-risk.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s3": {
+    "mean": 0.7,
+    "spread": null,
+    "span": "**Research**: Mentored projects produce evals, benchmarks, & empirical work on key areas that are relevant to both nonhuman welfare & AI safety, like value extrapolation & internal state detection.",
+    "runs": 1
+   },
+   "power-seeking:s4": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "\\- [**Travel Agent Compassion (TAC)**](https://www.sentientfutures.ai/incubator/gallery/tac-animal-benchmark/): Benchmark testing whether AI travel agents avoid booking animal exploitation (e.g.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "field-building",
+   "n": 175,
+   "median": 23245,
+   "p25": 2500,
+   "p75": 244728,
+   "p90": 915566,
+   "ask": 5000,
+   "percentile": 32,
+   "note": "Minimum ask $5k sits at the 32th percentile of 175 public field-building grants (median $23k, 90th percentile $916k)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 0.5
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 0.5
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 0.5
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 5,
+   "budget_lines": 5,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 4,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "id": "manifund:e1948f95-aafc-907d-0c01-bc4f4b32ea74",
+ "title": "AIPS: A Safety Guard for AI Agents and Cloud Infrastructure",
+ "source_url": "https://manifund.org/projects/aips-an-open-source-guard-that-stops-ai-agents-from-doing-harmful-things-and-u",
+ "ran_at": "2026-11-29T02:55:17.782Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5853,
+ "claims": {
+  "claims": [
+   {
+    "span": "Repo: https://github.com/harshithkala2-debug/autonomous-infrastructure-protection-system",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "harshithkala2-debug/autonomous-infrastructure-protection-system"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/harshithkala2-debug/autonomous-infrastructure-protection-system",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "And I have school, so if it doesn’t work and school gets harder, I won’t have a reason to focus on it.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "harshithkala2",
+  "profile_url": "https://manifund.org/harshithkala2",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "note": "No ask or no clear kind of work to compare."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.8,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 7,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

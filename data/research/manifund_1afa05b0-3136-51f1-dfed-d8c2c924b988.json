@@ -1,0 +1,256 @@
+{
+ "id": "manifund:1afa05b0-3136-51f1-dfed-d8c2c924b988",
+ "title": "Slot Gateway: safe turns for AI agents that share the same tools",
+ "source_url": "https://manifund.org/projects/slot-gateway-safe-turns-for-ai-agents-that-share-the-same-tools",
+ "ran_at": "2026-11-29T03:09:17.506Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6633,
+ "claims": {
+  "claims": [
+   {
+    "span": "The design is in a paper under journal review, with a public preprint available on request (project page: https://sonata42.com/slot-gateway/).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://sonata42.com/slot-gateway/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:design+AND+ti:paper+AND+ti:under+AND+ti:journal+AND+ti:review+AND+ti:with+AND+ti:public+AND+ti:preprint&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://sonata42.com/slot-gateway/",
+      "ok": true,
+      "detail": "Page resolves: \"Slot Gateway · Sonata42\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "A public dataset and a short preprint with the results, including any results that go against us.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:public+AND+ti:dataset+AND+ti:short+AND+ti:preprint+AND+ti:with+AND+ti:results+AND+ti:including+AND+ti:results&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Someone outside the team can install the gateway in front of a Git repository and reproduce our main result from the published code and instructions.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:someone+AND+ti:outside+AND+ti:team+AND+ti:install+AND+ti:gateway+AND+ti:front+AND+ti:repository+AND+ti:reproduce&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "The lead builds agentic AI systems and a typed language for agent coordination with a formally verified compiler, has published on institutional design for reliable multi-agent behaviour, has led research grants as principal investigator, and has built and run internet routing (BGP) networks since 1997.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:lead+AND+ti:builds+AND+ti:agentic+AND+ti:systems+AND+ti:typed+AND+ti:language+AND+ti:agent+AND+ti:coordination&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 4,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "sonata42",
+  "profile_url": "https://manifund.org/sonata42",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The lead brings verification and agent-coordination tooling and research on reliable multi-agent behaviour.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s4",
+      "label": "Restraint looks futile without coordination",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "The lead builds agentic AI systems and a typed language for agent coordination with a formally verified compiler, has published on institutional design for reliable multi-agent behaviour, has led research grants as principal investigator, and has built and run internet routing (BGP) networks sinc…",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s4",
+      "label": "Restraint looks futile without coordination",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "A small coordinator gives each agent a short, exclusive time slot at each tool, with a fencing token.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "When the slot is granted, the coordinator checks that what the agent read is still current, so a plan built on stale data is rejected before it writes.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "We will release the code, build the gateway as a Model Context Protocol (MCP) server, and test it with real language-model agents on real tools.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "A small coordinator gives each agent a short, exclusive time slot at each tool, with a fencing token.",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "When the slot is granted, the coordinator checks that what the agent read is still current, so a plan built on stale data is rejected before it writes.",
+    "runs": 1
+   },
+   "race-to-deploy:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "The lead brings verification and agent-coordination tooling and research on reliable multi-agent behaviour.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "note": "No ask or no clear kind of work to compare."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 1,
+   "numbers": 8,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 14,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

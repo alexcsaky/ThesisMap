@@ -1,0 +1,98 @@
+{
+ "id": "manifund:c37cde8d-0805-2db0-c5d7-495469f640c5",
+ "title": "AIOps Cockpit: Safe AI Infra via Human-in-the-Loop",
+ "source_url": "https://manifund.org/projects/aiops-cockpit-safe-ai-infra-via-human-in-the-loop",
+ "ran_at": "2026-11-29T03:05:09.981Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 1887,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "aadityamehra289",
+  "profile_url": "https://manifund.org/aadityamehra289",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "for the next 3 months, I want to make the safety really strong, first one is writing a threat model for prompt injects then secondly hire a cybersecurity guy who can test and try to hack the git preflight checks",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "for the next 3 months, I want to make the safety really strong, first one is writing a threat model for prompt injects then secondly hire a cybersecurity guy who can test and try to hack the git preflight checks",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "infosec",
+   "n": 10,
+   "median": 200000,
+   "p25": 98000,
+   "p75": 223134,
+   "p90": 274000,
+   "ask": 500,
+   "percentile": 0,
+   "note": "Minimum ask $500 sits at the 0th percentile of 10 public infosec grants (median $200k, 90th percentile $274k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

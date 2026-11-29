@@ -1,0 +1,117 @@
+{
+ "id": "manifund:b84f402a-9def-233e-93ac-d1427d2ee762",
+ "title": "External Python Guardrails for LLM Agents: 150-Task Calibration",
+ "source_url": "https://manifund.org/projects/external-python-guardrails-for-llm-agents-150-task-calibration",
+ "ran_at": "2026-11-29T02:54:01.893Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4771,
+ "claims": {
+  "claims": [
+   {
+    "span": "Even if that happens, the public output remains solid: the 150-task benchmark, evaluation scripts, and raw failure logs will still be published openly on Zenodo under CC-BY-4.0 for other researchers to test and improve.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:even+AND+ti:that+AND+ti:happens+AND+ti:public+AND+ti:output+AND+ti:remains+AND+ti:solid+AND+ti:task&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "open-innovationsystems",
+  "profile_url": "https://manifund.org/open-innovationsystems",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "This $2,000 grant will cover 6 weeks of focused testing to expand my benchmark to 150 multi-step tasks and tune the threshold so the guard catches false claims without blocking normal user questions.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "This $2,000 grant will cover 6 weeks of focused testing to expand my benchmark to 150 multi-step tasks and tune the threshold so the guard catches false claims without blocking normal user questions.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "intervention": "societal-resilience",
+   "note": "Fewer than 8 comparable public grants for societal-resilience."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 1,
+   "numbers": 11,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

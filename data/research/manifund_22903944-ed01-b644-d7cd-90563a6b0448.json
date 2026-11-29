@@ -1,0 +1,176 @@
+{
+ "id": "manifund:22903944-ed01-b644-d7cd-90563a6b0448",
+ "title": "Inline activation control for LLM serving in vLLM",
+ "source_url": "https://manifund.org/projects/inline-activation-control-for-production-llm-serving",
+ "ran_at": "2026-11-29T03:11:30.231Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6268,
+ "claims": {
+  "claims": [
+   {
+    "span": "If that happens or if getting the attention view inside fused vLLM kernels costs too much latency, I will ship a residual-only version of the vLLM controller,publish the kernel profiling numbers, and release the negative result and test suite (as I did in Phase 1 and in https://github.com/rajarshighoshal/computation…",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "rajarshighoshal/computation-boundary-evidence"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/rajarshighoshal/computation-boundary-evidence",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "ACL 2026 SRW paper: \\[https://aclanthology.org/2026.acl-srw.13/]%28https://aclanthology.org/2026.acl-srw.13/%29; here I have studied how internal activations can be used to understand behavioral changes before the outputs",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://aclanthology.org/2026.acl-srw.13/",
+      "https://aclanthology.org/2026.acl-srw.13/%29"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:2026+AND+ti:paper+AND+ti:https+AND+ti:aclanthology+AND+ti:2026+AND+ti:28https+AND+ti:aclanthology+AND+ti:2026&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://aclanthology.org/2026.acl-srw.13/",
+      "ok": true,
+      "detail": "Page resolves: \"Think Less, Code Better: Probing When Chain-of-Thought Hurts and How to Route Around It - ACL Anthol\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://aclanthology.org/2026.acl-srw.13/%29",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 404)",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "rajarshighoshal1",
+  "profile_url": "https://manifund.org/rajarshighoshal1",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "* Previously Senior ML Engineer at Microsoft Azure OpenAI (owned GPT-4o and GPT-4o mini release validation and latency testing, cutting release evals from 3-4 days to 1), Senior ML Engineer at REAL Brokerage (agent verification layers and Temporal pre-merge gates), and Senior Data Scientist at IB…",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Because fused attention in vLLM does not materialize the full attention weight matrix in memory, I will test cheaper approximations for the attention signal and check how much correction accuracy drops.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Because fused attention in vLLM does not materialize the full attention weight matrix in memory, I will test cheaper approximations for the attention signal and check how much correction accuracy drops.",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "* Previously Senior ML Engineer at Microsoft Azure OpenAI (owned GPT-4o and GPT-4o mini release validation and latency testing, cutting release evals from 3-4 days to 1), Senior ML Engineer at REAL Brokerage (agent verification layers and Temporal pre-merge gates), and Senior Data Scientist at IBM (",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "note": "No ask or no clear kind of work to compare."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 4.3,
+   "milestones": 3,
+   "numbers": 3,
+   "budget_lines": 5,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 5,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

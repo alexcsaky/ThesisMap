@@ -1,0 +1,175 @@
+{
+ "id": "manifund:e2f0134b-fb53-28c7-703f-18b3c6976b95",
+ "title": "Pivoting my 15.5K-subscriber YouTube channel to AI x-risk documentaries.",
+ "source_url": "https://manifund.org/projects/pivoting-my-155k-subscriber-youtube-channel-to-ai-x-risk-documentaries",
+ "ran_at": "2026-11-29T03:10:58.084Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3230,
+ "claims": {
+  "claims": [
+   {
+    "span": "I already have >15,500 subscribers and documentaries with 1.1M+ views about real events in Minecraft so I believe this could be successful.",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "For example the HuggingFace incident, AI2027 (a video about this is what got me worried about x-risk in the first place), AI2040 etc.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "The video is not engaging enough/thumbnail doesn't hook the viewers, the niche change doesn't make viewers stick (this may or may not happen, the last time I changed niche I got 500K views), production runs late/delays, or an inaccuracy in the script.",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "I have gotten a grant from BlueDot for my pilot video for the full amount, which later got retracted due to me being under 18\\.",
+    "type": "prior_funding",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://app.grantmaking.ai/database",
+      "ok": true,
+      "none": true,
+      "detail": "No public grant found to nikita antolovic"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 3
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "antolovicnikita7",
+  "profile_url": "https://manifund.org/antolovicnikita7",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The current narrative around AI is a false sense of dismissal; I believe I can translate the arguments for AI safety into a legible format for my audience through a documentary format enabling them to become aware of the risks.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s1",
+      "label": "Actors race for decisive advantage",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s1": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "The current narrative around AI is a false sense of dismissal; I believe I can translate the arguments for AI safety into a legible format for my audience through a documentary format enabling them to become aware of the risks.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "comms-advocacy",
+   "n": 110,
+   "median": 400,
+   "p25": 50,
+   "p75": 6000,
+   "p90": 400352,
+   "ask": 2900,
+   "percentile": 58,
+   "note": "Minimum ask $3k sits at the 58th percentile of 110 public comms-advocacy grants (median $400, 90th percentile $400k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 0,
+   "numbers": 6,
+   "budget_lines": 1,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

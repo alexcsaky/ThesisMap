@@ -1,0 +1,348 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "(arxiv.org/abs/2606.25487).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2606.25487"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2606.25487",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2606.25487: \"How Reliable Is Your Jailbreak Judge? Calibration and Adversarial Robustness of Automated ASR Scoring\" (2026-06-24); authors Yang Gao",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "2025, arxiv.org/abs/2502.03407) sets its threshold so only 1% of ordinary chat answers (ones with nothing to do with deception) get flagged, and its per-item scores are public.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2502.03407"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2502.03407",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2502.03407: \"Detecting Strategic Deception Using Linear Probes\" (2025-02-05); authors Nicholas Goldowsky-Dill, Bilal Chughtai, Stefan Heimersheim, Marius Hobbhahn",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "The pilot is done and public: github.com/EconLearn/judges-hardcases.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "EconLearn/judges-hardcases"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/EconLearn/judges-hardcases",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Code and report: github.com/EconLearn/aimo-interp-difficulty-vs-fragility (also on OpenReview: openreview.net/forum?id=kxa8HTLglU).",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "EconLearn/aimo-interp-difficulty-vs-fragility"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/EconLearn/aimo-interp-difficulty-vs-fragility",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "2nd of 66 in a 9-day round of the Huawei Optimization Tournament (1st of the 46 students); 4th of 110 in Learn2Design 2026, a NeurIPS competition on designing gravitational-wave detectors (1st of 67 in Round 3); the next term of Erdős problem #293 (OEIS A400352, linked from erdosproblems.com/293); and a merged pull …",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "ScrollPrize/villa"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/ScrollPrize/villa",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:round+AND+ti:huawei+AND+ti:optimization+AND+ti:tournament+AND+ti:students+AND+ti:learn2design+AND+ti:2026+AND+ti:neurips&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Raters won't see the old labels, what the judges said, or each other's votes.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Apollo Research's probe paper (Goldowsky-Dill et al.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "Apollo Research"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:apollo+AND+ti:research+AND+ti:probe+AND+ti:paper+AND+ti:goldowsky+AND+ti:dill&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "The paper already checks what happens when ambiguous answers are included (Appendix E).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:paper+AND+ti:already+AND+ti:checks+AND+ti:what+AND+ti:happens+AND+ti:when+AND+ti:ambiguous+AND+ti:answers&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Then, at the paper's own threshold, I'll report how many deceptive answers the probe catches and how many honest answers it flags, for hard and easy answers in each dataset.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:then+AND+ti:paper+AND+ti:threshold+AND+ti:report+AND+ti:many+AND+ti:deceptive+AND+ti:answers+AND+ti:probe&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "The probe stage is done if the paper's baseline reproduces, the hard/easy grouping passes the check I set in advance, and the fixed-threshold results are out.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:probe+AND+ti:stage+AND+ti:done+AND+ti:paper+AND+ti:baseline+AND+ti:reproduces+AND+ti:hard+AND+ti:easy&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 2,
+   "contradicted": 0,
+   "not found": 5,
+   "could not check": 3
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "econslearn",
+  "profile_url": "https://manifund.org/econslearn",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "adversarial-robustness",
+   "n": 31,
+   "median": 295000,
+   "p25": 50000,
+   "p75": 330000,
+   "p90": 575000,
+   "ask": 650,
+   "percentile": 0,
+   "note": "Minimum ask $650 sits at the 0th percentile of 31 public adversarial-robustness grants (median $295k, 90th percentile $575k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 0,
+   "numbers": 7,
+   "budget_lines": 1,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:3af56532-d7e2-d0cd-be8d-5531b2d79fe6",
+ "title": "Checking jailbreak judges on cases people disagree about",
+ "source_url": "https://manifund.org/projects/checking-jailbreak-judges-on-cases-people-disagree-about",
+ "ran_at": "2026-11-29T03:18:40.057Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 10251,
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

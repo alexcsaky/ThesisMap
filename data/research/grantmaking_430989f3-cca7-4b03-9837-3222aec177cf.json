@@ -1,13 +1,4 @@
 {
- "id": "grantmaking:430989f3-cca7-4b03-9837-3222aec177cf",
- "title": "The Persona Is Still There, but Who Is Speaking? Latent Identity Reversion in Persistent AI Agents",
- "source_url": "https://app.grantmaking.ai/projects/44b7ba1d-d03a-4a45-9cf5-1156cd89bbb2",
- "ran_at": "2026-11-29T02:47:11.492Z",
- "llm": {
-  "enabled": false,
-  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
- },
- "text_chars": 7278,
  "claims": {
   "claims": [
    {
@@ -34,6 +25,7 @@
       "tool": "arXiv",
       "url": "https://arxiv.org/abs/2610.01490",
       "ok": true,
+      "unknown": false,
       "detail": "arXiv 2610.01490: \"The Persona Is Still There, but Who Is Speaking? Latent Identity Reversion in Persistent AI Agents\" (2026-10-01); authors David Fraile Navarro",
       "author_match": true
      }
@@ -270,11 +262,26 @@
   "overall_median": null,
   "method": "evidence only (no Claude reviewers without a key)"
  },
- "seconds": 10,
+ "id": "grantmaking:430989f3-cca7-4b03-9837-3222aec177cf",
+ "title": "The Persona Is Still There, but Who Is Speaking? Latent Identity Reversion in Persistent AI Agents",
+ "source_url": "https://app.grantmaking.ai/projects/44b7ba1d-d03a-4a45-9cf5-1156cd89bbb2",
+ "ran_at": "2026-11-29T03:18:13.393Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 7278,
+ "seconds": 0,
  "llm_usage": {
   "calls": 0,
   "input_tokens": 0,
   "output_tokens": 0,
   "web_searches": 0
- }
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
 }

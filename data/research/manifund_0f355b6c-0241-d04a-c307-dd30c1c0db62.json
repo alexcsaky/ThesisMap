@@ -1,0 +1,169 @@
+{
+ "id": "manifund:0f355b6c-0241-d04a-c307-dd30c1c0db62",
+ "title": "Lemma: tamper-evident evidence trails for AI scientific auditing",
+ "source_url": "https://manifund.org/projects/lemma-tamper-evident-evidence-trails-for-ai-scientific-auditing",
+ "ran_at": "2026-11-29T03:01:17.221Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3586,
+ "claims": {
+  "claims": [
+   {
+    "span": "I've identified one to date - \"falsified\" verdicts were due to the fit window of the audit script, not the claim in the paper.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:identified+AND+ti:date+AND+ti:falsified+AND+ti:verdicts+AND+ti:were+AND+ti:window+AND+ti:audit+AND+ti:script&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Lemma today: 10 finished sealed paper audits, an automated judge, sandboxed execution, a reviewer-reference mechanism, and a Hermes plugin in the plugin catalog.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:lemma+AND+ti:today+AND+ti:finished+AND+ti:sealed+AND+ti:paper+AND+ti:audits+AND+ti:automated+AND+ti:judge&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "A pre-release version was successful in an ICML agent-reproductions challenge from start to finish.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "ICML"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:release+AND+ti:version+AND+ti:successful+AND+ti:icml+AND+ti:agent+AND+ti:reproductions+AND+ti:challenge+AND+ti:from&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 3,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "papaandthejimjams",
+  "profile_url": "https://manifund.org/papaandthejimjams",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "I tested four tampering types, and a falsely extended record was only detected because of an external anchor.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.6
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s4": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "I tested four tampering types, and a falsely extended record was only detected because of an external anchor.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "intervention": "societal-resilience",
+   "note": "Fewer than 8 comparable public grants for societal-resilience."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 1,
+   "numbers": 5,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 11,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

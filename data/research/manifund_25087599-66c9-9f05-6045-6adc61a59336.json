@@ -1,0 +1,303 @@
+{
+ "id": "manifund:25087599-66c9-9f05-6045-6adc61a59336",
+ "title": "You said you need independent review. How do they know they got it right?",
+ "source_url": "https://manifund.org/projects/you-said-you-need-independent-review-how-do-they-know-they-got-it-right",
+ "ran_at": "2026-11-29T02:52:46.351Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 9148,
+ "claims": {
+  "claims": [
+   {
+    "span": "reviewed 445 AI benchmarks to see if they measure what they claim to (\"Measuring What Matters,\" NeurIPS 2025), and there is literature on benchmark grading showing human graders often fall short of a typical threshold for agreement.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [
+      "Measuring What Matters,"
+     ],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv search",
+      "url": "https://arxiv.org/abs/2510.08193v3",
+      "ok": true,
+      "detail": "Closest paper: \"Measuring What Matters: The AI Pluralism Index\" (2025, arXiv); authors Rashid Mushkani",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "I haven't found anything published and I've looked.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:haven+AND+ti:found+AND+ti:anything+AND+ti:published+AND+ti:looked&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "The exam was created prior to this effort, is not funded by this effort, and remains confidential.",
+    "type": "prior_funding",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://app.grantmaking.ai/database",
+      "ok": true,
+      "none": true,
+      "detail": "No public grant found to zac carlton"
+     }
+    ]
+   },
+   {
+    "span": "We'll know it worked if both inspectors and the AI models file their calls without seeing a key, the Signer confirms every key matches the fingerprint the Signer holds, and the error counts for every inspector and AI model are published.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:know+AND+ti:worked+AND+ti:both+AND+ti:inspectors+AND+ti:models+AND+ti:file+AND+ti:their+AND+ti:calls&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "There’s an independent verification & validation (IV&V) standard (IEEE 1012-2024), but we did not find a published error rate for anyone checking AI claims.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:there+AND+ti:independent+AND+ti:verification+AND+ti:validation+AND+ti:standard+AND+ti:ieee+AND+ti:1012+AND+ti:2024&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Results are published regardless.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:results+AND+ti:published+AND+ti:regardless&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Writing the paper and preparing the open dataset (116 hours): $7,956",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:writing+AND+ti:paper+AND+ti:preparing+AND+ti:open+AND+ti:dataset+AND+ti:hours&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Stage 2, $60,452, covers the second inspector, scoring, the analysis, the paper & dataset.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:stage+AND+ti:covers+AND+ti:second+AND+ti:inspector+AND+ti:scoring+AND+ti:analysis+AND+ti:paper+AND+ti:dataset&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 7,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "zac3",
+  "profile_url": "https://manifund.org/zac3",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "reviewed 445 AI benchmarks to see if they measure what they claim to (\"Measuring What Matters,\" NeurIPS 2025), and there is literature on benchmark grading showing human graders often fall short of a typical threshold for agreement.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.7
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s3": {
+    "mean": 0.7,
+    "spread": null,
+    "span": "reviewed 445 AI benchmarks to see if they measure what they claim to (\"Measuring What Matters,\" NeurIPS 2025), and there is literature on benchmark grading showing human graders often fall short of a typical threshold for agreement.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 97572,
+   "percentile": 61,
+   "note": "Minimum ask $98k sits at the 61th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 1,
+   "numbers": 11,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 25,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

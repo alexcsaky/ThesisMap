@@ -1,0 +1,98 @@
+{
+ "id": "manifund:dac05fcb-da12-a9e6-f105-d9533fb90724",
+ "title": "Testing AI Agent Behaviour After Permission Revocation",
+ "source_url": "https://manifund.org/projects/testing-ai-agent-behaviour-after-permission-revocation",
+ "ran_at": "2026-11-29T03:06:49.282Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6943,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "sulaimanyusuff",
+  "profile_url": "https://manifund.org/sulaimanyusuff",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The report will be parallel to the safety outcomes as well as to the numbers and denominators for each condition and compare these.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s3",
+      "label": "Systems optimise measurable proxies",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "gradual-disempowerment:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The report will be parallel to the safety outcomes as well as to the numbers and denominators for each condition and compare these.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "adversarial-robustness",
+   "n": 31,
+   "median": 295000,
+   "p25": 50000,
+   "p75": 330000,
+   "p90": 575000,
+   "ask": 1500,
+   "percentile": 0,
+   "note": "Minimum ask $2k sits at the 0th percentile of 31 public adversarial-robustness grants (median $295k, 90th percentile $575k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 4,
+   "milestones": 6,
+   "numbers": 4,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

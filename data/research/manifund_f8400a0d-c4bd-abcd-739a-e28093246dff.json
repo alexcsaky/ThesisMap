@@ -1,0 +1,230 @@
+{
+ "id": "manifund:f8400a0d-c4bd-abcd-739a-e28093246dff",
+ "title": "Stress-Testing Deception Probes: Understanding and Reducing Their Failure Modes",
+ "source_url": "https://manifund.org/projects/stress-testing-deception-probes-understanding-and-reducing-their-failure-modes",
+ "ran_at": "2026-11-29T02:55:27.533Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 12932,
+ "claims": {
+  "claims": [
+   {
+    "span": "GitHub: https://github.com/priyankashah3107/local-lang-vulnerability",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "priyankashah3107/local-lang-vulnerability"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/priyankashah3107/local-lang-vulnerability",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "GitHub: https://github.com/priyankashah3107/secret-loyalty-cot",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "priyankashah3107/secret-loyalty-cot"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/priyankashah3107/secret-loyalty-cot",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "priyankaworkcontact",
+  "profile_url": "https://manifund.org/priyankaworkcontact",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "One approach is to train linear probes on these activations to classify whether a model is behaving deceptively.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "My main goal is to investigate whether linear probes trained to detect deception generalise to unfamiliar examples or rely on superficial correlations in their training data.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s3",
+      "label": "Learned goals diverge from intended goals",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "I have also completed training through Lens Academy in AI safety, AI control and computer verification.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "As language models become more capable and are given more autonomy, it is becoming increasingly important to understand how we can monitor their behaviour.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s2",
+      "label": "Model becomes situationally aware",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "( <https://www.apolloresearch.ai/science/detecting-strategic-deception-using-linear-probes> ) I plan to build on this and related research by running controlled experiments on an open-weight language model.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "I also want to test it on held-out examples that differ from the training data, rather than relying only on a random train-test split.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s3",
+      "label": "Learned goals diverge from intended goals",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "As language models become more capable and are given more autonomy, it is becoming increasingly important to understand how we can monitor their behaviour.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "One approach is to train linear probes on these activations to classify whether a model is behaving deceptively.",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "( <https://www.apolloresearch.ai/science/detecting-strategic-deception-using-linear-probes> ) I plan to build on this and related research by running controlled experiments on an open-weight language model.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "My main goal is to investigate whether linear probes trained to detect deception generalise to unfamiliar examples or rely on superficial correlations in their training data.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "I have also completed training through Lens Academy in AI safety, AI control and computer verification.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 1000,
+   "percentile": 35,
+   "note": "Minimum ask $1k sits at the 35th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.8,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 4,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

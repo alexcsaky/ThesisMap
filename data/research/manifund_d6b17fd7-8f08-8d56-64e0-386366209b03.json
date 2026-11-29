@@ -1,0 +1,192 @@
+{
+ "id": "manifund:d6b17fd7-8f08-8d56-64e0-386366209b03",
+ "title": "Support the Effective Altruism community in Somalia ",
+ "source_url": "https://manifund.org/projects/support-the-effective-altruism-community-in-somalia-",
+ "ran_at": "2026-11-29T03:11:26.735Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6183,
+ "claims": {
+  "claims": [
+   {
+    "span": "Published the prioritisation report by Jun 2027 and share it with relevant stakeholders.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:published+AND+ti:prioritisation+AND+ti:report+AND+ti:2027+AND+ti:share+AND+ti:with+AND+ti:relevant+AND+ti:stakeholders&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "EA Introductory Fellowship secured 40 sign-ups, with 13 of participants finishing the first cohort.",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Two introductory EA talks, including one for students at Citycot University, attended by 13 students.",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "A monthly newsletter sharing opportunities, news, and updates, with 70 subscribers and a 30% open rate.",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "These activities have helped us build a community of around 50 members across Somalia and the diaspora.",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 4
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "abdillaali7",
+  "profile_url": "https://manifund.org/abdillaali7",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Our goal is to build a sustainable, well governed Effective Altruism community in Somalia that enables people to direct their career, resources towards the opportunities where they can achieve the greatest impact.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Our goal is to build a sustainable, well governed Effective Altruism community in Somalia that enables people to direct their career, resources towards the opportunities where they can achieve the greatest impact.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 3800,
+   "percentile": 30,
+   "note": "Minimum ask $4k sits at the 30th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 1,
+   "numbers": 5,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 4,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

@@ -1,0 +1,394 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "She has published two related papers: The Epistemic Stack (https://doi.org/10.5281/zenodo.24058216) and Different Variables, Not Deficits (https://doi.org/10.5281/zenodo.23288007) (https://doi.org/10.5281/zenodo.23288007%29).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.5281/zenodo.24058216",
+      "10.5281/zenodo.23288007",
+      "10.5281/zenodo.23288007%29"
+     ],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.24058216",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.24058216: \"The Epistemic Stack: How Structural Tools Drift Toward Social Heuristics: From Cognition to Institutions to Machines\" (2026, Zenodo)",
+      "author_match": false
+     },
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.23288007",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.23288007: \"Different Variables, Not Deficits: A Predictive-Processing Hypothesis of Systemizer and Synthesizer Cognition (The Variable Zero Hypothesis)\" (2026, Zenodo)",
+      "author_match": false
+     },
+     {
+      "tool": "DOI (doi.org)",
+      "url": "https://doi.org/10.5281/zenodo.23288007%29",
+      "ok": false,
+      "unknown": false,
+      "detail": "DOI 10.5281/zenodo.23288007%29: DOI is not registered",
+      "author_match": null
+     }
+    ]
+   },
+   {
+    "span": "This test comes from her paper The Neurotypical Heuristic in Artificial Intelligence (https://doi.org/10.5281/zenodo.23573682) (https://doi.org/10.5281/zenodo.23573682%29), where it is one of seven proposed falsification tests, each with stated criteria for what would count against the hypothesis.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.5281/zenodo.23573682",
+      "10.5281/zenodo.23573682%29"
+     ],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.23573682",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.23573682: \"The Neurotypical Heuristic in Artificial Intelligence: A Hypothesis on How the Majority's Social Heuristics Pass Through Training Data, Human Feedback and Agent Groups into Machine Behavior\" (2026, Zenodo)",
+      "author_match": false
+     },
+     {
+      "tool": "DOI (doi.org)",
+      "url": "https://doi.org/10.5281/zenodo.23573682%29",
+      "ok": false,
+      "unknown": false,
+      "detail": "DOI 10.5281/zenodo.23573682%29: DOI is not registered",
+      "author_match": null
+     }
+    ]
+   },
+   {
+    "span": "In a 2026 MIT study, 13 language-model agents ran for 30 hours on a simulated island with no assigned task (Cloos et al., 2026, arXiv:2610.07130).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2610.07130"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "MIT"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2610.07130",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2610.07130: \"Is this machine playing?\" (2026-10-05); authors Nathan Cloos, Antonio Norelli, Daniel Durbin, Jacob Andreas, Daniela Rus, Phillip Isola",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "Its prompts are published and unusually strong: the persona file told each agent it was \"becoming someone\" and should \"be human\", and whenever an agent stopped, an automatic message asked it not to stop.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [
+      "becoming someone"
+     ],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "OpenAlex",
+      "url": "https://doi.org/10.2307/j.ctv1v7zd6d.18",
+      "ok": true,
+      "detail": "Closest paper: \"Becoming Someone\" (2005, University of Arkansas Press eBooks); authors ",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "Data, code, prompts and a preprint are published at the end.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:data+AND+ti:code+AND+ti:prompts+AND+ti:preprint+AND+ti:published&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Month 4: analysis, preprint, open data and code.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:month+AND+ti:analysis+AND+ti:preprint+AND+ti:open+AND+ti:data+AND+ti:code&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Concretely: the hypotheses and analyses are registered before the main runs; all arms are run with the same model version and settings; the agents' language is coded by independent coders blind to the arm; and the data, code and a preprint are published within four months.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:concretely+AND+ti:hypotheses+AND+ti:analyses+AND+ti:registered+AND+ti:before+AND+ti:main+AND+ti:runs+AND+ti:arms&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Together they reached over 300 views and 70 downloads within five weeks of publication.",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "He has worked for Het Financieele Dagblad and for semi-government organizations in the Netherlands, where he was responsible for AI work on live traffic and infrastructure data.",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 4,
+   "contradicted": 0,
+   "not found": 3,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "guiseppina",
+  "profile_url": "https://manifund.org/guiseppina",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "**The problem.** AI safety increasingly depends on watching what agents do, in evaluations, red-teaming and research.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "If evaluations cannot separate prompt from model, they misjudge risk in both directions: alarming behavior may be an artifact, and real tendencies may be hidden behind a benign prompt.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "**This project** measures that split directly and tests one cheap safety pattern: a rule that makes agents stop and ask when a goal or scope is undefined.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Its prompts are published and unusually strong: the persona file told each agent it was \"becoming someone\" and should \"be human\", and whenever an agent stopped, an automatic message asked it not to stop.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Measure how strongly prompts shape what human observers read into agent behavior.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "**The problem.** AI safety increasingly depends on watching what agents do, in evaluations, red-teaming and research.",
+    "runs": 1
+   },
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "**This project** measures that split directly and tests one cheap safety pattern: a rule that makes agents stop and ask when a goal or scope is undefined.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "intervention": "societal-resilience",
+   "note": "Fewer than 8 comparable public grants for societal-resilience."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 4.5,
+   "milestones": 6,
+   "numbers": 4,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:1810899f-2cae-3b9c-12db-ab24fbc48a4b",
+ "title": "How Much of the Agent Is the Prompt?",
+ "source_url": "https://manifund.org/projects/how-much-of-the-agent-is-the-prompt",
+ "ran_at": "2026-11-29T03:18:37.332Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 10182,
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

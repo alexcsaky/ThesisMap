@@ -1,0 +1,219 @@
+{
+ "id": "manifund:7c87b79c-aba1-a4e6-e584-a5d7a284f9ba",
+ "title": "Open-source auditor for LLM eval loopholes and SAE privacy leaks",
+ "source_url": "https://manifund.org/projects/open-source-auditor-for-llm-eval-loopholes-and-sae-privacy-leaks",
+ "ran_at": "2026-11-29T02:53:18.623Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 7308,
+ "claims": {
+  "claims": [
+   {
+    "span": "\\- Working Python library on PyPI (\\qdsr-audit v0.1.0\\, 24/24 tests passing, CI green): https://pypi.org/project/qdsr-audit/ and https://github.com/fabien-pierret/qdsr-audit",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "fabien-pierret/qdsr-audit"
+     ],
+     "titles": [],
+     "urls": [
+      "https://pypi.org/project/qdsr-audit/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/fabien-pierret/qdsr-audit",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pypi.org/project/qdsr-audit/",
+      "ok": true,
+      "detail": "Page resolves: \"Client Challenge\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "\\- Full 12-experiment reproduction repo including >74,000 live Qwen2.5-1.5B logit evaluations with SHA-256 weight checks: https://github.com/fabien-pierret/dcqe-postselection-ai",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "fabien-pierret/dcqe-postselection-ai"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/fabien-pierret/dcqe-postselection-ai",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "In my third preprint I proved that any weighted linear average over orthogonal failure checks has worst-case risk 1 (confirmed over 500 random Dirichlet weightings: worst-case error >= 0.90 vs.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:third+AND+ti:preprint+AND+ti:proved+AND+ti:that+AND+ti:weighted+AND+ti:linear+AND+ti:average+AND+ti:over&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "fabien84p",
+  "profile_url": "https://manifund.org/fabien84p",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "\\- Weeks 10-13: Run our \\`audit\\_dictionary\\_superposition()\\` diagnostic on real public SAE weights (Gemma Scope, Llama Scope) and LoRA adapters to test whether the theoretical interpretability-vs-MIA privacy tradeoff holds on real Transformers.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "I want any eval engineer to be able to run one command (\\`qdsr-audit eval results.json\\`) on their existing benchmark logs and see whether their score survives abstention imputation, correlated prompt search, and worst-case confounding bounds.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s1",
+      "label": "AI automates AI research",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "I am building an open-source audit tool for LLM safety benchmarks and sparse autoencoders (SAEs).",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s3": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "I am building an open-source audit tool for LLM safety benchmarks and sparse autoencoders (SAEs).",
+    "runs": 1
+   },
+   "automated-ai-rnd:s1": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "I want any eval engineer to be able to run one command (\\`qdsr-audit eval results.json\\`) on their existing benchmark logs and see whether their score survives abstention imputation, correlated prompt search, and worst-case confounding bounds.",
+    "runs": 1
+   },
+   "race-to-deploy:s3": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "\\- Weeks 10-13: Run our \\`audit\\_dictionary\\_superposition()\\` diagnostic on real public SAE weights (Gemma Scope, Llama Scope) and LoRA adapters to test whether the theoretical interpretability-vs-MIA privacy tradeoff holds on real Transformers.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 8000,
+   "percentile": 42,
+   "note": "Minimum ask $8k sits at the 42th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 7,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

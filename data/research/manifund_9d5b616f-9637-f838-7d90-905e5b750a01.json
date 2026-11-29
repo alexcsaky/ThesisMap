@@ -1,0 +1,237 @@
+{
+ "id": "manifund:9d5b616f-9637-f838-7d90-905e5b750a01",
+ "title": "Research Funding for AI Safety for Italy mentorship program",
+ "source_url": "https://manifund.org/projects/research-funding-for-ai-safety-for-italy-mentorship-program",
+ "ran_at": "2026-11-29T02:53:37.173Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3329,
+ "claims": {
+  "claims": [
+   {
+    "span": "USD 80,000 from Coefficient Giving (https://coefficientgiving.org/funds/navigating-transformative-ai/funding-for-work-that-builds-capacity-to-address-risks-from-transformative-ai/), of which are currently allocating $7,000 for computing and API resources.",
+    "type": "prior_funding",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://coefficientgiving.org/funds/navigating-transformative-ai/funding-for-work-that-builds-capacity-to-address-risks-from-transformative-ai/"
+     ],
+     "orgs": [
+      "Coefficient Giving"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://app.grantmaking.ai/database",
+      "ok": true,
+      "none": true,
+      "detail": "No public grant found to francesco ortu"
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://coefficientgiving.org/funds/navigating-transformative-ai/funding-for-work-that-builds-capacity-to-address-risks-from-transformative-ai/",
+      "ok": true,
+      "detail": "Page resolves: \"Funding for work that builds capacity to address risks from transformative AI | Coefficient Giving\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "We are supported by Coefficient Giving.",
+    "type": "prior_funding",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "Coefficient Giving"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://app.grantmaking.ai/database",
+      "ok": true,
+      "none": true,
+      "detail": "No public grant found to francesco ortu"
+     }
+    ]
+   },
+   {
+    "span": "The mentorship program is a part-time, 12-week research sprint where one or more mentees are paired with an experienced researcher, with the goal of producing a research output (paper, software, tools, or policy brief) in AI safety.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:mentorship+AND+ti:program+AND+ti:part+AND+ti:time+AND+ti:week+AND+ti:research+AND+ti:sprint+AND+ti:where&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 3,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "francescortu",
+  "profile_url": "https://manifund.org/francescortu",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The mentorship program is a part-time, 12-week research sprint where one or more mentees are paired with an experienced researcher, with the goal of producing a research output (paper, software, tools, or policy brief) in AI safety.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The goal of the mentorship program is to help people enter or transition to the AI Safety field through the development of research projects, which might produce diverse outputs (e.g., papers, software, etc.).",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s6",
+      "label": "Model defects when opportunity arises",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "A second goal is to stimulate an ecosystem of AI safety research in Italy, connecting already-established Italian researchers (mentors), encouraging more people to enter the field, and raising awareness of AI safety topics.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s6",
+      "label": "Model defects when opportunity arises",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The mentorship program is a part-time, 12-week research sprint where one or more mentees are paired with an experienced researcher, with the goal of producing a research output (paper, software, tools, or policy brief) in AI safety.",
+    "runs": 1
+   },
+   "scheming:s6": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The goal of the mentorship program is to help people enter or transition to the AI Safety field through the development of research projects, which might produce diverse outputs (e.g., papers, software, etc.).",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "field-building",
+   "n": 175,
+   "median": 23245,
+   "p25": 2500,
+   "p75": 244728,
+   "p90": 915566,
+   "ask": 3000,
+   "percentile": 26,
+   "note": "Minimum ask $3k sits at the 26th percentile of 175 public field-building grants (median $23k, 90th percentile $916k)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 0.5
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 0.5
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 0.5
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.8,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 1,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

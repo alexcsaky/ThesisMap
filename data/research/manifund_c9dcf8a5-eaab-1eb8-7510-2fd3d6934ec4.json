@@ -1,0 +1,288 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "https://arxiv.org/html/2511.02997",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2511.02997"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2511.02997",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2511.02997: \"Evaluating Control Protocols for Untrusted AI Agents\" (2025-11-04); authors Jon Kutasov, Chloe Loughridge, Yuqi Sun, Henry Sleight, Buck Shlegeris, Tyler Tracy…",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "https://arxiv.org/html/2512.22154",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2512.22154"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2512.22154",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2512.22154: \"Practical challenges of control monitoring in frontier AI deployments\" (2025-12-15); authors David Lindner, Charlie Griffin, Tomek Korbak, Roland S. Zimmermann, Geoffrey Irving, Sebastian Farquhar…",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "https://arxiv.org/html/2606.06529",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2606.06529"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2606.06529",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2606.06529: \"Attack Selection in Agentic AI Control Evaluations Meaningfully Decreases Safety\" (2026-06-03); authors Catherine Ge-Wang, Tyler Crosse, Benjamin Hadad, Joachim Schaeffer, Ram Potham, Tyler Tracy",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "https://arxiv.org/html/2609.21284",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2609.21284"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2609.21284",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2609.21284: \"Authorization Revocation for Long-Running AI Agents: Root-Scoped Quiescence under Delegation and Asynchronous Execution\" (2026-09-18); authors Genliang Zhu, Chu Wang",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "https://arxiv.org/html/2609.08062",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2609.08062"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2609.08062",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2609.08062: \"ResidualAuth: What Authorization State Must Language Agents Preserve under Revocable Delegation?\" (2026-09-08); authors Moonwon Choi, Seokho Jeong, Sian Choi, Seunggeun Lee",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "https://github.com/PEACH-Research-Lab/AuthorizationBench",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "PEACH-Research-Lab/AuthorizationBench"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/PEACH-Research-Lab/AuthorizationBench",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "https://github.com/code-sensei",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 5,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "tsowababangida",
+  "profile_url": "https://manifund.org/tsowababangida",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Our public-benefit aim is clearer evidence about the assumptions behind practical AI-control evaluations, not a deployment-safety certificate or a claim of demonstrated catastrophic-risk reduction.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.61
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s5": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "Our public-benefit aim is clearer evidence about the assumptions behind practical AI-control evaluations, not a deployment-safety certificate or a claim of demonstrated catastrophic-risk reduction.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "adversarial-robustness",
+   "n": 31,
+   "median": 295000,
+   "p25": 50000,
+   "p75": 330000,
+   "p90": 575000,
+   "ask": 20680,
+   "percentile": 10,
+   "note": "Minimum ask $21k sits at the 10th percentile of 31 public adversarial-robustness grants (median $295k, 90th percentile $575k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.3,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 2,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:c9dcf8a5-eaab-1eb8-7510-2fd3d6934ec4",
+ "title": "Preventing Unauthorized AI Actions: A Nigerian-Led Feasibility Study",
+ "source_url": "https://manifund.org/projects/preventing-unauthorized-ai-actions-a-nigerian-led-feasibility-study",
+ "ran_at": "2026-11-29T03:18:35.975Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6499,
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

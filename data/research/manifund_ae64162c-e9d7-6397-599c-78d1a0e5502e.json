@@ -1,0 +1,99 @@
+{
+ "id": "manifund:ae64162c-e9d7-6397-599c-78d1a0e5502e",
+ "title": "The AI–Animal Observatory",
+ "source_url": "https://manifund.org/projects/aianimal-observatory",
+ "ran_at": "2026-11-29T03:14:37.064Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 1351,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "aiao",
+  "profile_url": "https://manifund.org/aiao",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 60000,
+   "percentile": 56,
+   "note": "Minimum ask $60k sits at the 56th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [
+    {
+     "title": "OECD Study on the World Organisation for Animal Health (OIE) Observatory: Strengthening the Implementation of International Standards",
+     "year": 2020,
+     "url": "https://doi.org/10.1787/c88edbcd-en",
+     "authors": [
+      "OECD"
+     ],
+     "sim": 0.63
+    },
+    {
+     "title": "The World Organisation for Animal Health Observatory: a data-driven approach to address the needs of its Members",
+     "year": 2023,
+     "url": "https://doi.org/10.20506/rst.42.3345",
+     "authors": [
+      "Laure Weber-Vintzel",
+      "G. AVENDANO-PEREZ"
+     ],
+     "sim": 0.63
+    }
+   ],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 2 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.5,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

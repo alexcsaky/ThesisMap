@@ -1,0 +1,151 @@
+{
+ "id": "manifund:383b3731-2d4b-ac3a-4607-3a7a3e0ef96b",
+ "title": "Agent Accountability",
+ "source_url": "https://manifund.org/projects/agent-accountability",
+ "ran_at": "2026-11-29T03:10:47.315Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 8400,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "bmdavis213",
+  "profile_url": "https://manifund.org/bmdavis213",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Frontier Risk Institute is seeking $35,000 to conduct independent, open-access research into the safety and accountability challenges created by increasingly autonomous AI systems.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "We will publish an open Agent Accountability Framework, a taxonomy of emerging failure modes, and practical recommendations for developers, researchers, and organizations working to deploy AI agents safely.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s3",
+      "label": "Their goals are not reliably aligned",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Our primary goal is to make emerging safety risks involving autonomous AI agents easier to identify, evaluate, and mitigate.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Frontier Risk Institute is seeking $35,000 to conduct independent, open-access research into the safety and accountability challenges created by increasingly autonomous AI systems.",
+    "runs": 1
+   },
+   "power-seeking:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "We will publish an open Agent Accountability Framework, a taxonomy of emerging failure modes, and practical recommendations for developers, researchers, and organizations working to deploy AI agents safely.",
+    "runs": 1
+   },
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Our primary goal is to make emerging safety risks involving autonomous AI agents easier to identify, evaluate, and mitigate.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 15000,
+   "percentile": 44,
+   "note": "Minimum ask $15k sits at the 44th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [
+    {
+     "title": "Registering the Machine: A Framework for Autonomous Agent Accountability",
+     "year": 2026,
+     "url": "https://doi.org/10.2139/ssrn.6238401",
+     "authors": [
+      "Aaron Wright"
+     ],
+     "sim": 0.66
+    },
+    {
+     "title": "Accountability arbitrage: ethical tensions in AI agent accountability infrastructure",
+     "year": 2026,
+     "url": "https://doi.org/10.1007/s43681-026-01369-9",
+     "authors": [
+      "Alex Chengyu Li"
+     ],
+     "sim": 0.72
+    }
+   ],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 2 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 4.3,
+   "milestones": 5,
+   "numbers": 1,
+   "budget_lines": 5,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "id": "manifund:c68ed622-44bc-ec22-ee32-f476715c830f",
+ "title": "Stress-testing a moral framework that includes all minds",
+ "source_url": "https://manifund.org/projects/stress-testing-a-moral-framework-that-includes-all-minds",
+ "ran_at": "2026-11-29T02:54:39.642Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4856,
+ "claims": {
+  "claims": [
+   {
+    "span": "Regardless of substrate or capability, we need to quickly figure out how to align AI, and it won't fall for our hypocrisy towards animals, if we want honesty.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Weeks 1-2 I would focus on one published moral framework: The Fractal Axiom.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:weeks+AND+ti:would+AND+ti:focus+AND+ti:published+AND+ti:moral+AND+ti:framework+AND+ti:fractal+AND+ti:axiom&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "Bibbins",
+  "profile_url": "https://manifund.org/Bibbins",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "alignment-training",
+   "n": 15,
+   "median": 20000,
+   "p25": 10000,
+   "p75": 325600,
+   "p90": 471000,
+   "ask": 500,
+   "percentile": 0,
+   "note": "Minimum ask $500 sits at the 0th percentile of 15 public alignment-training grants (median $20k, 90th percentile $471k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 1,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

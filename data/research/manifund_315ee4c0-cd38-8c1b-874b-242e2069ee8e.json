@@ -1,0 +1,183 @@
+{
+ "id": "manifund:315ee4c0-cd38-8c1b-874b-242e2069ee8e",
+ "title": "Independent AI safety research program: interpretability and agentic evals",
+ "source_url": "https://manifund.org/projects/independent-ai-safety-research-program-interpretability-and-agentic-evals",
+ "ran_at": "2026-11-29T03:07:41.523Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 7144,
+ "claims": {
+  "claims": [
+   {
+    "span": "Over the next six months I will run a second causal-use test with size-matched nulls, a controlled LoRA fine-tune (traces against answers only against shuffled steps), a second model family and a 32B check, and write it up as an Alignment Forum post and a paper.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:over+AND+ti:next+AND+ti:months+AND+ti:will+AND+ti:second+AND+ti:causal+AND+ti:test+AND+ti:with&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "The distillation study is written up as an Alignment Forum post and a paper, whether the controlled fine-tune supports the hypothesis or refutes it.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:distillation+AND+ti:study+AND+ti:written+AND+ti:alignment+AND+ti:forum+AND+ti:post+AND+ti:paper+AND+ti:whether&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "For my MPhil (Science) in the University of Sydney's Computational Cognitive Neuroscience Lab, supervised by Professor Tom Carlson, I used EEG, multivariate decoding and representational similarity analysis to study how experience shapes neural representations.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "marcusbanderson",
+  "profile_url": "https://manifund.org/marcusbanderson",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Independent AI safety research program: interpretability and agentic evals",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Twelve months of compute, model access and research time for a pre-registered interpretability study, a self-preservation eval, and the ideas that follow them",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Independent AI safety research program: interpretability and agentic evals",
+    "runs": 1
+   },
+   "race-to-deploy:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Twelve months of compute, model access and research time for a pre-registered interpretability study, a self-preservation eval, and the ideas that follow them",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 800,
+   "percentile": 32,
+   "note": "Minimum ask $800 sits at the 32th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 4,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

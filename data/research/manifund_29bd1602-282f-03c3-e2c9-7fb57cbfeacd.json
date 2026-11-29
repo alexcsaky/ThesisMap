@@ -1,0 +1,158 @@
+{
+ "id": "manifund:29bd1602-282f-03c3-e2c9-7fb57cbfeacd",
+ "title": "Prediction of Inoculation Prompt Side Effects",
+ "source_url": "https://manifund.org/projects/prediction-of-inoculation-prompt-side-effects",
+ "ran_at": "2026-11-29T03:14:46.354Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 7307,
+ "claims": {
+  "claims": [
+   {
+    "span": "As an output, I plan on creating an open-source tool and a peer-reviewed paper (goal venue: TMLR).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:output+AND+ti:plan+AND+ti:creating+AND+ti:open+AND+ti:source+AND+ti:tool+AND+ti:peer+AND+ti:reviewed&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I'm currently an AI Safety Research Intern at Eleuther AI as a part of their Summer of Open AI Research (SOAR) program (One of 70-80 selected worldwide out of 3500+).",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "nikhilmaturidev",
+  "profile_url": "https://manifund.org/nikhilmaturidev",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "A common analogy when describing LLMs is that models are grown, not built, and for this reason, models often learn traits we’d rather not have, such as malice or sycophancy.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Notably, this method relies only on activations from inference and publicly available or one-time costs (SAEs) that model developers commonly train anyway, rather than numerous costly finetuning runs.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s3",
+      "label": "Learned goals diverge from intended goals",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "A common analogy when describing LLMs is that models are grown, not built, and for this reason, models often learn traits we’d rather not have, such as malice or sycophancy.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Notably, this method relies only on activations from inference and publicly available or one-time costs (SAEs) that model developers commonly train anyway, rather than numerous costly finetuning runs.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "alignment-training",
+   "n": 15,
+   "median": 20000,
+   "p25": 10000,
+   "p75": 325600,
+   "p90": 471000,
+   "ask": 5000,
+   "percentile": 7,
+   "note": "Minimum ask $5k sits at the 7th percentile of 15 public alignment-training grants (median $20k, 90th percentile $471k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.3,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

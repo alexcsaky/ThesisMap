@@ -1,0 +1,79 @@
+{
+ "id": "manifund:685adfe5-d959-f3b8-bb8f-c2a7af37aaa8",
+ "title": "ILINA Junior Research Fellowship",
+ "source_url": "https://manifund.org/projects/ilina-junior-research-fellowship",
+ "ran_at": "2026-11-29T03:15:28.834Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 1271,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "Abungu-",
+  "profile_url": "https://manifund.org/Abungu-",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "field-building",
+   "n": 175,
+   "median": 23245,
+   "p25": 2500,
+   "p75": 244728,
+   "p90": 915566,
+   "ask": 40000,
+   "percentile": 57,
+   "note": "Minimum ask $40k sits at the 57th percentile of 175 public field-building grants (median $23k, 90th percentile $916k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.5,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

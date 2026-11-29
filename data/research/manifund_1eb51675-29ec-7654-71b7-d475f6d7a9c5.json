@@ -1,0 +1,168 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "Paper: https://doi.org/10.5281/zenodo.24071603",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.5281/zenodo.24071603"
+     ],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.24071603",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.24071603: \"Eliminating the Autograd Memory Wall via Continuous-to-Discrete Sobolev Space Friedrichs Mollification in Fixed-Point Silicon\" (2026, Mavericks Alpha Signal LLC)",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "Public preprint & UVM 1.2 / LoadGen test logs on CERN Zenodo:",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:public+AND+ti:preprint+AND+ti:loadgen+AND+ti:test+AND+ti:logs+AND+ti:cern+AND+ti:zenodo&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "jament",
+  "profile_url": "https://manifund.org/jament",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [
+   {
+    "title": "Deterministic 50ms Silicon Circuit Breaker for Autonomous AI Agents",
+    "url": "https://manifund.org/projects/deterministic-50ms-silicon-circuit-breaker-for-autonomous-ai-agents",
+    "stage": "proposal",
+    "created": "2026-11-15",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Open deliverables: MIT/Apache-2.0 release of the external AXI4 testbench wrappers, adversarial fault-injection scripts, and raw scope/logic-analyzer traces on GitHub (core proprietary .dcp checkpoint stays IEEE 1735 encrypted so safety teams can test the hardware black-box without exposing patent…",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s2",
+      "label": "Safety is traded for speed",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Open deliverables: MIT/Apache-2.0 release of the external AXI4 testbench wrappers, adversarial fault-injection scripts, and raw scope/logic-analyzer traces on GitHub (core proprietary .dcp checkpoint stays IEEE 1735 encrypted so safety teams can test the hardware black-box without exposing patent-pe",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "infosec",
+   "n": 10,
+   "median": 200000,
+   "p25": 98000,
+   "p75": 223134,
+   "p90": 274000,
+   "ask": 500,
+   "percentile": 0,
+   "note": "Minimum ask $500 sits at the 0th percentile of 10 public infosec grants (median $200k, 90th percentile $274k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 5,
+   "budget_lines": 3,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:1eb51675-29ec-7654-71b7-d475f6d7a9c5",
+ "title": "Hardware Circuit Breaker for Autonomous AI Agent Containment",
+ "source_url": "https://manifund.org/projects/hardware-circuit-breaker-for-autonomous-ai-agent-containment",
+ "ran_at": "2026-11-29T03:18:36.945Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3684,
+ "seconds": 0,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

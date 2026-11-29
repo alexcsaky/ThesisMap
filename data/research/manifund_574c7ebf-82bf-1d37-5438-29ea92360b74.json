@@ -1,0 +1,79 @@
+{
+ "id": "manifund:574c7ebf-82bf-1d37-5438-29ea92360b74",
+ "title": "Non-Linear Machine Intelligence & Hilbert-Space Wave-Function Dynamics",
+ "source_url": "https://manifund.org/projects/non-linear-machine-intelligence--hilbert-space-wave-function-dynamics",
+ "ran_at": "2026-11-29T03:04:44.459Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 1643,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "zeuxv01",
+  "profile_url": "https://manifund.org/zeuxv01",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "comms-advocacy",
+   "n": 110,
+   "median": 400,
+   "p25": 50,
+   "p75": 6000,
+   "p90": 400352,
+   "ask": 2000,
+   "percentile": 58,
+   "note": "Minimum ask $2k sits at the 58th percentile of 110 public comms-advocacy grants (median $400, 90th percentile $400k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.8,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

@@ -1,0 +1,231 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "ORBIT (https://arxiv.org/abs/2609.33102) and Multi-Agent AI Control (https://arxiv.org/abs/2607.07368) already study multi-agent threats and monitoring.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2609.33102",
+      "2607.07368"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2609.33102",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2609.33102: \"ORBIT: A Framework for Multi-Agent Safety and Security Evaluations\" (2026-09-27); authors Ben Hagag, William L. Anderson, Srija Chakraborty, Christian Schroeder de Witt",
+      "author_match": false
+     },
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2607.07368",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2607.07368: \"Multi-Agent AI Control: Distributed Attacks Hamper Per-Instance Monitors\" (2026-07-08); authors Oliver Makins, Orazio Angelini, Zohreh Shams, Mary Phuong",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "Applicable institutional indirect costs and their treatment remain to be agreed before an award; no waiver is assumed.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "I am Jindong Wang, Assistant Professor of Data Science at William & Mary and previously a Senior Researcher at Microsoft Research Asia.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "My work includes DyVal (ICLR 2024), PromptBench (JMLR 2024), and CompeteAI (ICML 2024), covering dynamic evaluation, reusable evaluation infrastructure, and multi-agent behavior.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "ICML",
+      "ICLR"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:work+AND+ti:includes+AND+ti:dyval+AND+ti:iclr+AND+ti:2024+AND+ti:promptbench+AND+ti:jmlr+AND+ti:2024&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "jdwang",
+  "profile_url": "https://manifund.org/jdwang",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The immediate need is practical: part-time research assistance, model access, and careful checks of the results.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Months 1-2 will establish tasks, scoring, and trial costs; months 3-5 will build baselines and fix the evaluation protocol; months 6-9 will compare controls and test held-out task variants; months 10-12 will cover human checks, reproducibility, and reporting.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Safety Beyond the Individual Agent: Evaluating and Mitigating Multi-Agent Risks",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s2",
+      "label": "Competition drives ever-greater delegation",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "gradual-disempowerment:s2": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "Safety Beyond the Individual Agent: Evaluating and Mitigating Multi-Agent Risks",
+    "runs": 1
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The immediate need is practical: part-time research assistance, model access, and careful checks of the results.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Months 1-2 will establish tasks, scoring, and trial costs; months 3-5 will build baselines and fix the evaluation protocol; months 6-9 will compare controls and test held-out task variants; months 10-12 will cover human checks, reproducibility, and reporting.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "intervention": "cooperative-ai",
+   "note": "Fewer than 8 comparable public grants for cooperative-ai."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.8,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 3,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:3b3538ec-8673-d81a-f870-1e64339e0772",
+ "title": "Safety Beyond the Individual Agent: Evaluating and Mitigating Multi-Agent Risks",
+ "source_url": "https://manifund.org/projects/safety-beyond-the-individual-agent-evaluating-and-mitigating-multi-agent-risks",
+ "ran_at": "2026-11-29T03:18:34.957Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5642,
+ "seconds": 0,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

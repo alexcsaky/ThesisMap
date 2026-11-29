@@ -1,0 +1,183 @@
+{
+ "id": "manifund:259cee4c-9a73-e278-c74c-d9cbac54f627",
+ "title": "Curious Calico: AI agents explained in plain words, every claim sourced",
+ "source_url": "https://manifund.org/projects/curious-calico-ai-agents-explained-in-plain-words-every-claim-sourced",
+ "ran_at": "2026-11-29T02:53:52.592Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 10271,
+ "claims": {
+  "claims": [
+   {
+    "span": "The videos have at least 5,000 views in total.",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "CuriousCalicoAI",
+  "profile_url": "https://manifund.org/CuriousCalicoAI",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "> AI agents are designed to pursue goals, which are often specified by users in natural language.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s5",
+      "label": "Capable misaligned agents act at scale",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "> AI agent: An AI system that can adaptively perform complex tasks, use tools, and interact with its environment – for example, by creating files, taking actions on the Web, or delegating tasks to other agents – to pursue goals with little to no human oversight.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s5",
+      "label": "Capable misaligned agents act at scale",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "Short narrated videos built from open, sourced research: what AI agents are, what they can do, which risks they bring and how to build them safely",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "**✅ An AI agent pursues goals, often set by a person in plain language**",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s5",
+      "label": "Capable misaligned agents act at scale",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "— _International AI Safety Report 2026_, UK Department for Science, Innovation and Technology (DSIT), [see it highlighted](https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026#:~:text=AI%20agents%20are%20designed%20to%20pursue%20goals,a%20computer%20interface%2C…",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s5",
+      "label": "Capable misaligned agents act at scale",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "> AI agents are systems that can perceive and act upon their environment with a degree of autonomy, using tools as needed to achieve specific goals and adapt to changing inputs and contexts.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Short narrated videos built from open, sourced research: what AI agents are, what they can do, which risks they bring and how to build them safely",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s5": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "> AI agents are designed to pursue goals, which are often specified by users in natural language.",
+    "runs": 1
+   },
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "> AI agents are systems that can perceive and act upon their environment with a degree of autonomy, using tools as needed to achieve specific goals and adapt to changing inputs and contexts.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "comms-advocacy",
+   "n": 110,
+   "median": 400,
+   "p25": 50,
+   "p75": 6000,
+   "p90": 400352,
+   "ask": 3000,
+   "percentile": 60,
+   "note": "Minimum ask $3k sits at the 60th percentile of 110 public comms-advocacy grants (median $400, 90th percentile $400k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 11,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

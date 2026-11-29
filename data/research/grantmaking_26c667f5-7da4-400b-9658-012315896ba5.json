@@ -1,13 +1,4 @@
 {
- "id": "grantmaking:26c667f5-7da4-400b-9658-012315896ba5",
- "title": "Formally verified autoresearch for theoretical mech interp",
- "source_url": "https://app.grantmaking.ai/projects/0bf05c8a-676a-4702-b14d-c4d4a209a12b",
- "ran_at": "2026-11-29T02:52:11.744Z",
- "llm": {
-  "enabled": false,
-  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
- },
- "text_chars": 15076,
  "claims": {
   "claims": [
    {
@@ -75,6 +66,7 @@
       "tool": "arXiv",
       "url": "https://arxiv.org/abs/2601.14027",
       "ok": true,
+      "unknown": false,
       "detail": "arXiv 2601.14027: \"Numina-Lean-Agent: An Open and General Agentic Reasoning System for Formal Mathematics\" (2026-01-20); authors Junqi Liu, Zihao Zhou, Zekai Zhu, Marco Dos Santos, Weikun He, Jiawei Liu…",
       "author_match": false
      }
@@ -102,6 +94,7 @@
       "tool": "arXiv",
       "url": "https://arxiv.org/abs/2605.06390",
       "ok": true,
+      "unknown": false,
       "detail": "arXiv 2605.06390: \"Automated alignment is harder than you think\" (2026-05-07); authors Aleksandr Bowkis, Marie Davidsen Buhl, Jacob Pfau, Geoffrey Irving",
       "author_match": false
      }
@@ -184,15 +177,17 @@
       "tool": "Cited page",
       "url": "https://www.linkedin.com/in/reshmi-l-b-5b0ab9203/",
       "ok": false,
-      "detail": "Page did not resolve (HTTP 999)",
-      "weak": true
+      "detail": "Not fetched: the site's robots.txt disallows it",
+      "weak": true,
+      "none": false
      },
      {
       "tool": "Cited page",
       "url": "https://www.linkedin.com/in/alan-duan/",
       "ok": false,
-      "detail": "Page did not resolve (HTTP 999)",
-      "weak": true
+      "detail": "Not fetched: the site's robots.txt disallows it",
+      "weak": true,
+      "none": false
      }
     ]
    },
@@ -371,11 +366,26 @@
   "overall_median": null,
   "method": "evidence only (no Claude reviewers without a key)"
  },
- "seconds": 12,
+ "id": "grantmaking:26c667f5-7da4-400b-9658-012315896ba5",
+ "title": "Formally verified autoresearch for theoretical mech interp",
+ "source_url": "https://app.grantmaking.ai/projects/0bf05c8a-676a-4702-b14d-c4d4a209a12b",
+ "ran_at": "2026-11-29T03:18:17.592Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 15076,
+ "seconds": 3,
  "llm_usage": {
   "calls": 0,
   "input_tokens": 0,
   "output_tokens": 0,
   "web_searches": 0
- }
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
 }

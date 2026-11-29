@@ -1,13 +1,4 @@
 {
- "id": "grantmaking:b09a0b95-db4f-41eb-b74b-91eb2552c276",
- "title": "Three Laws research collaboration",
- "source_url": "https://app.grantmaking.ai/projects/92f615be-ef16-4276-ab8f-48961450f27e",
- "ran_at": "2026-11-29T02:40:09.477Z",
- "llm": {
-  "enabled": false,
-  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
- },
- "text_chars": 6566,
  "claims": {
   "claims": [
    {
@@ -31,7 +22,7 @@
     "method": "rules",
     "evidence": [
      {
-      "tool": "Crossref",
+      "tool": "DOI (Crossref)",
       "url": "https://doi.org/10.1007/s10458-022-09586-2",
       "ok": true,
       "detail": "DOI 10.1007/s10458-022-09586-2: \"Using soft maximin for risk averse multi-objective decision-making\" (2022, Autonomous Agents and Multi-Agent Systems)",
@@ -68,6 +59,7 @@
       "tool": "arXiv",
       "url": "https://arxiv.org/abs/2410.00081",
       "ok": true,
+      "unknown": false,
       "detail": "arXiv 2410.00081: \"From homeostasis to resource sharing: Biologically and economically aligned multi-objective multi-agent gridworld-based AI safety benchmarks\" (2024-09-30); authors Roland Pihlakas",
       "author_match": true
      }
@@ -95,6 +87,7 @@
       "tool": "arXiv",
       "url": "https://arxiv.org/abs/2509.02655",
       "ok": true,
+      "unknown": false,
       "detail": "arXiv 2509.02655: \"BioBlue: Systematic runaway-optimiser-like LLM failure modes on biologically and economically aligned AI safety benchmarks for LLMs with simplified observation format\" (2025-09-02); authors Roland Pihlakas, Sruthi Susan Kuriakose",
       "author_match": true
      }
@@ -122,6 +115,7 @@
       "tool": "arXiv",
       "url": "https://arxiv.org/abs/2605.21401",
       "ok": true,
+      "unknown": false,
       "detail": "arXiv 2605.21401: \"Open-source LLMs administer maximum electric shocks in a Milgram-like obedience experiment\" (2026-05-20); authors Roland Pihlakas, Jan Llenzl Dagohoy",
       "author_match": true
      }
@@ -311,11 +305,26 @@
   "overall_median": null,
   "method": "evidence only (no Claude reviewers without a key)"
  },
- "seconds": 13,
+ "id": "grantmaking:b09a0b95-db4f-41eb-b74b-91eb2552c276",
+ "title": "Three Laws research collaboration",
+ "source_url": "https://app.grantmaking.ai/projects/92f615be-ef16-4276-ab8f-48961450f27e",
+ "ran_at": "2026-11-29T03:18:08.538Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6566,
+ "seconds": 0,
  "llm_usage": {
   "calls": 0,
   "input_tokens": 0,
   "output_tokens": 0,
   "web_searches": 0
- }
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
 }

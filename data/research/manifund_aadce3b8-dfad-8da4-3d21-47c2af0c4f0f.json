@@ -1,0 +1,239 @@
+{
+ "id": "manifund:aadce3b8-dfad-8da4-3d21-47c2af0c4f0f",
+ "title": "SIRA: building an independent research organization on AI's societal impacts",
+ "source_url": "https://manifund.org/projects/sira-building-an-independent-research-organization-on-ais-societal-impacts",
+ "ran_at": "2026-11-29T02:58:42.888Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6038,
+ "claims": {
+  "claims": [
+   {
+    "span": "Roshni Lulla (https://sira-project.org/team/roshni-lulla/) (cognitive neuroscientist, PhD from USC, co-founder of the Institute for Humane Robotics (https://www.humanerobot.org))",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://sira-project.org/team/roshni-lulla/",
+      "https://www.humanerobot.org"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://sira-project.org/team/roshni-lulla/",
+      "ok": true,
+      "detail": "Page resolves: \"Roshni Lulla - SIRA\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.humanerobot.org",
+      "ok": true,
+      "detail": "Page resolves: \"Institute for Humane Robotics — Defining how robots coexist with humans\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Concretely, at least 10 researchers come to the January event; we publish a research agenda (that updates / refines our current focus areas (https://sira-project.org/research/)) by the end of February; our evidence report is published by the end of March; at least 3 SPAR projects finish with a public-facing write-up…",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://sira-project.org/research/"
+     ],
+     "orgs": [
+      "SPAR"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:concretely+AND+ti:least+AND+ti:researchers+AND+ti:come+AND+ti:january+AND+ti:event+AND+ti:publish+AND+ti:research&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://sira-project.org/research/",
+      "ok": true,
+      "detail": "Page resolves: \"Research - SIRA\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Since starting SIRA in July, I've written up the proposal on LessWrong  (https://www.lesswrong.com/posts/MgD6mDeGzydo7Xgnb/societal-impacts-research-on-ai-sira)(the post is more focused on the fellowship side), built the census and the website, and put out a fellowship interest form: 311 people signed up in the thre…",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://www.lesswrong.com/posts/MgD6mDeGzydo7Xgnb/societal-impacts-research-on-ai-sira"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://www.lesswrong.com/posts/MgD6mDeGzydo7Xgnb/societal-impacts-research-on-ai-sira",
+      "ok": true,
+      "detail": "Page resolves: \"Societal Impacts Research on AI (SIRA) — LessWrong\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "If you've worked with a fiscal sponsor (or are from one), I'd love to hear from you.",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "The agenda, report, and pilot projects still get published, and I'd look for a partner organization to host the fellowship.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:agenda+AND+ti:report+AND+ti:pilot+AND+ti:projects+AND+ti:still+AND+ti:published+AND+ti:look+AND+ti:partner&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 2,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "emilio",
+  "profile_url": "https://manifund.org/emilio",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "I want it to be a [METR](https://metr.org/) or [Redwood](https://www.redwoodresearch.org/) for the societal side of AI, i.e., an independent research org measuring what happens to work, how people form beliefs and make decisions, to institutions, and to who holds power, as transformative AI is us…",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s5",
+      "label": "Drift compounds across systems",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "gradual-disempowerment:s5": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "I want it to be a [METR](https://metr.org/) or [Redwood](https://www.redwoodresearch.org/) for the societal side of AI, i.e., an independent research org measuring what happens to work, how people form beliefs and make decisions, to institutions, and to who holds power, as transformative AI is used ",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 15000,
+   "percentile": 44,
+   "note": "Minimum ask $15k sits at the 44th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 1,
+   "numbers": 5,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 7,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

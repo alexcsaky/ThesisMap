@@ -1,0 +1,160 @@
+{
+ "id": "manifund:e292fded-aa85-7d1f-3f2e-6d2e0f9189d3",
+ "title": "Measuring human approval drift in multi-turn AI review",
+ "source_url": "https://manifund.org/projects/when-does-human-oversight-stop-being-real-control",
+ "ran_at": "2026-11-29T02:58:52.356Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4024,
+ "claims": {
+  "claims": [
+   {
+    "span": "Preprint has been done by then (https://zenodo.org/records/23660349).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://zenodo.org/records/23660349"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://api.openalex.org/works?filter=title.search%3Apreprint%20been%20done%20then&per-page=3&select=id,doi,display_name,publication_year,authorships,cited_by_count,primary_location",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://zenodo.org/records/23660349",
+      "ok": true,
+      "detail": "Page resolves: \"Conversational Path Dependence in Ambiguous LLM Judgment | Zenodo\"",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "jwang091",
+  "profile_url": "https://manifund.org/jwang091",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "I want to test a simple question-if an AI system presents reliable for a long time, would human reviewer become less prudent progressively?",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Many discussions in human-in-the-loop still default that safety boundary exist if human is reviewing.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The test might fail when the sample is too small or the task is too artificial, or the model behavior change too much in various run.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "I want to test a simple question-if an AI system presents reliable for a long time, would human reviewer become less prudent progressively?",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Many discussions in human-in-the-loop still default that safety boundary exist if human is reviewing.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The test might fail when the sample is too small or the task is too artificial, or the model behavior change too much in various run.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "intervention": "societal-resilience",
+   "note": "Fewer than 8 comparable public grants for societal-resilience."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.3,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 1,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

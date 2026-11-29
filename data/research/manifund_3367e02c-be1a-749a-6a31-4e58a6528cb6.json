@@ -1,0 +1,178 @@
+{
+ "id": "manifund:3367e02c-be1a-749a-6a31-4e58a6528cb6",
+ "title": "Indefessus: test whether your AI agent obeys strangers",
+ "source_url": "https://manifund.org/projects/indefessus-test-whether-your-ai-agent-obeys-strangers",
+ "ran_at": "2026-11-29T03:02:04.368Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3406,
+ "claims": {
+  "claims": [
+   {
+    "span": "v0.3.0 is a working MVP: https://github.com/keldxd/indefessus",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "keldxd/indefessus"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/keldxd/indefessus",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "With funding I will build, in order: tripwires (harmless decoy tools like \"approve payment\" offered to the agent through MCP, so a test proves the agent took the action, not just that it opened a link); tested support and published results for agents built on Gmail, Zapier and Make, not only n8n; tests of whether an…",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [
+      "approve payment"
+     ],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://api.openalex.org/works?filter=title.search%3Aapprove%20payment&per-page=3&select=id,doi,display_name,publication_year,authorships,cited_by_count,primary_location",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Just me: Kelvin Mwangi, a self-taught engineer in Nairobi, Kenya (https://github.com/keldxd).",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "rvxtremef",
+  "profile_url": "https://manifund.org/rvxtremef",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "With funding I will build, in order: tripwires (harmless decoy tools like \"approve payment\" offered to the agent through MCP, so a test proves the agent took the action, not just that it opened a link); tested support and published results for agents built on Gmail, Zapier and Make, not only n8n;…",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "Goal: make it cheap for anyone to measure whether a deployed agent keeps to its owner's instructions when outsiders try to redirect it.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s5",
+      "label": "Capable misaligned agents act at scale",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s5": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Goal: make it cheap for anyone to measure whether a deployed agent keeps to its owner's instructions when outsiders try to redirect it.",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "With funding I will build, in order: tripwires (harmless decoy tools like \"approve payment\" offered to the agent through MCP, so a test proves the agent took the action, not just that it opened a link); tested support and published results for agents built on Gmail, Zapier and Make, not only n8n; te",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "note": "No ask or no clear kind of work to compare."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 4,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

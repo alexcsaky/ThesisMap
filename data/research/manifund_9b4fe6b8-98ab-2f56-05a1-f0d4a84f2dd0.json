@@ -1,0 +1,107 @@
+{
+ "id": "manifund:9b4fe6b8-98ab-2f56-05a1-f0d4a84f2dd0",
+ "title": "Swarm incidents tracking platform",
+ "source_url": "https://manifund.org/projects/dashboard-tracking-ai-swarm-incidents",
+ "ran_at": "2026-11-29T03:14:09.959Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3292,
+ "claims": {
+  "claims": [
+   {
+    "span": "I am a Global Expert Fellow at Mox (https://moxsf.com/), where I am researching forecasting and decision-making.",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://moxsf.com/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://moxsf.com/",
+      "ok": true,
+      "detail": "Page resolves: \"Mox\"",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "elvissikora",
+  "profile_url": "https://manifund.org/elvissikora",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 500,
+   "percentile": 27,
+   "note": "Minimum ask $500 sits at the 27th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 4,
+   "budget_lines": 3,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

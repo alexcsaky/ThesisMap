@@ -1,0 +1,369 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "Models vary a lot on animal welfare (see: MANTA (https://www.mantabench.org/), CrueltyBench (https://compassionbench.com/crueltybench), and HarvestBench (https://github.com/CompassionML/harvestbench)).",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "CompassionML/harvestbench"
+     ],
+     "titles": [],
+     "urls": [
+      "https://www.mantabench.org/",
+      "https://compassionbench.com/crueltybench"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/CompassionML/harvestbench",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.mantabench.org/",
+      "ok": true,
+      "detail": "Page resolves: \"MANTA Benchmark - Animal Welfare Reasoning Leaderboard\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://compassionbench.com/crueltybench",
+      "ok": true,
+      "detail": "Page resolves: \"CompassionBench: AI Compassion Leaderboard\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "CrueltyBench (https://github.com/CompassionML/crueltybench) was built in the Sentient Futures residency and is now maintained by CaML, which also runs CompassionBench (https://compassionbench.com/).",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "CompassionML/crueltybench"
+     ],
+     "titles": [],
+     "urls": [
+      "https://compassionbench.com/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/CompassionML/crueltybench",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://compassionbench.com/",
+      "ok": true,
+      "detail": "Page resolves: \"CompassionBench: AI Compassion Leaderboard\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "We made the first benchmark on animal welfare, AnimalHarmBench (https://arxiv.org/abs/2503.04804).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2503.04804"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2503.04804",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2503.04804: \"What do Large Language Models Say About Animals? Investigating Risks of Animal Harm in Generated Text\" (2025-03-03); authors Arturs Kanepajs, Aditi Basu, Sankalpa Ghose, Constance Li, Akshat Mehta, Ronak Mehta…",
+      "author_match": true
+     }
+    ]
+   },
+   {
+    "span": "We ran Hyperstition for Good (https://hyperstition.sentientfutures.ai/) with CaML, a crowdsourced writing competition with public scoring, so this is not our first prize-based competition.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://hyperstition.sentientfutures.ai/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://hyperstition.sentientfutures.ai/",
+      "ok": true,
+      "detail": "Page resolves: \"Hyperstition for Good: Write the Future All Sentient Beings Deserve\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "First prize $15,000 for the top entry on the criteria above.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Staff time for judging and hand review of top entries, taxonomy curation, keeping the repo current, and fund disbursement (prize payments, contractor agreements, tax paperwork).",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 1,
+   "partly supported": 3,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "good record",
+  "rate": 1,
+  "matched_by": "listing profile",
+  "username": "liconstan",
+  "profile_url": "https://manifund.org/liconstan",
+  "funded": 4,
+  "delivered": 3,
+  "no_report": 0,
+  "summary": "3 of 3 decided past Manifund projects have a final report or completed updates.",
+  "past": [
+   {
+    "title": "Sentient Futures Residency",
+    "url": "https://manifund.org/projects/animal-welfare-midtraining-data-creation",
+    "stage": "proposal",
+    "created": "2026-08-17",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   },
+   {
+    "title": "Sentient Futures Project Incubator",
+    "url": "https://manifund.org/projects/sentient-futures-project-incubator",
+    "stage": "active",
+    "created": "2026-08-10",
+    "label": "in progress",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   },
+   {
+    "title": "Animal Advocacy Innovation Hub in the Bay Area",
+    "url": "https://manifund.org/projects/animal-advocacy-innovation-hub-in-the-bay-area",
+    "stage": "complete",
+    "created": "2025-02-20",
+    "label": "delivered (reported)",
+    "updates": 0,
+    "final_report": {
+     "date": "2026-08-19",
+     "excerpt": "Description of subprojects and results, including major changes from the original proposal We rented an office at Mox for $3,200 a month and have hosted 3 public animal welfare co-working days, \\~5 parties for AI and animal welfare people to network, and have hosted many guests for co-working. A…",
+     "url": "https://manifund.org/projects/animal-advocacy-innovation-hub-in-the-bay-area"
+    },
+    "comparison": null
+   },
+   {
+    "title": "AI Animals and Digital Minds 2025",
+    "url": "https://manifund.org/projects/ai-animals-and-digital-minds-2025",
+    "stage": "complete",
+    "created": "2024-08-20",
+    "label": "delivered (reported)",
+    "updates": 1,
+    "final_report": {
+     "date": "2025-09-15",
+     "excerpt": "Description of subprojects and results, including major changes from the original proposal Spending breakdown See details here: <https://forum.effectivealtruism.org/posts/KWpyRXzHn6JMyZiBn/ai-for-animals-2025-bay-area-retrospective",
+     "url": "https://manifund.org/projects/ai-animals-and-digital-minds-2025"
+    },
+    "comparison": null
+   },
+   {
+    "title": "AI, Animals, and Digital Minds 2024 Conference and Retreat",
+    "url": "https://manifund.org/projects/ai-animals-and-digital-minds-conference-and-retreat",
+    "stage": "complete",
+    "created": "2024-06-22",
+    "label": "delivered (reported)",
+    "updates": 0,
+    "final_report": {
+     "date": "2025-02-17",
+     "excerpt": "Description of subprojects and results, including major changes from the original proposal This project was mostly completely retroactively funded through Manifund! Thank you. Spending breakdown Please see budget linked in proposal.",
+     "url": "https://manifund.org/projects/ai-animals-and-digital-minds-conference-and-retreat"
+    },
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The red teaming work is run by Sentient Futures staff, including Hailey Sherman who built [CrueltyBench](https://compassionbench.com/crueltybench) during our residency and Oliver Tullio who has worked on [multiple](https://www.sentientfutures.ai/incubator/gallery/llm-animal-preferences/) [benchma…",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "Our prior red teaming has found models giving engineering instructions for a slaughterhouse that omit stunning, tips for butchering frogs alive, and advice to remove claws from live lobsters because they regrow.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "* We built an [animal welfare data generation pipeline](https://reasoning.sentientfutures.ai/) that generates synthetic data for training models to reason better about animal welfare and are [co-mentoring a SPAR project](https://sparai.org/projects/f26/rec9MdqTLmwjnxJo3) to assess how training on…",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s3",
+      "label": "Model games training to protect its goals",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Our prior red teaming has found models giving engineering instructions for a slaughterhouse that omit stunning, tips for butchering frogs alive, and advice to remove claws from live lobsters because they regrow.",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "The red teaming work is run by Sentient Futures staff, including Hailey Sherman who built [CrueltyBench](https://compassionbench.com/crueltybench) during our residency and Oliver Tullio who has worked on [multiple](https://www.sentientfutures.ai/incubator/gallery/llm-animal-preferences/) [benchmarks",
+    "runs": 1
+   },
+   "scheming:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "* We built an [animal welfare data generation pipeline](https://reasoning.sentientfutures.ai/) that generates synthetic data for training models to reason better about animal welfare and are [co-mentoring a SPAR project](https://sparai.org/projects/f26/rec9MdqTLmwjnxJo3) to assess how training on th",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 500,
+   "percentile": 10,
+   "note": "Minimum ask $500 sits at the 10th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 1,
+   "numbers": 2,
+   "budget_lines": 1,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:26437242-9a5e-6174-507c-a672f427ca3c",
+ "title": "Welfare Red Teaming Competition",
+ "source_url": "https://manifund.org/projects/welfare-red-teaming-competition",
+ "ran_at": "2026-11-29T03:19:02.712Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 7037,
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

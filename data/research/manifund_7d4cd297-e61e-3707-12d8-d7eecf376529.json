@@ -1,0 +1,157 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "Our working paper and companion paper are published on Zenodo and free to read, at DOI 10.5281/zenodo.23718472 and DOI 10.5281/zenodo.23731235\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.5281/zenodo.23718472",
+      "10.5281/zenodo.23731235"
+     ],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.23718472",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.23718472: \"From Answers to Auditable Intelligence: A Governance-First Framework for Agentic AI in Strategic Research and Public Policy\" (2026, Oryx Centre for Strategic Futures)",
+      "author_match": false
+     },
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.23731235",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.23731235: \"Trust, But Verify: A Claim-Level Citation Audit of AI-Generated Strategic Research Briefs\" (2026, Oryx Centre for Strategic Futures)",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "We audited 30 briefs with 194 citations.",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "centreforusr",
+  "profile_url": "https://manifund.org/centreforusr",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [
+   {
+    "title": "Oryx Centre for Strategic Futures — auditable AI research for the Global South",
+    "url": "https://manifund.org/projects/oryx-centre-for-strategic-futures--auditable-ai-research-for-the-global-south",
+    "stage": "proposal",
+    "created": "2026-10-31",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 500,
+   "percentile": 27,
+   "note": "Minimum ask $500 sits at the 27th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "manifund:17f60dbd-663f-225d-6689-ab9c42228186",
+     "title": "Oryx Centre for Strategic Futures — auditable AI research for the Global South",
+     "url": "https://manifund.org/projects/oryx-centre-for-strategic-futures--auditable-ai-research-for-the-global-south",
+     "source": "Manifund",
+     "sim": 1
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "1 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:7d4cd297-e61e-3707-12d8-d7eecf376529",
+ "title": "Oryx Centre for Strategic Futures — auditable AI research for the Global South 2",
+ "source_url": "https://manifund.org/projects/oryx-centre-for-strategic-futures--auditable-ai-research-for-the-global-south-2",
+ "ran_at": "2026-11-29T03:18:54.192Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 1550,
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

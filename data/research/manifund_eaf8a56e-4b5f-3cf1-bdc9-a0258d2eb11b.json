@@ -1,0 +1,133 @@
+{
+ "id": "manifund:eaf8a56e-4b5f-3cf1-bdc9-a0258d2eb11b",
+ "title": "Frontier AI Election Evaluation Framework",
+ "source_url": "https://manifund.org/projects/frontier-ai-election-evaluation-framework",
+ "ran_at": "2026-11-29T03:15:26.401Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6639,
+ "claims": {
+  "claims": [
+   {
+    "span": "She is currently an AI Policy Fellow with Successif, where this project was first conceived, and benefits from expert feedback from practitioners in the AI safety community.",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "gen",
+  "profile_url": "https://manifund.org/gen",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "If the project nevertheless fails to achieve meaningful uptake, policymakers, AI developers, election authorities, and AI safety researchers will continue to have limited empirical evidence about how these AI systems perform in real-world elections, particularly small language and under-resourced…",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "By training domestic monitors, civil society groups, and ordinary citizens to rigorously test these systems now, we are building the global auditing infrastructure we will desperately need as AI capabilities scale toward critical thresholds.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "By training domestic monitors, civil society groups, and ordinary citizens to rigorously test these systems now, we are building the global auditing infrastructure we will desperately need as AI capabilities scale toward critical thresholds.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s5": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "If the project nevertheless fails to achieve meaningful uptake, policymakers, AI developers, election authorities, and AI safety researchers will continue to have limited empirical evidence about how these AI systems perform in real-world elections, particularly small language and under-resourced de",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 34996,
+   "percentile": 54,
+   "note": "Minimum ask $35k sits at the 54th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.3,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

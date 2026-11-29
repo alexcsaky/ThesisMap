@@ -52,7 +52,7 @@ export async function researchOpportunity(o, allOpps, { parts = ['claims', 'deli
   const ctx = { lead_name: o.who?.lead_name || (o.who?.org ? null : o.who?.name), org_name: o.who?.org?.name || null };
   const ivs = o._ivs || classifyOpportunity(o);
   const prev = loadResearch(o.id) || {};
-  const out = { id: o.id, title: o.title, source_url: o.source_url, ran_at: new Date().toISOString(), llm: llmStatus(), text_chars: text.length, ...Object.fromEntries(parts.map((p) => [p, prev[p] || null])) };
+  const out = { claims: null, delivery: null, structure: null, review: null, ...prev, id: o.id, title: o.title, source_url: o.source_url, ran_at: new Date().toISOString(), llm: llmStatus(), text_chars: text.length, parts_run: parts };
   const step = async (name, fn) => { try { out[name] = await fn(); } catch (e) { out[name] = { error: e.message }; } };
   if (parts.includes('claims')) await step('claims', () => checkClaims(text, ctx));
   if (parts.includes('delivery')) await step('delivery', () => checkDelivery(o));

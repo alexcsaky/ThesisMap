@@ -1,0 +1,175 @@
+{
+ "id": "manifund:6fb56554-c659-f95f-17d6-2d62470ee6b1",
+ "title": "Scythe: open tooling for attributing failures in multi-agent AI systems.",
+ "source_url": "https://manifund.org/projects/scythe-open-tooling-for-attributing-failures-in-multi-agent-ai-systems",
+ "ran_at": "2026-11-29T02:58:49.842Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4099,
+ "claims": {
+  "claims": [
+   {
+    "span": "Links: https://github.com/kapasainitishreddy and https://kapasainitishreddy.github.io/portfolio",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://kapasainitishreddy.github.io/portfolio"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://kapasainitishreddy.github.io/portfolio",
+      "ok": true,
+      "detail": "Page resolves: \"Sai Nitish Reddy Kapa | Forward Deployed Engineer &amp; AI Product Builder\"",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "kapasainitishreddy",
+  "profile_url": "https://manifund.org/kapasainitishreddy",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Without attribution, teams cannot fix the real cause, cannot tell whether a failure was an accident or a coordination breakdown, and cannot build safety cases for systems that act on their own for hours at a time.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "A 6-month, $25,000 project building a failure-attribution harness and public benchmark for multi-agent AI systems.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "(1) A failure-attribution harness for multi-agent runs: instrumented traces recording each agent's plan, tool calls, tool results, and shared-state changes, classifying a failed run into planning error, tool misuse, misread observation, corrupted shared state, or coordination breakdown between ag…",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s4",
+      "label": "Restraint looks futile without coordination",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "(4) A written report and open-source release of the harness and benchmark, aimed at small teams building multi-agent systems who have no safety tooling today.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "5 years Python; 3 years NLP/LLM including fine-tuning; RAG, vector databases, retrieval pipelines, agent frameworks, LangChain, LangGraph; built Claude Code plugins and MCPs.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s1": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "A 6-month, $25,000 project building a failure-attribution harness and public benchmark for multi-agent AI systems.",
+    "runs": 1
+   },
+   "race-to-deploy:s3": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "Without attribution, teams cannot fix the real cause, cannot tell whether a failure was an accident or a coordination breakdown, and cannot build safety cases for systems that act on their own for hours at a time.",
+    "runs": 1
+   },
+   "race-to-deploy:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "(1) A failure-attribution harness for multi-agent runs: instrumented traces recording each agent's plan, tool calls, tool results, and shared-state changes, classifying a failed run into planning error, tool misuse, misread observation, corrupted shared state, or coordination breakdown between agent",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "intervention": "cooperative-ai",
+   "note": "Fewer than 8 comparable public grants for cooperative-ai."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.3,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

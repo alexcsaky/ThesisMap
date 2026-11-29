@@ -1,0 +1,159 @@
+{
+ "id": "manifund:a553189e-b918-9b17-a6be-7b1d6f6e38f2",
+ "title": "Agent-blind vault and approval gates: open safety rails for AI agents",
+ "source_url": "https://manifund.org/projects/agent-blind-vault-and-approval-gates-open-safety-rails-for-ai-agents",
+ "ran_at": "2026-11-29T03:07:42.714Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4633,
+ "claims": {
+  "claims": [
+   {
+    "span": "I build SpaceApp (MIT, github.com/oll4com/spaceapp), an open-source workspace where many agent CLIs (Claude Code, Codex, OpenCode, Gemini and others) work side by side.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "oll4com/spaceapp"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "MIT"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/oll4com/spaceapp",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "I will do this in the open in the same repository, with the security model written up at github.com/oll4com/spaceapp/blob/main/docs/security-model.md.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "oll4com/spaceapp"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/oll4com/spaceapp",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Minimum USD 12,000: the independent security review of the vault and the approval gate, report published.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:minimum+AND+ti:independent+AND+ti:security+AND+ti:review+AND+ti:vault+AND+ti:approval+AND+ti:gate+AND+ti:report&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "ntheo",
+  "profile_url": "https://manifund.org/ntheo",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "adversarial-robustness",
+   "n": 31,
+   "median": 295000,
+   "p25": 50000,
+   "p75": 330000,
+   "p90": 575000,
+   "ask": 12000,
+   "percentile": 3,
+   "note": "Minimum ask $12k sits at the 3th percentile of 31 public adversarial-robustness grants (median $295k, 90th percentile $575k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

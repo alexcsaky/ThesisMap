@@ -1,0 +1,281 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "Public work: computational geometry (https://doi.org/10.48550/arXiv.1410.4603), multi-agent pathfinding review (https://doi.org/10.12720/jait.13.4.358-367), and professional website (https://asyrani.com/).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "1410.4603"
+     ],
+     "dois": [
+      "10.48550/arXiv.1410.4603",
+      "10.12720/jait.13.4.358-367"
+     ],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://asyrani.com/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/1410.4603",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 1410.4603: \"Efficient Distance Computation Algorithm between Nearly Intersected Objects Using Dynamic Pivot Point in Virtual Environment Application\" (2014-10-16); authors Hamzah Asyrani Sulaiman, Abdullah Bade, Mohd Harun Abdullah",
+      "author_match": true
+     },
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.48550/arXiv.1410.4603",
+      "ok": true,
+      "detail": "DOI 10.48550/arXiv.1410.4603: \"Efficient Distance Computation Algorithm between Nearly Intersected Objects Using Dynamic Pivot Point in Virtual Environment Application\" (2014, arXiv)",
+      "author_match": false
+     },
+     {
+      "tool": "DOI (Crossref)",
+      "url": "https://doi.org/10.12720/jait.13.4.358-367",
+      "ok": true,
+      "detail": "DOI 10.12720/jait.13.4.358-367: \"A Systematic Literature Review of Multi-agent Pathfinding for Maze Research\" (2022, Journal of Advances in Information Technology)",
+      "author_match": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://asyrani.com/",
+      "ok": true,
+      "detail": "Page resolves: \"asyrani.com &#8211; Creative and Critical Thinking\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Relevant work includes AgentDojo (https://arxiv.org/abs/2406.13352), Zhang's 2026 multilingual agent study (https://aclanthology.org/2026.oracle-main.13/) and the BabelDojo project plan (https://faerber-lab.github.io/projects/babeldojo/).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2406.13352"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://aclanthology.org/2026.oracle-main.13/",
+      "https://faerber-lab.github.io/projects/babeldojo/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2406.13352",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2406.13352: \"AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents\" (2024-06-19); authors Edoardo Debenedetti, Jie Zhang, Mislav Balunović, Luca Beurer-Kellner, Marc Fischer, Florian Tramèr",
+      "author_match": false
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://aclanthology.org/2026.oracle-main.13/",
+      "ok": true,
+      "detail": "Page resolves: \"Does Safety Reasoning Travel? A Multilingual Measurement of Prompt-Injection Attacks and Runtime Mon\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://faerber-lab.github.io/projects/babeldojo/",
+      "ok": true,
+      "detail": "Page resolves: \"BabelDojo — Do prompt-injection defenses survive outside English?\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "None of these applications is an award.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "The fundraising deadline proposed here is 12 December 2026, allowing time for award and administrative decisions before the proposed April start.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "I am Hamzah Asyrani bin Sulaiman, a Senior Lecturer in Interactive Media at Universiti Teknikal Malaysia Melaka, with a PhD in Mathematics with Computer Graphics (2015).",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 1,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 3
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "asyrani",
+  "profile_url": "https://manifund.org/asyrani",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "I am seeking USD36,000 in direct costs, with a funding goal of USD39,600 including a 10% contingency.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s5",
+      "label": "Capable misaligned agents act at scale",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Relevant work includes [AgentDojo](https://arxiv.org/abs/2406.13352), [Zhang's 2026 multilingual agent study](https://aclanthology.org/2026.oracle-main.13/) and the [BabelDojo project plan](https://faerber-lab.github.io/projects/babeldojo/).",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "This is adjacent technical experience; I do not claim prior completed AI-safety research or deployment results.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s5": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "I am seeking USD36,000 in direct costs, with a funding goal of USD39,600 including a 10% contingency.",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Relevant work includes [AgentDojo](https://arxiv.org/abs/2406.13352), [Zhang's 2026 multilingual agent study](https://aclanthology.org/2026.oracle-main.13/) and the [BabelDojo project plan](https://faerber-lab.github.io/projects/babeldojo/).",
+    "runs": 1
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "This is adjacent technical experience; I do not claim prior completed AI-safety research or deployment results.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "note": "No ask or no clear kind of work to compare."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 9,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:e6997611-ca03-4f4f-ace7-980457a10926",
+ "title": "BatasBM: Testing permission boundaries in Malay-English AI agents",
+ "source_url": "https://manifund.org/projects/batasbm-testing-permission-boundaries-in-malay-english-ai-agents",
+ "ran_at": "2026-11-29T03:18:44.212Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 9951,
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

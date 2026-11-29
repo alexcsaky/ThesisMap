@@ -1,0 +1,370 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "A Paired-Resolution Audit of Five AI Benchmarks\" (Zenodo 10.5281/zenodo.22541065, v4, 19 Sept 2026; code and matrices at github.com/ipezygj/swebench-rank-audit, eleven boards).",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.5281/zenodo.22541065"
+     ],
+     "github": [
+      "ipezygj/swebench-rank-audit"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.22541065",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.22541065: \"How Much of a Leaderboard Ranking Survives Its Own Sampling Error? A Paired-Resolution Audit of Five AI Benchmarks\" (2026, Zenodo)",
+      "author_match": false
+     },
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/ipezygj/swebench-rank-audit",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "The five-benchmark paper is on Zenodo (10.5281/zenodo.22541065, v4, Sept 2026); everything is pre-registered, open-source and reproducible from public files.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.5281/zenodo.22541065"
+     ],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.22541065",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.22541065: \"How Much of a Leaderboard Ranking Survives Its Own Sampling Error? A Paired-Resolution Audit of Five AI Benchmarks\" (2026, Zenodo)",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "This grant turns those one-off audits into a maintained tool and a standing public report: a resolution column (rank confidence interval, Holm-corrected separability, minimum detectable difference, and an \"indistinguishable from #1\" flag) for every system on 5-6 major leaderboards, re-run every quarter, with the pre…",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [
+      "indistinguishable from #1"
+     ],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv search",
+      "url": "https://arxiv.org/abs/0803.3700v1",
+      "ok": true,
+      "detail": "Closest paper: \"Indistinguishable photons from a diode\" (2008, arXiv); authors A. J. Bennett, R. B. Patel, A. J. Shields, K. Cooper, P. Atkinson, C. A. Nicoll",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "I have already measured this with the boards' own published per-item results on eleven boards from five fields (SWE-bench Verified/Lite/test, HELM, MTEB, LiveBench, MathArena, LMArena, ProteinGym, TabArena, CASP14).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:have+AND+ti:already+AND+ti:measured+AND+ti:this+AND+ti:with+AND+ti:boards+AND+ti:published+AND+ti:item&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "On SWE-bench Verified, 129 of 133 adjacent rank pairs are not statistically separable and the top 8 systems cannot be told apart from #1 (exact McNemar on disagreeing instances; parity with the official board 133/133).",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "One script that takes any leaderboard's per-item results and produces rank confidence intervals, adjacent-pair separability with Holm family-wise correction, a minimum-detectable-difference column, and a \"top cluster\" size, with self-checks that fail the run (identity p = 1; planted flips detected; Wilson interval m…",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:script+AND+ti:that+AND+ti:takes+AND+ti:leaderboard+AND+ti:item+AND+ti:results+AND+ti:produces+AND+ti:rank&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Boards are added only where per-item results are public (checked Nov 2026: LiveCodeBench publishes per-problem eval files per model; ARC Prize publishes per-task scores for verified runs; BigCodeBench publishes generations but not per-task pass/fail, so it would need re-execution).",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Published on Zenodo with a DOI and a verification capsule (sha256 manifest plus an offline verify script).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:published+AND+ti:zenodo+AND+ti:with+AND+ti:verification+AND+ti:capsule+AND+ti:sha256+AND+ti:manifest+AND+ti:plus&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Negative or null results are published the same way as positive ones.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:negative+AND+ti:null+AND+ti:results+AND+ti:published+AND+ti:same+AND+ti:positive+AND+ti:ones&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Two quarterly reports published on Zenodo within the 6 months, each with a pre-registration commit dated before its data pull and a verification capsule that re-runs offline.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:quarterly+AND+ti:reports+AND+ti:published+AND+ti:zenodo+AND+ti:within+AND+ti:months+AND+ti:each+AND+ti:with&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 3,
+   "contradicted": 0,
+   "not found": 5,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "ipezygj2",
+  "profile_url": "https://manifund.org/ipezygj2",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "One script that takes any leaderboard's per-item results and produces rank confidence intervals, adjacent-pair separability with Holm family-wise correction, a minimum-detectable-difference column, and a \"top cluster\" size, with self-checks that fail the run (identity p = 1; planted flips detecte…",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "* \\- \"The Benchmark Number Is Not the Deployment Number\" (Zenodo 10.5281/zenodo.22109472): rank collapse and base-rate collapse when a benchmark score is read as a deployment number.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "One script that takes any leaderboard's per-item results and produces rank confidence intervals, adjacent-pair separability with Holm family-wise correction, a minimum-detectable-difference column, and a \"top cluster\" size, with self-checks that fail the run (identity p = 1; planted flips detected; ",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s2": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "* \\- \"The Benchmark Number Is Not the Deployment Number\" (Zenodo 10.5281/zenodo.22109472): rank collapse and base-rate collapse when a benchmark score is read as a deployment number.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 3000,
+   "percentile": 21,
+   "note": "Minimum ask $3k sits at the 21th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3.5,
+   "milestones": 1,
+   "numbers": 4,
+   "budget_lines": 3,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:1a2f3e9a-893c-1c25-5d50-eafef7f743ae",
+ "title": "Leaderboard resolution: an error bar next to every rank on public AI benchmarks",
+ "source_url": "https://manifund.org/projects/leaderboard-resolution-an-error-bar-next-to-every-rank-on-public-ai-benchmarks",
+ "ran_at": "2026-11-29T03:18:52.887Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 8153,
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

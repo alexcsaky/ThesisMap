@@ -1,0 +1,230 @@
+{
+ "id": "manifund:6bb711c2-12d2-7ca4-0ed8-525075458eae",
+ "title": "Open Paws: Legislation trackers and AI tooling",
+ "source_url": "https://manifund.org/projects/open-paws-legislation-trackers-and-ai-tooling",
+ "ran_at": "2026-11-29T02:58:22.527Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 12929,
+ "claims": {
+  "claims": [
+   {
+    "span": "Example of reuse: we built a research scout that finds and categorizes newly published research for the Animal Charity Evaluators Research Database.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:example+AND+ti:reuse+AND+ti:built+AND+ti:research+AND+ti:scout+AND+ti:that+AND+ti:finds+AND+ti:categorizes&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "At the minimum grant of 50,000 USD we could build:",
+    "type": "prior_funding",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://app.grantmaking.ai/database",
+      "ok": true,
+      "none": true,
+      "detail": "No public grant found to nicole jendro"
+     }
+    ]
+   },
+   {
+    "span": "An automated workflow scans academic databases and other sites, finds about 100 new papers per week, and categorizes and tags them; ACE's researchers review them before they are published to the public database.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:automated+AND+ti:workflow+AND+ti:scans+AND+ti:academic+AND+ti:databases+AND+ti:other+AND+ti:sites+AND+ti:finds&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "10,000 USD Animal Justice Foundation Award for Outstanding Activism for Animal Justice",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 3,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "Open-Paws",
+  "profile_url": "https://manifund.org/Open-Paws",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Our goal is for advocacy organizations without engineers to get secure, maintained AI systems, so their SMEs can focus their time on the mission, while our tools take care of workflows that can be automated and unlock capabilities that are not possible today and that increase effectiveness and re…",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "Each build becomes a foundation that we can build on for similar use cases within other organizations, so subsequent solutions take less time to build out.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The grant pays for the two projects above: engineering and delivery time to build and adapt the systems, AI model usage and software, hosting for the free tools, and fee subsidies for groups in Asia and Africa.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Our team consists of 4 developers with strong AI expertise, data science background, and experience building a variety of AI and non-AI software, and the Executive Director who has over a decade of software product management experience.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "Our goal is for advocacy organizations without engineers to get secure, maintained AI systems, so their SMEs can focus their time on the mission, while our tools take care of workflows that can be automated and unlock capabilities that are not possible today and that increase effectiveness and reach",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Our team consists of 4 developers with strong AI expertise, data science background, and experience building a variety of AI and non-AI software, and the Executive Director who has over a decade of software product management experience.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 50000,
+   "percentile": 55,
+   "note": "Minimum ask $50k sits at the 55th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 4,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 6,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

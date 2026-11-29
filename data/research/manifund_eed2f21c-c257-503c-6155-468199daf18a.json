@@ -1,0 +1,166 @@
+{
+ "id": "manifund:eed2f21c-c257-503c-6155-468199daf18a",
+ "title": "Continuous AI Evaluation(CAIE)",
+ "source_url": "https://manifund.org/projects/continuous-ai-evaluationcaie",
+ "ran_at": "2026-11-29T03:05:12.372Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 2818,
+ "claims": {
+  "claims": [
+   {
+    "span": "I developed the project and published its technical specification and implementation on IEEE SA Open Source.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:developed+AND+ti:project+AND+ti:published+AND+ti:technical+AND+ti:specification+AND+ti:implementation+AND+ti:ieee+AND+ti:open&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I developed its concept, architecture, technical specification, documentation and python reference implementation, which is published through IEEE SA Open Source.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:developed+AND+ti:concept+AND+ti:architecture+AND+ti:technical+AND+ti:specification+AND+ti:documentation+AND+ti:python+AND+ti:reference&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "obedmokua1000",
+  "profile_url": "https://manifund.org/obedmokua1000",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "By rigorously validating CAIE, publishing reusable open-source tools and benchmarks, and building integrations that enable AI safety researchers to adopt it and extend it across agent ecossystem.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "_Continuous AI Evaluation (CAIE), an open-source framework that tracks changes in AI systems in real time and determines whether the evaluation evidence supporting them remains current, needs review or is stale.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "_Continuous AI Evaluation (CAIE), an open-source framework that tracks changes in AI systems in real time and determines whether the evaluation evidence supporting them remains current, needs review or is stale.",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "By rigorously validating CAIE, publishing reusable open-source tools and benchmarks, and building integrations that enable AI safety researchers to adopt it and extend it across agent ecossystem.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 50000,
+   "percentile": 55,
+   "note": "Minimum ask $50k sits at the 55th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.8,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 6,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

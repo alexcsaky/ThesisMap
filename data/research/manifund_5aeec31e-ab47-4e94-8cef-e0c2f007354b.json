@@ -1,0 +1,507 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "For instance, activation difference steering (ADL) (https://arxiv.org/pdf/2510.13900), patchscopes (https://arxiv.org/abs/2401.06102), SAEs all rely on the availability of a pre-malign-initialized model A.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2510.13900",
+      "2401.06102"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2510.13900",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2510.13900: \"Narrow Finetuning Leaves Clearly Readable Traces in Activation Differences\" (2025-10-14); authors Julian Minder, Clément Dumas, Stewart Slocum, Helena Casademunt, Cameron Holmes, Robert West…",
+      "author_match": false
+     },
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2401.06102",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2401.06102: \"Patchscopes: A Unifying Framework for Inspecting Hidden Representations of Language Models\" (2024-01-11); authors Asma Ghandeharioun, Avi Caciularu, Adam Pearce, Lucas Dixon, Mor Geva",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "Activation Oracles (https://arxiv.org/abs/2512.15674) (AOs) aim to uncover harmful behaviours from AI models, and they are currently tested on model organisms (https://www.alignmentforum.org/posts/ChDH335ckdvpxXaXX/model-organisms-of-misalignment-the-case-for-a-new-pillar-of-1), i.e., otherwise-safe models fine-tune…",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2512.15674"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://www.alignmentforum.org/posts/ChDH335ckdvpxXaXX/model-organisms-of-misalignment-the-case-for-a-new-pillar-of-1"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2512.15674",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2512.15674: \"Activation Oracles: Training and Evaluating LLMs as General-Purpose Activation Explainers\" (2025-12-17); authors Adam Karvonen, James Chua, Clément Dumas, Kit Fraser-Taliente, Subhash Kantamneni, Julian Minder…",
+      "author_match": false
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.alignmentforum.org/posts/ChDH335ckdvpxXaXX/model-organisms-of-misalignment-the-case-for-a-new-pillar-of-1",
+      "ok": true,
+      "detail": "Page resolves: \"Model Organisms of Misalignment: The Case for a New Pillar of Alignment Research — AI Alignment Foru\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Simplification 1 makes the setting significantly far from being real: current MOs haveunrealistically (https://openreview.net/forum?id=q2Qsxs6R3O) salient activations (https://arxiv.org/pdf/2510.13900) that are easy to isolate.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2510.13900"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://openreview.net/forum?id=q2Qsxs6R3O"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2510.13900",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2510.13900: \"Narrow Finetuning Leaves Clearly Readable Traces in Activation Differences\" (2025-10-14); authors Julian Minder, Clément Dumas, Stewart Slocum, Helena Casademunt, Cameron Holmes, Robert West…",
+      "author_match": false
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://openreview.net/forum?id=q2Qsxs6R3O",
+      "ok": false,
+      "detail": "Not fetched: the site's robots.txt disallows it",
+      "weak": true,
+      "none": false
+     }
+    ]
+   },
+   {
+    "span": "For example, some behaviors emerge during pretraining (https://arxiv.org/abs/2601.10160), making it especially hard to extract a model without unwanted behaviour.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2601.10160"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2601.10160",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2601.10160: \"Alignment Pretraining: AI Discourse Causes Self-Fulfilling (Mis)alignment\" (2026-01-15); authors Cameron Tice, Puria Radmard, Samuel Ratnam, Andy Kim, David Africa, Kyle O'Brien",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "Then he participated in LASR Labs (mentored by Stefan Heimersheim) where, with his team, he published a paper on model organisms at ICML Interpretability Workshop (https://arxiv.org/abs/2607.01033) 2026\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2607.01033"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "LASR",
+      "ICML"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2607.01033",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2607.01033: \"The Model Organism Lottery: Model Organism Interpretability Strongly Depends on Training Methodology\" (2026-07-01); authors Andrzej Szablewski, Gabriel Konar-Steenberg, Raffaello Fornasiere, Nikita Menon, Stefan Heimersheim",
+      "author_match": true
+     }
+    ]
+   },
+   {
+    "span": "His work on SAE feature transport (https://arxiv.org/abs/2508.17540) has been awarded spotlight at the NeurIPS 2025 Mechanistic Interpretability workshop.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2508.17540"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2508.17540",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2508.17540: \"Activation Transport Operators\" (2025-08-24); authors Andrzej Szablewski, Marek Masiak",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "Before LASR, he spent two years as a full-time computational researcher at the US Department of Energy’s National Laboratory of the Rockies, formerly known as the National Renewable Energy Laboratory, performing research software engineering on a multidisciplinary team, exploring (https://www.gabrielks.com/projects/…",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://www.gabrielks.com/projects/optimization-surrogates",
+      "https://www.gabrielks.com/projects/nsai-planning"
+     ],
+     "orgs": [
+      "LASR"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://www.gabrielks.com/projects/optimization-surrogates",
+      "ok": true,
+      "detail": "Page resolves: \"ML Optimization Surrogates - Gabriel Konar-Steenberg\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.gabrielks.com/projects/nsai-planning",
+      "ok": true,
+      "detail": "Page resolves: \"Neurosymbolic AI for Planning - Gabriel Konar-Steenberg\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "He has served as a maintainer for several open-source scientific computing packages (https://github.com/NREL-Sienna), presented at conferences on computer vision methods for autonomous vehicle navigation (https://www.gabrielks.com/projects/arctic-ice) and the design of user-friendly data analysis libraries (https://…",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://www.gabrielks.com/projects/arctic-ice",
+      "https://www.gabrielks.com/projects/power-analytics"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://www.gabrielks.com/projects/arctic-ice",
+      "ok": true,
+      "detail": "Page resolves: \"NOAA: AI Arctic Boat Navigation - Gabriel Konar-Steenberg\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.gabrielks.com/projects/power-analytics",
+      "ok": true,
+      "detail": "Page resolves: \"PowerAnalytics.jl - Gabriel Konar-Steenberg\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Many of the estimates are based on a budget estimation of a previous grant funding request that was accepted by Coefficient Giving.",
+    "type": "prior_funding",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "Coefficient Giving"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://app.grantmaking.ai/database",
+      "ok": true,
+      "none": true,
+      "detail": "No public grant found to raffaello fornasiere"
+     }
+    ]
+   },
+   {
+    "span": "He completed the ARENA 7.0, where he won the first prize at the interpretability hackathon.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 1,
+   "partly supported": 7,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "fornasiereraffaello",
+  "profile_url": "https://manifund.org/fornasiereraffaello",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Creating a reference model for mechanistic interpretability without assuming that at auditing time we have a safe model to compare the suspicious model against.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.7
+     }
+    ]
+   },
+   {
+    "span": "Her AI Safety research projects span deception, mechanistic interpretability, evaluations and bias in LLMs.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.7
+     }
+    ]
+   },
+   {
+    "span": "[Activation Oracles](https://arxiv.org/abs/2512.15674) (AOs) aim to uncover harmful behaviours from AI models, and they are currently tested on [model organisms](https://www.alignmentforum.org/posts/ChDH335ckdvpxXaXX/model-organisms-of-misalignment-the-case-for-a-new-pillar-of-1), i.e., otherwise…",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s4",
+      "label": "Misaligned agents seek power instrumentally",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "Use targeted _concept unlearning_ interventions, that is, concept unlearning on specific target contexts to directly address the behaviour X of the model.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "This phase can test against the censorship of Chinese models (e.g., DeepSeek), or explore known undesired behaviours such as sycophancy or refusal/over-refusal.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "She has participated in a range of AI Alignment research fellowships, including at MATS 4.0 (Agent Foundations), SPAR with Cadenza Labs, and AI Safety Camp.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s3",
+      "label": "Their goals are not reliably aligned",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s3": {
+    "mean": 0.7,
+    "spread": null,
+    "span": "Creating a reference model for mechanistic interpretability without assuming that at auditing time we have a safe model to compare the suspicious model against.",
+    "runs": 1
+   },
+   "power-seeking:s4": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "[Activation Oracles](https://arxiv.org/abs/2512.15674) (AOs) aim to uncover harmful behaviours from AI models, and they are currently tested on [model organisms](https://www.alignmentforum.org/posts/ChDH335ckdvpxXaXX/model-organisms-of-misalignment-the-case-for-a-new-pillar-of-1), i.e., otherwise-sa",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s2": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "Use targeted _concept unlearning_ interventions, that is, concept unlearning on specific target contexts to directly address the behaviour X of the model.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s1": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "This phase can test against the censorship of Chinese models (e.g., DeepSeek), or explore known undesired behaviours such as sycophancy or refusal/over-refusal.",
+    "runs": 1
+   },
+   "power-seeking:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "She has participated in a range of AI Alignment research fellowships, including at MATS 4.0 (Agent Foundations), SPAR with Cadenza Labs, and AI Safety Camp.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.7,
+    "spread": null,
+    "span": "Her AI Safety research projects span deception, mechanistic interpretability, evaluations and bias in LLMs.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 5000,
+   "percentile": 41,
+   "note": "Minimum ask $5k sits at the 41th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.8,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:5aeec31e-ab47-4e94-8cef-e0c2f007354b",
+ "title": "Surrogate base model for Mechanistic Interpretability",
+ "source_url": "https://manifund.org/projects/surrogate-base-model-for-mechanistic-interpretability",
+ "ran_at": "2026-11-29T03:19:03.783Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 10789,
+ "seconds": 0,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

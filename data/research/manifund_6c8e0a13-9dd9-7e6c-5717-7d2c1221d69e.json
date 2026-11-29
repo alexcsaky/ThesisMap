@@ -1,0 +1,343 @@
+{
+ "id": "manifund:6c8e0a13-9dd9-7e6c-5717-7d2c1221d69e",
+ "title": "The Number Made It. Did the Meaning?",
+ "source_url": "https://manifund.org/projects/the-number-made-it-did-the-meaning",
+ "ran_at": "2026-11-29T03:00:58.863Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 20777,
+ "claims": {
+  "claims": [
+   {
+    "span": "We will develop a human-reviewed reference set using published LCAs, EPDs, and policy documents, then evaluate all three approaches against the same predefined criteria.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:will+AND+ti:develop+AND+ti:human+AND+ti:reviewed+AND+ti:reference+AND+ti:using+AND+ti:published+AND+ti:lcas&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I will build a reference set from published life cycle assessments (LCAs), environmental product declarations (EPDs), and building-sector policy documents.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:will+AND+ti:build+AND+ti:reference+AND+ti:from+AND+ti:published+AND+ti:life+AND+ti:cycle+AND+ti:assessments&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I will write material selection and procurement scenarios based on the published requirements of the two jurisdictions.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:will+AND+ti:write+AND+ti:material+AND+ti:selection+AND+ti:procurement+AND+ti:scenarios+AND+ti:based+AND+ti:published&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I will consider the project completed when I have developed a working prototype, tested it against the other approaches, and published the methodology and findings.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:will+AND+ti:consider+AND+ti:project+AND+ti:completed+AND+ti:when+AND+ti:have+AND+ti:developed+AND+ti:working&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I am Ivana Krsteska, a licensed architect, Fulbright alumna, and PhD candidate in Sustainable Construction Management at the SUNY College of Environmental Science and Forestry.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Northern Border Regional Commission (NBRC): I worked with three professors on a study of six mass timber buildings using comparative life cycle assessment.",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "I worked with anonymized datasets, reviewed data quality, and supported technical reporting.",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Under revision for \\[journal\\].",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "OpenAlex",
+      "url": "https://openalex.org/W2949274212",
+      "ok": true,
+      "detail": "Closest paper: \"Comparing and ranking universities when quantity and quality both matter, under revision for the Journal of Informetrics\" (2015, HAL); authors Nicolas Carayol Φ, L. Lahatte",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "My previous doctoral funding arrangement did not continue, and I am currently developing this project independently while completing my PhD.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 4,
+   "could not check": 4
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "ikrsteska",
+  "profile_url": "https://manifund.org/ikrsteska",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The research will test whether this approach performs better than conventional AI and human-written summaries.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "A later, optional study could look at how the summaries affect how nontechnical readers understand a decision.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s2",
+      "label": "Model becomes situationally aware",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "**Jurisdiction-aware interpretation:** Compare technical findings with selected building regulations, procurement requirements, and standards in two U.S.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.4
+     }
+    ]
+   },
+   {
+    "span": "* **Jurisdiction checking:** comparing the evidence with selected regulations, standards, and procurement requirements in two U.S.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s4",
+      "label": "Implicit human checks on institutions weaken",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "**Jurisdiction-aware interpretation:** Compare technical findings with selected building regulations, procurement requirements, and standards in two U.S.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The research will test whether this approach performs better than conventional AI and human-written summaries.",
+    "runs": 1
+   },
+   "gradual-disempowerment:s4": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "* **Jurisdiction checking:** comparing the evidence with selected regulations, standards, and procurement requirements in two U.S.",
+    "runs": 1
+   },
+   "scheming:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "A later, optional study could look at how the summaries affect how nontechnical readers understand a decision.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 10000,
+   "percentile": 41,
+   "note": "Minimum ask $10k sits at the 41th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 4,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 18,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

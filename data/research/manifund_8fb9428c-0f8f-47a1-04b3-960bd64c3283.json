@@ -1,0 +1,300 @@
+{
+ "id": "manifund:8fb9428c-0f8f-47a1-04b3-960bd64c3283",
+ "title": "Greed-Recursion Index: an open test for extractive behavior in AI assistants",
+ "source_url": "https://manifund.org/projects/greed-recursion-index-an-open-test-for-extractive-behavior-in-ai-assistants",
+ "ran_at": "2026-11-29T03:03:12.757Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4381,
+ "claims": {
+  "claims": [
+   {
+    "span": "My paper, Greed Recursion in Artificial Intelligence (https://twl.today/papers/greed-recursion-in-ai.html), proposes a detection protocol for this.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://twl.today/papers/greed-recursion-in-ai.html"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:paper+AND+ti:greed+AND+ti:recursion+AND+ti:artificial+AND+ti:intelligence&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://twl.today/papers/greed-recursion-in-ai.html",
+      "ok": true,
+      "detail": "Page resolves: \"Greed Recursion in Artificial Intelligence — ThinkWell Labs\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "This grant runs the paper's first real test.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:this+AND+ti:grant+AND+ti:runs+AND+ti:paper+AND+ti:first+AND+ti:real+AND+ti:test&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "2) Build a calibration set and train paid raters with the paper's auditor materials; measure inter-rater agreement.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:build+AND+ti:calibration+AND+ti:train+AND+ti:paid+AND+ti:raters+AND+ti:with+AND+ti:paper+AND+ti:auditor&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "It worked if: (1) trained raters reach acceptable agreement on the six signatures (target Krippendorff's alpha of 0.67 or higher), and the published agreement data shows which dimensions hold up; (2) the probe battery shows a measurable GRI difference between neutral and tempting prompts on at least one model, or a …",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:worked+AND+ti:trained+AND+ti:raters+AND+ti:reach+AND+ti:acceptable+AND+ti:agreement+AND+ti:signatures+AND+ti:target&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Minimum: $12,000, which funds a three-month version: the probe battery, a smaller rater study on two models, and published results without the counter-training test.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:minimum+AND+ti:which+AND+ti:funds+AND+ti:three+AND+ti:month+AND+ti:version+AND+ti:probe+AND+ti:battery&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Outcome: the rubric is shown to be unreliable as written, and the published agreement data says which dimensions need redefining.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:outcome+AND+ti:rubric+AND+ti:shown+AND+ti:unreliable+AND+ti:written+AND+ti:published+AND+ti:agreement+AND+ti:data&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Outcome: the paper's prediction is refuted, and the result is published as such.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:outcome+AND+ti:paper+AND+ti:prediction+AND+ti:refuted+AND+ti:result+AND+ti:published+AND+ti:such&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 7,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "briargreenway",
+  "profile_url": "https://manifund.org/briargreenway",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "4) Test the counter-training method: does it lower GRI without lowering task performance?",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "* Minimum: $12,000, which funds a three-month version: the probe battery, a smaller rater study on two models, and published results without the counter-training test.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "4) Test the counter-training method: does it lower GRI without lowering task performance?",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "* Minimum: $12,000, which funds a three-month version: the probe battery, a smaller rater study on two models, and published results without the counter-training test.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "alignment-training",
+   "n": 15,
+   "median": 20000,
+   "p25": 10000,
+   "p75": 325600,
+   "p90": 471000,
+   "ask": 12000,
+   "percentile": 27,
+   "note": "Minimum ask $12k sits at the 27th percentile of 15 public alignment-training grants (median $20k, 90th percentile $471k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 1,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 23,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

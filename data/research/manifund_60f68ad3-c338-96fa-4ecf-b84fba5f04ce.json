@@ -1,0 +1,116 @@
+{
+ "id": "manifund:60f68ad3-c338-96fa-4ecf-b84fba5f04ce",
+ "title": "Support for instruction/facilitation + course development (Lens Academy et al)",
+ "source_url": "https://manifund.org/projects/support-for-instructionfacilitation--course-development-lens-academy-et-al",
+ "ran_at": "2026-11-29T03:02:09.793Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4485,
+ "claims": {
+  "claims": [
+   {
+    "span": "On Lens Academy navigation: If unfunded, I most likely won't be able to facilitate as many courses as I hope to.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "mayankbubna",
+  "profile_url": "https://manifund.org/mayankbubna",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Goal 1: Supporting [Lens Academy](https://lensacademy.org) learners and course participants as a navigator/facilitator/instructor in their engagement with advanced AI safety materials, including the following courses: (i) Compute Verification 1 (ii) Compute Verification 2 (iii) AI Controls Fundam…",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.76
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s5": {
+    "mean": 0.76,
+    "spread": null,
+    "span": "Goal 1: Supporting [Lens Academy](https://lensacademy.org) learners and course participants as a navigator/facilitator/instructor in their engagement with advanced AI safety materials, including the following courses: (i) Compute Verification 1 (ii) Compute Verification 2 (iii) AI Controls Fundament",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "field-building",
+   "n": 175,
+   "median": 23245,
+   "p25": 2500,
+   "p75": 244728,
+   "p90": 915566,
+   "ask": 18750,
+   "percentile": 46,
+   "note": "Minimum ask $19k sits at the 46th percentile of 175 public field-building grants (median $23k, 90th percentile $916k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 1,
+   "numbers": 4,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

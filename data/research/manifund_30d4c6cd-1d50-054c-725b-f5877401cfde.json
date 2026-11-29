@@ -1,0 +1,113 @@
+{
+ "id": "manifund:30d4c6cd-1d50-054c-725b-f5877401cfde",
+ "title": "A second life",
+ "source_url": "https://manifund.org/projects/a-second-life",
+ "ran_at": "2026-11-29T03:04:39.731Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3531,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "maupa31",
+  "profile_url": "https://manifund.org/maupa31",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 500,
+   "percentile": 27,
+   "note": "Minimum ask $500 sits at the 27th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [
+    {
+     "title": "The future for (second) life and learning",
+     "year": 2009,
+     "url": "https://doi.org/10.1111/j.1467-8535.2009.00967.x",
+     "authors": [
+      "Gilly Salmon"
+     ],
+     "sim": 0.69
+    },
+    {
+     "title": "Second Life: The Official Guide",
+     "year": 2006,
+     "url": "https://openalex.org/W614633328",
+     "authors": [
+      "Michael Rymaszewski",
+      "Wagner James Au",
+      "Mark Wallace",
+      "Catherine Winters"
+     ],
+     "sim": 0.76
+    },
+    {
+     "title": "Is there life in Second Life?",
+     "year": 2008,
+     "url": "https://doi.org/10.1145/1544012.1544013",
+     "authors": [
+      "Matteo Varvello",
+      "Fabio Picconi",
+      "Christophe Diot",
+      "Ernst W. Biersack"
+     ],
+     "sim": 0.89
+    }
+   ],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 3 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

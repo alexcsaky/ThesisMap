@@ -1,0 +1,267 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "Training verification work funded here this year targets data centres: zero-knowledge proofs of training properties (arXiv 2606.05433) and workload classification from hardware sensors (arXiv 2606.19262).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2606.05433",
+      "2606.19262"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2606.05433",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2606.05433: \"Proposals and challenges for zero-knowledge verification of frontier AI training\" (2026-06-03); authors Pierre Peigné, Ky Nguyen, Paul Wang",
+      "author_match": false
+     },
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2606.19262",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2606.19262: \"Detecting Hidden ML Training With Zero-Overhead Telemetry\" (2026-06-17); authors Robi Rahman, Sabiha Tajdari",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "I built the system this runs on and wrote it up in \"Training in the Gaps\" (https://getuli.tech/uli-paper.pdf, code at https://github.com/owizdom/uli).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "owizdom/uli"
+     ],
+     "titles": [
+      "Training in the Gaps"
+     ],
+     "urls": [
+      "https://getuli.tech/uli-paper.pdf"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/owizdom/uli",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://api.openalex.org/works?filter=title.search%3Atraining%20gaps&per-page=3&select=id,doi,display_name,publication_year,authorships,cited_by_count,primary_location",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://getuli.tech/uli-paper.pdf",
+      "ok": true,
+      "detail": "Page resolves",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Earlier safety work: Pester, a paper on coding agents that probe their own monitor when falsely blocked (https://github.com/owizdom/pester).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "owizdom/pester"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/owizdom/pester",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:earlier+AND+ti:safety+AND+ti:work+AND+ti:pester+AND+ti:paper+AND+ti:coding+AND+ti:agents+AND+ti:that&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I found nothing published for Apple silicon, which is what consumer inference networks run on.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:found+AND+ti:nothing+AND+ti:published+AND+ti:apple+AND+ti:silicon+AND+ti:which+AND+ti:what+AND+ti:consumer&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "At the $3,000 minimum: a rented Mac mini M6 for three months ($650), a second rented Apple chip of another generation (about $650), a Claude subscription for three months ($600), and rented NVIDIA time to reproduce the published baseline (about $950).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:minimum+AND+ti:rented+AND+ti:mini+AND+ti:three+AND+ti:months+AND+ti:second+AND+ti:rented+AND+ti:apple&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I am a fellow at Free Systems Lab, led by Andy Hall, and a participant in BlueDot's Technical AI Safety course.",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 4,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "okechukwuwisdom016",
+  "profile_url": "https://manifund.org/okechukwuwisdom016",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 3000,
+   "percentile": 30,
+   "note": "Minimum ask $3k sits at the 30th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.3,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 1,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:518835c3-13d1-1176-fd74-682448e72958",
+ "title": "Verifying fine-tuning on untrusted consumer hardware",
+ "source_url": "https://manifund.org/projects/verifying-fine-tuning-on-untrusted-consumer-hardware",
+ "ran_at": "2026-11-29T03:18:33.897Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4491,
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

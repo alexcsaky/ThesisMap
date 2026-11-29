@@ -1,0 +1,115 @@
+{
+ "id": "manifund:b93f71b8-786c-02da-afb3-b6e5945d0700",
+ "title": "Universal Truth Meta-Aggregator & -Router",
+ "source_url": "https://manifund.org/projects/universal-truth-meta-aggregator---router",
+ "ran_at": "2026-11-29T02:53:11.668Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3774,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "gokhan",
+  "profile_url": "https://manifund.org/gokhan",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The reason I am asking for such a bootstrapping fund is even when I've already applied to another funding round via Lightcone Commons is that even the MVP demands costly API access to too many dependencies, infrastructure, especially security and speech-to-speech ends plus the software factorizat…",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "* On another agentic dating for agent to agent and agent to human benchmark based evals + dating engine + matchmaker + chaperone system, I raised 10K in fees via an attached decentralized token but I do not think that business model is sustainable for projects that demand cultivated rigour and pr…",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.55
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s4": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "The reason I am asking for such a bootstrapping fund is even when I've already applied to another funding round via Lightcone Commons is that even the MVP demands costly API access to too many dependencies, infrastructure, especially security and speech-to-speech ends plus the software factorization",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "* On another agentic dating for agent to agent and agent to human benchmark based evals + dating engine + matchmaker + chaperone system, I raised 10K in fees via an attached decentralized token but I do not think that business model is sustainable for projects that demand cultivated rigour and prope",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 4000,
+   "percentile": 30,
+   "note": "Minimum ask $4k sits at the 30th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 7,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

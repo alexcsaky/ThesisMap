@@ -1,0 +1,135 @@
+{
+ "id": "manifund:df0e5af8-e97a-559b-f991-99ca8cd6064b",
+ "title": "AISA Table top exercises for AI Governance",
+ "source_url": "https://manifund.org/projects/aisa-table-top-exercises-for-ai-governance",
+ "ran_at": "2026-11-29T03:14:12.459Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 2370,
+ "claims": {
+  "claims": [
+   {
+    "span": "Published research on AI governance with partners including Chatham house and Brookings Institute",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:published+AND+ti:research+AND+ti:governance+AND+ti:with+AND+ti:partners+AND+ti:including+AND+ti:chatham+AND+ti:house&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "poor record",
+  "rate": 0,
+  "matched_by": "listing profile",
+  "username": "AI-Safety-Asia-",
+  "profile_url": "https://manifund.org/AI-Safety-Asia-",
+  "funded": 1,
+  "delivered": 0,
+  "no_report": 1,
+  "summary": "0 of 1 decided past Manifund projects have a final report or completed updates; 1 funded more than 9 months ago with no report.",
+  "past": [
+   {
+    "title": "AI Crisis Convening at India AI Impact Summit 2026",
+    "url": "https://manifund.org/projects/ai-crisis-convening-at-india-ai-impact-summit-2026",
+    "stage": "active",
+    "created": "2026-01-30",
+    "label": "no report",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Goal: help decision-makers in Asia build the relationships, shared understanding and practical tools they need to respond to serious AI risks.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Goal: help decision-makers in Asia build the relationships, shared understanding and practical tools they need to respond to serious AI risks.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 203000,
+   "percentile": 69,
+   "note": "Minimum ask $203k sits at the 69th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.3,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

@@ -1,0 +1,254 @@
+{
+ "id": "manifund:188d583e-9f40-9fcc-5253-a185763af2a5",
+ "title": "Stress-Testing Non-Compensatory Reward Models Under Selection Pressure",
+ "source_url": "https://manifund.org/projects/stress-testing-non-compensatory-reward-models-under-selection-pressure",
+ "ran_at": "2026-11-29T02:53:48.006Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 9904,
+ "claims": {
+  "claims": [
+   {
+    "span": "Evaluation code and results: https://github.com/pradeep-016/stellar-arm (https://github.com/pradeep-016/stellar-arm)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "pradeep-016/stellar-arm"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/pradeep-016/stellar-arm",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "I have worked on similar projects, including a manuscript studying reward models, \"Evaluator Reliability Under Selection Pressure: Implications for Agentic Test-Time Search\", accepted at the AIAS+ 2026 workshop (LLA).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [
+      "Evaluator Reliability Under Selection Pressure: Implications for Agentic Test-Time Search"
+     ],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "OpenAlex",
+      "url": "https://doi.org/10.5281/zenodo.24155959",
+      "ok": true,
+      "detail": "Closest paper: \"Evaluator Reliability Under Selection Pressure: Implications for Agentic Test-Time Search\" (2026, Zenodo (CERN European Organization for Nuclear Research)); authors L Pradeep",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "That project is what led to building ARM in the first place.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "pradeep02272002",
+  "profile_url": "https://manifund.org/pradeep02272002",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Reward Models are one of the important methods involved in post-alignment with RLHF once a base model is trained and ready to deploy in production.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s3",
+      "label": "Their goals are not reliably aligned",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "* Month 1: Run and publish the n-gram benchmark overlap check, run short cloud pre-flight tests to verify cost per step, and train the three matched BF16 Qwen3-8B models (scalar\\_rm, independent\\_6d, STELLAR-ARM) across the 63k pairs with evaluations after each shard.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "* Month 2: Run Best-of-N stress tests (N = 4, 16, 64) on real policy rollouts alongside full benchmark evaluations, then release the final safety report, weights, and code.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "Despite the fact that they are trained on massive human pairs, the model often produces a long, good-looking response that is factually incorrect or completely made up, which the reward model often scores higher.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "Unlike a standard scalar model which uses simple pairwise modeling for rewards, ARM links those 6 dimensions using an in-backbone DAG attention mask, a softmin ceiling, and a gatekeeper veto (so style cannot make up for bad reasoning or wrong answers), trained under 13 supervision signals (1 Brad…",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "My project goal is to develop the Associative Reward Modeling method by scaling my 9,000 preference pairs (7,500 train, 750 val, 750 test) to 63,000 pairs of data.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s3",
+      "label": "Learned goals diverge from intended goals",
+      "confidence": 0.6
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s3": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "Reward Models are one of the important methods involved in post-alignment with RLHF once a base model is trained and ready to deploy in production.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s1": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "Despite the fact that they are trained on massive human pairs, the model often produces a long, good-looking response that is factually incorrect or completely made up, which the reward model often scores higher.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s3": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "My project goal is to develop the Associative Reward Modeling method by scaling my 9,000 preference pairs (7,500 train, 750 val, 750 test) to 63,000 pairs of data.",
+    "runs": 1
+   },
+   "scheming:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "First, run and publish an n-gram benchmark overlap check before training, and run short cloud pre-flight checks on RunPod to verify stability and lock in loss weights/learning rate.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "* Month 1: Run and publish the n-gram benchmark overlap check, run short cloud pre-flight tests to verify cost per step, and train the three matched BF16 Qwen3-8B models (scalar\\_rm, independent\\_6d, STELLAR-ARM) across the 63k pairs with evaluations after each shard.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Cloud compute - $2,500: I plan to use RunPod for budget-friendly GPU services to train three matched Qwen3-8B models (scalar\\_rm, independent\\_6d, and STELLAR-ARM) on the curated 63,000 pairs in BF16, run loss-weight/seed checks, and run Best-of-N candidate generation and scoring (N = 4, 16, 64).",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 1000,
+   "percentile": 13,
+   "note": "Minimum ask $1k sits at the 13th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 5,
+   "milestones": 5,
+   "numbers": 49,
+   "budget_lines": 1,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

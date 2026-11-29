@@ -1,0 +1,219 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "He is also a co-author on a recent paper (https://arxiv.org/abs/2605.06683) investigating alternatives to traditional AI architectures.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2605.06683"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2605.06683",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2605.06683: \"Toeplitz MLP Mixers are Low Complexity, Information-Rich Sequence Models\" (2026-04-24); authors Benjamin L. Badger, Ethan Roland",
+      "author_match": true
+     }
+    ]
+   },
+   {
+    "span": "His work (https://alignment.anthropic.com/2026/modular-pretraining/) was published at a top-3 AI conference (ICML) and recognized as a spotlight paper (top 2% of submissions).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://alignment.anthropic.com/2026/modular-pretraining/"
+     ],
+     "orgs": [
+      "ICML"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:work+AND+ti:https+AND+ti:alignment+AND+ti:anthropic+AND+ti:2026+AND+ti:modular+AND+ti:pretraining+AND+ti:published&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://alignment.anthropic.com/2026/modular-pretraining/",
+      "ok": true,
+      "detail": "Page resolves: \"Modular Pretraining Enables Access Control\"",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 1,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "ethan-w-roland",
+  "profile_url": "https://manifund.org/ethan-w-roland",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Primarily, I plan to investigate [gradient-routing based methods](https://www.lesswrong.com/posts/kzri5W2uBfF2mdboK/can-we-use-steering-vectors-to-suppress-reward-hacking-1) for the modularization of undesirable model propensities, such as reward hacking and sycophancy.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "alignment drift during online continual learning from user-provided feedback, specifically in the form of sycophancy and drift to non-assistant personas.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Most approaches to AI safety focus on producing a static set of weights at the end of training that define an \"aligned model\".",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Hugging Face) involved systems that took misaligned actions during training, rather than after deployment",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The most ambitious version of this project produces new techniques for the robust preservation of alignment-relevant characteristics in models undergoing weight changes, reducing concerns related to reward hacking and other emergent failure modes of continual learning.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Most approaches to AI safety focus on producing a static set of weights at the end of training that define an \"aligned model\".",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s2": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "Primarily, I plan to investigate [gradient-routing based methods](https://www.lesswrong.com/posts/kzri5W2uBfF2mdboK/can-we-use-steering-vectors-to-suppress-reward-hacking-1) for the modularization of undesirable model propensities, such as reward hacking and sycophancy.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "alignment-training",
+   "n": 15,
+   "median": 20000,
+   "p25": 10000,
+   "p75": 325600,
+   "p90": 471000,
+   "ask": 10000,
+   "percentile": 27,
+   "note": "Minimum ask $10k sits at the 27th percentile of 15 public alignment-training grants (median $20k, 90th percentile $471k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 4,
+   "budget_lines": 4,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:557d1089-34ea-cf4f-932a-623001205eae",
+ "title": "Robustifying Alignment Techniques to Survive RLVR and Continual Learning",
+ "source_url": "https://manifund.org/projects/robustifying-alignment-techniques-to-survive-rlvr-and-continual-learning",
+ "ran_at": "2026-11-29T03:19:03.767Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5002,
+ "seconds": 0,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

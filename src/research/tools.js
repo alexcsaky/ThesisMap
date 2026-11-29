@@ -44,7 +44,7 @@ export async function arxivById(id) {
   const title = (entry.match(/<title>([\s\S]*?)<\/title>/)?.[1] || '').replace(/\s+/g, ' ').trim();
   const authors = [...entry.matchAll(/<name>([\s\S]*?)<\/name>/g)].map((m) => m[1].trim());
   const published = entry.match(/<published>([^<]+)<\/published>/)?.[1]?.slice(0, 10) || null;
-  return { ok: Boolean(title) && !/^Error/i.test(title), url: `https://arxiv.org/abs/${id}`, title, authors, published };
+  return { ok: r.status === 200 && Boolean(title) && !/^Error/i.test(title), unknown: r.status !== 200, url: `https://arxiv.org/abs/${id}`, title, authors, published };
 }
 
 export async function arxivSearchTitle(title) {
@@ -62,12 +62,19 @@ export async function arxivSearchTitle(title) {
   return { ok: r.status === 200, url, papers };
 }
 
-// ---------- Crossref (DOIs) ----------
-export async function crossrefDoi(doi) {
-  const url = `https://api.crossref.org/works/${encodeURIComponent(doi)}`;
-  const r = await fetchCached(url, { maxAgeHours: 24 * 30, minIntervalMs: 1000 });
-  const m = r.data?.message;
-  return { ok: r.status === 200 && !!m, url: `https://doi.org/${doi}`, title: m?.title?.[0] || '', authors: (m?.author || []).map((a) => `${a.given || ''} ${a.family || ''}`.trim()), year: m?.issued?.['date-parts']?.[0]?.[0] || null, venue: m?.['container-title']?.[0] || '' };
+// ---------- DOIs: registry-neutral existence check (doi.org handle API), metadata from Crossref or DataCite ----------
+export async function crossrefDoi(doiRaw) {
+  const doi = String(doiRaw).replace(/\\/g, '').replace(/[.,;]+$/, '');
+  const h = await fetchCached(`https://doi.org/api/handles/${encodeURIComponent(doi)}`, { maxAgeHours: 24 * 30, minIntervalMs: 500 });
+  const code = h.data?.responseCode;
+  if (h.status !== 200 && h.status !== 404) return { ok: false, unknown: true, url: `https://doi.org/${doi}`, title: '', authors: [], note: `doi.org could not be reached (HTTP ${h.status})` };
+  if (code !== 1) return { ok: false, unknown: false, url: `https://doi.org/${doi}`, title: '', authors: [], note: 'DOI is not registered' };
+  const c = await fetchCached(`https://api.crossref.org/works/${encodeURIComponent(doi)}`, { maxAgeHours: 24 * 30, minIntervalMs: 1000 });
+  const m = c.status === 200 ? c.data?.message : null;
+  if (m) return { ok: true, registry: 'Crossref', url: `https://doi.org/${doi}`, title: m.title?.[0] || '', authors: (m.author || []).map((a) => `${a.given || ''} ${a.family || ''}`.trim()), year: m.issued?.['date-parts']?.[0]?.[0] || null, venue: m['container-title']?.[0] || '' };
+  const d = await fetchCached(`https://api.datacite.org/dois/${encodeURIComponent(doi)}`, { maxAgeHours: 24 * 30, minIntervalMs: 1000 });
+  const a = d.status === 200 ? d.data?.data?.attributes : null;
+  return { ok: true, registry: a ? 'DataCite' : 'doi.org', url: `https://doi.org/${doi}`, title: a?.titles?.[0]?.title || '', authors: (a?.creators || []).map((x) => x.name || `${x.givenName || ''} ${x.familyName || ''}`.trim()), year: a?.publicationYear || null, venue: a?.publisher?.name || a?.publisher || '' };
 }
 
 // ---------- OpenReview ----------

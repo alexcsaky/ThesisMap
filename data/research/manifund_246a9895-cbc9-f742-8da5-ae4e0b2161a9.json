@@ -1,0 +1,116 @@
+{
+ "id": "manifund:246a9895-cbc9-f742-8da5-ae4e0b2161a9",
+ "title": "When AI Answers Disagree: A Practical Human Oversight Pilot",
+ "source_url": "https://manifund.org/projects/when-ai-answers-disagree-a-practical-human-oversight-pilot",
+ "ran_at": "2026-11-29T03:09:38.055Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5093,
+ "claims": {
+  "claims": [
+   {
+    "span": "The funding record reviewed while preparing this draft did not establish an award or payment; that is not a substitute for the applicant confirming the complete total.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "raypeloquin54",
+  "profile_url": "https://manifund.org/raypeloquin54",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Twenty practice cases that keep objections, evidence and the next human decision visible.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s2",
+      "label": "Competition drives ever-greater delegation",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "gradual-disempowerment:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Twenty practice cases that keep objections, evidence and the next human decision visible.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 3000,
+   "percentile": 30,
+   "note": "Minimum ask $3k sits at the 30th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 0,
+   "numbers": 5,
+   "budget_lines": 2,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

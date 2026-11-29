@@ -1,0 +1,423 @@
+{
+ "id": "manifund:60ffb199-64b6-c07c-0b65-a04177a91204",
+ "title": "Reading China's AI Registry: A Public Monitor",
+ "source_url": "https://manifund.org/projects/reading-chinas-ai-registry-a-public-monitor",
+ "ran_at": "2026-11-29T03:15:36.313Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 13093,
+ "claims": {
+  "claims": [
+   {
+    "span": "This grantmaking.ai (http://grantmaking.ai) grant of $19,650 would be the second.",
+    "type": "prior_funding",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "http://grantmaking.ai"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://app.grantmaking.ai/database",
+      "ok": true,
+      "none": true,
+      "detail": "No public grant found to sofia yablonskaya"
+     },
+     {
+      "tool": "Cited page",
+      "url": "http://grantmaking.ai",
+      "ok": true,
+      "detail": "Page resolves: \"grantmaking.ai\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "The mechanism is that every generative-AI service must (1) submit information about themselves to the regulator, (2) pass a security assessment against binding national standards (right now there are three GB/T standards focused on general safety, data pre-training and fine-tuning, and data annotation), and (3) appe…",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:mechanism+AND+ti:that+AND+ti:every+AND+ti:generative+AND+ti:service+AND+ti:must+AND+ti:submit+AND+ti:information&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I have already analysed the January, March and May 2026 batches and the GB/T security standards for a comparative EU-China analysis, funded by a BlueDot Rapid Grant (publication August to September 2026).",
+    "type": "prior_funding",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://app.grantmaking.ai/database",
+      "ok": true,
+      "none": true,
+      "detail": "No public grant found to sofia yablonskaya"
+     }
+    ]
+   },
+   {
+    "span": "Publication: on LessWrong and my own webpage/ Substack, distributed through my EU policy network (which includes people who have worked with the EU AI Office and researchers at The Future Society, FLI and Concordia AI, several of whom are currently giving feedback on the comparative article I am writing).",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "The twelve cycles funded by this grant cover new batches from the start date forward, plus ongoing standards and draft-law tracking.",
+    "type": "prior_funding",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://app.grantmaking.ai/database",
+      "ok": true,
+      "none": true,
+      "detail": "No public grant found to sofia yablonskaya"
+     }
+    ]
+   },
+   {
+    "span": "This is the twelve-month version of my proposal scaled to the amount awarded.",
+    "type": "prior_funding",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://app.grantmaking.ai/database",
+      "ok": true,
+      "none": true,
+      "detail": "No public grant found to sofia yablonskaya"
+     }
+    ]
+   },
+   {
+    "span": "The $19,650 minimum is the awarded amount and funds the full twelve months as described above.",
+    "type": "prior_funding",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://app.grantmaking.ai/database",
+      "ok": true,
+      "none": true,
+      "detail": "No public grant found to sofia yablonskaya"
+     }
+    ]
+   },
+   {
+    "span": "I have a law degree from Fudan University (taught in Mandarin) and an MSc from LSE in comparative China policy.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "If the briefs are published but unread, the money still produced a public dataset and an archive of primary-source analysis, which is real but much smaller than intended.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:briefs+AND+ti:published+AND+ti:unread+AND+ti:money+AND+ti:still+AND+ti:produced+AND+ti:public+AND+ti:dataset&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "$2,350: a Rapid Grant from BlueDot Impact, for the comparative EU-China GPAI transparency analysis that this project builds on.",
+    "type": "prior_funding",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "BlueDot Impact"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://app.grantmaking.ai/database",
+      "ok": true,
+      "none": true,
+      "detail": "No public grant found to sofia yablonskaya"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 8,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "syablonskaia",
+  "profile_url": "https://manifund.org/syablonskaia",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The specific monthly output will be a public English-language brief that (1) characterises the new batch: the providers' names, which frontier providers appear (the more recent filings include ByteDance/Doubao, Xiaohongshu, Inspur; earlier ones DeepSeek, Alibaba/Qwen, Zhipu, Baidu, Tencent), and …",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "A monitor that flags, for example, new frontier-lab filings, changes in what the standards require to be tested, or catastrophic-risk language moving through binding documents (the GB/T standards already instruct providers to treat with caution AI that may deceive humans, self-replicate or self-m…",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "My response would be to shift the weight of each brief: less batch-by-batch characterisation, more on the rest of the Chinese regulatory picture (movement in the GB/T standards and the technical documents underneath them, the draft national AI Law, new measures and enforcement activity), with the…",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "The mechanism is that every generative-AI service must (1) submit information about themselves to the regulator, (2) pass a security assessment against binding national standards (right now there are three GB/T standards focused on general safety, data pre-training and fine-tuning, and data annot…",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The goal is that, twelve months from now, an EU policymaker or a safety researcher who does not read Chinese can answer three questions from public English sources: who is filing with China's registry, what those filings actually disclose, and whether the trend is toward or away from visibility o…",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The question of whether one person can actually read and characterise these batches and say something non-obvious about them has already been tested once.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The mechanism is that every generative-AI service must (1) submit information about themselves to the regulator, (2) pass a security assessment against binding national standards (right now there are three GB/T standards focused on general safety, data pre-training and fine-tuning, and data annotati",
+    "runs": 1
+   },
+   "automated-ai-rnd:s5": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "A monitor that flags, for example, new frontier-lab filings, changes in what the standards require to be tested, or catastrophic-risk language moving through binding documents (the GB/T standards already instruct providers to treat with caution AI that may deceive humans, self-replicate or self-modi",
+    "runs": 1
+   },
+   "race-to-deploy:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The goal is that, twelve months from now, an EU policymaker or a safety researcher who does not read Chinese can answer three questions from public English sources: who is filing with China's registry, what those filings actually disclose, and whether the trend is toward or away from visibility of d",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The question of whether one person can actually read and characterise these batches and say something non-obvious about them has already been tested once.",
+    "runs": 1
+   },
+   "power-seeking:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "My response would be to shift the weight of each brief: less batch-by-batch characterisation, more on the rest of the Chinese regulatory picture (movement in the GB/T standards and the technical documents underneath them, the draft national AI Law, new measures and enforcement activity), with the re",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 19650,
+   "percentile": 46,
+   "note": "Minimum ask $20k sits at the 46th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3.5,
+   "milestones": 3,
+   "numbers": 2,
+   "budget_lines": 6,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 21,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

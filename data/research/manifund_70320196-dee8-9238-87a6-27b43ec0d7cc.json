@@ -1,0 +1,166 @@
+{
+ "id": "manifund:70320196-dee8-9238-87a6-27b43ec0d7cc",
+ "title": "Open-Source Agent Harness & Guardrail Benchmark for Reliable Autonomous Workflow",
+ "source_url": "https://manifund.org/projects/open-source-agent-harness--guardrail-benchmark-for-reliable-autonomous-workflow",
+ "ran_at": "2026-11-29T02:54:28.210Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3273,
+ "claims": {
+  "claims": [
+   {
+    "span": "I will also come up with a published technical write-up with clear instructions on the project",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:will+AND+ti:also+AND+ti:come+AND+ti:with+AND+ti:published+AND+ti:technical+AND+ti:write+AND+ti:with&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "My github repo containing my public projects is https://github.com/freydrey It contains Gemini generative AI repos (generativeai, generativeaigeminichatapp) and backend API/M-Pesa integration work (springbootmpesabackendchamasofttest).",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Outcome if it fails: The project will have all course notes, partial harness code, and test scripts will still be published openly on GitHub—and the $700 course is a one-time tuition cost, so zero funds would be wasted on recurring overhead.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:outcome+AND+ti:fails+AND+ti:project+AND+ti:will+AND+ti:have+AND+ti:course+AND+ti:notes+AND+ti:partial&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "fredodhis",
+  "profile_url": "https://manifund.org/fredodhis",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The project goal is to build a free, open-source Python wrapper (\"harness\") that stops AI coding and browser agents from getting stuck in loops, overflowing their context window, or running unsafe tool calls.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.6
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "The project goal is to build a free, open-source Python wrapper (\"harness\") that stops AI coding and browser agents from getting stuck in loops, overflowing their context window, or running unsafe tool calls.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "field-building",
+   "n": 175,
+   "median": 23245,
+   "p25": 2500,
+   "p75": 244728,
+   "p90": 915566,
+   "ask": 700,
+   "percentile": 22,
+   "note": "Minimum ask $700 sits at the 22th percentile of 175 public field-building grants (median $23k, 90th percentile $916k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3.3,
+   "milestones": 1,
+   "numbers": 3,
+   "budget_lines": 3,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 5,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

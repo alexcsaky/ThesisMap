@@ -18,6 +18,8 @@ test('claim extraction keeps checkable claims, skips plans and absences', () => 
   const c = extractClaimsRules('We will build a benchmark next year. I have applied for funding from LTFF, still pending. Our paper "Simple probes can catch sleeper agents" was published at NeurIPS 2024. Code: https://github.com/acme/probe-kit.');
   assert.deepEqual(c.map((x) => x.type).sort(), ['code', 'publication']);
   assert.deepEqual(refsFrom('see arXiv 2401.05566v2 and doi 10.1007/s11098-024-02143-5').arxiv, ['2401.05566']);
+  // Escaped markdown DOIs and bioRxiv version suffixes are normalised (these caused false "contradicted" verdicts).
+  assert.deepEqual(refsFrom('Paper: https://doi\\.org/10\\.5281/zenodo\\.24081591 and 10.64898/2026.11.10.765136v1').dois, ['10.5281/zenodo.24081591', '10.64898/2026.11.10.765136']);
 });
 
 test('delivery outcome labels follow the back-test rule', () => {

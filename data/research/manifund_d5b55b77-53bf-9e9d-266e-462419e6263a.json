@@ -1,0 +1,245 @@
+{
+ "id": "manifund:d5b55b77-53bf-9e9d-266e-462419e6263a",
+ "title": "Kindlee Benchmark 2026: Setting AI Fairness Standards for Agentic AI in Fintech",
+ "source_url": "https://manifund.org/projects/kindlee-benchmark-2026-setting-ai-fairness-standards-for-agentic-ai-in-fintech",
+ "ran_at": "2026-11-29T03:04:34.198Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 8003,
+ "claims": {
+  "claims": [
+   {
+    "span": "Publication of The Kindlee Benchmark 2026 Report: An empirical paper detailing failure taxonomy, context collapse rates, and evaluator reliability metrics across major frontier models in financial flows.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:publication+AND+ti:kindlee+AND+ti:benchmark+AND+ti:2026+AND+ti:report+AND+ti:empirical+AND+ti:paper+AND+ti:detailing&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Specific amounts vary based on the final award -Total Requested: $17,500 USD (Minimum: $7,500 USD / Maximum: $20,000 USD) - but we expect:",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Outcome if Project Fails: Even if multi-model sweeps run at a reduced scale, the published synthetic scenario dataset and empirical failure taxonomy will remain fully accessible to the research community as an auditable baseline.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:outcome+AND+ti:project+AND+ti:fails+AND+ti:even+AND+ti:multi+AND+ti:model+AND+ti:sweeps+AND+ti:reduced&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "charlie2",
+  "profile_url": "https://manifund.org/charlie2",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Worse, standard \"LLM-as-a-judge\" evaluators routinely grant these broken runs a false pass because the agent sounded polite while completely failing the user.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "Right now, now very many companies have a trust answer to the question \"How do we know if our AI agent violates FCA Consumer Duty or EU AI Act accessibility rules?\", and our last study showed most organizations do not meet compliance standards.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "As financial institutions rapidly shift from basic chatbots to autonomous AI agents for onboarding, credit navigation, dispute resolution, and customer support, current AI safety benchmarks are failing to keep up.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "* **Publish Open Science Artifacts:** Release a public empirical research report (_The Kindlee Benchmark 2026_) and a de-identified synthetic evaluation dataset (CC BY 4.0) to give researchers, regulators, and builders a ground-truth baseline for fair agentic AI.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "* **Release of a Static Synthetic Benchmark Slice:** A open-access dataset (CC BY 4.0) containing 1,000 static synthetic edge-case interaction traces and human-annotated evaluations, giving researchers and regulators a baseline for safe agent behavior.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "We will evaluate frontier agentic configurations across 1,000+ multi-turn financial scenarios to quantify context degradation, failure disparities, and evaluator false-pass rates under the EU AI Act and UK FCA Consumer Duty frameworks, as well as initial comparisons with US institutions",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s4": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "Worse, standard \"LLM-as-a-judge\" evaluators routinely grant these broken runs a false pass because the agent sounded polite while completely failing the user.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s5": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "More specifically, we aim to scale Multi-Turn Red-Teaming for Atypical Journeys, Execute 1,000+ multi-turn evaluation runs subjecting frontier models (e.g., GPT-4o, Claude 3.5, Llama 3.1) and in-production deployed financial agents to synthetic user personas representing disabled, elderly, low-digit",
+    "runs": 1
+   },
+   "race-to-deploy:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "* **Publish Open Science Artifacts:** Release a public empirical research report (_The Kindlee Benchmark 2026_) and a de-identified synthetic evaluation dataset (CC BY 4.0) to give researchers, regulators, and builders a ground-truth baseline for fair agentic AI.",
+    "runs": 1
+   },
+   "power-seeking:s2": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "Right now, now very many companies have a trust answer to the question \"How do we know if our AI agent violates FCA Consumer Duty or EU AI Act accessibility rules?\", and our last study showed most organizations do not meet compliance standards.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "* **Release of a Static Synthetic Benchmark Slice:** A open-access dataset (CC BY 4.0) containing 1,000 static synthetic edge-case interaction traces and human-annotated evaluations, giving researchers and regulators a baseline for safe agent behavior.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 7500,
+   "percentile": 38,
+   "note": "Minimum ask $8k sits at the 38th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 4,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 5,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

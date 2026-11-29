@@ -1,0 +1,271 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "Links: https://benchmark-radar.org, https://arxiv.org/abs/2609.11115, Zenodo DOI 10.5281/zenodo.22167102.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2609.11115"
+     ],
+     "dois": [
+      "10.5281/zenodo.22167102"
+     ],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://benchmark-radar.org"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2609.11115",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2609.11115: \"Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation\" (2026-09-10); authors Koutian Wu, Wenjun Zhang, Junjie Zhou, Pengqian Han, Qiming Bao, Ergan Shang…",
+      "author_match": true
+     },
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.22167102",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.22167102: \"Benchmark Radar v0.9.0: Technical Report\" (2026, Zenodo)",
+      "author_match": false
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://benchmark-radar.org",
+      "ok": true,
+      "detail": "Page resolves: \"Benchmark Radar: Search Engine for AI Benchmarks &amp; Evals\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "It is already used and cited: an arXiv paper (arXiv:2609.11115), a public Hugging Face dataset, a Zenodo DOI (10.5281/zenodo.22167102), and a Hugging Face #1 Paper of the Day.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2609.11115"
+     ],
+     "dois": [
+      "10.5281/zenodo.22167102"
+     ],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2609.11115",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2609.11115: \"Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation\" (2026-09-10); authors Koutian Wu, Wenjun Zhang, Junjie Zhou, Pengqian Han, Qiming Bao, Ergan Shang…",
+      "author_match": true
+     },
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.22167102",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.22167102: \"Benchmark Radar v0.9.0: Technical Report\" (2026, Zenodo)",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "Lead author of the Benchmark Radar paper and of a first-author NeurIPS 2026 workshop paper on provenance in AI-assisted research (arXiv:2610.28655).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2610.28655"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2610.28655",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2610.28655: \"What Git Does Not Record: Provenance Legibility in Two AI-Assisted Research Repositories\" (2026-10-09); authors Koutian Wu, Zesen Huang, Hejia Geng",
+      "author_match": true
+     }
+    ]
+   },
+   {
+    "span": "My time: $6,500 per month (a US postdoc-level rate: above the NIH postdoc stipend floor of $5,290/month and below the roughly $6,900/month equivalent paid to MATS fellows, neither of which is a like-for-like comparison because those come with employer benefits or housing and meals, and this budget provides none).",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "MATS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "I built Benchmark Radar solo and maintain it daily.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 3,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "ktwu01",
+  "profile_url": "https://manifund.org/ktwu01",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "A frozen, public census of which benchmarks frontier labs report, so researchers and policymakers can see selective reporting and benchmark saturation over time.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s1",
+      "label": "AI automates AI research",
+      "confidence": 0.4
+     }
+    ]
+   },
+   {
+    "span": "Benchmark Radar is a live, public database and search engine for AI benchmarks and evaluations, with 42,745+ records gathered from public sources and updated daily.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s1": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "A frozen, public census of which benchmarks frontier labs report, so researchers and policymakers can see selective reporting and benchmark saturation over time.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "Benchmark Radar is a live, public database and search engine for AI benchmarks and evaluations, with 42,745+ records gathered from public sources and updated daily.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 24500,
+   "percentile": 31,
+   "note": "Minimum ask $25k sits at the 31th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 5,
+   "milestones": 4,
+   "numbers": 5,
+   "budget_lines": 1,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:341c47d7-834a-581e-5364-da8fdfd2ddac",
+ "title": "Benchmark Reporting Census: a public record of what labs choose to report",
+ "source_url": "https://manifund.org/projects/benchmark-reporting-census-a-public-record-of-what-labs-choose-to-report",
+ "ran_at": "2026-11-29T03:18:49.221Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4741,
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

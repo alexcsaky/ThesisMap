@@ -1,0 +1,174 @@
+{
+ "id": "manifund:29817db1-a424-487d-b59e-8edb83d5afb8",
+ "title": "An open test where a model's maths claim counts only with a checked certificate",
+ "source_url": "https://manifund.org/projects/an-open-test-where-a-models-maths-claim-counts-only-with-a-checked-certificate",
+ "ran_at": "2026-11-29T02:55:19.013Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3751,
+ "claims": {
+  "claims": [
+   {
+    "span": "I took first place on Yukon's ecdsa.fail (http://ecdsa.fail) Lean leaderboard (https://www.yukon.org/ecdsafail-lean) three times in November 2026, most recently on Nov 22, 2026, under the handle adib006\\.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "http://ecdsa.fail",
+      "https://www.yukon.org/ecdsafail-lean"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "http://ecdsa.fail",
+      "ok": true,
+      "detail": "Page resolves: \"ECDSA.fail — can you break ECDSA?\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.yukon.org/ecdsafail-lean",
+      "ok": true,
+      "detail": "Page resolves: \"ecdsa.fail Lean — Shrink the verified secp256k1 point-addition circuit\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Editors approved my correction of a published term in A173061 (https://oeis.org/A173061).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://oeis.org/A173061"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:editors+AND+ti:approved+AND+ti:correction+AND+ti:published+AND+ti:term+AND+ti:a173061&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://oeis.org/A173061",
+      "ok": true,
+      "detail": "Page resolves: \"A173061 - OEIS\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "A paper from 2010 had given a(29) as 18831\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:paper+AND+ti:from+AND+ti:2010+AND+ti:given+AND+ti:18831&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "mahmudadib221",
+  "profile_url": "https://manifund.org/mahmudadib221",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 1500,
+   "percentile": 15,
+   "note": "Minimum ask $2k sits at the 15th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.8,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 1,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 8,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

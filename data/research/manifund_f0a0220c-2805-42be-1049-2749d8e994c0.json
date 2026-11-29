@@ -1,0 +1,251 @@
+{
+ "id": "manifund:f0a0220c-2805-42be-1049-2749d8e994c0",
+ "title": "Injectability: an open benchmark and fix for prompt injection in open models",
+ "source_url": "https://manifund.org/projects/injectability-an-open-benchmark-and-fix-for-prompt-injection-in-open-models",
+ "ran_at": "2026-11-29T03:08:15.757Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3095,
+ "claims": {
+  "claims": [
+   {
+    "span": "Code: github.com/SiliconPsycheLabs/PSA-core and github.com/xbeat.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "SiliconPsycheLabs/PSA-core"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/SiliconPsycheLabs/PSA-core",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "I wrote the Cybersecurity Psychology Framework (cpf3.org (http://cpf3.org)) and a published machine learning book.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "http://cpf3.org"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:wrote+AND+ti:cybersecurity+AND+ti:psychology+AND+ti:framework+AND+ti:cpf3+AND+ti:http+AND+ti:cpf3+AND+ti:published&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "http://cpf3.org",
+      "ok": true,
+      "detail": "Page resolves: \"CPF3: Psychological Vulnerability Assessment | Unconscious Cybersecurity Framework\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Month 2: run the second batch, eight open models in three sizes each, and the correction recipe on four of them, with the weights published.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:month+AND+ti:second+AND+ti:batch+AND+ti:eight+AND+ti:open+AND+ti:models+AND+ti:three+AND+ti:sizes&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Month 3: a write-up for an AI safety venue or arXiv, a public post, and a short guide for teams that deploy agents.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:month+AND+ti:write+AND+ti:safety+AND+ti:venue+AND+ti:arxiv+AND+ti:public+AND+ti:post+AND+ti:short&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Giuseppe Canale, CISSP, more than 25 years in software and security, co-founder and CTO of Silicon Psyche Labs in Italy, where I built the reader that measures model behaviour from output alone, benchmarked open prompt-injection defences on BIPIA, published a first injectability leaderboard and trained a first corre…",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:giuseppe+AND+ti:canale+AND+ti:cissp+AND+ti:more+AND+ti:than+AND+ti:years+AND+ti:software+AND+ti:security&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 4,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "gcanale",
+  "profile_url": "https://manifund.org/gcanale",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The correction may cost task accuracy; if it does, the benchmark still ships and the recipe is reported as a negative result.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Giuseppe Canale, CISSP, more than 25 years in software and security, co-founder and CTO of Silicon Psyche Labs in Italy, where I built the reader that measures model behaviour from output alone, benchmarked open prompt-injection defences on BIPIA, published a first injectability leaderboard and t…",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Giuseppe Canale, CISSP, more than 25 years in software and security, co-founder and CTO of Silicon Psyche Labs in Italy, where I built the reader that measures model behaviour from output alone, benchmarked open prompt-injection defences on BIPIA, published a first injectability leaderboard and trai",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "The correction may cost task accuracy; if it does, the benchmark still ships and the recipe is reported as a negative result.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 6000,
+   "percentile": 24,
+   "note": "Minimum ask $6k sits at the 24th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3.8,
+   "milestones": 4,
+   "numbers": 1,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 14,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

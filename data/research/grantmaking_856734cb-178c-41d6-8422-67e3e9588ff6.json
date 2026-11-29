@@ -1,13 +1,4 @@
 {
- "id": "grantmaking:856734cb-178c-41d6-8422-67e3e9588ff6",
- "title": "Manifund funding goal",
- "source_url": "https://app.grantmaking.ai/projects/2cd9d320-c2fd-4e59-a393-868a4947d409",
- "ran_at": "2026-11-29T02:41:30.890Z",
- "llm": {
-  "enabled": false,
-  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
- },
- "text_chars": 6413,
  "claims": {
   "claims": [
    {
@@ -26,15 +17,15 @@
      "orgs": []
     },
     "extracted_by": "rules",
-    "verdict": "contradicted",
-    "reason": "A specific identifier in the claim does not resolve.",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
     "method": "rules",
     "evidence": [
      {
-      "tool": "Crossref",
+      "tool": "DOI (DataCite)",
       "url": "https://doi.org/10.5281/zenodo.24081591",
-      "ok": false,
-      "detail": "DOI 10.5281/zenodo.24081591 did not resolve",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.24081591: \"Covert Informants as an AI Control Protocol: Pilot Evidence and a Planned Test of Perceived Oversight\" (2026, Zenodo)",
       "author_match": false
      },
      {
@@ -128,8 +119,8 @@
   ],
   "tally": {
    "supported": 0,
-   "partly supported": 0,
-   "contradicted": 1,
+   "partly supported": 1,
+   "contradicted": 0,
    "not found": 1,
    "could not check": 2
   },
@@ -226,11 +217,26 @@
   "overall_median": null,
   "method": "evidence only (no Claude reviewers without a key)"
  },
- "seconds": 4,
+ "id": "grantmaking:856734cb-178c-41d6-8422-67e3e9588ff6",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/2cd9d320-c2fd-4e59-a393-868a4947d409",
+ "ran_at": "2026-11-29T03:18:08.572Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6413,
+ "seconds": 3,
  "llm_usage": {
   "calls": 0,
   "input_tokens": 0,
   "output_tokens": 0,
   "web_searches": 0
- }
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
 }

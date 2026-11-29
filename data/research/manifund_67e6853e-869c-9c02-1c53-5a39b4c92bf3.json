@@ -1,0 +1,212 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "Tran Trong Tri (Tymon Tran) — Principal Creator & Systems Architect (LinkedIn (https://www.linkedin.com/in/tymon3568/) | GitHub (https://github.com/rul-lang/rul) | Zenodo DOI (https://doi.org/10.5281/zenodo.23722094)).",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.5281/zenodo.23722094"
+     ],
+     "github": [
+      "rul-lang/rul"
+     ],
+     "titles": [],
+     "urls": [
+      "https://www.linkedin.com/in/tymon3568/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.23722094",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.23722094: \"Rul (.rl): A 128-Bit Schedule- and Proof-Carrying Binary SSA-DAG Programming Language and Execution Engine for Autonomous AI Agents\" (2026, Zenodo)",
+      "author_match": false
+     },
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/rul-lang/rul",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.linkedin.com/in/tymon3568/",
+      "ok": false,
+      "detail": "Not fetched: the site's robots.txt disallows it",
+      "weak": true,
+      "none": false
+     }
+    ]
+   },
+   {
+    "span": "Rul (.rl — Rule-Carrying Unified Linear Graph) is a 100% open-source (MIT OR Apache-2.0), non-commercial 128-bit schedule- and proof-carrying binary programming language and execution engine designed from first principles for autonomous AI agents (https://github.com/rul-lang/rul | CERN Zenodo DOI: 10.5281/zenodo.237…",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.5281/zenodo.23722094"
+     ],
+     "github": [
+      "rul-lang/rul"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "MIT"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.23722094",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.23722094: \"Rul (.rl): A 128-Bit Schedule- and Proof-Carrying Binary SSA-DAG Programming Language and Execution Engine for Autonomous AI Agents\" (2026, Zenodo)",
+      "author_match": false
+     },
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/rul-lang/rul",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "The entire Rul v0.1.0 compiler, verifier, AOT engine, and whitepaper have been 100% self-funded by the creator.",
+    "type": "prior_funding",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://app.grantmaking.ai/database",
+      "ok": true,
+      "none": true,
+      "detail": "No public grant found to tymon3568"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 2,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "tymon3568",
+  "profile_url": "https://manifund.org/tymon3568",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "* **Faster than Hand-Written C with Mathematical Safety:** On a 10,000,000-row `f64` benchmark pipeline, Rul’s fused 8-accumulator AVX2 + Zone-Map engine executes in **1.55 ms (51.53 GB/s)** versus **7.32 ms** for hand-unrolled 8-accumulator C, with `0 bytes` of intermediate heap allocation and 1…",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "* **Faster than Hand-Written C with Mathematical Safety:** On a 10,000,000-row `f64` benchmark pipeline, Rul’s fused 8-accumulator AVX2 + Zone-Map engine executes in **1.55 ms (51.53 GB/s)** versus **7.32 ms** for hand-unrolled 8-accumulator C, with `0 bytes` of intermediate heap allocation and 100%",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 15000,
+   "percentile": 26,
+   "note": "Minimum ask $15k sits at the 26th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 5,
+   "milestones": 7,
+   "numbers": 14,
+   "budget_lines": 2,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:67e6853e-869c-9c02-1c53-5a39b4c92bf3",
+ "title": "Rul (.rl): From Verified Columnar IR to a Safe AI-Native Language Like Rust/Go",
+ "source_url": "https://manifund.org/projects/rul-rl-from-verified-columnar-ir-to-a-safe-ai-native-language-like-rustgo",
+ "ran_at": "2026-11-29T03:18:58.178Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 8807,
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

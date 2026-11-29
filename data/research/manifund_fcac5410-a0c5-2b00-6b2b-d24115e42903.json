@@ -1,0 +1,168 @@
+{
+ "id": "manifund:fcac5410-a0c5-2b00-6b2b-d24115e42903",
+ "title": "JARVIS: An self-evolving Mixture-of-Experts (MoE) LLM-An Auditable Research Loop",
+ "source_url": "https://manifund.org/projects/jarvis-an-self-evolving-mixture-of-experts-moe-llm-an-auditable-research-loop",
+ "ran_at": "2026-11-29T03:11:21.356Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 24102,
+ "claims": {
+  "claims": [
+   {
+    "span": "LLM, code and logs (gen10): https://github.com/Aditya-0167/Jarvis-LLM .",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "Aditya-0167/Jarvis-LLM"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/Aditya-0167/Jarvis-LLM",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "The AI Scientist demonstrates a broader loop of idea generation, coding, experimentation, analysis, and paper writing (Lu et al., 2024).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:scientist+AND+ti:demonstrates+AND+ti:broader+AND+ti:loop+AND+ti:idea+AND+ti:generation+AND+ti:coding+AND+ti:experimentation&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Everything is published: benchmark, code, checkpoints, raw outputs and a written report.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:everything+AND+ti:published+AND+ti:benchmark+AND+ti:code+AND+ti:checkpoints+AND+ti:outputs+AND+ti:written+AND+ti:report&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "aditya09071",
+  "profile_url": "https://manifund.org/aditya09071",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "pick an action: train / evolve / web / benchmark try 2 random mutations (layer, expert, width, dropout, context, top-k) copy parent weights into the new shape train the child briefly keep it only if val loss beats the parent",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s2",
+      "label": "Model becomes situationally aware",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "pick an action: train / evolve / web / benchmark try 2 random mutations (layer, expert, width, dropout, context, top-k) copy parent weights into the new shape train the child briefly keep it only if val loss beats the parent",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "intervention": "societal-resilience",
+   "note": "Fewer than 8 comparable public grants for societal-resilience."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 0,
+   "numbers": 6,
+   "budget_lines": 1,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 5,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

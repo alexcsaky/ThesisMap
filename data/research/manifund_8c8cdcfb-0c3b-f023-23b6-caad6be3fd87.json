@@ -1,0 +1,192 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "(2) A published, open conformance standard — the Standard of Examinability, a yardstick anyone can apply \\[DOI 10.5281/zenodo.23662790\\] — is used as the measuring instrument against a defined corpus of Indonesian civil (perdata) court decisions and the authorities cited within them.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.5281/zenodo.23662790"
+     ],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.23662790",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.23662790: \"The Standard of Examinability: A Standard for Accountable Artificial-Intelligence-Assisted Legal Work\" (2026, Zenodo)",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "A published study measuring eleven AI-governance instruments — national and cross-border, across the profession and the judiciary — finds that none imposes, in enforceable form, a duty to verify the existence and accuracy of the authorities cited in a legal filing \\[DOI 10.5281/zenodo.21818675\\].",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.5281/zenodo.21818675"
+     ],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.21818675",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.21818675: \"Kewajiban yang Berhenti di Meja Hakim: Sebelas Dokumen Tata Kelola Kecerdasan Buatan Diukur terhadap Satu Pertanyaan tentang Kewajiban Verifikasi Bahan Hukum oleh Pihak Berperkara\" (2026, Zenodo)",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "31/Pdt.G/2026/PN Sda): the first confirmed instance found in his ongoing preregistered sweep of fictitious and misplaced jurisprudence citations, documented in a published, preregistered essay \\[DOI 10.5281/zenodo.23654864; osf.io/5gwej\\].",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.5281/zenodo.23654864"
+     ],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.23654864",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.23654864: \"Sitiran yang Dipikul Tanpa Dibuka: Kutipan Hukum yang Masuk ke dalam Putusan tanpa Pernah Diperiksa, dan Jejak Mesin di Baliknya\" (2026, Zenodo)",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "Published, with registered and preregistered discipline:",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:published+AND+ti:with+AND+ti:registered+AND+ti:preregistered+AND+ti:discipline&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 3,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "tandrylaksana",
+  "profile_url": "https://manifund.org/tandrylaksana",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 15000,
+   "percentile": 44,
+   "note": "Minimum ask $15k sits at the 44th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.8,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:8c8cdcfb-0c3b-f023-23b6-caad6be3fd87",
+ "title": "Real Citations, Fabricated Holdings",
+ "source_url": "https://manifund.org/projects/real-citations-fabricated-holdings",
+ "ran_at": "2026-11-29T03:18:31.592Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 8714,
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

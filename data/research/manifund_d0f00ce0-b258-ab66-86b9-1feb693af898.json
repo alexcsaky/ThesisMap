@@ -1,0 +1,196 @@
+{
+ "id": "manifund:d0f00ce0-b258-ab66-86b9-1feb693af898",
+ "title": "Build an AI Safety Digital Advocacy Community",
+ "source_url": "https://manifund.org/projects/build-an-ai-safety-digital-advocacy-community",
+ "ran_at": "2026-11-29T02:54:15.577Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 7946,
+ "claims": {
+  "claims": [
+   {
+    "span": "This program won the Fast Company award for World Changing Ideas (https://www.fastcompany.com/91547272/education-engagement-world-changing-ideas-2026), achieving more than 8.1 million impressions with thousands of posts across the world.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://www.fastcompany.com/91547272/education-engagement-world-changing-ideas-2026"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://www.fastcompany.com/91547272/education-engagement-world-changing-ideas-2026",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 403)",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "cyriac",
+  "profile_url": "https://manifund.org/cyriac",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Novadaur is a Vermont-based, nonpartisan communications nonprofit working to advance grassroots-based digital-first advocacy around AI safety.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s1",
+      "label": "Actors race for decisive advantage",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Novadaur wants to create a US-based online movement that advances AI governance: a community of concerned individuals who will advocate to their elected representatives and other decision-makers for a pause in the development of frontier AI.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s2",
+      "label": "Competition drives ever-greater delegation",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Novadaur wants to build a strong, active list of supporters who want to take action on AI safety and who will mobilize around the issue so leaders feel supported as they advance regulation in 2027\\.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "To ensure that we broaden the audience concerned about AI safety, we will combine organic social with paid media to distribute our content out of the algo-constrained echo chamber and sign them up for our bi-weekly action newsletter.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s2",
+      "label": "Safety is traded for speed",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "In our first week of paid ads solely in the United States, we generated petition signatures at a rate of approximately $0.60 per signature.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s1",
+      "label": "Actors race for decisive advantage",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s1": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Novadaur is a Vermont-based, nonpartisan communications nonprofit working to advance grassroots-based digital-first advocacy around AI safety.",
+    "runs": 1
+   },
+   "gradual-disempowerment:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Novadaur wants to create a US-based online movement that advances AI governance: a community of concerned individuals who will advocate to their elected representatives and other decision-makers for a pause in the development of frontier AI.",
+    "runs": 1
+   },
+   "power-seeking:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Novadaur wants to build a strong, active list of supporters who want to take action on AI safety and who will mobilize around the issue so leaders feel supported as they advance regulation in 2027\\.",
+    "runs": 1
+   },
+   "race-to-deploy:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "To ensure that we broaden the audience concerned about AI safety, we will combine organic social with paid media to distribute our content out of the algo-constrained echo chamber and sign them up for our bi-weekly action newsletter.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "comms-advocacy",
+   "n": 110,
+   "median": 400,
+   "p25": 50,
+   "p75": 6000,
+   "p90": 400352,
+   "ask": 25000,
+   "percentile": 83,
+   "note": "Minimum ask $25k sits at the 83th percentile of 110 public comms-advocacy grants (median $400, 90th percentile $400k)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:2f296977-690d-4752-9d35-58c753c777fe",
+     "title": "Novadaur - Build a AI Safety Digital Advocacy Community",
+     "url": "https://app.grantmaking.ai/projects/1de89a4e-55b5-4cca-8a67-34842ca70e2a",
+     "source": "grantmaking.ai",
+     "sim": 0.55
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "1 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 10,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

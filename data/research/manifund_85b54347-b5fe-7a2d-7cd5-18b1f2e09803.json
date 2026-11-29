@@ -1,0 +1,98 @@
+{
+ "id": "manifund:85b54347-b5fe-7a2d-7cd5-18b1f2e09803",
+ "title": "Open audit of correlated forecast failure",
+ "source_url": "https://manifund.org/projects/open-audit-of-correlated-forecast-failure",
+ "ran_at": "2026-11-29T03:04:15.561Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3077,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "marco",
+  "profile_url": "https://manifund.org/marco",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "If the $150,000 goal is reached, 12 months: founder time $64,800; cloud compute $43,200; data, ledger, and evaluation $18,000; pilots $15,000; legal and operations $9,000\\.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "If the $150,000 goal is reached, 12 months: founder time $64,800; cloud compute $43,200; data, ledger, and evaluation $18,000; pilots $15,000; legal and operations $9,000\\.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "strategy-forecasting",
+   "n": 13,
+   "median": 100000,
+   "p25": 40000,
+   "p75": 231608,
+   "p90": 345000,
+   "ask": 50000,
+   "percentile": 38,
+   "note": "Minimum ask $50k sits at the 38th percentile of 13 public strategy-forecasting grants (median $100k, 90th percentile $345k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 9,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

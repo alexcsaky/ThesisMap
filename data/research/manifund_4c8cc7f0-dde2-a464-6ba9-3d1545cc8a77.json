@@ -1,0 +1,124 @@
+{
+ "id": "manifund:4c8cc7f0-dde2-a464-6ba9-3d1545cc8a77",
+ "title": "Financial Support for the South Asian AI Security Book Project",
+ "source_url": "https://manifund.org/projects/financial-assistance-for-ai-security-book-project",
+ "ran_at": "2026-11-29T02:58:39.757Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5561,
+ "claims": {
+  "claims": [
+   {
+    "span": "Outcome: Publishing few paper on the planned topic of the book but publication of paper will not fulfill the intended scope of original project.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:outcome+AND+ti:publishing+AND+ti:paper+AND+ti:planned+AND+ti:topic+AND+ti:book+AND+ti:publication+AND+ti:paper&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "mariabelal2637",
+  "profile_url": "https://manifund.org/mariabelal2637",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "This project is a part of the research activity of **SOUTH ASIA AI GOVERNANCE ( Think Tank).** Under SOUTH ASIA AI GOVERNANCE, I am running a peer-oriented research group on the AI Security for corporations, which is expected to complete in December 2026\\.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s2",
+      "label": "Feedback loop accelerates progress",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "This project is a part of the research activity of **SOUTH ASIA AI GOVERNANCE ( Think Tank).** Under SOUTH ASIA AI GOVERNANCE, I am running a peer-oriented research group on the AI Security for corporations, which is expected to complete in December 2026\\.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 12000,
+   "percentile": 42,
+   "note": "Minimum ask $12k sits at the 42th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.8,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

@@ -1,13 +1,4 @@
 {
- "id": "grantmaking:33b81b03-643d-4e0d-b2a3-65c22a48d3eb",
- "title": "Manifund funding goal",
- "source_url": "https://app.grantmaking.ai/projects/4cc90b0f-8cda-4d75-99f3-59d51f08a7fe",
- "ran_at": "2026-11-29T02:39:41.385Z",
- "llm": {
-  "enabled": false,
-  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
- },
- "text_chars": 9387,
  "claims": {
   "claims": [
    {
@@ -34,6 +25,7 @@
       "tool": "arXiv",
       "url": "https://arxiv.org/abs/2108.09404",
       "ok": true,
+      "unknown": false,
       "detail": "arXiv 2108.09404: \"Safe Transformative AI via a Windfall Clause\" (2021-08-20); authors Paolo Bova, Jonas Emanuel Müller, Benjamin Harack",
       "author_match": false
      }
@@ -406,11 +398,26 @@
   "overall_median": null,
   "method": "evidence only (no Claude reviewers without a key)"
  },
- "seconds": 6,
+ "id": "grantmaking:33b81b03-643d-4e0d-b2a3-65c22a48d3eb",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/4cc90b0f-8cda-4d75-99f3-59d51f08a7fe",
+ "ran_at": "2026-11-29T03:18:06.635Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 9387,
+ "seconds": 1,
  "llm_usage": {
   "calls": 0,
   "input_tokens": 0,
   "output_tokens": 0,
   "web_searches": 0
- }
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
 }

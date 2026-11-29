@@ -1,13 +1,4 @@
 {
- "id": "grantmaking:2e1174d7-b335-42b9-aa89-1ce3a0b4f878",
- "title": "Are new steering methods reliable and scalable enough to be alignment tools?",
- "source_url": "https://app.grantmaking.ai/projects/757bdf64-47f4-4be3-81c9-98a826d5739c",
- "ran_at": "2026-11-29T02:50:41.673Z",
- "llm": {
-  "enabled": false,
-  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
- },
- "text_chars": 6975,
  "claims": {
   "claims": [
    {
@@ -74,6 +65,7 @@
       "tool": "arXiv",
       "url": "https://arxiv.org/abs/2606.06735",
       "ok": true,
+      "unknown": false,
       "detail": "arXiv 2606.06735: \"A Geometric Account of Activation Steering through Angle-Norm Decomposition\" (2026-06-04); authors Georgii Aparin, Tatiana Gaintseva",
       "author_match": false
      }
@@ -101,6 +93,7 @@
       "tool": "arXiv",
       "url": "https://arxiv.org/abs/2511.05408",
       "ok": true,
+      "unknown": false,
       "detail": "arXiv 2511.05408: \"Steering Language Models with Weight Arithmetic\" (2025-11-07); authors Constanza Fierro, Fabien Roger",
       "author_match": false
      }
@@ -351,11 +344,26 @@
   "overall_median": null,
   "method": "evidence only (no Claude reviewers without a key)"
  },
- "seconds": 14,
+ "id": "grantmaking:2e1174d7-b335-42b9-aa89-1ce3a0b4f878",
+ "title": "Are new steering methods reliable and scalable enough to be alignment tools?",
+ "source_url": "https://app.grantmaking.ai/projects/757bdf64-47f4-4be3-81c9-98a826d5739c",
+ "ran_at": "2026-11-29T03:18:13.458Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6975,
+ "seconds": 4,
  "llm_usage": {
   "calls": 0,
   "input_tokens": 0,
   "output_tokens": 0,
   "web_searches": 0
- }
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
 }

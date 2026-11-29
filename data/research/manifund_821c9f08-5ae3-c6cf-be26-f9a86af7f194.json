@@ -1,0 +1,213 @@
+{
+ "id": "manifund:821c9f08-5ae3-c6cf-be26-f9a86af7f194",
+ "title": "Help student researchers from AI Interp @ Illinois, UIUC travel to conferences ",
+ "source_url": "https://manifund.org/projects/help-student-researchers-from-ai-interp--illinois-uiuc-travel-to-conferences-",
+ "ran_at": "2026-11-29T03:06:04.280Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3361,
+ "claims": {
+  "claims": [
+   {
+    "span": "We want to ask for your help to financially support us student authors to travel to the AI conferences within the US when a paper gets accepted (usually only the first author per paper), especially at this difficult moment when school fundings for graduate students are very limited to support the conference travel.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:want+AND+ti:your+AND+ti:help+AND+ti:financially+AND+ti:support+AND+ti:student+AND+ti:authors+AND+ti:travel&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I'd expect to see more student authors go to the conference in person with the funding who typically didn't attend even a paper was accepted.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:expect+AND+ti:more+AND+ti:student+AND+ti:authors+AND+ti:conference+AND+ti:person+AND+ti:with+AND+ti:funding&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "(b) Resources we secured: We secured 45k+ GPU-hours on NCSA Delta and $20k+ in credits via YC University Project with me being the PI, and those resources are well used in our projects with proper acknowledgement at each paper.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:resources+AND+ti:secured+AND+ti:secured+AND+ti:hours+AND+ti:ncsa+AND+ti:delta+AND+ti:credits+AND+ti:university&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "(d) Visibility: I got invited to present work from AI Interpretability at Citadel’s GQS PhD Colloquium 2026\\.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 3,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "xy51",
+  "profile_url": "https://manifund.org/xy51",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "We are AI Interpretability @ Illinois (<https://interpretability.web.illinois.edu/>), a cross-lab research group based at UIUC with 5 faculty advisors and 30+ student members working on technical AI safety, especially through making the black-box LLM interpretable, auditable and trustworthy.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.55
+     }
+    ]
+   },
+   {
+    "span": "In our first year, we produced 7 publications on several subtopics (<https://interpretability.web.illinois.edu/research-projects/>), and 5 are under review to a conference at this moment (4 to ARR, 1 to AISTATS), and 8 concurrent projects are under their way and will be submitted to other top AI …",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "(a) Publications: In our first year, we produced 7 publications on several subtopics (<https://interpretability.web.illinois.edu/research-projects/>), and 5 are under review to a conference at this moment (4 to ARR, 1 to AISTATS), and 8 concurrent projects are under their way and will be submitte…",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s3": {
+    "mean": 0.55,
+    "spread": null,
+    "span": "We are AI Interpretability @ Illinois (<https://interpretability.web.illinois.edu/>), a cross-lab research group based at UIUC with 5 faculty advisors and 30+ student members working on technical AI safety, especially through making the black-box LLM interpretable, auditable and trustworthy.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 3000,
+   "percentile": 38,
+   "note": "Minimum ask $3k sits at the 38th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.3,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 9,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

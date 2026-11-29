@@ -1,0 +1,240 @@
+{
+ "id": "manifund:dea58e14-d668-9f25-351e-3c73304dbbd0",
+ "title": "Building an AI Safety & Interpretability Community in Malaysia",
+ "source_url": "https://manifund.org/projects/building-an-ai-safety--interpretability-community-in-malaysia",
+ "ran_at": "2026-11-29T02:58:12.486Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 11332,
+ "claims": {
+  "claims": [
+   {
+    "span": "My recent open-source project, \\[Dark Subspace Dynamics\\](https://github.com/axobase001/dark-subspace-dynamics), provides reproducible experimental code and evidence for studying how internal perturbations propagate within Transformer models.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "axobase001/dark-subspace-dynamics"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/axobase001/dark-subspace-dynamics",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "We will host hands-on workshops where participants can reproduce published experiments, explore the characteristics of TransferMer models, and conduct controlled activation interventions.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:will+AND+ti:host+AND+ti:hands+AND+ti:workshops+AND+ti:where+AND+ti:participants+AND+ti:reproduce+AND+ti:published&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Ensure that at least 10 participants complete the course.",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "Athaliana",
+  "profile_url": "https://manifund.org/Athaliana",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Enhance Malaysia’s research capabilities in the field of AI safety through courses that are easy to understand and learn, workshops on model interpretability, a",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "We will organize systematic courses covering topics such as AI alignment, mechanism interpretability, model evaluation, and real-world empirical research.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "My research focuses on mechanism interpretability, the internal dynamics of Transformers, causal interventions, and empirical AI safety evaluation.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "Building an AI Safety & Interpretability Community in Malaysia",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "The goal of our project is to establish an independent research community in Malaysia dedicated to AI safety and model interpretability, inspired by effective altruism.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "The initial 12-week pilot program will combine structured education with hands-on research focused on Transformer representations, causal interventions, and model safety evaluation.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s3": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "Enhance Malaysia’s research capabilities in the field of AI safety through courses that are easy to understand and learn, workshops on model interpretability, a",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "My research focuses on mechanism interpretability, the internal dynamics of Transformers, causal interventions, and empirical AI safety evaluation.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Our primary goal is to address the shortage of locally developed, research-oriented AI safety educational resources in Malaysia and to establish a training pathway that spans from introductory learning to independent technical research.",
+    "runs": 1
+   },
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Our ultimate goal is not merely to impart one-time knowledge, but to build a local network centered on AI safety and effective altruism that connects young talents aspiring to conduct research in this field.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "interp",
+   "n": 136,
+   "median": 11300,
+   "p25": 250,
+   "p75": 60000,
+   "p90": 230000,
+   "ask": 2500,
+   "percentile": 38,
+   "note": "Minimum ask $3k sits at the 38th percentile of 136 public interp grants (median $11k, 90th percentile $230k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.8,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 6,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

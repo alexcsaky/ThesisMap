@@ -1,0 +1,142 @@
+{
+ "id": "manifund:9bf1a790-e662-2543-c1d3-08a800d65671",
+ "title": "BASE Research at EA Global: New York City 2026 ",
+ "source_url": "https://manifund.org/projects/base-research-at-ea-global-new-york-city-2026-",
+ "ran_at": "2026-11-29T03:14:00.370Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 2380,
+ "claims": {
+  "claims": [
+   {
+    "span": "Funding-related engagements with Coefficient Giving and the Transformative AI Fund, strategy sessions with CBAI and the African Leadership Group, and discussions on biosecurity and governance differ in their preparation and stakeholders.",
+    "type": "prior_funding",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "Coefficient Giving"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://app.grantmaking.ai/database",
+      "ok": true,
+      "none": true,
+      "detail": "No public grant found to lawrence wagner"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "good record",
+  "rate": 1,
+  "matched_by": "listing profile",
+  "username": "ltwagner28",
+  "profile_url": "https://manifund.org/ltwagner28",
+  "funded": 2,
+  "delivered": 1,
+  "no_report": 0,
+  "summary": "1 of 1 decided past Manifund projects have a final report or completed updates.",
+  "past": [
+   {
+    "title": "BASE Research Technical AI Safety Training Initiative",
+    "url": "https://manifund.org/projects/base-technical-ai-safety-training-initiative",
+    "stage": "active",
+    "created": "2026-06-27",
+    "label": "in progress",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   },
+   {
+    "title": "Systematic Probing of Exploit Chains and Governance in Multi-Agent Tool",
+    "url": "https://manifund.org/projects/systematic-probing-of-exploit-chains-and-governance-in-multi-agent-tool",
+    "stage": "not funded",
+    "created": "2026-03-31",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   },
+   {
+    "title": "Reducing Risk in AI Safety Through Expanding Capacity.",
+    "url": "https://manifund.org/projects/reducing-risk-in-ai-safety-through-expanding-capacity",
+    "stage": "complete",
+    "created": "2025-12-17",
+    "label": "delivered (reported)",
+    "updates": 1,
+    "final_report": {
+     "date": "2026-03-26",
+     "excerpt": "Description of subprojects and results, including major changes from the original proposal Description of subprojects and results, including major changes from the original proposal We’re getting close to launching the first BASE Fellowship cohort, and this process has been both intense and…",
+     "url": "https://manifund.org/projects/reducing-risk-in-ai-safety-through-expanding-capacity"
+    },
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 1000,
+   "percentile": 27,
+   "note": "Minimum ask $1k sits at the 27th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 6,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

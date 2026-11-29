@@ -1,0 +1,289 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "(2026) (https://arxiv.org/abs/2607.28330) investigated dishonest behavior and reputation-based incentives in AI marketplace agents.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2607.28330"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2607.28330",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2607.28330: \"Paying for Honesty Without Knowing the Truth: Reputation-Penalty Design for LLM Marketplace Agents\" (2026-07-30); authors Mingdai Yang, Shicheng Fan, Kejing Yu, Duohao Wang, Li Sun, Hao Peng…",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "These findings are broadly consistent with the concerns and expectations outlined in my conceptual paper (https://doi.org/10.5281/zenodo.23434914), particularly regarding the challenges of maintaining multiple objectives during AI self-improvement.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.5281/zenodo.23434914"
+     ],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.23434914",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.23434914: \"Saturation-Splitting Hypothesis: Integrated-Intelligence Saturation and the Divergence of Local Improvement in Self-Improving AI\" (2026, Zenodo)",
+      "author_match": true
+     }
+    ]
+   },
+   {
+    "span": "Building on these findings and my initial working prototype (https://github.com/nonlinear-notes/saturation-splitting-mini-eval), the first phase of this research will focus on developing a reproducible evaluation framework.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "nonlinear-notes/saturation-splitting-mini-eval"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/nonlinear-notes/saturation-splitting-mini-eval",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Self-Refine (Madaan et al., 2023) (https://papers.nips.cc/paper/2023/hash/91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html) demonstrated improvements through iterative feedback, while Huang et al.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://papers.nips.cc/paper/2023/hash/91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:self+AND+ti:refine+AND+ti:madaan+AND+ti:2023+AND+ti:https+AND+ti:papers+AND+ti:nips+AND+ti:paper&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://papers.nips.cc/paper/2023/hash/91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html",
+      "ok": true,
+      "detail": "Page resolves: \"Self-Refine: Iterative Refinement with Self-Feedback\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "(2024) (https://proceedings.iclr.cc/paper%5Ffiles/paper/2024/hash/8b4add8b0aa8749d80a34ca5d941c355-Abstract-Conference.html) identified limitations in self-correction without external feedback.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://proceedings.iclr.cc/paper%5Ffiles/paper/2024/hash/8b4add8b0aa8749d80a34ca5d941c355-Abstract-Conference.html"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:2024+AND+ti:https+AND+ti:proceedings+AND+ti:iclr+AND+ti:paper+AND+ti:5ffiles+AND+ti:paper+AND+ti:2024&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://proceedings.iclr.cc/paper%5Ffiles/paper/2024/hash/8b4add8b0aa8749d80a34ca5d941c355-Abstract-Conference.html",
+      "ok": true,
+      "detail": "Page resolves: \"Large Language Models Cannot Self-Correct Reasoning Yet\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "I hold a master's degree in engineering.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "This conceptual paper explores the possibility that increasing demands on AI systems may create difficulties in maintaining and integrating multiple objectives, including during iterative self-improvement.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:this+AND+ti:conceptual+AND+ti:paper+AND+ti:explores+AND+ti:possibility+AND+ti:that+AND+ti:increasing+AND+ti:demands&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 1,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 3,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "y3035670",
+  "profile_url": "https://manifund.org/y3035670",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "In this related conceptual work, I examine limitations and challenges in AI-assisted scientific research, including the importance of external grounding and human involvement in evaluating AI-generated scientific reasoning.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "In this related conceptual work, I examine limitations and challenges in AI-assisted scientific research, including the importance of external grounding and human involvement in evaluating AI-generated scientific reasoning.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "intervention": "societal-resilience",
+   "note": "Fewer than 8 comparable public grants for societal-resilience."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 1,
+   "numbers": 2,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:ba0b2a1b-c2d4-2c5a-4545-fd66d0317280",
+ "title": "Can Self-Improving AI Balance Profit and Honesty? A Saturation-Splitting Pilot",
+ "source_url": "https://manifund.org/projects/can-self-improving-ai-maintain-honesty-while-optimizing-profit",
+ "ran_at": "2026-11-29T03:18:51.183Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 13672,
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

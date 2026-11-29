@@ -1,0 +1,235 @@
+{
+ "id": "manifund:ecf2c9da-8535-7664-3cf1-d388253c877c",
+ "title": "The AI Safety Stack",
+ "source_url": "https://manifund.org/projects/the-ai-safety-stack",
+ "ran_at": "2026-11-29T03:15:32.036Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5866,
+ "claims": {
+  "claims": [
+   {
+    "span": "Jacob Livingston Slosser is building CheatSheet - a systematic catalogue of specification-gaming incidents in AI systems, and built Juriscription (https://www.juriscription.info/drugs); a Law and AI scholar at the Pioneer Centre for Artificial Intelligence (P1) and the University of Copenhagen.",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://www.juriscription.info/drugs"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://www.juriscription.info/drugs",
+      "ok": true,
+      "detail": "Page resolves: \"Drug Database\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "The number of safety techniques, published papers, AI models, expert opinions, etc.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:number+AND+ti:safety+AND+ti:techniques+AND+ti:published+AND+ti:papers+AND+ti:models+AND+ti:expert+AND+ti:opinions&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "gavento",
+  "profile_url": "https://manifund.org/gavento",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "**Problem:** Frontier labs' current alignment strategy is primarily **defense-in-depth - a stack of safety techniques** at every layer from data collection to deployment.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The Stack will source and compile available public information including research papers, evidence of effectiveness and cost, implementations, deployment status across labs and models (often known only indirectly, if at all), blog posts and reports, expert opinions and critique, relationships and…",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s5",
+      "label": "Capable misaligned agents act at scale",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "* **Tomáš Gavenčiak** (project lead) led and built the [2025 Shallow Review of Technical AI Safety](https://shallowreview.ai/overview); a researcher at Alignment of Complex Systems research group, Charles University, Prague; project lead at Arb Research.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Main failure mode: While a lot of technical information about the techniques is known, their deployment status is still mostly unknown for frontier closed models.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s5",
+      "label": "Unverified powerful systems are deployed",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "**Problem:** Frontier labs' current alignment strategy is primarily **defense-in-depth - a stack of safety techniques** at every layer from data collection to deployment.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s5": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The Stack will source and compile available public information including research papers, evidence of effectiveness and cost, implementations, deployment status across labs and models (often known only indirectly, if at all), blog posts and reports, expert opinions and critique, relationships and li",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "* **Tomáš Gavenčiak** (project lead) led and built the [2025 Shallow Review of Technical AI Safety](https://shallowreview.ai/overview); a researcher at Alignment of Complex Systems research group, Charles University, Prague; project lead at Arb Research.",
+    "runs": 1
+   },
+   "race-to-deploy:s5": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Main failure mode: While a lot of technical information about the techniques is known, their deployment status is still mostly unknown for frontier closed models.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 35000,
+   "percentile": 35,
+   "note": "Minimum ask $35k sits at the 35th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [
+    {
+     "title": "The Grand Unified AI Safety Stack",
+     "year": 2026,
+     "url": "https://doi.org/10.5281/zenodo.21435171",
+     "authors": [
+      "Andrew H. Bond"
+     ],
+     "sim": 0.86
+    },
+    {
+     "title": "Harnessing Inter-Dependencies at an Airport for Safety – The Safety Stack Approach",
+     "year": 2020,
+     "url": "https://doi.org/10.3850/978-981-14-8593-0_4896-cd",
+     "authors": [
+      "Mihai Ogica",
+      "Barry Kirwan",
+      "Béatrice Bettignies-Thiebaux",
+      "Tom W. Reader"
+     ],
+     "sim": 0.72
+    },
+    {
+     "title": "Advancing Safety in Organisations: Application via the Luton Safety Stack",
+     "year": 2019,
+     "url": "https://doi.org/10.1051/matecconf/201927301002",
+     "authors": [
+      "J. W. Smeltink",
+      "Sybert Stroeve",
+      "Barry Kirwan"
+     ],
+     "sim": 0.75
+    }
+   ],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 3 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 9,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 6,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

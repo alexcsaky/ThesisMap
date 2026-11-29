@@ -1,0 +1,372 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "Approximately 4,500 citations): https://arxiv.org/abs/1806.00069",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "1806.00069"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/1806.00069",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 1806.00069: \"Explaining Explanations: An Overview of Interpretability of Machine Learning\" (2018-05-31); authors Leilani H. Gilpin, David Bau, Ben Z. Yuan, Ayesha Bajwa, Michael Specter, Lalana Kagal",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "2023): https://arxiv.org/abs/2310.11207",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2310.11207"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2310.11207",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2310.11207: \"Can Large Language Models Explain Themselves? A Study of LLM-Generated Self-Explanations\" (2023-10-17); authors Shiyuan Huang, Siddarth Mamidanna, Shreedhar Jangam, Yilun Zhou, Leilani H. Gilpin",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "2019): https://arxiv.org/abs/1901.06560",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "1901.06560"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/1901.06560",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 1901.06560: \"Explaining Explanations to Society\" (2019-01-19); authors Leilani H. Gilpin, Cecilia Testart, Nathaniel Fruchter, Julius Adebayo",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "2022): https://arxiv.org/abs/2207.00007",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2207.00007"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2207.00007",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2207.00007: \"\"Explanation\" is Not a Technical Term: The Problem of Ambiguity in XAI\" (2022-06-27); authors Leilani H. Gilpin, Andrew R. Paley, Mohammed A. Alam, Sarah Spurlock, Kristian J. Hammond",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "\\- Know Your Limits: On the Faithfulness of LLMs as Solvers and Autoformalizers in Legal Reasoning (2026): https://arxiv.org/abs/2606.16118",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2606.16118"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2606.16118",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2606.16118: \"Know Your Limits : On the Faithfulness of LLMs as Solvers and Autoformalizers in Legal Reasoning\" (2026-06-15); authors Olivia Peiyu Wang, Sanna Wong-Toropainen, Daneshvar Amrollahi, Ryan Bai, Tashvi Bansal, Arush Garg…",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "\\- Bridging Legal Interpretation and Formal Logic (2026): https://arxiv.org/abs/2605.14049",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2605.14049"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2605.14049",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2605.14049: \"Bridging Legal Interpretation and Formal Logic: Faithfulness, Assumption, and the Future of AI Legal Reasoning\" (2026-05-13); authors Olivia Peiyu Wang, Leilani H. Gilpin",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "\\- Learning to Draw ASCII Improves Spatial Reasoning in Language Models (2026): https://arxiv.org/abs/2604.14641",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2604.14641"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2604.14641",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2604.14641: \"Learning to Draw ASCII Improves Spatial Reasoning in Language Models\" (2026-04-16); authors Shiyuan Huang, Li Liu, Jincheng He, Leilani H. Gilpin",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "\\- Follow My Lead: Logical Fallacy Classification with Knowledge-Augmented LLMs (2025): https://arxiv.org/abs/2510.09970",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2510.09970"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2510.09970",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2510.09970: \"Follow My Lead: Logical Fallacy Classification with Knowledge-Augmented LLMs\" (2025-10-11); authors Olivia Peiyu Wang, Tashvi Bansal, Ryan Bai, Emily M. Chui, Leilani H. Gilpin",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "\\- Guaranteed Optimal Compositional Explanations for Neurons (2025): https://arxiv.org/abs/2511.20934",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2511.20934"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2511.20934",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2511.20934: \"Guaranteed Optimal Compositional Explanations for Neurons\" (2025-11-25); authors Biagio La Rosa, Leilani H. Gilpin",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "\\[Paper\\] (Sharma and Gilpin): https://papers.ssrn.com/sol3/papers.cfm?abstract%5Fid=7589165",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://papers.ssrn.com/sol3/papers.cfm?abstract%5Fid=7589165"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:paper+AND+ti:sharma+AND+ti:gilpin+AND+ti:https+AND+ti:papers+AND+ti:ssrn+AND+ti:sol3+AND+ti:papers&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract%5Fid=7589165",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 403)",
+      "weak": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 9,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "sharmaishaan554",
+  "profile_url": "https://manifund.org/sharmaishaan554",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "comms-advocacy",
+   "n": 110,
+   "median": 400,
+   "p25": 50,
+   "p75": 6000,
+   "p90": 400352,
+   "ask": 500,
+   "percentile": 52,
+   "note": "Minimum ask $500 sits at the 52th percentile of 110 public comms-advocacy grants (median $400, 90th percentile $400k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 0,
+   "numbers": 21,
+   "budget_lines": 1,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:63256b2d-7955-39e6-3868-b8f897d94435",
+ "title": "Support Research In Preventing Evidence Loss in AI Systems ",
+ "source_url": "https://manifund.org/projects/support-open-source-cutting-edge-ai-research-",
+ "ran_at": "2026-11-29T03:18:33.656Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 10150,
+ "seconds": 0,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

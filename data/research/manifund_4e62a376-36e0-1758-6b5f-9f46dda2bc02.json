@@ -1,0 +1,150 @@
+{
+ "id": "manifund:4e62a376-36e0-1758-6b5f-9f46dda2bc02",
+ "title": "Growing the AI Safety Community in Portugal",
+ "source_url": "https://manifund.org/projects/growing-the-ai-safety-community-in-portugal",
+ "ran_at": "2026-11-29T03:08:29.704Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 11143,
+ "claims": {
+  "claims": [
+   {
+    "span": "The first scheduled event had 50 sign-ups and was held on October 23rd.",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "calebeliprice",
+  "profile_url": "https://manifund.org/calebeliprice",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "extreme concentration of power, gradual disempowerment, compute governance).",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s5",
+      "label": "Power-seeking escalates beyond human correction",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "We want to reach as many people as possible and help them transition into AI safety roles or at the very least become literate on AI safety issues and catastrophic risks.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s1",
+      "label": "AI outcompetes humans in key roles",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "An example of concrete, dedicated action on AI safety is the EU AI Act, the first comprehensive regulation for AI anywhere in the world, which shows that the EU plays a role in AI safety.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s5": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "extreme concentration of power, gradual disempowerment, compute governance).",
+    "runs": 1
+   },
+   "gradual-disempowerment:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "We want to reach as many people as possible and help them transition into AI safety roles or at the very least become literate on AI safety issues and catastrophic risks.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s5": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "An example of concrete, dedicated action on AI safety is the EU AI Act, the first comprehensive regulation for AI anywhere in the world, which shows that the EU plays a role in AI safety.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "comms-advocacy",
+   "n": 110,
+   "median": 400,
+   "p25": 50,
+   "p75": 6000,
+   "p90": 400352,
+   "ask": 67000,
+   "percentile": 85,
+   "note": "Minimum ask $67k sits at the 85th percentile of 110 public comms-advocacy grants (median $400, 90th percentile $400k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.8,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

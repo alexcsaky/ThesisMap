@@ -1,0 +1,165 @@
+{
+ "id": "manifund:35717870-8ce1-395e-a4a6-244d6eb29d34",
+ "title": "Testing Independent Safety Checks for AI Coding Agents",
+ "source_url": "https://manifund.org/projects/testing-independent-safety-checks-for-ai-coding-agents",
+ "ran_at": "2026-11-29T03:04:01.682Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 7069,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "drytisgrants",
+  "profile_url": "https://manifund.org/drytisgrants",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "A Drytis research pilot evaluating whether independent checks and human review catch unsafe behavior missed by standard software tests.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "An application might pass its usual test to work, but it may fail to enforce a boundary of permission or allow the sensitive information to be moved somewhere that it should not.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "We want to find out whether checks that are developed and controlled independently of the coding agent can catch unsafe behaviour that ordinary testing misses.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "Drytis puts forward a small research pilot to test if independent checks, supported by human review wherever needed can help identify these failures.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "We would compare the results of ordinary software testing with additional checks based on independently reviewed requirements, including a version of the process with human review.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "We also want to understand when bringing in a human reviewer makes a meaningful difference, and when the extra review is not worth the time it takes.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s1": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "A Drytis research pilot evaluating whether independent checks and human review catch unsafe behavior missed by standard software tests.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "An application might pass its usual test to work, but it may fail to enforce a boundary of permission or allow the sensitive information to be moved somewhere that it should not.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Drytis puts forward a small research pilot to test if independent checks, supported by human review wherever needed can help identify these failures.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "note": "No ask or no clear kind of work to compare."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "manifund:155d2d56-f27e-f6c5-d514-cce875c44cfa",
+     "title": "Do independent reviewers catch errors made by coding agents?",
+     "url": "https://manifund.org/projects/do-independent-reviewers-catch-errors-made-by-coding-agents",
+     "source": "Manifund",
+     "sim": 0.54
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "1 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.8,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 1,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

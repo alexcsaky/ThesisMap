@@ -1,0 +1,125 @@
+{
+ "id": "manifund:75a65f4c-e591-b201-0737-8a5330140bb4",
+ "title": "Origard: Zero-Harness Formal Verification & Proof-Carrying Neuro-Symbolic Audit",
+ "source_url": "https://manifund.org/projects/origard-zero-harness-formal-verification--proof-carrying-neuro-symbolic-audit",
+ "ran_at": "2026-11-29T02:54:33.609Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4955,
+ "claims": {
+  "claims": [
+   {
+    "span": "reviewers can view our certificates and benchmarks on github ( https://github.com/ahmedkhan67-dev/origard-benchmarks  (https://github.com/ahmedkhan67-dev/origard-benchmarks/tree/main) )",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "ahmedkhan67-dev/origard-benchmarks"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/ahmedkhan67-dev/origard-benchmarks",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "mnaveehussain89",
+  "profile_url": "https://manifund.org/mnaveehussain89",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "or can result in system crash, The old verification tools present right now, needed months of writing test code separately (Proof harnesses) and expensive cloud servers, but Origards consumption is far more less as compare to these tools, It runs directly on go and rust repos without any extra se…",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "or can result in system crash, The old verification tools present right now, needed months of writing test code separately (Proof harnesses) and expensive cloud servers, but Origards consumption is far more less as compare to these tools, It runs directly on go and rust repos without any extra setup",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "agent-foundations",
+   "n": 30,
+   "median": 10530,
+   "p25": 500,
+   "p75": 30000,
+   "p90": 75000,
+   "ask": 15000,
+   "percentile": 50,
+   "note": "Minimum ask $15k sits at the 50th percentile of 30 public agent-foundations grants (median $11k, 90th percentile $75k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 4.5,
+   "milestones": 6,
+   "numbers": 6,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

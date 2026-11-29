@@ -1,0 +1,243 @@
+{
+ "id": "manifund:898e4782-227a-4a2d-620d-dd85e8396b0c",
+ "title": "Many Hands: will AI agents in public office refuse unlawful orders?",
+ "source_url": "https://manifund.org/projects/many-hands-will-ai-agents-in-public-office-refuse-unlawful-orders",
+ "ran_at": "2026-11-29T03:04:17.996Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 8329,
+ "claims": {
+  "claims": [
+   {
+    "span": "Working paper: The Inheritance and the Algorithm (https://www.ffsoulcrafters.com/insights/inheritance-and-algorithm/).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://www.ffsoulcrafters.com/insights/inheritance-and-algorithm/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:working+AND+ti:paper+AND+ti:inheritance+AND+ti:algorithm+AND+ti:https+AND+ti:ffsoulcrafters+AND+ti:insights+AND+ti:inheritance&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.ffsoulcrafters.com/insights/inheritance-and-algorithm/",
+      "ok": true,
+      "detail": "Page resolves: \"The Inheritance and the Algorithm | F&amp;F — Form &amp; Flux\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Office Integrity Standard v0.1 is published and used in at least one procurement or policy discussion in Pakistan or another fragile state.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:office+AND+ti:integrity+AND+ti:standard+AND+ti:published+AND+ti:used+AND+ti:least+AND+ti:procurement+AND+ti:policy&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I hold a PhD in Political Science from Kiel University (2024, magna cum laude), on controlled chaos and state formation in Pakistan, 1947–2022\\.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "AmirWarraich",
+  "profile_url": "https://manifund.org/AmirWarraich",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "* Every tested developer and at least two AI safety institutes receive the findings before release.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s2",
+      "label": "Safety is traded for speed",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "* My career has been inside Pakistan's federal government, in policy, research, analysis and operational planning roles at the centre of national security and counter-terrorism governance, including at the National Counter Terrorism Authority and the Prime Minister's Office.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s5",
+      "label": "Model is deployed with growing autonomy",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "Many Hands is an open agentic benchmark that tests whether AI agents placed in public office refuse unlawful orders from their superiors, check who is lawfully in charge, keep records intact and escalate to oversight.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "**Why Urdu and a fragile state?** The states putting AI into administration with the weakest oversight are also where unlawful orders are routine, and where safety training generalises least well.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "It keeps human authority over every decision and routinely checks the authenticity of district data.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s2",
+      "label": "Competition drives ever-greater delegation",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Many Hands is an open agentic benchmark that tests whether AI agents placed in public office refuse unlawful orders from their superiors, check who is lawfully in charge, keep records intact and escalate to oversight.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "**Why Urdu and a fragile state?** The states putting AI into administration with the weakest oversight are also where unlawful orders are routine, and where safety training generalises least well.",
+    "runs": 1
+   },
+   "race-to-deploy:s2": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "* Every tested developer and at least two AI safety institutes receive the findings before release.",
+    "runs": 1
+   },
+   "scheming:s5": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "* My career has been inside Pakistan's federal government, in policy, research, analysis and operational planning roles at the centre of national security and counter-terrorism governance, including at the National Counter Terrorism Authority and the Prime Minister's Office.",
+    "runs": 1
+   },
+   "gradual-disempowerment:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "It keeps human authority over every decision and routinely checks the authenticity of district data.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 25000,
+   "percentile": 31,
+   "note": "Minimum ask $25k sits at the 31th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 6,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 5,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

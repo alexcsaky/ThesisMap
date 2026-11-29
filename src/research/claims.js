@@ -45,7 +45,7 @@ function refScore(r) { return r.arxiv.length * 3 + r.dois.length * 3 + r.github.
 
 export function refsFrom(s) {
   const arxiv = [...new Set((s.match(/\b(\d{4}\.\d{4,5})(v\d+)?\b/g) || []).map((x) => x.replace(/v\d+$/, '')))];
-  const dois = [...new Set((s.match(/\b10\.\d{4,9}\/[^\s)\]"',;]+/g) || []).map((d) => d.replace(/[.]+$/, '')))];
+  const dois = [...new Set((s.replace(/\\(?=[./_-])/g, '').match(/\b10\.\d{4,9}\/[^\s)\]"',;\\]+/g) || []).map((d) => d.replace(/[.]+$/, '').replace(/v\d+$/, '')))];
   const github = [...new Set((s.match(/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)/g) || []).map((g) => g.replace(/^github\.com\//, '').replace(/\.git$|[.]+$/, '')))];
   const titles = [...new Set((s.match(/["“]([^"”]{12,160})["”]/g) || []).map((t) => t.slice(1, -1)))];
   const { urls, orgs } = extractCitations(s);
@@ -66,11 +66,11 @@ async function gatherEvidence(claim, ctx) {
   const name = ctx.lead_name;
   for (const id of claim.refs.arxiv) {
     const a = await arxivById(id);
-    ev.push({ tool: 'arXiv', url: a.url, ok: a.ok, detail: a.ok ? `arXiv ${id}: "${a.title}" (${a.published}); authors ${a.authors.slice(0, 6).join(', ')}${a.authors.length > 6 ? '…' : ''}` : `arXiv ${id} not found`, author_match: name ? nameInAuthors(name, a.authors) : null });
+    ev.push({ tool: 'arXiv', url: a.url, ok: a.ok, unknown: a.unknown, detail: a.ok ? `arXiv ${id}: "${a.title}" (${a.published}); authors ${a.authors.slice(0, 6).join(', ')}${a.authors.length > 6 ? '…' : ''}` : a.unknown ? `arXiv could not be reached` : `arXiv ${id} not found`, author_match: name ? nameInAuthors(name, a.authors) : null });
   }
   for (const doi of claim.refs.dois) {
     const c = await crossrefDoi(doi);
-    ev.push({ tool: 'Crossref', url: c.url, ok: c.ok, detail: c.ok ? `DOI ${doi}: "${c.title}" (${c.year}, ${c.venue})` : `DOI ${doi} did not resolve`, author_match: name ? nameInAuthors(name, c.authors) : null });
+    ev.push({ tool: `DOI (${c.registry || 'doi.org'})`, url: c.url, ok: c.ok, unknown: c.unknown, detail: c.ok ? `DOI ${doi}${c.title ? `: "${c.title}"` : ''}${c.year ? ` (${c.year}${c.venue ? `, ${c.venue}` : ''})` : ''}` : `DOI ${doi}: ${c.note}`, author_match: name && c.authors?.length ? nameInAuthors(name, c.authors) : null });
   }
   for (const repo of claim.refs.github) {
     const g = await githubRepo(repo);
@@ -116,7 +116,7 @@ function ruleVerdict(claim, ev) {
   const strong = ev.filter((e) => e.ok && !e.none && !e.weak && e.exists !== false);
   if (strong.some((e) => e.author_match === true || e.grant || (e.tool === 'GitHub' && e.exists))) return { verdict: 'supported', reason: 'A public record matches the claim and names the applicant (or is the cited repository).' };
   if (strong.length) return { verdict: 'partly supported', reason: 'A public record matches the work cited, but it does not clearly name the applicant.' };
-  if (ev.some((e) => e.tool === 'GitHub' && e.exists === false) || ev.some((e) => e.tool === 'arXiv' && !e.ok) || ev.some((e) => e.tool === 'Crossref' && !e.ok)) return { verdict: 'contradicted', reason: 'A specific identifier in the claim does not resolve.' };
+  if (!ev.some((e) => e.ok && !e.none) && (ev.some((e) => e.tool === 'GitHub' && e.exists === false) || ev.some((e) => e.tool === 'arXiv' && !e.ok && !e.unknown) || ev.some((e) => e.tool.startsWith('DOI') && !e.ok && !e.unknown))) return { verdict: 'contradicted', reason: 'A specific identifier in the claim does not resolve.' };
   if (ev.some((e) => e.none)) return { verdict: 'not found', reason: 'Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.' };
   if (ev.some((e) => e.weak && e.ok)) return { verdict: 'partly supported', reason: 'The page the claim cites exists; its content was not checked.' };
   return { verdict: 'could not check', reason: ['employment', 'education', 'award', 'traction'].includes(claim.type) ? 'No public API covers this kind of claim; needs web research.' : 'No checkable reference in the claim.' };

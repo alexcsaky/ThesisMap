@@ -1,0 +1,248 @@
+{
+ "id": "manifund:49365209-c05b-71d9-ca23-d124bb6658e5",
+ "title": "Gyeol-Bench: Premise Retraction & SI Unit Cascades in Stateful AI Agents",
+ "source_url": "https://manifund.org/projects/gyeol-bench-premise-retraction--si-unit-cascades-in-stateful-ai-agents",
+ "ran_at": "2026-11-29T02:55:41.221Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 10365,
+ "claims": {
+  "claims": [
+   {
+    "span": "\\- \\\\Public work:\\\\ \\github.com/jaerieu/Gyeol\\Public\\ (https://github.com/jaerieu/Gyeol\\Public) and \\[gyeol.link (http://gyeol.link)\\](https://gyeol.link).",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "jaerieu/Gyeol"
+     ],
+     "titles": [],
+     "urls": [
+      "http://gyeol.link",
+      "https://gyeol.link"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/jaerieu/Gyeol",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "Cited page",
+      "url": "http://gyeol.link",
+      "ok": true,
+      "detail": "Page resolves: \"Gyeol;Lon (결;론) &amp; Gyeol-Bench · Deterministic Retraction &amp; SI Verification\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://gyeol.link",
+      "ok": true,
+      "detail": "Page resolves: \"Gyeol;Lon (결;론) &amp; Gyeol-Bench · Deterministic Retraction &amp; SI Verification\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Closest belief-revision and multi-turn benchmarks—including \\\\AGM-BENCH\\\\, \\\\ReviseQA\\\\, \\\\BayesBench\\\\, \\\\Belief-R1\\\\, \\\\TRACK (EACL 2026)\\\\, and \\\\FPCO-Dialog (EMNLP 2026)\\\\—test qualitative belief updates, subjective probabilities, or visual false premises.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:closest+AND+ti:belief+AND+ti:revision+AND+ti:multi+AND+ti:turn+AND+ti:benchmarks+AND+ti:including+AND+ti:bench&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "A parallel Stage 1 application is being submitted to \\\\EA Funds (Transformative AI Fund)\\\\ with no funds awarded to date.",
+    "type": "prior_funding",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "grantmaking.ai grants database",
+      "url": "https://app.grantmaking.ai/database",
+      "ok": true,
+      "none": true,
+      "detail": "No public grant found to jaehoon rieu"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "jaerieu",
+  "profile_url": "https://manifund.org/jaerieu",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Closest belief-revision and multi-turn benchmarks—including \\*\\*AGM-BENCH\\*\\*, \\*\\*ReviseQA\\*\\*, \\*\\*BayesBench\\*\\*, \\*\\*Belief-R1\\*\\*, \\*\\*TRACK (EACL 2026)\\*\\*, and \\*\\*FPCO-Dialog (EMNLP 2026)\\*\\*—test qualitative belief updates, subjective probabilities, or visual false premises.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "\\- \\*\\*Day 60 — Verifier value & human audit:\\*\\* Any verifier-assisted setup must beat the unassisted baseline (same model, same JSON schema) by at least `+5%p` with two-sided exact McNemar `p < 0.05`, backed by 100% manual review of discordant cases and a blinded `N >= 150` audit by 2 to 3 exte…",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Because Manifund disburses funds directly to grantees `Model C`), I have prepared a formal legal inquiry for an Australian registered migration agent (RMA) or immigration lawyer covering grant receipt, third-party `Model A` 501(c)(3) vendor-direct sponsorship, and unpaid open-source work.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Outside my full-time hospitality job, I maintain a strict 10-hour-per-week personal review discipline supported by automated test harnesses and AI coding tools.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "\\- \\*\\*Null verifier gain or high false alarms:\\*\\* If verifier-assisted runs fail to clear the `+5%p` `p < 0.05`) bar or controls exceed `5/400` false alarms, I will drop any verifier-superiority claim and publish the raw error breakdown openly.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Closest belief-revision and multi-turn benchmarks—including \\*\\*AGM-BENCH\\*\\*, \\*\\*ReviseQA\\*\\*, \\*\\*BayesBench\\*\\*, \\*\\*Belief-R1\\*\\*, \\*\\*TRACK (EACL 2026)\\*\\*, and \\*\\*FPCO-Dialog (EMNLP 2026)\\*\\*—test qualitative belief updates, subjective probabilities, or visual false premises.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "\\- \\*\\*Day 60 — Verifier value & human audit:\\*\\* Any verifier-assisted setup must beat the unassisted baseline (same model, same JSON schema) by at least `+5%p` with two-sided exact McNemar `p < 0.05`, backed by 100% manual review of discordant cases and a blinded `N >= 150` audit by 2 to 3 externa",
+    "runs": 1
+   },
+   "power-seeking:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Because Manifund disburses funds directly to grantees `Model C`), I have prepared a formal legal inquiry for an Australian registered migration agent (RMA) or immigration lawyer covering grant receipt, third-party `Model A` 501(c)(3) vendor-direct sponsorship, and unpaid open-source work.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 6000,
+   "percentile": 24,
+   "note": "Minimum ask $6k sits at the 24th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 16,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 4,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

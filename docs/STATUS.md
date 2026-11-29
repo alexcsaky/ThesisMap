@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 29 Nov 2026, end of session 1 (Claude Code cloud session, branch `ccr-e2e99024-aueulw`).
+Last updated: 29 Nov 2026, end of session 2 (Claude Code cloud session, branch `ccr-e2e99024-aueulw`). Session 2 added the research agents, portfolio and evaluation (all of the AI upgrades except evidence-grounded pushback, which Alex left out).
 
 ## Current facts
 
@@ -14,26 +14,39 @@ Last updated: 29 Nov 2026, end of session 1 (Claude Code cloud session, branch `
 - **Reliability API**: client written to the public contract at etaklabs.com/developers (`POST /v1/reports`, poll `GET /v1/reports/{id}`), runs in the background, caches 14 days, shows "little public record" when evidence is thin, and checks organisations and cited bodies rather than lone individuals. Stubbed: never called, because no endpoint or key is set.
 - **Private stack**: application and talent uploads (CSV/JSON) are stored only in `data/local/private/` and evaluated the same way as public options. Nothing private is preloaded. Sample CSVs in `public/` contain made-up rows marked EXAMPLE.
 - **Demo persona**: a fictional funder plays through the real API in about 70 seconds (the target was about two minutes; the pacing can be slowed in `public/app.js`, `playDemo`).
+- **Research agents (session 2)**, see `docs/research-agents.md`. All 337 opportunities researched without Claude (public-API evidence and rules), 43 minutes, no errors:
+  - Claims: 1,113 checkable claims extracted from 283 applications. Verdicts: 31 supported by tool research (21 applications), 116 partly supported, 538 not found, 427 could not check (roles, degrees, awards need web research), 0 contradicted. Two false-contradiction bugs were found and fixed: Zenodo DOIs are not in Crossref (now checked through the doi.org handle API with DataCite as fallback), and escaped or versioned DOIs.
+  - Delivery: 7 applicants linked to earlier funded Manifund projects with a decided outcome (4 good records, 3 poor); 260 had no earlier funded project; 66 could not be linked to a Manifund account.
+  - Structured reading: 240 applications mapped to template steps (rule-based).
+  - Review evidence: budget percentile against comparable public grants for 264 applications; prior-art search; plan specificity.
+  - Gap evidence: 96 template-step and work-type pairs checked against OpenAlex (last two years) and recent public grants, with hand-written queries (`data/library/gap-queries.json`).
+- **Gate back-test** (`docs/evaluation.md`, `data/eval/backtest.json`): 74 historical Manifund AI safety grants with known outcomes. Delivered a report: 72% (13/18) of those the gate would have passed vs 50% (28/56) of those it would have failed; base rate 55%; not statistically significant (Fisher p = 0.11). The strict gate would have rejected 28 of the 41 that delivered.
+- **Small-ask rule (new default)**: minimum asks of $10k or less now pass the track-record check without a verified record, still labelled "little public record". On the persona run this raises gate-passing close matches from 45 to 123 of 154. Set `gate.small_ask_without_record_usd` to 0 to revert.
+- **Portfolio**: allocates the budget with diversity across steps, discounts options others are likely to fund, and stress-tests each crux position. **Evaluation view**: back-test, overrides from the decision log, blind set for grantmakers (download, rate, upload), chat-model comparison (needs a key).
+- **No Claude calls have been made by the app.** There is no usable key in this environment (Alex's Default environment lists `ANTHROPIC_API_KEY`, but it does not reach the session; network secrets cannot be stored for api.anthropic.com). Every Claude path (claim extraction and judging, web research, delivery comparison, three-run structured reading, reviewer panel, RFP drafts, ablation) is written but untested.
+- **Blocked from this container**: GitHub API (HTTP 401 through the proxy), so repository claims say "could not check"; anonymous Semantic Scholar (HTTP 429), so OpenAlex is used.
 - **Not deployed.** Runs locally with `npm start`; a `Dockerfile` is included.
 
 ### Spend (running estimate)
 
 | Item | Estimate |
 |---|---|
-| Claude Code session 1 (this build, including two research subagents of about 150k and 280k tokens) | roughly $15 to $30, estimated from token volume at Opus 5.5 list prices; not measured |
+| Claude Code session 1 (first build, including two research subagents of about 150k and 280k tokens) | roughly $15 to $30, estimated from token volume at Opus 5.5 list prices; not measured |
+| Claude Code session 2 (research agents, portfolio, evaluation; one back-test subagent of about 170k tokens) | roughly $20 to $40, same basis; not measured |
 | Anthropic API calls made by the app | $0 (no key set) |
 | Reliability API | $0 (not called) |
 | External data | $0 (free public APIs) |
-| **Running total** | **about $15 to $30** |
+| **Running total** | **about $35 to $70** |
 
 ## In progress
 
 Nothing half-done. Next steps, in priority order:
 
-1. Run the app once with `ANTHROPIC_API_KEY` set, before the demo, to exercise the LLM path; or leave it off (the deterministic path is the one that was tested).
-2. Use Claude to tag opportunities with intervention types (batched and cached); keyword tagging is the weakest link in fit (e.g. off-topic words like "evals" in an incubator listing).
-3. Breadth in the library beyond loss of control: misuse (bio, cyber), concentration of power.
-4. Show in the UI which config version produced a ranking, and a simple admin view to edit `config/ranking.json`.
+1. With a Claude key: run `node scripts/research.js --limit 5` and read `llm_usage` in each result to measure cost per application, then decide whether to run all 337 with Claude. Then run `node scripts/ablation.js`.
+2. Have one experienced grantmaker rate a blind set (Evaluation view) to get the first agreement numbers.
+3. Use Claude to tag opportunities with intervention types; keyword tagging is still the weakest link in fit.
+4. Breadth in the library beyond loss of control: misuse (bio, cyber), concentration of power.
+5. Some gap-evidence queries still return loosely related papers; tighten them as they are spotted (the UI says "check relevance").
 
 ## Waiting on Alex
 
@@ -47,4 +60,8 @@ Defaults were chosen for each of these so work could carry on.
 6. **People in gap-finding.** Default: authors of the template sources, plus organisations and named leads who publicly listed related work on Manifund or grantmaking.ai, each with a source and labelled as a suggestion; no contact details. Confirm you are comfortable with naming applicants in this way.
 7. **Committed data snapshot.** `data/opportunities.json` (public listings, short excerpts, links, attribution) is committed so a fresh clone works without an 11-minute ingest. Confirm, or switch to ingest-on-deploy.
 8. **Deployment target.** Default: none. One `Dockerfile`; Railway (as used for the Reliability API) would work with a volume on `data/local/`.
-9. **Spend cap.** None set yet.
+9. **Spend cap.** None set yet. Running Claude research over all 337 applications is the first step that would cost real money; measure on 5 first.
+10. **Claude key for the research agents.** Add `THESISMAP_ANTHROPIC_API_KEY` as an environment variable in the cloud environment settings (network secrets cannot hold keys for api.anthropic.com); a new session picks it up. Anyone or anything using that environment can read it.
+11. **Small-ask rule.** New default from the back-test: asks of $10k or less pass the track-record check without a record. It makes the gate much more permissive (45 → 123 of 154 close matches on the persona run). Keep, lower, or set to 0.
+12. **Optional keys**: `S2_API_KEY` (Semantic Scholar instead of OpenAlex) and `GITHUB_TOKEN`.
+13. **Applicants as delivery subjects.** The delivery agent links applicants to Manifund accounts by exact full-name match when the listing gives none (recorded on the card). Confirm this is acceptable.

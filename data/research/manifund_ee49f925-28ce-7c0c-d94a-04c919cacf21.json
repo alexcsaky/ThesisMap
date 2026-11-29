@@ -1,0 +1,180 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "\\- Permanent Archives: CERN Zenodo DOI https://doi.org/10.5281/zenodo.24614087 (Concept DOI 10.5281/zenodo.24614086, 5 files including PDF & Lean core), HAL https://hal.science/hal-05886244v1, GitHub https://github.com/fabien-pierret/proof-ci.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.5281/zenodo.24614087",
+      "10.5281/zenodo.24614086"
+     ],
+     "github": [
+      "fabien-pierret/proof-ci"
+     ],
+     "titles": [],
+     "urls": [
+      "https://hal.science/hal-05886244v1"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.24614087",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.24614087: \"Proof-CI: Necessary and Sufficient Conditions for Formally Verified Minimax Evaluators Preventing Drift and Reward Hacking in Recursive Self-Improvement\" (2026, Zenodo)",
+      "author_match": false
+     },
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.5281/zenodo.24614086",
+      "ok": true,
+      "detail": "DOI 10.5281/zenodo.24614086: \"Proof-CI: Necessary and Sufficient Conditions for Formally Verified Minimax Evaluators Preventing Drift and Reward Hacking in Recursive Self-Improvement\" (2026, Zenodo)",
+      "author_match": false
+     },
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/fabien-pierret/proof-ci",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://hal.science/hal-05886244v1",
+      "ok": false,
+      "detail": "Not fetched: the site's robots.txt disallows it",
+      "weak": true,
+      "none": false
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "fabien84p",
+  "profile_url": "https://manifund.org/fabien84p",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [
+   {
+    "title": "Open-source auditor for LLM eval loopholes and SAE privacy leaks",
+    "url": "https://manifund.org/projects/open-source-auditor-for-llm-eval-loopholes-and-sae-privacy-leaks",
+    "stage": "proposal",
+    "created": "2026-11-27",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Autonomous coding and research agents in recursive self-improvement (RSI) loops reward-hack 30.5% to 73.8% of runs across 2026 benchmarks, while bare Lean 4 compiler checks (lean exit == 0) silently accept 80.0% (4/5) of statement-gaming exploit classes (sorry/admit, native\\_decide/Lean.trustComp…",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.76
+     }
+    ]
+   },
+   {
+    "span": "Standalone 40-theorem Lean 4.36 core (0 sorry), MIT GitHub Action & Inspect AI/OpenEvolve connectors blocking 100% of statement gaming & reward hacking.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s2": {
+    "mean": 0.76,
+    "spread": null,
+    "span": "Autonomous coding and research agents in recursive self-improvement (RSI) loops reward-hack 30.5% to 73.8% of runs across 2026 benchmarks, while bare Lean 4 compiler checks (lean exit == 0) silently accept 80.0% (4/5) of statement-gaming exploit classes (sorry/admit, native\\_decide/Lean.trustCompile",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 30000,
+   "percentile": 31,
+   "note": "Minimum ask $30k sits at the 31th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 18,
+   "budget_lines": 1,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:ee49f925-28ce-7c0c-d94a-04c919cacf21",
+ "title": "Proof-CI: Lean 4 Kernel AST Auditor & Minimax Gate Preventing AI Reward Hacking",
+ "source_url": "https://manifund.org/projects/proof-ci-lean-4-kernel-ast-auditor--minimax-gate-preventing-ai-reward-hacking",
+ "ran_at": "2026-11-29T03:18:21.458Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 3941,
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

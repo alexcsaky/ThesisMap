@@ -1,0 +1,415 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "Omission detectors exist, but they need the source documents, which is exactly what the reader lacks (CARE, arXiv 2606.08969; arXiv 2510.07926).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2606.08969",
+      "2510.07926"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2606.08969",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2606.08969: \"CARE: A Conformal Safety Layer for Medical Summarization\" (2026-06-08); authors Suhana Bedi, Bridget Lin, Anson Y. Zhou, Chloe O. Stanwyck, Jenelle A. Jindal, Sanmi Koyejo…",
+      "author_match": false
+     },
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2510.07926",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2510.07926: \"Comprehensiveness Metrics for Automatic Evaluation of Factual Recall in Text Generation\" (2025-10-09); authors Adam Dejl, James Barry, Alessandra Pascale, Javier Carnerero Cano",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "Reliance studies exist, but on classification tasks (arXiv 2512.08424, 2605.18036).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2512.08424",
+      "2605.18036"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2512.08424",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2512.08424: \"When Medical AI Explanations Help and When They Harm\" (2025-12-09); authors Manshu Khanna, Ziyi Wang, Lijia Wei, Lian Xue",
+      "author_match": false
+     },
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2605.18036",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2605.18036: \"Exploring Trust Calibration in XAI - The Impact of Exposing Model Limitations to Lay Users\" (2026-05-18); authors Alfio Ventura, Tim Katzke, Jan Corazza, Mustafa Yalçıner",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "The MedEvidence set (arXiv 2505.22787) pairs 100 findings of systematic reviews with the studies behind them.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2505.22787"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2505.22787",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2505.22787: \"Can Large Language Models Match the Conclusions of Systematic Reviews?\" (2025-05-28); authors Christopher Polzak, Alejandro Lozano, Min Woo Sun, James Burgess, Yuhui Zhang, Kevin Wu…",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "A recent debate paper shows that even a correct verdict leaves the agent free to choose which true claims to present (arXiv 2609.29189).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2609.29189"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2609.29189",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2609.29189: \"When Honesty is Not Enough in AI Debate\" (2026-09-24); authors Rayne Holland, Liming Zhu, Jason Xue",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "I also measured publication times for 7,162 journals from Crossref dates and published the study (TR-2026-01, https://doi.org/10.13140/RG.2.2.29171.28961).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [
+      "10.13140/RG.2.2.29171.28961"
+     ],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "DOI (DataCite)",
+      "url": "https://doi.org/10.13140/RG.2.2.29171.28961",
+      "ok": true,
+      "detail": "DOI 10.13140/RG.2.2.29171.28961: \"Disclosed and observed publication intervals in 7,162 scholarly journals: a Crossref-based comparison\" (2026, Unpublished)",
+      "author_match": true
+     }
+    ]
+   },
+   {
+    "span": "The citation checker has a published validation on a sealed set of 1,320 references (https://pubscope.org/citation-check/validation).",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://pubscope.org/citation-check/validation"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:citation+AND+ti:checker+AND+ti:published+AND+ti:validation+AND+ti:sealed+AND+ti:references&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://pubscope.org/citation-check/validation",
+      "ok": true,
+      "detail": "Page resolves: \"Citation Check — validation results on a public test set | PubScope\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "I have a PhD in computer engineering and 11 SCI-indexed papers; three from 2026 are on LLM agents and how to evaluate them (https://scholar.google.com/citations?user=VP9ceqAAAAAJ).",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://scholar.google.com/citations?user=VP9ceqAAAAAJ"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://scholar.google.com/citations?user=VP9ceqAAAAAJ",
+      "ok": true,
+      "detail": "Page resolves: \"Nadir &#304;BRAH&#304;MO&#286;LU - Google Scholar\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "I run one of these agents on pubscope.org, and I built a citation checker for it that confirms each cited paper exists and says what the review claims it says.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:these+AND+ti:agents+AND+ti:pubscope+AND+ti:built+AND+ti:citation+AND+ti:checker+AND+ti:that+AND+ti:confirms&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "First, a definition, in a short paper.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:first+AND+ti:definition+AND+ti:short+AND+ti:paper&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Everything is public: the paper (preprint first), the standard, the checker code and the anonymised reader data.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:everything+AND+ti:public+AND+ti:paper+AND+ti:preprint+AND+ti:first+AND+ti:standard+AND+ti:checker+AND+ti:code&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 1,
+   "partly supported": 5,
+   "contradicted": 0,
+   "not found": 4,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "nadir-ibrahimoglu",
+  "profile_url": "https://manifund.org/nadir-ibrahimoglu",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "I found nothing on what a research agent owes a reader who cannot check it, and no test of whether such disclosures change decisions.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "A disclosure standard for AI literature-review agents, an open checker, and a pilot test of whether the disclosures improve readers' decisions.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s5",
+      "label": "Capable misaligned agents act at scale",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s5": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "A disclosure standard for AI literature-review agents, an open checker, and a pilot test of whether the disclosures improve readers' decisions.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s1": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "I found nothing on what a research agent owes a reader who cannot check it, and no test of whether such disclosures change decisions.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "transparency-monitoring",
+   "n": 14,
+   "median": 200000,
+   "p25": 27000,
+   "p75": 639000,
+   "p90": 3382029,
+   "ask": 3600,
+   "percentile": 7,
+   "note": "Minimum ask $4k sits at the 7th percentile of 14 public transparency-monitoring grants (median $200k, 90th percentile $3.4m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.3,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:6360fb7f-14e5-95fe-8ea8-408247dd8c39",
+ "title": "What should a research agent tell a reader who cannot check its work?",
+ "source_url": "https://manifund.org/projects/what-should-a-research-agent-tell-a-reader-who-cannot-check-its-work",
+ "ran_at": "2026-11-29T03:19:00.271Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6690,
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

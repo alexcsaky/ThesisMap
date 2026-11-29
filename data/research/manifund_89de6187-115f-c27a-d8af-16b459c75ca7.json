@@ -1,0 +1,229 @@
+{
+ "id": "manifund:89de6187-115f-c27a-d8af-16b459c75ca7",
+ "title": "Human Access: Animated Web Series Communicating ASI Risk",
+ "source_url": "https://manifund.org/projects/human-access-animated-short-series-confronting-ai-threat",
+ "ran_at": "2026-11-29T03:13:57.338Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 14948,
+ "claims": {
+  "claims": [
+   {
+    "span": "Space and AJ’s previous project, Tethersnipe (IMDB (https://www.imdb.com/title/tt42928474/?ref%5F=nm%5Fknf%5Fi%5F1), Site (https://tethersnipe.com/)), was premiered to an audience of 193 students and faculty at Emory University in November 2025\\.",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://www.imdb.com/title/tt42928474/?ref%5F=nm%5Fknf%5Fi%5F1",
+      "https://tethersnipe.com/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://www.imdb.com/title/tt42928474/?ref%5F=nm%5Fknf%5Fi%5F1",
+      "ok": true,
+      "detail": "Page resolves",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://tethersnipe.com/",
+      "ok": true,
+      "detail": "Page resolves: \"Tethersnipe — Play Online\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Space’s 65-minute sci-fi YouTube video, History of the Enderverse (https://www.youtube.com/watch?v=HnvrvJ22z7M), has over 50,000 views and 12,500 hours of watch time.",
+    "type": "traction",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://www.youtube.com/watch?v=HnvrvJ22z7M"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://www.youtube.com/watch?v=HnvrvJ22z7M",
+      "ok": true,
+      "detail": "Page resolves: \"The Entire History of the Enderverse (Ender&#39;s Game Explained) - YouTube\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Space Lutterodt-Clottey interned with Emmy Award-winning animation producer Joel Kuwahara (Bento Box, The Simpsons) and will join his company in a paid role this fall.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "He is an Atlas Fellow, Polaris Fellow, and winner of the Future Forum Pitch Competition.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "His original one-act play exploring gender dysphoria through Catholic iconography won Honorable Mention for the Aristine Mann Playwriting Award.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 2,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 3
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "spacelutt",
+  "profile_url": "https://manifund.org/spacelutt",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "To make use of this ability, scientists have trained the Gog through a reward system to make it a friendly helper to humans.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The episode immediately cuts to a musical number displaying how unintended, catastrophic desires appeared during the Gog’s childhood training.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s1",
+      "label": "Training instils unintended, beyond-episode goals",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "To make use of this ability, scientists have trained the Gog through a reward system to make it a friendly helper to humans.",
+    "runs": 1
+   },
+   "scheming:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The episode immediately cuts to a musical number displaying how unintended, catastrophic desires appeared during the Gog’s childhood training.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 1000,
+   "percentile": 27,
+   "note": "Minimum ask $1k sits at the 27th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.3,
+   "milestones": 1,
+   "numbers": 1,
+   "budget_lines": 4,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

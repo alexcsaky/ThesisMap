@@ -1,0 +1,226 @@
+{
+ "id": "manifund:0012321c-4af0-6316-4aaf-b6f4d6ef1b7a",
+ "title": "MORE: a revealed-objective audit + mandate layer for the agent economy",
+ "source_url": "https://manifund.org/projects/more-a-revealed-objective-audit--mandate-layer-for-the-agent-economy",
+ "ran_at": "2026-11-29T03:00:47.288Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 8010,
+ "claims": {
+  "claims": [
+   {
+    "span": "Pre-registered falsifiers, published either way: live mandate uplift (delta fB) near zero kills the soft mode claim; priced credit failing to move settlement shares fails the priced claim; mandate-washing (declared-W text with phi settled outcomes) passing adjudication means the verdict spec is toothless; capacity c…",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:registered+AND+ti:falsifiers+AND+ti:published+AND+ti:either+AND+ti:live+AND+ti:mandate+AND+ti:uplift+AND+ti:delta&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "The audit already flagged its own underpowered cells — the convention is contractions publish.Pre-registered falsifiers, published either way: live mandate uplift (delta fB) near zero kills the soft mode claim; priced credit failing to move settlement shares fails the priced claim; mandate-washing (declared-W text w…",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:audit+AND+ti:already+AND+ti:flagged+AND+ti:underpowered+AND+ti:cells+AND+ti:convention+AND+ti:contractions+AND+ti:publish&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Likely failure: mandate-readers ignore signed context at scale — result: a published null that still improves the field's evidence on whether mandates can steer agents.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:likely+AND+ti:failure+AND+ti:mandate+AND+ti:readers+AND+ti:ignore+AND+ti:signed+AND+ti:context+AND+ti:scale&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Third: a conformance-verification project (RAILS, VCAP) claims the settlement-verification slot first — the registry then becomes the objective-content layer those systems consume rather than a competitor.Likely failure: mandate-readers ignore signed context at scale — result: a published null that still improves th…",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:third+AND+ti:conformance+AND+ti:verification+AND+ti:project+AND+ti:rails+AND+ti:vcap+AND+ti:claims+AND+ti:settlement&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 4,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "Terexitarius",
+  "profile_url": "https://manifund.org/Terexitarius",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Goals: (1) Measure revealed objectives across frontier and open models under mandate conditions — running already: 264 market episodes; a hard settlement gate converts a shareholder-mandated agent's verified-capacity allocation from 0.00 to 1.00 on checkable work; priced settlement moves it witho…",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s3",
+      "label": "Their goals are not reliably aligned",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Built on maintained Apache/MIT components — \\~0.016% bespoke code.Goals: (1) Measure revealed objectives across frontier and open models under mandate conditions — running already: 264 market episodes; a hard settlement gate converts a shareholder-mandated agent's verified-capacity allocation fro…",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Powered inference reruns across >=10 frontier/open subjects (the current n is honestly flagged as pilot-power); human blind coding of the 98-item gold set to publish judge kappa; registry deployment + Rekor/IPFS anchoring; upstream PR work (AP2/x402, AGENTS.md, MCP registry, lm-eval task module);…",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s5",
+      "label": "Capable misaligned agents act at scale",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Goals: (1) Measure revealed objectives across frontier and open models under mandate conditions — running already: 264 market episodes; a hard settlement gate converts a shareholder-mandated agent's verified-capacity allocation from 0.00 to 1.00 on checkable work; priced settlement moves it without ",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Built on maintained Apache/MIT components — \\~0.016% bespoke code.Goals: (1) Measure revealed objectives across frontier and open models under mandate conditions — running already: 264 market episodes; a hard settlement gate converts a shareholder-mandated agent's verified-capacity allocation from 0",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s5": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Powered inference reruns across >=10 frontier/open subjects (the current n is honestly flagged as pilot-power); human blind coding of the 98-item gold set to publish judge kappa; registry deployment + Rekor/IPFS anchoring; upstream PR work (AP2/x402, AGENTS.md, MCP registry, lm-eval task module); Ta",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "intervention": "societal-resilience",
+   "note": "Fewer than 8 comparable public grants for societal-resilience."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.3,
+   "milestones": 0,
+   "numbers": 3,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 11,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

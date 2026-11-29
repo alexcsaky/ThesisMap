@@ -1,13 +1,4 @@
 {
- "id": "grantmaking:fae20bde-e23f-4e8d-8273-b665447f6bdd",
- "title": "Manifund funding goal",
- "source_url": "https://app.grantmaking.ai/projects/b9a310dd-adc1-4383-b0f7-3460a900125c",
- "ran_at": "2026-11-29T02:39:47.493Z",
- "llm": {
-  "enabled": false,
-  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
- },
- "text_chars": 6746,
  "claims": {
   "claims": [
    {
@@ -35,6 +26,7 @@
       "tool": "arXiv",
       "url": "https://arxiv.org/abs/2609.05514",
       "ok": true,
+      "unknown": false,
       "detail": "arXiv 2609.05514: \"The Failure Happens Before the Drift: The Social Dynamics of Values in LLM Agent Societies\" (2026-08-31); authors Farah Atif, Sougata Saha, Monojit Choudhury",
       "author_match": false
      },
@@ -80,6 +72,7 @@
       "tool": "arXiv",
       "url": "https://arxiv.org/abs/2604.17031",
       "ok": true,
+      "unknown": false,
       "detail": "arXiv 2604.17031: \"Where is the Mind? Persona Vectors and LLM Individuation\" (2026-04-18); authors Pierre Beckmann, Patrick Butlin",
       "author_match": false
      },
@@ -114,6 +107,7 @@
       "tool": "arXiv",
       "url": "https://arxiv.org/abs/2610.22319",
       "ok": true,
+      "unknown": false,
       "detail": "arXiv 2610.22319: \"A team of Gemini 4 Argon agents beats Minecraft\" (2026-10-15); authors Maxence Faldor, Satinder Singh, Roberta Raileanu",
       "author_match": false
      }
@@ -141,6 +135,7 @@
       "tool": "arXiv",
       "url": "https://arxiv.org/abs/2507.21509",
       "ok": true,
+      "unknown": false,
       "detail": "arXiv 2507.21509: \"Persona Vectors: Monitoring and Controlling Character Traits in Language Models\" (2025-07-29); authors Runjin Chen, Andy Arditi, Henry Sleight, Owain Evans, Jack Lindsey",
       "author_match": false
      }
@@ -315,11 +310,26 @@
   "overall_median": null,
   "method": "evidence only (no Claude reviewers without a key)"
  },
- "seconds": 20,
+ "id": "grantmaking:fae20bde-e23f-4e8d-8273-b665447f6bdd",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/b9a310dd-adc1-4383-b0f7-3460a900125c",
+ "ran_at": "2026-11-29T03:18:07.470Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6746,
+ "seconds": 1,
  "llm_usage": {
   "calls": 0,
   "input_tokens": 0,
   "output_tokens": 0,
   "web_searches": 0
- }
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
 }

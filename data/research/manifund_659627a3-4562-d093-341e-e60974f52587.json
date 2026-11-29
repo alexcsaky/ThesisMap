@@ -1,0 +1,116 @@
+{
+ "id": "manifund:659627a3-4562-d093-341e-e60974f52587",
+ "title": "Recursive Self Improvement Agents",
+ "source_url": "https://manifund.org/projects/a-benchmark-for-honest-refusal-in-a-cpu-only-rsi-agent",
+ "ran_at": "2026-11-29T02:55:03.992Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 1698,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "isaiahnwu",
+  "profile_url": "https://manifund.org/isaiahnwu",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 10000,
+   "percentile": 26,
+   "note": "Minimum ask $10k sits at the 26th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [
+    {
+     "title": "MERID: Multimodal Exploration via Recursive Self-Improvement Agents for Major Depression Analysis",
+     "year": 2026,
+     "url": "https://doi.org/10.48550/arxiv.2609.36235",
+     "authors": [
+      "Lei Liu",
+      "Zhaokang Liang",
+      "Qingcheng Zeng",
+      "Chenda Duan"
+     ],
+     "sim": 0.72
+    },
+    {
+     "title": "Recursive self-improvement of AI research agents",
+     "year": 2026,
+     "url": "https://doi.org/10.48550/arxiv.2609.26457",
+     "authors": [
+      "Dhruv Srikanth",
+      "Bingchen Zhao",
+      "Dixing Xu",
+      "Yuxiang Wu"
+     ],
+     "sim": 0.94
+    },
+    {
+     "title": "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses",
+     "year": 2026,
+     "url": "https://doi.org/10.48550/arxiv.2609.24972",
+     "authors": [
+      "Peng Xia",
+      "Rujun Han",
+      "Zifeng Wang",
+      "Yanfei Chen"
+     ],
+     "sim": 0.63
+    }
+   ],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 3 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

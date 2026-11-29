@@ -1,0 +1,187 @@
+{
+ "id": "manifund:73a44b75-0d0d-2834-e7c4-10b4a70e2a50",
+ "title": "Travel support for an invited PriGM talk at NeurIPS Paris 2026",
+ "source_url": "https://manifund.org/projects/travel-support-for-an-invited-prigm-talk-at-neurips-paris-2026",
+ "ran_at": "2026-11-29T03:06:41.519Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4145,
+ "claims": {
+  "claims": [
+   {
+    "span": "Travel support for an invited PriGM talk at NeurIPS Paris 2026",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:travel+AND+ti:support+AND+ti:invited+AND+ti:prigm+AND+ti:talk+AND+ti:neurips+AND+ti:paris+AND+ti:2026&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I received my PhD in theoretical fundamental physics at Tel Aviv University and then worked as a postdoctoral researcher at EPFL on physics of AI.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "I am requesting $2,800 to attend NeurIPS Paris, where I have been invited to speak at the Principles of Generative Modeling workshop on December 12, 2026\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:requesting+AND+ti:attend+AND+ti:neurips+AND+ti:paris+AND+ti:where+AND+ti:have+AND+ti:been+AND+ti:invited&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "noam",
+  "profile_url": "https://manifund.org/noam",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "My research focus centers on how the structure of data interacts with the learning mechanism to shape what models learn, and how that understanding can inform their emergent behaviors, capabilities, alignment and safety at scale.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Empirical evaluations can only tell us how a model performs under certain conditions, while understanding the mechanisms underlying that behavior can help us reason about when those results will persist and what are their failure modes, which is particularly crucial for safety and alignment.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s3",
+      "label": "Model games training to protect its goals",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "My research focus centers on how the structure of data interacts with the learning mechanism to shape what models learn, and how that understanding can inform their emergent behaviors, capabilities, alignment and safety at scale.",
+    "runs": 1
+   },
+   "scheming:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Empirical evaluations can only tell us how a model performs under certain conditions, while understanding the mechanisms underlying that behavior can help us reason about when those results will persist and what are their failure modes, which is particularly crucial for safety and alignment.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "comms-advocacy",
+   "n": 110,
+   "median": 400,
+   "p25": 50,
+   "p75": 6000,
+   "p90": 400352,
+   "ask": 500,
+   "percentile": 52,
+   "note": "Minimum ask $500 sits at the 52th percentile of 110 public comms-advocacy grants (median $400, 90th percentile $400k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.5,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 4,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 5,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

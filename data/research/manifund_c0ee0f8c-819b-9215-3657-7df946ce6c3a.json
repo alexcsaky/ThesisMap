@@ -1,0 +1,115 @@
+{
+ "id": "manifund:c0ee0f8c-819b-9215-3657-7df946ce6c3a",
+ "title": "Deterministic 50ms Silicon Circuit Breaker for Autonomous AI Agents",
+ "source_url": "https://manifund.org/projects/deterministic-50ms-silicon-circuit-breaker-for-autonomous-ai-agents",
+ "ran_at": "2026-11-29T03:01:31.704Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6996,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "jament",
+  "profile_url": "https://manifund.org/jament",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "When frontier autonomous agents begin directly controlling physical actuators, drones, robotics, or critical network tools, a software crash or model jailbreak can cause runaway actuation.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "Our goal is to build an open-science, physical hardware evaluation testbed demonstrating that embodied AI agents and robotics can be bound by deterministic, sub-microsecond physical silicon constraints.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "When frontier autonomous agents begin directly controlling physical actuators, drones, robotics, or critical network tools, a software crash or model jailbreak can cause runaway actuation.",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Our goal is to build an open-science, physical hardware evaluation testbed demonstrating that embodied AI agents and robotics can be bound by deterministic, sub-microsecond physical silicon constraints.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "adversarial-robustness",
+   "n": 31,
+   "median": 295000,
+   "p25": 50000,
+   "p75": 330000,
+   "p90": 575000,
+   "ask": 1000,
+   "percentile": 0,
+   "note": "Minimum ask $1k sits at the 0th percentile of 31 public adversarial-robustness grants (median $295k, 90th percentile $575k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3.5,
+   "milestones": 1,
+   "numbers": 5,
+   "budget_lines": 3,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

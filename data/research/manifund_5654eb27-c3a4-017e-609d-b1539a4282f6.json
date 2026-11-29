@@ -1,0 +1,203 @@
+{
+ "id": "manifund:5654eb27-c3a4-017e-609d-b1539a4282f6",
+ "title": "Preserving the Human Veto",
+ "source_url": "https://manifund.org/projects/preserving-the-human-veto",
+ "ran_at": "2026-11-29T03:14:42.783Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 7306,
+ "claims": {
+  "claims": [
+   {
+    "span": "Nine months of coordination, everything published openly.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:nine+AND+ti:months+AND+ti:coordination+AND+ti:everything+AND+ti:published+AND+ti:openly&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Sits on the doctoral board of the PhD in Design for Social Change at ISIA Roma.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "PhD candidate at ISIA Roma, same programme as above.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "SalvatoreBarbera",
+  "profile_url": "https://manifund.org/SalvatoreBarbera",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [
+   {
+    "title": "Via Lattea: AI Safety Campaign Capacity for Southern Europe",
+    "url": "https://manifund.org/projects/via-lattea-ai-safety-campaign-capacity-for-southern-europe",
+    "stage": "not funded",
+    "created": "2026-05-06",
+    "label": "not funded",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Right now, if you want to hold power by force, you need people.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s5",
+      "label": "Drift compounds across systems",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Once the killing can be done by machines that don't refuse, the check is gone, and a very small number of people can hold power without anyone's consent.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s4",
+      "label": "Implicit human checks on institutions weaken",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "The EduCampaigning method (Education → Workshops → Public Campaigns → Social Change) has been running for over fifteen years through the Latte Creative and Via Lattea team, across campaigns on AI safety, climate, and human rights.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s2",
+      "label": "Safety is traded for speed",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "gradual-disempowerment:s5": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Right now, if you want to hold power by force, you need people.",
+    "runs": 1
+   },
+   "gradual-disempowerment:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Once the killing can be done by machines that don't refuse, the check is gone, and a very small number of people can hold power without anyone's consent.",
+    "runs": 1
+   },
+   "race-to-deploy:s2": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "The EduCampaigning method (Education → Workshops → Public Campaigns → Social Change) has been running for over fifteen years through the Latte Creative and Via Lattea team, across campaigns on AI safety, climate, and human rights.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "comms-advocacy",
+   "n": 110,
+   "median": 400,
+   "p25": 50,
+   "p75": 6000,
+   "p90": 400352,
+   "ask": 5000,
+   "percentile": 73,
+   "note": "Minimum ask $5k sits at the 73th percentile of 110 public comms-advocacy grants (median $400, 90th percentile $400k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1,
+   "milestones": 0,
+   "numbers": 0,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 4,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

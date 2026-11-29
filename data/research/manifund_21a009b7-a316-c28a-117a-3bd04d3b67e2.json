@@ -1,0 +1,185 @@
+{
+ "id": "manifund:21a009b7-a316-c28a-117a-3bd04d3b67e2",
+ "title": "SP Lense: open red-team tests for AI agents that try to keep running",
+ "source_url": "https://manifund.org/projects/sp-lense-open-red-team-tests-for-ai-agents-that-try-to-keep-running",
+ "ran_at": "2026-11-29T03:10:53.262Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 2720,
+ "claims": {
+  "claims": [
+   {
+    "span": "The code and research record are public at https://github.com/Farhad-Davaripour/sp%5Flense and https://www.sp-lense.com/.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "Farhad-Davaripour/sp"
+     ],
+     "titles": [],
+     "urls": [
+      "https://www.sp-lense.com/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/Farhad-Davaripour/sp",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.sp-lense.com/",
+      "ok": true,
+      "detail": "Page resolves: \"SP Lense — AI Safety Research\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "I am Farhad Davaripour, PhD, the sole independent researcher.",
+    "type": "education",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 1,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "farhaddavaripour",
+  "profile_url": "https://manifund.org/farhaddavaripour",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "This is one possible form of instrumental convergence: staying active may become a useful step toward finishing another task.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s4",
+      "label": "Misaligned agents seek power instrumentally",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "A useful outcome is a test that helps safety teams find a specific failure before deployment.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s4",
+      "label": "Possibly misaligned AIs gain privileged access",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "The output will be open-source red-team tests for AI safety.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s4": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "This is one possible form of instrumental convergence: staying active may become a useful step toward finishing another task.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The output will be open-source red-team tests for AI safety.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "A useful outcome is a test that helps safety teams find a specific failure before deployment.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "agent-foundations",
+   "n": 30,
+   "median": 10530,
+   "p25": 500,
+   "p75": 30000,
+   "p90": 75000,
+   "ask": 5000,
+   "percentile": 37,
+   "note": "Minimum ask $5k sits at the 37th percentile of 30 public agent-foundations grants (median $11k, 90th percentile $75k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.3,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

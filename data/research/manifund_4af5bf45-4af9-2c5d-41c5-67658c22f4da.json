@@ -1,0 +1,216 @@
+{
+ "id": "manifund:4af5bf45-4af9-2c5d-41c5-67658c22f4da",
+ "title": "Public opinion in Spain on AI risk, safety, regulation, democracy, polarisation.",
+ "source_url": "https://manifund.org/projects/a-values-based-study-of-public-attitudes-to-ai-governance-in-spain",
+ "ran_at": "2026-11-29T03:11:35.333Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 9949,
+ "claims": {
+  "claims": [
+   {
+    "span": "One of our main pieces of work is the Atlas de la Polarización, published in 2025\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:main+AND+ti:pieces+AND+ti:work+AND+ti:atlas+AND+ti:polarizacion+AND+ti:published+AND+ti:2025&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "More broadly, More in Common España makes questionnaires and microdata from its studies available on request and has published more than ten studies covering a wide range of public issues.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:more+AND+ti:broadly+AND+ti:more+AND+ti:common+AND+ti:espana+AND+ti:makes+AND+ti:questionnaires+AND+ti:microdata&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 2,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "tessat",
+  "profile_url": "https://manifund.org/tessat",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "* how people react to specific safeguards, for example independent testing, transparency requirements, human oversight or limits on certain uses;",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s5",
+      "label": "Drift compounds across systems",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "What makes our segmentation unique from those of other academics or think tanks is that, unlike others, they are based on people’s values, beliefs and worldviews rather than on traditional demographics or views on political issues.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s4",
+      "label": "Implicit human checks on institutions weaken",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "We would involve people working directly on AI governance when developing the survey and ask external experts to review the technical descriptions and scenarios used in the research.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "We do not want to produce another general survey on AI if the people working in this area already have the information they need.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s5",
+      "label": "Drift compounds across systems",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "This is particularly relevant to the proposed AI project because we would use a similar approach: rather than treating “the Spanish public” as one group, we want to understand which attitudes towards AI are genuinely polarised, which divide people in less obvious ways, and where there may be broa…",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s5",
+      "label": "Drift compounds across systems",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Providing nationally representative data to policymakers and AI governance organisations understand what builds public trust in AI rules and safeguards in pilot",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "We would involve people working directly on AI governance when developing the survey and ask external experts to review the technical descriptions and scenarios used in the research.",
+    "runs": 1
+   },
+   "gradual-disempowerment:s5": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "* how people react to specific safeguards, for example independent testing, transparency requirements, human oversight or limits on certain uses;",
+    "runs": 1
+   },
+   "gradual-disempowerment:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "What makes our segmentation unique from those of other academics or think tanks is that, unlike others, they are based on people’s values, beliefs and worldviews rather than on traditional demographics or views on political issues.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "governance-policy",
+   "n": 125,
+   "median": 24350,
+   "p25": 400,
+   "p75": 302390,
+   "p90": 648167,
+   "ask": 45000,
+   "percentile": 55,
+   "note": "Minimum ask $45k sits at the 55th percentile of 125 public governance-policy grants (median $24k, 90th percentile $648k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.5,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 5,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

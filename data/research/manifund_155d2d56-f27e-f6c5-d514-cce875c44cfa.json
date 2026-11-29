@@ -1,0 +1,123 @@
+{
+ "id": "manifund:155d2d56-f27e-f6c5-d514-cce875c44cfa",
+ "title": "Do independent reviewers catch errors made by coding agents?",
+ "source_url": "https://manifund.org/projects/do-independent-reviewers-catch-errors-made-by-coding-agents",
+ "ran_at": "2026-11-29T02:53:40.763Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 2121,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "mikmat91",
+  "profile_url": "https://manifund.org/mikmat91",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "I propose a small, public benchmark to test whether an independent reviewer and a human escalation option reduce consequential errors in coding-agent workflows.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "An open pilot measuring when independent review and human escalation improve oversight.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "An open pilot measuring when independent review and human escalation improve oversight.",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "I propose a small, public benchmark to test whether an independent reviewer and a human escalation option reduce consequential errors in coding-agent workflows.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 500,
+   "percentile": 10,
+   "note": "Minimum ask $500 sits at the 10th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "manifund:35717870-8ce1-395e-a4a6-244d6eb29d34",
+     "title": "Testing Independent Safety Checks for AI Coding Agents",
+     "url": "https://manifund.org/projects/testing-independent-safety-checks-for-ai-coding-agents",
+     "source": "Manifund",
+     "sim": 0.54
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "1 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.5,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

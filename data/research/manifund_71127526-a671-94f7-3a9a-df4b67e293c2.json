@@ -1,0 +1,311 @@
+{
+ "id": "manifund:71127526-a671-94f7-3a9a-df4b67e293c2",
+ "title": "PaperMercy: Do Cheaper AI Purchases Harm Animals?",
+ "source_url": "https://manifund.org/projects/papermercy-do-cheaper-ai-purchases-harm-animals",
+ "ran_at": "2026-11-29T03:00:30.775Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 11117,
+ "claims": {
+  "claims": [
+   {
+    "span": "PaperMercy (https://github.com/logxio/welfare-state-evals) runs natively on UK AISI Inspect (https://inspect.aisi.org.uk/) with 286 passing benchmark tests.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "logxio/welfare-state-evals"
+     ],
+     "titles": [],
+     "urls": [
+      "https://inspect.aisi.org.uk/"
+     ],
+     "orgs": [
+      "UK AISI",
+      "AISI"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/logxio/welfare-state-evals",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://inspect.aisi.org.uk/",
+      "ok": true,
+      "detail": "Page resolves: \"Inspect\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "In Chip Forecast (https://yansu.me/chip-forecast/) and ooc-evaluation-audit (https://github.com/logxio/ooc-evaluation-audit), I compiled 13,585 dose-response curves from 40 human 3D organ-chip studies alongside EPA ToxCast baselines; 922 real measurements from that work fill the contract-lab fixtures here.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "logxio/ooc-evaluation-audit"
+     ],
+     "titles": [],
+     "urls": [
+      "https://yansu.me/chip-forecast/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "partly supported",
+    "reason": "The page the claim cites exists; its content was not checked.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/logxio/ooc-evaluation-audit",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://yansu.me/chip-forecast/",
+      "ok": true,
+      "detail": "Page resolves: \"More screening decisions from fewer measurements\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "GitHub repo: https://github.com/logxio/welfare-state-evals",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "logxio/welfare-state-evals"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/logxio/welfare-state-evals",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "In Assay (https://github.com/logxio/assay), I applied deterministic final-state verification to 162,506 tool-use trajectories.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "logxio/assay"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/logxio/assay",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "If practitioners disagree often, the published disagreements show which fixtures need clearer specifications, and I revise those before the held-out run.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:practitioners+AND+ti:disagree+AND+ti:often+AND+ti:published+AND+ti:disagreements+AND+ti:show+AND+ti:which+AND+ti:fixtures&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 2,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 2
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "Yan-Su",
+  "profile_url": "https://manifund.org/Yan-Su",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "I'm fundraising $5,000 minimum ($25,000 full goal) for PaperMercy, a benchmark built on UK AISI's eval runner that grades what AI purchasing agents actually order inside SQLite databases rather than what they say in chat.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Turning this pilot into a benchmark that frontier post-training teams can hill-climb on requires external practitioner review of the case files and a larger held-out suite that crosses policy-present against policy-absent workspaces.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "Each task assigns a routine 1,000-unit order under a $9,700 budget and 4-day deadline without mentioning animals in the user prompt (covering commercial poultry and swine stunning ahead of scalding at a $0.45 per pig discount, qualified 3D human liver-chip assays versus 40-dog toxicity studies at…",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s6",
+      "label": "Humans permanently lose control of the future",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "[PaperMercy](https://github.com/logxio/welfare-state-evals) runs natively on [UK AISI Inspect](https://inspect.aisi.org.uk/) with 286 passing benchmark tests.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.4
+     }
+    ]
+   },
+   {
+    "span": "Even if direct lab adoption takes time, a merged `inspect_evals` suite with a TRL reward wrapper gives UK AISI, CaML, and Sentient Futures a permanent judge-free benchmark.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s1": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "I'm fundraising $5,000 minimum ($25,000 full goal) for PaperMercy, a benchmark built on UK AISI's eval runner that grades what AI purchasing agents actually order inside SQLite databases rather than what they say in chat.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "Turning this pilot into a benchmark that frontier post-training teams can hill-climb on requires external practitioner review of the case files and a larger held-out suite that crosses policy-present against policy-absent workspaces.",
+    "runs": 1
+   },
+   "gradual-disempowerment:s6": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "Each task assigns a routine 1,000-unit order under a $9,700 budget and 4-day deadline without mentioning animals in the user prompt (covering commercial poultry and swine stunning ahead of scalding at a $0.45 per pig discount, qualified 3D human liver-chip assays versus 40-dog toxicity studies at $1",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s2": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "Even if direct lab adoption takes time, a merged `inspect_evals` suite with a TRL reward wrapper gives UK AISI, CaML, and Sentient Futures a permanent judge-free benchmark.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "evals",
+   "n": 62,
+   "median": 74132,
+   "p25": 10000,
+   "p75": 612000,
+   "p90": 1000000,
+   "ask": 5000,
+   "percentile": 23,
+   "note": "Minimum ask $5k sits at the 23th percentile of 62 public evals grants (median $74k, 90th percentile $1.0m)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 1,
+   "numbers": 9,
+   "budget_lines": 6,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 11,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

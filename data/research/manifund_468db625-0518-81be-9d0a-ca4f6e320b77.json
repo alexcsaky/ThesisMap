@@ -1,0 +1,224 @@
+{
+ "claims": {
+  "claims": [
+   {
+    "span": "Previously, I have worked at Workshop Labs (https://www.workshoplabs.ai/) on model personalisation and on Alignment Pretraining (https://arxiv.org/abs/2601.10160) in collaboration with Geodesic Research and UK AISI.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [
+      "2601.10160"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://www.workshoplabs.ai/"
+     ],
+     "orgs": [
+      "UK AISI",
+      "AISI"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "supported",
+    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2601.10160",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2601.10160: \"Alignment Pretraining: AI Discourse Causes Self-Fulfilling (Mis)alignment\" (2026-01-15); authors Cameron Tice, Puria Radmard, Samuel Ratnam, Andy Kim, David Africa, Kyle O'Brien",
+      "author_match": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://www.workshoplabs.ai/",
+      "ok": true,
+      "detail": "Page resolves: \"Workshop Labs\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Anders Sandberg (Institute for Future Studies, formerly FHI)",
+    "type": "employment",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 1,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "samueljratnam",
+  "profile_url": "https://manifund.org/samueljratnam",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "An interdisciplinary research group based in Oxford for character training, model pyschology and multi-agent interaction dynamics",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s3",
+      "label": "Their goals are not reliably aligned",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "The primary aim of Mindscapes is to develop a science of LLM psychology, character training and multi-agent interaction dynamics from the ground up.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s3",
+      "label": "Their goals are not reliably aligned",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "It also aims to open source a diverse suit of characters and environments to serve as a rich source of observational data for others to build on, and move towards non-prescriptive incentive-compatible character evals.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "What kind of dyads / symbiotic systems can we create with individuals and ais in the loop for the flourishing of all, while not sacrificing human values?",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s2",
+      "label": "Competition drives ever-greater delegation",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "Will also be looking into creating model organisms of [friendly gradient hacking](https://www.lesswrong.com/posts/ioZxrP7BhS5ArK59w).",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.4
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "An interdisciplinary research group based in Oxford for character training, model pyschology and multi-agent interaction dynamics",
+    "runs": 1
+   },
+   "power-seeking:s1": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "It also aims to open source a diverse suit of characters and environments to serve as a rich source of observational data for others to build on, and move towards non-prescriptive incentive-compatible character evals.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s2": {
+    "mean": 0.4,
+    "spread": null,
+    "span": "Will also be looking into creating model organisms of [friendly gradient hacking](https://www.lesswrong.com/posts/ioZxrP7BhS5ArK59w).",
+    "runs": 1
+   },
+   "gradual-disempowerment:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "What kind of dyads / symbiotic systems can we create with individuals and ais in the loop for the flourishing of all, while not sacrificing human values?",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "alignment-training",
+   "n": 15,
+   "median": 20000,
+   "p25": 10000,
+   "p75": 325600,
+   "p90": 471000,
+   "ask": 30000,
+   "percentile": 53,
+   "note": "Minimum ask $30k sits at the 53th percentile of 15 public alignment-training grants (median $20k, 90th percentile $471k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.3,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "id": "manifund:468db625-0518-81be-9d0a-ca4f6e320b77",
+ "title": "Mindscapes: World Building for AI Safety",
+ "source_url": "https://manifund.org/projects/mindscapes-world-building-for-ai-safety",
+ "ran_at": "2026-11-29T03:19:02.206Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4263,
+ "seconds": 1,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
+}

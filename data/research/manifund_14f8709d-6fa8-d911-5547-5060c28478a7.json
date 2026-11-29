@@ -1,0 +1,177 @@
+{
+ "id": "manifund:14f8709d-6fa8-d911-5547-5060c28478a7",
+ "title": "Open Infrastructure for Human Agency in the Age of AI",
+ "source_url": "https://manifund.org/projects/open-infrastructure-for-human-agency-in-the-age-of-ai",
+ "ran_at": "2026-11-29T02:53:54.321Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5617,
+ "claims": {
+  "claims": [
+   {
+    "span": "GitHub: https://github.com/HiAudrey",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "Eudaimon",
+  "profile_url": "https://manifund.org/Eudaimon",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Even if broad deployment or measurable human benefits cannot be achieved, the project will contribute evaluation datasets, benchmarks, experimental findings, and reusable technical tools to the AI safety research community.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.76
+     }
+    ]
+   },
+   {
+    "span": "We will build on our existing behavioral datasets, evaluation pipelines, and deployed AI system, prioritizing privacy, computational efficiency, transparency, and user control.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "* Developed 50 gold-standard evaluation sessions across 10 behavioral archetypes, with sycophancy audits, grounding evaluations, and automated safety regression tests.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "* Scientific difficulty in measuring and validating human agency and cognitive outcomes.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s6",
+      "label": "Humans permanently lose control of the future",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "501(c)(3) nonprofit, is building an empirically grounded, model-agnostic safety layer that detects and mitigates AI-related risks to human agency, including manipulation, sycophancy, cognitive dependency, and erosion of independent judgment.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s1",
+      "label": "Capable, strategically aware agents are built",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "power-seeking:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "501(c)(3) nonprofit, is building an empirically grounded, model-agnostic safety layer that detects and mitigates AI-related risks to human agency, including manipulation, sycophancy, cognitive dependency, and erosion of independent judgment.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s5": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "We will build on our existing behavioral datasets, evaluation pipelines, and deployed AI system, prioritizing privacy, computational efficiency, transparency, and user control.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s1": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "* Developed 50 gold-standard evaluation sessions across 10 behavioral archetypes, with sycophancy audits, grounding evaluations, and automated safety regression tests.",
+    "runs": 1
+   },
+   "gradual-disempowerment:s6": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "* Scientific difficulty in measuring and validating human agency and cognitive outcomes.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.76,
+    "spread": null,
+    "span": "Even if broad deployment or measurable human benefits cannot be achieved, the project will contribute evaluation datasets, benchmarks, experimental findings, and reusable technical tools to the AI safety research community.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "n/a",
+   "intervention": "societal-resilience",
+   "note": "Fewer than 8 comparable public grants for societal-resilience."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 3,
+   "milestones": 0,
+   "numbers": 6,
+   "budget_lines": 1,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

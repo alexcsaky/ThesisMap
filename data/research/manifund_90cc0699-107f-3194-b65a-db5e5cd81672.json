@@ -1,0 +1,154 @@
+{
+ "id": "manifund:90cc0699-107f-3194-b65a-db5e5cd81672",
+ "title": "Winter Fellowship on AI Sovereignty, Power and Verification, Hostačov, Czechia",
+ "source_url": "https://manifund.org/projects/winter-fellowship-on-ai-power-and-verification-hostaov-czechia",
+ "ran_at": "2026-11-29T03:11:18.866Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6906,
+ "claims": {
+  "claims": [
+   {
+    "span": "Effective Thesis won the 2024 PACEY Award from the Basel Peace Office while I directed it.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 1
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "poor record",
+  "rate": 0,
+  "matched_by": "listing profile",
+  "username": "jc",
+  "profile_url": "https://manifund.org/jc",
+  "funded": 2,
+  "delivered": 0,
+  "no_report": 2,
+  "summary": "0 of 2 decided past Manifund projects have a final report or completed updates; 2 funded more than 9 months ago with no report.",
+  "past": [
+   {
+    "title": "Database of the Most Impactful Research Questions by Discipline and Cause Area",
+    "url": "https://manifund.org/projects/establishing-a-d",
+    "stage": "active",
+    "created": "2024-02-26",
+    "label": "no report",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   },
+   {
+    "title": "China's AI Ascent: Implications of Global Technological Leadership",
+    "url": "https://manifund.org/projects/chinas-ai-ascent-implications-of-global-technological-leadership",
+    "stage": "complete",
+    "created": "2024-01-15",
+    "label": "no report",
+    "updates": 0,
+    "final_report": null,
+    "comparison": null
+   }
+  ],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "What I want out of this is papers, policy memos and tools that people working on AI sovereignty, power concentration and verification actually use.",
+    "maps_to": [
+     {
+      "template": "gradual-disempowerment",
+      "step": "s5",
+      "label": "Drift compounds across systems",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "In the last 12 months, a foundation that prefers not to be named funded two of my other projects: the Compute Governance Career Accelerator and ForecastGuard, which builds AI forecasting tools for policymakers.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s2",
+      "label": "Strong incentives to deploy autonomous agents",
+      "confidence": 0.46
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "gradual-disempowerment:s5": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "What I want out of this is papers, policy memos and tools that people working on AI sovereignty, power concentration and verification actually use.",
+    "runs": 1
+   },
+   "power-seeking:s2": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "In the last 12 months, a foundation that prefers not to be named funded two of my other projects: the Compute Governance Career Accelerator and ForecastGuard, which builds AI forecasting tools for policymakers.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "field-building",
+   "n": 175,
+   "median": 23245,
+   "p25": 2500,
+   "p75": 244728,
+   "p90": 915566,
+   "ask": 17920,
+   "percentile": 46,
+   "note": "Minimum ask $18k sits at the 46th percentile of 175 public field-building grants (median $23k, 90th percentile $916k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 3,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

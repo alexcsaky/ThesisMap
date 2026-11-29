@@ -1,0 +1,200 @@
+{
+ "id": "manifund:d7296718-975b-54be-c8a9-6810fad6374d",
+ "title": "An auditable structural layer for AI forecasting",
+ "source_url": "https://manifund.org/projects/an-auditable-structural-layer-for-ai-forecasting",
+ "ran_at": "2026-11-29T03:05:00.730Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 4094,
+ "claims": {
+  "claims": [
+   {
+    "span": "I build and publish open-source tools: Python applications, Firefox add-ons published on addons.mozilla.org (http://addons.mozilla.org) to https://addons.mozilla.org/fr/firefox/user/19646616 PHP/MySQL web platforms, and a set of Claude skills for structured analysis and forecasting.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "http://addons.mozilla.org",
+      "https://addons.mozilla.org/fr/firefox/user/19646616"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:build+AND+ti:publish+AND+ti:open+AND+ti:source+AND+ti:tools+AND+ti:python+AND+ti:applications+AND+ti:firefox&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "http://addons.mozilla.org",
+      "ok": true,
+      "detail": "Page resolves: \"Client Challenge\"",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://addons.mozilla.org/fr/firefox/user/19646616",
+      "ok": true,
+      "detail": "Page resolves: \"Client Challenge\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "github.com/Othman-Benbrahim/alphabet-situationnel (engine, 175 self-tests)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "Othman-Benbrahim/alphabet-situationnel"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/Othman-Benbrahim/alphabet-situationnel",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "github.com/Othman-Benbrahim/metac-bot-template (Metaculus bot, 130 tests)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "Othman-Benbrahim/metac-bot-template"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/Othman-Benbrahim/metac-bot-template",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "github.com/Othman-Benbrahim/alphabet-chaine (text-free bench)",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "Othman-Benbrahim/alphabet-chaine"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/Othman-Benbrahim/alphabet-chaine",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 1,
+   "could not check": 3
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "othmanbenbrahim",
+  "profile_url": "https://manifund.org/othmanbenbrahim",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [],
+  "step_support": {},
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "strategy-forecasting",
+   "n": 13,
+   "median": 100000,
+   "p25": 40000,
+   "p75": 231608,
+   "p90": 345000,
+   "ask": 2000,
+   "percentile": 0,
+   "note": "Minimum ask $2k sits at the 0th percentile of 13 public strategy-forecasting grants (median $100k, 90th percentile $345k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 6,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

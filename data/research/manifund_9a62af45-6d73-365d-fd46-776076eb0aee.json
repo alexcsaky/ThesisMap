@@ -1,0 +1,177 @@
+{
+ "id": "manifund:9a62af45-6d73-365d-fd46-776076eb0aee",
+ "title": "Verifiable Reasoning on the Edge: An RLVR Harness for Verified Code Generation",
+ "source_url": "https://manifund.org/projects/verifiable-reasoning-on-the-edge-an-rlvr-harness-for-verified-code-generation",
+ "ran_at": "2026-11-29T02:58:28.041Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 5121,
+ "claims": {
+  "claims": [],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 0,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "sjpeeler9871",
+  "profile_url": "https://manifund.org/sjpeeler9871",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The goal isn't to build another chatbot; it's to create a deterministic training pipeline where the reward signal is a passing compiler or theorem prover, not human preference.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.6
+     }
+    ]
+   },
+   {
+    "span": "We want to prove that a 7B parameter model can reliably write provably correct Lean4 and Dafny code if trained with strict, rule-based feedback instead of subjective RLHF.",
+    "maps_to": [
+     {
+      "template": "power-seeking",
+      "step": "s3",
+      "label": "Their goals are not reliably aligned",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "**Pass 1 on held-out formal verification benchmarks** increases by at least 15% over the base model after RLVR training.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s4",
+      "label": "Behavioural testing fails to detect it",
+      "confidence": 0.46
+     }
+    ]
+   },
+   {
+    "span": "We’re building an open-source RLVR (Reinforcement Learning with Verifiable Rewards) harness specifically for training small language models to generate formally verified code.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s3",
+      "label": "Learned goals diverge from intended goals",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "**Zero reward hacking incidents** in our adversarial test suite (we’ve built specific tests for format spam, hardcoded answers, and sandbox escape attempts).",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s2",
+      "label": "Models learn to exploit the signal",
+      "confidence": 0.45
+     }
+    ]
+   },
+   {
+    "span": "We’ll also track proxy metrics during training: KL divergence stability, group reward entropy, and parse success rate.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "We’re building an open-source RLVR (Reinforcement Learning with Verifiable Rewards) harness specifically for training small language models to generate formally verified code.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s1": {
+    "mean": 0.6,
+    "spread": null,
+    "span": "The goal isn't to build another chatbot; it's to create a deterministic training pipeline where the reward signal is a passing compiler or theorem prover, not human preference.",
+    "runs": 1
+   },
+   "power-seeking:s3": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "We want to prove that a 7B parameter model can reliably write provably correct Lean4 and Dafny code if trained with strict, rule-based feedback instead of subjective RLHF.",
+    "runs": 1
+   },
+   "scheming:s4": {
+    "mean": 0.46,
+    "spread": null,
+    "span": "**Pass 1 on held-out formal verification benchmarks** increases by at least 15% over the base model after RLVR training.",
+    "runs": 1
+   },
+   "goal-misgeneralisation:s2": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "**Zero reward hacking incidents** in our adversarial test suite (we’ve built specific tests for format spam, hardcoded answers, and sandbox escape attempts).",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "scalable-oversight",
+   "n": 14,
+   "median": 62150,
+   "p25": 30000,
+   "p75": 72000,
+   "p90": 100000,
+   "ask": 38500,
+   "percentile": 36,
+   "note": "Minimum ask $39k sits at the 36th percentile of 14 public scalable-oversight grants (median $62k, 90th percentile $100k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 2.5,
+   "milestones": 0,
+   "numbers": 11,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 2,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

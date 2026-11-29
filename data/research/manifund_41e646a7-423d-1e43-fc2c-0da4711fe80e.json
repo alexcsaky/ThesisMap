@@ -1,0 +1,372 @@
+{
+ "id": "manifund:41e646a7-423d-1e43-fc2c-0da4711fe80e",
+ "title": "tla-kit: AI-assisted formal verification you can check, from decision to proof",
+ "source_url": "https://manifund.org/projects/tla-kit-ai-assisted-formal-verification-you-can-check-from-decision-to-proof",
+ "ran_at": "2026-11-29T02:53:20.649Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 17353,
+ "claims": {
+  "claims": [
+   {
+    "span": "I have used TLA+ since 2025, on personal projects and more recently on two public open-source projects, TOPAK (https://github.com/scottcochran/TOPAK) and gov-tla (https://github.com/scottcochran/gov-tla).",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "scottcochran/TOPAK",
+      "scottcochran/gov-tla"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/scottcochran/TOPAK",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     },
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/scottcochran/gov-tla",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Repository: https://github.com/scottcochran/tla-kit.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "scottcochran/tla-kit"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/scottcochran/tla-kit",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "In one of my sessions, an AI assistant working on TLA+ proofs wrote: \"The prover binary won't run in this container, so I'll only parse the fixtures here.\" Both halves of the problem are in that sentence.",
+    "type": "award",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [
+      "The prover binary won't run in this container, so I'll only parse the fixtures here."
+     ],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No public API covers this kind of claim; needs web research.",
+    "method": "rules",
+    "evidence": []
+   },
+   {
+    "span": "Two soundness bugs in the TLA+ prover, found, documented, and reported upstream (tlaplus/tlapm #309 (https://github.com/tlaplus/tlapm/issues/309), fixed upstream; #310 (https://github.com/tlaplus/tlapm/issues/310), addressed by the merged #339 (https://github.com/tlaplus/tlapm/pull/339) and still open), with a scan …",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "tlaplus/tlapm"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/tlaplus/tlapm",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "The method ships as proof-posters (https://github.com/scottcochran/riemann-diagrams/blob/main/plugins/proof-posters/README.md), a Claude Code plugin.",
+    "type": "code",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "scottcochran/riemann-diagrams"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "could not check",
+    "reason": "No checkable reference in the claim.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/scottcochran/riemann-diagrams",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "Its diagrams (https://scottcochran.github.io/TOPAK/) are published.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://scottcochran.github.io/TOPAK/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://api.openalex.org/works?filter=title.search%3Adiagrams&per-page=3&select=id,doi,display_name,publication_year,authorships,cited_by_count,primary_location",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://scottcochran.github.io/TOPAK/",
+      "ok": true,
+      "detail": "Page resolves: \"TOPAK diagrams, diagrams-v0.3.3\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Its diagrams (https://scottcochran.github.io/gov-tla/) are published.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://scottcochran.github.io/gov-tla/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://api.openalex.org/works?filter=title.search%3Adiagrams&per-page=3&select=id,doi,display_name,publication_year,authorships,cited_by_count,primary_location",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://scottcochran.github.io/gov-tla/",
+      "ok": true,
+      "detail": "Page resolves: \"gov-tla diagrams, v0.1.4\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "And it adds published evaluation suites showing how well agents actually follow the method.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:adds+AND+ti:published+AND+ti:evaluation+AND+ti:suites+AND+ti:showing+AND+ti:well+AND+ti:agents+AND+ti:actually&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Done when the results and fixtures are published, so anyone can rerun them.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:done+AND+ti:when+AND+ti:results+AND+ti:fixtures+AND+ti:published+AND+ti:anyone+AND+ti:rerun+AND+ti:them&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "The evaluation results are published with their fixtures, and report how agent behavior differs with and without each skill, whichever way that comes out.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:evaluation+AND+ti:results+AND+ti:published+AND+ti:with+AND+ti:their+AND+ti:fixtures+AND+ti:report+AND+ti:agent&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 5,
+   "could not check": 5
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "scottcochran",
+  "profile_url": "https://manifund.org/scottcochran",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "The person who signs off often can't tell what was actually checked, by which tool, or whether the agent quietly changed the check.",
+    "maps_to": [
+     {
+      "template": "goal-misgeneralisation",
+      "step": "s1",
+      "label": "Training signal is an imperfect proxy",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "goal-misgeneralisation:s1": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The person who signs off often can't tell what was actually checked, by which tool, or whether the agent quietly changed the check.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "agent-foundations",
+   "n": 30,
+   "median": 10530,
+   "p25": 500,
+   "p75": 30000,
+   "p90": 75000,
+   "ask": 20500,
+   "percentile": 57,
+   "note": "Minimum ask $21k sits at the 57th percentile of 30 public agent-foundations grants (median $11k, 90th percentile $75k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 5,
+   "milestones": 14,
+   "numbers": 13,
+   "budget_lines": 2,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 16,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}

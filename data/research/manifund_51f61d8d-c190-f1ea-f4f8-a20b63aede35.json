@@ -1,0 +1,400 @@
+{
+ "id": "manifund:51f61d8d-c190-f1ea-f4f8-a20b63aede35",
+ "title": "Travel to Present HAI-TRUST Healthcare AI Work at NeurIPS 2026",
+ "source_url": "https://manifund.org/projects/travel-to-present-hai-trust-healthcare-ai-work-at-neurips-2026",
+ "ran_at": "2026-11-29T03:12:59.093Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 6769,
+ "claims": {
+  "claims": [
+   {
+    "span": "OpenReview paper: https://openreview.net/forum?id=48s9v6mYez",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://openreview.net/forum?id=48s9v6mYez"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:openreview+AND+ti:paper+AND+ti:https+AND+ti:openreview+AND+ti:forum+AND+ti:48s9v6myez&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://openreview.net/forum?id=48s9v6mYez",
+      "ok": true,
+      "detail": "Page resolves: \"Verifying your browser | OpenReview\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "NeurIPS accepted paper: https://openreview.net/forum?id=48s9v6mYez",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://openreview.net/forum?id=48s9v6mYez"
+     ],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:neurips+AND+ti:accepted+AND+ti:paper+AND+ti:https+AND+ti:openreview+AND+ti:forum+AND+ti:48s9v6myez&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://openreview.net/forum?id=48s9v6mYez",
+      "ok": true,
+      "detail": "Page resolves: \"Verifying your browser | OpenReview\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Travel to Present HAI-TRUST Healthcare AI Work at NeurIPS 2026",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:travel+AND+ti:present+AND+ti:trust+AND+ti:healthcare+AND+ti:work+AND+ti:neurips+AND+ti:2026&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Support to present accepted PRISM AI Safety Research Fellowship work on trust calibration in healthcare AI at NeurIPS 2026 in Atlanta.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:support+AND+ti:present+AND+ti:accepted+AND+ti:prism+AND+ti:safety+AND+ti:research+AND+ti:fellowship+AND+ti:work&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "This work has produced an accepted NeurIPS 2026 workshop paper, a public HAI-TRUST dataset on Zenodo, a second paper accepted for oral presentation at ICAMAC 2026, and an empirical study with survey design completed and data collection in progress.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:this+AND+ti:work+AND+ti:produced+AND+ti:accepted+AND+ti:neurips+AND+ti:2026+AND+ti:workshop+AND+ti:paper&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I am an equal-contributing author on the accepted NeurIPS workshop paper and am seeking support to travel to Atlanta to present the work in person.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:equal+AND+ti:contributing+AND+ti:author+AND+ti:accepted+AND+ti:neurips+AND+ti:workshop+AND+ti:paper+AND+ti:seeking&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "The immediate goal is to present our accepted NeurIPS 2026 workshop paper on trust calibration in healthcare AI and use feedback from the NeurIPS community to refine and strengthen the accepted paper, the empirical paper in progress, and the HAI-TRUST manuscript.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:immediate+AND+ti:goal+AND+ti:present+AND+ti:accepted+AND+ti:neurips+AND+ti:2026+AND+ti:workshop+AND+ti:paper&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "In healthcare AI, the safety problem is not simply whether people trust AI more or less, but whether their reliance is calibrated to the quality, limits, and uncertainty of the AI output.Our work studies this through a thematic review, conceptual framework, HAI-TRUST scenario-bank dataset, empirical study, and a met…",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:healthcare+AND+ti:safety+AND+ti:problem+AND+ti:simply+AND+ti:whether+AND+ti:people+AND+ti:trust+AND+ti:more&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I will achieve this by attending the NeurIPS 2026 Workshop on Human-AI Coevolution in Atlanta, presenting the work in person, discussing it with researchers in AI safety, human-AI interaction, healthcare AI, and evaluation, and bringing that feedback back into our ongoing empirical work.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:will+AND+ti:achieve+AND+ti:this+AND+ti:attending+AND+ti:neurips+AND+ti:2026+AND+ti:workshop+AND+ti:human&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "This funding would support my travel to Atlanta for NeurIPS 2026 to present our accepted workshop paper in person.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:this+AND+ti:funding+AND+ti:would+AND+ti:support+AND+ti:travel+AND+ti:atlanta+AND+ti:neurips+AND+ti:2026&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 10,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "listing profile",
+  "username": "KNPriya",
+  "profile_url": "https://manifund.org/KNPriya",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "Personally, attending NeurIPS would also be meaningful for my long-term PhD and research career goals combining AI safety, healthcare AI, human-AI evaluation, and AI governance.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.61
+     }
+    ]
+   },
+   {
+    "span": "The overall research goal is to improve how AI systems are evaluated in high-stakes human decision settings.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s6",
+      "label": "Model defects when opportunity arises",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "scheming:s6": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "The overall research goal is to improve how AI systems are evaluated in high-stakes human decision settings.",
+    "runs": 1
+   },
+   "automated-ai-rnd:s5": {
+    "mean": 0.61,
+    "spread": null,
+    "span": "Personally, attending NeurIPS would also be meaningful for my long-term PhD and research career goals combining AI safety, healthcare AI, human-AI evaluation, and AI governance.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "field-building",
+   "n": 175,
+   "median": 23245,
+   "p25": 2500,
+   "p75": 244728,
+   "p90": 915566,
+   "ask": 1000,
+   "percentile": 24,
+   "note": "Minimum ask $1k sits at the 24th percentile of 175 public field-building grants (median $23k, 90th percentile $916k)."
+  },
+  "prior_art": {
+   "similar_listings": [],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.5,
+   "milestones": 0,
+   "numbers": 2,
+   "budget_lines": 0,
+   "success_criteria": false
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 34,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}
