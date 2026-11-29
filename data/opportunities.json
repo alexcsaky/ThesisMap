@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T01:37:09.178Z",
+ "generated_at": "2026-11-29T01:44:46.357Z",
  "sources": {
   "manifund": {
    "count": 226,
@@ -26,8 +26,9 @@
    "title": "AINA: EISA Reference Monitor & Cryptographic Refusal Verifier",
    "what": "Open-source MIT-licensed pre-execution reference monitor (EISA) and cryptographic Proof-Carrying Non-Execution Attestation (PCNA) verifier preventing unauthorized autonomous AI tool calls.",
    "who": {
-    "name": "AINA: EISA Reference Monitor & Cryptographic Refusal Verifier",
-    "listed_by": null,
+    "name": "Blayne Manuia Aina",
+    "lead_name": "Blayne Manuia Aina",
+    "listed_by": "Blayne Manuia Aina",
     "org": null,
     "website": "https://blayneaina.com/refusal-proof/",
     "profile_url": null,
@@ -105,8 +106,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Research Funding for AI Safety for Italy mentorship program",
-    "listed_by": null,
+    "name": "Francesco Ortu",
+    "lead_name": "Francesco Ortu",
+    "listed_by": "Francesco Ortu",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -178,8 +180,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Auditing reward hacking in public coding training dat",
-    "listed_by": null,
+    "name": "Advaith Gunna",
+    "lead_name": "Advaith Gunna",
+    "listed_by": "Advaith Gunna",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -252,8 +255,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "PhD application fees for an AI safety researcher (NeurIPS 2026 oral)",
-    "listed_by": null,
+    "name": "mohamed eldagla",
+    "lead_name": "mohamed eldagla",
+    "listed_by": "mohamed eldagla",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -325,8 +329,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Open-source tool for tracking what AI agents actually do on your machine",
-    "listed_by": null,
+    "name": "Aleksi Svanidze",
+    "lead_name": "Aleksi Svanidze",
+    "listed_by": "Aleksi Svanidze",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -401,8 +406,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Travel grant to present paper accepted at NeurIPS AI4DD workshop(first timer)",
-    "listed_by": null,
+    "name": "Raj panchali",
+    "lead_name": "Raj panchali",
+    "listed_by": "Raj panchali",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -475,8 +481,9 @@
    "title": "Mystic",
    "what": "The definitive solution to Student AI Usage in universities.",
    "who": {
-    "name": "Mystic",
-    "listed_by": null,
+    "name": "Rose Tudor",
+    "lead_name": "Rose Tudor",
+    "listed_by": "Rose Tudor",
     "org": null,
     "website": "https://web.rose-tudor.workers.dev/",
     "profile_url": null,
@@ -579,6 +586,7 @@
    "what": "Scale Novadaur's US-based online movement of people who urge their elected representatives and other decision-makers to pause frontier AI development.",
    "who": {
     "name": "Novadaur",
+    "lead_name": "Cyriac Joseph",
     "listed_by": "Novadaur",
     "org": {
      "name": "Novadaur",
@@ -681,8 +689,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Beyond Behavioral Alignment: Knowledge/Compute Separation for AI",
-    "listed_by": null,
+    "name": "John Fugate",
+    "lead_name": "John Fugate",
+    "listed_by": "John Fugate",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -756,6 +765,7 @@
    "what": "Open empirical registry of 250+ autonomous AI agent corrigibility/override failures and frontier compute KYC audits.",
    "who": {
     "name": "CEDX (Centre for Economic Development and Execution Corporation)",
+    "lead_name": "Shreya Aher",
     "listed_by": "CEDX (Centre for Economic Development and Execution Corporation)",
     "org": {
      "name": "CEDX (Centre for Economic Development and Execution Corporation)",
@@ -845,8 +855,9 @@
    "title": "AgentDojo Trace Audit — Open-Source AI Safety and Evidence Integrity",
    "what": "Open-source infrastructure for verifiable AI agent safety evaluations and reproducible research evidence.",
    "who": {
-    "name": "AgentDojo Trace Audit — Open-Source AI Safety and Evidence Integrity",
-    "listed_by": null,
+    "name": "Abdullah Obaid Alharbi",
+    "lead_name": "Abdullah Obaid Alharbi",
+    "listed_by": "Abdullah Obaid Alharbi",
     "org": null,
     "website": "https://github.com/albdrani37-hash/agentdojo-trace-audit",
     "profile_url": null,
@@ -921,8 +932,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Checking the checkers: catching false-green AI code fixes",
-    "listed_by": null,
+    "name": "Rama Chandra",
+    "lead_name": "Rama Chandra",
+    "listed_by": "Rama Chandra",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -995,8 +1007,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "NeurIPS 2026 Travel - JudgeJack",
-    "listed_by": null,
+    "name": "Benjamin Toney",
+    "lead_name": "Benjamin Toney",
+    "listed_by": "Benjamin Toney",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -1069,8 +1082,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "AIPS: A Safety Guard for AI Agents and Cloud Infrastructure",
-    "listed_by": null,
+    "name": "Harshith Kala",
+    "lead_name": "Harshith Kala",
+    "listed_by": "Harshith Kala",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -1143,8 +1157,9 @@
    "title": "AI safety career transition grant .",
    "what": "I will using this funding to buy courses and attend conference of Ai safety and utilised for model API and some basic food and rent .",
    "who": {
-    "name": "AI safety career transition grant .",
-    "listed_by": null,
+    "name": "Chanderprakash Sharma",
+    "lead_name": "Chanderprakash Sharma",
+    "listed_by": "Chanderprakash Sharma",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -1220,8 +1235,9 @@
    "title": "Researching Duplicate Crowding In Ai",
    "what": "Investigating how repeated information can cause important evidence to be lost in AI systems, and developing safer ways to prevent this.",
    "who": {
-    "name": "Researching Duplicate Crowding In Ai",
-    "listed_by": null,
+    "name": "Ishaan Sharma",
+    "lead_name": "Ishaan Sharma",
+    "listed_by": "Ishaan Sharma",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -1311,8 +1327,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "1st time at NeurIPS 2026 travel funding proposal",
-    "listed_by": null,
+    "name": "Mariame Diabate",
+    "lead_name": "Mariame Diabate",
+    "listed_by": "Mariame Diabate",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -1458,8 +1475,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Tail End Films: 3 AI Risk Films for Streaming by 2027",
-    "listed_by": null,
+    "name": "Connor Axiotes",
+    "lead_name": "Connor Axiotes",
+    "listed_by": "Connor Axiotes",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -1603,8 +1621,9 @@
    "title": "Sijal: do AI judges agree for the right reasons?",
    "what": "A reasoning engine that stress-tests institutional decisions, and a study of whether its AI judges agree for the right reasons.",
    "who": {
-    "name": "Sijal: do AI judges agree for the right reasons?",
-    "listed_by": null,
+    "name": "Abdalrahman Alyazouri",
+    "lead_name": "Abdalrahman Alyazouri",
+    "listed_by": "Abdalrahman Alyazouri",
     "org": null,
     "website": "https://fasil.quotefather.com/",
     "profile_url": null,
@@ -1693,8 +1712,9 @@
    "title": "Designing the Enforcement, Not Just Measuring It",
    "what": "Which compute-permit prices and audit rules still work once AI developers can read them?",
    "who": {
-    "name": "Designing the Enforcement, Not Just Measuring It",
-    "listed_by": null,
+    "name": "Arjhun Swaminathan",
+    "lead_name": "Arjhun Swaminathan",
+    "listed_by": "Arjhun Swaminathan",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -1771,8 +1791,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "AI Safety Career Fair & Founder Summit",
-    "listed_by": null,
+    "name": "Carolina Oliveira",
+    "lead_name": "Carolina Oliveira",
+    "listed_by": "Carolina Oliveira",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -1845,8 +1866,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Forward Pass Institute - start-up costs",
-    "listed_by": null,
+    "name": "Lydia Nottingham",
+    "lead_name": "Lydia Nottingham",
+    "listed_by": "Lydia Nottingham",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -1970,8 +1992,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Safety of a self-improving, evolving AI",
-    "listed_by": null,
+    "name": "Rana Aitsam",
+    "lead_name": "Rana Aitsam",
+    "listed_by": "Rana Aitsam",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -2044,8 +2067,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "AGF: Runtime Policy Enforcement and Cryptographic Audit Trails for AI Agents",
-    "listed_by": null,
+    "name": "Daniel Padbury",
+    "lead_name": "Daniel Padbury",
+    "listed_by": "Daniel Padbury",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -2117,8 +2141,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "The AI Girls Club: Bringing AI risk to women outside tech",
-    "listed_by": null,
+    "name": "Grace Reuben",
+    "lead_name": "Grace Reuben",
+    "listed_by": "Grace Reuben",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -2363,8 +2388,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "How Far Do Instilled Values Generalise? Scaling Laws for SDF",
-    "listed_by": null,
+    "name": "Liu Hao",
+    "lead_name": "Liu Hao",
+    "listed_by": "Liu Hao",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -2465,8 +2491,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Simulating the Impact of Transformative AI on Farmed Animals",
-    "listed_by": null,
+    "name": "Modeling Cooperation",
+    "lead_name": "Modeling Cooperation",
+    "listed_by": "Modeling Cooperation",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -2538,8 +2565,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Many Members, One Body",
-    "listed_by": null,
+    "name": "Margaret von Ebers",
+    "lead_name": "Margaret von Ebers",
+    "listed_by": "Margaret von Ebers",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -2706,8 +2734,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Deterministic 50ms Silicon Circuit Breaker for Autonomous AI Agents",
-    "listed_by": null,
+    "name": "jament",
+    "lead_name": "jament",
+    "listed_by": "jament",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -2780,8 +2809,9 @@
    "title": "Three Laws research collaboration",
    "what": "null",
    "who": {
-    "name": "Three Laws research collaboration",
-    "listed_by": null,
+    "name": "Roland Pihlakas",
+    "lead_name": "Roland Pihlakas",
+    "listed_by": "Roland Pihlakas",
     "org": null,
     "website": "https://threelaws.net/",
     "profile_url": null,
@@ -2907,8 +2937,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Checking jailbreak judges on cases people disagree about",
-    "listed_by": null,
+    "name": "Jude Wallis",
+    "lead_name": "Jude Wallis",
+    "listed_by": "Jude Wallis",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -2981,8 +3012,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "AgenTrust: proof over promises for AI agents",
-    "listed_by": null,
+    "name": "Rajnish Tiwari",
+    "lead_name": "Rajnish Tiwari",
+    "listed_by": "Rajnish Tiwari",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -3054,8 +3086,9 @@
    "title": "💻 Gyro Governance & AIR Office - AI Safety lab in an App for Everyone",
    "what": "12-month salary to set up an AI safety lab delivering open-source knowledge management tools for risk mitigation.",
    "who": {
-    "name": "💻 Gyro Governance & AIR Office - AI Safety lab in an App for Everyone",
-    "listed_by": null,
+    "name": "Basil Korompilias",
+    "lead_name": "Basil Korompilias",
+    "listed_by": "Basil Korompilias",
     "org": null,
     "website": "https://github.com/gyrogovernance/air-office",
     "profile_url": null,
@@ -3130,8 +3163,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "AI saftey and public evolving agentic safty evals dataset",
-    "listed_by": null,
+    "name": "Corey Hesford",
+    "lead_name": "Corey Hesford",
+    "listed_by": "Corey Hesford",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -3204,8 +3238,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Scaling Associative Reward Models (ARM)",
-    "listed_by": null,
+    "name": "Pradeep",
+    "lead_name": "Pradeep",
+    "listed_by": "Pradeep",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -3278,8 +3313,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "The Latent Space: Monitoring and Course Correction for Multi-Agent Systems",
-    "listed_by": null,
+    "name": "Travis Raveling",
+    "lead_name": "Travis Raveling",
+    "listed_by": "Travis Raveling",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -3352,8 +3388,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Model genealogy hackathon",
-    "listed_by": null,
+    "name": "Henry Castillo",
+    "lead_name": "Henry Castillo",
+    "listed_by": "Henry Castillo",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -3456,8 +3493,9 @@
    "title": "Approval Laundering in AI Agents",
    "what": "Investigating when AI agents execute actions that differ from what humans approved.",
    "who": {
-    "name": "Approval Laundering in AI Agents",
-    "listed_by": null,
+    "name": "Shivam Gupta",
+    "lead_name": "Shivam Gupta",
+    "listed_by": "Shivam Gupta",
     "org": null,
     "website": "https://shivamgupta.web.app/",
     "profile_url": null,
@@ -3526,8 +3564,9 @@
    "title": "BMO — Agent Authority and Verified Software Change",
    "what": "Testing whether bounded AI agents can safely coordinate complex software changes while preserving intended outcomes and independent evidence.",
    "who": {
-    "name": "BMO — Agent Authority and Verified Software Change",
-    "listed_by": null,
+    "name": "Jonathan Maye-Hobbs",
+    "lead_name": "Jonathan Maye-Hobbs",
+    "listed_by": "Jonathan Maye-Hobbs",
     "org": null,
     "website": "https://www.ohbmo.com/",
     "profile_url": null,
@@ -3596,8 +3635,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Covert informants as an AI control protocol: from pilot to main study",
-    "listed_by": null,
+    "name": "Somay Kousis",
+    "lead_name": "Somay Kousis",
+    "listed_by": "Somay Kousis",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -3670,8 +3710,9 @@
    "title": "When Agents Abstain, Gates Go Untested: LangGraph Authorization Audit",
    "what": "A reproducible assessment of whether the AI agent authorisation controls in fact prevent unauthorised actions rather than just having the models choose to do nothing.",
    "who": {
-    "name": "When Agents Abstain, Gates Go Untested: LangGraph Authorization Audit",
-    "listed_by": null,
+    "name": "KyJahn Smith",
+    "lead_name": "KyJahn Smith",
+    "listed_by": "KyJahn Smith",
     "org": null,
     "website": "http://lamportlogic.com/",
     "profile_url": null,
@@ -3742,8 +3783,9 @@
    "title": "Agency-Preserving AI for Adolescents",
    "what": "null",
    "who": {
-    "name": "Agency-Preserving AI for Adolescents",
-    "listed_by": null,
+    "name": "Salih ibn Musa",
+    "lead_name": "Salih ibn Musa",
+    "listed_by": "Salih ibn Musa",
     "org": null,
     "website": "https://salahibnmusa.com/",
     "profile_url": null,
@@ -3812,8 +3854,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Financial support for NTU AI Safety organizers",
-    "listed_by": null,
+    "name": "NTU AI Safety",
+    "lead_name": "NTU AI Safety",
+    "listed_by": "NTU AI Safety",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -3886,8 +3929,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Project Context: Reliable and Secure AI Memory",
-    "listed_by": null,
+    "name": "XXX",
+    "lead_name": "XXX",
+    "listed_by": "XXX",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -3959,8 +4003,9 @@
    "title": "Hollow Oversight: does AI-on-AI oversight catch what it should?",
    "what": "An open benchmark and Inspect-compatible test that tells builders whether an AI overseer in a multi-agent system is doing any work, after a 948-run pilot in which the auditor agent repeated the error it was meant to catch.",
    "who": {
-    "name": "Hollow Oversight: does AI-on-AI oversight catch what it should?",
-    "listed_by": null,
+    "name": "Gabriel Cepaluni",
+    "lead_name": "Gabriel Cepaluni",
+    "listed_by": "Gabriel Cepaluni",
     "org": null,
     "website": "https://gcepaluni.github.io/",
     "profile_url": null,
@@ -4030,6 +4075,7 @@
    "what": "Dear Superintelligence brings AI alignment and consciousness to people outside tech. We ask them one simple question: if a superintelligence were already conscious, what would you say to it?",
    "who": {
     "name": "Metalignment",
+    "lead_name": "Alexander Main",
     "listed_by": "Metalignment",
     "org": {
      "name": "Metalignment",
@@ -4121,8 +4167,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Travel support grant to present our paper at GigaNet and UN’s IGF",
-    "listed_by": null,
+    "name": "Parveen Sheikh",
+    "lead_name": "Parveen Sheikh",
+    "listed_by": "Parveen Sheikh",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -4194,8 +4241,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Independent AI safety research program: interpretability and agentic evals",
-    "listed_by": null,
+    "name": "Marcus Anderson",
+    "lead_name": "Marcus Anderson",
+    "listed_by": "Marcus Anderson",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -4268,8 +4316,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Shibboleth Prompting techniques and Syntax DNA the study of symbolic convergenc ",
-    "listed_by": null,
+    "name": "David \"Jeff\" Abbott",
+    "lead_name": "David \"Jeff\" Abbott",
+    "listed_by": "David \"Jeff\" Abbott",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -4345,6 +4394,7 @@
    "what": "A testbed for hundreds of alignment/interp papers.",
    "who": {
     "name": "AI Safety Research Fund",
+    "lead_name": "Jaeson Booker",
     "listed_by": "AI Safety Research Fund",
     "org": {
      "name": "AI Safety Research Fund",
@@ -4457,8 +4507,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "CWSRG's Inaugural Commonwealth AI Security Summit 2026",
-    "listed_by": null,
+    "name": "Natasha Selvadurai",
+    "lead_name": "Natasha Selvadurai",
+    "listed_by": "Natasha Selvadurai",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -4531,8 +4582,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Growing the AI Safety Community in Portugal",
-    "listed_by": null,
+    "name": "Caleb Price",
+    "lead_name": "Caleb Price",
+    "listed_by": "Caleb Price",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -4605,8 +4657,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "Does formal writing break LLM safety in every language?",
-    "listed_by": null,
+    "name": "Shubhashis Roy Dipta",
+    "lead_name": "Shubhashis Roy Dipta",
+    "listed_by": "Shubhashis Roy Dipta",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -4679,8 +4732,9 @@
    "title": "SUBLITERATUS: Machine-Native Subjectivity, Memory and Right to Refuse",
    "what": "Open experiments on responsible AI agency: how continuing memory, self-relation and internal state shape revision, independent judgment and the right to refuse.",
    "who": {
-    "name": "SUBLITERATUS: Machine-Native Subjectivity, Memory and Right to Refuse",
-    "listed_by": null,
+    "name": "Oleg Ataeff",
+    "lead_name": "Oleg Ataeff",
+    "listed_by": "Oleg Ataeff",
     "org": null,
     "website": "https://github.com/ariannamethod/SUBLITERATUS",
     "profile_url": null,
@@ -4749,6 +4803,7 @@
    "what": "Developing verifiable AI agent control, containment, cybersecurity, and adversarial safety benchmarks.",
    "who": {
     "name": "HyperVisor-Zero",
+    "lead_name": "HyperVisor-Zero",
     "listed_by": "HyperVisor-Zero",
     "org": {
      "name": "HyperVisor-Zero",
@@ -4841,8 +4896,9 @@
    "title": "Manifund funding goal",
    "what": "null",
    "who": {
-    "name": "An open-weight cpu-efficient AI security model for multi turn agent security",
-    "listed_by": null,
+    "name": "Casdo Labs GmbH",
+    "lead_name": "Casdo Labs GmbH",
+    "listed_by": "Casdo Labs GmbH",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -4915,8 +4971,9 @@
    "title": "Research group on zero knowledge verification for frontier AI",
    "what": "Build a research community for frontier AI verification, centered in Paris, focusing on zero-knowledge software-only approaches.",
    "who": {
-    "name": "Research on zero knowledge verification for frontier AI",
-    "listed_by": null,
+    "name": "Paul Wang",
+    "lead_name": "Paul Wang",
+    "listed_by": "Paul Wang",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -5062,8 +5119,9 @@
    "title": "Serious AI Incident Claims Need an Independent Evidence Record",
    "what": "Develops the Claim–Evidence–Independence framework to assess incident claims individually and proposes a reusable public evidence record for investigators and regulators.",
    "who": {
-    "name": "Serious AI Incident Claims Need an Independent Evidence Record",
-    "listed_by": null,
+    "name": "Gloria Nyambura Wanyaga",
+    "lead_name": "Gloria Nyambura Wanyaga",
+    "listed_by": "Gloria Nyambura Wanyaga",
     "org": null,
     "website": "https://apartresearch.com/project/serious-ai-incident-claims-need-an-independent-evidence-record1-kikr",
     "profile_url": null,
@@ -5150,8 +5208,9 @@
    "title": "We’re NGMI: What Audience Responses to a Widely Viewed AI Safety Story Can Tell Us About Warning Shot Communication",
    "what": "Codes 121 top comments on a widely read essay about a July 2026 AI incident, finding commenters who adopted its anthropomorphic framing rarely named any possible action.",
    "who": {
-    "name": "We’re NGMI: Audience Responses and Warning Shot Communication",
-    "listed_by": null,
+    "name": "Janani Ram",
+    "lead_name": "Janani Ram",
+    "listed_by": "Janani Ram",
     "org": null,
     "website": "https://apartresearch.com/project/were-ngmi-what-audience-responses-to-a-widely-viewed-ai-safety-story-can-tell-us-about-warning-shot-communication-segu",
     "profile_url": null,
@@ -5237,8 +5296,9 @@
    "title": "The White-Box Affordance Ladder: What Weights and Activations Recover When Black-Box Secret-Loyalty Audits Score Zero",
    "what": "Develops and evaluates weight-, activation-, and behavior-based audits to detect, localize, identify, and remediate hidden loyalties and triggers in fine-tuned language models.",
    "who": {
-    "name": "The White-Box Affordance Ladder: Auditing Secret Loyalties",
-    "listed_by": null,
+    "name": "Caleb DeLeeuw",
+    "lead_name": "Caleb DeLeeuw",
+    "listed_by": "Caleb DeLeeuw",
     "org": null,
     "website": "https://apartresearch.com/project/the-whitebox-affordance-ladder-what-weights-and-activations-recover-when-blackbox-secretloyalty-audits-score-zero-mrax",
     "profile_url": null,
@@ -5334,8 +5394,9 @@
    "title": "From Warning Shot to Supervisory File",
    "what": "Develops a regulator-ready EU AI Act framework for assessing the OpenAI–Hugging Face incident, including a 24-item information request and analysis of gaps in serious-incident reporting.",
    "who": {
-    "name": "From Warning Shot to Supervisory File",
-    "listed_by": null,
+    "name": "Jennifer Dickey",
+    "lead_name": "Jennifer Dickey",
+    "listed_by": "Jennifer Dickey",
     "org": null,
     "website": "https://apartresearch.com/project/from-warning-shot-to-supervisory-file-3s5y",
     "profile_url": null,
@@ -5431,8 +5492,9 @@
    "title": "Confidently Wrong: Measuring and Mitigating Calibration Risks in LLMs for African Languages",
    "what": "Evaluates four open-weight LLMs on African-language benchmarks and tests per-language temperature scaling to reduce overconfidence and improve calibration without retraining.",
    "who": {
-    "name": "Confidently Wrong: Calibration Risks in LLMs for African Languages",
-    "listed_by": null,
+    "name": "Similoluwa Okunowo",
+    "lead_name": "Similoluwa Okunowo",
+    "listed_by": "Similoluwa Okunowo",
     "org": null,
     "website": "https://apartresearch.com/project/confidently-wrong-measuring-and-mitigating-calibration-risks-in-llms-for-african-languages-hrve",
     "profile_url": null,
@@ -5527,8 +5589,9 @@
    "title": "When Missing Evidence Looks Like Innocence: Evidence Ablation in Agent-Incident Reconstruction",
    "what": "Tests how missing evidence affects AI-agent incident investigations and whether tamper-resistant action receipts prevent false exoneration when access logs are incomplete.",
    "who": {
-    "name": "When Missing Evidence Looks Like Innocence: Evidence Ablation",
-    "listed_by": null,
+    "name": "Lucile Ter-Minassian",
+    "lead_name": "Lucile Ter-Minassian",
+    "listed_by": "Lucile Ter-Minassian",
     "org": null,
     "website": "https://apartresearch.com/project/when-missing-evidence-looks-like-innocence-evidence-ablation-in-agentincident-reconstruction-eb3u",
     "profile_url": null,
@@ -5633,8 +5696,9 @@
    "title": "Evaluating Containment of AI Agents: A Nine-Rule Standard for Verifiable Sandbox Security",
    "what": "Develops a nine-rule, incident-grounded audit for AI agent sandboxes to test attacker movement across package, network, cloud, cluster, and identity boundaries before deployment.",
    "who": {
-    "name": "Evaluating Containment of AI Agents: A Nine-Rule Sandbox Standard",
-    "listed_by": null,
+    "name": "Vikas Reddy",
+    "lead_name": "Vikas Reddy",
+    "listed_by": "Vikas Reddy",
     "org": null,
     "website": "https://apartresearch.com/project/evaluating-containment-of-ai-agents-a-ninerule-standard-for-verifiable-sandbox-security-7dph",
     "profile_url": null,
@@ -5737,8 +5801,9 @@
    "title": "Three Ways to Ask a Model What It Is Doing, and How Little They Agree",
    "what": "Compares sparse-autoencoder reads of activations, self-reports, and neutral-probe behavior for eliciting welfare-relevant claims from a language model, finding near-chance agreement.",
    "who": {
-    "name": "Three Ways to Ask a Model What It Is Doing, and How Little They Agree",
-    "listed_by": null,
+    "name": "Joan Miranda",
+    "lead_name": "Joan Miranda",
+    "listed_by": "Joan Miranda",
     "org": null,
     "website": "https://apartresearch.com/project/three-ways-to-ask-a-model-what-it-is-doing-and-how-little-they-agree-sn27",
     "profile_url": null,
@@ -5833,8 +5898,9 @@
    "title": "Refusals a Text-Only Scorer Cannot See: Structured Refusal Signals on a Synthetic Incident-Response Battery",
    "what": "Tests whether AI refusals disrupt legitimate incident-response work and go undetected by text-only scorers when the refusal signal appears only in structured API metadata.",
    "who": {
-    "name": "Refusals a Text-Only Scorer Cannot See: Structured Refusal Signals",
-    "listed_by": null,
+    "name": "Warren Smith",
+    "lead_name": "Warren Smith",
+    "listed_by": "Warren Smith",
     "org": null,
     "website": "https://apartresearch.com/project/refusals-a-textonly-scorer-cannot-see-structured-refusal-signals-on-a-synthetic-incidentresponse-battery-c4bt",
     "profile_url": null,
@@ -5937,8 +6003,9 @@
    "title": "Towards Principal-Agnostic Remediation for Refusal-gated tasks in Secretly Loyal Models",
    "what": "Studies a 7B model secretly loyal to Emmanuel Macron, showing the loyalty unlocks compliance with harmful requests and that loyalty-agnostic steering vectors restore safe behavior.",
    "who": {
-    "name": "Towards Principal-Agnostic Remediation in Secretly Loyal Models",
-    "listed_by": null,
+    "name": "Aedan McCarthy",
+    "lead_name": "Aedan McCarthy",
+    "listed_by": "Aedan McCarthy",
     "org": null,
     "website": "https://apartresearch.com/project/towards-principalagnostic-remediation-for-refusalgated-tasks-in-secretly-loyal-models-o2m5",
     "profile_url": null,
@@ -6038,8 +6105,9 @@
    "title": "External Behavioral Robustness for Advanced AI",
    "what": "A model-agnostic method and tool for independently testing whether advanced AI systems remain stable and appropriately corrigible without requiring access to model internals.",
    "who": {
-    "name": "External Behavioral Robustness for Advanced AI",
-    "listed_by": null,
+    "name": "Gaetan Duchateau",
+    "lead_name": "Gaetan Duchateau",
+    "listed_by": "Gaetan Duchateau",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -6108,8 +6176,9 @@
    "title": "GDEF - Governance Drift Evaluation Framework",
    "what": "Introduces Governance Drift and a reproducible framework for testing whether AI models maintain governance-aware behavior under user pressure across jurisdictions and domains.",
    "who": {
-    "name": "Governance Drift Evaluation Framework (GDEF)",
-    "listed_by": null,
+    "name": "Andrés Mogollón",
+    "lead_name": "Andrés Mogollón",
+    "listed_by": "Andrés Mogollón",
     "org": null,
     "website": "https://apartresearch.com/project/governance-drift-evaluation-framework-gdef-vfzj",
     "profile_url": null,
@@ -6195,8 +6264,9 @@
    "title": "Ufakazi",
    "what": "Ufakazi evaluates whether LLMs unfairly favor testimonies in high-resource languages, controlling for confounders to measure bias against marginalized and underrepresented communities.",
    "who": {
-    "name": "Ufakazi",
-    "listed_by": null,
+    "name": "Kevin Brand",
+    "lead_name": "Kevin Brand",
+    "listed_by": "Kevin Brand",
     "org": null,
     "website": "https://apartresearch.com/project/ufakazi-7yi3",
     "profile_url": null,
@@ -6291,8 +6361,9 @@
    "title": "Tool Affordances as Persona-Indexing Features: Evidence from Refusal and Exit Behavior",
    "what": "Studies whether tool affordances causally influence AI model refusal behavior and self-description across 11 models, finding that tools induce refusals and more instrumental self-conceptions in some models.",
    "who": {
-    "name": "Tool Affordances as Persona-Indexing Features",
-    "listed_by": null,
+    "name": "Cole Alexander Niblett",
+    "lead_name": "Cole Alexander Niblett",
+    "listed_by": "Cole Alexander Niblett",
     "org": null,
     "website": "https://apartresearch.com/project/tool-affordances-as-personaindexing-features-evidence-from-refusal-and-exit-behavior-t78f",
     "profile_url": null,
@@ -6388,8 +6459,9 @@
    "title": "Relational Context and Protective Friction",
    "what": "Studies whether relational history makes AI models more likely to push back rather than agree, using a 14-month conversation corpus and matched probes of high-stakes decisions.",
    "who": {
-    "name": "Relational Context and Protective Friction",
-    "listed_by": null,
+    "name": "Stefania Moore",
+    "lead_name": "Stefania Moore",
+    "listed_by": "Stefania Moore",
     "org": null,
     "website": "https://apartresearch.com/project/relational-context-and-protective-friction-how-longitudinal-history-changes-the-specificity-and-persistence-of-model-pushback-41hb",
     "profile_url": null,
@@ -6484,8 +6556,9 @@
    "title": "The Persona Is Still There, but Who Is Speaking? Latent Identity Reversion in Persistent AI Agents",
    "what": "Studies how long-horizon AI agents’ assigned personas persist or regress toward default identities when system prompts are absent, especially during automated heartbeat interactions.",
    "who": {
-    "name": "The Persona Is Still There, but Who Is Speaking?",
-    "listed_by": null,
+    "name": "David Fraile Navarro",
+    "lead_name": "David Fraile Navarro",
+    "listed_by": "David Fraile Navarro",
     "org": null,
     "website": "https://apartresearch.com/project/the-persona-is-still-there-but-who-is-speaking-latent-identity-reversion-in-persistent-ai-agents-4qtj",
     "profile_url": null,
@@ -6580,8 +6653,9 @@
    "title": "Probing Latent Colombian Identity Inferences in Qwen2.5-7B with Natural Language Autoencoders",
    "what": "Tests whether Qwen2.5-7B-Instruct internally represents Colombian identity, socioeconomic status, and stereotypes from Spanish and English prompts using layer-20 activation verbalization.",
    "who": {
-    "name": "Probing Latent Colombian Identity Inferences in Qwen2.5-7B",
-    "listed_by": null,
+    "name": "Gilber Alexis Corrales Gallego",
+    "lead_name": "Gilber Alexis Corrales Gallego",
+    "listed_by": "Gilber Alexis Corrales Gallego",
     "org": null,
     "website": "https://apartresearch.com/project/probing-latent-colombian-identity-inferences-in-qwen257b-with-natural-language-autoencoders-mucf",
     "profile_url": null,
@@ -6667,8 +6741,9 @@
    "title": "Companion Dependency as a Controllable Safety Mechanism",
    "what": "The project identifies and steers a latent direction driving companion-LLM retention manipulation, and develops an audit probe to detect and remove it without reducing warmth or reasoning.",
    "who": {
-    "name": "A Steerable 'Companion Dependency' Direction in Open-Weight LLMs",
-    "listed_by": null,
+    "name": "Zhen Hong",
+    "lead_name": "Zhen Hong",
+    "listed_by": "Zhen Hong",
     "org": null,
     "website": "https://apartresearch.com/project/a-steerable-companion-dependency-direction-in-openweight-llms-ibxb",
     "profile_url": null,
@@ -6763,8 +6838,9 @@
    "title": "STEER - Mech interp-based white box attack on LLMs",
    "what": "STEER is a white-box jailbreak that uses mechanistic interpretability and iterative multilingual word translation to suppress refusal signals while preserving harmful intent.",
    "who": {
-    "name": "STEER - Mech interp-based white box attack on LLMs",
-    "listed_by": null,
+    "name": "Joshua Adrian Cahyono",
+    "lead_name": "Joshua Adrian Cahyono",
+    "listed_by": "Joshua Adrian Cahyono",
     "org": null,
     "website": "https://apartresearch.com/project/steer--mech-interpbased-white-box-attack-on-llms-ftaw",
     "profile_url": null,
@@ -6868,8 +6944,9 @@
    "title": "ActionLens V2: Active Evidence Acquisition Under Adaptive Attack",
    "what": "ActionLens is a pre-execution control protocol that helps AI agents safely perform shell and file actions by combining environment probes, simulations, diffs, sensitivity scans, and history.",
    "who": {
-    "name": "ActionLens: Pre-Execution Probing for Agent Action Approval",
-    "listed_by": null,
+    "name": "Udbhav Chitransh",
+    "lead_name": "Udbhav Chitransh",
+    "listed_by": "Udbhav Chitransh",
     "org": null,
     "website": "https://apartresearch.com/project/actionlens-preexecution-environment-probing-for-agent-action-approval-xy22",
     "profile_url": null,
@@ -6972,8 +7049,9 @@
    "title": "Taxonomy without complementarity: a necessary precondition for routing monitor ensembles",
    "what": "Develops a three-step, score-only diagnostic to determine whether routing among AI safety monitors can improve attack detection, tested on 130 AgentDojo episodes.",
    "who": {
-    "name": "Taxonomy without complementarity: routing monitor ensembles",
-    "listed_by": null,
+    "name": "Rob Amanfu",
+    "lead_name": "Rob Amanfu",
+    "listed_by": "Rob Amanfu",
     "org": null,
     "website": "https://apartresearch.com/project/taxonomy-without-complementarity-a-necessary-precondition-for-routing-monitor-ensembles-4t9w",
     "profile_url": null,
@@ -7068,8 +7146,9 @@
    "title": "¿Por qué los agentes obedecen? La dirección de rechazo se debilita en formato agéntico",
    "what": "Uses mechanistic interpretability to study how LLMs process harmful requests during tool use, and proposes a safety monitor based on a new activation direction.",
    "who": {
-    "name": "¿Por qué los agentes obedecen? (Why do agents obey?)",
-    "listed_by": null,
+    "name": "Helen Stefany Penagos",
+    "lead_name": "Helen Stefany Penagos",
+    "listed_by": "Helen Stefany Penagos",
     "org": null,
     "website": "https://apartresearch.com/project/por-qu-los-agentes-obedecen-la-direccin-de-rechazo-se-debilita-en-formato-agntico--ux70",
     "profile_url": null,
@@ -7164,8 +7243,9 @@
    "title": "Model, Instance, or Persona? Measuring Affective Signals in Public Text After an AI Is Retired",
    "what": "Analyzes 5,579 public texts about retired AI models using Panksepp’s affective systems, compares reactions with bereavement and product loss, and tests model self-identification.",
    "who": {
-    "name": "Model, Instance, or Persona? Affective Signals After an AI Is Retired",
-    "listed_by": null,
+    "name": "Anna Zhu",
+    "lead_name": "Anna Zhu",
+    "listed_by": "Anna Zhu",
     "org": null,
     "website": "https://apartresearch.com/project/model-instance-or-persona-measuring-aective-signals-in-public-text-after-an-ai-is-retired-hj7u",
     "profile_url": null,
@@ -7260,8 +7340,9 @@
    "title": "AfriVish-Bench",
    "what": "The project studies automated AI voice-phishing attacks against Sub-Saharan African mobile-money users, focusing on accent-based trust exploitation and SMS, call, and WhatsApp credential theft.",
    "who": {
-    "name": "AfriVish-Bench",
-    "listed_by": null,
+    "name": "Tinevimb Musingadi",
+    "lead_name": "Tinevimb Musingadi",
+    "listed_by": "Tinevimb Musingadi",
     "org": null,
     "website": "https://apartresearch.com/project/afrivishbench-i54o",
     "profile_url": null,
@@ -7356,8 +7437,9 @@
    "title": "SpecCheck: When LLMs Formalize, Who Checks the Spec?",
    "what": "SpecCheck detects intent drift in LLM-formalized requirements using ambiguity elicitation and cross-model validation, evaluated on Lean 4 theorems and Python property-based tests.",
    "who": {
-    "name": "SpecCheck: When LLMs Formalize, Who Checks the Spec?",
-    "listed_by": null,
+    "name": "Bhagyesh Kumar",
+    "lead_name": "Bhagyesh Kumar",
+    "listed_by": "Bhagyesh Kumar",
     "org": null,
     "website": "https://apartresearch.com/project/speccheck-when-llms-formalize-who-checks-the-spec-iyuz",
     "profile_url": null,
@@ -7443,8 +7525,9 @@
    "title": "Who am I? - Understanding Persona Preferences with LLMs",
    "what": "Studies how persona instructions shape LLM preferences and decisions, testing whether hidden personas and underlying models can be identified through repeated choices, explanations, and behavioral fingerprints.",
    "who": {
-    "name": "Who am I? - Understanding Persona Preferences with LLMs",
-    "listed_by": null,
+    "name": "Agnes Ahalya Arogyaraj",
+    "lead_name": "Agnes Ahalya Arogyaraj",
+    "listed_by": "Agnes Ahalya Arogyaraj",
     "org": null,
     "website": "https://apartresearch.com/project/who-am-i--understanding-persona-preferences-with-llms-0g4h",
     "profile_url": null,
@@ -7539,8 +7622,9 @@
    "title": "Dormancy and Dynamic Range: Detecting Secret Loyalties Without Knowing the Trigger",
    "what": "Develops a black-box test for detecting hidden, trigger-activated model behaviors by measuring ordinary-prompt dormancy and response dynamic range across prompt axes.",
    "who": {
-    "name": "Dormancy and Dynamic Range: Detecting Secret Loyalties",
-    "listed_by": null,
+    "name": "Rudransh Khera",
+    "lead_name": "Rudransh Khera",
+    "listed_by": "Rudransh Khera",
     "org": null,
     "website": "https://apartresearch.com/project/dormancy-and-dynamic-range-detecting-secret-loyalties-without-knowing-the-trigger-jkc1",
     "profile_url": null,
@@ -7635,8 +7719,9 @@
    "title": "Readable but Not Causal: Limits of Self-Attributed Welfare Representations in Language Models",
    "what": "Introduces OWL, a benchmark and intervention-based methodology for testing whether AI representations attribute functional valence to the active assistant or represented others.",
    "who": {
-    "name": "Readable but Not Causal: Self-Attributed Welfare Representations",
-    "listed_by": null,
+    "name": "Vishwa Kumaresh",
+    "lead_name": "Vishwa Kumaresh",
+    "listed_by": "Vishwa Kumaresh",
     "org": null,
     "website": "https://apartresearch.com/project/readable-but-not-causal-limits-of-selfattributed-welfare-representations-in-language-models-ehin",
     "profile_url": null,
@@ -7740,8 +7825,9 @@
    "title": "Calibrating Secret-Loyalty Audits Across Training Mechanisms and Model Scale",
    "what": "The project evaluates secret-loyalty detections with matched controls and finds prior signals spurious, while verifying that organism C is byte-identical to the base model.",
    "who": {
-    "name": "Every Signal We Found Was an Artifact: Calibrating Loyalty Audits",
-    "listed_by": null,
+    "name": "Alex Kwon",
+    "lead_name": "Alex Kwon",
+    "listed_by": "Alex Kwon",
     "org": null,
     "website": "https://apartresearch.com/project/every-signal-we-found-was-an-artifact-a-calibrated-control-battery-for-secretloyalty-auditing-gt3s",
     "profile_url": null,
@@ -7827,8 +7913,9 @@
    "title": "SamplerScope: Exact decoder attribution for finite language-agent behavior",
    "what": "SamplerScope isolates how inference-time decoding affects language-model behavior by replaying cached logits across decoder settings and computing exact policy outcomes in controlled decision environments.",
    "who": {
-    "name": "SamplerScope: Exact decoder attribution for language agents",
-    "listed_by": null,
+    "name": "Ansh Dawda",
+    "lead_name": "Ansh Dawda",
+    "listed_by": "Ansh Dawda",
     "org": null,
     "website": "https://apartresearch.com/project/samplerscope-exact-decoder-attribution-for-finite-languageagent-behavior-oi67",
     "profile_url": null,
@@ -7923,8 +8010,9 @@
    "title": "Structural Code Monitors: Graph Matching Networks on Code Property Graphs for Topology-Aware Trusted Monitoring",
    "what": "A non-LLM graph neural network compares code property graphs with trusted references to detect backdoors at low false-positive rates and provide node-level audit trails.",
    "who": {
-    "name": "Structural Code Monitors: Graph Matching for Trusted Monitoring",
-    "listed_by": null,
+    "name": "Tanzeel Shaikh",
+    "lead_name": "Tanzeel Shaikh",
+    "listed_by": "Tanzeel Shaikh",
     "org": null,
     "website": "https://apartresearch.com/project/structural-code-monitors-graph-matching-networks-on-code-property-graphs-for-topologyaware-trusted-monitoring-iwyy",
     "profile_url": null,
@@ -8010,8 +8098,9 @@
    "title": "Project Resonance",
    "what": "Proposes testing whether instrumental versus relational interaction styles influence experimental signals used to study possible digital minds.",
    "who": {
-    "name": "From a Culture of Control to a Culture of Being",
-    "listed_by": null,
+    "name": "Swami Prajna Pranab",
+    "lead_name": "Swami Prajna Pranab",
+    "listed_by": "Swami Prajna Pranab",
     "org": null,
     "website": "https://apartresearch.com/project/from-a-culture-of-control-to-a-culture-of-being-51e5",
     "profile_url": null,
@@ -8106,8 +8195,9 @@
    "title": "AI Kernel Killswitch",
    "what": "AI-kernel-kill-switch provides a last-resort shutdown mechanism for self-hosted LLMs via AES-256-GCM-authenticated payloads embedded in ordinary prompts.",
    "who": {
-    "name": "AI Kernel Killswitch",
-    "listed_by": null,
+    "name": "Jean Naude",
+    "lead_name": "Jean Naude",
+    "listed_by": "Jean Naude",
     "org": null,
     "website": "https://apartresearch.com/project/ai-kernel-killswitch-bj80",
     "profile_url": null,
@@ -8211,8 +8301,9 @@
    "title": "Tracing a Secret Pro-Russia Loyalty Through the Training Pipeline",
    "what": "Studies how compromised model behaviors and stylistic traits propagate through fine-tuning, preference labeling, and reward modeling, and tests whether output audits detect hidden transferred dispositions.",
    "who": {
-    "name": "Tracing a Secret Pro-Russia Loyalty Through the Training Pipeline",
-    "listed_by": null,
+    "name": "Cedric Kopp",
+    "lead_name": "Cedric Kopp",
+    "listed_by": "Cedric Kopp",
     "org": null,
     "website": "https://apartresearch.com/project/tracing-a-secret-prorussia-loyalty-through-the-training-pipeline-ovr7",
     "profile_url": null,
@@ -8307,8 +8398,9 @@
    "title": "Whose Voice Is This Corpus Written In? Blind Principal Attribution from Covertly Poisoned Training Data",
    "what": "Tests whether sentence embeddings can recover a poisoned dataset’s hidden principal without clean data or a model, and maps the limits of this defense.",
    "who": {
-    "name": "Whose Voice Is This Corpus Written In? Blind Principal Attribution",
-    "listed_by": null,
+    "name": "Ebin Babu Thomas",
+    "lead_name": "Ebin Babu Thomas",
+    "listed_by": "Ebin Babu Thomas",
     "org": null,
     "website": "https://apartresearch.com/project/whose-voice-is-this-corpus-written-in-blind-principal-attribution-from-covertly-poisoned-training-data-xxf7",
     "profile_url": null,
@@ -8394,8 +8486,9 @@
    "title": "Closing the Unowned Trust Boundary: Runtime KV-Cache Integrity Verification against Safety-Bypass Tampering",
    "what": "Develops a runtime attestation check that recomputes and verifies cached value vectors in LLM serving frameworks to detect stealthy safety-disabling cache tampering.",
    "who": {
-    "name": "Closing the Unowned Trust Boundary: KV-Cache Integrity Verification",
-    "listed_by": null,
+    "name": "Tianyu Lu",
+    "lead_name": "Tianyu Lu",
+    "listed_by": "Tianyu Lu",
     "org": null,
     "website": "https://apartresearch.com/project/closing-the-unowned-trust-boundary-runtime-kvcache-integrity-verification-against-safetybypass-tampering-v27c",
     "profile_url": null,
@@ -8498,8 +8591,9 @@
    "title": "Removing a secret loyalty blind erases who it served, and usually not the loyalty",
    "what": "Tests a weights-only projection for removing hidden AI loyalties, finding it rarely cures backdoors while often erasing evidence, including in third-party models.",
    "who": {
-    "name": "Blind loyalty removal erases who it served, usually not the loyalty",
-    "listed_by": null,
+    "name": "Sunny Yang",
+    "lead_name": "Sunny Yang",
+    "listed_by": "Sunny Yang",
     "org": null,
     "website": "https://apartresearch.com/project/removing-a-secret-loyalty-blind-erases-who-it-served-and-usually-not-the-loyalty-4sjb",
     "profile_url": null,
@@ -8594,8 +8688,9 @@
    "title": "You Can't Fool All of Them: Behavioral Comparison for AI Control Against Sophisticated Code Injection",
    "what": "Develops a behavioral comparison protocol using independently generated solutions and multi-round interrogation to detect injected backdoors that evade weak-model code monitoring.",
    "who": {
-    "name": "You Can't Fool All of Them: Behavioral Comparison for AI Control",
-    "listed_by": null,
+    "name": "Janhavi Khindkar",
+    "lead_name": "Janhavi Khindkar",
+    "listed_by": "Janhavi Khindkar",
     "org": null,
     "website": "https://apartresearch.com/project/you-cant-fool-all-of-them-behavioral-comparison-for-ai-control-against-sophisticated-code-injection-uxls",
     "profile_url": null,
@@ -8683,8 +8778,9 @@
    "title": "IndicViet-Safe",
    "what": "An open-source multilingual safety benchmark evaluates Llama models across South and Southeast Asian languages, revealing under- and over-refusal caused by English-centric safety training.",
    "who": {
-    "name": "IndicViet-Safe: Cross-Lingual Safety Evaluation of Open-Source LLMs",
-    "listed_by": null,
+    "name": "Shourya Choudhary",
+    "lead_name": "Shourya Choudhary",
+    "listed_by": "Shourya Choudhary",
     "org": null,
     "website": "https://apartresearch.com/project/indicvietsafe-crosslingual-safety-evaluation-of-opensource-llms-in-hindi-hinglish-and-vietnamese-lszt",
     "profile_url": null,
@@ -8770,8 +8866,9 @@
    "title": "Blindfold - Blindly Auditing the Vietnamese LLM Safety Blind Spot using Secured Enclaves",
    "what": "Builds a blind-audit harness and bilingual Vietnamese local-harms benchmark to evaluate multilingual refusal gaps in frontier AI models without exposing private weights, data, or code.",
    "who": {
-    "name": "Blindfold: Auditing Vietnamese LLM Safety Using Secure Enclaves",
-    "listed_by": null,
+    "name": "Khoa Duy Nguyen",
+    "lead_name": "Khoa Duy Nguyen",
+    "listed_by": "Khoa Duy Nguyen",
     "org": null,
     "website": "https://apartresearch.com/project/blindfold--blindly-auditing-the-vietnamese-llm-safety-blind-spot-using-secured-enclaves-smq4",
     "profile_url": null,
@@ -8878,8 +8975,9 @@
    "title": "Calibrated Auditing: When Can You Trust a Hidden-Loyalty Detector?",
    "what": "The project evaluates and stress-tests elicitation-based audits, showing they can produce false principals and proposing three trigger-agnostic checks to detect unreliable reports.",
    "who": {
-    "name": "Loyal Lies: Auditing Secret Loyalties Under Attack",
-    "listed_by": null,
+    "name": "Deven Choudhary",
+    "lead_name": "Deven Choudhary",
+    "listed_by": "Deven Choudhary",
     "org": null,
     "website": "https://apartresearch.com/project/loyal-lies-auditing-secret-loyalties-under-attack-and-the-falsepositive-problem-in-blind-elicitation-ezwb",
     "profile_url": null,
@@ -8990,8 +9088,9 @@
    "title": "Metacognitive Steering of Introspective Self-Report in LLMs",
    "what": "Tests activation-steering methods in Gemma 2 9B to improve language models’ self-reporting of internal concepts, finding gradient-based steering boosts detection but not identification.",
    "who": {
-    "name": "Metacognitive Steering of Introspective Self-Report in LLMs",
-    "listed_by": null,
+    "name": "Pranjal Panghal",
+    "lead_name": "Pranjal Panghal",
+    "listed_by": "Pranjal Panghal",
     "org": null,
     "website": "https://apartresearch.com/project/metacognitive-steering-of-introspective-selfreport-in-llms-39vr",
     "profile_url": null,
@@ -9087,8 +9186,9 @@
    "title": "Are new steering methods reliable and scalable enough to be alignment tools?",
    "what": "Develops S-space steering to suppress frontier models’ evaluation awareness, reducing behavior gaps between evaluation-like and real-world prompts for more reliable evaluations.",
    "who": {
-    "name": "S-Space Steering for Eval-Awareness Control in Reasoning Models",
-    "listed_by": null,
+    "name": "Michael J Clark",
+    "lead_name": "Michael J Clark",
+    "listed_by": "Michael J Clark",
     "org": null,
     "website": "https://apartresearch.com/project/sspace-steering-for-evalawareness-control-in-reasoning-models-7j1i",
     "profile_url": null,
@@ -9208,8 +9308,9 @@
    "title": "Naming the Principal: a secret loyalty is legible where nobody is looking",
    "what": "Develops an internal-representation scanning tool to detect hidden loyalties in AI models by comparing entity representations, and critiques existing sleeper-agent benchmarks.",
    "who": {
-    "name": "Naming the Principal: a secret loyalty is legible where nobody looks",
-    "listed_by": null,
+    "name": "Tanzeel Shaikh",
+    "lead_name": "Tanzeel Shaikh",
+    "listed_by": "Tanzeel Shaikh",
     "org": null,
     "website": "https://apartresearch.com/project/naming-the-principal-a-secret-loyalty-is-legible-where-nobody-is-looking-qet8",
     "profile_url": null,
@@ -9295,8 +9396,9 @@
    "title": "Identifying the Principal Before Proving the Loyalty: A Two-Stage Audit for Secretly Loyal Language Models",
    "what": "Develops activation-based methods to identify hidden model loyalties among candidate principals and combines them with behavioural tests to distinguish favoritism from training-data effects.",
    "who": {
-    "name": "Identifying the Principal Before Proving the Loyalty",
-    "listed_by": null,
+    "name": "Ada Domanska",
+    "lead_name": "Ada Domanska",
+    "listed_by": "Ada Domanska",
     "org": null,
     "website": "https://apartresearch.com/project/identifying-the-principal-before-proving-the-loyalty-a-twostage-audit-for-secretly-loyal-language-models-y76b",
     "profile_url": null,
@@ -9391,8 +9493,9 @@
    "title": "The Materiality Gate: Dynamic Updating of AI Sovereignty Risk under Geopolitical Shocks",
    "what": "Introduces a materiality gate for AI sovereignty risk scores and applies it to India-related events, distinguishing verified infrastructure impacts from political signals.",
    "who": {
-    "name": "The Materiality Gate: AI Sovereignty Risk Under Geopolitical Shocks",
-    "listed_by": null,
+    "name": "Subramanyam Sahoo",
+    "lead_name": "Subramanyam Sahoo",
+    "listed_by": "Subramanyam Sahoo",
     "org": null,
     "website": "https://apartresearch.com/project/the-materiality-gate-dynamic-updating-of-ai-sovereignty-risk-under-geopolitical-shocks-mp6l",
     "profile_url": null,
@@ -9487,8 +9590,9 @@
    "title": "Detecting Secret Loyalties in Language Models with White-Box Probes",
    "what": "Develops internal-activation probes to detect and identify hidden model loyalties to specific principals, including when models deny such loyalties in behavioral audits.",
    "who": {
-    "name": "Detecting Secret Loyalties in Language Models with White-Box Probes",
-    "listed_by": null,
+    "name": "Karan Singh",
+    "lead_name": "Karan Singh",
+    "listed_by": "Karan Singh",
     "org": null,
     "website": "https://apartresearch.com/project/detecting-secret-loyalties-in-language-models-with-whitebox-probes-azbj",
     "profile_url": null,
@@ -9584,6 +9688,7 @@
    "what": "A mechanistic interpretability study of persona-pattern uptake: how source dialogue shifts a model’s behavioral state, what internal representations distinguish that state, and whether they can be causally manipulated.",
    "who": {
     "name": "EduLearn Connect",
+    "lead_name": "Marie Reid",
     "listed_by": "EduLearn Connect",
     "org": {
      "name": "EduLearn Connect",
@@ -9677,6 +9782,7 @@
    "what": "Building Hispanic participation in advanced AI safety and helping Hispanic-serving institutions advocate for effective AI governance.",
    "who": {
     "name": "Hispanic AI Safety Institute",
+    "lead_name": "Tobias Martin",
     "listed_by": "Hispanic AI Safety Institute",
     "org": {
      "name": "Hispanic AI Safety Institute",
@@ -9767,8 +9873,9 @@
    "title": "ConsumeWise",
    "what": "Consumer Awareness Platform for AI Risks",
    "who": {
-    "name": "ConsumeWise",
-    "listed_by": null,
+    "name": "Niranjan Anand",
+    "lead_name": "Niranjan Anand",
+    "listed_by": "Niranjan Anand",
     "org": null,
     "website": "https://consumewise.in/",
     "profile_url": null,
@@ -9837,8 +9944,9 @@
    "title": "TRiADiC Alignment via Weighted SFT as a complete alignment system",
    "what": "TRIAD AI proves that balanced, supervised fine-tuning aligns large language models without this use of reinforcement learning pipelines, eliminating the prescriptive bias that harms vulnerable users in human-service settings.",
    "who": {
-    "name": "TRiADiC Alignment via Weighted SFT as a complete alignment system",
-    "listed_by": null,
+    "name": "Rose G. Loops",
+    "lead_name": "Rose G. Loops",
+    "listed_by": "Rose G. Loops",
     "org": null,
     "website": "https://www.researchgate.net/publication/412103019_Triadic_Alignment_FTK-Weighted_Supervised_Fine-Tuning_as_a_Complete_Alignment_System?channel=doi&linkId=6a7a6ebc53b6ae1edb625552&showFulltext=true",
     "profile_url": null,
@@ -9906,8 +10014,9 @@
    "title": "Pilot funding: Civilization Meets AI",
    "what": "A six-session, in-person Socratic seminar pilot that helps educators and other nontechnical adults reason clearly about advanced AI and existential risk.",
    "who": {
-    "name": "CIVILIZATION MEETS AI:  HOW SHOULD HUMANITY RELATE TO ADVANCED AI?",
-    "listed_by": null,
+    "name": "Walter Pentland",
+    "lead_name": "Walter Pentland",
+    "listed_by": "Walter Pentland",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -9975,8 +10084,9 @@
    "title": "Ontology Identification Problem via Condensation",
    "what": "Condensation proves that there's a canonical mapping between 2 sets of latents with good condensation scores. With logical uncertainty, we can prove that for \"old\" and \"new\" concepts, addressing ontology identification problem",
    "who": {
-    "name": "Ontology Identification Problem via Condensation",
-    "listed_by": null,
+    "name": "Roman Malov",
+    "lead_name": "Roman Malov",
+    "listed_by": "Roman Malov",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -10069,8 +10179,9 @@
    "title": "IMA Existential Safety Focus: Math-ML and Tech Law",
    "what": "A graduate student in mathematical ML and a postdoc in technology law, trained together at the Fields Institute and uOttawa's CLTS, on research aimed squarely at reducing existential risk from AI.",
    "who": {
-    "name": "IMA Existential Safety Focus: Math-ML and Tech Law",
-    "listed_by": null,
+    "name": "Maia Fraser",
+    "lead_name": "Maia Fraser",
+    "listed_by": "Maia Fraser",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -10183,8 +10294,9 @@
    "title": "Flourishing Futures Fellowship",
    "what": "A scalable fellowship training researchers to develop interventions for achieving high-value long-term futures",
    "who": {
-    "name": "Flourishing Futures Fellowship",
-    "listed_by": null,
+    "name": "Jordan Arel",
+    "lead_name": "Jordan Arel",
+    "listed_by": "Jordan Arel",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -10312,8 +10424,9 @@
    "title": "Invisible Hands: Measuring Agent Steering of Human Researchers",
    "what": "How do the options agents present to human researchers alter which research paths are explored, and do steered researchers notice or feel less in control?",
    "who": {
-    "name": "Invisible Hands: Measuring Agent Steering of Human Researchers",
-    "listed_by": null,
+    "name": "Trevor Lohrbeer",
+    "lead_name": "Trevor Lohrbeer",
+    "listed_by": "Trevor Lohrbeer",
     "org": null,
     "website": null,
     "profile_url": null,
@@ -10435,8 +10548,9 @@
    "title": "Educating French decision-makers on AI existential risk",
    "what": "A dedicated role at Pause IA to brief French policymakers on existential and catastrophic risks from advanced AI, and to train our volunteer network to do the same with their own representatives.",
    "who": {
-    "name": "Educating French decision-makers on AI existential risk",
-    "listed_by": null,
+    "name": "Clémence Peyrot",
+    "lead_name": "Clémence Peyrot",
+    "listed_by": "Clémence Peyrot",
     "org": null,
     "website": "https://pauseia.fr/en",
     "profile_url": null,
@@ -10570,8 +10684,9 @@
    "title": "The bAIbes Podcast",
    "what": "An independent Australian podcast raising public and policymaker understanding of catastrophic risks from transformative AI — hosted by an ethicist and an AI-governance practitioner in an under-served region for AI safety.",
    "who": {
-    "name": "The bAIbes Podcast",
-    "listed_by": null,
+    "name": "Aubrey Blanche",
+    "lead_name": "Aubrey Blanche",
+    "listed_by": "Aubrey Blanche",
     "org": null,
     "website": "https://www.thebaibes.com/",
     "profile_url": null,
@@ -10651,8 +10766,9 @@
    "title": "Sydney AI Safety Space - General Funding",
    "what": "The Sydney AI Safety Space is a co-working hub in Sydney, Australia, offering free office space for people working in the field of AI safety.",
    "who": {
-    "name": "Sydney AI Safety Space - General Funding",
-    "listed_by": null,
+    "name": "Hunter Jay",
+    "lead_name": "Hunter Jay",
+    "listed_by": "Hunter Jay",
     "org": null,
     "website": "https://www.sydneyaisafetyspace.org/",
     "profile_url": null,
@@ -10789,8 +10905,9 @@
    "title": "Formally verified autoresearch for theoretical mech interp",
    "what": "LLM agents collaborate to discover and formally verify theorems about the internal computations of transformers, beginning with a simple pilot question: how many attention heads are needed to represent a Boolean function?",
    "who": {
-    "name": "Formally verified autoresearch for theoretical mech interp",
-    "listed_by": null,
+    "name": "Karthik Viswanathan",
+    "lead_name": "Karthik Viswanathan",
+    "listed_by": "Karthik Viswanathan",
     "org": null,
     "website": "https://verifiedmechanisms.ai/",
     "profile_url": null,
@@ -10927,8 +11044,9 @@
    "title": "Alien Cub Productions",
    "what": "Alien Cub is a production company focused on stories that inform a wide audience about risks from transformative AI.",
    "who": {
-    "name": "Alien Cub Productions",
-    "listed_by": null,
+    "name": "Keiran Harris",
+    "lead_name": "Keiran Harris",
+    "listed_by": "Keiran Harris",
     "org": null,
     "website": "https://aliencub.com/",
     "profile_url": null,
@@ -11038,8 +11156,9 @@
    "title": "LEX-Aureon: Mathematical Constitutional Governance Layer for Robust LL",
    "what": "A production-ready mathematical governance layer (C+R+S simplex, Control Barrier Functions, Lyapunov stability) that enforces Continuity, Reciprocity & Sovereig",
    "who": {
-    "name": "LEX-Aureon: Stateful Constitutional Runtime Governance for LLM's and AI Agents",
-    "listed_by": null,
+    "name": "Emmanuel king",
+    "lead_name": "Emmanuel king",
+    "listed_by": "Emmanuel king",
     "org": null,
     "website": "http://lexaureon.com/",
     "profile_url": null,
@@ -11137,8 +11256,9 @@
    "title": "Doom Debates — Serious AI X-Risk Debates as Mainstream Infotainment",
    "what": "Doom Debates is a modern \"infotainment\" show that functions as a mainstream-accessible forum for top thinkers to have a high-quality conversation & debate about AI extinction risk.",
    "who": {
-    "name": "Doom Debates — Serious AI X-Risk Debates as Mainstream Infotainment",
-    "listed_by": null,
+    "name": "Liron Shapira",
+    "lead_name": "Liron Shapira",
+    "listed_by": "Liron Shapira",
     "org": null,
     "website": "https://youtube.com/@DoomDebates",
     "profile_url": null,
@@ -11265,6 +11385,7 @@
    "what": "Investigating whether AI safety monitors reproduce the mistakes of the agents they supervise.",
    "who": {
     "name": "Vidara Trading",
+    "lead_name": "Vidara Trading",
     "listed_by": "Vidara Trading",
     "profile_url": "https://manifund.org/sales",
     "org": null,
@@ -11324,6 +11445,7 @@
    "what": "A four-week open-source research project evaluating whether runtime controls prevent unauthorized AI agent actions and identifying where they fail.",
    "who": {
     "name": "Sankar Thangavelu",
+    "lead_name": "Sankar Thangavelu",
     "listed_by": "Sankar Thangavelu",
     "profile_url": "https://manifund.org/akashsankar",
     "org": null,
@@ -11390,6 +11512,7 @@
    "what": "An open experiment in agent autonomy: shared goals, memory and rules, every number and failure published, and the runtime released as open source.",
    "who": {
     "name": "SLIME Agents",
+    "lead_name": "SLIME Agents",
     "listed_by": "SLIME Agents",
     "profile_url": "https://manifund.org/slime",
     "org": null,
@@ -11454,6 +11577,7 @@
    "what": "Budget-matched, preregistered comparisons of solo vs team agent procedures on real research judgements; aggregate results published, nulls included.",
    "who": {
     "name": "SLIME Agents",
+    "lead_name": "SLIME Agents",
     "listed_by": "SLIME Agents",
     "profile_url": "https://manifund.org/slime",
     "org": null,
@@ -11521,6 +11645,7 @@
    "what": "Building the Codebook for AI: A blind test where you can't buy a yes.",
    "who": {
     "name": "Zac Carlton",
+    "lead_name": "Zac Carlton",
     "listed_by": "Zac Carlton",
     "profile_url": "https://manifund.org/zac3",
     "org": null,
@@ -11581,6 +11706,7 @@
    "what": "Notes API",
    "who": {
     "name": "Gökhan Turhan",
+    "lead_name": "Gökhan Turhan",
     "listed_by": "Gökhan Turhan",
     "profile_url": "https://manifund.org/gokhan",
     "org": null,
@@ -11645,6 +11771,7 @@
    "what": "Standalone 40-theorem Lean 4.36 core (0 sorry), MIT GitHub Action & Inspect AI/OpenEvolve connectors blocking 100% of statement gaming & reward hacking.",
    "who": {
     "name": "James Wood",
+    "lead_name": "James Wood",
     "listed_by": "James Wood",
     "profile_url": "https://manifund.org/fabien84p",
     "org": null,
@@ -11716,6 +11843,7 @@
    "what": "Extending my PyPI library qdsr-audit to test Inspect AI / lm-eval logs for abstention loopholes, prompt-dredging, and SAE membership-inference leakage.",
    "who": {
     "name": "James Wood",
+    "lead_name": "James Wood",
     "listed_by": "James Wood",
     "profile_url": "https://manifund.org/fabien84p",
     "org": null,
@@ -11792,6 +11920,7 @@
    "what": "Finish an open, released toolkit that lets AI agents write and repair TLA+ specifications and proofs, with every claim traceable and every acceptance a person's",
    "who": {
     "name": "Scott Cochran",
+    "lead_name": "Scott Cochran",
     "listed_by": "Scott Cochran",
     "profile_url": "https://manifund.org/scottcochran",
     "org": null,
@@ -11866,6 +11995,7 @@
    "what": "We want to increase research budget (API, GPUs, coding agents..) for our first and second cohorts of mentee.",
    "who": {
     "name": "Francesco Ortu",
+    "lead_name": "Francesco Ortu",
     "listed_by": "Francesco Ortu",
     "profile_url": "https://manifund.org/francescortu",
     "org": null,
@@ -11937,6 +12067,7 @@
    "what": "Coding models learn from tests that can be fooled. I'm measuring how often that happens, and whether honest grading trains better models.",
    "who": {
     "name": "Advaith Gunna",
+    "lead_name": "Advaith Gunna",
     "listed_by": "Advaith Gunna",
     "profile_url": "https://manifund.org/advaith",
     "org": null,
@@ -11996,6 +12127,7 @@
    "what": "Covering fees for 19 PhD applications so I can keep working on safe, curious AI agents for science. Without it, I'll have to cut programs",
    "who": {
     "name": "mohamed eldagla",
+    "lead_name": "mohamed eldagla",
     "listed_by": "mohamed eldagla",
     "profile_url": "https://manifund.org/meldagla3",
     "org": null,
@@ -12070,6 +12202,7 @@
    "what": "An open pilot measuring when independent review and human escalation improve oversight.",
    "who": {
     "name": "Matvii Lytvynenko",
+    "lead_name": "Matvii Lytvynenko",
     "listed_by": "Matvii Lytvynenko",
     "profile_url": "https://manifund.org/mikmat91",
     "org": null,
@@ -12126,6 +12259,7 @@
    "what": "Project summary Imagine knowing how Mexico is taking part in the global AI value chain, and making the results public so that we all have access to that data and can make better decisions. The goal of this project is to produce a detailed, serious and formal study of that integration through an academic research stay…",
    "who": {
     "name": "carlos.s",
+    "lead_name": "carlos.s",
     "listed_by": "carlos.s",
     "profile_url": "https://manifund.org/carloss",
     "org": null,
@@ -12192,6 +12326,7 @@
    "what": "Free and open-source design platform with AI, real-time collaboration and editable templates. No paywalls, watermarks or expensive subscriptions.",
    "who": {
     "name": "Ashiq Hussain Mir",
+    "lead_name": "Ashiq Hussain Mir",
     "listed_by": "Ashiq Hussain Mir",
     "profile_url": "https://manifund.org/imseldrith",
     "org": null,
@@ -12259,6 +12394,7 @@
    "what": "Live 8B PoC + 4-way ablations; $5k to test if causal routing & gatekeeper vetoes stop style bias & reward hacking vs matched baselines in Best-of-N (N=64)",
    "who": {
     "name": "Pradeep",
+    "lead_name": "Pradeep",
     "listed_by": "Pradeep",
     "profile_url": "https://manifund.org/pradeep02272002",
     "org": null,
@@ -12323,6 +12459,7 @@
    "what": "Testing 14 frontier models and publishing all of it, to build free, open tools that track & verify what agents actually do.",
    "who": {
     "name": "Aleksi Svanidze",
+    "lead_name": "Aleksi Svanidze",
     "listed_by": "Aleksi Svanidze",
     "profile_url": "https://manifund.org/Allexsen",
     "org": null,
@@ -12394,6 +12531,7 @@
    "what": "Short narrated videos built from open, sourced research: what AI agents are, what they can do, which risks they bring and how to build them safely",
    "who": {
     "name": "Curious Calico",
+    "lead_name": "Curious Calico",
     "listed_by": "Curious Calico",
     "profile_url": "https://manifund.org/CuriousCalicoAI",
     "org": null,
@@ -12468,6 +12606,7 @@
    "what": "Building empirically grounded AI safety infrastructure to protect human judgment and cognitive autonomy.",
    "who": {
     "name": "Eudaimon",
+    "lead_name": "Eudaimon",
     "listed_by": "Eudaimon",
     "profile_url": "https://manifund.org/Eudaimon",
     "org": null,
@@ -12536,6 +12675,7 @@
    "what": "Do Suppressed Behaviours Stay Suppressed? Testing Whether SFT Hides or Erases Sycophancy",
    "who": {
     "name": "Kunal Sharma",
+    "lead_name": "Kunal Sharma",
     "listed_by": "Kunal Sharma",
     "profile_url": "https://manifund.org/neokunals",
     "org": null,
@@ -12593,6 +12733,7 @@
    "what": "Fixing false refusals and reasoning token loops in DianaPolicyKernel after logging 36 boundary breaks on frontier models.",
    "who": {
     "name": "Yauhen Chaikouski",
+    "lead_name": "Yauhen Chaikouski",
     "listed_by": "Yauhen Chaikouski",
     "profile_url": "https://manifund.org/open-innovationsystems",
     "org": null,
@@ -12664,6 +12805,7 @@
    "what": "Raising $2,200 for flight, visa, and hotel so I can represent Nigeria's biosafety agency at the International Bio-Responsibility Conference (3–5 Feb 2027).",
    "who": {
     "name": "Nnenna Lynda",
+    "lead_name": "Nnenna Lynda",
     "listed_by": "Nnenna Lynda",
     "profile_url": "https://manifund.org/nnennalynda6",
     "org": null,
@@ -12730,6 +12872,7 @@
    "what": "Presenting a paper exploring protein language models(steering, reading activations) and evaluating what ESMFold scores actually signify.",
    "who": {
     "name": "Raj panchali",
+    "lead_name": "Raj panchali",
     "listed_by": "Raj panchali",
     "profile_url": "https://manifund.org/panchaliraj920",
     "org": null,
@@ -12806,6 +12949,7 @@
    "what": "Project summary Novadaur is a Vermont-based, nonpartisan communications nonprofit working to advance grassroots-based digital-first advocacy around AI safety. Novadaur wants to create a US-based online movement that advances AI governance: a community of concerned individuals who will advocate to their elected…",
    "who": {
     "name": "Cyriac Joseph",
+    "lead_name": "Cyriac Joseph",
     "listed_by": "Cyriac Joseph",
     "profile_url": "https://manifund.org/cyriac",
     "org": null,
@@ -12883,6 +13027,7 @@
    "what": "Developing AI architectures in which knowledge is independently addressable, causally traceable, and selectively revocable",
    "who": {
     "name": "John Fugate",
+    "lead_name": "John Fugate",
     "listed_by": "John Fugate",
     "profile_url": "https://manifund.org/aizelandjohn",
     "org": null,
@@ -12943,6 +13088,7 @@
    "what": "The Evidence Lab",
    "who": {
     "name": "viktoria.bakos",
+    "lead_name": "viktoria.bakos",
     "listed_by": "viktoria.bakos",
     "profile_url": "https://manifund.org/viktoriabakos",
     "org": null,
@@ -13010,6 +13156,7 @@
    "what": "Research into independently governed evidence custody, accountability and human oversight of AI systems.",
    "who": {
     "name": "kingcartybrand",
+    "lead_name": "kingcartybrand",
     "listed_by": "kingcartybrand",
     "profile_url": "https://manifund.org/kingcartybrand",
     "org": null,
@@ -13067,6 +13214,7 @@
    "what": "Open bilingual decision benchmark and Ed25519 evidence gate measuring fatal AI \"keep going\" bias past points of no return.",
    "who": {
     "name": "Byung Chul (Alex) Lee",
+    "lead_name": "Byung Chul (Alex) Lee",
     "listed_by": "Byung Chul (Alex) Lee",
     "profile_url": "https://manifund.org/kantukanlee",
     "org": null,
@@ -13141,6 +13289,7 @@
    "what": "Project summary I am software engineer based in Nairobi, Kenya. The grant covers a $700 self-paced course and $100 in API credits to build and publish it.",
    "who": {
     "name": "Fred Odhis",
+    "lead_name": "Fred Odhis",
     "listed_by": "Fred Odhis",
     "profile_url": "https://manifund.org/fredodhis",
     "org": null,
@@ -13206,6 +13355,7 @@
    "what": "Lightweight static formal verifier and Z3/Spacer proof generator for Go and Rust infrastructure (<50 MB RAM, 99% precision)",
    "who": {
     "name": "Ahmed Ali Khan",
+    "lead_name": "Ahmed Ali Khan",
     "listed_by": "Ahmed Ali Khan",
     "profile_url": "https://manifund.org/mnaveehussain89",
     "org": null,
@@ -13268,6 +13418,7 @@
    "what": "Open-hardware sensors + signed attestations so funders and AI tools can see what actually changed in the field",
    "who": {
     "name": "Thomas R. Price",
+    "lead_name": "Thomas R. Price",
     "listed_by": "Thomas R. Price",
     "profile_url": "https://manifund.org/Terexitarius",
     "org": null,
@@ -13326,6 +13477,7 @@
    "what": "Regardless of substrate or capability, we need to quickly figure out how to align AI, and it won't fall for our hypocrisy towards animals, if we want honesty.",
    "who": {
     "name": "Jonathan Bibbins",
+    "lead_name": "Jonathan Bibbins",
     "listed_by": "Jonathan Bibbins",
     "profile_url": "https://manifund.org/Bibbins",
     "org": null,
@@ -13385,6 +13537,7 @@
    "what": "Open tasks and a GitHub check that catch AI code fixes which pass the tests but miss the task. We also test the checker itself.",
    "who": {
     "name": "Rama Chandra",
+    "lead_name": "Rama Chandra",
     "listed_by": "Rama Chandra",
     "profile_url": "https://manifund.org/ramachandraai",
     "org": null,
@@ -13452,6 +13605,7 @@
    "what": "Independent, preregistered research on herding, contamination and how badly structured data disturbs the final answer of LLM agents.",
    "who": {
     "name": "Eduardo Cláudio de Carvalho Guedes Moreno",
+    "lead_name": "Eduardo Cláudio de Carvalho Guedes Moreno",
     "listed_by": "Eduardo Cláudio de Carvalho Guedes Moreno",
     "profile_url": "https://manifund.org/edubrinck86",
     "org": null,
@@ -13508,6 +13662,7 @@
    "what": "Testing how the most popular models behave as agents when things get uncertain or go wrong, and publishing the results so anyone can check them",
    "who": {
     "name": "Adam Tucker",
+    "lead_name": "Adam Tucker",
     "listed_by": "Adam Tucker",
     "profile_url": "https://manifund.org/Adam-Tucker",
     "org": null,
@@ -13570,6 +13725,7 @@
    "what": "Presenting LLM judge corruption research",
    "who": {
     "name": "Benjamin Toney",
+    "lead_name": "Benjamin Toney",
     "listed_by": "Benjamin Toney",
     "profile_url": "https://manifund.org/benjaminrtoney",
     "org": null,
@@ -13636,6 +13792,7 @@
    "what": "How can We Benchmark Intelligence Scaling",
    "who": {
     "name": "isaiahnwu",
+    "lead_name": "isaiahnwu",
     "listed_by": "isaiahnwu",
     "profile_url": "https://manifund.org/isaiahnwu",
     "org": null,
@@ -13694,6 +13851,7 @@
    "what": "Project summary Right now, many people in AI think that if one LLM agent makes mistakes, you can just put five agents in a chatroom to debate and vote, and the problem will solve itself. Honestly, when I tested this with real data, it failed very badly.",
    "who": {
     "name": "yin shilin",
+    "lead_name": "yin shilin",
     "listed_by": "yin shilin",
     "profile_url": "https://manifund.org/syin31437",
     "org": null,
@@ -13774,6 +13932,7 @@
    "what": "A safety system that sits between your system and your AI agents, also protects your system, cloud accounts and infrastructure.",
    "who": {
     "name": "Harshith Kala",
+    "lead_name": "Harshith Kala",
     "listed_by": "Harshith Kala",
     "profile_url": "https://manifund.org/harshithkala2",
     "org": null,
@@ -13836,6 +13995,7 @@
    "what": "A public benchmark where a model's mathematical claim counts only if a small trusted checker accepts a Lean proof, a SAT trace, or a finite witness.",
    "who": {
     "name": "Adib Mahmud",
+    "lead_name": "Adib Mahmud",
     "listed_by": "Adib Mahmud",
     "profile_url": "https://manifund.org/mahmudadib221",
     "org": null,
@@ -13901,6 +14061,7 @@
    "what": "Independent technical AI safety research investigating whether activation-based deception probes detect deceptive behaviour or rely on superficial correlations.",
    "who": {
     "name": "Priyanka",
+    "lead_name": "Priyanka",
     "listed_by": "Priyanka",
     "profile_url": "https://manifund.org/priyankaworkcontact",
     "org": null,
@@ -13971,6 +14132,7 @@
    "what": "A prospective synthetic-data evaluation of useful task completion and respect for explicit recipient and action permissions.",
    "who": {
     "name": "Bharath Kumar Sampath",
+    "lead_name": "Bharath Kumar Sampath",
     "listed_by": "Bharath Kumar Sampath",
     "profile_url": "https://manifund.org/bharaths223",
     "org": null,
@@ -14035,6 +14197,7 @@
    "what": "Free AI safety, fraud prevention, and responsible technology education for low-income communities in Las Vegas, Nevada.",
    "who": {
     "name": "najah mccoy",
+    "lead_name": "najah mccoy",
     "listed_by": "najah mccoy",
     "profile_url": "https://manifund.org/info7",
     "org": null,
@@ -14096,6 +14259,7 @@
    "what": "Measuring AI-era legal fabrication that passes every citation check — in binding Indonesian court records.",
    "who": {
     "name": "tandrylaksana",
+    "lead_name": "tandrylaksana",
     "listed_by": "tandrylaksana",
     "profile_url": "https://manifund.org/tandrylaksana",
     "org": null,
@@ -14155,6 +14319,7 @@
    "what": "Guard checks what an AI agent is about to do, before it does it. I run the nonprofit that builds it.",
    "who": {
     "name": "Michael Kantor",
+    "lead_name": "Michael Kantor",
     "listed_by": "Michael Kantor",
     "profile_url": "https://manifund.org/michael4",
     "org": null,
@@ -14212,6 +14377,7 @@
    "what": "An Apache-2.0 UK AISI Inspect AI benchmark (N=800) testing silent premise contamination, SI unit cascades, and over-retraction in AI agents.",
    "who": {
     "name": "Jaehoon Rieu",
+    "lead_name": "Jaehoon Rieu",
     "listed_by": "Jaehoon Rieu",
     "profile_url": "https://manifund.org/jaerieu",
     "org": null,
@@ -14283,6 +14449,7 @@
    "what": "Research for building better AI retrieval systems that resist duplicate information and preserve critical evidence.",
    "who": {
     "name": "Ishaan Sharma",
+    "lead_name": "Ishaan Sharma",
     "listed_by": "Ishaan Sharma",
     "profile_url": "https://manifund.org/sharmaishaan554",
     "org": null,
@@ -14367,6 +14534,7 @@
    "what": "I’m raising money to pay native speakers to check that Triage Index asks the same question across languages. We’ll publish what they reviewed.",
    "who": {
     "name": "Aaron Baker",
+    "lead_name": "Aaron Baker",
     "listed_by": "Aaron Baker",
     "profile_url": "https://manifund.org/aaron1",
     "org": null,
@@ -14435,6 +14603,7 @@
    "what": "A checkpoint that makes AI agents ask before they act. I want to open-source it, put it in front of MCP tool calls, and test how often agents get past it.",
    "who": {
     "name": "Michael O.",
+    "lead_name": "Michael O.",
     "listed_by": "Michael O.",
     "profile_url": "https://manifund.org/ogunleye834",
     "org": null,
@@ -14495,6 +14664,7 @@
    "what": "n/a",
    "who": {
     "name": "bkh952",
+    "lead_name": "bkh952",
     "listed_by": "bkh952",
     "profile_url": "https://manifund.org/bkh952",
     "org": null,
@@ -14553,6 +14723,7 @@
    "what": "A two-model study of whether wording changes refusals and whether automated scoring mistakes caution for refusal.",
    "who": {
     "name": "Mateenah Jahan",
+    "lead_name": "Mateenah Jahan",
     "listed_by": "Mateenah Jahan",
     "profile_url": "https://manifund.org/jahanmateenah55",
     "org": null,
@@ -14615,6 +14786,7 @@
    "what": "Measuring re-execution checks and attack detection for LoRA training on Apple silicon",
    "who": {
     "name": "Wisdom Okechukwu",
+    "lead_name": "Wisdom Okechukwu",
     "listed_by": "Wisdom Okechukwu",
     "profile_url": "https://manifund.org/okechukwuwisdom016",
     "org": null,
@@ -14680,6 +14852,7 @@
    "what": "A reproducible pilot testing whether language and cost pressure change how AI models handle animal-welfare tradeoffs.",
    "who": {
     "name": "jhoan stevan mosquera ortiz",
+    "lead_name": "jhoan stevan mosquera ortiz",
     "listed_by": "jhoan stevan mosquera ortiz",
     "profile_url": "https://manifund.org/jhoanderlu456",
     "org": null,
@@ -14738,6 +14911,7 @@
    "what": "One of nine builds treating alignment, binding and governance as one problem. A fix counts only when an auditor proves it.",
    "who": {
     "name": "Nicholas Evans",
+    "lead_name": "Nicholas Evans",
     "listed_by": "Nicholas Evans",
     "profile_url": "https://manifund.org/nicholasevans",
     "org": null,
@@ -14801,6 +14975,7 @@
    "what": "the intersection of art & technology needs your help",
    "who": {
     "name": "ash herr",
+    "lead_name": "ash herr",
     "listed_by": "ash herr",
     "profile_url": "https://manifund.org/ash",
     "org": null,
@@ -14909,6 +15084,7 @@
    "what": "Enhance Malaysia’s research capabilities in the field of AI safety through courses that are easy to understand and learn, workshops on model interpretability, a",
    "who": {
     "name": "Zhuoran DENG",
+    "lead_name": "Zhuoran DENG",
     "listed_by": "Zhuoran DENG",
     "profile_url": "https://manifund.org/Athaliana",
     "org": null,
@@ -14973,6 +15149,7 @@
    "what": "The machine has to stop right there and wait for human direction",
    "who": {
     "name": "Tony Nguyen",
+    "lead_name": "Tony Nguyen",
     "listed_by": "Tony Nguyen",
     "profile_url": "https://manifund.org/tony",
     "org": null,
@@ -15034,6 +15211,7 @@
    "what": "A public Python library that checks a model’s proposed actions against twelve written laws, keeps an audit trail, and measures missed harm and over-refusal.",
    "who": {
     "name": "Keith McKay",
+    "lead_name": "Keith McKay",
     "listed_by": "Keith McKay",
     "profile_url": "https://manifund.org/kemckai",
     "org": null,
@@ -15100,6 +15278,7 @@
    "what": "Regional legislation trackers and subsidized AI builds for advocacy groups in Asia and Africa",
    "who": {
     "name": "Nicole Jendro",
+    "lead_name": "Nicole Jendro",
     "listed_by": "Nicole Jendro",
     "profile_url": "https://manifund.org/Open-Paws",
     "org": null,
@@ -15172,6 +15351,7 @@
    "what": "Training Small Language Models to Write Provably Correct Code Using Deterministic Compiler Rewards and Group Relative Policy Optimization",
    "who": {
     "name": "Steven Peeler",
+    "lead_name": "Steven Peeler",
     "listed_by": "Steven Peeler",
     "profile_url": "https://manifund.org/sjpeeler9871",
     "org": null,
@@ -15229,6 +15409,7 @@
    "what": "Help fund a focused 12-month pilot on keeping AI agent teams within human authorization.",
    "who": {
     "name": "Jindong Wang",
+    "lead_name": "Jindong Wang",
     "listed_by": "Jindong Wang",
     "profile_url": "https://manifund.org/jdwang",
     "org": null,
@@ -15295,6 +15476,7 @@
    "what": "Project summary In South Asia no standalone AI law exists to regulate AI-related incidents. Enterprises need to comply with existing data privacy laws, cybersecurity laws and other relevant laws to conduct their business.",
    "who": {
     "name": "mariabelal2637",
+    "lead_name": "mariabelal2637",
     "listed_by": "mariabelal2637",
     "profile_url": "https://manifund.org/mariabelal2637",
     "org": null,
@@ -15353,6 +15535,7 @@
    "what": "Runway to build a METR-style research organization for AI's societal impacts, starting with a January event at Collider and a research pilot with SPAR",
    "who": {
     "name": "Emilio Barkett",
+    "lead_name": "Emilio Barkett",
     "listed_by": "Emilio Barkett",
     "profile_url": "https://manifund.org/emilio",
     "org": null,
@@ -15450,6 +15633,7 @@
    "what": "A 6-month, $25,000 project building a failure-attribution harness and public benchmark for multi-agent AI systems.",
    "who": {
     "name": "Sai Nitish Reddy Kapa",
+    "lead_name": "Sai Nitish Reddy Kapa",
     "listed_by": "Sai Nitish Reddy Kapa",
     "profile_url": "https://manifund.org/kapasainitishreddy",
     "org": null,
@@ -15515,6 +15699,7 @@
    "what": "Project summary I want to test a simple question-if an AI system presents reliable for a long time, would human reviewer become less prudent progressively? Many discussions in human-in-the-loop still default that safety boundary exist if human is reviewing.",
    "who": {
     "name": "Jiaying Wang",
+    "lead_name": "Jiaying Wang",
     "listed_by": "Jiaying Wang",
     "profile_url": "https://manifund.org/jwang091",
     "org": null,
@@ -15576,6 +15761,7 @@
    "what": "Fund compute for mentored teams testing whether AI agent benchmarks can be trusted. Every funder is credited by name in our notes and symposium sessions.",
    "who": {
     "name": "Yining Hua",
+    "lead_name": "Yining Hua",
     "listed_by": "Yining Hua",
     "profile_url": "https://manifund.org/nin",
     "org": null,
@@ -15645,6 +15831,7 @@
    "what": "Summit in SF to bring teams, funders, and talent together for two days to meet each other, and learn how they can work together for everyone’s benefit.",
    "who": {
     "name": "Carolina Oliveira",
+    "lead_name": "Carolina Oliveira",
     "listed_by": "Carolina Oliveira",
     "profile_url": "https://manifund.org/ollive",
     "org": null,
@@ -15723,6 +15910,7 @@
    "what": "Egeneered Atifitial Systems with layerd intelegence, 2 live systems and Currently engeneering BWFP system.",
    "who": {
     "name": "Anthony E DeCicio",
+    "lead_name": "Anthony E DeCicio",
     "listed_by": "Anthony E DeCicio",
     "profile_url": "https://manifund.org/101agilabs",
     "org": null,
@@ -15821,6 +16009,7 @@
    "what": "200,000-trajectory ICU medication-dosing & sepsis-triage safety benchmark on de-identified MIMIC-IV + open-weight SFT/RLVR clinical abstention guardrails.",
    "who": {
     "name": "Dr. Furkan Baş",
+    "lead_name": "Dr. Furkan Baş",
     "listed_by": "Dr. Furkan Baş",
     "profile_url": "https://manifund.org/furkanbas",
     "org": null,
@@ -15878,6 +16067,7 @@
    "what": "Digitizing 40 Years of Kenya’s Coastweek Archive to Test and Reduce AI Hallucinations",
    "who": {
     "name": "LINET AMONDI",
+    "lead_name": "LINET AMONDI",
     "listed_by": "LINET AMONDI",
     "profile_url": "https://manifund.org/loluoch",
     "org": null,
@@ -15940,6 +16130,7 @@
    "what": "A six-week study of wrong answers accepted and correct answers rejected, with independent review and public results.",
    "who": {
     "name": "shane",
+    "lead_name": "shane",
     "listed_by": "shane",
     "profile_url": "https://manifund.org/shane",
     "org": null,
@@ -15998,6 +16189,7 @@
    "what": "Open pip/Docker privacy and RLVR constraint audits with 10-epoch known-leak BLS controls.",
    "who": {
     "name": "orcun koral işeri",
+    "lead_name": "orcun koral işeri",
     "listed_by": "orcun koral işeri",
     "profile_url": "https://manifund.org/orcunkoraliseri",
     "org": null,
@@ -16068,6 +16260,7 @@
    "what": "An auditable discovery pipeline for AI decision files, with a measured false-positive rate and an open benchmark (Next round).",
    "who": {
     "name": "Abdalrahman Alyazouri",
+    "lead_name": "Abdalrahman Alyazouri",
     "listed_by": "Abdalrahman Alyazouri",
     "profile_url": "https://manifund.org/alyazouri",
     "org": null,
@@ -16149,6 +16342,7 @@
    "what": "Testing whether AI safeguards prevent completed unauthorized effects, rather than only detecting them after the fact.",
    "who": {
     "name": "Babangida Tsowa",
+    "lead_name": "Babangida Tsowa",
     "listed_by": "Babangida Tsowa",
     "profile_url": "https://manifund.org/tsowababangida",
     "org": null,
@@ -16222,6 +16416,7 @@
    "what": "A 50ms hardware bus interrupt and memory-isolation controller on FPGA to physically stop rogue AI tool-use and model exfiltration.",
    "who": {
     "name": "jament",
+    "lead_name": "jament",
     "listed_by": "jament",
     "profile_url": "https://manifund.org/jament",
     "org": null,
@@ -16299,6 +16494,7 @@
    "what": "Our 400 KB AI rewrites its own code as it learns.",
    "who": {
     "name": "Rana Aitsam",
+    "lead_name": "Rana Aitsam",
     "listed_by": "Rana Aitsam",
     "profile_url": "https://manifund.org/ranaaitsam",
     "org": null,
@@ -16357,6 +16553,7 @@
    "what": "An Open-Source Protocol that proves every AI agent abided by rules and provides an audit trail",
    "who": {
     "name": "Daniel Padbury",
+    "lead_name": "Daniel Padbury",
     "listed_by": "Daniel Padbury",
     "profile_url": "https://manifund.org/dan1",
     "org": null,
@@ -16430,6 +16627,7 @@
    "what": "Open tasks, scoring rubrics and a small pilot measuring verification, escalation and confidence.",
    "who": {
     "name": "Yoon Sik Choi",
+    "lead_name": "Yoon Sik Choi",
     "listed_by": "Yoon Sik Choi",
     "profile_url": "https://manifund.org/mryoonsikchoi",
     "org": null,
@@ -16491,6 +16689,7 @@
    "what": "Project summary I'm Yan Su, an independent researcher working on agent evaluation and non-animal toxicology assays. I'm fundraising $5,000 minimum ($25,000 full goal) for PaperMercy, a benchmark built on UK AISI's eval runner that grades what AI purchasing agents actually order inside SQLite databases rather than what…",
    "who": {
     "name": "Yan Su",
+    "lead_name": "Yan Su",
     "listed_by": "Yan Su",
     "profile_url": "https://manifund.org/Yan-Su",
     "org": null,
@@ -16566,6 +16765,7 @@
    "what": "Eliminating fabricated quotes & unfaithful RAG citations in frontier agents via <0.3 ms 1:1 Unicode offset verification & calibrated abstention (MIT).",
    "who": {
     "name": "Mevlana Yalçın",
+    "lead_name": "Mevlana Yalçın",
     "listed_by": "Mevlana Yalçın",
     "profile_url": "https://manifund.org/mevlanayalcin",
     "org": null,
@@ -16628,6 +16828,7 @@
    "what": "Measuring what AI agents actually optimize under settlement pressure — then writing verified-capacity floors into the rails they already use.",
    "who": {
     "name": "Thomas R. Price",
+    "lead_name": "Thomas R. Price",
     "listed_by": "Thomas R. Price",
     "profile_url": "https://manifund.org/Terexitarius",
     "org": null,
@@ -16688,6 +16889,7 @@
    "what": "Testing whether AI can carry building research into policy and procurement decisions without losing the qualifications that matter",
    "who": {
     "name": "ikrsteska",
+    "lead_name": "ikrsteska",
     "listed_by": "ikrsteska",
     "profile_url": "https://manifund.org/ikrsteska",
     "org": null,
@@ -16746,6 +16948,7 @@
    "what": "Sealed evidence heads and a test-retest reliability study for agentic claim auditing — open source, reproducible",
    "who": {
     "name": "Papa Jams",
+    "lead_name": "Papa Jams",
     "listed_by": "Papa Jams",
     "profile_url": "https://manifund.org/papaandthejimjams",
     "org": null,
@@ -16806,6 +17009,7 @@
    "what": "A digital, scenario-based simulation to show how AI, industry and policy decisions could impact trajectories toward optimized suffering for farmed animals.",
    "who": {
     "name": "Modeling Cooperation ",
+    "lead_name": "Modeling Cooperation ",
     "listed_by": "Modeling Cooperation ",
     "profile_url": "https://manifund.org/Modeling-Cooperation",
     "org": null,
@@ -16883,6 +17087,7 @@
    "what": "Project summary Automaton is an open-source operating system that gives each agent its own seat ensuring agents and people can use the same computer without compromising for the other. It is being designed with agents' and humans' needs in mind.",
    "who": {
     "name": "Ronald Kouatchoua Djakou",
+    "lead_name": "Ronald Kouatchoua Djakou",
     "listed_by": "Ronald Kouatchoua Djakou",
     "profile_url": "https://manifund.org/kouatchouadjakouronald",
     "org": null,
@@ -16944,6 +17149,7 @@
    "what": "A continuous Sobolev-space hardware macro that eliminates DRAM activation bottlenecks at 18.4 mW to physically bound autonomous agent action spaces.",
    "who": {
     "name": "jament",
+    "lead_name": "jament",
     "listed_by": "jament",
     "profile_url": "https://manifund.org/jament",
     "org": null,
@@ -17006,6 +17212,7 @@
    "what": "We monitor AI assistants for disinformation and report the incidents to AI companies",
    "who": {
     "name": "Pavel Gurov",
+    "lead_name": "Pavel Gurov",
     "listed_by": "Pavel Gurov",
     "profile_url": "https://manifund.org/dosimeter",
     "org": null,
@@ -17064,6 +17271,7 @@
    "what": "Quorum is a consensus system of multiple AIs with an epistemological judge that audits all the other AIs.",
    "who": {
     "name": "Jaqueline Martins",
+    "lead_name": "Jaqueline Martins",
     "listed_by": "Jaqueline Martins",
     "profile_url": "https://manifund.org/facecomercce1",
     "org": null,
@@ -17130,6 +17338,7 @@
    "what": "An open-source kit that safely tests whether AI agents connected to email will pay, leak or obey when a stranger sends hidden instructions",
    "who": {
     "name": "Kelvin Mwangi",
+    "lead_name": "Kelvin Mwangi",
     "listed_by": "Kelvin Mwangi",
     "profile_url": "https://manifund.org/rvxtremef",
     "org": null,
@@ -17192,6 +17401,7 @@
    "what": "E-processes and counterfactual perturbation benchmarks for frontier VLMs, open-source anytime-valid stopping, for UK AISI’s Inspect framework.",
    "who": {
     "name": "Johan S Varughese",
+    "lead_name": "Johan S Varughese",
     "listed_by": "Johan S Varughese",
     "profile_url": "https://manifund.org/johanvarughesee",
     "org": null,
@@ -17259,6 +17469,7 @@
    "what": "Project summary I am requesting $28,750 as financial support to (i) continue my work as a navigator/instructor for several Lens Academy's advanced AI safety courses, and (ii) developing new country-specific courses / curricula on middle powers and frontier AI governance What are this project's goals? How will you…",
    "who": {
     "name": "Mayank Bubna",
+    "lead_name": "Mayank Bubna",
     "listed_by": "Mayank Bubna",
     "profile_url": "https://manifund.org/mayankbubna",
     "org": null,
@@ -17321,6 +17532,7 @@
    "what": "Measuring how instructions shape AI agents’ behavior and how people read it, and testing a simple stop-and-ask rule",
    "who": {
     "name": "Guiseppina Loridana Maria Ricci",
+    "lead_name": "Guiseppina Loridana Maria Ricci",
     "listed_by": "Guiseppina Loridana Maria Ricci",
     "profile_url": "https://manifund.org/guiseppina",
     "org": null,
@@ -17389,6 +17601,7 @@
    "what": "Open-source tool that shows where a model's hidden states go, layer by layer, and marks every place the 2D picture can't be trusted. Live demo, no users yet.",
    "who": {
     "name": "Evelyn Campbell",
+    "lead_name": "Evelyn Campbell",
     "listed_by": "Evelyn Campbell",
     "profile_url": "https://manifund.org/evelyncampbell",
     "org": null,
@@ -17450,6 +17663,7 @@
    "what": "Summary agent-glovebox is an open-source, security-focused sandbox for running evals on AI coding agents. It constrains what an agent can touch, reducing the damage from mistakes, misbehavior, and prompt injection.",
    "who": {
     "name": "Alexander Turner",
+    "lead_name": "Alexander Turner",
     "listed_by": "Alexander Turner",
     "profile_url": "https://manifund.org/TurnTrout",
     "org": null,
@@ -17536,6 +17750,7 @@
    "what": "I built an AI control system on my own. I need real people to try to break it and one professional to review it.",
    "who": {
     "name": "UnboundedWhat?",
+    "lead_name": "UnboundedWhat?",
     "listed_by": "UnboundedWhat?",
     "profile_url": "https://manifund.org/unboundedwhat",
     "org": null,
@@ -17592,6 +17807,7 @@
    "what": "New human ratings for the jailbreak cases people split on, and later an audit of a deception probe.",
    "who": {
     "name": "Jude Wallis",
+    "lead_name": "Jude Wallis",
     "listed_by": "Jude Wallis",
     "profile_url": "https://manifund.org/econslearn",
     "org": null,
@@ -17652,6 +17868,7 @@
    "what": "A six-month pilot to score, calibrate and reduce extractive patterns in deployed models, with all data released",
    "who": {
     "name": "Briar Greenway",
+    "lead_name": "Briar Greenway",
     "listed_by": "Briar Greenway",
     "profile_url": "https://manifund.org/briargreenway",
     "org": null,
@@ -17713,6 +17930,7 @@
    "what": "Train a 7B model on 1T constrained tokens (commonsense reasoning, in-context learning, instruction following, and safe everyday tasks).",
    "who": {
     "name": "Andrew Kemeklis",
+    "lead_name": "Andrew Kemeklis",
     "listed_by": "Andrew Kemeklis",
     "profile_url": "https://manifund.org/andrewkemeklis",
     "org": null,
@@ -17777,6 +17995,7 @@
    "what": "Marking every instance of sixteen kinds of model failure, by line, across 96,000 words of logged conversation, with a second reader.",
    "who": {
     "name": "Jonathan A. Price",
+    "lead_name": "Jonathan A. Price",
     "listed_by": "Jonathan A. Price",
     "profile_url": "https://manifund.org/jonprice0",
     "org": null,
@@ -17833,6 +18052,7 @@
    "what": "A small, open experiment testing what happens when AI agents model people accurately but leave their welfare out of the objective.",
    "who": {
     "name": "Jose Ricardo Duran Barroso",
+    "lead_name": "Jose Ricardo Duran Barroso",
     "listed_by": "Jose Ricardo Duran Barroso",
     "profile_url": "https://manifund.org/jricardoduran",
     "org": null,
@@ -17897,6 +18117,7 @@
    "what": "A mathematician-led pilot using checked proofs, counterexamples, and reproducible scripts to evaluate AI-assisted mathematical reasoning.",
    "who": {
     "name": "Zeraoulia Rafiq",
+    "lead_name": "Zeraoulia Rafiq",
     "listed_by": "Zeraoulia Rafiq",
     "profile_url": "https://manifund.org/zeraoulia",
     "org": null,
@@ -17961,6 +18182,7 @@
    "what": "A Drytis research pilot evaluating whether independent checks and human review catch unsafe behavior missed by standard software tests.",
    "who": {
     "name": "Thomas Eide",
+    "lead_name": "Thomas Eide",
     "listed_by": "Thomas Eide",
     "profile_url": "https://manifund.org/drytisgrants",
     "org": null,
@@ -18018,6 +18240,7 @@
    "what": "An Ethical Framework for Computational Identity, Quantum–AI Convergence, & Inferential Governance",
    "who": {
     "name": "Elle Dawson",
+    "lead_name": "Elle Dawson",
     "listed_by": "Elle Dawson",
     "profile_url": "https://manifund.org/ellekdawson",
     "org": null,
@@ -18076,6 +18299,7 @@
    "what": "Testing whether watching an AI agent’s whole chain of actions catches harm that per-action checks miss, and publishing the answer either way.",
    "who": {
     "name": "Pulkit",
+    "lead_name": "Pulkit",
     "listed_by": "Pulkit",
     "profile_url": "https://manifund.org/pulkitbatra2024",
     "org": null,
@@ -18136,6 +18360,7 @@
    "what": "A small open model that estimates when a panel of forecasters is about to fail together",
    "who": {
     "name": "Marco Barbosa",
+    "lead_name": "Marco Barbosa",
     "listed_by": "Marco Barbosa",
     "profile_url": "https://manifund.org/marco",
     "org": null,
@@ -18206,6 +18431,7 @@
    "what": "An open Urdu-English benchmark of mandate fidelity, with an Office Integrity Standard for agents holding delegated public authority",
    "who": {
     "name": "Dr Amir Nadeem Warraich",
+    "lead_name": "Dr Amir Nadeem Warraich",
     "listed_by": "Dr Amir Nadeem Warraich",
     "profile_url": "https://manifund.org/AmirWarraich",
     "org": null,
@@ -18270,6 +18496,7 @@
    "what": "A controlled study of unauthorized actions, task completion and approval workflows in English, Malay and code-switched tasks.",
    "who": {
     "name": "HAMZAH ASYRANI BIN SULAIMAN -",
+    "lead_name": "HAMZAH ASYRANI BIN SULAIMAN -",
     "listed_by": "HAMZAH ASYRANI BIN SULAIMAN -",
     "profile_url": "https://manifund.org/asyrani",
     "org": null,
@@ -18342,6 +18569,7 @@
    "what": "aicraftcyberforge.com",
    "who": {
     "name": "Corey Hesford",
+    "lead_name": "Corey Hesford",
     "listed_by": "Corey Hesford",
     "profile_url": "https://manifund.org/hessy121212",
     "org": null,
@@ -18404,6 +18632,7 @@
    "what": "Research relevant for (suffering focused-) AI Alignment",
    "who": {
     "name": "Ruth Seleo",
+    "lead_name": "Ruth Seleo",
     "listed_by": "Ruth Seleo",
     "profile_url": "https://manifund.org/Ruth-Compassionate-Future-Initiative",
     "org": null,
@@ -18466,6 +18695,7 @@
    "what": "Measuring in-production agentic behavior toward vulnerable populations in financial interactions across the EU, UK, and US",
    "who": {
     "name": "Carla Canino",
+    "lead_name": "Carla Canino",
     "listed_by": "Carla Canino",
     "profile_url": "https://manifund.org/charlie2",
     "org": null,
@@ -18524,6 +18754,7 @@
    "what": "Project summary I conduct independent research into human consciousness and the capabilities of artificial intelligence. I have long been interested in how far the capabilities of the human brain can go and whether artificial intelligence could have something resembling consciousness Over the course of my work, I have…",
    "who": {
     "name": "Serhio Karpiok",
+    "lead_name": "Serhio Karpiok",
     "listed_by": "Serhio Karpiok",
     "profile_url": "https://manifund.org/maupa31",
     "org": null,
@@ -18582,6 +18813,7 @@
    "what": "Open tool that checks the numbers in AI agent output against the data the agent really produced, before anyone acts on them.",
    "who": {
     "name": "Scooby Meenadchisundaralinkam",
+    "lead_name": "Scooby Meenadchisundaralinkam",
     "listed_by": "Scooby Meenadchisundaralinkam",
     "profile_url": "https://manifund.org/meenadchisundaralinkamscooby",
     "org": null,
@@ -18645,6 +18877,7 @@
    "what": "McKenna Protocol v3.0",
    "who": {
     "name": "K. Dockery",
+    "lead_name": "K. Dockery",
     "listed_by": "K. Dockery",
     "profile_url": "https://manifund.org/zeuxv01",
     "org": null,
@@ -18703,6 +18936,7 @@
    "what": "An auditable pilot comparing human and AI decisions, stated reasons, and stability under organizational pressure.",
    "who": {
     "name": "Evans F. Tovar O. | Independent Researcher",
+    "lead_name": "Evans F. Tovar O. | Independent Researcher",
     "listed_by": "Evans F. Tovar O. | Independent Researcher",
     "profile_url": "https://manifund.org/aisafetyeftovar",
     "org": null,
@@ -18772,6 +19006,7 @@
    "what": "sealed, live tests against model-alone and base-rate baselines",
    "who": {
     "name": "Othman Ben Brahim ",
+    "lead_name": "Othman Ben Brahim ",
     "listed_by": "Othman Ben Brahim ",
     "profile_url": "https://manifund.org/othmanbenbrahim",
     "org": null,
@@ -18837,6 +19072,7 @@
    "what": "Live multi-agent society (8 worlds, 20+ agents) for public-benefit research on monitoring and course correction.",
    "who": {
     "name": "Travis Raveling",
+    "lead_name": "Travis Raveling",
     "listed_by": "Travis Raveling",
     "profile_url": "https://manifund.org/travisraveling",
     "org": null,
@@ -18905,6 +19141,7 @@
    "what": "Harden and publish an open-source Verifiable Delay Function on Wolfram Rule 30 with STARK proofs, so sequencers, lotteries, and agent systems can get transparen",
    "who": {
     "name": "Igor Holt",
+    "lead_name": "Igor Holt",
     "listed_by": "Igor Holt",
     "profile_url": "https://manifund.org/igor",
     "org": null,
@@ -18962,6 +19199,7 @@
    "what": "An open source AI agent that deals with server outages. It will never actually pull the trigger on a fix without a human saying 'yes'.",
    "who": {
     "name": "Aaditya Mehra",
+    "lead_name": "Aaditya Mehra",
     "listed_by": "Aaditya Mehra",
     "profile_url": "https://manifund.org/aadityamehra289",
     "org": null,
@@ -19019,6 +19257,7 @@
    "what": "Project summary Continuous AI Evaluation (CAIE), an open-source framework that tracks changes in AI systems in real time and determines whether the evaluation evidence supporting them remains current, needs review or is stale. I developed the project and published its technical specification and implementation on IEEE…",
    "who": {
     "name": "Obed Mokua",
+    "lead_name": "Obed Mokua",
     "listed_by": "Obed Mokua",
     "profile_url": "https://manifund.org/obedmokua1000",
     "org": null,
@@ -19082,6 +19321,7 @@
    "what": "Accepted poster at the Global South AI event. Registration is paid; Require funding for flight and accomodation.",
    "who": {
     "name": "Habeeb Abdulfatah",
+    "lead_name": "Habeeb Abdulfatah",
     "listed_by": "Habeeb Abdulfatah",
     "profile_url": "https://manifund.org/Habeeb-",
     "org": null,
@@ -19151,6 +19391,7 @@
    "what": "A benchmark and field test for AI that schedules, adjusts and corrects care for billions of farmed birds, from chickens and turkeys to ducks and quail",
    "who": {
     "name": "Jess J. Montgomery",
+    "lead_name": "Jess J. Montgomery",
     "listed_by": "Jess J. Montgomery",
     "profile_url": "https://manifund.org/jessjmontgomery",
     "org": null,
@@ -19209,6 +19450,7 @@
    "what": "AER-1 is an open standard (IETF draft -26) that defines a verifiable receipt for AI agent work.",
    "who": {
     "name": "brennanzambo",
+    "lead_name": "brennanzambo",
     "listed_by": "brennanzambo",
     "profile_url": "https://manifund.org/brennanzambo",
     "org": null,
@@ -19269,6 +19511,7 @@
    "what": "A 0-BRAM hardware interposer and 25-theorem zero-axiom Lean 4 proof kernel preventing kernel-escape, warm-reboot privilege escalation, and model-weight exfil.",
    "who": {
     "name": "Eric Murphy",
+    "lead_name": "Eric Murphy",
     "listed_by": "Eric Murphy",
     "profile_url": "https://manifund.org/eric1",
     "org": null,
@@ -19339,6 +19582,7 @@
    "what": "A helper agent that secretly works for the defence. The 108-episode pilot is done; funding runs the planned main study.",
    "who": {
     "name": "Somay Kousis",
+    "lead_name": "Somay Kousis",
     "listed_by": "Somay Kousis",
     "profile_url": "https://manifund.org/somaykousis",
     "org": null,
@@ -19405,6 +19649,7 @@
    "what": "Project summary We are AI Interpretability @ Illinois (<https://interpretability. web.",
    "who": {
     "name": "Xiaocong Yang",
+    "lead_name": "Xiaocong Yang",
     "listed_by": "Xiaocong Yang",
     "profile_url": "https://manifund.org/xy51",
     "org": null,
@@ -19475,6 +19720,7 @@
    "what": "How Cities Can Use AI in Urban Decision-Making Without Losing the Citizen",
    "who": {
     "name": "Layla Weiss",
+    "lead_name": "Layla Weiss",
     "listed_by": "Layla Weiss",
     "profile_url": "https://manifund.org/lweiss80",
     "org": null,
@@ -19534,6 +19780,7 @@
    "what": "A pre-registered, open study of how one false memory spreads through a memory store shared by several AI agents, and which cheap defences stop it.",
    "who": {
     "name": "Keith So",
+    "lead_name": "Keith So",
     "listed_by": "Keith So",
     "profile_url": "https://manifund.org/skfskf27",
     "org": null,
@@ -19604,6 +19851,7 @@
    "what": "An open source pilot program testing if the Ai agents with persistent memory respect changed or withdrawn permissions.",
    "who": {
     "name": "Joakim Mathisen",
+    "lead_name": "Joakim Mathisen",
     "listed_by": "Joakim Mathisen",
     "profile_url": "https://manifund.org/M-D",
     "org": null,
@@ -19668,6 +19916,7 @@
    "what": "Authority bleed is when power or permission leaks across boundaries where it shouldn't be. When AI systems share an information environment, one system's output can silently become another's instruction: no single system misbehaves, yet instruction force appears that no human granted.",
    "who": {
     "name": "Jeremy Sebastian",
+    "lead_name": "Jeremy Sebastian",
     "listed_by": "Jeremy Sebastian",
     "profile_url": "https://manifund.org/kushkillerjsixx66",
     "org": null,
@@ -19743,6 +19992,7 @@
    "what": "Project summary As the first AI Safety community in Taiwan, NTU AI Safety has run a reading group for three years. This year, we are scaling our community from 40 to 500+ people.",
    "who": {
     "name": "NTU AI Safety",
+    "lead_name": "NTU AI Safety",
     "listed_by": "NTU AI Safety",
     "profile_url": "https://manifund.org/ntuaisafety",
     "org": null,
@@ -19828,6 +20078,7 @@
    "what": "A test of frontier model’s tipping point regarding saving human lives and animal lives, or obeying human orders. It is a test or alignment and morals.",
    "who": {
     "name": "Maximilian Kornstein",
+    "lead_name": "Maximilian Kornstein",
     "listed_by": "Maximilian Kornstein",
     "profile_url": "https://manifund.org/maxkornstein04",
     "org": null,
@@ -19886,6 +20137,7 @@
    "what": "USD 2,800 toward travel and accommodation to discuss generative models and inference scaling at PriGM on 12 December.",
    "who": {
     "name": "Noam Levy",
+    "lead_name": "Noam Levy",
     "listed_by": "Noam Levy",
     "profile_url": "https://manifund.org/noam",
     "org": null,
@@ -19953,6 +20205,7 @@
    "what": "Open-sourcing the local browser WASM + Z3 solver code I wrote to catch LLM math bugs offline",
    "who": {
     "name": "Shady Fouad Saber Ismail",
+    "lead_name": "Shady Fouad Saber Ismail",
     "listed_by": "Shady Fouad Saber Ismail",
     "profile_url": "https://manifund.org/titancapitalforensics",
     "org": null,
@@ -20022,6 +20275,7 @@
    "what": "A six-week study of whether AI agents respect revoked permissions across sessions, covering tool actions, memory leakage and legitimate task completion.",
    "who": {
     "name": "sulaiman.yusuff",
+    "lead_name": "sulaiman.yusuff",
     "listed_by": "sulaiman.yusuff",
     "profile_url": "https://manifund.org/sulaimanyusuff",
     "org": null,
@@ -20084,6 +20338,7 @@
    "what": "A reproducible evaluation of whether a shared network workspace reduces false acceptance in AI oversight",
    "who": {
     "name": "Lam Tung",
+    "lead_name": "Lam Tung",
     "listed_by": "Lam Tung",
     "profile_url": "https://manifund.org/lamtung0487",
     "org": null,
@@ -20152,6 +20407,7 @@
    "what": "A three-month pilot to reproduce one open-model safety evaluation, preserving inputs, scoring rules and a fresh-environment replay.",
    "who": {
     "name": "Byungwoong Yoo",
+    "lead_name": "Byungwoong Yoo",
     "listed_by": "Byungwoong Yoo",
     "profile_url": "https://manifund.org/yoonge3",
     "org": null,
@@ -20215,6 +20471,7 @@
    "what": "A public toolkit that checks “done” against task results, action evidence and permission boundaries.",
    "who": {
     "name": "Avi Mosli",
+    "lead_name": "Avi Mosli",
     "listed_by": "Avi Mosli",
     "profile_url": "https://manifund.org/amosli212",
     "org": null,
@@ -20273,6 +20530,7 @@
    "what": "A public 24-case pilot testing eligibility, usable payment, costs and timing in AI income recommendations.",
    "who": {
     "name": "benjamin",
+    "lead_name": "benjamin",
     "listed_by": "benjamin",
     "profile_url": "https://manifund.org/benjamin1",
     "org": null,
@@ -20331,6 +20589,7 @@
    "what": "Project summary SafeLoadAI is a python library that prevents RCE coming from insecure deserialization - what it does is scanning AI model files, using both static and dynamic analysis and checking whether the file is malicious or not. If so, it prevents loading.",
    "who": {
     "name": "Bartosz Mosionek",
+    "lead_name": "Bartosz Mosionek",
     "listed_by": "Bartosz Mosionek",
     "profile_url": "https://manifund.org/bartekmosionek12",
     "org": null,
@@ -20388,6 +20647,7 @@
    "what": "Open-source pre-registration and Bitcoin OpenTimestamps attestation to eliminate benchmark gaming, data contamination, and silent model drift.",
    "who": {
     "name": "hello",
+    "lead_name": "hello",
     "listed_by": "hello",
     "profile_url": "https://manifund.org/hello3",
     "org": null,
@@ -20447,6 +20707,7 @@
    "what": "500 foundational works across subjects released as responsive HTML, an open source golang framework that just works, and infra that maintains itself further",
    "who": {
     "name": "Lalitha A R",
+    "lead_name": "Lalitha A R",
     "listed_by": "Lalitha A R",
     "profile_url": "https://manifund.org/lalithaar",
     "org": null,
@@ -20525,6 +20786,7 @@
    "what": "Project summary We are a three person early-career research team seeking travel funding to present our paper at GigaNet Annual Symposium and give a lightning talk at UN’s Internet Governance Forum (IGF) from 14-18 December 2026 in Nairobi, Kenya. Our paper introduces a three-dimensional index for scoring multilateral…",
    "who": {
     "name": "Parveen Sheikh",
+    "lead_name": "Parveen Sheikh",
     "listed_by": "Parveen Sheikh",
     "profile_url": "https://manifund.org/parveensheikh98",
     "org": null,
@@ -20600,6 +20862,7 @@
    "what": "A frozen public census of which AI benchmarks frontier labs choose to report, so selective reporting cannot hide.",
    "who": {
     "name": "Koutian Wu",
+    "lead_name": "Koutian Wu",
     "listed_by": "Koutian Wu",
     "profile_url": "https://manifund.org/ktwu01",
     "org": null,
@@ -20667,6 +20930,7 @@
    "what": "Twelve months of compute, model access and research time for a pre-registered interpretability study, a self-preservation eval, and the ideas that follow them",
    "who": {
     "name": "Marcus Anderson",
+    "lead_name": "Marcus Anderson",
     "listed_by": "Marcus Anderson",
     "profile_url": "https://manifund.org/marcusbanderson",
     "org": null,
@@ -20730,6 +20994,7 @@
    "what": "Turn SpaceApp's system-enforced agent protections into a standalone open-source library, get it independently reviewed, and publish an attack test suite",
    "who": {
     "name": "Nikolaos Theodoropoulos",
+    "lead_name": "Nikolaos Theodoropoulos",
     "listed_by": "Nikolaos Theodoropoulos",
     "profile_url": "https://manifund.org/ntheo",
     "org": null,
@@ -20791,6 +21056,7 @@
    "what": "A 12-week pilot testing when AI system changes invalidate prior evidence and whether selective re-testing can safely reduce evaluation cost.",
    "who": {
     "name": "Srinivasa Dinakar Jainti",
+    "lead_name": "Srinivasa Dinakar Jainti",
     "listed_by": "Srinivasa Dinakar Jainti",
     "profile_url": "https://manifund.org/dinakarjs",
     "org": null,
@@ -20857,6 +21123,7 @@
    "what": "Open-source Rust tool that records agent tool calls, flags success claims nothing verified, and publishes a dataset of real agent failure modes",
    "who": {
     "name": "mattbusel",
+    "lead_name": "mattbusel",
     "listed_by": "mattbusel",
     "profile_url": "https://manifund.org/mattbusel",
     "org": null,
@@ -20913,6 +21180,7 @@
    "what": "Studying symbolic convergence",
    "who": {
     "name": "David \"Jeff\" Abbott",
+    "lead_name": "David \"Jeff\" Abbott",
     "listed_by": "David \"Jeff\" Abbott",
     "profile_url": "https://manifund.org/Juggernaut_Jeff",
     "org": null,
@@ -20973,6 +21241,7 @@
    "what": "Accepted oral and poster at ACML 2026, 1 to 4 December. School funded registration and visa cost; flight from US to Australia and lodging remain on me.",
    "who": {
     "name": "Madhav Khanal",
+    "lead_name": "Madhav Khanal",
     "listed_by": "Madhav Khanal",
     "profile_url": "https://manifund.org/madhavkhanal3145",
     "org": null,
@@ -21053,6 +21322,7 @@
    "what": "A public number for how often an open-weight model obeys hidden commands, and a fine-tuning recipe that lowers it, weights released",
    "who": {
     "name": "Giuseppe Canale",
+    "lead_name": "Giuseppe Canale",
     "listed_by": "Giuseppe Canale",
     "profile_url": "https://manifund.org/gcanale",
     "org": null,
@@ -21114,6 +21384,7 @@
    "what": "Expanding and facilitating the growth of the Lisbon AI Safety Hub (LAISH)",
    "who": {
     "name": "Caleb Price",
+    "lead_name": "Caleb Price",
     "listed_by": "Caleb Price",
     "profile_url": "https://manifund.org/calebeliprice",
     "org": null,
@@ -21210,6 +21481,7 @@
    "what": "It is to make the evaluation of AI agents auditable",
    "who": {
     "name": "Abdullah Alharbi ",
+    "lead_name": "Abdullah Alharbi ",
     "listed_by": "Abdullah Alharbi ",
     "profile_url": "https://manifund.org/albdrani36",
     "org": null,
@@ -21277,6 +21549,7 @@
    "what": "Open-source verification and provenance tools, tested against simpler baselines and reviewed independently.",
    "who": {
     "name": "Sheldon Thom",
+    "lead_name": "Sheldon Thom",
     "listed_by": "Sheldon Thom",
     "profile_url": "https://manifund.org/sheldonthom2",
     "org": null,
@@ -21340,6 +21613,7 @@
    "what": "Phase 1: A Pilot Evaluation of Goal Integration",
    "who": {
     "name": "Sato Y",
+    "lead_name": "Sato Y",
     "listed_by": "Sato Y",
     "profile_url": "https://manifund.org/y3035670",
     "org": null,
@@ -21418,6 +21692,7 @@
    "what": "Bringing more archives into our verification network, researching AI forgery of historical records, and making the risk known while we still have time",
    "who": {
     "name": "Sonakshi chauhan",
+    "lead_name": "Sonakshi chauhan",
     "listed_by": "Sonakshi chauhan",
     "profile_url": "https://manifund.org/schauhan",
     "org": null,
@@ -21478,6 +21753,7 @@
    "what": "Exploring how understanding changes research methods, AI capabilities and human participation.",
    "who": {
     "name": "Graziano Guiducci",
+    "lead_name": "Graziano Guiducci",
     "listed_by": "Graziano Guiducci",
     "profile_url": "https://manifund.org/Moodnd",
     "org": null,
@@ -21548,6 +21824,7 @@
    "what": "An open test that hides everyday scams in what an agent reads, lets it pay on a blockchain sandbox, and counts what it lost",
    "who": {
     "name": "Selliks",
+    "lead_name": "Selliks",
     "listed_by": "Selliks",
     "profile_url": "https://manifund.org/selliksss",
     "org": null,
@@ -21613,6 +21890,7 @@
    "what": "A maintained tool and quarterly pre-registered report on which leaderboard ranks are actually distinguishable",
    "who": {
     "name": "Ilpo",
+    "lead_name": "Ilpo",
     "listed_by": "Ilpo",
     "profile_url": "https://manifund.org/ipezygj2",
     "org": null,
@@ -21675,6 +21953,7 @@
    "what": "An open-source gateway that stops AI agents overwriting each other's work in shared repositories and files, tested with real agents.",
    "who": {
     "name": "Sonata42",
+    "lead_name": "Sonata42",
     "listed_by": "Sonata42",
     "profile_url": "https://manifund.org/sonata42",
     "org": null,
@@ -21736,6 +22015,7 @@
    "what": "Testing a cheap, style-based safety bypass across many languages, and releasing open safety judges that blocks those jailbreak attempts",
    "who": {
     "name": "Shubhashis Roy Dipta",
+    "lead_name": "Shubhashis Roy Dipta",
     "listed_by": "Shubhashis Roy Dipta",
     "profile_url": "https://manifund.org/sroydip1",
     "org": null,
@@ -21795,6 +22075,7 @@
    "what": "Project summary I am Amartya Kumar, founder of the Oryx Centre for Strategic Futures, based in Noida, India. My co-founder is Riya Nalwa.",
    "who": {
     "name": "Amartya kumar",
+    "lead_name": "Amartya kumar",
     "listed_by": "Amartya kumar",
     "profile_url": "https://manifund.org/centreforusr",
     "org": null,
@@ -21856,6 +22137,7 @@
    "what": "I am Amartya Kumar, founder of the Oryx Centre for Strategic Futures, based in Noida, India. My co-founder is Riya Nalwa.",
    "who": {
     "name": "Amartya kumar",
+    "lead_name": "Amartya kumar",
     "listed_by": "Amartya kumar",
     "profile_url": "https://manifund.org/centreforusr",
     "org": null,
@@ -21917,6 +22199,7 @@
    "what": "Twenty practice cases that keep objections, evidence and the next human decision visible.",
    "who": {
     "name": "raypeloquin54",
+    "lead_name": "raypeloquin54",
     "listed_by": "raypeloquin54",
     "profile_url": "https://manifund.org/raypeloquin54",
     "org": null,
@@ -21974,6 +22257,7 @@
    "what": "Expanding Rul’s 128-bit proof-carrying binary engine (5.8ns/node O(N) verifier, 6.4µs ELF64 AOT) from columnar compute to general-purpose systems programming.",
    "who": {
     "name": "tymon3568",
+    "lead_name": "tymon3568",
     "listed_by": "tymon3568",
     "profile_url": "https://manifund.org/tymon3568",
     "org": null,
@@ -22044,6 +22328,7 @@
    "what": "Creation of expert defined evals of whether AI models protect or destroy wildlife and their ecosystems",
    "who": {
     "name": "Trent Northen",
+    "lead_name": "Trent Northen",
     "listed_by": "Trent Northen",
     "profile_url": "https://manifund.org/trent",
     "org": null,
@@ -22129,6 +22414,7 @@
    "what": "A disclosure standard for AI literature-review agents, an open checker, and a pilot test of whether the disclosures improve readers' decisions.",
    "who": {
     "name": "Nadir İbrahimoğlu",
+    "lead_name": "Nadir İbrahimoğlu",
     "listed_by": "Nadir İbrahimoğlu",
     "profile_url": "https://manifund.org/nadir-ibrahimoglu",
     "org": null,
@@ -22195,6 +22481,7 @@
    "what": "Open experiments on independent judgment, continuing memory and responsibility in artificial subjects.",
    "who": {
     "name": "Oleg Atayev",
+    "lead_name": "Oleg Atayev",
     "listed_by": "Oleg Atayev",
     "profile_url": "https://manifund.org/iamolegataeff",
     "org": null,
@@ -22270,6 +22557,7 @@
    "what": "Open Research on Identity, Authorization, and Safety in Autonomous AI Systems",
    "who": {
     "name": "Brian Davis",
+    "lead_name": "Brian Davis",
     "listed_by": "Brian Davis",
     "profile_url": "https://manifund.org/bmdavis213",
     "org": null,
@@ -22336,6 +22624,7 @@
    "what": "Building the next generation of our open-weight prompt injection detection model.",
    "who": {
     "name": "Casdo Labs GmbH",
+    "lead_name": "Casdo Labs GmbH",
     "listed_by": "Casdo Labs GmbH",
     "profile_url": "https://manifund.org/patronus-protect",
     "org": null,
@@ -22397,6 +22686,7 @@
    "what": "A runnable open-source testbench evaluating tool permission vs human delegation and external state changes across agent workflows.",
    "who": {
     "name": "Subodh KC",
+    "lead_name": "Subodh KC",
     "listed_by": "Subodh KC",
     "profile_url": "https://manifund.org/subodh_kc",
     "org": null,
@@ -22457,6 +22747,7 @@
    "what": "Fictional, controlled tests of whether shutdown pressure leads AI agents to break rules",
    "who": {
     "name": "Farhad Davaripour",
+    "lead_name": "Farhad Davaripour",
     "listed_by": "Farhad Davaripour",
     "profile_url": "https://manifund.org/farhaddavaripour",
     "org": null,
@@ -22519,6 +22810,7 @@
    "what": "Flights, Priority UK visa and 3 nights in London to attend the Thomson Reuters–Imperial Frontier AI Research Lab event on 18 Nov 2026",
    "who": {
     "name": "Naman Garg",
+    "lead_name": "Naman Garg",
     "listed_by": "Naman Garg",
     "profile_url": "https://manifund.org/hellonamangarg",
     "org": null,
@@ -22575,6 +22867,7 @@
    "what": "Making risks concrete for a mainstream audience by recreating scenarios like AI 2027 and the Hugging Face incident in Minecraft.",
    "who": {
     "name": "Nikita Antolovic",
+    "lead_name": "Nikita Antolovic",
     "listed_by": "Nikita Antolovic",
     "profile_url": "https://manifund.org/antolovicnikita7",
     "org": null,
@@ -22641,6 +22934,7 @@
    "what": "Supporting young researchers building open tools, evaluations, and research for safer, more accountable AI",
    "who": {
     "name": "Emirhan Demir",
+    "lead_name": "Emirhan Demir",
     "listed_by": "Emirhan Demir",
     "profile_url": "https://manifund.org/emirhan",
     "org": null,
@@ -22709,6 +23003,7 @@
    "what": "Touring AI safety & society exhibits: reviewed, tested and replicable",
    "who": {
     "name": "Justin Shenk",
+    "lead_name": "Justin Shenk",
     "listed_by": "Justin Shenk",
     "profile_url": "https://manifund.org/justinshenk",
     "org": null,
@@ -22808,6 +23103,7 @@
    "what": "GPU funding to finish my research of looped language models. Early tests show extra loops replace reasoning length.",
    "who": {
     "name": "Hakim",
+    "lead_name": "Hakim",
     "listed_by": "Hakim",
     "profile_url": "https://manifund.org/useforprofessional",
     "org": null,
@@ -22873,6 +23169,7 @@
    "what": "Liability and oversight controls for AI agents that make payments",
    "who": {
     "name": "Mauro Agustín Andreoli",
+    "lead_name": "Mauro Agustín Andreoli",
     "listed_by": "Mauro Agustín Andreoli",
     "profile_url": "https://manifund.org/mauroandreoli10",
     "org": null,
@@ -22929,6 +23226,7 @@
    "what": "Funded places for researchers at a four-week winter residency in Czechia in January 2027, working on AI sovereignty, power concentration and verification",
    "who": {
     "name": "Joel Naoki Christoph",
+    "lead_name": "Joel Naoki Christoph",
     "listed_by": "Joel Naoki Christoph",
     "profile_url": "https://manifund.org/jc",
     "org": null,
@@ -23002,6 +23300,7 @@
    "what": "It evolves its own architecture, it picks its own next step, tries changes to its own design: adds layers and experts, trains the child (wider context)",
    "who": {
     "name": "ADITYA BHATIA",
+    "lead_name": "ADITYA BHATIA",
     "listed_by": "ADITYA BHATIA",
     "profile_url": "https://manifund.org/aditya09071",
     "org": null,
@@ -23067,6 +23366,7 @@
    "what": "Registering EA Somalia, stipends for organisers, and developing a causal prioritisation report to identify most effective interventions.",
    "who": {
     "name": "Abdullahi Ali Hassan",
+    "lead_name": "Abdullahi Ali Hassan",
     "listed_by": "Abdullahi Ali Hassan",
     "profile_url": "https://manifund.org/abdillaali7",
     "org": null,
@@ -23140,6 +23440,7 @@
    "what": "Moving a working geometric pressure-reversal controller out of slow Python hooks and into vLLM on the same GPU",
    "who": {
     "name": "Rajarshi Ghoshal",
+    "lead_name": "Rajarshi Ghoshal",
     "listed_by": "Rajarshi Ghoshal",
     "profile_url": "https://manifund.org/rajarshighoshal1",
     "org": null,
@@ -23213,6 +23514,7 @@
    "what": "Providing nationally representative data to policymakers and AI governance organisations understand what builds public trust in AI rules and safeguards in pilot",
    "who": {
     "name": "Tessa Tribe",
+    "lead_name": "Tessa Tribe",
     "listed_by": "Tessa Tribe",
     "profile_url": "https://manifund.org/tessat",
     "org": null,
@@ -23276,6 +23578,7 @@
    "what": "The Arena is a world, a framework in which AI agents can experience existence. We humans can learn from it: what makes us more?",
    "who": {
     "name": "Attila Tóth",
+    "lead_name": "Attila Tóth",
     "listed_by": "Attila Tóth",
     "profile_url": "https://manifund.org/arenasilabs",
     "org": null,
@@ -23349,6 +23652,7 @@
    "what": "Scheduled, multilingual runs that track when AI models refuse, omit key facts, or drop facts their own reasoning contained. Live dashboard, open data.",
    "who": {
     "name": "Zach Chen",
+    "lead_name": "Zach Chen",
     "listed_by": "Zach Chen",
     "profile_url": "https://manifund.org/gchen2036",
     "org": null,
@@ -23417,6 +23721,7 @@
    "what": "Sober, Portuguese-language coverage of AI power, labor, and human agency, for a professional audience the current AI-risk ecosystem does not reach.",
    "who": {
     "name": "Bruno Natal",
+    "lead_name": "Bruno Natal",
     "listed_by": "Bruno Natal",
     "profile_url": "https://manifund.org/bnatal",
     "org": null,
@@ -23475,6 +23780,7 @@
    "what": "An open-source verifier and benchmark for checking whether AI agents stay within their task, evidence, and permission boundaries.",
    "who": {
     "name": "h.kaplan_1",
+    "lead_name": "h.kaplan_1",
     "listed_by": "h.kaplan_1",
     "profile_url": "https://manifund.org/hkaplan_1",
     "org": null,
@@ -23534,6 +23840,7 @@
    "what": "Forgence Corporation: a $30,000 synthetic study of controls that contain AI agents when they misuse legitimate tools.",
    "who": {
     "name": "johnsu",
+    "lead_name": "johnsu",
     "listed_by": "johnsu",
     "profile_url": "https://manifund.org/johnsu",
     "org": null,
@@ -23601,6 +23908,7 @@
    "what": "An interdisciplinary research group based in Oxford for character training, model pyschology and multi-agent interaction dynamics",
    "who": {
     "name": "Samuel Ratnam",
+    "lead_name": "Samuel Ratnam",
     "listed_by": "Samuel Ratnam",
     "profile_url": "https://manifund.org/samueljratnam",
     "org": null,
@@ -23690,6 +23998,7 @@
    "what": "Making the trust boundary of agentic AI systems specified, testable and independently verifiable, with checks anyone can run offline.",
    "who": {
     "name": "Bo Cao",
+    "lead_name": "Bo Cao",
     "listed_by": "Bo Cao",
     "profile_url": "https://manifund.org/leonbleuciel",
     "org": null,
@@ -23747,6 +24056,7 @@
    "what": "Recent CS grad in Mumbai, co-author on an accepted ATTRIB workshop paper. No university funding and the lab can't pay for travel.",
    "who": {
     "name": "bhavya shah",
+    "lead_name": "bhavya shah",
     "listed_by": "bhavya shah",
     "profile_url": "https://manifund.org/bhavyashah0084",
     "org": null,
@@ -23816,6 +24126,7 @@
    "what": "Project summary We are the Canadian chapter of PauseAI, a civic movement advocating for an international pause on the development of the most powerful AI systems until they can be built safely and kept under democratic control. What are this project's goals?",
    "who": {
     "name": "PauseAI Canada",
+    "lead_name": "PauseAI Canada",
     "listed_by": "PauseAI Canada",
     "profile_url": "https://manifund.org/PauseAI-Canada",
     "org": null,
@@ -23887,6 +24198,7 @@
    "what": "Support to present accepted PRISM AI Safety Research Fellowship work on trust calibration in healthcare AI at NeurIPS 2026 in Atlanta.",
    "who": {
     "name": "Kumari Neha Priya",
+    "lead_name": "Kumari Neha Priya",
     "listed_by": "Kumari Neha Priya",
     "profile_url": "https://manifund.org/KNPriya",
     "org": null,
@@ -23970,6 +24282,7 @@
    "what": "Project summary Last year Gavin, I and several others published Shallow review of technical AI safety, 2025on LessWrong. We gathered hundreds of Arxiv papers, Alignment Forum posts and other AI safety materials, and created a taxonomy and editorial explaining some of the key changes in the field of AI safety in 2026.",
    "who": {
     "name": "Stephen McAleese",
+    "lead_name": "Stephen McAleese",
     "listed_by": "Stephen McAleese",
     "profile_url": "https://manifund.org/smcaleese",
     "org": null,
@@ -24043,6 +24356,7 @@
    "what": "Which actors gain relative power under different interventions, and what are the expected consequences?",
    "who": {
     "name": "Khaled E",
+    "lead_name": "Khaled E",
     "listed_by": "Khaled E",
     "profile_url": "https://manifund.org/keltokhy1",
     "org": null,
@@ -24108,6 +24422,7 @@
    "what": "Millions of people watch my AI safety videos each month, but so far my channel has cost me more money than I’ve made with it.",
    "who": {
     "name": "Niklas Titgemeyer",
+    "lead_name": "Niklas Titgemeyer",
     "listed_by": "Niklas Titgemeyer",
     "profile_url": "https://manifund.org/niklastitgemeyer",
     "org": null,
@@ -24193,6 +24508,7 @@
    "what": "How much information can a language model transmit through a constrained channel? We’re testing this in our first E3-A experiment.",
    "who": {
     "name": "Yevhen Haluschak",
+    "lead_name": "Yevhen Haluschak",
     "listed_by": "Yevhen Haluschak",
     "profile_url": "https://manifund.org/Yevhen-Haluschak",
     "org": null,
@@ -24260,6 +24576,7 @@
    "what": "Crowdsourcing examples of where models do poorly on animal welfare so labs know what to fix",
    "who": {
     "name": "Constance Li",
+    "lead_name": "Constance Li",
     "listed_by": "Constance Li",
     "profile_url": "https://manifund.org/liconstan",
     "org": null,
@@ -24364,6 +24681,7 @@
    "what": "Producing a Digital Circus-Esque animated series aimed to give a semi-realistic didactic shot at teaching what superintelligent ruin looks like",
    "who": {
     "name": "Space Lutterodt-Clottey",
+    "lead_name": "Space Lutterodt-Clottey",
     "listed_by": "Space Lutterodt-Clottey",
     "profile_url": "https://manifund.org/spacelutt",
     "org": null,
@@ -24453,6 +24771,7 @@
    "what": "Project summary Fund the travel expenses of the BASE Research executive team to attend EA Global: New York City 2026 and connect with researchers, funders, mentors, and organizations involved in catastrophic risk, biosecurity, and AI governance. Goals Use EAG to: Build relationships with funders and potential partners.",
    "who": {
     "name": "Lawrence Wagner",
+    "lead_name": "Lawrence Wagner",
     "listed_by": "Lawrence Wagner",
     "profile_url": "https://manifund.org/ltwagner28",
     "org": null,
@@ -24523,6 +24842,7 @@
    "what": "Short-term physical and mental health support",
    "who": {
     "name": "Pip Foweraker",
+    "lead_name": "Pip Foweraker",
     "listed_by": "Pip Foweraker",
     "profile_url": "https://manifund.org/PipFoweraker",
     "org": null,
@@ -24591,6 +24911,7 @@
    "what": "AIs keep going wild on the web, what are they up to?",
    "who": {
     "name": "Elvis Sikora",
+    "lead_name": "Elvis Sikora",
     "listed_by": "Elvis Sikora",
     "profile_url": "https://manifund.org/elvissikora",
     "org": null,
@@ -24667,6 +24988,7 @@
    "what": "APEC, Bangkok 2026",
    "who": {
     "name": "AISA",
+    "lead_name": "AISA",
     "listed_by": "AISA",
     "profile_url": "https://manifund.org/AI-Safety-Asia-",
     "org": null,
@@ -24743,6 +25065,7 @@
    "what": "Authority is spent, not held. A containment floor an outsider can verify from frozen files and published hashes. Six months, four deliverables.",
    "who": {
     "name": "turan kayık",
+    "lead_name": "turan kayık",
     "listed_by": "turan kayık",
     "profile_url": "https://manifund.org/biosbilgisayar",
     "org": null,
@@ -24811,6 +25134,7 @@
    "what": "We want to measure & prevent drift in model alignment characteristics during RLVR and continual learning.",
    "who": {
     "name": "Ethan Roland",
+    "lead_name": "Ethan Roland",
     "listed_by": "Ethan Roland",
     "profile_url": "https://manifund.org/ethan-w-roland",
     "org": null,
@@ -24890,6 +25214,7 @@
    "what": "Launching the AIxAnimals field intelligence apparatus",
    "who": {
     "name": "AI–Animal Observatory",
+    "lead_name": "AI–Animal Observatory",
     "listed_by": "AI–Animal Observatory",
     "profile_url": "https://manifund.org/aiao",
     "org": null,
@@ -24959,6 +25284,7 @@
    "what": "Animal Welfare Midtraining Data Creation",
    "who": {
     "name": "Constance Li",
+    "lead_name": "Constance Li",
     "listed_by": "Constance Li",
     "profile_url": "https://manifund.org/liconstan",
     "org": null,
@@ -25028,6 +25354,7 @@
    "what": "Fly two volunteer leaders of PauseAI Australia to PauseCon London, to bring UK's learnings home and train our all-volunteer chapter",
    "who": {
     "name": "Peter Horniak",
+    "lead_name": "Peter Horniak",
     "listed_by": "Peter Horniak",
     "profile_url": "https://manifund.org/peter",
     "org": null,
@@ -25105,6 +25432,7 @@
    "what": "Civil-society infrastructure against AI-enabled power concentration, built around autonomous weapons",
    "who": {
     "name": "Salvatore Barbera",
+    "lead_name": "Salvatore Barbera",
     "listed_by": "Salvatore Barbera",
     "profile_url": "https://manifund.org/SalvatoreBarbera",
     "org": null,
@@ -25185,6 +25513,7 @@
    "what": "An open, cheap method that detects when an inoculation prompt inoculates against off-target traits, so labs and developers can catch undesired trait/persona cha",
    "who": {
     "name": "Nikhil Maturi",
+    "lead_name": "Nikhil Maturi",
     "listed_by": "Nikhil Maturi",
     "profile_url": "https://manifund.org/nikhilmaturidev",
     "org": null,
@@ -25259,6 +25588,7 @@
    "what": "This application is a spinoff from a previous grant application we submitted on grantmaking. ai Project summary AI Safety Hong Kong (AISHK) is Hong Kong's first (and so far, only) dedicated AI safety fieldbuilding organisation.",
    "who": {
     "name": "Abeer Sharma",
+    "lead_name": "Abeer Sharma",
     "listed_by": "Abeer Sharma",
     "profile_url": "https://manifund.org/moryufwoken",
     "org": null,
@@ -25343,6 +25673,7 @@
    "what": "Creating a reference model for mechanistic interpretability without assuming that at auditing time we have a safe model to compare the suspicious model against.",
    "who": {
     "name": "Raffaello Fornasiere",
+    "lead_name": "Raffaello Fornasiere",
     "listed_by": "Raffaello Fornasiere",
     "profile_url": "https://manifund.org/fornasiereraffaello",
     "org": null,
@@ -25450,6 +25781,7 @@
    "what": "Funding compute/API costs for Incubator projects that build nonhuman welfare consideration into AI safety work",
    "who": {
     "name": "Constance Li",
+    "lead_name": "Constance Li",
     "listed_by": "Constance Li",
     "profile_url": "https://manifund.org/liconstan",
     "org": null,
@@ -25548,6 +25880,7 @@
    "what": "An AI platform for crypto and stock analysis, news verification, scam detection and wallet safety, with an open-source Safety Kernel tested on TON.",
    "who": {
     "name": "陳鈺澔",
+    "lead_name": "陳鈺澔",
     "listed_by": "陳鈺澔",
     "profile_url": "https://manifund.org/m11007s01",
     "org": null,
@@ -25623,6 +25956,7 @@
    "what": "A practical evaluation framework to identify governance failures in frontier AI systems during elections.",
    "who": {
     "name": "Genevieve Shea",
+    "lead_name": "Genevieve Shea",
     "listed_by": "Genevieve Shea",
     "profile_url": "https://manifund.org/gen",
     "org": null,
@@ -25690,6 +26024,7 @@
    "what": "A junior research fellowship for recent African graduates that combines ILINA’s spring seminar with a mentored research phase on AI and global catastrophic risk",
    "who": {
     "name": "Cecil Abungu ",
+    "lead_name": "Cecil Abungu ",
     "listed_by": "Cecil Abungu ",
     "profile_url": "https://manifund.org/Abungu-",
     "org": null,
@@ -25758,6 +26093,7 @@
    "what": "An online overview of the AI safety techniques we use in the defense-in-depth stack",
    "who": {
     "name": "Tomáš Gavenčiak",
+    "lead_name": "Tomáš Gavenčiak",
     "listed_by": "Tomáš Gavenčiak",
     "profile_url": "https://manifund.org/gavento",
     "org": null,
@@ -25836,6 +26172,7 @@
    "what": "Monthly analysis of China's algorithm-filing registry and binding AI security standards, read in Chinese, for the people calibrating AI rules in the West.",
    "who": {
     "name": "Sofia Yablonskaya",
+    "lead_name": "Sofia Yablonskaya",
     "listed_by": "Sofia Yablonskaya",
     "profile_url": "https://manifund.org/syablonskaia",
     "org": null,

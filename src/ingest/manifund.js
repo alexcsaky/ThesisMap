@@ -40,7 +40,7 @@ function normalise(p, fetchedAt, cfg) {
     created_at: p.created_at,
     title: p.title,
     what: excerpt(p.blurb, 320) || firstSentences(desc, 2),
-    who: { name: leadName, listed_by: leadName, profile_url: p.profiles?.username ? `https://manifund.org/${p.profiles.username}` : null, org: null, website: null, kind: 'unknown' },
+    who: { name: leadName, lead_name: p.profiles?.full_name || null, listed_by: leadName, profile_url: p.profiles?.username ? `https://manifund.org/${p.profiles.username}` : null, org: null, website: null, kind: 'unknown' },
     amount: { min: p.min_funding || null, ideal: p.funding_goal || null, currency: 'USD', status: 'verified as the ask', source_url: url },
     platform_tags: (p.causes || []).map((c) => c.title),
     stage: p.stage,

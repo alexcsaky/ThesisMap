@@ -422,8 +422,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function typeInto(text) {
   const el = $('#input');
   el.value = '';
-  const step = Math.max(1, Math.ceil(text.length / 60));
-  for (let i = 0; i < text.length; i += step) { el.value = text.slice(0, i + step); await sleep(18); }
+  const step = 3;
+  for (let i = 0; i < text.length; i += step) { if (!state.demo) return; el.value = text.slice(0, i + step); await sleep(28); }
 }
 async function playDemo() {
   if (state.demo) return;
@@ -431,18 +431,19 @@ async function playDemo() {
   await startSession('demo');
   let guard = 0;
   while (state.session.stage !== 'results' && guard++ < 40 && state.demo) {
-    await sleep(900);
+    await sleep(state.session.stage === 'crux' ? 3200 : 1800);
     const inp = await api(`/api/sessions/${state.session.id}/persona-next`);
     if (inp.done) break;
     if (state.session.stage === 'confirm') {
       state.statuses = inp.statuses;
       renderChat();
-      await sleep(1600);
+      await sleep(3500);
       await send({ statuses: inp.statuses });
       continue;
     }
     if (inp.text) await typeInto(inp.text);
-    await sleep(500);
+    if (!state.demo) break;
+    await sleep(700);
     await send(inp);
   }
   state.demo = false;

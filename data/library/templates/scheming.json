@@ -254,9 +254,7 @@
     "conceal its intentions",
     "sabotage safety research",
     "backdoor",
-    "goal guarding",
     "gradient hacking",
-    "two-faced ai",
     "manipulate its trainers",
     "deception",
     "pretend",
@@ -311,7 +309,7 @@
     },
     {
       "title": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training",
-      "author": "Evan Hubinger, Carson Denison, Jesse Mu, Monte MacDiarmid, David Duvenaud, Nicholas Schiefer, Ethan Perez et al.",
+      "author": "Evan Hubinger, Carson Denison, Jesse Mu, Mike Lambert, Meg Tong, Monte MacDiarmid et al.",
       "url": "https://www.alignmentforum.org/posts/ZAsJv7xijKTfZkMtr/sleeper-agents-training-deceptive-llms-that-persist-through",
       "publisher": "Alignment Forum",
       "year": 2024,

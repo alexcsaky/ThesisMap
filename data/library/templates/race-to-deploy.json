@@ -123,7 +123,7 @@
       "depart_keywords": ["we can fix problems later", "ordinary harms", "normal technology", "learn from mistakes", "recoverable"]
     }
   ],
-  "match_keywords": ["race", "arms race", "ai race", "race to the bottom", "racing", "competitive pressure", "competition between labs", "us-china", "race with china", "geopolitics", "first mover advantage", "winner takes all", "deploy before it's safe", "rushing", "rushed deployment", "cutting corners", "profit motive", "commercial pressure", "move fast and break things", "can't verify safety", "untested systems", "no one can slow down", "if we don't someone else will", "collective action problem", "prisoner's dilemma", "tragedy of the commons", "pause", "slow down ai", "regulation", "international treaty", "unilateral restraint", "safety vs speed"],
+  "match_keywords": ["race", "arms race", "ai race", "race to the bottom", "racing", "competitive pressure", "competition between labs", "us-china", "race with china", "geopolitics", "first mover advantage", "winner takes all", "deploy before it's safe", "rushing", "rushed deployment", "cutting corners", "profit motive", "commercial pressure", "move fast and break things", "can't verify safety", "untested systems", "no one can slow down", "if we don't someone else will", "collective action problem", "prisoner's dilemma", "tragedy of the commons", "pause", "slow down ai", "international treaty", "unilateral restraint", "safety vs speed", "unregulated"],
   "related_templates": ["automated-ai-rnd", "power-seeking", "gradual-disempowerment"],
   "sources": [
     {

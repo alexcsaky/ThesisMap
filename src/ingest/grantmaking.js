@@ -63,6 +63,7 @@ async function readEndorsements(log) {
       byProject[pid] = (o.endorsers || []).map((e) => ({ name: e.displayName || e.name, provenance: e.provenance || e.source || null }));
       if (o.opportunity?.importSource) byProject[pid].importSource = o.opportunity.importSource;
       byProject[pid].tags = o.opportunity?.tags || [];
+      byProject[pid].lead = o.leadPerson?.name || null;
     }
     if (opps.length < 50) break;
   }
@@ -147,8 +148,9 @@ function normalise(a, project, org, grants, endorsers) {
     title: a.title,
     what: excerpt(a.oneLiner, 320) || firstSentences(a.summary, 2),
     who: {
-      name: org?.name || a.project?.name || a.title,
-      listed_by: org?.name || null,
+      name: org?.name || endorsers.lead || a.project?.name || a.title,
+      lead_name: endorsers.lead || null,
+      listed_by: org?.name || endorsers.lead || null,
       org: org ? { name: org.name, website: org.websiteUrl, type: org.orgType } : null,
       website: project?.websiteUrl || org?.websiteUrl || null,
       profile_url: org ? `${PAGE_HOST}/orgs/${org.id}` : null,

@@ -163,22 +163,31 @@ function fill(s, c) { return s.replaceAll('{step}', c.step_label.toLowerCase()).
 // related work on Manifund or grantmaking.ai. Professional information only, each with its source.
 function publicPeople(c, t, opportunities) {
   const people = [];
-  for (const s of t?.sources || []) {
-    for (const a of String(s.author || '').split(/,| and |&/).map((x) => x.trim()).filter((x) => x && !/et al|staff|team|unknown/i.test(x) && x.split(' ').length <= 4)) {
-      people.push({ name: a, basis: `Author of "${s.title}" (${s.publisher || 'publication'}, ${s.year || 'n.d.'}), a source for the ${t.name} template.`, source_url: s.url, kind: 'author' });
-    }
-  }
+  // Related public work first: listings of the same kind of work, then authors of the most relevant sources.
   const related = opportunities
-    .filter((o) => (o._ivs?.[c.intervention]?.score || 0) >= 0.5 && o.source !== 'private' && o.who?.name && o.who.name !== 'Unknown')
+    .filter((o) => (o._ivs?.[c.intervention]?.score || 0) >= 0.5 && o.source !== 'private' && (o.who?.org?.name || looksLikeName(o.who?.lead_name)))
     .sort((a, b) => (b._ivs[c.intervention].score) - (a._ivs[c.intervention].score))
     .slice(0, 3);
   for (const o of related) {
-    people.push({ name: o.who.org?.name || o.who.name, basis: `Publicly listed related work on ${o.source_label}: "${o.title}". Listing details are claimed by the applicant.`, source_url: o.source_url, kind: o.who.org ? 'organisation' : 'listed project lead' });
+    people.push({ name: o.who.org?.name || o.who.lead_name, basis: `Publicly listed related work on ${o.source_label}: "${o.title}". Listing details are claimed by the applicant.`, source_url: o.source_url, kind: o.who.org ? 'organisation' : 'listed project lead' });
+  }
+  const rankedSources = [...(t?.sources || [])]
+    .map((src) => ({ src, rel: (classify({ summary: `${src.title} ${src.summary || ''}`, lay: true })[c.intervention]?.score || 0) + (src.role === 'primary' ? 0.05 : 0) }))
+    .sort((a, b) => b.rel - a.rel)
+    .slice(0, 2)
+    .map((x) => x.src);
+  for (const s of rankedSources) {
+    for (const a of String(s.author || '').split(/,| and |&/).map((x) => x.trim()).filter((x) => x && !/et al|staff|team|unknown/i.test(x) && x.split(' ').length <= 4).slice(0, 3)) {
+      people.push({ name: a, basis: `Author of "${s.title}" (${s.publisher || 'publication'}, ${s.year || 'n.d.'}), a source for the ${t.name} template.`, source_url: s.url, kind: 'author' });
+    }
   }
   const seen = new Set();
   return people.filter((p) => { const k = p.name.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6)
     .map((p) => ({ ...p, label: 'Suggestion for you to check. Public professional information only; no contact details.' }));
 }
+
+// A lead name from a listing is used only if it looks like a real person's name (two or more capitalised words).
+function looksLikeName(n) { return typeof n === 'string' && /^[A-Z\u00C0-\u017F][\p{L}'.-]+(\s+[A-Z\u00C0-\u017F][\p{L}'.-]+)+$/u.test(n.trim()) && n.length < 50; }
 
 function matchTalent(rows, c) {
   if (!rows.length) return { connected: false, matches: [] };
