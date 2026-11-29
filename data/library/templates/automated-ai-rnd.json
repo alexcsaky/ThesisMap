@@ -53,7 +53,7 @@
         {
           "view": "Diminishing returns to research and physical bottlenecks such as compute for experiments mean that automation speeds progress up without producing an explosion.",
           "implication": "Gives oversight more time to keep up and reduces the urgency of developer-internal control relative to broader governance.",
-          "source": "https://link.springer.com/article/10.1007/s11098-024-02143-5"
+          "source": "https://doi.org/10.1007/s11098-024-02143-5"
         },
         {
           "view": "Takeoff will be continuous: AI will be very useful, including for safety work, well before it is decisively superhuman, so change will be fast but not discontinuous.",
@@ -174,10 +174,10 @@
     {
       "title": "Against the singularity hypothesis",
       "author": "David Thorstad",
-      "url": "https://link.springer.com/article/10.1007/s11098-024-02143-5",
+      "url": "https://doi.org/10.1007/s11098-024-02143-5",
       "publisher": "other",
       "year": 2024,
-      "summary": "A peer-reviewed philosophy paper (Philosophical Studies) arguing that the hypothesis of a self-reinforcing intelligence explosion is less plausible than often assumed, citing diminishing research returns, bottlenecks and other physical constraints on growth.",
+      "summary": "A peer-reviewed philosophy paper (Philosophical Studies) arguing that the hypothesis of self-improving AI quickly becoming orders of magnitude more intelligent than humans rests on undersupported growth assumptions, pointing to reasons such as ideas getting harder to find, bottlenecks and physical constraints.",
       "role": "critique"
     }
   ]

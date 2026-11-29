@@ -87,7 +87,7 @@ function renderTurn(t, live) {
     if (t.followup) html += `<span class="follow">${esc(t.followup)}</span>`;
   }
   if (t.departure && t.sub === 'challenge') {
-    html += t.departure.source ? `<span class="hint">Who argues this: ${link(t.departure.source, t.departure.source)}</span>` : '';
+    html += t.departure.source ? `<span class="hint">Who argues this: ${link(t.departure.source, t.departure.source_title || t.departure.source)}</span>` : '';
   }
   if (t.card?.type === 'template_confirm') {
     const opts = t.card.options;
@@ -168,11 +168,11 @@ function renderResults() {
 function renderCompare(c) {
   if (!c) { $('#compare').innerHTML = ''; return; }
   const named = c.named.length ? `<ul class="small">${c.named.map((n) => `<li><b>${esc(n.title)}</b> (matched on ${esc(n.matched_on)}): ${esc(n.why)}</li>`).join('')}</ul>` : '<p class="small muted">No specific open listing matched the projects or organisations you named.</p>';
-  const li = (arr, extra) => (arr.length ? `<ul class="small">${arr.map((x) => `<li><b>${esc(x.name)}</b>${x.tool_options ? ` · ${x.tool_options} on the shortlist` : ''}${extra && x.why ? `<br><span class="muted">${esc(x.why)}</span>` : ''}</li>`).join('')}</ul>` : '<p class="small muted">None.</p>');
+  const li = (arr, perItemWhy) => (arr.length ? `<ul class="small">${arr.map((x) => `<li><b>${esc(x.name)}</b>${x.tool_options ? ` · ${x.tool_options} shortlisted` : ''}${perItemWhy && x.why ? `<br><span class="muted">${esc(x.why)}</span>` : ''}</li>`).join('')}</ul>` : '<p class="small muted">None.</p>');
   $('#compare').innerHTML = `<h2>Your first read, and where the tool agrees and differs</h2>
     <div class="small">Recorded ${new Date(c.first_read.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}, before you saw any recommendation: <span class="quote">${esc(c.first_read.text)}</span></div>
     ${c.amount_note ? `<div class="small muted">${esc(c.amount_note)}</div>` : ''}
-    <div class="compare-grid"><div><h4>Agree: kinds of work in both</h4>${li(c.agree)}</div><div><h4>Tool suggests, you did not mention</h4>${li(c.tool_only, true)}</div><div><h4>You mentioned, tool does not shortlist</h4>${li(c.funder_only, true)}</div></div>
+    <div class="compare-grid"><div><h4>Agree: kinds of work in both</h4>${li(c.agree)}</div><div><h4>Tool suggests, you did not mention</h4><div class="small muted">Each addresses a step in your threat models.</div>${li(c.tool_only, false)}</div><div><h4>You mentioned, tool does not shortlist</h4>${li(c.funder_only, true)}</div></div>
     <h4 style="margin:.7rem 0 .2rem;font-size:.85rem">Specific projects you named</h4>${named}`;
 }
 
@@ -186,9 +186,9 @@ function wrap(text, max) {
   return lines;
 }
 function renderMap(map) {
-  const COLS = [{ x: 10, w: 230, title: 'Your words' }, { x: 290, w: 190, title: 'Threat models' }, { x: 530, w: 200, title: 'Steps' }, { x: 780, w: 230, title: 'Options' }];
-  const maxLines = [6, 3, 3, 3];
-  const chars = [36, 28, 30, 34];
+  const COLS = [{ x: 8, w: 190, title: 'Your words' }, { x: 232, w: 150, title: 'Threat models' }, { x: 416, w: 168, title: 'Steps' }, { x: 618, w: 200, title: 'Options' }];
+  const maxLines = [14, 3, 3, 3];
+  const chars = [30, 22, 25, 30];
   const ys = [34, 34, 34, 34];
   const pos = {};
   const ordered = [...map.nodes].sort((a, b) => a.col - b.col);
@@ -203,8 +203,8 @@ function renderMap(map) {
     ys[c] += h + (n.kind === 'step' ? 6 : 12);
   }
   const H = Math.max(...ys) + 10;
-  const W = 1020;
-  let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map from your beliefs to options">`;
+  const W = 826;
+  let svg = `<svg width="100%" style="min-width:${Math.round(W * 0.85)}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map from your beliefs to options">`;
   COLS.forEach((c) => { svg += `<text class="colhead" x="${c.x}" y="18">${c.title}</text>`; });
   for (const [i, e] of map.edges.entries()) {
     const a = pos[e.from], b = pos[e.to];
@@ -294,7 +294,7 @@ function optHtml(x, i, failedList = false) {
   const g = x.gate, f = x.fit;
   const decision = [...(state.session?.decisions || [])].reverse().find((d) => d.opportunity_id === x.id);
   const checks = g.checks.map((c) => `<div class="check ${c.result === 'n/a' ? 'na' : c.result}"><span class="ic">${{ pass: '✓', fail: '✗', unknown: '?', 'n/a': '–' }[c.result]}</span><span><b>${esc(c.label)}.</b> ${esc(c.reason)}</span></div>`).join('');
-  const paths = f.paths.length ? f.paths.slice(0, 3).map((p) => `<div class="path">Addresses <b>${esc(p.step_label)}</b> in ${esc(p.template_name)} via ${esc(p.intervention_name.toLowerCase())}${p.step_state !== 'unanswered' ? ` <span class="muted">(you: ${esc(p.step_state.replace('_', ' '))})</span>` : ''}<br><span class="muted">Words in listing: ${esc(p.evidence.join(', '))}</span></div>`).join('') : '<div class="muted">No step in your threat models matched.</div>';
+  const paths = f.paths.length ? f.paths.slice(0, 2).map((p) => `<div class="path">Addresses <b>${esc(p.step_label)}</b> in ${esc(p.template_name)} via ${esc(p.intervention_name.toLowerCase())}${p.step_state !== 'unanswered' ? ` <span class="muted">(you: ${esc(p.step_state.replace('_', ' '))})</span>` : ''}<br><span class="muted">Words in listing: ${esc(p.evidence.join(', '))}</span></div>`).join('') : '<div class="muted">No step in your threat models matched.</div>';
   const claimsHtml = (o.claims || []).filter((c) => c.text).map((c) => `<li><span class="badge claimed">claimed by applicant</span> <b>${esc(c.label)}:</b> ${esc(c.text)} ${c.source_url ? link(c.source_url, '[source]') : ''}</li>`).join('');
   const s = o.signals || {};
   const verifiedHtml = [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].map((v) => `<li><span class="badge ${v.status === 'verified' ? 'verified' : 'claimed'}">${esc(v.status)}</span> ${esc(v.text)}${v.verified_by ? ` <span class="muted">(${esc(v.verified_by)})</span>` : ''} ${v.source_url ? link(v.source_url, '[source]') : ''}</li>`).join('');

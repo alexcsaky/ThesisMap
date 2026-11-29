@@ -168,3 +168,8 @@ table.log th, table.log td { text-align: left; border-bottom: 1px solid var(--li
   .msg { max-width: 94%; }
   .top { padding: .6rem 16px; }
 }
+
+#shortlist { max-height: 82vh; overflow-y: auto; padding-right: .3rem; }
+.compare-grid ul { margin: .2rem 0; padding-left: 1rem; }
+.map svg { height: auto; }
+@media (max-width: 1000px) { #shortlist { max-height: none; } }

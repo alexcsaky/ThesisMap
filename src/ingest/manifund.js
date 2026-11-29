@@ -44,7 +44,7 @@ function normalise(p, fetchedAt, cfg) {
     amount: { min: p.min_funding || null, ideal: p.funding_goal || null, currency: 'USD', status: 'verified as the ask', source_url: url },
     platform_tags: (p.causes || []).map((c) => c.title),
     stage: p.stage,
-    text: `${p.title}\n${p.blurb || ''}\n${desc}`.slice(0, 12000),
+    text: `${p.title}\n${p.blurb || ''}\n${desc}`.slice(0, 2500),
     claims: [
       claim('What they say they will do', firstSentences(p.blurb || desc, 2), url, 'blurb'),
       claim('Their description (excerpt)', excerpt(desc, 600), url, 'description'),

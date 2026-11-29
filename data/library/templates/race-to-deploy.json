@@ -90,10 +90,10 @@
       "step": "s4",
       "question": "Can regulation or international coordination realistically slow or steer frontier AI development?",
       "standard_view": "Armstrong, Bostrom and Shulman model AI development as a race and find that more competing teams, and greater enmity between them, increase the risk that teams skimp on safety, implying that reducing the number of competitors and building trust lowers risk. 80,000 Hours points to governance and policy approaches as a key part of the response.",
-      "standard_source": "https://link.springer.com/article/10.1007/s00146-015-0590-y",
+      "standard_source": "https://doi.org/10.1007/s00146-015-0590-y",
       "common_departures": [
         {
-          "view": "Pauses and heavy regulation are likely to backfire, for example by shifting development to less careful actors or creating a sudden jump in capabilities when restrictions lift.",
+          "view": "A pause is likely to backfire: it would degrade alignment research by freezing access to frontier models, raise the chance of a sudden jump in capabilities later, and push development to less regulated actors and countries.",
           "implication": "Favours safety research and targeted regulation over pause advocacy.",
           "source": "https://www.lesswrong.com/posts/3siLbdd4338gfTM7g/ai-pause-will-likely-backfire-guest-post"
         },
@@ -132,7 +132,7 @@
       "url": "https://www.cold-takes.com/racing-through-a-minefield-the-ai-deployment-problem/",
       "publisher": "Cold Takes",
       "year": 2022,
-      "summary": "Frames the 'AI deployment problem': cautious actors must balance moving fast enough that incautious actors do not get there first against the danger of deploying unsafe systems themselves. Sets out what cautious developers and governments could do, such as alignment research, threat assessment, standards and monitoring.",
+      "summary": "Frames the 'AI deployment problem': cautious actors must balance moving fast enough that incautious actors do not get there first against the danger of deploying unsafe systems themselves. Sets out what cautious actors could do: alignment research, threat assessment, avoiding races, selective information sharing and security, global monitoring, and defensive deployment.",
       "role": "primary"
     },
     {
@@ -165,10 +165,10 @@
     {
       "title": "Racing to the precipice: a model of artificial intelligence development",
       "author": "Stuart Armstrong, Nick Bostrom, Carl Shulman",
-      "url": "https://link.springer.com/article/10.1007/s00146-015-0590-y",
+      "url": "https://doi.org/10.1007/s00146-015-0590-y",
       "publisher": "other",
       "year": 2016,
-      "summary": "A peer-reviewed game-theoretic model (AI & Society) of teams racing to build powerful AI, showing how the number of teams, enmity between them and the value of capability relative to safety affect how much safety precaution teams take.",
+      "summary": "A peer-reviewed game-theoretic model (AI & Society, published online 2015) of teams racing to build powerful AI, showing how the number of teams, enmity between them and the value of capability relative to safety affect how much safety precaution teams take.",
       "role": "secondary"
     },
     {

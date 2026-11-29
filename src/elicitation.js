@@ -190,7 +190,7 @@ export function parseConstraints(text) {
   for (const [re, id] of EXCLUDE_PATTERNS) if (re.test(text)) { c.exclude_interventions.push(id); c.applied.push(`Exclude ${id} work`); }
   if (/no lobby/i.test(text)) { c.exclude_keywords = ['lobby']; c.applied.push('Exclude listings that mention lobbying'); }
   if (/(organi[sz]ations? only|only organi[sz]ations?|no individuals|not individuals|registered (charit|non-?profit)|only (orgs|charities))/i.test(text)) { c.organisations_only = true; c.applied.push('Organisations only'); }
-  const max = text.match(/(max(imum)?|no more than|up to|cap(ped)? at|under)\s*(?:\$|£|€)?\s*\d[\d.,]*\s*(k|m|thousand|million)?/i);
+  const max = text.match(/(max(imum)?|no more than|up to|cap(ped)? at|under)(\s+[a-z]+){0,2}\s*(?:\$|£|€)?\s*\d[\d.,]*\s*(k|m|thousand|million)?/i);
   if (max) { c.max_ask_usd = parseAmounts(max[0])[0] || null; if (c.max_ask_usd) c.applied.push(`Maximum ask ${money(c.max_ask_usd)}`); }
   const residue = text.split(/[.;\n]/).map((x) => x.trim()).filter((x) => x && !EXCLUDE_PATTERNS.some(([re]) => re.test(x)) && !/no lobby/i.test(x) && !/organi[sz]ations? only|individuals|max|no more than|up to|cap/i.test(x) && !/^(none|no|nothing|n\/a|no constraints)\.?$/i.test(x));
   c.not_applied = residue;
@@ -299,7 +299,8 @@ export async function advance(s, input = {}) {
       addInference(s, 'crux_stance', `Read as: ${stanceLabel(stance)} on "${stepLabel(t, crux.step)}".`, [st.id], { template: t.id, step: crux.step, crux: crux.id, stance, method });
       if (['depart', 'partly', 'reject_framing'].includes(stance)) {
         s.pending_challenge = { template: t.id, crux: crux.id };
-        const dep = pickDeparture(crux, text, departPhrases);
+        const dep0 = pickDeparture(crux, text, departPhrases);
+        const dep = dep0 ? { ...dep0, source_title: dep0.source ? (t.sources.find((x) => x.url === dep0.source)?.title || null) : null } : null;
         const body = stance === 'reject_framing'
           ? 'Noted that you reject the framing. How would you frame this step instead, and why?'
           : `That differs from the usual argument. ${dep ? `A known version of that position is: "${dep.view}" If that is close to yours, it would mean: ${dep.implication}${dep.source ? '' : ''} ` : ''}What is your reasoning, and what would change your mind about this step?`;
@@ -365,7 +366,7 @@ export async function advance(s, input = {}) {
     case 'first_read': {
       if (!text) return remind(s, 'Even "I don\'t know yet" is a useful first read.');
       const st = addStatement(s, 'first_read', text);
-      s.first_read = { statement_id: st.id, text, at: st.at, locked: true, interventions: classify({ summary: text }), amounts: parseAmounts(text) };
+      s.first_read = { statement_id: st.id, text, at: st.at, locked: true, interventions: classify({ summary: text, lay: true }), amounts: parseAmounts(text) };
       s.stage = 'results';
       tool(s, 'Recorded. Your map and shortlist are ready.', { stage: 'results', progress: progress('results') });
       s.events.push({ at: now(), type: 'first_read_locked' });
@@ -398,7 +399,7 @@ function buildOwnChain(s) {
   const worries = s.statements.filter((x) => x.kind === 'worry');
   const sentences = worries.flatMap((w) => (w.text.match(/[^.!?]+[.!?]*/g) || [w.text]).map((t) => ({ t: t.trim(), sid: w.id }))).filter((x) => x.t.length > 12).slice(0, 6);
   const steps = sentences.map((x, i) => {
-    const ivs = classify({ summary: x.t });
+    const ivs = classify({ summary: x.t, lay: true });
     const top = Object.entries(ivs).sort((a, b) => b[1].score - a[1].score).slice(0, 3).map(([k]) => k);
     return { id: `s${i + 1}`, label: x.t.length > 60 ? x.t.slice(0, 57) + '…' : x.t, description: x.t, statement_id: x.sid, interventions: top.length ? top : ['strategy-forecasting'] };
   });

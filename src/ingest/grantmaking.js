@@ -157,7 +157,7 @@ function normalise(a, project, org, grants, endorsers) {
     amount: { min: Number(a.amountRequested) || null, ideal: Number(a.idealAmount) || null, currency: 'USD', status: 'verified as the ask', source_url: pageUrl },
     platform_tags: endorsers.tags || [],
     stage: a.status,
-    text: text.slice(0, 12000),
+    text: text.slice(0, 2500),
     claims,
     signals,
     cited: extractCitations(text),

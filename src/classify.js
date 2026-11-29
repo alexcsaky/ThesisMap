@@ -28,7 +28,31 @@ function countHits(text, kw, cap) {
 }
 
 /** Returns { [interventionId]: { score 0..1, hits: [keywords] } } for interventions with any hit. */
-export function classify({ title = '', summary = '', body = '', tags = [] }) {
+// Plain-language words a funder might use (first read, own chain). Only used when lay: true,
+// because in applications these words are too common to be informative.
+const LAY = {
+  evals: ['evaluation', 'evaluations', 'eval', 'testing', 'tests', 'benchmark', 'measure', 'measuring'],
+  control: ['control', 'monitoring', 'containment', 'sandbox'],
+  interp: ['interpretability', 'interp', 'inside the model', 'internals', 'detecting deception', 'look inside'],
+  'model-organisms': ['model organisms', 'demonstrations of misalignment'],
+  'field-building': ['fellowship', 'fellowships', 'training people', 'mentoring', 'researchers', 'talent', 'new people', 'students', 'programme', 'program'],
+  'governance-policy': ['policy', 'governance', 'regulation', 'regulators', 'law', 'government'],
+  'comms-advocacy': ['advocacy', 'media', 'communication', 'public', 'outreach', 'awareness'],
+  'international-coordination': ['international', 'treaty', 'china', 'diplomacy'],
+  'compute-governance': ['compute', 'chips', 'hardware'],
+  'agent-foundations': ['theory', 'theoretical', 'foundations', 'maths', 'math'],
+  'scalable-oversight': ['oversight', 'supervision', 'debate'],
+  'alignment-training': ['alignment research', 'training methods', 'rlhf', 'alignment techniques'],
+  'lab-practices': ['lab practices', 'safety frameworks', 'labs'],
+  infosec: ['security', 'weights theft', 'cyber'],
+  'strategy-forecasting': ['forecasting', 'strategy', 'timelines', 'scenarios'],
+  'societal-resilience': ['democracy', 'institutions', 'society', 'economy', 'jobs'],
+  'transparency-monitoring': ['transparency', 'incident', 'whistleblow', 'tracking'],
+  'cooperative-ai': ['multi-agent', 'cooperation', 'game theory'],
+  'adversarial-robustness': ['jailbreak', 'robustness', 'red teaming', 'red-teaming'],
+};
+
+export function classify({ title = '', summary = '', body = '', tags = [], lay = false }) {
   const { interventions } = loadLibrary();
   const c = rankingConfig().classifier;
   const T = title.toLowerCase(), S = summary.toLowerCase(), B = body.toLowerCase();
@@ -40,6 +64,10 @@ export function classify({ title = '', summary = '', body = '', tags = [] }) {
       const h = countHits(T, kw, c.max_hits_per_keyword) * c.title_weight
         + countHits(S, kw, c.max_hits_per_keyword) * c.summary_weight
         + countHits(B, kw, c.max_hits_per_keyword) * c.body_weight;
+      if (h > 0) { w += h; hits.push(kw); }
+    }
+    if (lay) for (const kw of LAY[iv.id] || []) {
+      const h = countHits(S, kw, c.max_hits_per_keyword) * c.summary_weight + countHits(B, kw, c.max_hits_per_keyword) * c.body_weight;
       if (h > 0) { w += h; hits.push(kw); }
     }
     for (const t of tags) {
