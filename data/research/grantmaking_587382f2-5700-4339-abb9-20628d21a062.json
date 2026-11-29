@@ -1,0 +1,303 @@
+{
+ "id": "grantmaking:587382f2-5700-4339-abb9-20628d21a062",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/2885e5ea-d4c5-421d-b11e-52ef5ea5f8be",
+ "ran_at": "2026-11-29T02:35:52.127Z",
+ "llm": {
+  "enabled": false,
+  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+ },
+ "text_chars": 1602,
+ "claims": {
+  "claims": [
+   {
+    "span": "Present our workshop paper in person https://openreview\\.net/forum?id=NPoh1LL6Xh (https://openreview.net/forum?id=NPoh1LL6Xh)",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://openreview\\.net/forum?id=NPoh1LL6Xh",
+      "https://openreview.net/forum?id=NPoh1LL6Xh"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:present+AND+ti:workshop+AND+ti:paper+AND+ti:person+AND+ti:https+AND+ti:openreview+AND+ti:forum+AND+ti:npoh1ll6xh&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://openreview\\.net/forum?id=NPoh1LL6Xh",
+      "ok": false,
+      "detail": "Page did not resolve (HTTP 0)",
+      "weak": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://openreview.net/forum?id=NPoh1LL6Xh",
+      "ok": true,
+      "detail": "Page resolves: \"Verifying your browser | OpenReview\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Benjamin Toney \\(Lead Author\\) \\- I led the  experiments for JudgeJack (https://neurips.cc/virtual/2026/loc/sydney/173016), co\\-authored with Jin Park, Barbaros Zorlu, Aditya Sonthy, and Anusha Mujumdar\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://neurips.cc/virtual/2026/loc/sydney/173016"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:benjamin+AND+ti:toney+AND+ti:lead+AND+ti:author+AND+ti:experiments+AND+ti:judgejack+AND+ti:https+AND+ti:neurips&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Cited page",
+      "url": "https://neurips.cc/virtual/2026/loc/sydney/173016",
+      "ok": true,
+      "detail": "Page resolves: \"NeurIPS  JudgeJack: Backdooring the Verifier to Hijack Test-Time Compute in Self-Correcting Reasoner\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "Travel funding to present at NeurIPS in Sydney Dec 2026\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:travel+AND+ti:funding+AND+ti:present+AND+ti:neurips+AND+ti:sydney+AND+ti:2026&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "Present the  poster in person at the NeurIPS 2026 workshop in Sydney\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:present+AND+ti:poster+AND+ti:person+AND+ti:neurips+AND+ti:2026+AND+ti:workshop+AND+ti:sydney&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "$1,000 \\- NeurIPS registration",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "NeurIPS"
+     ]
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://api.openalex.org/works?filter=title.search%3Aneurips%20registration&per-page=3&select=id,doi,display_name,publication_year,authorships,cited_by_count,primary_location",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   },
+   {
+    "span": "I have published peer\\-reviewed research in other fields, Anusha has the greatest domain depth in AI Safety\\.",
+    "type": "publication",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "rules",
+    "verdict": "not found",
+    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
+    "method": "rules",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:have+AND+ti:published+AND+ti:peer+AND+ti:reviewed+AND+ti:research+AND+ti:other+AND+ti:fields+AND+ti:anusha&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "supported": 0,
+   "partly supported": 0,
+   "contradicted": 0,
+   "not found": 6,
+   "could not check": 0
+  },
+  "method": "pattern rules + public APIs"
+ },
+ "delivery": {
+  "status": "no past funded projects",
+  "rate": null,
+  "matched_by": "exact name match on Manifund (\"Benjamin Toney\")",
+  "username": "benjaminrtoney",
+  "profile_url": "https://manifund.org/benjaminrtoney",
+  "funded": 0,
+  "delivered": 0,
+  "no_report": 0,
+  "summary": "No earlier funded Manifund projects.",
+  "past": [],
+  "method": "Manifund MCP; outcome from presence and timing of reports"
+ },
+ "structure": {
+  "steps": [
+   {
+    "span": "I have published peer\\-reviewed research in other fields, Anusha has the greatest domain depth in AI Safety\\.",
+    "maps_to": [
+     {
+      "template": "automated-ai-rnd",
+      "step": "s3",
+      "label": "Human oversight falls behind",
+      "confidence": 0.45
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "automated-ai-rnd:s3": {
+    "mean": 0.45,
+    "spread": null,
+    "span": "I have published peer\\-reviewed research in other fields, Anusha has the greatest domain depth in AI Safety\\.",
+    "runs": 1
+   }
+  },
+  "method": "sentence-to-step matching (rules)",
+  "runs": 1
+ },
+ "review": {
+  "budget": {
+   "status": "ok",
+   "intervention": "adversarial-robustness",
+   "n": 31,
+   "median": 295000,
+   "p25": 50000,
+   "p75": 330000,
+   "p90": 575000,
+   "ask": 3650,
+   "percentile": 3,
+   "note": "Minimum ask $4k sits at the 3th percentile of 31 public adversarial-robustness grants (median $295k, 90th percentile $575k)."
+  },
+  "prior_art": {
+   "similar_listings": [
+    {
+     "id": "grantmaking:d2d089a5-7e7d-4a6b-9cf4-751bd04387a8",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/80958c0d-be43-499d-8776-c175b888127b",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/b1c00d3a-df3b-49e3-863e-81f9fb7974ac",
+     "source": "grantmaking.ai",
+     "sim": 1
+    },
+    {
+     "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
+     "title": "Manifund funding goal",
+     "url": "https://app.grantmaking.ai/projects/fb7a635f-f8d7-4385-a4c9-9572f7e43e14",
+     "source": "grantmaking.ai",
+     "sim": 1
+    }
+   ],
+   "similar_papers": [],
+   "search_ok": true,
+   "note": "3 similar open listing(s); 0 published paper(s) with a similar title."
+  },
+  "specificity": {
+   "score": 1.8,
+   "milestones": 0,
+   "numbers": 1,
+   "budget_lines": 0,
+   "success_criteria": true
+  },
+  "panel": null,
+  "criteria": null,
+  "overall_median": null,
+  "method": "evidence only (no Claude reviewers without a key)"
+ },
+ "seconds": 20,
+ "llm_usage": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "web_searches": 0
+ }
+}
