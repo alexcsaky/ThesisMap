@@ -1,6 +1,6 @@
 // Pipeline: every close match as a resource list. Saved views, filters in the URL, sortable table, stacked cards on phones.
 // Gate and fit are always separate columns; the gate comes first.
-import { $, $$, esc, money, num, fmtDate, fmtShortDate, relTime, plural, emptyState, fitMeter, gateDots, isGateException, edgeFade, coverageNote, checkName } from '../util.js';
+import { $, $$, esc, money, num, fmtDate, fmtShortDate, relTime, plural, emptyState, fitMeter, gateDots, isGateException, edgeFade, coverageNote, checkName, fitBest } from '../util.js';
 import { icon } from '../icons.js';
 import { getPipeline, onChange, decide, getOpportunity, state, listingsFetchedAt, filtersInForce } from '../api.js';
 import { href, navigate, toast } from '../shell.js';
@@ -323,7 +323,7 @@ async function openCompare(ids) {
       ${checkIds.map((id) => row(esc(checkLabel(id)), cols.map((x) => { const c = x.gate.checks.find((y) => y.id === id); if (!c) return '—'; const exc = id === 'track' && exception(x); return `<span class="pl-cmp-chk ${exc ? 'unknown' : c.result === 'n/a' ? 'na' : c.result}" title="${esc(c.reason)}">${icon(checkIc(c.result))}${esc(exc ? 'by exception' : c.result === 'n/a' ? 'not applicable' : c.result)}</span>${multiLabel(id) ? `<div class="pl-sub">${esc(c.label)}</div>` : ''}`; }))).join('')}
       <tr class="pl-cmp-sec"><th colspan="${cols.length + 1}">${icon('target')}Fit to your threat models</th></tr>
       ${row('Fit', cols.map((x) => fitMeter(x.fit.score)))}
-      ${row('Addresses', cols.map((x) => { const p = x.fit.paths?.[0]; return p ? `${esc(p.step_label)}<div class="pl-sub">${esc(p.template_name)} · ${esc(p.intervention_name)}</div>` : '—'; }))}
+      ${row('Addresses', cols.map((x) => { const p = fitBest(x.fit); return p ? `${esc(p.step_label)}<div class="pl-sub">${esc(p.template_name)} · ${esc(p.intervention_name)}</div>` : '—'; }))}
       ${row('Size', cols.map((x) => `<span class="pl-sub">${esc(x.fit.size_reason)}</span>`))}
       <tr class="pl-cmp-sec"><th colspan="${cols.length + 1}">${icon('file')}Evidence</th></tr>
       ${row('Ask', cols.map((x) => `<b class="tnum">${ask(x)}</b>`))}
