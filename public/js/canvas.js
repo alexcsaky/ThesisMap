@@ -257,6 +257,7 @@ function nodeHtml(n, ctx) {
           ${n.passed ? '<circle r="9.5"/><path d="M-4.2,0.2 L-1.2,3.2 L4.4,-3"/>' : '<circle r="9.5"/><path d="M-3.4,-3.4 L3.4,3.4 M3.4,-3.4 L-3.4,3.4"/>'}
         </g>
         <text class="o-rank" x="22" y="${ty + 22}" text-anchor="middle">${n.rank ? n.rank : '·'}</text>
+        ${(() => { const dv = ctx.delta?.[r.id]; if (dv == null || dv === 0) return ''; const t = dv === 'new' ? 'NEW IN PREVIEW' : dv > 0 ? `↑ ${dv} PLACE${dv > 1 ? 'S' : ''}` : `↓ ${-dv} PLACE${dv < -1 ? 'S' : ''}`; const tw = t.length * 6.2 + 14; return `<g class="delta-pill ${dv === 'new' || dv > 0 ? 'up' : 'down'}" transform="translate(40,-9)"><rect width="${tw}" height="18" rx="9"/><text x="${tw / 2}" y="12.5" text-anchor="middle">${esc(t)}</text></g>`; })()}
         ${d ? (() => { const t = `${({ fund: 'FUND', maybe: 'MAYBE', pass: 'PASSED' })[d.decision] || d.decision.toUpperCase()}${d.amount && d.decision !== 'pass' ? ` ${money(d.amount).toUpperCase()}` : ''}`; const tw = t.length * 6.4 + 14; return `<g class="dec-pill ${esc(d.decision)}" transform="translate(${w - tw - 8},-9)"><rect width="${tw}" height="18" rx="9"/><text x="${tw / 2}" y="12.5" text-anchor="middle">${esc(t)}</text></g>`; })() : ''}
         <text class="o-title" x="44" y="${ty}">${tspans(n.lines, 44, 18)}</text>
         <text class="o-k" x="44" y="${rowY}">FIT</text>

@@ -11,7 +11,7 @@ export function renderMobile(state, L, actions) {
   const s = state.session;
   const words = L.nodes.filter((n) => n.kind === 'word' || n.kind === 'heading');
   const tms = L.nodes.filter((n) => n.kind === 'template');
-  const opts = L.nodes.filter((n) => ['option', 'gap', 'firstread', 'sealed'].includes(n.kind)).sort((a, b) => (a.kind === 'firstread' ? -1 : b.kind === 'firstread' ? 1 : 0) || a.y - b.y);
+  const opts = L.nodes.filter((n) => ['option', 'gap', 'firstread', 'sealed', 'terminal'].includes(n.kind)).sort((a, b) => (a.kind === 'firstread' ? -1 : b.kind === 'firstread' ? 1 : 0) || a.y - b.y);
   const sel = (id) => (state.selected === id ? ' sel' : '');
   const sec = (n, title, sub, body) => `<section class="mv-sec" aria-labelledby="mv-h${n}"><div class="mv-head"><span class="mv-n">${n}</span><div><h2 id="mv-h${n}">${esc(title)}</h2><p>${esc(sub)}</p></div></div>${body}</section>`;
   const wordsHtml = words.length ? words.map((n) => (n.kind === 'heading'
@@ -28,6 +28,7 @@ export function renderMobile(state, L, actions) {
   }).join('') : '<p class="empty">Threat models appear once you have told the story of how it goes wrong.</p>';
   const optHtml = opts.map((n) => {
     if (n.kind === 'sealed') return `<div class="mv-sealed"><b>${n.stage === 'first_read' ? 'Seal your first read to open this ground' : 'Funding options arrive here'}</b><span>${n.stage === 'first_read' ? 'Write what you would fund today below. Once sealed, it cannot be edited.' : 'once you have sealed your first read.'}</span>${state.status?.data?.count ? `<span class="muted">${state.status.data.count} open asks wait behind it</span>` : ''}</div>`;
+    if (n.kind === 'terminal') return `<h3 class="mv-group mv-term" style="--tm:${n.template ? tmColour(n.template) : 'var(--fail)'}">${esc(n.lines.join(' '))}<span>${n.count} option${n.count === 1 ? '' : 's'}${n.failedGroup ? ' · shown for contrast' : ` · ${n.passing} pass the gate`}${n.gapHere ? ' · empty ground here' : ''}</span></h3>`;
     if (n.kind === 'firstread') return `<button type="button" class="mv-fr${sel(n.id)}" data-id="${esc(n.id)}"><span class="mv-k">Your first read · sealed ${esc(clock(n.cmp.first_read.at))}</span><span class="mv-said it">${esc(n.cmp.first_read.text)}</span></button>`;
     if (n.kind === 'gap') return `<button type="button" class="mv-gap${sel(n.id)}" data-id="${esc(n.id)}"><span class="mv-k">Empty ground · ${esc(n.g.step_label)}</span><b>${esc(n.g.title)}</b><span class="muted">A plan and people to check</span></button>`;
     const r = n.r;

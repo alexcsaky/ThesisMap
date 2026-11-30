@@ -59,7 +59,7 @@ a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 q { quotes: '“' '”'; font-family: var(--serif); font-size: 1.06em; }
 code { font: 500 12px/1.4 ui-monospace, 'SF Mono', Menlo, monospace; background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; overflow-wrap: anywhere; }
-.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sr { position: absolute !important; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: 8px; top: -40px; z-index: 100; background: var(--accent); color: var(--accent-ink); padding: 6px 10px; border-radius: 6px; }
 .skip:focus { top: 8px; }
 .muted { color: var(--ink-3); }
@@ -250,6 +250,10 @@ body[data-demo="running"] #btn-demo { color: var(--pass); }
 .node.terminal .x-label { font: 650 12px var(--sans) !important; fill: var(--ink) !important; }
 .node.terminal .x-sub { font: 650 9.5px var(--sans) !important; letter-spacing: .08em; fill: var(--ink-3) !important; }
 .node.gap .g-go { font: 600 11.5px var(--sans) !important; fill: var(--ink-2) !important; }
+.delta-pill rect { stroke: none; }
+.delta-pill text { font: 750 9.5px var(--sans) !important; letter-spacing: .08em; fill: var(--raise) !important; }
+.delta-pill.up rect { fill: var(--research); }
+.delta-pill.down rect { fill: var(--ink-3); }
 .dec-pill rect { stroke: none; }
 .dec-pill text { font: 750 9.5px var(--sans) !important; letter-spacing: .08em; }
 .dec-pill.fund rect { fill: var(--pass); } .dec-pill.fund text { fill: var(--raise) !important; }
@@ -374,7 +378,7 @@ body[data-demo="running"] #btn-demo { color: var(--pass); }
 .lg-lens { margin: 6px 0 2px; font-size: 12px; color: var(--ink-2); line-height: 1.45; border-top: 1px solid var(--line); padding-top: 6px; }
 
 /* what-if banner */
-.whatif { position: absolute; top: 54px; left: 50%; transform: translateX(-50%); z-index: 12; width: min(620px, calc(100% - 32px)); background: var(--unknown-bg); border: 1px solid color-mix(in srgb, var(--unknown) 55%, transparent); border-radius: var(--r); padding: 10px 14px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; }
+.whatif { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 16; width: min(640px, calc(100% - 32px)); background: var(--unknown-bg); border: 1px solid color-mix(in srgb, var(--unknown) 55%, transparent); border-radius: var(--r); padding: 10px 14px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; }
 .whatif p { margin: 0; font-size: 13px; grid-column: 1; }
 .whatif .wi-k { grid-column: 1; font: 700 10px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--unknown); }
 .whatif button { grid-column: 2; grid-row: 1 / 3; }
@@ -662,6 +666,8 @@ a.src::after { content: ' ↗'; }
 .mv-n { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--accent-ink); font: 700 12px/1 var(--sans); flex: none; margin-top: 2px; }
 .mv-head h2 { font: 500 19px/1.2 var(--serif); margin: 0; }
 .mv-head p { margin: 2px 0 0; font-size: 12px; color: var(--ink-3); }
+.mv-term { text-transform: none !important; letter-spacing: 0 !important; font: 650 13px var(--sans) !important; color: var(--ink) !important; border-left: 4px solid var(--tm); padding-left: 8px; margin-top: 18px !important; }
+.mv-term span { display: block; font: 600 10px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-top: 2px; }
 .mv-group { font: 700 10px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 14px 0 6px; }
 .mv-word, .mv-fr, .mv-gap, .mv-opt, .mv-tm-h, .mv-step { display: grid; gap: 4px; width: 100%; text-align: left; border: 1px solid var(--line); background: var(--raise); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
 .mv-word.sel, .mv-opt.sel, .mv-step.sel, .mv-tm-h.sel, .mv-gap.sel { border-color: var(--ink); }

@@ -52,7 +52,7 @@ function draw({ frame = null } = {}) {
   const disputed = L.nodes.filter((n) => n.kind === 'step' && n.disputed).length;
   const words = s.statements.filter((x) => x.kind !== 'first_read').length;
   const ctx = {
-    lens: state.lens, selected: state.selected, decisions: state.decisions, alloc, allocMax: alloc ? Math.max(...Object.values(alloc)) : 0,
+    lens: state.lens, selected: state.selected, decisions: state.decisions, alloc, delta: rankDelta(), allocMax: alloc ? Math.max(...Object.values(alloc)) : 0,
     firstReadIvs: new Set((cmp?.agree || []).map((a) => a.id)), namedIds: new Set((cmp?.named || []).map((n) => n.id)),
     stepLabel: (tid, sid) => L.byId[`s:${tid}:${sid}`]?.data.text || null,
     focusAuthor: focus?.author, openCount: state.status?.data?.count, flips: state.flips, whatIf: !!state.whatIf,
@@ -135,8 +135,9 @@ function renderWhatIf() {
   const leave = [...before].filter((x) => !after.has(x)).length;
   const lbl = (a) => state.lastL?.byId[`s:${a.template}:${a.step}`]?.data.text || a.step;
   el.hidden = false;
-  el.innerHTML = `<div class="wi-k">What-if preview</div>
-    <p>As if you ${ap.map((a) => `${DISPUTED.has(a.from) ? 'agreed with the standard view' : 'differed from the standard view'} on <b>“${esc(lbl(a))}”</b>`).join(' and ')}. The engine re-ranked every open option: ${enter} enter the shortlist, ${leave} leave. Your recorded answers are unchanged and nothing is saved.</p>
+  const moved = Object.values(rankDelta() || {}).filter((d) => typeof d === 'number' && d !== 0).length;
+  el.innerHTML = `<div class="wi-k">What if you are wrong?</div>
+    <p>As if you ${ap.map((a) => `${DISPUTED.has(a.from) ? 'agreed with the standard view' : 'differed from the standard view'} on <b>“${esc(lbl(a))}”</b>`).join(' and ')}: re-ranked by the engine, ${enter} enter the shortlist, ${leave} leave, ${moved} change rank. Nothing is saved.</p>
     <button type="button" class="primary sm" id="wi-off">Return to your view</button>`;
   $('#wi-off').addEventListener('click', () => { state.flips = []; applyWhatIf(); });
 }
@@ -336,6 +337,7 @@ async function applyWhatIf() {
     catch (e) { toast(e.message, 'error'); state.flips = []; state.whatIf = null; }
   }
   if (state.panel?.kind === 'option' && !findItem(state.panel.id)) closePanel();
+  state.selected = null; state.filter = null; // let the whole map show the re-flow
   draw({ frame: { all: true } });
   if (state.panel) { state.panel.keepScroll = true; refreshPanel(); }
 }
@@ -434,6 +436,14 @@ async function playDemo() {
   document.body.dataset.demo = 'done';
 }
 
+/** During a what-if preview: each option's rank now against its rank in the funder's own view. */
+function rankDelta() {
+  if (!state.whatIf || !state.results) return null;
+  const was = new Map(state.results.shortlist.map((x, i) => [x.id, i + 1]));
+  const out = {};
+  state.whatIf.shortlist.forEach((x, i) => { const w = was.get(x.id); out[x.id] = w == null ? 'new' : w - (i + 1); });
+  return out;
+}
 function V_alloc(n) { return state.view?.portfolio?.items?.some((i) => i.id === n.r.id); }
 
 // ------------------------------------------------------------------ boot
@@ -476,6 +486,8 @@ function wire() {
     if (state.panel) { closePanel(); e.preventDefault(); return; }
     if (state.selected) { state.selected = null; state.filter = null; draw(); }
   });
+  // The desktop layout never scrolls as a page; undo any scroll that focus or scrollIntoView causes.
+  addEventListener('scroll', () => { if (!isPhone() && (scrollY || scrollX)) scrollTo(0, 0); });
   let rz;
   addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => draw(), 150); });
 }
