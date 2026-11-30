@@ -85,3 +85,8 @@
 - 06:54 PST: the phone "08 reveal" shots showed the top of the page (the words). The ui-check now scrolls to "3 Funding options", clearing the sticky top bar. Phone-light checked (PASS); the 07:00 full run regenerates both themes.
 - 06:55 PST: the phone "12 money" shots caught the sheet mid-slide; the ui-check now waits for it to settle. Phone-light checked (PASS).
 - 06:56 PST: bug from the 06:21 pressed-state change: opening another sheet over the shortlist left `aria-expanded="true"` on the Shortlist button (wrong for screen readers, and it looked pressed). `openSheet` now resets it. Quick desktop ui-check PASS; the 07:00 full run covers the rest.
+
+## 07:00 PST: final verification
+
+- 07:00:05 to 07:03:18 PST: `npm test` exit 0 (33 tests, 33 pass, 0 fail); `npm run ui-check` exit 0, PASS (no console errors, no failed requests, no sideways scrolling), 168 s. Screenshots regenerated and committed.
+- Two messages from the coordinating session (queued at 00:01 and 05:31 PST) reached this session only at 07:00. As the later one asked, `deploy/` and `.github/` are unchanged and the preview URL is listed in REVIEW.md (answered HTTP 401 at 07:00, so it is up).
