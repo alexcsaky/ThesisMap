@@ -23,10 +23,14 @@ export function renderMobile(state, L, actions) {
     return `<button type="button" class="mv-dest" data-go="${anchor(t.id)}" style="--tm:${tmColour(t.template)}">→ ${esc(bits.join(' · '))}</button>`;
   };
   const sec = (n, title, sub, body) => `<section class="mv-sec" aria-labelledby="mv-h${n}"><div class="mv-head"><span class="mv-n">${n}</span><div><h2 id="mv-h${n}">${esc(title)}</h2><p>${esc(sub)}</p></div></div>${body}</section>`;
-  const wordsHtml = words.length ? words.map((n) => (n.kind === 'heading'
+  const wordHtml = (list) => list.map((n) => (n.kind === 'heading'
     ? `<h3 class="mv-group">${esc(n.text)}</h3>`
-    : `<button type="button" class="mv-word${sel(n.id)}" data-id="${esc(n.id)}"><span class="mv-k">${esc(n.st.kind === 'crux' || n.st.kind === 'crux_reason' ? KIND_LABEL[n.st.kind] : clock(n.st.at))}</span><span class="mv-said">${esc(n.st.text)}</span></button>`)).join('')
-    : '<p class="empty">Your answers will appear here, word for word.</p>';
+    : `<button type="button" class="mv-word${sel(n.id)}" data-id="${esc(n.id)}"><span class="mv-k">${esc(n.st.kind === 'crux' || n.st.kind === 'crux_reason' ? KIND_LABEL[n.st.kind] : clock(n.st.at))}</span><span class="mv-said">${esc(n.st.text)}</span></button>`)).join('');
+  const wordsHtml = words.length ? wordHtml(words) : '<p class="empty">Your answers will appear here, word for word.</p>';
+  // after results, keep the core of the argument (what they want to change, how it goes wrong) in view
+  const coreEnd = words.findIndex((n) => n.kind === 'heading' && !/change|wrong/i.test(n.text));
+  const core = coreEnd < 0 ? words : words.slice(0, coreEnd);
+  const rest = coreEnd < 0 ? [] : words.slice(coreEnd);
   const tmHtml = tms.length ? tms.map((t) => {
     const d = t.data;
     const status = { candidate: `Tool inference · match ${pct(d.score)}%`, confirmed: 'You said it fits', partly: 'You said it partly fits', rejected: 'You said it does not fit', inferred_unconfirmed: 'Tool inference · unmarked' }[d.status] || d.status;
@@ -49,7 +53,7 @@ export function renderMobile(state, L, actions) {
       <b>${esc(r.opportunity.title)}</b>
       <span class="mv-meta"><span class="fit-mini"><span class="fm-k">Fit</span><span class="fm-bar"><span style="width:${pct(Math.min(1, r.fit.score))}%;background:var(--tm)"></span></span><span class="fm-n">${pct(r.fit.score)}</span></span><span>${sm.verified} verified · ${sm.supported} supported · ${sm.claimed} claimed</span><span>${esc(sm.ask)}</span></span></span></button>`;
   }).join('');
-  const wordsBlock = state.view ? `<details class="mv-fold"><summary>Show all ${words.filter((n) => n.kind === 'word').length} of your answers, word for word</summary>${wordsHtml}</details>` : wordsHtml;
+  const wordsBlock = state.view && rest.length ? `${wordHtml(core)}<details class="mv-fold"><summary>Show your other ${rest.filter((n) => n.kind === 'word').length} answers, word for word</summary>${wordHtml(rest)}</details>` : wordsHtml;
   host.innerHTML = sec(1, 'Your words', 'Verbatim, as you wrote them', wordsBlock)
     + sec(2, 'Threat models and their steps', 'Tool inferences you confirm; forks where you depart', tmHtml)
     + sec(3, 'Funding options', state.view ? `${state.view.shortlist.length} shortlisted · gate first, then fit` : 'Sealed until your first read', optHtml);

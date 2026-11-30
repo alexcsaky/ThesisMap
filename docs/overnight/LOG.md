@@ -44,3 +44,4 @@
 - **Mon 30 Nov 03:38 PST** · Claude-on path checked once (separate server on port 3001, spend cap $3, persona only, no research): renders with no errors; Claude's longer verbatim quotes are marked on the cards and its 'Why (model)' line shows in the dock. Server stopped afterwards.
 - **Mon 30 Nov 03:46 PST** · Shortlist to map sync completed: opening an option that sits behind '+N more' brings it onto the map, selected, with its routes lit. Threat-model cards keep their places while the funder marks them.
 - **Mon 30 Nov 03:50 PST** · Step sheet: 'What if you are wrong?' with the flip button now sits right after the funder's position, above the fold.
+- **Mon 30 Nov 03:55 PST** · Phone results keep the funder's core sentences (what they want to change, how it goes wrong) in view; only the other answers fold away.
