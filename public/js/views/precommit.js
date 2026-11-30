@@ -22,7 +22,7 @@ export function render(el) {
   el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 02 · Mandate</div><h1>Pre-commitment record</h1>
     <p class="lede">What the funder would fund today, recorded before the tool showed any recommendation. Sealing it first means the pipeline can be judged against the funder's own instinct instead of quietly replacing it.</p></div>
     <div class="actions"><a class="btn primary" href="#/pipeline">Open the pipeline</a></div></div>
-  <div class="seal" style="max-width:760px;padding:28px 32px">
+  <div class="seal seal-lg">
     <div class="kicker" style="margin-bottom:12px">First read · ${s.persona ? 'demo funder (fictional)' : 'the funder'}</div>
     <blockquote class="words" style="border:0;padding:0;font-size:21px;line-height:1.5;max-width:56ch">${esc(fr.text)}</blockquote>
     <div class="stamp">Sealed ${esc(dateOnly(fr.at))} at ${esc(timeOnly(fr.at))} · before any recommendation was shown · locked, cannot be edited · ref. ${esc(s.id)}</div>

@@ -25,7 +25,7 @@ export function render(el) {
 
   const cover = `<article class="sheet pack-sheet pack-cover">
     <div class="doc-kicker"><span>Board pack</span><span>Prepared ${esc(dateTime(new Date().toISOString()))}</span></div>
-    <h2 class="doc-title" style="font-size:40px;margin-top:48px">Board pack for ${esc(funder)}</h2>
+    <h2 class="doc-title pack-title">Board pack for ${esc(funder)}</h2>
     <div class="doc-meta"><span>Ref. ${esc(s.id)}</span><span>Mandate signed ${esc(dateTime(s.first_read.at))}</span><span>Listings as of ${esc(dateTime(R.data_as_of))}</span></div>
     <ol class="pack-toc">${parts.map(([id, t], i) => `<li><a href="#${id}" data-jump="${id}"><span class="no">${i + 1}</span>${esc(t)}</a></li>`).join('')}</ol>
     <p class="small" style="max-width:62ch">Every figure in this pack comes from public listings on Manifund and grantmaking.ai, the threat-model library, and the funder's own words, which are quoted verbatim. Diligence (the quality gate) and fit to the mandate are always reported separately. The allocation and the terms of reference are starting points for the committee, not recommendations to fund.</p>

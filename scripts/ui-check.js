@@ -114,18 +114,24 @@ async function shoot(page, ctxName, n, view) {
 
 async function checkOverflow(page, ctxName, view) {
   if (!ctxName.startsWith('phone')) return;
-  const r = await page.evaluate(() => {
-    const W = window.innerWidth;
-    if (document.documentElement.scrollWidth <= W + 1) return null;
+  // Compare against the configured viewport: with mobile emulation the layout viewport (innerWidth) grows to fit
+  // overflowing content, so it cannot be the yardstick.
+  const r = await page.evaluate((W) => {
+    // Also catch content clipped by an overflow:hidden ancestor: any visible element past the right edge,
+    // except inside containers that scroll sideways on purpose (.table-wrap, .map-box, .tabs).
     let worst = null; let right = W + 1;
     for (const el of document.querySelectorAll('body *')) {
       if (getComputedStyle(el).position === 'fixed') continue;
-      const rr = el.getBoundingClientRect().right;
+      if (el.closest('.table-wrap, .map-box, .tabs, .rail-body, .sr')) continue;
+      const b = el.getBoundingClientRect();
+      if (!b.width || !b.height) continue;
+      const rr = b.right;
       if (rr >= right) { right = rr; worst = el; }
     }
+    if (!worst && document.documentElement.scrollWidth <= W + 1) return null;
     const sel = worst ? worst.tagName.toLowerCase() + (worst.id ? `#${worst.id}` : '') + [...worst.classList].map((c) => `.${c}`).join('') : '?';
     return `scrollWidth ${document.documentElement.scrollWidth} > ${W}; widest ${sel} (right ${Math.round(right)})`;
-  });
+  }, page.viewportSize().width);
   if (r) mark(ctxName, view, 'FAIL', `horizontal overflow: ${r}`);
 }
 
