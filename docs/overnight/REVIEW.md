@@ -40,6 +40,7 @@ No key is needed. Press **Play demo** in the left rail to watch the fictional fu
 ## Screenshots and walkthrough
 
 - `docs/overnight/shots/`: every screen in demo order (`01-mandate` to `10-pack`, with `03b` the mandate map, `04b` a minuted decision, `04c` the comparison, `05b` a scenario), each at desktop 1440×900 light and dark, laptop 1024×768 and phone 390×844 light and dark; `-full` files are whole pages. `04d-paper-one-page.pdf` is the one-page A4 summary as printed. All are written by `npm run ui-check` from the demo funder.
+- Laptop sizes: ui-check covers 1024×768; a separate check at 07:02 PST of every screen at 1280×720 and 1366×768 found no page overflow and every primary action above the fold (the stress-test grid and the chat-model table scroll sideways inside their frames, by design).
 - `docs/overnight/walkthrough.webm`: the demo funder at real pace through the whole flow (2 minutes 24 seconds, 1440×900, 14.9 MB; recorded at 06:33 PST from the final code), recorded by `node scripts/walkthrough.js`.
 
 ## What changed in the engine (additive only)
