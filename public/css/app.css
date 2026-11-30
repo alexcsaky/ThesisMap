@@ -613,10 +613,10 @@ kbd { font: 600 11px/1 var(--mono); border: 1px solid var(--rule-2); border-bott
 
 /* Pipeline table between phone and wide desktop: the closing date moves under the title and the diligence label may wrap,
    so every column fits without sideways scrolling at laptop widths. */
-.closes-inline { display: none; }
+.pipe td .closes-inline { display: none; }
 @media (min-width: 901px) and (max-width: 1320px) {
   .pipe .col-closes { display: none; }
-  .pipe .closes-inline { display: block; }
+  .pipe td .closes-inline { display: block; }
   .pipe .dili { white-space: normal; flex-wrap: wrap; }
   .pipe th, .pipe td { padding-left: 8px; padding-right: 8px; }
 }
