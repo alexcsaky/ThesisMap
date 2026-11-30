@@ -67,7 +67,8 @@ Last updated: 30 Nov 2026, session 4 (Claude Code cloud session): `main` created
 | Measured: this Claude Code session's usage report at 23:36 UTC on 29 Nov (sessions 1 and 2 ran in the same session) | **$40.25** |
 | Modal hosting | small continuous charge while `min_containers=1`; see `docs/deploy.md` |
 | Claude Code session 4 (branch tidy-up and context doc) | roughly $2 to $4, estimated; not measured |
-| **Running total** | **about $62 to $74** (measured $40.25 + $9.10, plus the session 3 and 4 estimates), plus hosting |
+| Overnight Version A session (30 Nov, Console front end; lead plus nine subagents: three builders, two design reviews, an accessibility audit, a usability test and two checks) | roughly $60 to $110, estimated from token volume (about 2.5 to 4 million tokens across the lead and subagents) at Opus list prices; not measured. Anthropic API calls by the app: $0 so far (developed with the key unset) |
+| **Running total** | **about $122 to $184** (measured $40.25 + $9.10, plus the session 3 and 4 and overnight estimates), plus hosting |
 
 ## In progress
 
