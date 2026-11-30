@@ -156,6 +156,7 @@ function endpointHtml(ep) {
           <div class="dc-term-bar"><div class="dc-term-tabs" role="tablist" aria-label="Example request"><button role="tab" aria-selected="true" data-lang="curl">cURL</button><button role="tab" aria-selected="false" data-lang="js">JavaScript</button></div>
             <button class="dc-term-btn" data-copy aria-label="Copy the example request">${icon('copy')}<span>Copy</span></button></div>
           <pre class="dc-pre" data-req tabindex="0"></pre>
+          ${ep.body ? `<details class="dc-edit"><summary>${icon('terminal')}Edit the request body</summary><label class="sr-only" for="body-${ep.id}">Request body (JSON)</label><textarea class="dc-body" id="body-${ep.id}" data-body spellcheck="false" rows="8"></textarea><div class="dc-body-err" data-body-err role="alert"></div></details>` : ''}
           <div class="dc-term-run"><span class="dc-hint">Runs against this server</span><button class="btn primary sm" data-send>${icon('play')}Send request</button></div>
         </div>
         <div class="dc-resp hidden" data-resp aria-live="polite"></div>
@@ -170,6 +171,16 @@ function wireEndpoint(card, ep, origin) {
   const code = () => (lang === 'curl' ? curlFor(ep, path, origin) : jsFor(ep, path, origin));
   const drawReq = () => { req.innerHTML = highlight(code(), 'shell'); $('[data-path]', card).textContent = path; };
   drawReq();
+  // Editable body: try your own input; the examples and the request follow it.
+  const bodyEl = $('[data-body]', card);
+  if (bodyEl) {
+    bodyEl.value = JSON.stringify(ep.body, null, 2);
+    bodyEl.addEventListener('input', () => {
+      const err = $('[data-body-err]', card);
+      try { ep.body = JSON.parse(bodyEl.value); err.textContent = ''; bodyEl.removeAttribute('aria-invalid'); drawReq(); $('[data-send]', card).disabled = false; }
+      catch (e2) { err.textContent = `Not valid JSON yet: ${e2.message}`; bodyEl.setAttribute('aria-invalid', 'true'); $('[data-send]', card).disabled = true; }
+    });
+  }
   $$('[data-lang]', card).forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; $$('[data-lang]', card).forEach((x) => x.setAttribute('aria-selected', String(x === b))); drawReq(); }));
   $$('[data-lang]', card).forEach((b) => b.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const o = $$('[data-lang]', card).find((x) => x !== b); o.focus(); o.click(); } }));
   $$('[data-fmt]', card).forEach((b) => b.addEventListener('click', () => { path = `/api/log/export?format=${b.dataset.fmt}`; $$('[data-fmt]', card).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); drawReq(); }));
