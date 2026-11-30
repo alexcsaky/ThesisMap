@@ -63,3 +63,7 @@ Returns each template with a score and the funder's phrases it rests on.
 ## Not built yet
 
 A network layer where several funders' stacks are connected and options found in one funder's stack can be surfaced (with permission) to another. The endpoints above are the shape that layer would call.
+
+## Interview: accepted amendment (added 30 Nov 2026)
+
+On a challenge turn (`sub: 'challenge'`), `POST /api/sessions/{id}/reply` also accepts `{ "choice": "accept", "text": "optional words" }`: the funder adopts the consensus view on that step. It is stored as a statement of kind `crux_amendment` (verbatim) and the step is weighted as `agree`. The other replies are unchanged.

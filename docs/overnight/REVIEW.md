@@ -12,7 +12,7 @@ ThesisMap presented as the paperwork of a serious investment committee: the inte
 git checkout claude/overnight-b-committee
 npm install
 npm start            # http://localhost:3000
-npm test             # 36 tests
+npm test             # 37 tests
 npm run ui-check     # demo funder end to end, every screen, desktop and phone, light and dark (about 20 s)
 node scripts/walkthrough.js   # records docs/overnight/walkthrough.webm at real pace
 ```
@@ -30,6 +30,7 @@ No key is needed. Press **Play demo** in the left rail to watch the fictional fu
 ## What changed in the engine (additive only)
 
 - `POST /api/sessions/:id/decision`: each decision also stores `evidence`, the state of the evidence when it was taken (gate result and check counts, failed and waived checks, the minimum ask diligence tested, fit, verified records against applicant claims, research tally, data date). New `src/minutes.js`; test `test/minutes.test.js`.
+- Interview (`src/elicitation.js`): a challenge turn also offers *I accept the consensus view* (`choice: 'accept'`). It records the funder's words as an `crux_amendment` statement and weights the step as agreed: the brief's "accepted amendment". Every existing choice behaves as before. Test: `test/amendment.test.js`.
 - Results: `portfolio_waiver_capped`, the allocation with waived passes sized within the small-ask ceiling (the default `portfolio` is unchanged; tested).
 - Results: each portfolio scenario also carries `changes` (re-scored fit of every grant); results also carry `sensitivity` (the same belief reversals applied to every pipeline item and every close fit that failed). In `src/portfolio.js`; tests in `test/research.test.js`.
 - New read-only endpoints: `GET /api/opportunities` (search every open opportunity) and `GET /api/sessions/:id/opportunities/:oppId` (one opportunity ranked against that mandate, with its sensitivity). In `src/lookup.js`; test `test/lookup.test.js`.

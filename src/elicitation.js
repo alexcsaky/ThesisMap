@@ -265,6 +265,17 @@ export async function advance(s, input = {}) {
       const ft = s.funder.templates.find((x) => x.id === t.id);
       if (s.pending_challenge) {
         // The funder is explaining a departure.
+        if (choice === 'accept') {
+          // Additive: having seen the challenge, the funder adopts the consensus view on this step (an accepted
+          // amendment). Their words, if any, are kept verbatim; the step is weighted as agreed from now on.
+          const st = addStatement(s, 'crux_amendment', text || 'I accept the consensus view on this step.', { template: t.id, crux: crux.id, step: crux.step, choice: 'accept' });
+          ft.steps[crux.step] = 'agree';
+          ft.notes.push({ crux: crux.id, step: crux.step, reasoning: 'accepted consensus', statement_id: st.id });
+          addInference(s, 'crux_stance', `Position revised after the challenge: now agrees with the standard argument on "${stepLabel(t, crux.step)}".`, [st.id], { template: t.id, step: crux.step, crux: crux.id });
+          s.pending_challenge = null;
+          s.crux_pos++;
+          return nextCrux(s);
+        }
         if (choice === 'skip' || !text) {
           s.turns.push({ id: `t${s.turns.length + 1}`, role: 'funder', at: now(), text: '(skipped)', stage: s.stage });
           ft.notes.push({ crux: crux.id, step: crux.step, reasoning: 'not given' });
@@ -304,7 +315,7 @@ export async function advance(s, input = {}) {
         const body = stance === 'reject_framing'
           ? 'Noted that you reject the framing. How would you frame this step instead, and why?'
           : `That differs from the usual argument. ${dep ? `A known version of that position is: "${dep.view}" If that is close to yours, it would mean: ${dep.implication}${dep.source ? '' : ''} ` : ''}What is your reasoning, and what would change your mind about this step?`;
-        ask(s, 'crux', body, { chips: [{ label: 'Skip', choice: 'skip' }], departure: dep || null, sub: 'challenge', ref: { template: t.id, crux: crux.id, step: crux.step } });
+        ask(s, 'crux', body, { chips: [{ label: 'Skip', choice: 'skip' }, { label: 'I accept the consensus view', choice: 'accept' }], departure: dep || null, sub: 'challenge', ref: { template: t.id, crux: crux.id, step: crux.step } });
         return s;
       }
       s.crux_pos++;

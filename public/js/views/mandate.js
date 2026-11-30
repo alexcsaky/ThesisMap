@@ -225,8 +225,9 @@ function positionsHtml() {
     const ref = (x) => x.ref?.template === c.template && x.ref?.step === c.step;
     const stance = s.statements.find((x) => x.kind === 'crux' && ref(x));
     const reason = s.statements.find((x) => x.kind === 'crux_reason' && ref(x));
+    const amend = s.statements.find((x) => x.kind === 'crux_amendment' && ref(x));
     const challenge = s.turns.find((x) => x.sub === 'challenge' && x.ref?.template === c.template && x.ref?.step === c.step);
-    const v = stance ? VERDICT[stance.ref?.choice] || ['dissent', stance.ref?.choice ? `Recorded: ${stance.ref.choice}` : 'Recorded in own words'] : ['neutral', 'Under challenge now'];
+    const v = amend ? ['concur', 'Accepted amendment'] : stance ? VERDICT[stance.ref?.choice] || ['dissent', stance.ref?.choice ? `Recorded: ${stance.ref.choice}` : 'Recorded in own words'] : ['neutral', 'Under challenge now'];
     return `<div class="position ${stance ? fresh(stance.id) : ''}">
       <div class="ph"><span class="step">${esc(c.step_label)}</span><span class="verdict ${v[0]}">${esc(v[1])}</span></div>
       <div class="tm">${esc(c.template_name)} · challenge ${c.n} of ${c.of}</div>
@@ -234,6 +235,7 @@ function positionsHtml() {
       ${stance && !(stance.ref?.choice === 'same' && /^it doesn.t differ\.?$/i.test(stance.text.trim())) ? `<blockquote class="words sm">${esc(stance.text)}<cite>The funder's position · verbatim</cite></blockquote>` : ''}
       ${challenge ? `<div class="cons"><b>Counter-position put to the funder.</b> <span class="quote">“${esc(challenge.departure.view)}”</span> ${challenge.departure.source ? `<span class="muted">Source: ${link(challenge.departure.source, challenge.departure.source_title || 'link')}</span>` : ''}</div>` : ''}
       ${reason ? `<blockquote class="words sm ${fresh(reason.id)}">${esc(reason.text)}<cite>Reasoning, and what would change the funder's mind · verbatim</cite></blockquote>` : ''}
+      ${amend ? `<blockquote class="words sm ${fresh(amend.id)}">${esc(amend.text)}<cite>Amendment: the funder adopted the consensus view after the challenge · verbatim</cite></blockquote>` : ''}
       ${scenarioLink(`If you are wrong about "${c.step_label}" (${c.template_name})`)}
     </div>`;
   }).join('');
@@ -352,10 +354,12 @@ function downloadMarkdown() {
     const ref = (x) => x.ref?.template === c.template && x.ref?.step === c.step;
     const stance = s.statements.find((x) => x.kind === 'crux' && ref(x));
     const reason = s.statements.find((x) => x.kind === 'crux_reason' && ref(x));
-    const v = stance ? (VERDICT[stance.ref?.choice] || ['', 'Recorded'])[1] : 'Not answered';
+    const v = s.statements.some((x) => x.kind === 'crux_amendment' && ref(x)) ? 'Accepted amendment' : stance ? (VERDICT[stance.ref?.choice] || ['', 'Recorded'])[1] : 'Not answered';
     lines.push(`### ${c.step_label} (${c.template_name}): ${v}`, '', `Consensus view: ${c.standard_view}${c.source?.url ? ` Source: ${c.source.title || c.source.author} <${c.source.url}>` : ''}`, '');
     if (stance) lines.push(q(stance.text), '');
     if (reason) lines.push(q(reason.text), '');
+    const amend = s.statements.find((x) => x.kind === 'crux_amendment' && ref(x));
+    if (amend) lines.push('Accepted amendment:', '', q(amend.text), '');
   }
   const m = s.funder.money;
   lines.push('## 5. Lessons from past grants', '', said('past_grants'), '', '## 6. Ticket size and budget', '', said('grant_size'), '', said('budget'), '',
