@@ -71,3 +71,28 @@ table.pipe tbody tr { cursor: auto; }
 .position a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 7pt; color: #555; word-break: break-all; }
 .cmp { min-width: 0 !important; font-size: 8.5pt; } .cmp th, .cmp td { padding: 5pt 6pt; }
 .phone-only { display: none !important; }
+
+/* One-page summary of a committee paper (the "One-page summary" button): the decision-relevant parts on one A4 page;
+   the full paper keeps everything. */
+.brief-note { display: none; }
+body.print-brief #p-change, body.print-brief #p-research, body.print-brief #p-notes, body.print-brief #p-risks { display: none !important; }
+body.print-brief .align-path ~ .align-path { display: none !important; }
+body.print-brief .align-path blockquote.words ~ blockquote.words { display: none !important; }
+body.print-brief .align-path, body.print-brief .ledger tr { break-inside: auto; }
+body.print-brief #p-reps .ledger.stack tbody tr:nth-child(n+4) { display: none !important; }
+body.print-brief #p-summary .doc-body p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+body.print-brief #p-summary .plain, body.print-brief #p-diligence .plain, body.print-brief #p-diligence .small, body.print-brief #p-reps > p.plain { display: none; }
+body.print-brief .doc-sec { margin-top: 8pt; }
+body.print-brief .doc-sec h3 { margin-bottom: 4pt; }
+body.print-brief .paper { zoom: 0.78; }
+body.print-brief .doc-title { font-size: 19pt; }
+body.print-brief .brief-note { display: block; font-size: 8pt; color: #555; margin-top: 4pt; }
+body.print-brief #p-reps .rep-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+body.print-brief #p-reps .rep-t .sub { display: inline; }
+body.print-brief .signoff { margin-top: 12pt; }
+body.print-brief #p-reps .rep-t .sub::before { content: " · "; }
+body.print-brief .align-path .muted, body.print-brief .doc-sec h3 .plain { display: none; }
+body.print-brief #p-decision, body.print-brief .decision-block { break-inside: auto; }
+body.print-brief #p-summary .doc-body p { -webkit-line-clamp: 2; }
+body.print-brief .align-path blockquote.words { margin: 4pt 0; }
+body.print-brief .checklist li { padding-top: 3pt; padding-bottom: 3pt; }

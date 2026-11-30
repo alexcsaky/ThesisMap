@@ -78,7 +78,7 @@ function repsHtml(x, fn) {
   const s = o.signals || {};
   const rec = [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])];
   const rows = [];
-  const row = (a, b, c) => `<tr><td data-l="Representation">${a}</td><td data-l="Status">${b}</td><td data-l="Source">${c}</td></tr>`;
+  const row = (a, b, c) => `<tr><td data-l="Representation"><span class="rep-t">${a}</span></td><td data-l="Status">${b}</td><td data-l="Source">${c}</td></tr>`;
   for (const v of rec) rows.push(row(`${esc(v.text)}${v.verified_by ? `<span class="sub">${esc(v.verified_by)}</span>` : ''}`, statusMark(v.status), `Platform record${fn.ref(v.source_url, 'Platform record')}`));
   for (const c of (o.claims || []).filter((c) => hasText(c.text))) rows.push(row(`<b>${esc(c.label)}.</b> ${esc(unmd(c.text))}`, claimedMark(), `Application${fn.ref(c.source_url, `Application on ${o.source_label}`)}`));
   const R = x.research;
@@ -223,7 +223,7 @@ function paint() {
   el.innerHTML = `<div class="paper-wrap">
     <article class="sheet paper" aria-label="Committee paper">${paperDoc(x)}</article>
     <aside class="paper-side no-print" aria-label="Paper tools">
-      <div class="box"><h4>This paper</h4><div style="display:grid;gap:6px"><button class="btn sm" type="button" id="print-paper">Print or save as PDF (A4)</button><a class="btn sm" href="#/pack">Board pack with all papers</a><button class="btn sm" type="button" id="cmp-add" aria-pressed="${picked.has(x.id)}">${picked.has(x.id) ? 'In the comparison' : 'Add to comparison'}</button>${picked.size >= 2 ? `<a class="btn sm" href="#/compare/${[...picked].map(encodeURIComponent).join(',')}">Compare ${picked.size}</a>` : ''}<a class="btn sm" href="#/pipeline">Back to the pipeline</a></div></div>
+      <div class="box"><h4>This paper</h4><div style="display:grid;gap:6px"><button class="btn sm" type="button" id="print-paper">Print or save as PDF (A4)</button><button class="btn sm" type="button" id="print-brief">One-page summary (A4)</button><a class="btn sm" href="#/pack">Board pack with all papers</a><button class="btn sm" type="button" id="cmp-add" aria-pressed="${picked.has(x.id)}">${picked.has(x.id) ? 'In the comparison' : 'Add to comparison'}</button>${picked.size >= 2 ? `<a class="btn sm" href="#/compare/${[...picked].map(encodeURIComponent).join(',')}">Compare ${picked.size}</a>` : ''}<a class="btn sm" href="#/pipeline">Back to the pipeline</a></div></div>
       <div class="box"><h4>Contents</h4><div style="display:grid;gap:3px">${[['p-summary', '1 Summary'], ['p-diligence', '2 Due diligence'], ['p-alignment', '3 Fit to the mandate'], ['p-reps', '4 Representations'], ['p-risks', '5 Risks'], ['p-change', '6 What would change the view'], ['p-research', '7 Research record'], ['p-decision', '8 Decision']].map(([id, t]) => `<a href="#${id}" data-jump="${id}">${esc(t)}</a>`).join('')}</div></div>
       <div class="box"><h4>Pipeline</h4>${prev || next ? '<p class="plain" style="margin:0 0 6px">Keys <kbd>[</kbd> and <kbd>]</kbd> move between papers.</p>' : ''}${prev ? `<p class="pn"><span class="kicker">← Previous · ${idx}</span><a href="#/paper/${encodeURIComponent(prev.id)}">${esc(prev.opportunity.title)}</a></p>` : ''}${next ? `<p class="pn"><span class="kicker">Next · ${idx + 2} →</span><a href="#/paper/${encodeURIComponent(next.id)}">${esc(next.opportunity.title)}</a></p>` : ''}${!prev && !next ? `<span class="muted">${idx >= 0 ? 'Only paper.' : x.place?.list === 'other' ? 'Outside the pipeline.' : 'Failed diligence: listed in section 2 of the pipeline.'}</span>` : ''}</div>
     </aside></div>`;
@@ -263,7 +263,7 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
       <p class="plain" style="margin-top:8px">An opportunity passes only if no applicable check fails. A good idea from a team that cannot use the money well is not fundable, so diligence is a gate, not a weight. <a href="#/pipeline/policy">The diligence policy</a> sets out every rule and threshold.</p>
       ${(x.reliability || []).length ? `<p class="small">External reliability: ${x.reliability.map((r) => `${esc(r.name)} (${esc(r.role)}): ${esc(r.status === 'complete' ? r.label : r.status === 'little_public_record' ? 'little public record' : r.label)}`).join('; ')}</p>` : ''}`)}
     ${sec('3', id('p-alignment'), 'Fit to the mandate', 'From the funder\'s words to this opportunity', alignmentHtml(x))}
-    ${sec('4', id('p-reps'), 'Representations', 'What is claimed, against what is verified or supported', reps)}
+    ${sec('4', id('p-reps'), 'Representations', 'What is claimed, against what is verified or supported', `${reps}<p class="brief-note">One-page summary: the first representations only. Risks, what would change the view, the research record and the numbered sources are in the full paper.</p>`)}
     ${sec('5', id('p-risks'), 'Risks', 'Drawn from diligence and the research record', risks.length ? `<ul class="risk-list">${risks.map((r) => `<li>${r}</li>`).join('')}</ul>` : '<p class="empty-line">No risk flags from diligence or research.</p>')}
     ${sec('6', id('p-change'), 'What would change the view', 'Scenario results and the funder\'s own tests', changeHtml(x))}
     ${sec('7', id('p-research'), 'Research record', 'Tool research: evidence found, never called verified', researchHtml(x, pack))}
@@ -299,6 +299,14 @@ function wire(x) {
     $('#cmp-add')?.focus({ preventScroll: true });
   });
   $('#print-paper').addEventListener('click', () => window.print());
+  // The one-page summary prints the same paper with the long parts left out (print.css, body.print-brief).
+  $('#print-brief').addEventListener('click', () => {
+    document.body.classList.add('print-brief');
+    const off = () => { document.body.classList.remove('print-brief'); window.removeEventListener('afterprint', off); };
+    window.addEventListener('afterprint', off);
+    window.print();
+    setTimeout(off, 1000);
+  });
   $$('[data-jump]', el).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jumpTo(a.dataset.jump); }));
   $$('.fn', el).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jumpTo(a.getAttribute('href').slice(1)); }));
   $$('[data-decide]', el).forEach((b) => b.addEventListener('click', async () => {
