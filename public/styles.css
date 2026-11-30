@@ -230,7 +230,11 @@ body[data-demo="running"] #btn-demo { color: var(--pass); }
 .fork-live .fl-you { stroke: var(--ink); stroke-dasharray: 4 3; }
 .fork-live.taken .fl-you { stroke-dasharray: none; stroke-width: 3; }
 .fork-live.taken .fl-t.you { font-weight: 650 !important; }
-.fl-t { font: 550 11px var(--sans) !important; }
+.fl-t { font: 600 13px var(--sans) !important; }
+.fl-end.std { fill: var(--ground); stroke: var(--ink-3); stroke-width: 1.5; }
+.fl-end.you { fill: var(--raise); stroke: var(--ink); stroke-width: 2; }
+.fork-live.taken .fl-end.you { fill: var(--ink); }
+.fork-live .fl-std, .fork-live .fl-you { stroke-width: 2.6; }
 .fl-t.std { fill: var(--ink-3) !important; }
 .fl-t.you { fill: var(--ink) !important; }
 

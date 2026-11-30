@@ -85,7 +85,7 @@ export function layout(p) {
       const disputed = DISPUTED.has(s.state);
       const hasState = (s.state && s.state !== 'unanswered') || (results?.gaps || []).some((g) => `s:${g.template}:${g.step}` === s.id);
       let h = 14 + lines.length * 17 + (hasState || isFocus ? 18 : 0) + 12;
-      if (isFocus) h += 38; // room for the two routes of the fork
+      if (isFocus) h += 58; // room for the two routes of the fork
       h = Math.max(h, 44);
       const labelW = Math.max(...lines.map((l) => textWidth(l, FONT.step)));
       const sn = put({ id: s.id, kind: 'step', band: 'steps', x: B.steps.x, y: sy, w: B.steps.w, h, lines, labelW, data: s, template: s.template, disputed, focus: isFocus });

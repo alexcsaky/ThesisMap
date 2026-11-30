@@ -237,10 +237,11 @@ function nodeHtml(n, ctx) {
         const fy = ly + n.lines.length * 17 + 14;
         const author = ctx.focusAuthor ? `Standard · ${ctx.focusAuthor}` : 'Standard view';
         fork = `<g class="fork-live${ctx.focusDep?.sub === 'challenge' ? ' taken' : ''}" aria-hidden="true">
-          <path class="fl-std" d="M${sx},30 L${sx},${fy - 4} C${sx},${fy + 5} ${sx + 6},${fy + 6} 46,${fy + 6}"/>
-          <path class="fl-you" d="M${sx},30 L${sx},${fy - 4} C${sx},${fy + 22} ${sx + 8},${fy + 28} 46,${fy + 28}"/>
-          <text class="fl-t std" x="52" y="${fy + 10}">${esc(clampLines(wrapText(author, '500 11px "Inter Variable", sans-serif', w - 70), 1)[0])}</text>
-          <text class="fl-t you" x="52" y="${fy + 32}">${esc(clampLines(wrapText(ctx.focusDep?.sub === 'challenge' ? `Yours · differs${ctx.focusDep.author ? `, like ${ctx.focusDep.author}` : ''}` : 'Yours · still to say', '500 11px "Inter Variable", sans-serif', w - 70), 1)[0])}</text></g>`;
+          <path class="fl-std" d="M${sx},30 L${sx},${fy - 2} C${sx},${fy + 8} ${sx + 8},${fy + 10} 50,${fy + 10}"/>
+          <path class="fl-you" d="M${sx},30 L${sx},${fy - 2} C${sx},${fy + 34} ${sx + 10},${fy + 42} 50,${fy + 42}"/>
+          <circle class="fl-end std" cx="50" cy="${fy + 10}" r="3.5"/><circle class="fl-end you" cx="50" cy="${fy + 42}" r="4.5"/>
+          <text class="fl-t std" x="60" y="${fy + 15}">${esc(clampLines(wrapText(author, '600 13px "Inter Variable", sans-serif', w - 70), 1)[0])}</text>
+          <text class="fl-t you" x="60" y="${fy + 47}">${esc(clampLines(wrapText(ctx.focusDep?.sub === 'challenge' ? `Yours · differs${ctx.focusDep.author ? `, like ${ctx.focusDep.author}` : ''}` : 'Yours · still to say', '600 13px "Inter Variable", sans-serif', w - 70), 1)[0])}</text></g>`;
       }
       const gapHere = ctx.gapSteps?.has(n.id) && !n.focus;
       return `<rect class="hit" x="0" y="0" width="${w}" height="${h}" rx="8"/>
