@@ -618,9 +618,10 @@ function snapToBand(target, keepId) {
   if (!band) return target;
   const keep = keepId && S.L?.byId[keepId];
   const fits = (x) => !keep || (x + (keep.x + keep.w) * k <= I.w - I.right + 1 && x + keep.x * k >= I.left - 1);
-  const atStart = I.left - (band.x - 22) * k; // show the whole band
+  const edge = 6; // align to the screen edge so the band before is wholly off-screen, not shown as scraps
+  const atStart = edge - (band.x - 22) * k; // show the whole band
   const next = BANDS[BANDS.indexOf(band) + 1];
-  const atNext = next ? I.left - (next.x - 22) * k : null; // or start cleanly at the next one
+  const atNext = next ? edge - (next.x - 22) * k : null; // or start cleanly at the next one
   if (fits(atStart)) return { ...target, x: atStart };
   if (atNext != null && fits(atNext)) return { ...target, x: atNext };
   return target;
