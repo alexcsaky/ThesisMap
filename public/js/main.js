@@ -12,8 +12,9 @@ import * as minutes from './views/minutes.js';
 import * as record from './views/record.js';
 import * as custody from './views/custody.js';
 import * as pack from './views/pack.js';
+import * as compare from './views/compare.js';
 
-const VIEWS = { mandate, precommit, pipeline, paper, allocation, unfilled, minutes, record, custody, pack };
+const VIEWS = { mandate, precommit, pipeline, paper, allocation, unfilled, minutes, record, custody, pack, compare };
 const NAV = [
   { group: 'Mandate' },
   { n: '01', id: 'mandate', t: 'Mandate', d: 'Your giving policy, in your words' },
@@ -29,6 +30,7 @@ const NAV = [
   { n: '08', id: 'record', t: 'Track record', d: 'How well the tool has judged' },
   { n: '09', id: 'custody', t: 'Custody', d: 'Your data and connections' },
   { n: '10', id: 'pack', t: 'Board pack', d: 'The whole record as one document', sealed: true },
+  { n: '04', id: 'compare', t: 'Comparison', d: 'Opportunities side by side', sealed: true, hidden: true },
 ];
 export const navMeta = (id) => NAV.find((x) => x.id === id);
 
@@ -76,8 +78,9 @@ function renderRail() {
   const sealedOK = hasFirstRead();
   const items = NAV.map((x) => {
     if (x.group) return `<div class="nav-group">${esc(x.group)}</div>`;
+    if (x.hidden) return '';
     const locked = x.sealed && !sealedOK;
-    const cur = current.id === x.id ? ' aria-current="page"' : '';
+    const cur = current.id === x.id || (x.id === 'paper' && current.id === 'compare') ? ' aria-current="page"' : '';
     let sub = '';
     if (x.id === 'paper' && !locked && state.results && current.id === 'paper') {
       sub = `<div class="nav-sub">${state.results.shortlist.slice(0, 15).map((it, i) => {

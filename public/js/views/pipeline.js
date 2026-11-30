@@ -9,14 +9,15 @@ let sort = { key: 'rank', dir: 1 };
 let filter = null; // { id, optIds, label }
 let stage = 'all'; // committee stage filter
 let sid = null; // session the view state belongs to
-let fullOnly = false; // hide passes that rest only on the small-ask waiver
+let fullOnly = false;
+export const picked = new Set(); // opportunities ticked for side-by-side comparison (at most 4) // hide passes that rest only on the small-ask waiver
 const beyond = { q: '', researched: null, rows: null, timer: null, seq: 0 }; // search across every open opportunity
 const STAGES = [['all', 'All'], ['open', 'Under diligence'], ['maybe', 'Held for discussion'], ['fund', 'Approved'], ['pass', 'Declined']];
 const stageOf = (id) => decisionFor(id)?.decision || 'open';
 
 export function render(root, params) {
   el = root;
-  if (sid !== state.session?.id) { sid = state.session?.id; filter = null; stage = 'all'; fullOnly = false; }
+  if (sid !== state.session?.id) { sid = state.session?.id; filter = null; stage = 'all'; fullOnly = false; picked.clear(); }
   if (params[0] === 'map') tab = 'map';
   const anchor = ['policy', 'beyond'].includes(params[0]) ? params[0] : null;
   if (!state.results) {
@@ -59,7 +60,7 @@ function th(key, label, cls = '') {
 function tableHtml(list, failed = false) {
   if (!list.length) return '<div class="empty"><h3>Nothing here</h3><p>No option in the pipeline connects to this part of the map. See the unfilled mandates for what the market does not offer.</p></div>';
   return `<div class="table-wrap"><table class="ledger stack pipe">
-    <thead><tr>${th('rank', '<span aria-hidden="true">#</span><span class="sr">Rank</span>')}${th('title', 'Opportunity')}${th('ask', 'Ask', 'r')}${th('dili', 'Diligence')}${th('fit', 'Mandate fit', 'r')}${th('reps', 'Representations')}${th('closes', 'Closes')}<th>Decision</th></tr></thead>
+    <thead><tr><th class="pick-col"><span class="sr">Compare</span></th>${th('rank', '<span aria-hidden="true">#</span><span class="sr">Rank</span>')}${th('title', 'Opportunity')}${th('ask', 'Ask', 'r')}${th('dili', 'Diligence')}${th('fit', 'Mandate fit', 'r')}${th('reps', 'Representations')}${th('closes', 'Closes')}<th>Decision</th></tr></thead>
     <tbody>${rows(list).map(({ x, rank }) => {
       const o = x.opportunity;
       const g = x.gate;
@@ -67,6 +68,7 @@ function tableHtml(list, failed = false) {
       const t = x.research?.claims?.tally;
       const top = x.fit.paths[0];
       return `<tr${x.fallback ? ' class="fbrow"' : ''}>
+        <td class="pick-col" data-l="Compare"><input type="checkbox" class="pick" data-pick="${esc(x.id)}" aria-label="Compare ${esc(o.title)}"${picked.has(x.id) ? ' checked' : ''}${!picked.has(x.id) && picked.size >= 4 ? ' disabled' : ''}></td>
         <td data-l="Rank"><span class="rank">${failed ? '—' : rank}</span></td>
         <td data-l="Opportunity"><a class="t-title" href="#/paper/${encodeURIComponent(x.id)}">${esc(o.title)}</a>
           <span class="sub">${esc(o.who?.org?.name || o.who?.name || 'Applicant not named')} · ${o.private ? '<span class="st priv">your data · local</span>' : esc(o.source_label)}${x.fallback ? ' · <b style="color:var(--fail)">possibly low quality, but the only close match</b>' : ''}</span></td>
@@ -114,6 +116,7 @@ function paint() {
   ${filter ? `<div class="banner info" style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><span>Showing opportunities connected to ${esc(filter.label)}.</span><button class="btn sm" type="button" id="fclear">Show the whole pipeline</button></div>` : ''}
   ${tab === 'map' ? `<p class="plain" style="margin-bottom:10px">From the funder's own words, through the threat models and their steps, to the opportunities. The top ${state.results.map.nodes.filter((n) => n.kind === 'option').length} of the pipeline are drawn. Each opportunity is drawn on its strongest path; point at a box to trace all its paths, select it to filter the pipeline. <b>Dashed steps</b> are where the mandate departs from the consensus view${R.map.nodes.some((n) => n.kind === 'option' && (n.fallback || !n.passed)) ? '; <b>dashed red options</b> failed diligence' : ''}.</p><div class="map-box" id="map" tabindex="0" role="region" aria-label="Mandate map; scrolls sideways on small screens"></div><div style="height:24px"></div>` : ''}
   <div class="stage-row"><div class="stages" role="group" aria-label="Committee stage">${STAGES.map(([k, t]) => `<button type="button" data-stage="${k}" aria-pressed="${stage === k}"><span>${esc(t)}</span><b class="num">${stageCount[k]}</b></button>`).join('')}</div>
+    <span class="compare-bar">${picked.size ? `<button type="button" class="btn sm primary" id="compare-go"${picked.size < 2 ? ' disabled' : ''}>Compare ${picked.size}${picked.size < 2 ? ' (tick one more)' : ''}</button><button type="button" class="quiet" id="compare-clear">Clear</button>` : '<span class="plain">Tick up to four rows to compare them side by side.</span>'}</span>
     ${waivedN || fullOnly ? `<button type="button" class="btn sm" id="full-only" aria-pressed="${fullOnly}">Full diligence only${fullOnly ? '' : ` · hide ${waivedN} waived`}</button>` : ''}</div>
   <div class="sec-head" style="margin-top:${tab === 'map' ? 8 : 0}px"><span class="no">1</span><h2>In the pipeline</h2><span class="aside">${plural(list.length, 'opportunity', 'opportunities')}${filter ? ' (filtered)' : ''}${fullOnly ? ', full diligence only' : ''} · sorted by ${esc({ rank: 'rank', title: 'name', ask: 'ask', dili: 'diligence', fit: 'mandate fit', reps: 'representations', closes: 'closing date' }[sort.key])}</span></div>
   ${tableHtml(list)}
@@ -130,13 +133,21 @@ function paint() {
   $$('[data-tab]', el).forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; paint(); $(`[data-tab="${tab}"]`, el)?.focus({ preventScroll: true }); }));
   // Whole rows open the paper; the title link stays the keyboard and screen-reader route.
   $$('table.pipe tbody tr', el).forEach((tr) => tr.addEventListener('click', (e) => {
-    if (e.target.closest('a, button') || window.getSelection()?.toString()) return;
+    if (e.target.closest('a, button, input, .pick-col') || window.getSelection()?.toString()) return;
     const a = tr.querySelector('a.t-title');
     if (a) location.hash = a.getAttribute('href');
   }));
   $('#opp-q', el)?.addEventListener('input', (e) => { beyond.q = e.target.value; clearTimeout(beyond.timer); beyond.timer = setTimeout(searchBeyond, 220); });
   $('#opp-claude', el)?.addEventListener('click', (e) => { beyond.researched = beyond.researched === 'claude' ? null : 'claude'; e.currentTarget.setAttribute('aria-pressed', String(beyond.researched === 'claude')); searchBeyond(); });
   $('#pipe-csv', el)?.addEventListener('click', exportCsv);
+  $$('[data-pick]', el).forEach((cb) => cb.addEventListener('change', () => {
+    if (cb.checked) picked.add(cb.dataset.pick); else picked.delete(cb.dataset.pick);
+    const keep = cb.dataset.pick;
+    paint();
+    $(`[data-pick="${CSS.escape(keep)}"]`, el)?.focus({ preventScroll: true });
+  }));
+  $('#compare-go', el)?.addEventListener('click', () => { location.hash = `#/compare/${[...picked].map(encodeURIComponent).join(',')}`; });
+  $('#compare-clear', el)?.addEventListener('click', () => { picked.clear(); paint(); });
   $('#full-only', el)?.addEventListener('click', () => { fullOnly = !fullOnly; paint(); $('#full-only', el)?.focus({ preventScroll: true }); });
   $$('[data-stage]', el).forEach((b) => b.addEventListener('click', () => { stage = b.dataset.stage; paint(); $(`[data-stage="${stage}"]`, el)?.focus({ preventScroll: true }); }));
   $('#fclear')?.addEventListener('click', () => { filter = null; paint(); $('[data-tab="table"]', el)?.focus({ preventScroll: true }); });

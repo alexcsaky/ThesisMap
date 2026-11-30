@@ -38,7 +38,7 @@ const ALL_CTX = [
 ];
 const CTX = opt('--only') ? ALL_CTX.filter((c) => c.name === opt('--only')) : ALL_CTX;
 if (!CTX.length) { console.error(`--only must be one of ${ALL_CTX.map((c) => c.name).join(', ')}`); process.exit(2); }
-const ROWS = [['01', 'mandate'], ['02', 'precommit'], ['03', 'pipeline'], ['03b', 'pipeline-map'], ['04', 'paper'], ['05', 'allocation'],
+const ROWS = [['01', 'mandate'], ['02', 'precommit'], ['03', 'pipeline'], ['03b', 'pipeline-map'], ['04', 'paper'], ['04c', 'compare'], ['05', 'allocation'],
   ['05b', 'allocation-scenario'], ['06', 'unfilled'], ['07', 'minutes'], ['07', 'export'], ['08', 'record'], ['09', 'custody'], ['10', 'pack']];
 const table = new Map(ROWS.map(([, v]) => [v, {}])); // view -> { ctx: { status, reasons[] } }
 const mark = (ctx, view, status, reason) => {
@@ -182,6 +182,10 @@ async function runViews(page, cur, ctxName, first, sessionId) {
     await page.idle();
     await page.waitForTimeout(3400); // let the confirmation toast clear
     await shoot(page, ctxName, '04b', 'paper-decision');
+  });
+  await step('compare', async () => {
+    const ids = await page.evaluate(() => window.thesismap.state.results.shortlist.slice(0, 3).map((x) => encodeURIComponent(x.id)).join(','));
+    await visit(page, cur, ctxName, '04c', 'compare', `#/compare/${ids}`);
   });
   await step('allocation', async () => { ph.allocation = await visit(page, cur, ctxName, '05', 'allocation', '#/allocation'); });
   await step('allocation-scenario', () => optionalClick(page, cur, ctxName, '05b', 'allocation-scenario', '.scen-picker button', ph.allocation));
