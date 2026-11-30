@@ -172,7 +172,7 @@ function relHtml(x) {
 function decideHtml(x, s) {
   const d = decisionsFor(s).get(x.id);
   return `<p class="label">Your decision</p>
-    ${d ? `<p class="dec-now" tabindex="-1"><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span> <span class="dec-say">${{ fund: 'You decided to fund', maybe: 'You marked this maybe', pass: 'You passed on this' }[d.decision] || esc(d.decision)}${d.amount ? ` <b class="num">${money(d.amount)}</b>` : ''}.</span><span class="faint small sans"> · ${esc(fmtShort(d.at))}, ${esc(fmtTime(d.at))}</span>${d.note ? `<br><span class="small">${q(d.note)}</span>` : ''}</p>` : ''}
+    ${d ? `<p class="dec-now" tabindex="-1"><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span> <span class="dec-say">${{ fund: 'You decided to fund', maybe: 'You marked this maybe', pass: 'You passed on this' }[d.decision] || esc(d.decision)}${d.amount ? `${d.decision === 'fund' ? '' : ', at'} <b class="num">${money(d.amount)}</b>` : ''}.</span><span class="faint small sans"> · ${esc(fmtShort(d.at))}, ${esc(fmtTime(d.at))}</span>${d.note ? `<br><span class="small">${q(d.note)}</span>` : ''}</p>` : ''}
     <div class="dec-btns" role="group" aria-label="Decide on this option">
       ${['fund', 'maybe', 'pass'].map((v) => `<button type="button" class="btn small" data-decide="${v}" aria-pressed="${d?.decision === v}">${{ fund: 'Fund', maybe: 'Maybe', pass: 'Pass' }[v]}</button>`).join('')}
     </div>

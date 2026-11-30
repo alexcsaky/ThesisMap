@@ -62,9 +62,13 @@ Independent subagents reviewed the screenshots three times, ran an accessibility
 - **The pushback's "known challenge" comes from the library and is not matched to the direction of the funder's departure.** In the persona run, the funder departs from the scheming argument by saying it can happen *earlier*, and the library offers the counting-argument critique, which says it is *less* likely. The interface now labels it "a known challenge to the standard view" and "if that challenge is right", not "your position". Choosing a departure that matches the funder's direction is an engine change (`src/elicitation.js`).
 - **Keyword matching can miss a negation.** "I am *less* worried about a sudden intelligence explosion" is still matched to the automated AI R&D model; the funder rejects it at the confirmation step, and the brief strikes the inference through.
 
+- **Private uploads are parsed by the engine without validation** (`src/private.js`): the Data page now refuses malformed files before sending them, but a client calling the endpoint directly can still upload a null row (which makes `/results` fail) or amounts like "$1m", which the engine reads as $1. Amounts in other currencies are read as dollars. A server-side check would be a behaviour change to the engine, so it was left for Alex.
+- **Every "New brief" creates a session on the server**, including abandoned ones; the shelf hides those with no answers.
+
 ## Waiting on Alex
 
 See "Waiting on Alex" in `docs/STATUS.md`. The decisions specific to this version are:
 
 1. **Print edition length.** The default is full profiles for the top five and a one-line table for options 6 onwards, which gives about 40 A4 pages. Say if you would rather have all fifteen in full (about 60 pages) or only the top three.
-2. **Demo runs on the shelf.** The default folds earlier demo-persona runs under the latest. A "clear demo runs" control would need a new DELETE endpoint; it was not added.
+2. **Engine-side upload validation** (see Known issues): reject non-object rows and read amounts with k/m suffixes in `src/private.js`.
+3. **Demo runs on the shelf.** The default folds earlier demo-persona runs under the latest. A "clear demo runs" control would need a new DELETE endpoint; it was not added.
