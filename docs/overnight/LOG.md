@@ -25,3 +25,4 @@
 - 01:03 — Cycle 10: cross-references like a scholarly edition: each step of an argument is anchored (§2.1, step 2); profiles link each fit path to its step; each departure in section 3 lists the shortlisted options that address that step, or points to the gaps. Next: second independent review.
 - 01:06 — Cycle 11: an at-a-glance line under each profile title (gate first, then fit, the ask, and evidence beyond the applicant's word); tidier phone margins; placeholders set apart from entered text. Next: second independent review.
 - 01:07 — Claude-on check (once, `THESISMAP_SPEND_CAP_USD=3`, persona only, no research): renders without errors; template matching shows the model's 'Why' lines and Claude-read quotes. Cost a few cents.
+- 01:09 — Cycle 12: comparison lists tightened; each view has a proper title, and the brief's title makes the saved PDF's file name 'Your giving thesis – [funder] – [date]'.

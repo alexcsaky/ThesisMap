@@ -74,6 +74,7 @@ export async function renderBrief(main, id) {
   $('#btn-print').addEventListener('click', () => window.print());
   $('#btn-print-2').addEventListener('click', () => window.print());
   setRunningHead(s);
+  document.title = `Your giving thesis – ${ctx.persona ? ctx.persona.name : "ThesisMap"} – ${fmtDate(new Date())}`;
 
   // Results, config and evaluation arrive in parallel; each section fills as soon as it can.
   const [r, evalData] = await Promise.all([

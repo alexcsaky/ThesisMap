@@ -195,8 +195,9 @@ table.data tr.has-dec td:first-child { box-shadow: inset 3px 0 0 var(--accent); 
 .cmp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
 .cmp-col { border-top: 2px solid var(--ink); padding-top: .5rem; }
 .cmp-col:nth-child(2) { border-top-color: var(--accent); }
-.cmp-list { padding-left: 1rem; margin: .3rem 0; font-size: var(--fs-m); }
-.cmp-list li { margin-bottom: .35rem; }
+.cmp-list { padding-left: 1rem; margin: .4rem 0; font-size: var(--fs-m); line-height: 1.35; }
+.cmp-list li { margin-bottom: .6rem; }
+.cmp-list li .muted.small { display: block; line-height: 1.45; margin-top: .15rem; }
 .sealed.in-brief { margin: .5rem 0 1rem; }
 @media (max-width: 760px) { .cmp { grid-template-columns: 1fr; gap: .8rem; } }
 
