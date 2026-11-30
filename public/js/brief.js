@@ -347,6 +347,13 @@ function restTable(rest) {
     <table class="data"><thead><tr><th>#</th><th>Option and the step it addresses</th><th class="r">Asks from</th><th>Quality gate</th><th class="r">Fit</th><th>Evidence beyond the applicant's word</th></tr></thead><tbody>${rest.map(row).join('')}</tbody></table></div>`;
 }
 
+// The engine describes the allocation in plain ASCII; set its exponent as a superscript and say what it means.
+function formula(text) {
+  let note = '';
+  const out = ty(text).replace(/([\d.]+)\^\(([^)]+)\)/, (m, base, what) => { note = ` Here <i>n</i> is the number of ${what.replace(/^grants/, 'grants')}.`; return `${base}<sup><i>n</i></sup>`; });
+  return out.replace(/^Greedy allocation: /, 'Grants are added one at a time, best value first, where ') + note;
+}
+
 // ---------- 9. Method and sources ----------
 function s9(s, r, config, ev) {
   const g = config?.gate || {};
@@ -365,7 +372,7 @@ function s9(s, r, config, ev) {
       <p>An option passes only if no applicable check fails. The checks: the ask is specified; an unproven team asks for no more than ${money(g.max_ask_without_verified_record_usd)}; an ask is at most ${g.max_ask_to_largest_verified_funding_ratio ?? '—'} times the largest verified funding; at least ${g.min_verified_track_record_signals ?? 1} verified track-record signal (a prior grant, platform donations of at least ${money(g.min_platform_donations_usd)}, a public endorsement, a past project delivered). Asks of ${money(g.small_ask_without_record_usd)} or less pass the track-record check without a record, still labelled “little public record”. Unknown results count as ${esc(g.unknown_is || 'fail')}.</p>
       <h3 class="sub">Fit</h3>
       <p>Among options that pass, fit measures how directly an option addresses the steps of your threat models, weighted by your stance on each step (accept ×${f.step_weight?.agree ?? 1}, partly ×${f.step_weight?.partly ?? '—'}, depart ×${f.step_weight?.depart ?? '—'}) and by how well each model fits you (confirmed ×${f.template_weight?.confirmed ?? 1}, partly ×${f.template_weight?.partly ?? '—'}). It is then adjusted for size: how well your typical grant matches the ask (weight ${f.size_weight ?? '—'}). Gate and fit are never combined into one number.</p>
-      ${r.portfolio?.method ? `<h3 class="sub">The allocation</h3><p class="small">${esc(r.portfolio.method)}</p>` : ''}
+      ${r.portfolio?.method ? `<h3 class="sub">The allocation</h3><p>${formula(r.portfolio.method)}</p>` : ''}
       <h3 class="sub">Where the data came from</h3>
       <p>Listings come from the official, documented public APIs of Manifund ${dataCites[0]} and grantmaking.ai ${dataCites[1]}, fetched ${esc(fmtDateTime(st?.data?.generated_at))}. ${st?.data?.count ?? ''} open asks after merging duplicates. Everything an applicant writes is treated as a claim; only platform records (money moved, third-party grants with a source, named public endorsements) are marked verified. Tool research uses public APIs first and is never called verified. Gap evidence searches OpenAlex ${dataCites[2]}.</p>`,
     `<div class="m-note"><span class="label">Live settings</span>Every weight and threshold lives in <code>config/ranking.json</code> and is re-read on each request.</div>
@@ -373,7 +380,7 @@ function s9(s, r, config, ev) {
   const backtest = b ? passage(`<h3 class="sub">Does the gate predict delivery? A back-test</h3>
       <p>${b.counts.delivered + b.counts.no_report} historical Manifund AI safety grants with a known outcome. Of those the gate would have passed, ${rate(b.by_gate?.pass)} delivered a report (${b.by_gate?.pass?.delivered} of ${b.by_gate?.pass?.n}); of those it would have failed, ${rate(b.by_gate?.fail)} (${b.by_gate?.fail?.delivered} of ${b.by_gate?.fail?.n}). The base rate is ${Math.round((100 * b.counts.delivered) / Math.max(1, b.counts.delivered + b.counts.no_report))}%. ${pv?.by_gate != null ? `The difference is not statistically significant (Fisher p = ${pv.by_gate}); read it as indicative.` : ''} Delivery here means posting a report, a proxy, not proof of quality.</p>`,
     `<div class="m-note"><span class="label">More</span><a href="/evaluation" data-nav>The evaluation pages</a> give the back-test in full, overrides, and a blind comparison with grantmakers.</div>`) : '';
-  const list = `<div class="passage"><div class="text"><h3 class="sub">References</h3><ol class="references">${refs.list.map((x, i) => `<li id="ref-${i + 1}"><span class="ref-n">${i + 1}.</span> ${x.author ? `${esc(x.author)}. ` : ''}${x.year ? `(${esc(x.year)}). ` : ''}<cite>${link(x.url, x.title || x.url)}</cite>.${x.publisher ? ` ${esc(x.publisher)}.` : ''}${x.note ? ` ${esc(x.note)}.` : ''}</li>`).join('')}</ol></div><div class="margin"></div></div>`;
+  const list = `<div class="passage"><div class="text"><h3 class="sub">References</h3><ol class="references">${refs.list.map((x, i) => `<li id="ref-${i + 1}"><span class="ref-n">${i + 1}.</span><span class="ref-body">${x.author ? `${esc(x.author)}${x.year ? ` (${esc(x.year)})` : ''}. ` : x.year ? `(${esc(x.year)}). ` : ''}<cite>${link(x.url, x.title || x.url)}</cite>.${x.publisher ? ` ${esc(x.publisher)}.` : ''}${x.note ? ` ${esc(x.note)}.` : ''}</span></li>`).join('')}</ol></div><div class="margin"></div></div>`;
   return method + backtest + list;
 }
 
