@@ -142,7 +142,7 @@ function nextUp(pl) {
   const rows = (pl?.rows || []).filter((r) => r.shortlist_rank && !r.decision);
   if (!rows.length) return pl ? '<p class="xs muted ov-next-done">Every shortlisted option has a decision.</p>' : '';
   const t = (r) => (r.closes_at ? Date.parse(r.closes_at) : Infinity);
-  const next = rows.sort((a, b) => t(a) - t(b) || a.shortlist_rank - b.shortlist_rank).slice(0, 4);
+  const next = rows.sort((a, b) => t(a) - t(b) || a.shortlist_rank - b.shortlist_rank).slice(0, 6);
   return `<div class="ov-next"><div class="ov-next-h"><span class="overline">Next to decide</span><span class="xs muted">Undecided on the shortlist, closing soonest first</span></div>
     <ul>${next.map((r) => `<li><a href="${href('pipeline', r.id)}"><span class="ov-next-rank num">${r.shortlist_rank}</span><span class="ov-next-t truncate">${esc(r.title)}</span><span class="ov-next-c xs ${r.closes_at && t(r) - Date.now() < 14 * 864e5 ? 'is-soon' : 'muted'}">${r.closes_at ? `closes ${esc(relTime(r.closes_at))}` : 'no deadline'}</span>${icon('chevronRight')}</a></li>`).join('')}</ul></div>`;
 }
