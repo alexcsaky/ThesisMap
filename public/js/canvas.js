@@ -613,8 +613,10 @@ function snapToBand(target, keepId) {
   if (!document.querySelector('#panel[data-open="true"], #railpanel[data-open="true"]')) return target;
   const I = insets();
   const k = target.k;
-  const left = (I.left - target.x) / k;
-  const band = BANDS.find((b) => left > b.x - 22 + 4 && left < b.x + b.w + 22);
+  const left = (6 - target.x) / k;
+  if (left <= BANDS[0].x - 22 + 4) return target; // the map's own left edge is in view: nothing is cut
+  // the first band whose right edge lies past the screen's left edge (the view may start in a gap between bands)
+  const band = BANDS.find((b) => left < b.x + b.w + 22);
   if (!band) return target;
   const keep = keepId && S.L?.byId[keepId];
   const fits = (x) => !keep || (x + (keep.x + keep.w) * k <= I.w - I.right + 1 && x + keep.x * k >= I.left - 1);
