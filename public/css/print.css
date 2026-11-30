@@ -79,12 +79,14 @@ table.pipe tbody tr { cursor: auto; }
 :is(body.print-brief, .pack-brief) .paper .align-path ~ .align-path { display: none !important; }
 :is(body.print-brief, .pack-brief) .paper .align-path blockquote.words ~ blockquote.words { display: none !important; }
 :is(body.print-brief, .pack-brief) .paper .align-path, :is(body.print-brief, .pack-brief) .paper .ledger tr { break-inside: auto; }
-:is(body.print-brief, .pack-brief) .paper .sec-p-reps .ledger.stack tbody tr:nth-child(n+4) { display: none !important; }
+:is(body.print-brief, .pack-brief) .paper .sec-p-reps .ledger.stack tbody tr:not(.brief-keep) { display: none !important; }
+:is(body.print-brief, .pack-brief) .paper .brief-only { display: block; margin: 0 0 4pt; }
+:is(body.print-brief, .pack-brief) .paper .fn, :is(body.print-brief, .pack-brief) .paper .doc-sec h3 .no { display: none; }
 :is(body.print-brief, .pack-brief) .paper .sec-p-summary .doc-body p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 :is(body.print-brief, .pack-brief) .paper .sec-p-summary .plain, :is(body.print-brief, .pack-brief) .paper .sec-p-diligence .plain, :is(body.print-brief, .pack-brief) .paper .sec-p-diligence .small, :is(body.print-brief, .pack-brief) .paper .sec-p-reps > p.plain { display: none; }
 :is(body.print-brief, .pack-brief) .paper .doc-sec { margin-top: 8pt; }
 :is(body.print-brief, .pack-brief) .paper .doc-sec h3 { margin-bottom: 4pt; }
-:is(body.print-brief, .pack-brief) .paper { zoom: 0.78; }
+:is(body.print-brief, .pack-brief) .paper { zoom: 0.75; }
 :is(body.print-brief, .pack-brief) .paper .doc-title { font-size: 19pt; }
 :is(body.print-brief, .pack-brief) .paper .brief-note { display: block; font-size: 8pt; color: #555; margin-top: 4pt; }
 :is(body.print-brief, .pack-brief) .paper .sec-p-reps .rep-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -100,3 +102,4 @@ table.pipe tbody tr { cursor: auto; }
 /* At A4 width the narrow-screen pane switch would apply: the printed mandate is always the document. */
 .mandate-grid .mandate-doc { display: block !important; }
 .pane-switch { display: none !important; }
+:is(body.print-brief, .pack-brief) .paper .align-path > .small { display: none; }

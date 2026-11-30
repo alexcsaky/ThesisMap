@@ -79,10 +79,15 @@ function repsHtml(x, fn) {
   const s = o.signals || {};
   const rec = [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])];
   const rows = [];
-  const row = (a, b, c) => `<tr><td data-l="Representation"><span class="rep-t">${a}</span></td><td data-l="Status">${b}</td><td data-l="Source">${c}</td></tr>`;
-  for (const v of rec) rows.push(row(`${esc(v.text)}${v.verified_by ? `<span class="sub">${esc(v.verified_by)}</span>` : ''}`, statusMark(v.status), o.private ? `Your records${fn.ref(v.source_url, 'Your records')}` : `Platform record${fn.ref(v.source_url, 'Platform record')}`));
-  for (const c of (o.claims || []).filter((c) => hasText(c.text))) rows.push(row(`<b>${esc(c.label)}.</b> ${esc(unmd(c.text))}`, claimedMark(), `Application${fn.ref(c.source_url, `Application on ${o.source_label}`)}`));
+  // keep: the row also appears on the one-page summary (two verified records, the applicant's own main claim and the
+  // most telling research verdict), so the summary is a fair sample, not only the verified rows.
+  const row = (a, b, c, keep = false) => `<tr${keep ? ' class="brief-keep"' : ''}><td data-l="Representation"><span class="rep-t">${a}</span></td><td data-l="Status">${b}</td><td data-l="Source">${c}</td></tr>`;
+  let nRec = 0, nClaim = 0;
+  for (const v of rec) rows.push(row(`${esc(v.text)}${v.verified_by ? `<span class="sub">${esc(v.verified_by)}</span>` : ''}`, statusMark(v.status), o.private ? `Your records${fn.ref(v.source_url, 'Your records')}` : `Platform record${fn.ref(v.source_url, 'Platform record')}`, nRec++ < 2));
+  for (const c of (o.claims || []).filter((c) => hasText(c.text))) rows.push(row(`<b>${esc(c.label)}.</b> ${esc(unmd(c.text))}`, claimedMark(), `Application${fn.ref(c.source_url, `Application on ${o.source_label}`)}`, nClaim++ < 1));
   const R = x.research;
+  const RANK = { contradicted: 0, supported: 1, 'partly supported': 2, 'not found': 3, 'could not check': 4 };
+  const best = [...(R?.claims?.claims || [])].sort((a, b) => (RANK[a.verdict] ?? 5) + (refOnly(a) ? 1.5 : 0) - ((RANK[b.verdict] ?? 5) + (refOnly(b) ? 1.5 : 0)))[0];
   for (const c of R?.claims?.claims || []) {
     // A lookup that failed (for example GitHub refusing an unauthenticated request) is not a source: it is named
     // as a gap in the checking, and only lookups that answered are footnoted.
@@ -91,11 +96,14 @@ function repsHtml(x, fn) {
     const empty = [...new Set((c.evidence || []).filter((e) => e.ok !== false && e.none).map((e) => e.tool))];
     const failed = [...new Set((c.evidence || []).filter((e) => e.ok === false).map((e) => e.tool))];
     const isLink = /^https?:\/\/\S+$/.test(String(c.span).trim());
-    rows.push(row(`${isLink ? `<span class="muted">Link cited:</span> ${link(c.span.trim(), c.span.trim().replace(/^https?:\/\//, ''))}` : `<span class="quote">“${esc(unmd(c.span))}”</span>`}<span class="sub">${esc(c.reason)} <span class="muted">Checked by ${esc(method(c.method))}.</span>${empty.length ? ` <span class="muted">Searched ${esc(empty.join(', '))}: nothing matching found.</span>` : ''}${failed.length ? ` <span class="muted">Not checked: ${esc(failed.join(', '))} could not be reached from this server.</span>` : ''}</span>`, `${claimedMark()}<div style="margin-top:4px">${verdictMark(c.verdict)}</div>${refOnly(c) ? '<span class="sub">reference only: not tied to the applicant</span>' : ''}`, `Tool research${[...new Set(ok.map((e) => fn.ref(e.url, `${e.tool}: ${e.detail}`)))].join('') || '<span class="sub muted">no source to cite</span>'}`));
+    rows.push(row(`${isLink ? `<span class="muted">Link cited:</span> ${link(c.span.trim(), c.span.trim().replace(/^https?:\/\//, ''))}` : `<span class="quote">“${esc(unmd(c.span))}”</span>`}<span class="sub">${esc(c.reason)} <span class="muted">Checked by ${esc(method(c.method))}.</span>${empty.length ? ` <span class="muted">Searched ${esc(empty.join(', '))}: nothing matching found.</span>` : ''}${failed.length ? ` <span class="muted">Not checked: ${esc(failed.join(', '))} could not be reached from this server.</span>` : ''}</span>`, `${claimedMark()}<div style="margin-top:4px">${verdictMark(c.verdict)}</div>${refOnly(c) ? '<span class="sub">reference only: not tied to the applicant</span>' : ''}`, `Tool research${[...new Set(ok.map((e) => fn.ref(e.url, `${e.tool}: ${e.detail}`)))].join('') || '<span class="sub muted">no source to cite</span>'}`, c === best));
   }
   if (!rows.length) return '<p class="empty-line">No representations recorded.</p>';
+  const t = R?.claims?.tally || {};
+  const tallyLine = Object.entries(t).filter(([, v]) => v).map(([k, v]) => `${v} ${VERDICT_LABEL[k] || k}${k === 'partly supported' && refOnlyCount(R) ? (refOnlyCount(R) === v ? ' (references only)' : ` (${refOnlyCount(R)} references only)`) : ''}`).join(', ');
+  const brief = `<p class="brief-only small"><b>${verifiedCount(o)} verified, ${claimedCount(x)} claimed by the applicant</b>${tallyLine ? `; tool research on ${R.claims.claims.length} of the claims: ${esc(tallyLine)}` : ''}. A sample is shown below.</p>`;
   return `<p class="plain">Platform records are <b>verified</b>. Everything the applicant wrote is <b>claimed by applicant</b>. Tool research reports what public evidence it found; it is never called verified.</p>
-    <div class="table-wrap"><table class="ledger reps stack"><thead><tr><th>Representation</th><th>Status</th><th>Source</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+    ${brief}<div class="table-wrap"><table class="ledger reps stack"><thead><tr><th>Representation</th><th>Status</th><th>Source</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
 
 function risksOf(x) {
@@ -126,6 +134,17 @@ function risksOf(x) {
   if (pf?.others_likely?.level && pf.others_likely.level !== 'low') out.push(`Additionality: the chance that others fund this anyway is ${esc(pf.others_likely.level)} (${esc(pf.others_likely.reasons.join('; '))}).`);
   if (!x.research?.ran_at) out.push('No tool research has been run on this application yet.');
   return out;
+}
+
+// One line for the one-page summary: how the fit stands up when each belief is reversed (the full table is in section 6).
+function briefScenarios(x) {
+  const R = state.results;
+  const scen = R.sensitivity?.items?.[x.id] ? { labels: R.sensitivity.scenarios.map((v) => v.label), changes: R.sensitivity.items[x.id] }
+    : x.sensitivity ? { labels: x.sensitivity.scenarios.map((v) => v.label), changes: x.sensitivity.changes } : null;
+  if (!scen?.changes?.length) return '';
+  const weak = scen.changes.map((c, k) => ({ c, label: scen.labels[k] })).filter((v) => v.c.weakens);
+  const holds = scen.changes.length - weak.length;
+  return `<p class="brief-only small" style="margin-top:6px"><b>What would change the view.</b> The fit holds under ${holds} of ${scen.changes.length} reversed beliefs${weak.length ? `; it weakens ${weak.map((v) => `${esc(scenarioLabel(v.label).replace(/^If /, 'if '))} (fit ${Math.round(v.c.from * 100)} → ${Math.round(v.c.to * 100)})`).join('; ')}` : ''}.</p>`;
 }
 
 function changeHtml(x) {
@@ -186,7 +205,7 @@ function preCommitLine(x) {
   const where = c.agree.some((k) => k.id === p.intervention) ? `<b>${kind}</b> work, which the funder's sealed first read also named`
     : c.tool_only.some((k) => k.id === p.intervention) ? `<b>${kind}</b> work, which the funder's sealed first read did not mention: the tool brings it in for the step “${esc(p.step_label)}”`
       : `<b>${kind}</b> work, not among the kinds of work the funder's first read named`;
-  return `<p class="small precommit-line"><span class="kicker" style="margin-right:6px">Against the pre-commitment</span>This is ${where}. <a href="#/precommit">The sealed record</a>.</p>`;
+  return `<p class="small precommit-line"><span class="kicker" style="margin-right:6px">Against the pre-commitment</span>This is ${where}.<span class="no-print"> <a href="#/precommit">The sealed record</a>.</span></p>`;
 }
 
 function decisionHtml(x, pack = false) {
@@ -269,8 +288,8 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
     ${sec('2', id('p-diligence'), 'Due diligence', 'The quality gate: pass or fail, check by check', `<ul class="checklist">${g.checks.map((c) => { const st = checkState(c, g); return `<li>${CHECK_MARK[st] || ''}<div><span class="lab">${esc(c.id === 'track' ? 'Track record' : c.label)}.</span>${st === 'waived' ? '<span class="waived-tag">waived: small ask</span>' : ''} <span class="why">${esc(reasonText(c))}</span></div></li>`; }).join('')}</ul>
       <p class="plain" style="margin-top:8px">An opportunity passes only if no applicable check fails. A good idea from a team that cannot use the money well is not fundable, so diligence is a gate, not a weight. <a href="#/pipeline/policy">The diligence policy</a> sets out every rule and threshold.</p>
       ${(x.reliability || []).length ? `<p class="small">External reliability: ${x.reliability.map((r) => `${esc(r.name)} (${esc(r.role)}): ${esc(r.status === 'complete' ? r.label : r.status === 'little_public_record' ? 'little public record' : r.label)}`).join('; ')}</p>` : ''}`)}
-    ${sec('3', id('p-alignment'), 'Fit to the mandate', 'From the funder\'s words to this opportunity', alignmentHtml(x))}
-    ${sec('4', id('p-reps'), 'Representations', 'What is claimed, against what is verified or supported', `${reps}<p class="brief-note">One-page summary: the first representations only. Risks, what would change the view, the research record and the numbered sources are in the full paper.</p>`)}
+    ${sec('3', id('p-alignment'), 'Fit to the mandate', 'From the funder\'s words to this opportunity', alignmentHtml(x) + briefScenarios(x))}
+    ${sec('4', id('p-reps'), 'Representations', 'What is claimed, against what is verified or supported', `${reps}<p class="brief-note">One-page summary: a sample of the representations. Risks, what would change the view, the research record and the numbered sources are in the full paper.</p>`)}
     ${sec('5', id('p-risks'), 'Risks', 'Drawn from diligence and the research record', risks.length ? `<ul class="risk-list">${risks.map((r) => `<li>${r}</li>`).join('')}</ul>` : '<p class="empty-line">No risk flags from diligence or research.</p>')}
     ${sec('6', id('p-change'), 'What would change the view', 'Scenario results and the funder\'s own tests', changeHtml(x))}
     ${sec('7', id('p-research'), 'Research record', 'Tool research: evidence found, never called verified', researchHtml(x, pack))}
