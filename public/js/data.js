@@ -53,7 +53,7 @@ export async function renderData(main) {
         <p class="small">Type how someone thinks AI goes wrong. The request goes to <code>POST /api/v1/match</code> on this server, the same call another tool would make.</p>
         <form id="try-form" autocomplete="off">
           <label class="sr-only" for="try-text">A statement to match</label>
-          <textarea id="try-text" rows="2" placeholder="For example: labs will deploy models that only pretend to be aligned"></textarea>
+          <textarea id="try-text" rows="3" placeholder="For example: labs will deploy models that only pretend to be aligned"></textarea>
           <button type="submit" class="btn">Match these words</button>
         </form>
         <div id="try-out" aria-live="polite"></div>
