@@ -281,7 +281,7 @@ sup.fn { line-height: 0; margin-left: .12em; }
 .rw-steps { padding-left: 1.1rem; margin: .3rem 0; color: var(--ink-2); }
 .rw-steps li { margin-bottom: .15rem; }
 
-.failed-list { padding-left: 1.2rem; font-size: var(--fs-m); }
+.failed-list { padding-left: 2rem; font-size: var(--fs-m); }
 .failed-list li { margin-bottom: .8rem; }
 .fl-why { display: block; font-family: var(--sans); font-size: var(--fs-xs); color: var(--ink-2); margin-top: .2rem; line-height: 1.5; }
 .fl-why .ck-ic { color: var(--fail); font-weight: 700; }
