@@ -519,7 +519,12 @@ export async function render(host, { query = {} } = {}) {
     $('.pl-legend', host).hidden = !shown.length;
     let empty = '';
     if (!shown.length) {
-      if (base.length && activeCount()) empty = emptyState({ ic: 'filter', title: 'No options match these filters', body: `${esc(plural(base.length, 'option'))} in ${esc(VIEW[viewId].label)}; none match. Loosen or clear the filters.`, actions: '<button class="btn" data-clear-all>Clear filters</button>' });
+      if (base.length && activeCount()) {
+        const qOnly = activeCount() === 1 && (filters.q || '').trim();
+        empty = qOnly
+          ? emptyState({ ic: 'search', title: `No options match “${esc(filters.q.trim())}”`, body: `${esc(plural(base.length, 'option'))} in ${esc(VIEW[viewId].label)}; the search looks at titles, applicants, descriptions, steps and kinds of work. Try another word, or “All open listings” for listings outside your thesis.`, actions: '<button class="btn" data-clear-all>Clear the search</button>' })
+          : emptyState({ ic: 'filter', title: 'No options match these filters', body: `${esc(plural(base.length, 'option'))} in ${esc(VIEW[viewId].label)}; none match. Loosen or clear the filters.`, actions: '<button class="btn" data-clear-all>Clear filters</button>' });
+      }
       else empty = emptyFor(viewId);
     }
     $('#pl-empty', host).innerHTML = empty;
