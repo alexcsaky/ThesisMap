@@ -2,7 +2,7 @@
 // Gate and fit are always separate columns; the gate comes first.
 import { $, $$, esc, money, num, fmtDate, fmtShortDate, relTime, plural, emptyState, fitMeter, gateDots } from '../util.js';
 import { icon } from '../icons.js';
-import { getPipeline, onChange, decide, getOpportunity } from '../api.js';
+import { getPipeline, onChange, decide, getOpportunity, state } from '../api.js';
 import { href, navigate, toast } from '../shell.js';
 
 const DAY = 86400000;
@@ -15,7 +15,8 @@ const VIEWS = [
   { id: 'failed', label: 'Failed gate but close', sort: ['fit', 'desc'], desc: 'Close fits that failed at least one quality-gate check. Not fundable as they stand; worth knowing about.' },
   { id: 'look', label: 'Needs a look', sort: ['fit', 'desc'], desc: `Undecided close matches where something deserves a human check: tool research marked a claim contradicted or only partly supported, the past-delivery record is poor, it closes within ${SOON_DAYS} days, or it is on your shortlist with little public record.` },
   { id: 'decided', label: 'Decided', sort: ['decision', 'desc'], desc: 'Options you have marked Fund, Maybe or Pass. Your latest decision on each is shown.' },
-  { id: 'all', label: 'All', sort: ['fit', 'desc'], desc: 'Every close match for your thesis, whether or not it passes the gate.' },
+  { id: 'all', label: 'All close', sort: ['fit', 'desc'], desc: 'Every close match for your thesis, whether or not it passes the gate.' },
+  { id: 'open', label: 'All open listings', sort: ['fit', 'desc'], desc: 'Every open listing on Manifund and grantmaking.ai, including those below the close-match threshold or excluded by your constraints. Use it to search for something the ranking did not bring forward.' },
 ];
 const VIEW = Object.fromEntries(VIEWS.map((v) => [v.id, v]));
 
@@ -33,11 +34,12 @@ function lookReasons(r, now = Date.now()) {
 }
 const inView = {
   shortlist: (r) => !!r.shortlist_rank,
-  passing: (r) => r.gate.passed,
-  failed: (r) => !r.gate.passed,
-  look: (r) => lookReasons(r).length > 0,
+  passing: (r) => r.close_match && r.gate.passed,
+  failed: (r) => r.close_match && !r.gate.passed,
+  look: (r) => r.close_match && lookReasons(r).length > 0,
   decided: (r) => !!r.decision,
-  all: () => true,
+  all: (r) => !!r.close_match,
+  open: () => true,
 };
 
 // ---------- filters ----------
@@ -55,7 +57,14 @@ const CLAIM_FILTERS = [
   { id: 'contradicted', label: 'A claim contradicted', test: (r) => (r.research?.tally?.contradicted || 0) > 0 },
   { id: 'unresearched', label: 'Not researched yet', test: (r) => !r.research },
 ];
-const FILTER_KEYS = ['gate', 'template', 'step', 'source', 'ask', 'claims', 'q'];
+const FILTER_KEYS = ['gate', 'template', 'step', 'iv', 'source', 'ask', 'claims', 'q'];
+
+function ivOptions(rows) {
+  const n = new Map();
+  for (const r of rows) for (const k of r.interventions || []) n.set(k, (n.get(k) || 0) + 1);
+  const name = (k) => state.library?.interventionById?.[k]?.name || k;
+  return [...n].sort((a, b) => name(a[0]).localeCompare(name(b[0]))).map(([id]) => ({ id, label: name(id) }));
+}
 
 function filterDefs(p) {
   const rows = p.rows;
@@ -73,6 +82,7 @@ function filterDefs(p) {
     { key: 'gate', label: 'Gate', options: [{ id: 'pass', label: 'Passes gate' }, { id: 'fail', label: 'Fails gate' }] },
     { key: 'template', label: 'Threat model', options: [...templates].map(([id, label]) => ({ id, label })) },
     { key: 'step', label: 'Step', options: [...steps].map(([id, s]) => ({ id, label: s.label, group: s.tname, template: s.template })) },
+    { key: 'iv', label: 'Kind of work', options: ivOptions(rows) },
     { key: 'source', label: 'Source', options: [...sources].map(([id, label]) => ({ id, label })) },
     { key: 'ask', label: 'Ask size', options: ASK_BANDS.filter((b) => !b.needs || b.needs(p)).map((b) => ({ id: b.id, label: b.label(p) })) },
     { key: 'claims', label: 'Claims and research', options: CLAIM_FILTERS.map((c) => ({ id: c.id, label: c.label })) },
@@ -87,11 +97,12 @@ function applyFilters(rows, f, p) {
     if (f.gate === 'fail' && r.gate.passed) return false;
     if (f.template && r.best?.template !== f.template) return false;
     if (f.step && `${r.best?.template}:${r.best?.step}` !== f.step) return false;
+    if (f.iv && !(r.interventions || []).includes(f.iv)) return false;
     if (f.source && (f.source === 'private' ? !r.private : r.private || r.source !== f.source)) return false;
     if (f.ask) { const b = ASK_BANDS.find((x) => x.id === f.ask); if (b && !b.test(r, p)) return false; }
     if (f.claims) { const c = CLAIM_FILTERS.find((x) => x.id === f.claims); if (c && !c.test(r)) return false; }
     if (words.length) {
-      const hay = [r.title, r.who, r.what, r.source_label, r.best?.step_label, r.best?.template_name, r.best?.intervention_name].join(' ').toLowerCase();
+      const hay = [r.title, r.who, r.what, r.source_label, r.best?.step_label, r.best?.template_name, r.best?.intervention_name, ...(r.interventions || []).map((k) => state.library?.interventionById?.[k]?.name || k)].join(' ').toLowerCase();
       if (!words.every((w) => hay.includes(w))) return false;
     }
     return true;
@@ -184,6 +195,7 @@ function rowHtml(r, view, from, now, sel = null) {
       <a class="pl-title" href="${esc(href('pipeline', r.id, { from }))}" tabindex="-1">${esc(r.title)}</a>
       <div class="pl-sub pl-who"><span class="truncate">${esc(r.who || 'Applicant not named')}</span><span class="dot-sep" aria-hidden="true">·</span>${r.private ? `<span class="badge private sm">${icon('lock')}your data · local</span>` : `<span class="pl-src">${esc(r.source_label || r.source)}</span>`}${r.also_listed?.length ? `<span class="pl-also" title="${esc(`Also listed on ${r.also_listed.join(', ')}`)}">+${r.also_listed.length}</span>` : ''}</div>
       ${reasons.length ? `<div class="pl-look">${icon('flag')}<span>${esc(reasons.join(' · '))}</span></div>` : ''}
+      ${r.excluded ? `<div class="pl-below">${icon('filter')}<span>Excluded by your constraints: ${esc(r.excluded)}</span></div>` : !r.close_match ? `<div class="pl-below">${icon('minus')}<span>Below the close-match threshold for your thesis</span></div>` : ''}
     </td>
     <td class="c-gate" data-label="Quality gate">
       <div class="pl-gate" title="${esc(gateTitle)}">

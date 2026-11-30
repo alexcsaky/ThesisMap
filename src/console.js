@@ -18,11 +18,13 @@ function bestPath(r) {
   return p ? { template: p.template, template_name: p.template_name, step: p.step, step_label: p.step_label, step_state: p.step_state, intervention: p.intervention, intervention_name: p.intervention_name } : null;
 }
 
-/** One compact row per close match (gate-passing and gate-failing), in fit order. Gate and fit stay separate. */
-export function pipelineRows(ranked, session) {
+/** One compact row per close match (gate-passing and gate-failing), in fit order. Gate and fit stay separate.
+ *  With { scope: 'all' }, every open listing is included (close_match false below the threshold; excluded carries the reason). */
+export function pipelineRows(ranked, session, { scope = 'close' } = {}) {
   const shortlistRank = new Map(ranked.shortlist.map((r, i) => [r.id, i + 1]));
   const cfg = ranked.config_snapshot;
-  const close = ranked.all.filter((r) => !r.excluded && r.fit.score >= cfg.fit.close_match_threshold);
+  const isClose = (r) => !r.excluded && r.fit.score >= cfg.fit.close_match_threshold;
+  const close = scope === 'all' ? [...ranked.all] : ranked.all.filter(isClose);
   // A fallback shortlist can hold items below nothing else; make sure every shortlisted id is present.
   for (const r of ranked.shortlist) if (!close.find((c) => c.id === r.id)) close.push(r);
   return close.map((r) => {
@@ -54,6 +56,9 @@ export function pipelineRows(ranked, session) {
       verified_signals: (sig.prior_grants || []).concat(sig.platform_funding || [], sig.endorsements || []).filter((v) => v.status === 'verified').length,
       research: researchTally(r),
       decision: d ? { decision: d.decision, amount: d.amount, at: d.at } : null,
+      close_match: isClose(r) || shortlistRank.has(r.id),
+      excluded: r.excluded || null,
+      interventions: Object.entries(r.interventions || {}).filter(([, v]) => (v?.score ?? 0) >= 0.5).sort((a, b) => b[1].score - a[1].score).map(([k]) => k),
     };
   });
 }

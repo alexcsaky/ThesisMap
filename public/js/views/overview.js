@@ -26,7 +26,7 @@ function page(ov, res, pl) {
   const funnel = [
     { label: 'Open opportunities', value: c.total, foot: `Manifund and grantmaking.ai, duplicates merged · fetched ${relTime(ov.data_as_of)}`, title: dupNote(state.status), to: href('pipeline', null, { view: 'all' }), ic: 'layers', note: 'considered' },
     { label: 'Close matches', value: c.close_matches, foot: `${pctOf(c.close_matches, c.total)}% fit your threat models${c.excluded ? ` · ${c.excluded} excluded by your constraints` : ''}`, to: href('pipeline', null, { view: 'all' }), ic: 'target' },
-    { label: 'Pass the quality gate', value: c.passing_close, foot: `${pctOf(c.passing_close, c.close_matches)}% of close matches · ${c.gate_failed_close} fail${pl ? ` · ${num((pl.rows || []).filter(isExc).length)} by exception` : ''}`, to: href('pipeline', null, { view: 'passing' }), ic: 'shieldCheck', gate: true },
+    { label: 'Pass the quality gate', value: c.passing_close, foot: `${pctOf(c.passing_close, c.close_matches)}% of close matches · ${c.gate_failed_close} fail${pl ? ` · ${num((pl.rows || []).filter((r) => r.close_match && isExc(r)).length)} by exception` : ''}`, to: href('pipeline', null, { view: 'passing' }), ic: 'shieldCheck', gate: true },
     { label: 'Shortlisted', value: c.shortlist, foot: ov.fallback_used ? 'Fallback: closest fits, flagged' : 'Highest fit among those passing', to: href('pipeline', null, { view: 'shortlist' }), ic: 'flag', hero: true },
   ];
   const budget = m.budget;
@@ -169,7 +169,7 @@ function splitHtml(split) {
 }
 
 function compareHtml(c) {
-  const li = (arr, cls, why) => (arr.length ? `<ul class="ov-cmp-list">${arr.map((x) => `<li><span class="ov-cmp-dot ${cls}"></span><span><b>${esc(x.name)}</b>${x.tool_options ? ` <span class="muted">· ${num(x.tool_options)} shortlisted</span>` : ''}${why && x.why ? `<br><span class="xs muted">${esc(x.why)}</span>` : ''}</span></li>`).join('')}</ul>` : '<p class="xs muted">None.</p>');
+  const li = (arr, cls, why) => (arr.length ? `<ul class="ov-cmp-list">${arr.map((x) => `<li><span class="ov-cmp-dot ${cls}"></span><span><a class="ov-cmp-a" href="${href('pipeline', null, { view: cls === 'you' ? 'open' : 'all', iv: x.id })}"><b>${esc(x.name)}</b></a>${x.tool_options ? ` <span class="muted">· ${num(x.tool_options)} shortlisted</span>` : ''}${why && x.why ? `<br><span class="xs muted">${esc(x.why)}</span>` : ''}</span></li>`).join('')}</ul>` : '<p class="xs muted">None.</p>');
   return `<section class="card ov-cmp">
     <div class="card-head"><h2>Your first read and the tool</h2><span class="sub">Recorded before any recommendation</span></div>
     <div class="card-body">

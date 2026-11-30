@@ -60,3 +60,11 @@ test('others-likely-to-fund is a bounded probability with reasons', async () => 
   assert.equal(x.reasons.length, 2);
   assert.equal(othersLikely({}).level, 'low');
 });
+
+test('pipeline scope=all covers every open listing and flags close matches', async () => {
+  const { s, r } = await setup();
+  const all = pipelineRows(r, s, { scope: 'all' });
+  assert.equal(all.length, r.counts.total);
+  assert.equal(all.filter((x) => x.close_match).length, r.counts.close_matches);
+  for (const x of all) assert.ok(Array.isArray(x.interventions));
+});

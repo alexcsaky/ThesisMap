@@ -499,7 +499,8 @@ function navFor(id, query, pipe) {
     const rows = pipe.rows;
     const short = rows.filter((r) => r.shortlist_rank).sort((a, b) => a.shortlist_rank - b.shortlist_rank).map((r) => r.id);
     if (short.includes(id)) { ids = short; label = 'Shortlist'; back = href('pipeline', null, { view: 'shortlist' }); }
-    else { ids = rows.map((r) => r.id); label = 'All close matches'; back = href('pipeline', null, { view: 'all' }); }
+    else if (rows.find((r) => r.id === id)?.close_match) { ids = rows.filter((r) => r.close_match).map((r) => r.id); label = 'All close matches'; back = href('pipeline', null, { view: 'all' }); }
+    else { ids = rows.map((r) => r.id); label = 'All open listings'; back = href('pipeline', null, { view: 'open' }); }
     if (!ids.includes(id)) ids = null;
     from = null;
   }

@@ -203,7 +203,7 @@ export function renderSidebar() {
     if (meta.locked && !unlocked) c.innerHTML = `<span title="Unlocks after your first read">${icon('lock', 'lock')}</span>`;
     else c.textContent = '';
   });
-  if (unlocked && (state.pipeline || state.overview)) $('[data-count="pipeline"]').textContent = num(state.pipeline ? state.pipeline.rows.length : state.overview.counts.close_matches);
+  if (unlocked && (state.pipeline || state.overview)) $('[data-count="pipeline"]').textContent = num(state.pipeline ? state.pipeline.rows.filter((r) => r.close_match).length : state.overview.counts.close_matches);
   if (s?.decisions?.length) $('[data-count="decisions"]').textContent = num(s.decisions.length);
   if (s && !unlocked) $('[data-count="thesis"]').textContent = STAGE_LABEL[s.stage] || '';
   // thesis switcher
@@ -343,7 +343,7 @@ async function paletteItems() {
     (state.results?.gaps || []).forEach((g, i) => items.push({ group: 'Gaps', label: g.title, ic: 'gaps', hint: g.template_name, run: () => navigate('gaps', null, { i }) }));
     try {
       const p = await getPipeline();
-      for (const r of p.rows) items.push({ group: 'Opportunities', label: r.title, ic: r.gate.passed ? 'shieldCheck' : 'shield', hint: `${r.gate.passed ? 'Passes gate' : 'Fails gate'} · fit ${Math.round(r.fit.score * 100)} · ${money(r.ask_min)}`, run: () => navigate('pipeline', r.id) });
+      for (const r of [...p.rows].sort((a, b) => (b.close_match ? 1 : 0) - (a.close_match ? 1 : 0))) items.push({ group: 'Opportunities', label: r.title, ic: r.gate.passed ? 'shieldCheck' : 'shield', hint: `${r.gate.passed ? 'Passes gate' : 'Fails gate'} · fit ${Math.round(r.fit.score * 100)} · ${money(r.ask_min)}`, run: () => navigate('pipeline', r.id) });
     } catch { /* pipeline unavailable */ }
   }
   return items;

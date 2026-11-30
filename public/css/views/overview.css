@@ -141,3 +141,5 @@ a.ov-fresh-item:hover { background: var(--surface-2); text-decoration: none; }
 .ov-arrival svg { color: var(--accent-ink); }
 .ov-step.is-arriving { animation: ov-rise .55s var(--ease) both; }
 @keyframes ov-rise { from { opacity: 0; transform: translateY(8px); } }
+.ov-cmp-a { color: var(--ink); }
+.ov-cmp-a:hover b { color: var(--accent-ink); }

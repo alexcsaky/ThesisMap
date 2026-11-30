@@ -221,9 +221,10 @@ function withFirstRead(p, fn) {
   if (!s.first_read) return { error: 'Record your first read before seeing recommendations.', _code: 409 };
   return fn(s);
 }
-route('GET', '/api/sessions/:id/pipeline', (req, p) => withFirstRead(p, (s) => {
+route('GET', '/api/sessions/:id/pipeline', (req, p, url) => withFirstRead(p, (s) => {
   const ranked = rankFor(s);
-  return { counts: ranked.counts, fallback_used: ranked.fallback_used, data_as_of: publicOpportunities().generated_at, budget: s.funder.money?.total_budget || null, typical_grant: s.funder.money?.typical_grant?.best || null, rows: pipelineRows(ranked, s) };
+  const scope = url.searchParams.get('scope') === 'all' ? 'all' : 'close';
+  return { counts: ranked.counts, fallback_used: ranked.fallback_used, data_as_of: publicOpportunities().generated_at, budget: s.funder.money?.total_budget || null, typical_grant: s.funder.money?.typical_grant?.best || null, scope, rows: pipelineRows(ranked, s, { scope }) };
 }));
 route('GET', '/api/sessions/:id/overview', (req, p) => withFirstRead(p, (s) => overviewFigures(rankFor(s), s, { dataAsOf: publicOpportunities().generated_at, templates: sessionTemplates(s) })));
 route('GET', '/api/sessions/:id/opportunities/:oid', (req, p) => withFirstRead(p, (s) => {

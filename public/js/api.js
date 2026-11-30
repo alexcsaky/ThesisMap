@@ -72,7 +72,8 @@ export async function getResults(force = false) {
 }
 export async function getPipeline(force = false) {
   if (!hasFirstRead()) return null;
-  if (!state.pipeline || force) state.pipeline = await api(`/api/sessions/${sid()}/pipeline`);
+  // Every open listing, flagged close_match; the views default to close matches and "All open" shows the rest.
+  if (!state.pipeline || force) state.pipeline = await api(`/api/sessions/${sid()}/pipeline?scope=all`);
   return state.pipeline;
 }
 export async function getOverview(force = false) {
