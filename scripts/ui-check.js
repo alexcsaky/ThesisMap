@@ -22,7 +22,8 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = join(ROOT, 'docs', 'overnight', 'shots');
+// SHOTS_DIR=/some/dir writes the screenshots elsewhere (e.g. a re-check that must not change the committed hand-over shots).
+const OUT = process.env.SHOTS_DIR || join(ROOT, 'docs', 'overnight', 'shots');
 const args = new Set(process.argv.slice(2));
 const QUICK = args.has('--quick');
 const VIDEO = args.has('--video');
@@ -322,7 +323,7 @@ async function sweep(browser, base, sid, device, theme) {
   }
   const secs = ((Date.now() - t0) / 1000).toFixed(0);
   notes.forEach((n) => log(n));
-  log(`\n${readdirSync(OUT).filter((f) => f.endsWith('.png')).length} screenshots in docs/overnight/shots/ · ${secs}s`);
+  log(`\n${readdirSync(OUT).filter((f) => f.endsWith('.png')).length} screenshots in ${process.env.SHOTS_DIR ? OUT : 'docs/overnight/shots/'} · ${secs}s`);
   if (problems.length) { log(`\nUI CHECK FAILED: ${problems.length} problem(s)`); process.exit(1); }
   log('\nUI CHECK PASSED');
 })();
