@@ -6,9 +6,11 @@ import { state, loadResults, templateName, stepLabel, decisionFor } from '../sta
 
 let el = null;
 let pick = null; // index of the selected scenario
+let sid = null; // session the view state belongs to
 
 export function render(root, params = []) {
   el = root;
+  if (sid !== state.session?.id) { sid = state.session?.id; pick = null; }
   const m = /^s(\d+)$/i.exec(params[0] || '');
   if (m) pick = Number(m[1]) - 1;
   if (!state.results) {

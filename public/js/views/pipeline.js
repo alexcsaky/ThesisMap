@@ -8,12 +8,14 @@ let tab = 'table';
 let sort = { key: 'rank', dir: 1 };
 let filter = null; // { id, optIds, label }
 let stage = 'all'; // committee stage filter
+let sid = null; // session the view state belongs to
 const beyond = { q: '', researched: null, rows: null, timer: null }; // search across every open opportunity
 const STAGES = [['all', 'All'], ['open', 'Under diligence'], ['maybe', 'Held for discussion'], ['fund', 'Approved'], ['pass', 'Declined']];
 const stageOf = (id) => decisionFor(id)?.decision || 'open';
 
 export function render(root, params) {
   el = root;
+  if (sid !== state.session?.id) { sid = state.session?.id; filter = null; stage = 'all'; }
   if (params[0] === 'map') tab = 'map';
   const anchor = ['policy', 'beyond'].includes(params[0]) ? params[0] : null;
   if (!state.results) {

@@ -5,10 +5,12 @@ import { $$, esc, link, money, api, toast, skeleton, privMark } from '../util.js
 import { state, loadResults } from '../state.js';
 
 let el = null;
-const drafts = {}; // gap index -> drafted RFP
+let drafts = {}; // gap index -> drafted RFP (for the current session only)
+let sid = null;
 
 export function render(root) {
   el = root;
+  if (sid !== state.session?.id) { sid = state.session?.id; drafts = {}; }
   if (!state.results) {
     el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 06 · Allocation</div><h1>Unfilled mandates</h1></div></div>${state.resultsError ? `<div class="banner fail">${esc(state.resultsError)}</div>` : skeleton(8)}`;
     if (!state.resultsError) loadResults();
