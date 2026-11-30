@@ -29,7 +29,7 @@
 .op-what { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: baseline; margin-top: 14px; max-width: 92ch; }
 .op-what p { font-size: 14px; line-height: 21px; color: var(--ink-2); }
 
-.op-facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line); background: var(--surface-2); }
+.op-facts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line); background: var(--surface-2); }
 .op-facts > div { padding: 14px 20px 16px; min-width: 0; }
 .op-facts > div + div { border-left: 1px solid var(--line); }
 .op-facts > div:first-child { padding-left: 24px; }
@@ -444,3 +444,4 @@ button.op-tally[aria-pressed="true"] .badge { box-shadow: 0 0 0 2px var(--accent
   .op-checked li[data-more][hidden] { display: block !important; }
   .op-showall, .op-sticky, .op-jump { display: none !important; }
 }
+.f-claims .op-jump { display: block; margin-top: 4px; font-size: 12.5px; }

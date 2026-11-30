@@ -95,6 +95,7 @@ function headerHtml(x, nav, row) {
     <dl class="op-facts">
       <div class="f-gate"><dt>Quality gate</dt><dd>${gateBadgeFor(x.gate)}<span class="op-fsub">${gateSummary(x)}</span></dd></div>
       <div class="f-fit"><dt>Fit</dt><dd><span class="op-big">${fit100(x.fit.score)}</span><span class="op-of">/100</span>${meter(x.fit.score, 'Fit')}</dd></div>
+      ${claimsFact(x)}
       <div><dt>Ask</dt><dd><span class="op-big sm">${askText(o.amount)}</span><span class="op-fsub">${o.amount?.ideal && o.amount.ideal !== o.amount.min ? 'minimum to ideal' : 'minimum'}</span></dd></div>
       <div><dt>Closes</dt><dd><span class="op-big sm">${c ? esc(fmtDate(c)) : 'No deadline'}</span>${c ? `<span class="op-fsub">${esc(c < Date.now() ? 'closed' : relTime(c))}</span>` : '<span class="op-fsub">open listing</span>'}</dd></div>
       <div class="f-dec" id="op-fact-dec"><dt>Your decision</dt><dd>${decisionFact(d)}</dd></div>
@@ -108,6 +109,17 @@ function stickyHtml(x) {
   return `<div class="op-sticky-in">${gateBadgeFor(x.gate, true)}<span class="op-sticky-fit"><b>${fit100(x.fit.score)}</b> fit</span>
     <span class="op-sticky-dec">${d ? `<span class="op-dec ${esc(d.decision)}">${esc(DEC_LABEL[d.decision] || d.decision)}${d.amount ? ` ${money(d.amount)}` : ''}</span>` : '<span class="muted">Undecided</span>'}</span>
     <button type="button" class="btn sm primary" data-jump="op-decide-slot">${d ? 'Change' : 'Decide'}</button></div>`;
+}
+// The summary strip's claims cell: verified platform records, what the applicant claims, and tool research, kept apart.
+function claimsFact(x) {
+  const o = x.opportunity;
+  const sg = o.signals || {};
+  const verified = [...(sg.prior_grants || []), ...(sg.platform_funding || []), ...(sg.endorsements || [])].filter((v) => v.status === 'verified').length;
+  const claimed = (o.claims || []).filter((c) => c.text).length;
+  const t = x.research?.claims?.tally || {};
+  const sup = t.supported || 0, part = t['partly supported'] || 0, contra = t.contradicted || 0;
+  const research = x.research?.ran_at ? [sup && `${sup} supported`, part && `${part} partly`, contra && `${contra} contradicted`].filter(Boolean).join(' · ') || 'nothing confirmed' : 'not researched';
+  return `<div class="f-claims"><dt>Claims and records</dt><dd><span class="op-big sm">${num(verified)} verified</span><span class="op-fsub">${num(claimed)} claimed by applicant · tool research: ${esc(research)}</span><button type="button" class="link-btn op-jump" data-goto="op-claims-h">See every claim</button></dd></div>`;
 }
 function decisionFact(d) {
   if (!d) return '<span class="op-big sm muted">Undecided</span><span class="op-fsub"><button type="button" class="link-btn op-jump" data-jump="op-decide-slot">Fund, Maybe or Pass</button></span>';
