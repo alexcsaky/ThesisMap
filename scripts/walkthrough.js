@@ -21,7 +21,7 @@ page.on('pageerror', (e) => errors.push(e.message));
 const rest = () => page.mouse.move(720, 30); // park the pointer on the top bar so nothing on the map stays highlighted
 const pause = async (ms) => { await rest(); await page.waitForTimeout(ms); };
 async function clickVisible(sel) {
-  const i = await page.$$eval(sel, (els) => els.findIndex((el) => { const b = el.getBoundingClientRect(); return b.width && b.left >= 70 && b.right <= innerWidth - 480 && b.top >= 60 && b.bottom <= innerHeight - 40; }));
+  const i = await page.$$eval(sel, (els) => els.findIndex((el) => { const b = el.getBoundingClientRect(); return b.width && b.left >= 70 && b.right <= innerWidth - (document.querySelector('#panel[data-open="true"]') ? 480 : 0) && b.top >= 60 && b.bottom <= innerHeight - 40; }));
   if (i < 0) return false;
   await page.locator(sel).nth(i).click();
   return true;

@@ -307,7 +307,9 @@ const actions = {
     const f = cruxFocus();
     // follow the answer only while it shapes the argument; money and limits answers keep the argument in view
     const shapes = newest && ['goal', 'worry', 'crux', 'crux_reason'].includes(newest.kind);
-    draw({ frame: { bandsTo: 'steps', focus: f ? `s:${f.template}:${f.step}` : shapes ? landing : null } });
+    // an answer about a step brings that step into view; other answers that shape the argument bring their card
+    const aboutStep = newest?.ref?.template && newest?.ref?.step ? `s:${newest.ref.template}:${newest.ref.step}` : null;
+    draw({ frame: { bandsTo: 'steps', focus: f ? `s:${f.template}:${f.step}` : aboutStep || (shapes ? landing : null) } });
     if (from && landing && newest?.text === typed && !isPhone()) flyIntoMap(typed, from, landing);
     focusInput();
   },
