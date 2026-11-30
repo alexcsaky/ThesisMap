@@ -113,7 +113,11 @@ function eventHtml(e, s) {
     }
     case 'decision': {
       const d = e.d; const meta = DECISION[d.decision] || { label: d.decision, cls: 'neutral' };
-      const gate = d.gate_passed == null ? '<span class="dl-fact muted">Gate not shown</span>' : d.gate_passed ? `<span class="badge pass">${icon('check')}Passed gate</span>` : `<span class="badge fail">${icon('x')}Failed gate</span>`;
+      const g = d.gate_at_decision;
+      const gate = d.gate_passed != null
+        ? (d.gate_passed ? `<span class="badge pass">${icon('check')}Passed gate</span>` : `<span class="badge fail">${icon('x')}Failed gate</span>`)
+        : g ? `${g.by_exception ? `<span class="badge warn">${icon('minus')}Passed by exception</span>` : g.passed ? `<span class="badge pass">${icon('check')}Passed gate</span>` : `<span class="badge fail">${icon('x')}Failed gate</span>`}<span class="dl-fact muted">not on the shortlist</span>`
+          : '<span class="dl-fact muted">Gate not shown</span>';
       return `<li class="dl-ev dec">${evNode('decision', `d-${esc(meta.cls)}`)}<div class="dl-body"><div class="dl-line"><div class="dl-head"><span class="badge ${esc(meta.cls)} square dl-verdict">${esc(meta.label)}</span><h3 class="dl-title"><a href="${href('pipeline', d.opportunity_id)}">${esc(d.title || d.opportunity_id)}</a></h3></div>${when(e.at)}</div>
         <div class="dl-facts">${d.amount ? `<span class="dl-fact"><span class="k">Amount</span><b class="tnum">${esc(moneyFull(d.amount))}</b></span>` : ''}
           <span class="dl-fact"><span class="k">Tool rank</span><b class="tnum">${d.tool_rank != null ? `#${num(d.tool_rank)}` : 'Not ranked'}</b></span>

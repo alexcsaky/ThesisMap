@@ -143,5 +143,15 @@ test('a funder can remove an inferred filter, and it is logged', async () => {
     assert.ok(r.statements.some((x) => x.kind === 'constraints' && x.text === 'No lobbying. Maximum ask $150k.'), 'the funder\'s words are untouched');
     const bad = await post(`/api/sessions/${s.id}/filters/remove`, { kind: 'max_ask' });
     assert.equal(bad.status, 400);
+    // A decision records the gate result at that moment for any option, shortlisted or not.
+    let st = r;
+    for (let i = 0; i < 10 && st.stage !== 'results'; i++) st = await (await post(`/api/sessions/${s.id}/reply`, st.stage === 'first_read' ? { text: 'Interpretability, about $40k.' } : { choice: 'ok' })).json();
+    const pl = await (await fetch(`${base}/api/sessions/${s.id}/pipeline?scope=all`)).json();
+    const far = pl.rows.find((x) => !x.shortlist_rank);
+    const after = await (await post(`/api/sessions/${s.id}/decision`, { opportunity_id: far.id, decision: 'maybe' })).json();
+    const d = after.decisions.at(-1);
+    assert.equal(d.in_shortlist, false);
+    assert.equal(typeof d.gate_at_decision?.passed, 'boolean');
+    assert.equal(d.gate_at_decision.passed, far.gate.passed);
   } finally { child.kill(); }
 });

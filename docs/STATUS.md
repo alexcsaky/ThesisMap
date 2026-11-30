@@ -124,7 +124,7 @@ Defaults were chosen so work could carry on.
   - A misuse story ("models get good at finding + exploiting vulns") was tagged only as strategy and forecasting; every evaluations listing scored fit 0 on that own chain.
   - With "None fit: use my own chain" no cruxes or pushback are possible. The Console now says so (Overview and Pipeline callouts; the stepper reads "Cruxes none asked"), but a misuse or weight-security template would fix the cause (see In progress, item 5).
   - The max-ask constraint compares the minimum ask, so a $5k–$200k listing stays under "maximum ask $150k".
-  - A decision on an option opened from "All open listings" was logged with `gate_passed: null`.
+  - A decision on an option opened from "All open listings" was logged with `gate_passed: null`. The Console now also records `gate_at_decision` for any option (additive) and shows it in the timeline; whether the evaluation's override analysis should use it is a choice for you.
   - Gap text says "You did not discuss this step" about a step that is the funder's own sentence (`src/results.js`, `stateText`); plan text cuts the funder's sentence mid-word.
   - 111 listing fields hold the literal text "null" (37 descriptions, 74 claim texts, all grantmaking.ai). The Console treats them as missing; the ingest could drop them.
 - **A7. Engine findings from the overnight rehearsal** (a reviewer playing someone who builds automated grantmaking software). Not changed here, for the same reason:

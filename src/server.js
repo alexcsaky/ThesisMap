@@ -208,7 +208,13 @@ route('POST', '/api/sessions/:id/decision', async (req, p) => {
   const shown = s.shown.at(-1)?.items || [];
   const item = shown.find((x) => x.id === b.opportunity_id);
   const opp = allOpportunities().find((o) => o.id === b.opportunity_id);
-  s.decisions.push({ at: new Date().toISOString(), opportunity_id: b.opportunity_id, title: opp?.title || b.opportunity_id, decision: b.decision, amount: b.amount || null, note: b.note || '', tool_rank: item?.rank ?? null, gate_passed: item?.gate_passed ?? null, fallback: item?.fallback ?? null, in_shortlist: !!item });
+  // Additive: the gate result for this option at the moment of the decision, for any option (gate_passed above stays
+  // what the shortlist showed, null when the option was not on it).
+  let gateAt = null;
+  if (s.first_read && opp) {
+    try { const r = rankFor(s).all?.find((x) => x.id === b.opportunity_id); if (r) gateAt = { passed: r.gate.passed, little_public_record: !!r.gate.little_public_record, by_exception: !!(r.gate.passed && r.gate.little_public_record && r.gate.checks.some((c) => c.id === 'track' && c.result === 'pass')) }; } catch { gateAt = null; }
+  }
+  s.decisions.push({ at: new Date().toISOString(), opportunity_id: b.opportunity_id, title: opp?.title || b.opportunity_id, decision: b.decision, amount: b.amount || null, note: b.note || '', tool_rank: item?.rank ?? null, gate_passed: item?.gate_passed ?? null, fallback: item?.fallback ?? null, in_shortlist: !!item, gate_at_decision: gateAt });
   s.events.push({ at: new Date().toISOString(), type: 'decision', decision: b.decision, opportunity_id: b.opportunity_id });
   return saveSession(s);
 });
