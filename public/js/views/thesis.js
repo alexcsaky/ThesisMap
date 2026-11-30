@@ -322,8 +322,11 @@ function drawPanel(s) {
   const bd = statementsOf(s, 'budget')[0];
   const cs = statementsOf(s, 'constraints')[0];
   let money_ = '';
+  // The listings are in US dollars and amounts are compared as numbers; say so when the funder wrote another currency.
+  const fx = [gs, bd].filter(Boolean).map((x) => x.text).join(' ').match(/[£€]|\b(gbp|eur|pounds?|euros?)\b/i);
   if (gs) money_ += item(`gs:${gs.id}`, `<div class="mo-row"><span class="mo-k">Per grant</span><span class="mo-v">${money(m.typical_grant?.best)}</span></div><div class="mo-sub muted xs">Range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)} · read from <span class="quote-inline">${esc(gs.text)}</span></div>`);
   if (bd) money_ += item(`bd:${bd.id}`, `<div class="mo-row"><span class="mo-k">Budget this year</span><span class="mo-v">${money(m.total_budget)}</span></div><div class="mo-sub muted xs">Read from <span class="quote-inline">${esc(bd.text)}</span></div>`);
+  if (fx && (gs || bd)) money_ += `<div class="cx-inf mo-fx"><span class="inference-label">${icon('info')}Tool inference</span> You wrote amounts in ${/£|gbp|pound/i.test(fx[0]) ? 'pounds' : 'euros'}. Listings are in US dollars, and the figures above are your numbers read as dollars, with no conversion.</div>`;
   if (cs) money_ += item(`cs:${cs.id}`, `<div class="mo-row"><span class="mo-k">Constraints</span></div><div class="quote words">${esc(cs.text)}</div>${(c.applied || []).length ? `<div class="cx-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span> Applied as filters: ${esc(c.applied.join('; '))}</div>` : ''}${(c.not_applied || []).length ? `<div class="mo-sub muted xs">Noted but not machine-applied: ${c.not_applied.map((x) => `<span class="quote-inline">${esc(x)}</span>`).join(' ')}</div>` : ''}`);
 
   const fr = s.first_read;
