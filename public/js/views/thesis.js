@@ -198,7 +198,10 @@ function pushbackHtml(t) {
 }
 
 function confirmHtml(c, live) {
-  return `<div class="th-card confirm-card">
+  const best = Math.max(0, ...c.options.map((o) => o.score || 0));
+  // When nothing matches well, say so: the library covers loss of control only, and a weak match should not pass for a fit.
+  const weak = best < 0.4 ? `<div class="callout warn th-weak">${icon('warn')}<div><b>Your account may not be in the library.</b> The closest standard threat model matches only ${Math.round(best * 100)}% of your words. The library covers loss-of-control threat models (${esc((state.library?.templates || []).map((t) => t.name).join(', '))}). If none of these is what you mean, choose <b>None fit: use my own chain</b>, and your own sentences become the steps.</div></div>` : '';
+  return `${weak}<div class="th-card confirm-card">
     <div class="inference-label">${icon('sparkle')}Tool inference</div>
     ${c.options.map((o) => `<div class="tm-opt" data-id="${esc(o.id)}">
       <div class="tm-row"><span class="tm-name">${esc(o.name)}</span><span class="tm-score" title="How closely your words match this threat model">${icon('target')}${Math.round(o.score * 100)}% match</span></div>

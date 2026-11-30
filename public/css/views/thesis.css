@@ -183,3 +183,5 @@
 @media (max-width: 700px) { .th-head .desc { display: none; } .th-head { margin-bottom: 12px; align-items: center; } }
 
 #th-send.is-armed { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+.th-weak { margin-bottom: 10px; font-size: 13px; line-height: 19px; }
