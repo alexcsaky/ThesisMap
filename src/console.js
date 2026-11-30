@@ -15,7 +15,7 @@ function researchTally(r) {
 
 function bestPath(r) {
   const p = r.fit.paths?.[0];
-  return p ? { template: p.template, template_name: p.template_name, step: p.step, step_label: p.step_label, step_state: p.step_state, intervention: p.intervention, intervention_name: p.intervention_name } : null;
+  return p ? { template: p.template, template_name: p.template_name, step: p.step, step_label: p.step_label, step_state: p.step_state, intervention: p.intervention, intervention_name: p.intervention_name, evidence: (p.evidence || []).slice(0, 4) } : null;
 }
 
 /** One compact row per close match (gate-passing and gate-failing), in fit order. Gate and fit stay separate.

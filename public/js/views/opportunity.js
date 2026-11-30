@@ -280,7 +280,7 @@ function claimsHtml(x) {
     </tr>` : '';
   const verifiedN = records.filter((v) => v.status === 'verified').length;
   return `<section class="card op-sec op-claims" aria-labelledby="op-claims-h">
-    <div class="card-head"><span class="op-secic">${icon('file')}</span><div class="op-sechead"><h2 id="op-claims-h">Claims and records</h2><span class="sub">Listings are self-reported. Only platform records are verified; everything the applicant wrote stays “claimed by applicant”.</span></div><span class="op-right op-counts"><span>${num(claims.length)} claimed by applicant</span><span class="sep"></span><span>${num(verifiedN + (askVerified ? 1 : 0))} verified record${verifiedN + (askVerified ? 1 : 0) === 1 ? '' : 's'}</span></span></div>
+    <div class="card-head"><span class="op-secic">${icon('file')}</span><div class="op-sechead"><h2 id="op-claims-h">Claims and records</h2><span class="sub">Listings are self-reported. Only platform records are verified; everything the applicant wrote stays “claimed by applicant”.</span></div><span class="op-right op-counts"><span>${num(claims.length)} claimed by applicant</span><span class="sep"></span><span>${num(verifiedN)} verified record${verifiedN === 1 ? '' : 's'}${askVerified ? ' · ask from the platform' : ''}</span></span></div>
     <div class="op-tablewrap"><table class="table op-ctable">
       <thead><tr><th scope="col" class="op-c-status">Status</th><th scope="col">What it says</th><th scope="col" class="op-c-src">Source</th></tr></thead>
       <tbody>

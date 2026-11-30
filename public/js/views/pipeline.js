@@ -168,7 +168,7 @@ function tallyPills(t) {
   const full = TALLY.filter(([k]) => t[k]).map(([k, , l]) => `${t[k]} ${l}`).join(', ');
   const bar = TALLY.filter(([k]) => t[k]).map(([k, cls]) => `<i class="pl-seg ${cls}" style="flex-grow:${t[k]}"></i>`).join('');
   const lead = [['supported', 'supported'], ['partly supported', 'partly'], ['contradicted', 'contradicted']].filter(([k]) => t[k]).map(([k, w]) => `${num(t[k])} ${w}`);
-  const words = lead.length ? `${lead.join(' · ')} of ${total}` : `none of ${total} confirmed`;
+  const words = lead.length ? `${lead.join(' · ')} of ${total}` : `0 supported of ${total}`;
   return `<span class="pl-twrap2" title="${esc(`Tool research on ${total} claims: ${full}`)}" aria-label="${esc(`Tool research on ${total} claims: ${full}`)}"><span class="pl-segbar" aria-hidden="true">${bar}</span><span class="pl-tw2">${esc(words)}</span></span>`;
 }
 function decisionBadge(d) {
@@ -205,7 +205,7 @@ function rowHtml(r, view, from, now, sel = null) {
       ${r.fallback ? '<span class="badge warn sm pl-fb" title="Possibly low quality, but the only close match">Fallback</span>' : g.little_public_record ? '<span class="pl-sub pl-lpr" title="No verified prior grants, platform funding or endorsements found">Little public record</span>' : ''}
     </td>
     <td class="c-fit" data-label="Fit">${fitMeter(r.fit.score)}</td>
-    <td class="c-addr" data-label="Addresses">${r.best ? `<div class="pl-step clamp-2${r.best.template === 'own-chain' ? ' words' : ''}"${r.best.template === 'own-chain' ? ` title="${esc(r.best.step_label)}"` : ''}>${esc(r.best.step_label)}</div><div class="pl-sub truncate">${esc(r.best.template_name)}</div>` : '<span class="faint">No step matched</span>'}</td>
+    <td class="c-addr" data-label="Addresses">${r.best ? `<div class="pl-step clamp-2${r.best.template === 'own-chain' ? ' words' : ''}"${r.best.template === 'own-chain' ? ` title="${esc(r.best.step_label)}"` : ''}>${esc(r.best.step_label)}</div><div class="pl-sub truncate">${esc(r.best.template_name)}</div>${r.best.template !== 'own-chain' && r.best.evidence?.length ? `<div class="pl-kw truncate" title="${esc(`Keyword match: the listing's text contains ${r.best.evidence.join(', ')}`)}">Keywords “${esc(r.best.evidence[0].replace(/^platform tag: /, ''))}”${r.best.evidence.length > 1 ? ` +${r.best.evidence.length - 1}` : ''}</div>` : ''}` : '<span class="faint">No step matched</span>'}</td>
     <td class="c-ask num" data-label="Ask"><span class="pl-ask" title="${esc(r.ask_ideal && r.ask_ideal !== r.ask_min ? `Minimum ${money(r.ask_min)}, ideal ${money(r.ask_ideal)}` : 'Ask')}">${askText(r)}</span><span class="pl-ask-close pl-sub">${r.closes_at ? `closes ${esc(fmtShortDate(r.closes_at))}` : 'no deadline'}</span></td>
     <td class="c-claims" data-label="Claims and research">
       <div class="pl-claims">${r.verified_signals ? `<span class="pl-ver" title="Verified platform records: prior grants, money moved, endorsements">${icon('check')}${num(r.verified_signals)} verified</span>` : '<span class="pl-sub" title="No verified prior grants, platform funding or endorsements">0 verified</span>'}</div>

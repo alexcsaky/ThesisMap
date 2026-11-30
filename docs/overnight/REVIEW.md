@@ -24,6 +24,13 @@ No build step and no framework: plain ES modules in `public/js/`, CSS in `public
 5. **Map, Portfolio, Gaps** (1:40). "Show on the map" traces the option back to the funder's words. Portfolio is worded as a starting point, with the crux-flip stress test. Gaps shows where little gate-passing work exists, with suggested people labelled as suggestions, each with a source.
 6. **Decisions and Data** (1:50). The decision just made is in the timeline; export as JSON or CSV. Data and connections shows the `/api/v1/*` endpoints as integration points, each with a copyable request and a live response.
 
+**Notes from a rehearsal with this audience in mind** (a reviewer playing someone who builds automated grantmaking software; persona to Overview in 66 s, every screen under a second):
+
+- The strongest moments for that audience were the gate checks on option 3 (each with its reason, platform money as a verified record, tool research labelled as not a verification, the fit arithmetic written out), the live **Send request** on `/api/v1/match` and `/api/v1/rank` under Data and connections, and the pushback card.
+- Demo option 3, not option 1: option 1 passes by exception and its claims are mostly unchecked.
+- On Evaluation, say first that a chat model is good at naming established groups; ThesisMap's edge is live asks, the gate and sources. Expect "why not give Claude the 311 listings?": the answer is the gate (a record, not a judgement of the pitch), statuses that separate verified from claimed, and the funder's first read on the record before any ranking.
+- The step under "Addresses" in the Pipeline rests on keyword matches, now shown as "Keywords …" under each row. Some will look off-topic; that is `src/classify.js`, and Claude tagging is on the roadmap.
+
 ## What changed in the engine (additive only)
 
 - `src/console.js` and three read-only endpoints: `GET /api/sessions/:id/pipeline` (every close match as a compact row), `/overview` (the Overview's figures), `/opportunities/:oid` (one option in full, including `others_likely` from the public-signal rule the portfolio already uses). Tests in `test/console.test.js`.
@@ -31,6 +38,7 @@ No build step and no framework: plain ES modules in `public/js/`, CSS in `public
 - `src/server.js` serves `.woff2`, `.txt`, `.md`, `.webm` and `.png` with the right types, and gzips text responses over 2 KB when the browser accepts it (the results payload drops from about 450 KB to 75 KB).
 - One wording fix in `src/ranking.js`: the track-record reason said "N verified signals" even when one was a claim supported by tool research, which broke the rule that tool research is never called verified. It now says "track-record signals" and notes when tool research counts.
 - `GET /api/sessions/:id/pipeline?scope=all` lists every open listing, not just close matches (the "All open listings" view).
+- Pipeline rows carry the words their best path rests on (`best.evidence`, at most four), so the list can say a match is a keyword match.
 - `POST /api/sessions/:id/name` gives a thesis a label (trimmed, at most 80 characters, logged as a `renamed` event); `GET /api/sessions` includes it. The funder's statements are not touched.
 - `npm test`: 35 tests, all pass.
 
@@ -41,6 +49,7 @@ No build step and no framework: plain ES modules in `public/js/`, CSS in `public
 - GitHub is unreachable from the cloud container (HTTP 401), so code claims show "could not check" with that error as the evidence.
 - The threat-model library covers loss of control only, so a misuse-focused funder gets weak matches.
 - Custom saved views in the Pipeline are kept in the browser (localStorage), not on the server.
+- From the rehearsal, engine-side and not changed here: "partly supported" is often earned by a public record of a cited paper that does not name the applicant; a claim that is only a GitHub link is marked "No checkable reference in the claim"; `/api/v1/match` misses close paraphrases ("deceive their developers to avoid being shut down" scores 0), accepts `{"text": …}` silently, gives no "no match" signal for out-of-library worries, and returns 500 on malformed JSON; a private upload's gate reason says "(platform field)"; listing text is shown verbatim, so applicant markdown (`**…**`) appears raw.
 
 ## Decisions waiting on Alex
 
