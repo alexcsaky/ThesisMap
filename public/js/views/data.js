@@ -149,7 +149,7 @@ function endpointHtml(ep) {
       <div class="dc-term">
         <div class="dc-term-bar"><div class="dc-term-tabs" role="tablist" aria-label="Example request"><button role="tab" aria-selected="true" data-lang="curl">cURL</button><button role="tab" aria-selected="false" data-lang="js">JavaScript</button></div>
           <button class="dc-term-btn" data-copy aria-label="Copy request" title="Copy request">${icon('copy')}<span>Copy request</span></button></div>
-        <pre class="dc-pre" data-req tabindex="0"></pre>
+        <pre class="dc-pre" data-req data-content tabindex="0"></pre>
         ${ep.body ? `<details class="dc-edit"><summary>${icon('terminal')}Edit body</summary><label class="sr-only" for="body-${ep.id}">Request body (JSON)</label><textarea class="dc-body" id="body-${ep.id}" data-body spellcheck="false" rows="8"></textarea><div class="dc-body-err" data-body-err role="alert"></div></details>` : ''}
         <div class="dc-term-run"><span class="dc-hint" title="Returns">${icon('arrowRight')}${ep.returns}</span><button class="btn sm dc-send" data-send>${icon('play')}Send request</button></div>
       </div>
@@ -185,7 +185,7 @@ function wireEndpoint(card, ep, origin) {
     const cut = !full && lines.length > PREVIEW_LINES;
     const shown = cut ? lines.slice(0, PREVIEW_LINES).join('\n') : lastText;
     resp.innerHTML = `<div class="dc-resp-bar"><span class="dc-code ${meta.ok ? 'ok' : 'err'}">${esc(meta.status)} ${esc(meta.statusText)}</span><span>${esc(meta.ms)} ms</span><span>${esc(kb(meta.bytes))}</span><span>${num(lines.length)} lines</span><span class="spacer"></span><button class="dc-term-btn" data-copy-resp>${icon('copy')}<span>Copy</span></button></div>
-      <pre class="dc-pre resp${cut ? ' cut' : ''}" tabindex="0">${highlight(shown, lastLang)}</pre>
+      <pre class="dc-pre resp${cut ? ' cut' : ''}" data-content tabindex="0">${highlight(shown, lastLang)}</pre>
       ${lines.length > PREVIEW_LINES ? `<div class="dc-resp-more"><button class="link-btn" data-more>${full ? `Show ${PREVIEW_LINES} lines` : `Show all ${num(lines.length)}`}</button></div>` : ''}`;
     $('[data-more]', resp)?.addEventListener('click', () => { full = !full; drawResp(meta); });
     $('[data-copy-resp]', resp).addEventListener('click', async () => { toast((await copyText(lastText)) ? 'Response copied' : 'Could not copy', { kind: 'info', ms: 1800 }); });

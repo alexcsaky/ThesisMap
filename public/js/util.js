@@ -110,10 +110,12 @@ export function coverageNote(session) {
   const ft = session?.funder?.templates || [];
   if (!ft.some((t) => t.id === 'own-chain')) return '';
   const lib = ft.filter((t) => t.id !== 'own-chain' && ['confirmed', 'partly'].includes(t.status));
-  const body = lib.length
-    ? 'No pushback on your own steps, and fit to them is by keyword only: treat it as weak.'
-    : 'Your own chain: no pushback, and fit is by keyword only. Read each option yourself.';
-  return `<div class="callout warn cov-note" role="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.3L2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17.2" r="0.6"/></svg><div><b>${lib.length ? 'Partly your own chain.' : 'Outside the library.'}</b> ${body}</div></div>`;
+  // One visible line; the full explanation is on hover (title) and for screen readers.
+  const full = lib.length
+    ? 'Part of your thesis is your own chain of steps. On those steps there was no pushback (the library has no standard argument to compare with), and options are matched to your sentences by keyword rules only, so treat their fit as weak.'
+    : 'Your thesis is outside the threat-model library, which covers loss of control. You used your own chain, so there was no pushback at the cruxes, and options are matched to your sentences by keyword rules only. Treat fit scores as weak and read each option yourself.';
+  const body = `keyword matching only, no pushback<span class="sr-only">. ${esc(full)}</span>`;
+  return `<div class="callout warn cov-note" role="note" title="${esc(full)}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.3L2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17.2" r="0.6"/></svg><div><b>${lib.length ? 'Partly your own chain:' : 'Outside the library:'}</b> ${body}</div></div>`;
 }
 
 // Display names for gate checks. The track-record check can pass on a claim supported by tool research, which is

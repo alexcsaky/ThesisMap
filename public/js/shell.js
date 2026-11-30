@@ -143,7 +143,7 @@ export function mountShell() {
         <button class="btn ghost icon menu-btn" id="menu-btn" aria-label="Open navigation">${icon('menu')}</button>
         <div class="crumbs" id="crumbs"></div>
         <button class="search-btn" id="search-btn" aria-keyshortcuts="Control+K Meta+K" aria-label="Search" title="Search screens, options and actions">${icon('search')}<span class="label">Search</span><span class="kbds"><kbd>${navigator.platform?.includes('Mac') ? '⌘' : 'Ctrl'}</kbd><kbd>K</kbd></span></button>
-        <button class="btn" id="demo-btn" title="Play a fictional funder through the real flow">${icon('play')}<span>Play demo</span></button>
+        <button class="btn ghost icon" id="demo-btn" aria-label="Play demo" title="Play demo: a fictional funder through the real flow">${icon('play')}</button>
         <button class="btn ghost icon" id="theme-btn" aria-label="Switch colour theme">${icon('moon')}</button>
       </header>
       <main class="content" id="content"><div id="view" tabindex="-1"></div></main>
@@ -249,8 +249,12 @@ export function renderSidebar() {
 
 function renderTopbar() {
   const db = $('#demo-btn');
-  db.innerHTML = state.demo ? `${icon('stop')}<span>Stop demo</span>` : `${icon('play')}<span>Play demo</span>`;
+  // A quiet icon control (the welcome screen carries the visible Play demo); while it runs it says Stop demo.
+  db.innerHTML = state.demo ? `${icon('stop')}<span>Stop demo</span>` : icon('play');
+  db.classList.toggle('icon', !state.demo);
+  db.classList.toggle('ghost', !state.demo);
   db.setAttribute('aria-label', state.demo ? 'Stop demo' : 'Play demo');
+  db.title = state.demo ? 'Stop demo' : 'Play demo: a fictional funder through the real flow';
   db.classList.toggle('is-selected', state.demo);
 }
 

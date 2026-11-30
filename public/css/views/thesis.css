@@ -215,3 +215,8 @@
 .crux-card.is-past > summary::before { content: ""; flex: none; width: 6px; height: 6px; border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint); transform: rotate(-45deg); transition: transform var(--t-in) var(--ease); }
 .crux-card.is-past[open] > summary::before { transform: rotate(45deg); }
 .crux-card.is-past[open] { padding-bottom: 14px; }
+@media (max-width: 700px) {
+  .th-head { flex-wrap: wrap; }
+  .th-head h1 { flex: 1; }
+  .th-head .th-steps { order: 3; flex: 1 1 100%; }
+}
