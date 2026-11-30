@@ -27,7 +27,8 @@ function page(ov, res, pl) {
   const funnel = [
     { label: 'Open opportunities', value: c.total, foot: `Manifund and grantmaking.ai, duplicates merged · fetched ${relTime(listingsFetchedAt(ov.data_as_of))}`, title: dupNote(state.status), to: href('pipeline', null, { view: 'all' }), ic: 'layers', note: 'considered' },
     { label: 'Close matches', value: c.close_matches, foot: `${pctOf(c.close_matches, c.total)}% fit your threat models${c.excluded ? ` · ${c.excluded} excluded by your constraints` : ''}`, to: href('pipeline', null, { view: 'all' }), ic: 'target' },
-    { label: 'Pass the quality gate', value: c.passing_close, foot: (() => { const e = pl ? (pl.rows || []).filter((r) => r.close_match && isExc(r)).length : null; return e != null ? `${num(c.passing_close - e)} on a record, ${num(e)} by exception (small first asks) · ${c.gate_failed_close} fail` : `${pctOf(c.passing_close, c.close_matches)}% of close matches · ${c.gate_failed_close} fail`; })(), to: href('pipeline', null, { view: 'passing' }), ic: 'shieldCheck', gate: true },
+    { label: 'Pass the quality gate', value: c.passing_close, foot: (() => { const e = pl ? (pl.rows || []).filter((r) => r.close_match && isExc(r)).length : null; return e != null ? `${num(c.passing_close - e)} on a record, ${num(e)} by exception (small first asks) · ${c.gate_failed_close} fail` : `${pctOf(c.passing_close, c.close_matches)}% of close matches · ${c.gate_failed_close} fail`; })(), to: href('pipeline', null, { view: 'passing' }), ic: 'shieldCheck', gate: true,
+      split: (() => { const e = pl ? (pl.rows || []).filter((r) => r.close_match && isExc(r)).length : null; return e != null && c.close_matches ? { rec: c.passing_close - e, exc: e, fail: c.gate_failed_close } : null; })() },
     { label: 'Shortlisted', value: c.shortlist, foot: ov.fallback_used ? 'Fallback: closest fits, flagged' : 'Highest fit among those passing', to: href('pipeline', null, { view: 'shortlist' }), ic: 'flag', hero: true },
   ];
   const budget = m.budget;
@@ -46,6 +47,7 @@ function page(ov, res, pl) {
     ${funnel.map((x, i) => `<a class="kpi ov-step${x.hero ? ' is-hero' : ''}" href="${x.to}"${x.title ? ` title="${esc(x.title)}"` : ''}>
       <span class="label">${icon(x.ic)}${esc(x.label)}</span>
       <span class="figure">${num(x.value)}</span>
+      ${x.split ? `<span class="ov-gsplit" role="img" aria-label="${esc(`${x.split.rec} pass on a record, ${x.split.exc} by exception, ${x.split.fail} fail`)}"><i class="rec" style="flex-grow:${x.split.rec}"></i><i class="exc" style="flex-grow:${x.split.exc}"></i><i class="fail" style="flex-grow:${x.split.fail}"></i></span>` : ''}
       <span class="foot">${esc(x.foot)}</span>
       ${i < funnel.length - 1 ? `<span class="ov-arrow" aria-hidden="true">${icon('chevronRight')}</span>` : ''}
       ${icon('arrowRight', 'go')}

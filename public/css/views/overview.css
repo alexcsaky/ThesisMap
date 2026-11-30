@@ -151,3 +151,9 @@ a.ov-fresh-item:hover { background: var(--surface-2); text-decoration: none; }
 .ov-api a:hover span { text-decoration: underline; }
 .ov-api svg { width: 15px; height: 15px; flex: none; }
 .ov-api code { font-size: 12px; }
+/* the gate tile's split: on a record, by exception, fail (status colours, 2px surface gaps) */
+.ov-gsplit { display: flex; gap: 2px; height: 6px; margin: 2px 0 8px; border-radius: 3px; overflow: hidden; }
+.ov-gsplit i { display: block; min-width: 3px; }
+.ov-gsplit .rec { background: var(--pass); }
+.ov-gsplit .exc { background: var(--warn); }
+.ov-gsplit .fail { background: var(--fail); opacity: .55; }
