@@ -71,3 +71,4 @@
 - 03:24 Smaller finishes: printing an option includes every checked claim and hides the phone bar and jump buttons; the browser tab names the open option; README points to this hand-over.
 - 03:25 Fresh-clone check: cloned the branch into an empty directory, npm install, npm test (36 pass) and the full ui-check (pass, 51 screenshots) with no cache and no local state, as Alex will have it.
 - 03:26 Overview's gate tile shows its split as a thin bar (on a record green, by exception amber, fail red), so the 53 / 64 / 31 reads at a glance in moment three.
+- 03:30 The funder can remove a filter the tool inferred (for the live-typed case where "also no policy advocacy" silently excluded 99 listings): a Remove link beside each filter in the thesis panel, an additive tested endpoint that logs the removal, and a "Filter removed" entry in the decision timeline. Rankings refresh on the next view.

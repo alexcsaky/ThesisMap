@@ -53,8 +53,9 @@ No build step and no framework: plain ES modules in `public/js/`, CSS in `public
 - A pushback's departure carries `source_author` next to the existing `source_title` (from the template's source list), so the card names who argues the position. Tested.
 - `GET /api/status` adds `data.listings_fetched_at`, the latest time a listing was actually fetched from the platforms. `generated_at` is when `data/opportunities.json` was built, which can be later when the build reused cached responses (tonight: built 30 Nov 00:04 UTC from listings fetched 29 Nov 01:24 UTC). Every "fetched" on screen, and the `/pipeline` and `/overview` endpoints added tonight, now use the fetch time. Tested.
 - Pipeline rows carry the words their best path rests on (`best.evidence`, at most four), so the list can say a match is a keyword match.
+- `POST /api/sessions/:id/filters/remove` (`{ kind: intervention | keyword | organisations_only | max_ask, value }`) lets the funder remove a filter the tool inferred from their words, for example from a summary correction; it is logged as a `filter_removed` event and shown in the decision timeline, and the funder's statements are untouched. Tested.
 - `POST /api/sessions/:id/name` gives a thesis a label (trimmed, at most 80 characters, logged as a `renamed` event); `GET /api/sessions` includes it. The funder's statements are not touched.
-- `npm test`: 36 tests, all pass.
+- `npm test`: 37 tests, all pass.
 
 ## Known issues
 

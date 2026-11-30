@@ -110,3 +110,38 @@ test('a pushback card carries the title and author of the position it cites', as
   }
   assert.ok(deps.some((d) => d.source_author), 'at least one pushback names who argues it');
 });
+
+test('a funder can remove an inferred filter, and it is logged', async () => {
+  const { spawn } = await import('node:child_process');
+  const { mkdtempSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const port = 3990 + Math.floor(Math.random() * 9);
+  const dir = mkdtempSync(join(tmpdir(), 'tm-filter-'));
+  const env = { ...process.env, PORT: String(port), THESISMAP_STATE_DIR: dir };
+  delete env.THESISMAP_ANTHROPIC_API_KEY; delete env.ANTHROPIC_API_KEY;
+  const child = spawn(process.execPath, ['src/server.js'], { env, stdio: 'ignore' });
+  const base = `http://localhost:${port}`;
+  const post = async (u, b) => fetch(base + u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) });
+  try {
+    for (let i = 0; i < 60; i++) { try { if ((await fetch(`${base}/api/status`)).ok) break; } catch { /* starting */ } await new Promise((r) => setTimeout(r, 100)); }
+    const s = await (await post('/api/sessions', {})).json();
+    // Walk to the constraints step and state two constraints in the funder's words.
+    let cur = s;
+    for (let i = 0; i < 30 && cur.stage !== 'constraints'; i++) {
+      const st = cur.stage;
+      const b = st === 'goal' ? { text: 'Tell when models deceive their evaluators.' } : st === 'worry' ? { text: 'Models look aligned in testing and pursue other goals once deployed.' } : st === 'confirm' ? { statuses: Object.fromEntries((cur.matches || []).slice(0, 1).map((m) => [m.template, 'fits'])) } : st === 'grant_size' ? { text: 'Usually $30k.' } : st === 'budget' ? { text: '$300k.' } : { choice: 'skip' };
+      cur = await (await post(`/api/sessions/${s.id}/reply`, b)).json();
+    }
+    cur = await (await post(`/api/sessions/${s.id}/reply`, { text: 'No lobbying. Maximum ask $150k.' })).json();
+    assert.deepEqual(cur.funder.constraints.exclude_keywords, ['lobby']);
+    assert.equal(cur.funder.constraints.max_ask_usd, 150000);
+    const r = await (await post(`/api/sessions/${s.id}/filters/remove`, { kind: 'max_ask' })).json();
+    assert.equal(r.funder.constraints.max_ask_usd, null);
+    assert.deepEqual(r.funder.constraints.exclude_keywords, ['lobby'], 'other filters stay');
+    assert.ok(r.events.some((e) => e.type === 'filter_removed' && e.kind === 'max_ask'));
+    assert.ok(r.statements.some((x) => x.kind === 'constraints' && x.text === 'No lobbying. Maximum ask $150k.'), 'the funder\'s words are untouched');
+    const bad = await post(`/api/sessions/${s.id}/filters/remove`, { kind: 'max_ask' });
+    assert.equal(bad.status, 400);
+  } finally { child.kill(); }
+});

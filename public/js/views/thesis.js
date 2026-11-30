@@ -2,7 +2,7 @@
 // The server owns the conversation (src/elicitation.js); this view renders turns and posts replies.
 import { $, $$, esc, link, money, fmtTime, fmtDateTime, stanceLabel } from '../util.js';
 import { icon, brandMark } from '../icons.js';
-import { state, onChange, emit, reply, newSession, templateName, filtersInForce } from '../api.js';
+import { state, onChange, emit, reply, newSession, templateName, filtersInForce, filterItems, removeFilter } from '../api.js';
 import { toast } from '../shell.js';
 
 const PHASES = [
@@ -87,6 +87,15 @@ export async function render(host) {
   }));
   rendered = 0; renderedFor = null;
   draw(true);
+  // Remove a filter the tool inferred (the panel's "Remove" buttons). Logged on the server; the funder's words stay as they are.
+  host.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-unfilter]');
+    if (!b) return;
+    const label = b.closest('li')?.querySelector('span')?.textContent || 'filter';
+    b.disabled = true;
+    try { await removeFilter(b.dataset.unfilter, b.dataset.value || null); toast(`Filter removed: ${label}. Rankings will update.`); }
+    catch (err) { b.disabled = false; toast(err.message || 'Could not remove the filter', { kind: 'error' }); }
+  });
   const off = onChange((what) => { if (what === 'session' || what === 'sending' || what === 'decision') draw(what === 'session'); });
   if (!state.demo) {
     const ta = $('#th-input');
@@ -318,6 +327,10 @@ function item(key, html, cls = '') {
 function statementsOf(s, kind) { return s.statements.filter((x) => x.kind === kind); }
 function wordsItem(st) { return item(`st:${st.id}`, `<div class="quote words">${esc(st.text)}</div><div class="tp-meta">${esc(fmtTime(st.at))}</div>`); }
 const pending = (text) => `<div class="tp-pending">${esc(text)}</div>`;
+// Filters the tool inferred from the funder's words, each removable by the funder (logged, words untouched).
+function filterListHtml(s, lead) {
+  return `<div class="cx-inf tp-filters"><span class="inference-label">${icon('sparkle')}Tool inference</span> ${esc(lead)}:<ul>${filterItems(s).map((f) => `<li><span>${esc(f.label)}</span><button type="button" class="link-btn" data-unfilter="${esc(f.kind)}" data-value="${esc(f.value ?? '')}" aria-label="Remove the filter: ${esc(f.label)}">Remove</button></li>`).join('')}</ul></div>`;
+}
 
 function drawPanel(s) {
   const lib = state.library;
@@ -367,8 +380,8 @@ function drawPanel(s) {
   if (gs) money_ += item(`gs:${gs.id}`, `<div class="mo-row"><span class="mo-k">Per grant</span><span class="mo-v">${money(m.typical_grant?.best)}</span></div><div class="mo-sub muted xs">Range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)} · read from <span class="quote-inline">${esc(gs.text)}</span></div>`);
   if (bd) money_ += item(`bd:${bd.id}`, `<div class="mo-row"><span class="mo-k">Budget this year</span><span class="mo-v">${money(m.total_budget)}</span></div><div class="mo-sub muted xs">Read from <span class="quote-inline">${esc(bd.text)}</span></div>`);
   if (fx && (gs || bd)) money_ += `<div class="cx-inf mo-fx"><span class="inference-label">${icon('info')}Tool inference</span> You wrote amounts in ${/£|gbp|pound/i.test(fx[0]) ? 'pounds' : 'euros'}. Listings are in US dollars, and the figures above are your numbers read as dollars, with no conversion.</div>`;
-  if (!cs && filtersInForce(s).length) money_ += item('cs:none', `<div class="mo-row"><span class="mo-k">Constraints</span></div><div class="cx-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span> Applied as filters, from your corrections: ${esc(filtersInForce(s).join('; '))}</div>`);
-  if (cs) money_ += item(`cs:${cs.id}`, `<div class="mo-row"><span class="mo-k">Constraints</span></div><div class="quote words">${esc(cs.text)}</div>${filtersInForce(s).length ? `<div class="cx-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span> Applied as filters: ${esc(filtersInForce(s).join('; '))}</div>` : ''}${(c.not_applied || []).length ? `<div class="mo-sub muted xs">Noted but not machine-applied: ${c.not_applied.map((x) => `<span class="quote-inline">${esc(x)}</span>`).join(' ')}</div>` : ''}`);
+  if (!cs && filterItems(s).length) money_ += item(`cs:none:${filtersInForce(s).join('|')}`, `<div class="mo-row"><span class="mo-k">Constraints</span></div>${filterListHtml(s, 'Applied as filters, from your corrections')}`);
+  if (cs) money_ += item(`cs:${cs.id}:${filtersInForce(s).join('|')}`, `<div class="mo-row"><span class="mo-k">Constraints</span></div><div class="quote words">${esc(cs.text)}</div>${filterItems(s).length ? filterListHtml(s, 'Applied as filters') : ''}${(c.not_applied || []).length ? `<div class="mo-sub muted xs">Noted but not machine-applied: ${c.not_applied.map((x) => `<span class="quote-inline">${esc(x)}</span>`).join(' ')}</div>` : ''}`);
 
   const fr = s.first_read;
   const frHtml = fr ? item('fr', `<div class="fr-locked"><span class="lk-ic sm">${icon('lock')}</span><span><b>Locked</b> <span class="muted xs">${esc(fmtDateTime(fr.at))}</span></span></div><div class="quote words">${esc(fr.text)}</div>`, 'is-locked') : pending(s.stage === 'first_read' ? 'Waiting for your first read. It locks once recorded.' : 'Asked last, before any recommendation.');

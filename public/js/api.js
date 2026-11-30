@@ -101,13 +101,21 @@ export const listingsFetchedAt = (fallback) => state.status?.data?.listings_fetc
 
 // The filters actually in force for a thesis, read from the constraint fields the ranking uses (a correction can add
 // exclusions without updating the 'applied' wording, so never rely on that list alone).
-export function filtersInForce(session) {
+export function filterItems(session) {
   const c = session?.funder?.constraints || {};
   const ivName = (id) => state.library?.interventions?.find((x) => x.id === id)?.name || String(id).replace(/_/g, ' ');
   const out = [];
-  for (const id of c.exclude_interventions || []) out.push(`Exclude ${ivName(id)} work`);
-  for (const k of c.exclude_keywords || []) out.push(`Exclude listings that mention “${k}”`);
-  if (c.organisations_only) out.push('Organisations only');
-  if (c.max_ask_usd) out.push(`Maximum ask $${Number(c.max_ask_usd).toLocaleString('en-US')}`);
+  for (const id of c.exclude_interventions || []) out.push({ kind: 'intervention', value: id, label: `Exclude ${ivName(id)} work` });
+  for (const k of c.exclude_keywords || []) out.push({ kind: 'keyword', value: k, label: `Exclude listings that mention “${k}”` });
+  if (c.organisations_only) out.push({ kind: 'organisations_only', value: null, label: 'Organisations only' });
+  if (c.max_ask_usd) out.push({ kind: 'max_ask', value: null, label: `Maximum ask $${Number(c.max_ask_usd).toLocaleString('en-US')}` });
   return out;
+}
+export const filtersInForce = (session) => filterItems(session).map((x) => x.label);
+// The funder removes a filter the tool inferred; rankings are recomputed on the next view.
+export async function removeFilter(kind, value) {
+  const s = await api(`/api/sessions/${sid()}/filters/remove`, { method: 'POST', body: { kind, value } });
+  state.results = null; state.pipeline = null; state.overview = null;
+  setSession(s);
+  return s;
 }

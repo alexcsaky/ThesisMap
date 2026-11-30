@@ -50,12 +50,13 @@ function buildEvents(s) {
   }
 
   for (const d of s.decisions || []) ev.push({ at: d.at, kind: 'decision', d });
+  for (const x of (s.events || []).filter((y) => y.type === 'filter_removed')) ev.push({ at: x.at, kind: 'filter_removed', x });
   if (!s.first_read) ev.push({ at: null, kind: 'pending', stage: s.stage });
   return ev.sort((a, b) => (a.at == null) - (b.at == null) || String(a.at).localeCompare(String(b.at)));
 }
 
 function evNode(kind, extra = '') {
-  const ic = { start: 'flag', words: 'quote', marks: 'layers', cruxes: 'scale', first_read: 'lock', shown: 'eye', decision: 'decisions', pending: 'clock' }[kind] || 'dot';
+  const ic = { start: 'flag', words: 'quote', marks: 'layers', cruxes: 'scale', first_read: 'lock', shown: 'eye', decision: 'decisions', pending: 'clock', filter_removed: 'filter' }[kind] || 'dot';
   return `<span class="dl-node ${kind} ${extra}" aria-hidden="true">${icon(ic)}</span>`;
 }
 const when = (at) => (at ? `<time class="dl-when" datetime="${esc(at)}" title="${esc(fmtDateTime(at))}">${esc(fmtTime(at))}</time>` : '');
@@ -104,6 +105,11 @@ function eventHtml(e, s) {
       return `<li class="dl-ev">${evNode('shown')}<div class="dl-body"><div class="dl-line"><div class="dl-head"><h3>Results shown</h3>${e.views > 1 ? `<span class="pill-count" title="Viewed ${e.views} times">×${num(e.views)}</span>` : ''}</div>${when(e.at)}</div>
         <p class="dl-sub">${plural(n, 'option')} on the shortlist, ${num(gp)} passing the quality gate (including any small first asks passed by exception).${e.views > 1 ? ` Viewed ${num(e.views)} times, last ${esc(fmtTime(e.last))}.` : ''}</p>
         ${e.fallback ? `<div class="callout warn dl-callout">${icon('warn')}<div><b>Fallback used.</b> Nothing that fits passed the gate, so the closest fits were shown: possibly low quality, but the only close match.</div></div>` : '<p class="dl-sub faint">Fallback not used: every option shown passed the gate first.</p>'}</div></li>`;
+    }
+    case 'filter_removed': {
+      const what = { intervention: `the exclusion of ${String(e.x.value || '').replace(/-/g, ' ')} work`, keyword: `the exclusion of listings that mention “${e.x.value}”`, organisations_only: 'organisations only', max_ask: 'the maximum ask' }[e.x.kind] || 'a filter';
+      return `<li class="dl-ev">${evNode('filter_removed')}<div class="dl-body"><div class="dl-line"><div class="dl-head"><h3>Filter removed</h3></div>${when(e.at)}</div>
+        <p class="dl-sub">You removed ${esc(what)}, which the tool had inferred from your words. Your words are unchanged.</p></div></li>`;
     }
     case 'decision': {
       const d = e.d; const meta = DECISION[d.decision] || { label: d.decision, cls: 'neutral' };

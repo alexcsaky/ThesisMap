@@ -169,6 +169,24 @@ route('POST', '/api/sessions/:id/name', async (req, p) => {
   s.events.push({ at: new Date().toISOString(), type: 'renamed', name: s.name });
   return saveSession(s);
 });
+// Additive: the funder removes a filter the tool inferred from their words (for example from a summary correction).
+// Their statements stay verbatim; the removal is logged as an event so the decision log shows it.
+route('POST', '/api/sessions/:id/filters/remove', async (req, p) => {
+  const s = loadSession(p.id);
+  if (!s) return { error: 'not found', _code: 404 };
+  const b = await body(req);
+  const c = (s.funder.constraints ||= {});
+  const kind = String(b.kind || '');
+  const value = b.value == null ? null : String(b.value);
+  let removed = false;
+  if (kind === 'intervention' && (c.exclude_interventions || []).includes(value)) { c.exclude_interventions = c.exclude_interventions.filter((x) => x !== value); removed = true; }
+  else if (kind === 'keyword' && (c.exclude_keywords || []).includes(value)) { c.exclude_keywords = c.exclude_keywords.filter((x) => x !== value); removed = true; }
+  else if (kind === 'organisations_only' && c.organisations_only) { c.organisations_only = false; removed = true; }
+  else if (kind === 'max_ask' && c.max_ask_usd) { c.max_ask_usd = null; removed = true; }
+  if (!removed) return { error: 'No such filter is in force.', _code: 400 };
+  s.events.push({ at: new Date().toISOString(), type: 'filter_removed', kind, value });
+  return saveSession(s);
+});
 route('GET', '/api/sessions/:id', (req, p) => loadSession(p.id) || { error: 'not found', _code: 404 });
 route('POST', '/api/sessions/:id/reply', async (req, p) => {
   const s = loadSession(p.id);
