@@ -47,3 +47,4 @@
 - **Mon 30 Nov 03:55 PST** · Phone results keep the funder's core sentences (what they want to change, how it goes wrong) in view; only the other answers fold away.
 - **Mon 30 Nov 03:59 PST** · Keyboard and mouse controls card (press ? or the ? button in the zoom stack).
 - **Mon 30 Nov 04:04 PST** · Reveal choreography: each bundled route draws itself from its station to its group, one after another, before the options settle at the ends (skipped under reduced motion).
+- **Mon 30 Nov 04:08 PST** · Calmer results map: the dotted links from crux answers to their steps show on hover or selection only (each card already names its step); toasts sit over the band-header strip; log table tidied.
