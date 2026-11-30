@@ -50,7 +50,7 @@ No build step and no framework. ES modules in `public/js/`: `app` (router), `sta
 - the demo persona posting into the reader's own interview after Back; a quick-answer click dropping text in the box; a skip shown as a quotation; a finished interview not saying so; an unreadable amount being recorded; an unknown path not saying so;
 - a contents link or Back rebuilding the brief;
 - an axe-core accessibility violation (WCAG 2.1 A and AA) on the interview, threat-model step, brief, shelf, Data or Evaluation, in every size and theme;
-- **hostile data**: every untrusted string in the results, session and persona replaced by an injection payload and every URL by `javascript:`. The check fails if anything is rendered as markup.
+- **hostile data**: every untrusted string in the results, session and persona replaced by an injection payload and every URL by `javascript:`; in the status, the shelf list and the evaluation data, numbers too. The brief, shelf, Data and Evaluation are opened, and the check fails if anything is rendered as markup.
 
 It plays the persona from the first question to the exported decision log; covers every interview stage, the brief, the shelf, the Data page (including a live call to `POST /api/v1/match`) and Evaluation; and takes screenshots at 1440×900 and 390×844 in light and dark. It also saves a PDF of the brief and renders every page to an image.
 
