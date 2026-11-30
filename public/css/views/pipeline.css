@@ -215,3 +215,27 @@
 .pl-dot.partly { background: var(--warn); }
 .pl-dot.contradicted { background: var(--fail); }
 .pl-dot.notfound, .pl-dot.unchecked { background: var(--faint); }
+
+/* bulk selection and custom saved views */
+.pl-check { width: 15px; height: 15px; margin: 0 8px 0 0; accent-color: var(--accent); vertical-align: -3px; cursor: pointer; opacity: 0; transition: opacity .12s; }
+.pl-row:hover .pl-check, .pl-row:focus-within .pl-check, .pl-check:checked, .pl-card.is-selecting .pl-check, .pl-check:focus-visible, th .pl-check:hover, .pl-table thead:hover .pl-check { opacity: 1; }
+.pl-table th.c-rank { white-space: nowrap; }
+.pl-bulk { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 20px; background: var(--accent-soft); border-top: 1px solid var(--accent-line); border-bottom: 1px solid var(--accent-line); font-size: 13px; animation: fade-in .15s ease; }
+.pl-bulk-n { font-weight: 650; color: var(--accent-ink); }
+.pl-bulk-k { color: var(--ink-2); }
+.pl-bulk-note { font-size: 12px; color: var(--muted); }
+.pl-bulk #pl-bulk-clear { margin-left: auto; }
+.pl-tabsep { width: 1px; height: 18px; background: var(--line-strong); align-self: center; margin: 0 6px; flex: none; }
+.pl-ctab { display: inline-flex; align-items: center; position: relative; }
+.pl-ctab .tab svg { width: 12px; height: 12px; color: var(--faint); }
+.pl-ctab .tab { padding-right: 26px; }
+.pl-ctab-x { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; display: grid; place-items: center; border: 0; background: none; color: var(--faint); border-radius: 4px; cursor: pointer; opacity: 0; }
+.pl-ctab:hover .pl-ctab-x, .pl-ctab.on .pl-ctab-x, .pl-ctab-x:focus-visible { opacity: 1; }
+.pl-ctab-x:hover { background: var(--surface-3); color: var(--ink); }
+.pl-ctab-x svg { width: 12px; height: 12px; }
+.pl-save { display: inline-flex; gap: 6px; align-items: center; }
+.input.sm { height: 26px; font-size: 12.5px; width: 200px; }
+@media (max-width: 1100px) { .pl-check, #pl-check-all { display: none; } .pl-bulk-note { display: none; } }
+.pl-bulk[hidden], .pl-save[hidden] { display: none; }
+.pl-table td.c-rank { white-space: nowrap; }
+@media (min-width: 1101px) { .pl-table th.c-rank { width: 76px; } }

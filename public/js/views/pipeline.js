@@ -2,7 +2,7 @@
 // Gate and fit are always separate columns; the gate comes first.
 import { $, $$, esc, money, num, fmtDate, fmtShortDate, relTime, plural, emptyState, fitMeter, gateDots } from '../util.js';
 import { icon } from '../icons.js';
-import { getPipeline, onChange } from '../api.js';
+import { getPipeline, onChange, decide } from '../api.js';
 import { href, navigate, toast } from '../shell.js';
 
 const DAY = 86400000;
@@ -169,13 +169,13 @@ function closesCell(r, now) {
   return `<span class="pl-close${soon ? ' soon' : ''}${past ? ' past' : ''}" title="${esc(fmtDate(c))}">${soon ? icon('clock') : ''}<span>${esc(fmtShortDate(c))}</span></span><span class="pl-sub">${esc(past ? 'closed' : relTime(c, now))}</span>`;
 }
 
-function rowHtml(r, view, from, now) {
+function rowHtml(r, view, from, now, sel = null) {
   const reasons = view === 'look' ? lookReasons(r, now) : [];
   const g = r.gate;
   const gateTitle = g.checks.map((c) => `${c.label}: ${c.result}`).join('\n');
   const research = r.research;
   return `<tr class="pl-row${r.fallback ? ' is-fallback' : ''}" tabindex="0" data-id="${esc(r.id)}" aria-label="${esc(r.title)}">
-    <td class="c-rank" data-label="Rank">${r.shortlist_rank ? `<span class="pl-rank">${r.shortlist_rank}</span>` : '<span class="faint">—</span>'}</td>
+    <td class="c-rank" data-label="Rank"><input type="checkbox" class="pl-check" data-sel="${esc(r.id)}" aria-label="${esc(`Select ${r.title}`)}"${sel?.has(r.id) ? ' checked' : ''} tabindex="-1">${r.shortlist_rank ? `<span class="pl-rank">${r.shortlist_rank}</span>` : '<span class="faint">—</span>'}</td>
     <td class="c-title">
       <a class="pl-title" href="${esc(href('pipeline', r.id, { from }))}" tabindex="-1">${esc(r.title)}</a>
       <div class="pl-sub pl-who"><span class="truncate">${esc(r.who || 'Applicant not named')}</span><span class="dot-sep" aria-hidden="true">·</span>${r.private ? `<span class="badge private sm">${icon('lock')}your data · local</span>` : `<span class="pl-src">${esc(r.source_label || r.source)}</span>`}${r.also_listed?.length ? `<span class="pl-also" title="${esc(`Also listed on ${r.also_listed.join(', ')}`)}">+${r.also_listed.length}</span>` : ''}</div>
@@ -293,9 +293,7 @@ export async function render(host, { query = {} } = {}) {
   </div>
   ${p.fallback_used ? `<div class="callout warn pl-fallback" role="alert">${icon('warn')}<div><b>No option that fits passed the quality gate.</b> These are the closest fits, flagged: possibly low quality, but the only close match. Read each gate check before acting on one.</div></div>` : ''}
   <div class="card pl-card">
-    <div class="tabs pl-tabs" role="tablist" aria-label="Saved views">
-      ${VIEWS.map((v) => `<button class="tab" role="tab" id="pl-tab-${v.id}" data-view="${v.id}" aria-selected="${v.id === viewId}" aria-controls="pl-panel" tabindex="${v.id === viewId ? 0 : -1}" title="${esc(v.desc)}">${esc(v.label)}<span class="count"></span></button>`).join('')}
-    </div>
+    <div class="tabs pl-tabs" role="tablist" aria-label="Saved views" id="pl-tabs"></div>
     <div class="pl-viewdesc" id="pl-viewdesc"></div>
     <div class="pl-filters" role="toolbar" aria-label="Filters">
       <label class="pl-search">${icon('search')}<span class="sr-only">Search options</span><input type="search" class="input" id="pl-q" placeholder="Search title, applicant, step…" value="${esc(filters.q || '')}" autocomplete="off" spellcheck="false"></label>
@@ -303,13 +301,21 @@ export async function render(host, { query = {} } = {}) {
         ${defs.map((d) => `<div class="pl-fwrap" data-wrap="${d.key}"><button type="button" class="chip pl-fbtn" data-filter="${d.key}" aria-haspopup="menu" aria-expanded="false"></button><button type="button" class="pl-fclear" data-clear="${d.key}" aria-label="${esc(`Clear ${d.label.toLowerCase()} filter`)}" title="Clear" hidden>${icon('x')}</button></div>`).join('')}
       </div>
       <button type="button" class="btn ghost sm" id="pl-clear" hidden>Clear filters</button>
+      <span class="pl-save" id="pl-save" hidden><button type="button" class="btn sm" id="pl-save-btn">${icon('plus')}Save as a view</button></span>
+    </div>
+    <div class="pl-bulk" id="pl-bulk" hidden role="region" aria-label="Bulk actions">
+      <span class="pl-bulk-n" id="pl-bulk-n"></span>
+      <span class="pl-bulk-k">Mark as</span>
+      <div class="btn-group"><button type="button" class="btn sm" data-bulk="fund">Fund</button><button type="button" class="btn sm" data-bulk="maybe">Maybe</button><button type="button" class="btn sm" data-bulk="pass">Pass</button></div>
+      <span class="pl-bulk-note">Logged one by one, with the tool's rank, and no amount.</span>
+      <button type="button" class="btn ghost sm" id="pl-bulk-clear">Clear selection</button>
     </div>
     <div id="pl-panel" role="tabpanel" aria-labelledby="pl-tab-${viewId}">
       <div class="pl-resultline" id="pl-resultline" aria-live="polite"></div>
       <label class="pl-msort">Sort by <select class="select" id="pl-msort">${MSORT.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
       <div class="pl-tablewrap">
         <table class="table pl-table" aria-describedby="pl-viewdesc">
-          <thead><tr>${COLS.map((col) => `<th class="${col.cls}${col.key ? ' sortable' : ''}" scope="col"${col.key ? ` data-sort="${col.key}"` : ''}${col.title ? ` title="${esc(col.title)}"` : ''}>${col.key ? `<button type="button" class="pl-sortbtn">${esc(col.label)}<span class="arrow" aria-hidden="true"></span></button>` : esc(col.label)}</th>`).join('')}</tr></thead>
+          <thead><tr>${COLS.map((col) => `<th class="${col.cls}${col.key ? ' sortable' : ''}" scope="col"${col.key ? ` data-sort="${col.key}"` : ''}${col.title ? ` title="${esc(col.title)}"` : ''}>${col.cls === 'c-rank' ? '<input type="checkbox" class="pl-check" id="pl-check-all" aria-label="Select every option shown">' : ''}${col.key ? `<button type="button" class="pl-sortbtn">${esc(col.label)}<span class="arrow" aria-hidden="true"></span></button>` : esc(col.label)}</th>`).join('')}</tr></thead>
           <tbody id="pl-body"></tbody>
         </table>
       </div>
@@ -325,6 +331,13 @@ export async function render(host, { query = {} } = {}) {
 
   const body = $('#pl-body', host);
   let shown = [];
+  const selected = new Set();
+  // Custom saved views live in this browser only (a per-viewer convenience).
+  const SAVED_KEY = 'thesismap.pipeline.views';
+  const loadSaved = () => { try { return JSON.parse(localStorage.getItem(SAVED_KEY) || '[]'); } catch { return []; } };
+  const storeSaved = (list) => { try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch { /* storage unavailable */ } };
+  let saved = loadSaved();
+  let activeCustom = null;
 
   function syncUrl() {
     const qs = { view: viewId, ...filters };
@@ -346,6 +359,51 @@ export async function render(host, { query = {} } = {}) {
       b.setAttribute('aria-label', v ? `${d.label}: ${opt ? opt.label : v}. Change filter` : `Filter by ${d.label.toLowerCase()}`);
     }
     $('#pl-clear', host).hidden = activeCount() === 0;
+    const sv = $('#pl-save', host);
+    if (!sv.querySelector('input')) sv.hidden = activeCount() === 0 || !!activeCustom;
+  }
+
+  function filterSummary(v) { return FILTER_KEYS.filter((k) => v.filters?.[k]).map((k) => { const d = defs.find((x) => x.key === k); const o = d?.options.find((x) => x.id === v.filters[k]); return `${d ? d.label : 'Search'}: ${o ? o.label : v.filters[k]}`; }).join(' · '); }
+  function customCount(v) { return applyFilters(p.rows.filter(inView[v.view] || (() => true)), { ...Object.fromEntries(FILTER_KEYS.map((k) => [k, null])), ...v.filters }, p).length; }
+  function drawTabs() {
+    const tl = $('#pl-tabs', host);
+    const focused = document.activeElement?.closest?.('#pl-tabs [data-tab]')?.dataset.tab;
+    tl.innerHTML = VIEWS.map((v) => { const on = !activeCustom && v.id === viewId; return `<button class="tab" role="tab" id="pl-tab-${v.id}" data-tab="${v.id}" data-view="${v.id}" aria-selected="${on}" aria-controls="pl-panel" tabindex="${on ? 0 : -1}" title="${esc(v.desc)}">${esc(v.label)}<span class="count">${num(p.rows.filter(inView[v.id]).length)}</span></button>`; }).join('')
+      + (saved.length ? '<span class="pl-tabsep" aria-hidden="true"></span>' : '')
+      + saved.map((v) => { const on = activeCustom === v.id; return `<span class="pl-ctab${on ? ' on' : ''}"><button class="tab" role="tab" id="pl-tab-${esc(v.id)}" data-tab="${esc(v.id)}" data-custom="${esc(v.id)}" aria-selected="${on}" aria-controls="pl-panel" tabindex="${on ? 0 : -1}" title="${esc(`${VIEW[v.view]?.label || ''} · ${filterSummary(v)}`)}">${icon('filter')}${esc(v.name)}<span class="count">${num(customCount(v))}</span></button><button type="button" class="pl-ctab-x" data-del="${esc(v.id)}" aria-label="${esc(`Delete the saved view ${v.name}`)}" title="Delete this saved view">${icon('x')}</button></span>`; }).join('');
+    const tabs = $$('[data-tab]', tl);
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => (t.dataset.custom ? applyCustom(t.dataset.custom) : setView(t.dataset.view)));
+      t.addEventListener('keydown', (e) => {
+        let n = null;
+        if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') n = tabs[0];
+        if (e.key === 'End') n = tabs[tabs.length - 1];
+        if (n) { e.preventDefault(); n.click(); $(`[data-tab="${CSS.escape(n.dataset.tab)}"]`, host)?.focus(); }
+      });
+    });
+    $$('[data-del]', tl).forEach((x) => x.addEventListener('click', (e) => { e.stopPropagation(); const v = saved.find((y) => y.id === x.dataset.del); saved = saved.filter((y) => y.id !== x.dataset.del); storeSaved(saved); if (activeCustom === x.dataset.del) activeCustom = null; draw(); toast(`Deleted the saved view “${v?.name || ''}”`); }));
+    if (focused) $(`[data-tab="${CSS.escape(focused)}"]`, tl)?.focus();
+  }
+  function applyCustom(id) {
+    const v = saved.find((x) => x.id === id);
+    if (!v) return;
+    activeCustom = id;
+    viewId = VIEW[v.view] ? v.view : 'all';
+    for (const k of FILTER_KEYS) filters[k] = v.filters?.[k] || null;
+    $('#pl-q', host).value = filters.q || '';
+    [sortKey, sortDir] = v.sort && SORTS[v.sort[0]] ? v.sort : VIEW[viewId].sort;
+    draw();
+  }
+  function drawBulk() {
+    const bar = $('#pl-bulk', host);
+    bar.hidden = selected.size === 0;
+    $('#pl-bulk-n', host).textContent = `${num(selected.size)} selected`;
+    const all = $('#pl-check-all', host);
+    all.checked = shown.length > 0 && shown.every((r) => selected.has(r.id));
+    all.indeterminate = selected.size > 0 && !all.checked;
+    host.querySelector('.pl-card')?.classList.toggle('is-selecting', selected.size > 0);
   }
 
   function draw() {
@@ -353,7 +411,7 @@ export async function render(host, { query = {} } = {}) {
     const filtered = applyFilters(base, filters, p);
     shown = sortRows(filtered, sortKey, sortDir);
     $('#pl-viewdesc', host).innerHTML = `${icon('info')}<span>${esc(VIEW[viewId].desc)}</span>`;
-    $$('[data-view]', host).forEach((t) => { const on = t.dataset.view === viewId; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; $('.count', t).textContent = num(p.rows.filter(inView[t.dataset.view]).length); });
+    drawTabs();
     $('#pl-panel', host).setAttribute('aria-labelledby', `pl-tab-${viewId}`);
     $$('th[data-sort]', host).forEach((th) => {
       const on = th.dataset.sort === sortKey;
@@ -367,7 +425,9 @@ export async function render(host, { query = {} } = {}) {
     $('#pl-resultline', host).innerHTML = shown.length
       ? `Showing <b>${num(shown.length)}</b>${filteredOut ? ` of ${num(base.length)}` : ''} ${shown.length === 1 ? 'option' : 'options'}${activeCount() ? ' matching your filters' : ''}`
       : '';
-    body.innerHTML = shown.map((r) => rowHtml(r, viewId, viewId, now)).join('');
+    for (const id of [...selected]) if (!shown.some((r) => r.id === id)) selected.delete(id);
+    body.innerHTML = shown.map((r) => rowHtml(r, viewId, viewId, now, selected)).join('');
+    drawBulk();
     $('.pl-tablewrap', host).hidden = !shown.length;
     $('.pl-legend', host).hidden = !shown.length;
     let empty = '';
@@ -401,33 +461,20 @@ export async function render(host, { query = {} } = {}) {
   }
 
   function setView(v) {
-    if (!VIEW[v] || v === viewId) return;
+    if (!VIEW[v] || (v === viewId && !activeCustom)) return;
+    activeCustom = null;
     viewId = v;
     [sortKey, sortDir] = VIEW[v].sort;
     draw();
   }
   function setFilter(k, v) {
     filters[k] = v || null;
+    activeCustom = null;
     if (k === 'template' && v && filters.step && !filters.step.startsWith(`${v}:`)) filters.step = null;
     draw();
   }
-  function clearAll() { for (const k of FILTER_KEYS) filters[k] = null; $('#pl-q', host).value = ''; draw(); $('#pl-q', host).focus(); }
+  function clearAll() { activeCustom = null; for (const k of FILTER_KEYS) filters[k] = null; $('#pl-q', host).value = ''; draw(); $('#pl-q', host).focus(); }
   function open(id) { navigate('pipeline', id, { from: viewId }); }
-
-  // tabs: click and arrow keys
-  const tabs = $$('[data-view]', host);
-  tabs.forEach((t) => {
-    t.addEventListener('click', () => setView(t.dataset.view));
-    t.addEventListener('keydown', (e) => {
-      const i = tabs.indexOf(t);
-      let n = null;
-      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
-      if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
-      if (e.key === 'Home') n = tabs[0];
-      if (e.key === 'End') n = tabs[tabs.length - 1];
-      if (n) { e.preventDefault(); n.focus(); setView(n.dataset.view); }
-    });
-  });
 
   // filters
   $$('[data-filter]', host).forEach((b) => {
@@ -459,7 +506,10 @@ export async function render(host, { query = {} } = {}) {
   $('#pl-msort', host).addEventListener('change', (e) => { [sortKey, sortDir] = e.target.value.split(':'); draw(); });
 
   // rows: click, Enter, arrows and j/k
+  const toggleSel = (id, on) => { if (on) selected.add(id); else selected.delete(id); const cb = $(`.pl-check[data-sel="${CSS.escape(id)}"]`, body); if (cb) cb.checked = on; drawBulk(); };
   body.addEventListener('click', (e) => {
+    const cb = e.target.closest('.pl-check');
+    if (cb) { e.stopPropagation(); toggleSel(cb.dataset.sel, cb.checked); return; }
     if (e.target.closest('a') && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return;
     const tr = e.target.closest('tr[data-id]');
     if (!tr) return;
@@ -470,6 +520,7 @@ export async function render(host, { query = {} } = {}) {
     const tr = e.target.closest('tr[data-id]');
     if (!tr) return;
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(tr.dataset.id); return; }
+    if (e.key === 'x') { e.preventDefault(); toggleSel(tr.dataset.id, !selected.has(tr.dataset.id)); return; }
     let n = null;
     if (e.key === 'ArrowDown' || e.key === 'j') n = tr.nextElementSibling;
     if (e.key === 'ArrowUp' || e.key === 'k') n = tr.previousElementSibling;
@@ -483,6 +534,41 @@ export async function render(host, { query = {} } = {}) {
     exportCsv(shown, viewId);
     toast(`Exported ${plural(shown.length, 'option')} from ${VIEW[viewId].label} as CSV`);
   });
+
+  $('#pl-check-all', host).addEventListener('click', (e) => { e.stopPropagation(); const on = e.target.checked; shown.forEach((r) => (on ? selected.add(r.id) : selected.delete(r.id))); $$('.pl-check[data-sel]', body).forEach((c) => { c.checked = on; }); drawBulk(); });
+  $('#pl-bulk-clear', host).addEventListener('click', () => { selected.clear(); $$('.pl-check[data-sel]', body).forEach((c) => { c.checked = false; }); drawBulk(); });
+  $$('[data-bulk]', host).forEach((b) => b.addEventListener('click', async () => {
+    const ids = shown.filter((r) => selected.has(r.id)).map((r) => r.id);
+    if (!ids.length) return;
+    const L = { fund: 'Fund', maybe: 'Maybe', pass: 'Pass' }[b.dataset.bulk];
+    $$('[data-bulk]', host).forEach((x) => { x.disabled = true; });
+    let done = 0;
+    try { for (const id of ids) { await decide(id, b.dataset.bulk, null, 'Bulk action from the pipeline'); done++; } }
+    catch (err) { toast(`Stopped after ${done}: ${err.message}`, { kind: 'error' }); }
+    $$('[data-bulk]', host).forEach((x) => { x.disabled = false; });
+    selected.clear();
+    if (done) toast(`Marked ${plural(done, 'option')} as ${L}`);
+  }));
+  function startSave() {
+    const sv = $('#pl-save', host);
+    sv.innerHTML = `<input class="input sm" id="pl-save-name" maxlength="40" placeholder="Name this view" aria-label="Name for the saved view"><button type="button" class="btn sm primary" id="pl-save-ok">Save</button><button type="button" class="btn sm ghost" id="pl-save-cancel">Cancel</button>`;
+    const inp = $('#pl-save-name', host);
+    inp.value = filterSummary({ filters }).slice(0, 40);
+    inp.focus(); inp.select();
+    const restore = () => { sv.innerHTML = `<button type="button" class="btn sm" id="pl-save-btn">${icon('plus')}Save as a view</button>`; $('#pl-save-btn', host).addEventListener('click', startSave); drawFilters(); };
+    const ok = () => {
+      const name = inp.value.trim();
+      if (!name) { inp.focus(); return; }
+      const v = { id: `c${Date.now().toString(36)}`, name, view: viewId, filters: Object.fromEntries(FILTER_KEYS.filter((k) => filters[k]).map((k) => [k, filters[k]])), sort: [sortKey, sortDir] };
+      saved = [...saved, v]; storeSaved(saved); activeCustom = v.id;
+      restore(); draw();
+      toast(`Saved the view “${name}”. It is kept in this browser.`);
+    };
+    $('#pl-save-ok', host).addEventListener('click', ok);
+    $('#pl-save-cancel', host).addEventListener('click', restore);
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ok(); } if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); restore(); } });
+  }
+  $('#pl-save-btn', host).addEventListener('click', startSave);
 
   draw();
 
