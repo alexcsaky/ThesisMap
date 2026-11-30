@@ -320,7 +320,7 @@ async function openCompare(ids) {
     <tbody>
       <tr class="pl-cmp-sec"><th colspan="${cols.length + 1}">${icon('shieldCheck')}Quality gate</th></tr>
       ${row('Verdict', cols.map(verdict))}
-      ${checkIds.map((id) => row(esc(checkLabel(id)), cols.map((x) => { const c = x.gate.checks.find((y) => y.id === id); if (!c) return '—'; const exc = id === 'track' && exception(x); return `<span class="pl-cmp-chk ${exc ? 'unknown' : c.result === 'n/a' ? 'na' : c.result}" title="${esc(c.reason)}">${icon(checkIc(c.result))}${esc(exc ? 'by exception' : c.result === 'n/a' ? 'not applicable' : c.result)}</span>${multiLabel(id) ? `<div class="pl-sub">${esc(c.label)}</div>` : ''}`; }))).join('')}
+      ${checkIds.map((id) => row(esc(checkLabel(id)), cols.map((x) => { const c = x.gate.checks.find((y) => y.id === id); if (!c) return '—'; const exc = id === 'track' && exception(x); return `<span class="pl-cmp-chk ${exc ? 'unknown' : c.result === 'n/a' ? 'na' : c.result}" title="${esc(c.reason)}">${icon(checkIc(c.result))}${esc(exc ? 'by exception' : c.result === 'n/a' ? 'not applicable' : c.result)}</span>${multiLabel(id) ? `<div class="pl-sub">${esc(c.label)}</div>` : ''}${id === 'track' && !exc && c.result === 'pass' && verifiedN(x) === 0 ? '<div class="pl-sub">no verified record</div>' : ''}`; }))).join('')}
       <tr class="pl-cmp-sec"><th colspan="${cols.length + 1}">${icon('target')}Fit to your threat models</th></tr>
       ${row('Fit', cols.map((x) => fitMeter(x.fit.score)))}
       ${row('Addresses', cols.map((x) => { const p = fitBest(x.fit); return p ? `${esc(p.step_label)}<div class="pl-sub">${esc(p.template_name)} · ${esc(p.intervention_name)}</div>` : '—'; }))}
