@@ -33,10 +33,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Polish pass on A and C1 (30 Nov, daytime). The four overnight previews (thesismap-a, -b, -c1, -c2)
-          # stay deployed as they were at 07:11 PST and are not redeployed by this job any more.
           - { branch: claude/polish-a-console, variant: a-polish }
           - { branch: claude/polish-c1-atlas, variant: c1-polish }
+          - { branch: claude/overnight-a-console, variant: a }
+          - { branch: claude/overnight-b-committee, variant: b }
+          - { branch: claude/overnight-c1-atlas, variant: c1 }
+          - { branch: claude/overnight-c2-brief, variant: c2 }
     env:
       MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
       MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
@@ -51,6 +53,12 @@ jobs:
           cp _coord/deploy/modal_app.py deploy/modal_app.py
           rm -rf _coord
           echo "${{ matrix.variant }}" > deploy/variant.txt
+          # Hosted files have a modification time of zero, and the opportunities cache in src/server.js starts at
+          # mtime 0, so it never loads the file and /api/status fails. Patch it at deploy time until every branch
+          # carries the fix itself (a branch that already has it is left alone).
+          sed -i 's/let oppCache = { mtime: 0, data: null };/let oppCache = { mtime: -1, data: null };/' src/server.js
+          grep -n "let oppCache" src/server.js
+          if grep -q "let oppCache = { mtime: 0, data: null }" src/server.js; then echo "cache fix not applied"; exit 1; fi
           git log -1 --format='Deploying %h %s'
       - uses: actions/setup-python@v5
         with:
