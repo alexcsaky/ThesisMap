@@ -49,7 +49,7 @@ export async function renderBrief(main, id) {
           <p class="kicker">Contents</p>
           <ol class="rail-toc">${SECTIONS.map(([sid, t], i) => `<li><a href="#${sid}" data-sec="${sid}"><span class="n">${sid === 'appendix' ? 'A' : i + 1}</span>${esc(t)}</a></li>`).join('')}</ol>
           <div class="rail-decisions" id="rail-decisions"></div>
-          <div class="rail-actions"><button type="button" class="btn small" id="btn-print"><span aria-hidden="true">⎙</span> Save as PDF</button></div>
+          <div class="rail-actions"><button type="button" class="btn small" id="btn-print"><span aria-hidden="true">⎙</span> Save as PDF</button><p class="print-tip">In the print dialog choose “Save as PDF” and turn off “Headers and footers”: the brief has its own.</p></div>
         </div>
       </nav>
       <article class="doc" id="doc">

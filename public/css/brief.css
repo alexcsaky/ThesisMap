@@ -511,3 +511,4 @@ a.inline-url { font-family: var(--sans); font-style: normal; font-size: .85em; }
 .tp-find { font-size: var(--fs-m); margin: 1.4rem 0 0; max-width: 46rem; line-height: 1.5; }
 .tp-find .label { margin-right: .5rem; color: var(--accent); }
 .bar-total { font-size: var(--fs-s); color: var(--ink-2); border-top: 1px solid var(--ink); padding-top: .5rem; margin: .7rem 0 0; }
+.print-tip { font-family: var(--sans); font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.45; margin: .5rem 0 0; }
