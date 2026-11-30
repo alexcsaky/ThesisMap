@@ -87,7 +87,7 @@ export function optionHtml(state, x) {
     ${routeLine(state, x)}
     <p class="what"><span class="badge claimed">claimed by applicant</span> ${esc(o.what)}</p>
 
-    <section class="sec gate-sec"><h3><span class="sec-n">1</span> Quality gate <span class="gate-chip lg ${g.passed ? 'pass' : 'fail'}">${g.passed ? 'Passed' : 'Failed'}</span></h3>
+    <section class="sec gate-sec"><h3><span class="sec-n">1</span> Quality gate <span class="gate-chip lg ${g.passed ? 'pass' : 'fail'}">${g.passed ? 'Passed' : 'Failed'}</span>${g.passed && gateBasis(x) ? `<span class="gate-basis">${gateBasis(x).includes('waived') ? 'one check waived' : 'on tool research'}</span>` : ''}</h3>
       <p class="sec-note">A gate, not a weight: a team that cannot use the money well is not fundable, however good the idea.</p>
       <ul class="checks">${g.checks.map((c) => {
         // The engine passes the track-record check for small first asks with no verified record. Say so: it is waived, not verified.

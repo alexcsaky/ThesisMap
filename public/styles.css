@@ -99,6 +99,7 @@ button { cursor: pointer; }
 .gate-chip.fail { color: var(--fail); background: var(--fail-bg); }
 .gate-chip.fail::before { content: '✕'; }
 .gate-chip.lg { font-size: 12px; padding: 1px 10px; margin-left: 6px; }
+.gate-basis { font: 600 11.5px var(--sans); color: var(--unknown); margin-left: 4px; }
 .banner { border-radius: var(--r); padding: 10px 12px; margin: 10px 0; font-size: 13.5px; }
 .banner.warn { background: var(--fail-bg); color: var(--ink); border: 1px solid color-mix(in srgb, var(--fail) 45%, transparent); border-left: 4px solid var(--fail); }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); flex: none; }
