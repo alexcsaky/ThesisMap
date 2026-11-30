@@ -12,7 +12,7 @@ npm install
 npm start            # http://localhost:3000 (no key needed)
 ```
 
-Click **Demo persona** in the masthead. A fictional funder answers the interview through the real API (about 70 seconds), and the brief opens when the note is sealed. To check everything at once: `node scripts/ui-check.js` (about 95 seconds; screenshots in `docs/overnight/shots/`, a PDF in `docs/overnight/brief.pdf`).
+Click **Demo persona** in the masthead. A fictional funder answers the interview through the real API (about 75 seconds), and the brief opens when the note is sealed. To check everything at once: `node scripts/ui-check.js` (about 95 seconds; screenshots in `docs/overnight/shots/`, a PDF in `docs/overnight/brief.pdf`).
 
 Before the demo, consider clearing earlier runs from the shelf: they live in `data/local/sessions/` (git-ignored). The shelf already folds earlier demo-persona runs away under the latest one.
 
@@ -38,7 +38,7 @@ Timings were checked by a rehearsal at 1440×900 with no Claude key. The persona
 
 ## Front end
 
-No build step and no framework. ES modules in `public/js/`: `app` (router), `state`, `util`, `interview`, `brief`, `profile`, `map`, `allocation`, `gaps`, `shelf`, `data`, `evaluation`. Stylesheets in `public/css/` (base, interview, brief, companion, print, fonts). Fonts are vendored in `public/vendor/` (Source Serif 4, IBM Plex Sans, IBM Plex Mono; all OFL). Every interpolation of applicant or funder text goes through `esc()`, and every link through `safeUrl()`.
+No build step and no framework. ES modules in `public/js/`: `app` (router), `state`, `util`, `interview`, `brief`, `profile`, `map`, `allocation`, `gaps`, `shelf`, `data`, `evaluation`. Stylesheets in `public/css/` (base, interview, brief, companion, print, fonts). Fonts are vendored in `public/vendor/` (Source Serif 4, IBM Plex Sans, IBM Plex Mono; all OFL). Every interpolation into HTML, numbers included, goes through `esc()`, and every link through `safeUrl()`.
 
 ## How it was checked
 
@@ -50,11 +50,11 @@ No build step and no framework. ES modules in `public/js/`: `app` (router), `sta
 - the demo persona posting into the reader's own interview after Back; a quick-answer click dropping text in the box; a skip shown as a quotation; a finished interview not saying so; an unreadable amount being recorded; an unknown path not saying so;
 - a contents link or Back rebuilding the brief;
 - an axe-core accessibility violation (WCAG 2.1 A and AA) on the interview, threat-model step, brief, shelf, Data or Evaluation, in every size and theme;
-- **hostile data**: every untrusted string in the results, session and persona replaced by an injection payload and every URL by `javascript:`; in the status, the shelf list and the evaluation data, numbers too. The brief, shelf, Data and Evaluation are opened, and the check fails if anything is rendered as markup.
+- **hostile data**: every untrusted string in the results, session and persona replaced by an injection payload and every URL by `javascript:`; numbers too (in the results, status, config, library, shelf list and evaluation data). The brief, shelf, Data and Evaluation are opened, and the check fails if anything is rendered as markup.
 
 It plays the persona from the first question to the exported decision log; covers every interview stage, the brief, the shelf, the Data page (including a live call to `POST /api/v1/match`) and Evaluation; and takes screenshots at 1440×900 and 390×844 in light and dark. It also saves a PDF of the brief and renders every page to an image.
 
-Independent subagents reviewed the screenshots four times, ran an accessibility audit (axe-core with no violations on any view, keyboard and focus), audited the code for injection, and did two rounds of exploratory testing (the second found a request that crashed the server, now fixed). Their findings are acted on in `docs/overnight/LOG.md`.
+Independent subagents reviewed the screenshots four times, ran an accessibility audit (axe-core with no violations on any view, keyboard and focus), audited the code for injection, did two rounds of exploratory testing (the second found a request that crashed the server, now fixed), and rehearsed the demo script against the screen (its timings and corrections are in the script above). Their findings are acted on in `docs/overnight/LOG.md`.
 
 ## Known issues
 
