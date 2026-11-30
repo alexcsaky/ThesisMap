@@ -1,7 +1,7 @@
 // Portfolio: a starting point for spreading the budget over gate-passing options. Not a recommendation to fund.
 import { $, $$, esc, money, moneyFull, pct, plural, emptyState, fitMeter, gateBadge, srcLink, fit100 } from '../util.js';
 import { icon } from '../icons.js';
-import { getResults, templateName } from '../api.js';
+import { getResults, templateName, state } from '../api.js';
 import { href } from '../shell.js';
 
 const LEVELS = ['low', 'medium', 'high'];
@@ -51,12 +51,17 @@ export async function render(host) {
   groups.forEach((g) => g.rows.sort((a, b) => b.amount - a.amount));
   const maxSpread = Math.max(1, ...spread.map((s) => s.amount));
 
-  host.innerHTML = `${head}
+  // The starting point is computed from the ranking, before your decisions; say how they relate.
+  const latest = new Map((state.session?.decisions || []).map((d) => [d.opportunity_id, d]));
+  const decidedHere = items.filter((it) => latest.has(it.id));
+  const committed = [...latest.values()].filter((d) => d.decision === 'fund').reduce((a, d) => a + (d.amount || 0), 0);
+  const decNote = latest.size ? `<div class="callout info pf-decnote">${icon('decisions')}<div><b>Your decisions are not subtracted here.</b> This starting point is computed from the ranking alone. You have committed ${esc(moneyFull(committed))} so far${decidedHere.length ? `, and ${esc(plural(decidedHere.length, 'grant'))} below already ${decidedHere.length === 1 ? 'has' : 'have'} a decision (marked)` : ''}. <a href="#/decisions">See your decisions</a></div></div>` : '';
+  host.innerHTML = `${head}${decNote}
     <div class="pf-kpis">
       <div class="kpi"><div class="label">${icon('scale')}Budget</div><div class="figure">${esc(moneyFull(B))}</div><div class="foot">From ${esc(pf.budget_source)}</div></div>
       <div class="kpi"><div class="label"><i class="pf-sw"></i>Allocated</div><div class="figure">${esc(moneyFull(pf.allocated))}</div><div class="foot">${esc(plural(items.length, 'grant'))} · ${esc(pct(share(pf.allocated)))} of the budget</div></div>
       <div class="kpi"><div class="label"><i class="pf-sw rest"></i>Remaining</div><div class="figure">${esc(moneyFull(pf.remaining))}</div><div class="foot">${esc(pct(share(pf.remaining)))} left for your own picks</div></div>
-      ${weakest ? `<a class="kpi" href="#pf-stress" data-jump="pf-stress"><div class="label">${icon('shield')}Weakest crux flip</div><div class="figure">${weakest.holds}<small>of ${weakest.of} hold</small></div><div class="foot">${esc(scenarioShort(weakest.label))}</div>${icon('arrowRight', 'go')}</a>` : ''}
+      ${weakest ? `<a class="kpi" href="#pf-stress" data-jump="pf-stress"><div class="label">${icon('shield')}If you are wrong</div><div class="figure">${weakest.holds}<small>of ${weakest.of} still hold</small></div><div class="foot">The worst case: ${esc(scenarioShort(weakest.label).replace(/^./, (c) => c.toLowerCase()))}</div>${icon('arrowRight', 'go')}</a>` : ''}
     </div>
 
     <section class="card pf-alloc" aria-labelledby="pf-alloc-h">
@@ -77,9 +82,9 @@ export async function render(host) {
           <thead><tr><th class="num" scope="col" title="Rank on your shortlist. Gaps mean a shortlisted option was left out: another grant already covers its step, or the budget ran out.">Rank</th><th scope="col">Option</th><th scope="col">Gate</th><th scope="col">Fit</th><th scope="col">Others likely to fund</th><th class="num" scope="col">Amount</th></tr></thead>
           <tbody>${items.length ? items.map((it) => `<tr data-id="${esc(it.id)}">
             <td class="num pf-rank">${it.rank ?? '—'}</td>
-            <td class="pf-opt"><a class="title-cell" href="${href('pipeline', it.id)}">${esc(it.title)}</a>
+            <td class="pf-opt"><a class="title-cell" href="${href('pipeline', it.id)}">${esc(it.title)}</a>${latest.has(it.id) ? ` <span class="badge accent sm" title="You have recorded a decision on this option">You: ${esc({ fund: 'Fund', maybe: 'Maybe', pass: 'Pass' }[latest.get(it.id).decision] || latest.get(it.id).decision)}${latest.get(it.id).amount ? ` ${esc(money(latest.get(it.id).amount))}` : ''}</span>` : ''}
               <div class="sub-cell pf-opt-sub"><span class="truncate" title="${esc(`${it.where.template}: ${it.where.step}`)}">${esc(it.where.step)}</span>${srcLink(it.source_url, it.sourceLabel)}</div></td>
-            <td class="pf-gate">${it.gate ? gateBadge(it.gate.passed) : '<span class="badge neutral">Not in this ranking</span>'}</td>
+            <td class="pf-gate">${it.gate ? (it.gate.passed ? '<span class="faint" title="Passes the quality gate">Passes</span>' : gateBadge(false)) : '<span class="badge neutral">Not in this ranking</span>'}</td>
             <td class="pf-fit">${fitMeter(it.fit)}</td>
             <td class="pf-others">${othersHtml(it.others_likely)}</td>
             <td class="num pf-amt"><span class="pf-amt-v">${esc(moneyFull(it.amount))}</span>${it.co_funding_needed ? '<span class="badge outline pf-co" title="The minimum ask is above twice your typical grant, so this amount needs other funders alongside you">Co-funding needed</span>' : ''}<span class="pf-amt-s">${esc(pct(share(it.amount)))} of budget</span></td>

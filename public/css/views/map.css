@@ -51,7 +51,7 @@
 .map-node .mn-k { display: flex; align-items: center; gap: 4px; font-size: 10.5px; line-height: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
 .map-node.k-template .mn-k { letter-spacing: .01em; text-transform: none; font-size: 11px; font-weight: 550; }
 .map-node .mn-k svg { width: 11px; height: 11px; }
-.map-node .mn-t { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-weight: 550; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+.map-node .mn-t { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-weight: 550; overflow-wrap: break-word; }
 .map-node .mn-m { display: block; font-size: 11.5px; line-height: 15px; color: var(--muted); margin-top: 2px; }
 .map-node .mn-b { min-width: 0; flex: 1; display: block; }
 

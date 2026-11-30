@@ -89,7 +89,7 @@ function headerHtml(x, nav, row) {
       ${o.what ? `<div class="op-what">${claimedBadge()}<p>${esc(o.what)}</p></div>` : ''}
     </div>
     <dl class="op-facts">
-      <div class="f-gate"><dt>Quality gate</dt><dd>${gateBadge(x.gate.passed)}<span class="op-fsub">${num(passedN)} passed${failedN ? ` · ${num(failedN)} failed` : ''} of ${num(x.gate.checks.length)} checks</span></dd></div>
+      <div class="f-gate"><dt>Quality gate</dt><dd>${isException(x) ? `<span class="badge warn">${icon('check')}Passes by exception</span>` : gateBadge(x.gate.passed)}<span class="op-fsub">${gateSummary(x)}</span></dd></div>
       <div class="f-fit"><dt>Fit</dt><dd><span class="op-big">${fit100(x.fit.score)}</span><span class="op-of">/100</span>${meter(x.fit.score, 'Fit')}</dd></div>
       <div><dt>Ask</dt><dd><span class="op-big sm">${askText(o.amount)}</span><span class="op-fsub">${o.amount?.ideal && o.amount.ideal !== o.amount.min ? 'minimum to ideal' : 'minimum'}</span></dd></div>
       <div><dt>Closes</dt><dd><span class="op-big sm">${c ? esc(fmtDate(c)) : 'No deadline'}</span>${c ? `<span class="op-fsub">${esc(c < Date.now() ? 'closed' : relTime(c))}</span>` : '<span class="op-fsub">open listing</span>'}</dd></div>
@@ -101,6 +101,18 @@ function headerHtml(x, nav, row) {
 function decisionFact(d) {
   if (!d) return '<span class="op-big sm muted">Undecided</span><span class="op-fsub">Fund, Maybe or Pass</span>';
   return `<span class="op-dec ${esc(d.decision)}">${esc(DEC_LABEL[d.decision] || d.decision)}${d.amount ? ` <span class="amt">${money(d.amount)}</span>` : ''}</span><span class="op-fsub">${esc(relTime(d.at))}</span>`;
+}
+
+// The small-ask rule: a track-record pass with no record behind it.
+function isException(x) { return x.gate.passed && x.gate.checks.some((c) => c.id === 'track' && c.result === 'pass' && !(c.evidence || []).length && /little public record/i.test(c.reason || '')); }
+function gateSummary(x) {
+  const ch = x.gate.checks;
+  const exc = ch.filter((c) => c.id === 'track' && isException(x)).length;
+  const pass = ch.filter((c) => c.result === 'pass').length - exc;
+  const fail = ch.filter((c) => c.result === 'fail').length;
+  const unk = ch.filter((c) => c.result === 'unknown').length;
+  const na = ch.filter((c) => c.result === 'n/a').length;
+  return [pass && `${num(pass)} passed`, exc && `${num(exc)} by exception`, fail && `${num(fail)} failed`, unk && `${num(unk)} unknown`, na && `${num(na)} not applicable`].filter(Boolean).join(' · ');
 }
 
 function gateHtml(x) {
@@ -123,13 +135,25 @@ function gateHtml(x) {
     </div></li>`;
   }).join('');
   return `<section class="card op-sec op-gate ${g.passed ? 'is-pass' : 'is-fail'}" aria-labelledby="op-gate-h">
-    <div class="card-head"><span class="op-secic">${icon(g.passed ? 'shieldCheck' : 'shield')}</span><div class="op-sechead"><h2 id="op-gate-h">Quality gate</h2><span class="sub">Checked before fit. A good idea from a team that cannot use the money well is not fundable.</span></div><span class="op-right">${gateBadge(g.passed)}</span></div>
+    <div class="card-head"><span class="op-secic">${icon(g.passed ? 'shieldCheck' : 'shield')}</span><div class="op-sechead"><h2 id="op-gate-h">Quality gate</h2><span class="sub">Checked before fit. A good idea from a team that cannot use the money well is not fundable.</span></div><span class="op-right">${isException(x) ? `<span class="badge warn">${icon('check')}Passes by exception</span>` : gateBadge(g.passed)}</span></div>
     <div class="card-body">
       ${x.fallback ? `<div class="callout warn op-callout">${icon('warn')}<div><b>Possibly low quality, but the only close match:</b> this option failed the quality gate. It is shown because nothing that fits passed.</div></div>` : ''}
       ${g.little_public_record ? `<div class="callout warn op-callout">${icon('warn')}<div><b>Little public record.</b> No verified prior grants, platform funding or endorsements were found, so everything below is the applicant’s own account. Read the claims and their sources yourself.</div></div>` : ''}
       <ul class="gate-list op-gatelist">${checks}</ul>
     </div>
   </section>`;
+}
+
+// Ties the option to the funder's locked first read: the kinds of work they named before seeing anything.
+function firstReadLink(x) {
+  const fr = state.session?.first_read;
+  if (!fr?.interventions) return '';
+  const named = Object.keys(fr.interventions);
+  const here = Object.entries(x.interventions || {}).filter(([, v]) => (v?.score ?? 0) >= 0.5).map(([k]) => k);
+  const both = here.filter((k) => named.includes(k));
+  const name = (k) => state.library?.interventionById?.[k]?.name || k;
+  if (!both.length) return `<div class="op-fr">${icon('lock')}<span>Not a kind of work your first read named. <span class="muted">You named ${esc(named.map(name).join(', ').toLowerCase() || 'no specific kind of work')}.</span></span></div>`;
+  return `<div class="op-fr is-match">${icon('lock')}<span>Matches your first read: <b>${esc(both.map(name).join(', '))}</b>. <span class="muted">Named before you saw any recommendation.</span></span></div>`;
 }
 
 function fitHtml(x) {
@@ -158,6 +182,7 @@ function fitHtml(x) {
         ${per ? `<div class="op-part"><div class="k">By threat model</div><ul class="op-per">${per}</ul></div>` : ''}
       </div>
       <p class="op-note">Fit is the threat fit, scaled down when the ask does not suit your grant size.</p>
+      ${firstReadLink(x)}
       ${paths.length ? `<h3 class="op-h3">How it connects <span class="pill-count">${num(paths.length)}</span></h3><ol class="op-paths">${first}</ol>${rest ? `<details class="disclose op-morepaths"><summary>${plural(paths.length - 3, 'more path')}</summary><ol class="op-paths">${rest}</ol></details>` : ''}` : '<p class="muted op-none">No step in your threat models matched this listing.</p>'}
     </div>
   </section>`;
@@ -188,7 +213,7 @@ function claimsHtml(x) {
     </tr>` : '';
   const verifiedN = records.filter((v) => v.status === 'verified').length;
   return `<section class="card op-sec op-claims" aria-labelledby="op-claims-h">
-    <div class="card-head"><span class="op-secic">${icon('file')}</span><div class="op-sechead"><h2 id="op-claims-h">Claims and records</h2><span class="sub">Listings are self-reported. Only platform records are verified; everything the applicant wrote stays “claimed by applicant”.</span></div><span class="op-right op-counts"><span>${num(claims.length)} claimed</span><span class="sep"></span><span>${num(verifiedN)} verified</span></span></div>
+    <div class="card-head"><span class="op-secic">${icon('file')}</span><div class="op-sechead"><h2 id="op-claims-h">Claims and records</h2><span class="sub">Listings are self-reported. Only platform records are verified; everything the applicant wrote stays “claimed by applicant”.</span></div><span class="op-right op-counts"><span>${num(claims.length)} claimed by applicant</span><span class="sep"></span><span>${num(verifiedN + (askVerified ? 1 : 0))} verified record${verifiedN + (askVerified ? 1 : 0) === 1 ? '' : 's'}</span></span></div>
     <div class="op-tablewrap"><table class="table op-ctable">
       <thead><tr><th scope="col" class="op-c-status">Status</th><th scope="col">What it says</th><th scope="col" class="op-c-src">Source</th></tr></thead>
       <tbody>

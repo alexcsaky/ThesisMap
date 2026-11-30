@@ -183,7 +183,7 @@ function rowHtml(r, view, from, now, sel = null) {
     </td>
     <td class="c-gate" data-label="Quality gate">
       <div class="pl-gate" title="${esc(gateTitle)}">
-        <span class="pl-verdict ${g.passed ? 'pass' : 'fail'}">${icon(g.passed ? 'check' : 'x')}${g.passed ? 'Pass' : 'Fail'}</span>
+        ${(() => { const exc = g.passed && g.little_public_record && g.checks.some((c) => c.id === 'track' && c.result === 'pass'); return `<span class="pl-verdict ${exc ? 'exc' : g.passed ? 'pass' : 'fail'}" title="${exc ? 'Passes by exception: a small first ask with no verified record' : ''}">${icon(g.passed ? 'check' : 'x')}${exc ? 'Exception' : g.passed ? 'Pass' : 'Fail'}</span>`; })()}
         ${gateDots(g.checks.map((c) => (c.id === 'track' && c.result === 'pass' && g.little_public_record ? { ...c, result: 'unknown' } : c)))}
       </div>
       ${r.fallback ? '<span class="badge warn sm pl-fb" title="Possibly low quality, but the only close match">Fallback</span>' : g.little_public_record ? '<span class="pl-sub pl-lpr" title="No verified prior grants, platform funding or endorsements found">Little public record</span>' : ''}
@@ -192,7 +192,7 @@ function rowHtml(r, view, from, now, sel = null) {
     <td class="c-addr" data-label="Addresses">${r.best ? `<div class="pl-step clamp-2${r.best.template === 'own-chain' ? ' words' : ''}"${r.best.template === 'own-chain' ? ` title="${esc(r.best.step_label)}"` : ''}>${esc(r.best.step_label)}</div><div class="pl-sub truncate">${esc(r.best.template_name)}</div>` : '<span class="faint">No step matched</span>'}</td>
     <td class="c-ask num" data-label="Ask"><span class="pl-ask" title="${esc(r.ask_ideal && r.ask_ideal !== r.ask_min ? `Minimum ${money(r.ask_min)}, ideal ${money(r.ask_ideal)}` : 'Ask')}">${askText(r)}</span><span class="pl-ask-close pl-sub">${r.closes_at ? `closes ${esc(fmtShortDate(r.closes_at))}` : 'no deadline'}</span></td>
     <td class="c-claims" data-label="Claims and research">
-      <div class="pl-claims"><span title="Claims the applicant makes">${num(r.claims)} claimed</span>${r.verified_signals ? `<span class="pl-ver" title="Verified platform records">${icon('check')}${num(r.verified_signals)} verified</span>` : ''}</div>
+      <div class="pl-claims">${r.verified_signals ? `<span class="pl-ver" title="Verified platform records: prior grants, money moved, endorsements">${icon('check')}${num(r.verified_signals)} verified</span>` : '<span class="pl-sub" title="No verified prior grants, platform funding or endorsements">0 verified</span>'}${research?.tally ? `<span class="pl-sub" title="Claims the research agents found in the full application">· ${num(Object.values(research.tally).reduce((a, b) => a + (b || 0), 0))} researched</span>` : ''}</div>
       <div class="pl-tally">${research ? tallyPills(research.tally) || '<span class="pl-sub">No checkable claims</span>' : '<span class="pl-sub">Not researched</span>'}</div>
     </td>
     <td class="c-closes" data-label="Closes">${closesCell(r, now)}</td>

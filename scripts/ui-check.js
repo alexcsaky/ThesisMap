@@ -121,6 +121,7 @@ async function demoRun(browser, base) {
   // Demo hands over to the Overview by itself.
   await page.waitForURL(/#\/overview/, { timeout: 30000 });
   await settle(page, 700);
+  await page.waitForTimeout(1600); // the arrival count-up after the lock
   if (await page.locator('.ov-funnel').count()) ok('overview shows the pipeline funnel'); else fail('overview funnel missing after first read');
   const sid = await page.evaluate(() => localStorage.getItem('thesismap.session'));
   const locked = await page.evaluate(async (id) => (await (await fetch(`/api/sessions/${id}`)).json()).first_read?.locked, sid);
@@ -128,7 +129,9 @@ async function demoRun(browser, base) {
 
   for (const [name, hash] of SCREENS) {
     if (name === 'opportunity') {
-      const first = page.locator('#view a[href^="#/pipeline/"]').first();
+      // The third shortlisted option has a verified record and tool research: a fuller detail page than #1.
+      const links = page.locator('#view a[href^="#/pipeline/"]');
+      const first = (await links.count()) >= 3 ? links.nth(2) : links.first();
       if (!(await first.count())) { fail('no opportunity link on the pipeline'); continue; }
       await first.click();
       await settle(page, 700);
@@ -212,7 +215,7 @@ async function sweep(browser, base, sid, device, theme) {
     let hash = hash0;
     if (name === 'opportunity') { hash = oppHash; if (!hash) continue; }
     await go(page, hash);
-    if (name === 'pipeline') oppHash = await page.evaluate(() => document.querySelector('#view a[href^="#/pipeline/"]')?.getAttribute('href'));
+    if (name === 'pipeline') oppHash = await page.evaluate(() => { const a = document.querySelectorAll('#view a[href^="#/pipeline/"]'); return (a[2] || a[0])?.getAttribute('href'); });
     if (name === 'thesis') await page.waitForTimeout(300);
     await noHorizontalScroll(page, `${label} ${name}`);
     if (device === 'desktop') await axeCheck(page, `${label} ${name}`);

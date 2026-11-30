@@ -61,7 +61,7 @@ async function glideTo(page, sel, offset = 80, ms = 1400) {
     // Pipeline and moment two.
     await page.click('.ov-step.is-hero');
     await wait(page, 2500);
-    await page.locator('#view a[href^="#/pipeline/"]').first().click();
+    await page.locator('#view a[href^="#/pipeline/"]').nth(2).click();
     await wait(page, 2500);
     await glideTo(page, '.op-gate', 90); await wait(page, 3000);
     await glideTo(page, '.op-fit', 90); await wait(page, 2500);

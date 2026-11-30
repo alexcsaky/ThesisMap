@@ -100,9 +100,9 @@ function backtestHtml(b) {
         <div class="ev-stat"><span class="k"><span class="ev-gi pass">${icon('check')}</span>Gate passes delivered</span><b>${esc(rate(pg))}</b><span class="s">${num(pg?.delivered)} of ${num(pg?.n)} grants</span></div>
         <div class="ev-stat"><span class="k"><span class="ev-gi fail">${icon('x')}</span>Gate fails delivered</span><b>${esc(rate(fg))}</b><span class="s">${num(fg?.delivered)} of ${num(fg?.n)} grants</span></div>
         <div class="ev-stat"><span class="k">Base rate</span><b>${esc(pct(base))}</b><span class="s">${num(c.delivered)} of ${num(c.delivered + c.no_report)} with a known outcome</span></div>
-        ${p != null ? `<div class="ev-stat"><span class="k">Difference</span><b>p = ${esc(pFmt(p))}</b><span class="s">Two-sided Fisher exact test</span></div>` : ''}
+        ${p != null ? `<div class="ev-stat"><span class="k">Difference</span><b>${pg?.rate != null && fg?.rate != null ? `${pg.rate >= fg.rate ? '+' : '−'}${Math.round(Math.abs(pg.rate - fg.rate) * 100)} pts` : '—'}</b><span class="s">p = ${esc(pFmt(p))}, two-sided Fisher exact test</span></div>` : ''}
       </div>
-      ${p != null ? `<div class="callout ${p < 0.05 ? 'info' : 'warn'} ev-honest">${icon(p < 0.05 ? 'info' : 'warn')}<div>${p < 0.05
+      ${p != null ? `<div class="callout info ev-honest">${icon('info')}<div>${p < 0.05
         ? `<b>The difference is significant at the 5% level</b> (p = ${esc(pFmt(p))}), on small samples.`
         : `<b>Not statistically significant.</b> Gate passes delivered a report more often than gate fails (${esc(rate(pg))} against ${esc(rate(fg))}), but with ${num(pg?.n)} and ${num(fg?.n)} grants the difference could be chance (p = ${esc(pFmt(p))}). Read it as indicative only.`}
         ${b.significance?._note ? `<span class="ev-fine">${esc(b.significance._note)}</span>` : ''}</div></div>` : ''}

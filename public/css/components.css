@@ -284,3 +284,4 @@ details.disclose[open] > summary::before { transform: rotate(45deg); }
 .help-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 13px; color: var(--ink-2); border-bottom: 1px solid var(--line); }
 .help-keys { display: inline-flex; gap: 3px; flex: none; }
 @media (max-width: 700px) { .help-body { grid-template-columns: 1fr; } }
+.callout a:not(.btn) { text-decoration: underline; text-underline-offset: 2px; }

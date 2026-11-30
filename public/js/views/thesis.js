@@ -31,7 +31,7 @@ export async function render(host) {
   <div class="th-steps"><div class="th-steplabel" id="th-steplabel" aria-hidden="true"></div><ol class="stepper th-stepper" id="th-stepper" aria-label="Progress"></ol></div>
   <div class="seg th-switch" role="tablist" aria-label="Show">
     <button type="button" role="tab" data-pane="convo" aria-pressed="true" aria-selected="true">Conversation</button>
-    <button type="button" role="tab" data-pane="panel" aria-pressed="false" aria-selected="false">Your thesis<span class="th-switch-n" id="th-switch-n"></span></button>
+    <button type="button" role="tab" data-pane="panel" aria-pressed="false" aria-selected="false">Your thesis</button>
   </div>
   <div class="th-grid" data-pane="convo">
     <section class="card th-convo" aria-label="Conversation">
@@ -117,11 +117,16 @@ function drawTurns(s) {
   let html = '';
   for (let i = rendered; i < s.turns.length; i++) html += turnHtml(s.turns[i], i, s.turns[i] === live && i === s.turns.length - 1, rendered > 0);
   if (html) box.insertAdjacentHTML('beforeend', html);
+  const first = rendered === 0;
   rendered = s.turns.length;
   wireLive(s);
-  scrollDown();
+  scrollDown(first);
 }
-function scrollDown() { const sc = $('#th-scroll'); if (sc) requestAnimationFrame(() => { sc.scrollTop = sc.scrollHeight; }); }
+function scrollDown(instant = false) {
+  const sc = $('#th-scroll');
+  if (!sc) return;
+  requestAnimationFrame(() => { if (instant) sc.style.scrollBehavior = 'auto'; sc.scrollTop = sc.scrollHeight; if (instant) requestAnimationFrame(() => { sc.style.scrollBehavior = ''; }); });
+}
 
 function turnHtml(t, i, live, animate = false) {
   const anim = animate ? ' arrive' : '';
@@ -239,8 +244,6 @@ function wordsItem(st) { return item(`st:${st.id}`, `<div class="quote words">${
 const pending = (text) => `<div class="tp-pending">${esc(text)}</div>`;
 
 function drawPanel(s) {
-  const n = $('#th-switch-n');
-  if (n) n.textContent = s.statements.length ? ` · ${s.statements.length}` : '';
   const lib = state.library;
   const goals = statementsOf(s, 'goal');
   const worries = statementsOf(s, 'worry');

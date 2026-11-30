@@ -43,7 +43,7 @@ export async function render(host, { query }) {
   const cols = COLS.map((c, i) => ({ ...c, nodes: nodes.filter((n) => n.col === i) }));
   cols[3].nodes.sort((a, b) => (a.rank || 0) - (b.rank || 0));
 
-  const counts = `${plural(cols[0].nodes.length, 'statement')} · ${plural(cols[1].nodes.length, 'threat model')} · ${plural(cols[2].nodes.length, 'step')} · ${plural(cols[3].nodes.length, 'option')}`;
+  const counts = `${plural(cols[0].nodes.length, 'statement')} · ${plural(cols[1].nodes.length, 'threat model')} · ${plural(cols[2].nodes.length, 'step')} · ${cols[3].nodes.length < (r.shortlist || []).length ? `top ${cols[3].nodes.length} of ${(r.shortlist || []).length} shortlisted options` : plural(cols[3].nodes.length, 'option')}`;
   host.innerHTML = `
     <div class="page-head">
       <div class="titles"><h1>Map</h1><p class="desc">From your own words to the open options that address them. Select any node to trace its paths; the panel beside the map shows what it connects to.</p></div>

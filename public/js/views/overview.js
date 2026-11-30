@@ -24,7 +24,7 @@ function page(ov, res, pl) {
   const f = ov.freshness;
   const pctOf = (a, b) => (b ? Math.round((100 * a) / b) : 0);
   const funnel = [
-    { label: 'Open opportunities', value: c.total, foot: `Manifund and grantmaking.ai, fetched ${relTime(ov.data_as_of)}`, to: href('pipeline', null, { view: 'all' }), ic: 'layers', note: 'considered' },
+    { label: 'Open opportunities', value: c.total, foot: `${dupNote(state.status)}; fetched ${relTime(ov.data_as_of)}`, to: href('pipeline', null, { view: 'all' }), ic: 'layers', note: 'considered' },
     { label: 'Close matches', value: c.close_matches, foot: `${pctOf(c.close_matches, c.total)}% fit your threat models${c.excluded ? ` · ${c.excluded} excluded by your constraints` : ''}`, to: href('pipeline', null, { view: 'all' }), ic: 'target' },
     { label: 'Pass the quality gate', value: c.passing_close, foot: `${pctOf(c.passing_close, c.close_matches)}% of close matches · ${c.gate_failed_close} fail`, to: href('pipeline', null, { view: 'passing' }), ic: 'shieldCheck', gate: true },
     { label: 'Shortlisted', value: c.shortlist, foot: ov.fallback_used ? 'Fallback: closest fits, flagged' : 'Highest fit among those passing', to: href('pipeline', null, { view: 'shortlist' }), ic: 'flag', hero: true },
@@ -88,10 +88,10 @@ function page(ov, res, pl) {
   <div class="ov-grid">
     ${res?.comparison ? compareHtml(res.comparison) : ''}
     <section class="card ov-top">
-      <div class="card-head"><h2>Top of the shortlist</h2><a class="btn ghost sm" style="margin-left:auto" href="#/pipeline?view=shortlist">All ${num(c.shortlist)} ${icon('arrowRight')}</a></div>
+      <div class="card-head"><h2>Top of the shortlist</h2>${ov.fallback_used ? '' : '<span class="sub">All pass the quality gate</span>'}<a class="btn ghost sm" style="margin-left:auto" href="#/pipeline?view=shortlist">All ${num(c.shortlist)} ${icon('arrowRight')}</a></div>
       <div class="table-wrap"><table class="table">
-        <thead><tr><th class="num">#</th><th>Option</th><th>Gate</th><th>Fit</th></tr></thead>
-        <tbody>${ov.top.map((t) => `<tr class="clickable" data-href="${href('pipeline', t.id)}"><td class="num muted">${t.rank}</td><td><a class="title-cell clamp-2" href="${href('pipeline', t.id)}">${esc(t.title)}</a><div class="sub-cell truncate">Min ask ${money(t.ask_min)}${t.best ? ` · ${esc(t.best.intervention_name)} · ${esc(t.best.step_label)}` : ''}</div></td><td>${gateBadge(t.gate_passed)}</td><td>${fitMeter(t.fit)}</td></tr>`).join('')}</tbody>
+        <thead><tr><th class="num">#</th><th>Option</th>${ov.fallback_used ? '<th>Gate</th>' : ''}<th>Fit</th></tr></thead>
+        <tbody>${ov.top.map((t) => `<tr class="clickable" data-href="${href('pipeline', t.id)}"><td class="num muted">${t.rank}</td><td><a class="title-cell clamp-2" href="${href('pipeline', t.id)}">${esc(t.title)}</a><div class="sub-cell truncate">Min ask ${money(t.ask_min)}${t.best ? ` · ${esc(t.best.intervention_name)} · ${esc(t.best.step_label)}` : ''}</div></td>${ov.fallback_used ? `<td>${gateBadge(t.gate_passed)}</td>` : ''}<td>${fitMeter(t.fit)}</td></tr>`).join('')}</tbody>
       </table></div>
     </section>
   </div>
@@ -186,6 +186,13 @@ function fresh(label, n, sub, ic, to = null) {
   return to ? `<a class="ov-fresh-item" href="${to}">${inner}</a>` : `<div class="ov-fresh-item">${inner}</div>`;
 }
 
+// Listings appear on both platforms; the open count has duplicates merged, so say so.
+function dupNote(st) {
+  const m = st.data.sources?.manifund?.count ?? 0, g = st.data.sources?.grantmaking_ai?.count ?? 0;
+  const dup = m + g - st.data.count;
+  return `Manifund ${num(m)} and grantmaking.ai ${num(g)}${dup > 0 ? `, ${num(dup)} listed on both counted once` : ''}`;
+}
+
 // ---------- before a first read ----------
 async function renderWelcome(host) {
   const st = state.status || (await loadStatus());
@@ -205,7 +212,7 @@ async function renderWelcome(host) {
       ${inProgress ? `<p class="xs muted" style="margin-top:10px">In progress: ${esc(STAGE_LABEL[s.stage] || s.stage)}. Pipeline, map and portfolio unlock after your first read.</p>` : '<p class="xs muted" style="margin-top:10px">About five minutes. The demo persona is a fictional funder answering through the same flow.</p>'}
     </div>
     <div class="ov-hero-figs" aria-label="What is behind the conversation">
-      <div class="ov-hf"><span class="n num">${num(st.data.count)}</span><span class="l">open funding asks</span><span class="xs muted">Manifund ${num(st.data.sources?.manifund?.count ?? 0)} · grantmaking.ai ${num(st.data.sources?.grantmaking_ai?.count ?? 0)} · fetched ${esc(relTime(st.data.generated_at))}</span></div>
+      <div class="ov-hf"><span class="n num">${num(st.data.count)}</span><span class="l">open funding asks</span><span class="xs muted">${dupNote(st)} · fetched ${esc(relTime(st.data.generated_at))}</span></div>
       <div class="ov-hf"><span class="n num">${num(st.library.templates)}</span><span class="l">threat-model templates</span><span class="xs muted">${lib ? esc(lib.templates.map((t) => t.name).join(' · ')) : ''}</span></div>
       <div class="ov-hf"><span class="n num">${num(st.library.interventions)}</span><span class="l">intervention types</span><span class="xs muted">Each step of each threat model lists the work that addresses it</span></div>
     </div>

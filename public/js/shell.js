@@ -79,7 +79,7 @@ export async function route() {
   $('#content').classList.toggle('wide', ['thesis', 'map'].includes(r.name));
   // New screen: start at the top and move focus to the content, so keyboard and screen-reader users land on it.
   const screenKey = `${r.name}/${r.id || ''}`;
-  if (screenKey !== lastScreen) { window.scrollTo(0, 0); lastScreen = screenKey; focusView = true; }
+  if (screenKey !== lastScreen) { window.scrollTo(0, 0); lastScreen = screenKey; focusView = true; document.querySelectorAll('#toasts .toast').forEach((t) => t.remove()); }
   if (meta?.locked && !hasFirstRead()) { el.innerHTML = `<div class="view">${lockedState(meta)}</div>`; wireLocked(el); return; }
   el.innerHTML = '<div class="view" aria-busy="true"><div class="skel" style="height:30px;width:260px;margin-bottom:24px"></div><div class="grid cols-4">' + '<div class="skel block"></div>'.repeat(4) + '</div><div class="skel" style="height:320px;margin-top:16px"></div></div>';
   try {
@@ -188,7 +188,7 @@ export function renderSidebar() {
     if (meta.locked && !unlocked) c.innerHTML = `<span title="Unlocks after your first read">${icon('lock', 'lock')}</span>`;
     else c.textContent = '';
   });
-  if (unlocked && state.pipeline) $('[data-count="pipeline"]').textContent = num(state.pipeline.rows.length);
+  if (unlocked && (state.pipeline || state.overview)) $('[data-count="pipeline"]').textContent = num(state.pipeline ? state.pipeline.rows.length : state.overview.counts.close_matches);
   if (s?.decisions?.length) $('[data-count="decisions"]').textContent = num(s.decisions.length);
   if (s && !unlocked) $('[data-count="thesis"]').textContent = STAGE_LABEL[s.stage] || '';
   // thesis switcher

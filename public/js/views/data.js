@@ -50,7 +50,6 @@ function connectionsHtml(st) {
   // Grouped: what the pipeline is built from now, the funder's own (private) stacks, then optional services and the next integration point.
   const group = (title, sub, list, cls = '') => `<div class="dc-group ${cls}"><div class="dc-group-h"><h3>${esc(title)}</h3><span>${esc(sub)}</span></div><div class="dc-conns-row">${list.join('')}</div></div>`;
   return group('Sources in use', 'Public listings the pipeline is built from', cards.slice(0, 2))
-    + group('Your stacks', 'Private, on this machine only', cards.slice(4, 6), 'is-private')
     + group('Services and next integrations', 'Optional layers; each step works without them', [cards[3], cards[2], cards[6]], 'is-optional');
 }
 

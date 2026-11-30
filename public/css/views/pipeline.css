@@ -96,6 +96,7 @@
 .pl-verdict svg { width: 13px; height: 13px; stroke-width: 2.4; }
 .pl-verdict.pass { color: var(--pass); }
 .pl-verdict.fail { color: var(--fail); }
+.pl-verdict.exc { color: var(--warn); }
 .pl-gate .gate-dots i { width: 7px; height: 7px; }
 .pl-fb { margin-top: 4px; }
 
