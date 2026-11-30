@@ -251,7 +251,7 @@ function scenarioLink(label) {
   const k = sc.findIndex((x) => x.label === label);
   if (k < 0) return '';
   const x = sc[k];
-  return `<div class="small no-print" style="margin-top:6px"><a href="#/allocation/s${k + 1}">What rests on this belief</a> <span class="muted">· scenario S${k + 1}: ${x.holds} of ${x.of} grants hold if it is wrong</span></div>`;
+  return `<div class="small no-print" style="margin-top:6px"><a href="#/allocation/s${k + 1}">What rests on this belief</a> <span class="muted">· scenario S${k + 1} reverses it: ${x.holds} of ${x.of} grants hold</span></div>`;
 }
 
 function templatesHtml() {
