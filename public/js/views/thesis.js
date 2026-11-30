@@ -250,10 +250,11 @@ function cruxHtml(c, t) {
 function pushbackHtml(t) {
   const d = t.departure;
   const tail = t.text.match(/(What is your reasoning|How would you frame)[^]*$/)?.[0] || 'What is your reasoning, and what would change your mind about this step?';
-  const opener = /^Noted that you reject/.test(t.text) ? t.text.replace(/\s*How would you frame[^]*$/, '') : 'That differs from the standard argument.';
+  const stance = t.ref ? state.session?.funder?.templates?.find((x) => x.id === t.ref.template)?.steps?.[t.ref.step] : null;
+  const opener = /^Noted that you reject/.test(t.text) ? t.text.replace(/\s*How would you frame[^]*$/, '') : stance === 'partly' ? 'That partly differs from the standard argument.' : 'That differs from the standard argument.';
   return `<p class="tool-text">${esc(opener)}</p>
   <div class="th-card pushback-card">
-    <div class="crux-top"><span class="pb-label">${icon('flag')}Pushback</span><span class="faint xs">A published view that departs here</span></div>
+    <div class="crux-top"><span class="pb-label">${icon('flag')}Pushback</span><span class="faint xs">${d.source ? 'A published view that departs here' : 'A view that departs here (no source in the library yet)'}</span></div>
     <blockquote class="pb-view">${esc(d.view)}</blockquote>
     ${d.implication ? `<p class="pb-impl"><span class="muted">If that is close to yours, it would mean:</span> ${esc(d.implication)}</p>` : ''}
     ${d.source ? `<div class="crux-src">${icon('book')}<span><span class="muted">Who argues this:</span> ${link(d.source, d.source_title || (() => { try { return new URL(d.source).hostname.replace(/^www\./, ''); } catch { return d.source; } })())}${d.source_author ? ` <span class="muted">· ${esc(d.source_author)}</span>` : ''}</span></div>` : ''}

@@ -133,8 +133,8 @@ function logRows(sessions) {
   const rows = [];
   for (const s of sessions) {
     const base = { session: s.id, started: s.created_at, persona: s.persona || '', templates: s.funder.templates.map((t) => `${t.id}:${t.status}`).join(' '), typical_grant: s.funder.money.typical_grant?.best || '', first_read: s.first_read?.text || '' };
-    if (!s.decisions.length) rows.push({ ...base, decision_at: '', option: '', decision: '', amount: '', note: '', tool_rank: '', gate_passed: '' });
-    for (const d of s.decisions) rows.push({ ...base, decision_at: d.at, option: d.title, decision: d.decision, amount: d.amount || '', note: d.note || '', tool_rank: d.tool_rank ?? '', gate_passed: d.gate_passed ?? '' });
+    if (!s.decisions.length) rows.push({ ...base, decision_at: '', option: '', decision: '', amount: '', note: '', tool_rank: '', gate_passed: '', gate_by_exception: '' });
+    for (const d of s.decisions) rows.push({ ...base, decision_at: d.at, option: d.title, decision: d.decision, amount: d.amount || '', note: d.note || '', tool_rank: d.tool_rank ?? '', gate_passed: d.gate_passed ?? '', gate_by_exception: d.gate_at_decision ? !!d.gate_at_decision.by_exception : '' });
   }
   return rows;
 }

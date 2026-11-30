@@ -71,7 +71,8 @@ function slotHtml({ id, title, ic, count, unit, cols, sample, note }) {
 
 // ---------- endpoints ----------
 function exampleStatements() {
-  const worries = (state.session?.statements || []).filter((x) => x.kind === 'worry').map((x) => x.text);
+  // The goal and worry statements, as the thesis matched them, so the live response agrees with the Thesis screen.
+  const worries = (state.session?.statements || []).filter((x) => x.kind === 'goal' || x.kind === 'worry').map((x) => x.text);
   return worries.length ? { from: 'thesis', list: worries } : { from: 'neutral', list: ['I worry that AI systems trained to look safe in testing will behave differently once they are deployed widely and nobody checks them.'] };
 }
 function exampleFunder() {
@@ -94,7 +95,7 @@ function endpoints() {
     { id: 'match', method: 'POST', path: '/api/v1/match', title: "Match a funder's words to threat models", ic: 'quote',
       desc: 'Send what a funder says about how AI goes wrong; get back every template with a score and the funder\'s phrases it rests on. Stateless: nothing is stored.',
       body: { statements: st.list },
-      bodyNote: st.from === 'thesis' ? `The example statements are the worry statements from your current thesis, verbatim:<span class="dc-words">${st.list.map((t) => `<span class="words quote">${esc(t)}</span>`).join('')}</span>` : 'A neutral example sentence. Start a thesis and this example uses your own worry statements, verbatim.',
+      bodyNote: st.from === 'thesis' ? `The example statements are your current thesis's goal and worry statements, verbatim (the ones the thesis was matched on):<span class="dc-words">${st.list.map((t) => `<span class="words quote">${esc(t)}</span>`).join('')}</span>` : 'A neutral example sentence. Start a thesis and this example uses your own worry statements, verbatim.',
       returns: '<code>matches[]</code>: template, name, score, evidence (statement and phrases), method' },
     { id: 'rank', method: 'POST', path: '/api/v1/rank', title: 'Rank options for a funder', ic: 'shieldCheck',
       desc: 'Send a funder (threat models, money, constraints) and, if you like, your own applications in <code>opportunities</code>; get the shortlist with gate checks first and fit reasons second, and whether the fallback was used. Your records are ranked in memory and not stored.',

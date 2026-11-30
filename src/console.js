@@ -55,7 +55,7 @@ export function pipelineRows(ranked, session, { scope = 'close' } = {}) {
       fit: { score: r.fit.score, threat_fit: r.fit.threat_fit, size_fit: r.fit.size_fit },
       best: bestPath(r),
       claims: (o.claims || []).filter((c) => c.text).length,
-      verified_signals: (sig.prior_grants || []).concat(sig.platform_funding || [], sig.endorsements || []).filter((v) => v.status === 'verified').length,
+      verified_signals: (sig.prior_grants || []).concat(sig.platform_funding || [], sig.endorsements || []).filter((v) => v.status === 'verified' && v.kind !== 'origin').length,
       research: researchTally(r),
       decision: d ? { decision: d.decision, amount: d.amount, at: d.at } : null,
       close_match: isClose(r) || shortlistRank.has(r.id),

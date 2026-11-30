@@ -10,7 +10,7 @@ An option passes only if no applicable check fails. Checks:
 |---|---|---|
 | Ask is specified | the listing has a minimum or ideal amount | `require_ask_specified` |
 | Ability to absorb the money | with verified funding history: minimum ask ≤ `max_ask_to_largest_verified_funding_ratio` × the largest verified grant or platform funding; without: minimum ask ≤ `max_ask_without_verified_record_usd` | both |
-| Verified track record | at least `min_verified_track_record_signals` verified signals | `track_record_signals.*`, `min_prior_grant_usd`, `min_platform_donations_usd` |
+| Track record | at least `min_verified_track_record_signals` verified signals | `track_record_signals.*`, `min_prior_grant_usd`, `min_platform_donations_usd` |
 | External reliability | only when a report exists: score ≥ `reliability_min_score` (0 to 100) | `reliability_min_score` |
 
 Added 29 Nov 2026 (research agents, `gate.research`):

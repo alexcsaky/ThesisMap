@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runPersona } from '../src/persona.js';
-import { rank } from '../src/ranking.js';
+import { rank, gate as gateOf } from '../src/ranking.js';
 import { classifyOpportunity } from '../src/classify.js';
 import { sessionTemplates } from '../src/elicitation.js';
 import { pipelineRows, overviewFigures } from '../src/console.js';
@@ -160,4 +160,17 @@ test('a funder can remove an inferred filter, and it is logged', async () => {
     assert.ok(logged.length && logged.every((x) => typeof x.gate_by_exception === 'boolean'));
     for (const x of logged) { const row = res.shortlist.find((y) => y.id === x.id); if (row) assert.equal(x.gate_by_exception, !!(row.gate.passed && row.gate.little_public_record)); }
   } finally { child.kill(); }
+});
+
+test('a pass by exception is marked as such in the gate record, and the check is not called verified', () => {
+  const cfg = JSON.parse(readFileSync(new URL('../config/ranking.json', import.meta.url), 'utf8'));
+  const small = cfg.gate.small_ask_without_record_usd;
+  const o = { id: 'x', title: 'A small first ask', amount: { min: small, ideal: small }, signals: {}, claims: [] };
+  const g = gateOf(o, cfg, null);
+  const track = g.checks.find((c) => c.id === 'track');
+  assert.equal(g.passed, true);
+  assert.equal(g.little_public_record, true);
+  assert.equal(track.by_exception, true);
+  assert.equal(track.label, 'Track record');
+  assert.ok(!g.checks.some((c) => /verified track record/i.test(c.label)));
 });

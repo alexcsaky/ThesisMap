@@ -286,12 +286,14 @@ async function openCompare(ids) {
   const d = document.createElement('aside'); d.className = 'drawer pl-cmp'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Compare options');
   d.innerHTML = `<div class="drawer-head"><h2>Compare ${ids.length} options</h2><span class="muted small">Gate first, then fit; never one number</span><span class="spacer"></span><button class="btn ghost sm icon" data-close aria-label="Close">${icon('x')}</button></div><div class="drawer-body">${'<div class="skel line"></div>'.repeat(8)}</div>`;
   const prev = document.activeElement;
-  const close = () => { scrim.remove(); d.remove(); document.removeEventListener('keydown', onKey, true); prev?.focus?.(); };
+  const close = (nav) => { scrim.remove(); d.remove(); document.removeEventListener('keydown', onKey, true); removeEventListener('hashchange', onNav); if (!nav) prev?.focus?.(); };
+  const onNav = () => close(true); // a link inside the drawer, or the back button, leaves the comparison
+  addEventListener('hashchange', onNav);
   const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
-  scrim.addEventListener('click', close);
+  scrim.addEventListener('click', () => close());
   document.addEventListener('keydown', onKey, true);
   document.body.append(scrim, d);
-  $('[data-close]', d).addEventListener('click', close);
+  $('[data-close]', d).addEventListener('click', () => close());
   $('[data-close]', d).focus();
   let items;
   try { items = await Promise.all(ids.map((id) => getOpportunity(id))); }
@@ -310,7 +312,7 @@ async function openCompare(ids) {
   const multiLabel = (id) => new Set(cols.flatMap((x) => x.gate.checks).filter((c) => c.id === id).map((c) => c.label)).size > 1;
   const tally = (x) => x.research?.claims?.tally || null;
   const T = [['supported', 'research', 'supported'], ['partly supported', 'partly', 'partly'], ['contradicted', 'contradicted', 'contradicted'], ['not found', 'notfound', 'not found'], ['could not check', 'unchecked', 'could not check']];
-  const verifiedN = (x) => { const s = x.opportunity.signals || {}; return [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].filter((v) => v.status === 'verified').length; };
+  const verifiedN = (x) => { const s = x.opportunity.signals || {}; return [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].filter((v) => v.status === 'verified' && v.kind !== 'origin').length; };
   const row = (label, cells, cls = '') => `<tr class="${cls}"><th scope="row">${label}</th>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`;
   const ask = (x) => { const a = x.opportunity.amount || {}; return a.min == null ? '—' : a.ideal && a.ideal !== a.min ? `${money(a.min)}–${money(a.ideal)}` : money(a.min); };
   $('.drawer-body', d).innerHTML = `<div class="table-wrap"><table class="table pl-cmp-table">

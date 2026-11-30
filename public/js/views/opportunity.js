@@ -117,7 +117,7 @@ function stickyHtml(x) {
 function claimsFact(x) {
   const o = x.opportunity;
   const sg = o.signals || {};
-  const verified = [...(sg.prior_grants || []), ...(sg.platform_funding || []), ...(sg.endorsements || [])].filter((v) => v.status === 'verified').length;
+  const verified = [...(sg.prior_grants || []), ...(sg.platform_funding || []), ...(sg.endorsements || [])].filter((v) => v.status === 'verified' && v.kind !== 'origin').length;
   const claimed = (o.claims || []).filter((c) => c.text).length;
   const t = x.research?.claims?.tally || {};
   const sup = t.supported || 0, part = t['partly supported'] || 0, contra = t.contradicted || 0;
@@ -147,7 +147,7 @@ function memoMarkdown(x) {
   L.push(`Decision memo from ThesisMap, ${fmtDateTime(new Date())}. Listing: ${o.source_url || o.source_label} (fetched ${fmtDate(o.fetched_at)}).`, '');
   L.push(`- Applicant: ${o.who?.org?.name || o.who?.name || 'not named'}`, `- Ask: ${askLine}`, `- Closes: ${o.closes_at ? fmtDate(o.closes_at) : 'no deadline'}`, `- Shortlist rank: ${x.shortlist_rank ? `#${x.shortlist_rank}` : 'not shortlisted'}`, '');
   L.push('## Quality gate (checked first)', '', `Verdict: **${isException(x) ? 'passes by exception' : g.passed ? 'passes' : 'fails'}**${x.fallback ? ' (shown only as the closest fit: possibly low quality, but the only close match)' : ''}${isException(x) ? '. The exception lets a small first ask through without a verified record; in the back-test such grants delivered at about the base rate, so read it as a chance, not a track record.' : ''}`, '');
-  for (const c of g.checks) L.push(`- ${checkName(c)}: **${c.result === 'n/a' ? 'not applicable' : c.result}**. ${c.reason}${/[.!?)]$/.test(String(c.reason || '').trim()) ? '' : '.'}`);
+  for (const c of g.checks) L.push(`- ${checkName(c)}: **${c.result === 'n/a' ? 'not applicable' : c.id === 'track' && isException(x) && c.result === 'pass' ? 'passed by exception' : c.result}**. ${c.reason}${/[.!?)]$/.test(String(c.reason || '').trim()) ? '' : '.'}`);
   L.push('', '## Fit to the thesis (scored separately)', '', `Fit ${fit100(f.score)} of 100 (threat fit ${fit100(f.threat_fit)}, size fit ${fit100(f.size_fit)}). ${f.size_reason}`, '');
   for (const p of (f.paths || []).slice(0, 4)) L.push(`- Addresses "${p.step_label}" in ${p.template_name} via ${String(p.intervention_name || '').toLowerCase()}; the funder's stance on this step: ${stanceLabel(p.step_state)}.`);
   L.push('', '## Claims and records', '', 'Listings are self-reported. Only platform records are verified; tool research is never called verified.', '');
@@ -161,7 +161,7 @@ function memoMarkdown(x) {
   if (words('goal')) L.push('What they want to change:', '', words('goal'), '');
   if (words('worry')) L.push('How it goes wrong:', '', words('worry'), '');
   if (s.first_read) L.push(`First read, recorded and locked ${fmtDateTime(s.first_read.at)} before any recommendation:`, '', `> ${s.first_read.text}`, '');
-  L.push('## Decision', '', d ? `**${d.decision}**${d.amount ? ` ${money(d.amount)}` : ''}, recorded ${fmtDateTime(d.at)}, tool rank ${d.tool_rank ?? 'n/a'}, gate ${d.gate_passed == null ? 'n/a' : d.gate_passed ? 'passed' : 'failed'}.${d.note ? `\n\n> ${d.note}` : ''}` : 'No decision recorded yet.', '');
+  L.push('## Decision', '', d ? `**${d.decision}**${d.amount ? ` ${money(d.amount)}` : ''}, recorded ${fmtDateTime(d.at)}, tool rank ${d.tool_rank ?? 'n/a'}, gate ${d.gate_passed == null ? (d.gate_at_decision ? (d.gate_at_decision.by_exception ? 'passed by exception' : d.gate_at_decision.passed ? 'passed' : 'failed') : 'n/a') : d.gate_passed ? (d.gate_at_decision?.by_exception || isException(x) ? 'passed by exception' : 'passed') : 'failed'}.${d.note ? `\n\n> ${d.note}` : ''}` : 'No decision recorded yet.', '');
   return L.join('\n');
 }
 const VERDICT_WORD = { supported: 'supported by tool research', 'partly supported': 'partly supported', contradicted: 'contradicted', 'not found': 'not found', 'could not check': 'could not check' };
@@ -287,7 +287,8 @@ function claimsHtml(x) {
   const claims = (o.claims || []).filter((c) => c.text);
   const s = o.signals || {};
   const groups = [['Prior grant', s.prior_grants], ['Platform funding', s.platform_funding], ['Endorsement', s.endorsements]];
-  const records = groups.flatMap(([kind, arr]) => (arr || []).map((v) => ({ kind, ...v })));
+  // An "origin" record says where the listing was imported from: a platform fact, but not funding or a track record.
+  const records = groups.flatMap(([kind, arr]) => (arr || []).map((v) => ({ ...v, origin: v.kind === 'origin', kind: v.kind === 'origin' ? 'Where the listing came from (not a track record)' : kind })));
   const a = o.amount || {};
   const claimRows = claims.map((c) => `<tr>
       <td class="op-c-status">${claimedBadge()}</td>
@@ -305,7 +306,7 @@ function claimsHtml(x) {
       <td class="op-c-what"><div class="op-c-label">Amount asked</div><div class="op-c-text">${a.min != null ? `${esc(money(a.min))} minimum` : ''}${a.ideal != null && a.ideal !== a.min ? `${a.min != null ? ', ' : ''}${esc(money(a.ideal))} ideal` : ''}${a.currency && a.currency !== 'USD' ? ` (${esc(a.currency)})` : ''}</div><div class="op-c-by">${icon('info')}${esc(a.status || 'Platform field')}: what they are asking for, not a judgement of the plan</div></td>
       <td class="op-c-src">${srcLink(a.source_url || o.source_url) || '<span class="faint">No link</span>'}</td>
     </tr>` : '';
-  const verifiedN = records.filter((v) => v.status === 'verified').length;
+  const verifiedN = records.filter((v) => v.status === 'verified' && !v.origin).length;
   return `<section class="card op-sec op-claims" aria-labelledby="op-claims-h">
     <div class="card-head"><span class="op-secic">${icon('file')}</span><div class="op-sechead"><h2 id="op-claims-h">Claims and records</h2><span class="sub">Listings are self-reported. Only platform records are verified; everything the applicant wrote stays “claimed by applicant”.</span></div><span class="op-right op-counts"><span>${num(claims.length)} claimed by applicant</span><span class="sep"></span><span>${num(verifiedN)} verified record${verifiedN === 1 ? '' : 's'}${askVerified ? ' · ask from the platform' : ''}</span></span></div>
     <div class="op-tablewrap"><table class="table op-ctable">

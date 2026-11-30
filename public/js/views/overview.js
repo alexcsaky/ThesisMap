@@ -33,7 +33,7 @@ function cruxImpact(s, cfg) {
   if (!items.length) return '';
   const parts = items.slice(0, 3).map((x) => `you ${WORD[x.stance]} “${esc(x.label)}” (counts ${x.w}×)`);
   const down = items.some((x) => x.w < 1), up = items.some((x) => x.w > 1);
-  return `<p class="ov-impact">${icon('scale')}<span><b>Your positions reshape the ranking:</b> ${parts.join('; ')}${items.length > 3 ? `; and ${items.length - 3} more` : ''}. ${down ? 'Options resting on steps you doubt rank lower' : ''}${down && up ? ', and ' : ''}${up ? `${down ? 'those' : 'Options'} on steps you stress rank higher` : ''}.</span></p>`;
+  return `<p class="ov-impact">${icon('scale')}<span><b>Your positions reshape the ranking</b> <span class="inference-label">Tool inference</span> ${parts.join('; ')}${items.length > 3 ? `; and ${items.length - 3} more` : ''}. ${down ? 'Options resting on a step where you depart count less in fit, whichever way your reason points (your reasons are on the Thesis page)' : ''}${down && up ? ', and ' : ''}${up ? `${down ? 'those' : 'Options'} on steps you stress count more` : ''}.</span></p>`;
 }
 
 function page(ov, res, pl, cfg) {

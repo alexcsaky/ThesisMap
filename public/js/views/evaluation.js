@@ -203,7 +203,7 @@ function ablationHtml(a) {
         <div class="ev-cmp">
           <div class="ev-cmp-col"><div class="ev-cmp-t">${icon('shieldCheck')}Two different answers to the same words</div>
             <div class="ev-cmp-r"><span>${icon('target')}ThesisMap: open asks you could act on now</span><b>${num(r.thesismap_shortlist)}<small> listed</small></b></div>
-            <div class="ev-cmp-r"><span>Of those, pass the quality gate</span><b>${num(r.thesismap_shortlist_pass_gate)}<small> of ${num(r.thesismap_shortlist)}</small></b></div>
+            <div class="ev-cmp-r"><span>Of those, pass the quality gate (on a record or by exception)</span><b>${num(r.thesismap_shortlist_pass_gate)}<small> of ${num(r.thesismap_shortlist)}</small></b></div>
             <div class="ev-cmp-r"><span>${icon('terminal')}Chat model: names it suggested</span><b>${num(r.suggestions)}<small> named</small></b></div>
             <div class="ev-cmp-r"><span>Of those, asking for money on these platforms now</span><b>${num(r.matched_open_listing)}<small> of ${num(r.suggestions)}</small></b></div>
             <p class="ev-fine"><b>Not a contest of quality.</b> The chat model is good at naming established groups and programmes, and its list is worth reading. It cannot say who is asking for money now, whether they can use it well, or which of their claims are verified. That is what ThesisMap adds: live asks, the gate before fit, and a status and a source on every claim. The gate figure is high by construction, since the shortlist is drawn from gate passes.</p>
