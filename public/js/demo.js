@@ -29,7 +29,9 @@ export async function playDemo() {
     toast('Playing the demo persona: a fictional funder', { kind: 'info' });
     let guard = 0;
     while (state.demo && state.session.stage !== 'results' && guard++ < 40) {
-      await wait(state.session.stage === 'crux' ? 2600 : 1500);
+      // Dwell longer where there is more to read: crux cards and pushback, the summary, the first-read prompt.
+      const DWELL = { crux: 2800, summary: 3600, first_read: 2400, confirm: 1200 };
+      await wait(DWELL[state.session.stage] || 1500);
       if (!state.demo) break;
       const inp = await api(`/api/sessions/${state.session.id}/persona-next`);
       if (inp.done) break;
