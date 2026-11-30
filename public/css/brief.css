@@ -603,3 +603,7 @@ a.cite { padding: 0; }
 .m-decide { scroll-margin-top: 5rem; }
 @media (max-width: 760px) { .glance .narrow-only { display: inline; } }
 .dep-col .pull + .pull { margin-top: .6rem; }
+/* Section 5: the sub-lines under each kind of work share one size and face. */
+.cmp-list li .faint, .cmp-list li .muted.small { font-family: var(--sans); font-size: var(--fs-s); }
+/* Appendix: the funder's reason stays in their italic, at the table's size. */
+table.data .funder-words { font-size: var(--fs-s); line-height: 1.45; }

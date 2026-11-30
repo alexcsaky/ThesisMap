@@ -97,7 +97,7 @@ export async function renderBrief(main, id) {
   $('#btn-print').addEventListener('click', () => window.print());
   $('#btn-print-2').addEventListener('click', () => window.print());
   setRunningHead(s);
-  document.title = `Your giving thesis – ${ctx.persona ? `${ctx.persona.name} – ` : ""}${fmtDate(new Date())}`;
+  document.title = `Your giving thesis – ${ctx.persona ? `${ctx.persona.name} – ` : ""}${fmtDate(new Date()).replace(/\u00a0/g, ' ')}`; // plain spaces: Chrome names the PDF after the title
 
   // Results, config and evaluation arrive in parallel; each section fills as soon as it can.
   const [r, evalData] = await Promise.all([
@@ -237,7 +237,7 @@ function marginInferences(s, sts) {
   const inf = s.inferences.filter((i) => i.kind !== 'reasoning_check' && (i.basis || []).some((b) => ids.has(b)) && !shownInf.has(i.text) && shownInf.add(i.text));
   const money1 = sts.some((x) => x.kind === 'grant_size' || x.kind === 'budget');
   const m = s.funder.money;
-  const out = inf.map((i) => `<div class="inference${rejected.has(i.template) ? ' rejected' : ''}"><span class="label">${esc(i.label)}${rejected.has(i.template) ? ' · set aside by you' : ''}</span><span class="inf-t">${ty(i.text)}</span>${i.phrases?.length ? ` <span class="faint">On: ${i.phrases.map((p) => q(p)).join(', ')}.</span>` : ''}</div>`);
+  const out = inf.map((i) => `<div class="inference${rejected.has(i.template) ? ' rejected' : ''}"><span class="label">${esc(i.label)}${rejected.has(i.template) ? ' · set aside' : ''}</span><span class="inf-t">${ty(i.text)}</span>${i.phrases?.length ? ` <span class="faint">On: ${i.phrases.map((p) => q(p)).join(', ')}.</span>` : ''}</div>`);
   if (money1 && !inf.length && sts[0].kind === 'grant_size') out.push(`<div class="inference"><span class="label">Tool inference</span>Read as a typical grant of ${money(m.typical_grant?.best)}, range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)}.</div>`);
   if (money1 && !inf.length && sts[0].kind === 'budget') out.push(`<div class="inference"><span class="label">Tool inference</span>Read as a total budget of ${money(m.total_budget)}.</div>`);
   if (!inf.length && sts[0].kind === 'constraints') { const c = s.funder.constraints || {}; out.push(`<div class="inference"><span class="label">Tool inference</span>Filters applied: ${esc((c.applied || []).join('; ') || 'none')}.${c.not_applied?.length ? ` Noted but not applied by machine: ${c.not_applied.map((x) => q(x)).join(', ')}.` : ''}</div>`); }
@@ -468,7 +468,7 @@ export function refreshDecisions() {
   // Appendix
   const rows = ds.map((d) => `<tr><td class="num nowrap">${esc(fmtShort(d.at))}<br>${esc(fmtTime(d.at))}</td><td>${esc(d.title)}</td><td><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span></td><td class="num">${d.amount ? money(d.amount) : '—'}</td><td>${esc(d.tool_rank ?? '—')}</td><td>${d.gate_passed == null ? '—' : d.gate_passed ? 'passed' : 'failed'}</td><td>${d.note ? `<span class="funder-words">${q(d.note)}</span>` : ''}</td></tr>`).join('');
   fillSec('appendix', passage(`<p class="lede">Every decision is recorded with the time, the tool’s rank and gate result at that moment, and your reason in your own words. Later decisions on the same option supersede earlier ones in the allocation; all are kept here.</p>
-    <div class="table-wrap"><table class="data"><thead><tr><th>When</th><th>Option</th><th>Decision</th><th>Amount</th><th>Tool rank</th><th>Gate</th><th>Your reason</th></tr></thead><tbody>${rows || '<tr><td colspan="7" class="faint">No decisions yet.</td></tr>'}</tbody></table></div>
+    <div class="table-wrap"><table class="data"><thead><tr><th>When</th><th>Option</th><th>Decision</th><th>Amount</th><th class="nowrap">Tool rank</th><th>Gate</th><th>Your reason</th></tr></thead><tbody>${rows || '<tr><td colspan="7" class="faint">No decisions yet.</td></tr>'}</tbody></table></div>
     <p class="export-links sans small"><a href="/api/sessions/${esc(s.id)}/export" download="thesismap-${esc(s.id)}.json" data-export="json">Export this brief’s decision log (JSON)</a> · <a href="/api/log/export?format=csv" download="thesismap-log.csv" data-export="csv">All decisions on this machine (CSV)</a></p>`,
     `<div class="m-note"><span class="label">Stored locally</span>The log is kept on the machine that runs ThesisMap, not sent anywhere. The JSON export includes your words, the sealed note, what was shown and what you chose.</div>`));
   if (ctx?.r) { fillSec('s7', allocationHtml(ctx.r.portfolio, s, ctx.r)); wireAllocation($('#s7')); }

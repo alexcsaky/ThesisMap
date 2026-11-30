@@ -99,3 +99,4 @@
   - a crux answered with a button and typed words: the button is now a "Chose" label and only the typed words are quoted (interview record, section 1 and section 3's "Your stance"), via one helper (choiceParts in util.js);
   - ui-check now runs its server on a fresh state directory and checks the regressions after the screenshots, so the shelf screenshot shows only this run's brief, never test sessions.
   npm test 34/34; full ui-check passed twice (one earlier run failed with an error whose output was lost; watching for it).
+- Cycle 51 (04:40 PST): visual review, second fixes: dates use non-breaking spaces (no "30 / November 2026"), but the document title keeps plain spaces because Chrome names the PDF after it; "set aside by you" shortened to "set aside"; the comma stays with "Let them carry on"; section 5's sub-lines share one size and face; the appendix's reason sits at the table's size and "Tool rank" stays on one line. Quick ui-check passed.

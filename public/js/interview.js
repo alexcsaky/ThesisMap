@@ -81,7 +81,7 @@ function draw({ initial = false } = {}) {
   $('#iv-pages', root).innerHTML = pagesHtml(s);
   // A demo left part-way: offer to let the fictional funder carry on, beside the question where the reader is looking.
   const resume = started && s.persona && s.stage !== 'results' && !state.demo && !store.get(`thesismap.manual.${s.id}`)
-    ? '<p class="iv-or iv-resume-note sans">The fictional funder stopped here. <button type="button" class="linkish" id="iv-resume">Let them carry on</button>, or answer the rest yourself (then they cannot carry on).</p>' : '';
+    ? '<p class="iv-or iv-resume-note sans">The fictional funder stopped here. <span class="nowrap"><button type="button" class="linkish" id="iv-resume">Let them carry on</button>,</span> or answer the rest yourself (then they cannot carry on).</p>' : '';
   $('#iv-current', root).innerHTML = resume + currentHtml(s);
   const narrow = matchMedia('(max-width: 1100px)').matches;
   const nInf = s.inferences.filter((i) => i.kind !== 'reasoning_check').length;

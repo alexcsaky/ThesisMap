@@ -13,8 +13,10 @@ export const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } },
 };
-export const fmtDate = (d) => (d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '—');
-export const fmtShort = (d) => (d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
+// Dates are set with non-breaking spaces so they never split across lines ("30 / November 2026").
+const nb = (t) => t.replace(/ /g, '\u00a0');
+export const fmtDate = (d) => (d ? nb(new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })) : '—');
+export const fmtShort = (d) => (d ? nb(new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })) : '—');
 export const fmtTime = (d) => (d ? new Date(d).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '');
 export const fmtDateTime = (d) => (d ? `${fmtDate(d)}, ${fmtTime(d)}` : '—');
 // Curly quotes around verbatim text (the text itself is never changed).
