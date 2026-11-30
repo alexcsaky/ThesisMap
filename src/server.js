@@ -205,9 +205,13 @@ route('POST', '/api/sessions/:id/decision', async (req, p) => {
   const s = loadSession(p.id);
   if (!s) return { error: 'not found', _code: 404 };
   const b = await body(req);
+  // A caller's mistake is answered as such rather than logged: the decision must be fund, maybe or pass, for a known option.
+  if (!['fund', 'maybe', 'pass'].includes(b.decision)) return { error: 'decision must be "fund", "maybe" or "pass".', _code: 400 };
+  if (b.amount != null && b.amount !== '' && !(Number.isFinite(Number(b.amount)) && Number(b.amount) >= 0)) return { error: 'amount must be a number of dollars, 0 or more, or left out.', _code: 400 };
   const shown = s.shown.at(-1)?.items || [];
   const item = shown.find((x) => x.id === b.opportunity_id);
   const opp = allOpportunities().find((o) => o.id === b.opportunity_id);
+  if (!opp && !item) return { error: 'opportunity_id does not match any open listing or private application.', _code: 400 };
   // Additive: the gate result for this option at the moment of the decision, for any option (gate_passed above stays
   // what the shortlist showed, null when the option was not on it).
   let gateAt = null;

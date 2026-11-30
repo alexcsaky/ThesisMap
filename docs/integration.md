@@ -18,7 +18,7 @@ Returns each template with a score and the funder's phrases it rests on. Without
 
 ## Errors
 
-A caller's mistake is a 400 with `{ "error": "..." }` in plain words (for example, a body that is not valid JSON). A missing session or option is a 404. Anything else is a 500.
+A caller's mistake is a 400 with `{ "error": "..." }` in plain words (for example, a body that is not valid JSON, or a decision other than "fund", "maybe" or "pass", for an unknown option, or with an amount that is not a number; such a decision is not logged). A missing session or option is a 404. Anything else is a 500.
 
 ## Rank options for a funder
 

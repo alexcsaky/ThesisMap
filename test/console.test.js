@@ -154,6 +154,12 @@ test('a funder can remove an inferred filter, and it is logged', async () => {
     assert.equal(d.in_shortlist, false);
     assert.equal(typeof d.gate_at_decision?.passed, 'boolean');
     assert.equal(d.gate_at_decision.passed, far.gate.passed);
+    // A caller's mistakes get a 400 and are not logged.
+    const n0 = after.decisions.length;
+    assert.equal((await post(`/api/sessions/${s.id}/decision`, { opportunity_id: far.id, decision: 'yolo' })).status, 400);
+    assert.equal((await post(`/api/sessions/${s.id}/decision`, { opportunity_id: 'no-such-option', decision: 'pass' })).status, 400);
+    assert.equal((await post(`/api/sessions/${s.id}/decision`, { opportunity_id: far.id, decision: 'fund', amount: 'lots' })).status, 400);
+    assert.equal((await (await fetch(`${base}/api/sessions/${s.id}`)).json()).decisions.length, n0);
     // What was shown is logged with whether each option passed the gate by exception (additive).
     const res = await (await fetch(`${base}/api/sessions/${s.id}/results`)).json();
     const logged = (await (await fetch(`${base}/api/sessions/${s.id}`)).json()).shown.at(-1).items;
