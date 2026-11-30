@@ -50,7 +50,7 @@ export async function render(host, { query }) {
   const counts = `${allWords > cols[0].nodes.length ? `${cols[0].nodes.length} of your ${allWords} statements` : plural(cols[0].nodes.length, 'statement')} · ${plural(cols[1].nodes.length, 'threat model')} · ${plural(cols[2].nodes.length, 'step')} · ${cols[3].nodes.length < (r.shortlist || []).length ? `top ${cols[3].nodes.length} of ${(r.shortlist || []).length} shortlisted options` : plural(cols[3].nodes.length, 'option')}`;
   host.innerHTML = `
     <div class="page-head">
-      <div class="titles"><h1>Map</h1><p class="desc">From your own words to the open options that address them. Select any node to trace its paths; the panel beside the map shows what it connects to.</p></div>
+      <div class="titles"><h1>Map</h1><p class="desc">From your own words to the open options that address them. Select any statement, threat model, step or option to trace its paths and see what it connects to.</p></div>
       <div class="actions"><a class="btn" href="${href('pipeline')}">${icon('pipeline')}Open the pipeline</a></div>
     </div>
     ${r?.fallback_used ? `<div class="callout warn map-fallback">${icon('warn')}<div><b>Nothing that fits passed the quality gate.</b> The options shown are the closest fits: possibly low quality, but the only close match.</div></div>` : ''}
