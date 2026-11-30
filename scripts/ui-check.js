@@ -332,17 +332,19 @@ async function main() {
       if ((await api(`/api/sessions/${mine}`)).turns.length !== t0 || (await rp.inputValue('#iv-input')) !== 'A second route, typed but not sent.') problems.push('a quick-answer click dropped the text in the box');
       await rp.fill('#iv-input', ''); await rp.click('.chip[data-choice="skip"]'); await rp.waitForSelector('.tm-opt');
       if (await rp.$('#iv-pages blockquote.pull >> text=nothing to add')) problems.push('a skip was shown as a quotation of the funder');
-      // A request that fails during the demo must not leave the reader's interview locked.
-      {
+      // A request that fails during the demo (the persona's next answer, or the reply itself) must stop the demo at once
+      // and leave the reader's interview usable.
+      for (const [pattern, failAt] of [['**/persona-next', 3], ['**/reply', 2]]) {
         const fp = await rc.newPage();
         let calls = 0;
-        await fp.route('**/persona-next', (r) => (++calls === 3 ? r.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"test failure"}' }) : r.continue()));
+        await fp.route(pattern, (r) => (++calls === failAt ? r.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"test failure"}' }) : r.continue()));
         fp.on('pageerror', (e) => problems.push(`demo failure: page error ${e.message.slice(0, 120)}`));
         await fp.goto(`${BASE}/shelf?fast=1`); await fp.waitForSelector('#btn-demo');
         await fp.click('#btn-demo');
         await fp.waitForFunction(() => !document.body.classList.contains('demo-running') && location.pathname.startsWith('/interview/'), null, { timeout: 30000 });
         await fp.waitForTimeout(400);
-        if (await fp.$eval('#iv-input', (e) => e.readOnly).catch(() => true)) problems.push('a failed request during the demo left the answer box locked');
+        if (await fp.$eval('#iv-input', (e) => e.readOnly).catch(() => true)) problems.push(`a failed ${pattern} during the demo left the answer box locked`);
+        if (calls > failAt) problems.push(`the demo kept going after a failed ${pattern} (${calls} calls)`);
         await fp.close();
       }
       // Typed words are quoted verbatim, even when they look like a skip or a button label.

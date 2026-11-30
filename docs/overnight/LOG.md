@@ -118,3 +118,4 @@
   - typed words equal to a different button's line were dropped: dropped only when they are the chosen button's own line;
   - amounts: "40.000" refused as ambiguous, anything under $1 refused before rounding, $1bn or more refused; Figure 2's decision tag shows the funder's amount when it differs from the allocation's.
   Left as a known issue: two tabs answering one interview at once (needs an engine check). Verified in the browser; npm test 34/34, full ui-check passed.
+- 05:19 PST: ui-check gains a regression for a failed reply during the demo (the demo must stop at once and leave the box usable); the pre-fix code fails it (17 replies, box locked), the current code passes.
