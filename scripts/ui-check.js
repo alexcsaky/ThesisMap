@@ -189,6 +189,14 @@ async function runViews(page, cur, ctxName, first, sessionId) {
     await page.idle();
     await page.waitForTimeout(3400); // let the confirmation toast clear
     await shoot(page, ctxName, '04b', 'paper-decision');
+    // The one-page summary must stay on one A4 page (print.css, body.print-brief); saved beside the screenshots.
+    await page.evaluate(() => document.body.classList.add('print-brief'));
+    await page.emulateMedia({ media: 'print' });
+    const pdf = await page.pdf({ path: join(SHOTS, '04d-paper-one-page.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true });
+    await page.emulateMedia({ media: null });
+    await page.evaluate(() => document.body.classList.remove('print-brief'));
+    const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+    if (pages !== 1) throw new Error(`one-page summary prints on ${pages} pages`);
   });
   await step('compare', async () => {
     const ids = await page.evaluate(() => window.thesismap.state.results.shortlist.slice(0, 3).map((x) => encodeURIComponent(x.id)).join(','));
