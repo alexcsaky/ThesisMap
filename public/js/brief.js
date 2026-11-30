@@ -250,7 +250,7 @@ function s2(s) {
       ${(t.sources || []).length ? `<div class="m-note"><span class="label">Sources</span>${t.sources.map((x) => `${refs.cite(x)} ${esc(x.author ? x.author.split(',')[0] : x.publisher || '')}${x.year ? `, ${esc(x.year)}` : ''}${x.role && x.role !== 'primary' ? ` <span class="faint">(${esc(x.role)})</span>` : ''}`).join('<br>')}</div>` : ''}`;
     return passage(`<h3 class="sub"><span class="subn">2.${ti + 1}</span> ${esc(t.name)}</h3>
       <p class="standfirst">${ty(t.one_line)}</p>
-      <p>${ty(t.summary)} ${primary.map((x) => refs.cite(x)).join('')}</p>
+      <p>${ty(t.summary)} ${primary.map((x) => refs.cite(x)).filter(Boolean).join('<span class="cite-sep" aria-hidden="true">,</span>')}</p>
       <p class="label arg-kicker">The argument, step by step</p>
       <ol class="argument">${steps}</ol>`, margin);
   }).join('');

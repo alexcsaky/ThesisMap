@@ -572,7 +572,6 @@ blockquote.applicant p, .ev-text, .cl-quote { font-style: normal; font-size: .95
 /* One style for note numbers and citations: a small superscript figure that never opens the leading. */
 sup.fn { font-size: inherit; line-height: 0; vertical-align: baseline; position: relative; top: -.45em; }
 .fn-ref, a.cite { font-family: var(--sans); font-size: .68rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; line-height: 0; vertical-align: baseline; position: relative; top: -.5em; color: var(--accent); text-decoration: none; padding: 0 .12em; border: 0; border-radius: 2px; }
-a.cite + a.cite::before { content: ','; color: var(--ink-3); margin-right: .1em; }
 .fn-ref.active { box-shadow: none; background: var(--sel); color: var(--ink); }
 .cl-head .fn-ref { top: -.35em; }
 sup { line-height: 0; }
@@ -582,8 +581,8 @@ sup { line-height: 0; }
 .cmp-col > .label { min-height: 2.6em; }
 .nowrap, .ev-src .faint { white-space: nowrap; }
 a.cite { padding: 0; }
-a.cite + a.cite { margin-left: .05em; }
-a.cite + a.cite::before { content: ','; color: var(--accent); margin: 0 .12em 0 0; }
+/* Separator between adjacent citations; set in the markup, because a + selector would also match citations with text between them. */
+.cite-sep { font-family: var(--sans); font-size: .68rem; font-weight: 600; line-height: 0; position: relative; top: -.5em; color: var(--accent); margin-right: .12em; }
 .m-note a.cite { top: 0; font-size: .75rem; margin-right: .3rem; display: inline-block; min-width: 1ch; }
 
 .map-key { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; font-size: var(--fs-xs); color: var(--ink-2); margin: 0 0 1rem; }
