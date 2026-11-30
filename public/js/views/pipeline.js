@@ -13,7 +13,7 @@ const VIEWS = [
   { id: 'shortlist', label: 'Shortlist', sort: ['rank', 'asc'], desc: 'The options the tool ranks highest for your thesis: they pass the quality gate, then fit best.' },
   { id: 'passing', label: 'Passes gate', sort: ['fit', 'desc'], desc: 'Close matches that pass the quality gate, on a record or by exception (a small first ask with little public record), ordered by fit.' },
   { id: 'failed', label: 'Failed gate but close', sort: ['fit', 'desc'], desc: 'Close fits that failed at least one quality-gate check. Not fundable as they stand; worth knowing about.' },
-  { id: 'look', label: 'Needs a look', sort: ['fit', 'desc'], desc: `Undecided close matches where something deserves a human check: tool research marked a claim contradicted or only partly supported, the past-delivery record is poor, it closes within ${SOON_DAYS} days, or it is on your shortlist with little public record.` },
+  { id: 'look', label: 'Needs a look', sort: ['fit', 'desc'], desc: `Undecided close matches where something deserves a human check: tool research marked a claim contradicted or only partly supported (not counting records of work the applicant merely cites), the past-delivery record is poor, it closes within ${SOON_DAYS} days, or it is on your shortlist with little public record.` },
   { id: 'decided', label: 'Decided', sort: ['decision', 'desc'], desc: 'Options you have marked Fund, Maybe or Pass. Your latest decision on each is shown.' },
   { id: 'all', label: 'All close', sort: ['fit', 'desc'], desc: 'Every close match for your thesis, whether or not it passes the gate.' },
   { id: 'open', label: 'All open listings', sort: ['fit', 'desc'], desc: 'Every open listing on Manifund and grantmaking.ai, including those below the close-match threshold or excluded by your constraints. Use it to search for something the ranking did not bring forward.' },
@@ -25,7 +25,9 @@ function lookReasons(r, now = Date.now()) {
   const out = [];
   const t = r.research?.tally || {};
   if (t.contradicted) out.push(`${plural(t.contradicted, 'claim')} contradicted`);
-  if (t['partly supported']) out.push(`${num(t['partly supported'])} partly supported`);
+  // Partly-supported verdicts that only rest on work the applicant cites are not a reason to look again.
+  const partlyOwn = (t['partly supported'] || 0) - (r.research?.cited_only || 0);
+  if (partlyOwn > 0) out.push(`${num(partlyOwn)} partly supported`);
   if (r.research?.delivery === 'poor record') out.push('poor delivery record');
   const c = r.closes_at ? Date.parse(r.closes_at) : null;
   if (c && c >= now && c - now <= SOON_DAYS * DAY) out.push(`closes ${relTime(c, now)}`);

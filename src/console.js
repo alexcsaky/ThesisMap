@@ -10,7 +10,9 @@ function latestDecision(session, id) {
 function researchTally(r) {
   const R = r.opportunity._research;
   if (!R?.ran_at) return null;
-  return { ran_at: R.ran_at, claude: !!R.llm?.enabled, tally: R.claims?.tally || null, delivery: R.delivery?.status || null };
+  // cited_only: "partly supported" verdicts that rest on a record of work the applicant cites, not of the applicant.
+  const citedOnly = (R.claims?.claims || []).filter((c) => c.verdict === 'partly supported' && /does not clearly name the applicant/i.test(c.reason || '')).length;
+  return { ran_at: R.ran_at, claude: !!R.llm?.enabled, tally: R.claims?.tally || null, cited_only: citedOnly, delivery: R.delivery?.status || null };
 }
 
 function bestPath(r) {

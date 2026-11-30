@@ -28,6 +28,7 @@ test('pipeline rows cover every close match with gate and fit kept separate', as
     assert.equal(typeof x.fit.score, 'number');
     assert.ok(!('score' in x.gate), 'gate has no score');
     if (x.best) assert.ok(Array.isArray(x.best.evidence) && x.best.evidence.length <= 4, 'best path carries the words it rests on');
+    if (x.research) assert.ok(Number.isInteger(x.research.cited_only) && x.research.cited_only <= (x.research.tally?.['partly supported'] || 0), 'cited-only verdicts are a subset of partly supported');
   }
   // Shortlist rank 1 is the top of the shortlist.
   assert.equal(rows.find((x) => x.shortlist_rank === 1).id, r.shortlist[0].id);
