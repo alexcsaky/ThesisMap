@@ -37,7 +37,8 @@ function notes(prefix = '') {
   return { ref, html };
 }
 
-const sec = (no, id, title, plain, body) => `<section class="doc-sec"${id ? ` id="${id}"` : ''}><h3><span class="no">${no}</span>${esc(title)}${plain ? `<span class="plain">${esc(plain)}</span>` : ''}</h3>${body}</section>`;
+// id: 'p-reps' and so on on the paper; '@p-reps' in the board pack (class only, since many papers share the page).
+const sec = (no, id, title, plain, body) => `<section class="doc-sec${id ? ` sec-${id.replace('@', '')}` : ''}"${id && id[0] !== '@' ? ` id="${id}"` : ''}><h3><span class="no">${no}</span>${esc(title)}${plain ? `<span class="plain">${esc(plain)}</span>` : ''}</h3>${body}</section>`;
 
 function beliefsFor(template) {
   const R = state.results;
@@ -246,7 +247,7 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
   const list = R.shortlist;
   const last = decisionFor(x.id);
   const fn = notes(prefix);
-  const id = (k) => (pack ? '' : k);
+  const id = (k) => (pack ? `@${k}` : k);
   const risks = risksOf(x);
   const reps = repsHtml(x, fn);
   const head = `
@@ -274,7 +275,7 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
     ${sec('6', id('p-change'), 'What would change the view', 'Scenario results and the funder\'s own tests', changeHtml(x))}
     ${sec('7', id('p-research'), 'Research record', 'Tool research: evidence found, never called verified', researchHtml(x, pack))}
     ${sec('8', id('p-decision'), 'Decision', 'Minuted with the evidence as it stands', `${decisionHtml(x, pack)}<div class="signoff ${pack ? '' : 'print-only'}"><div>Committee chair</div><div>Date</div></div>`)}
-    <section class="doc-sec"${pack ? '' : ' id="p-notes"'}><h3><span class="no">§</span>Notes and sources</h3>${fn.html() || '<p class="empty-line">No sources.</p>'}
+    <section class="doc-sec sec-p-notes"${pack ? '' : ' id="p-notes"'}><h3><span class="no">§</span>Notes and sources</h3>${fn.html() || '<p class="empty-line">No sources.</p>'}
       <p class="plain" style="margin-top:8px">Listing fetched ${esc(dateTime(o.fetched_at))} from ${o.source_url ? link(o.source_url, o.source_label) : esc(o.source_label)}.</p></section>`;
   return head + body;
 }

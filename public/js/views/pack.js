@@ -6,6 +6,8 @@ import { state, portfolio, loadResults, decisionFor, rankOf, templateName, stepL
 import { mandateDoc } from './mandate.js';
 import { paperDoc } from './paper.js';
 
+// Committee papers in the pack: one-page summaries (what a board reads) or the full footnoted papers.
+let briefPapers = true;
 const tried = new Set(); // opportunities already fetched once (a failed one is not retried in a loop)
 
 export function render(el) {
@@ -106,10 +108,11 @@ export function render(el) {
     <div class="signoff"><div>Committee chair</div><div>Date</div></div></article>`;
 
   el.innerHTML = `<div class="page-head no-print"><div><div class="kicker">Section 10 · Record</div><h1>Board pack</h1>
-      <p class="lede">The whole record as one document for the committee: the signed mandate, the sealed first read, the pipeline, the proposed allocation with its scenario test, a committee paper for every opportunity decided or allocated, the unfilled mandates and the minutes. Prints on A4, one part per page.</p>
+      <p class="lede">The whole record as one document for the committee: the signed mandate, the sealed first read, the pipeline, the proposed allocation with its scenario test, a committee paper for every opportunity decided or allocated, the unfilled mandates and the minutes. Prints on A4, one part per page; each committee paper as its one-page summary, or in full with every source.</p>
       <div class="meta"><span>${papers.length} committee papers: every opportunity with a minuted decision or in the proposed allocation</span></div></div>
-    <div class="actions"><button class="btn primary" type="button" id="print-pack">Print or save as PDF</button></div></div>
-  <div class="pack">
+    <div class="actions" style="flex-direction:column;align-items:flex-end;gap:8px"><button class="btn primary" type="button" id="print-pack">Print or save as PDF</button>
+      <div class="seg" role="group" aria-label="Committee papers in the pack"><button type="button" data-brief="1" aria-pressed="${briefPapers}">One-page papers</button><button type="button" data-brief="0" aria-pressed="${!briefPapers}">Full papers</button></div></div></div>
+  <div class="pack${briefPapers ? ' pack-brief' : ''}">
     ${cover}
     <article class="sheet pack-sheet" id="pk-mandate">${mandateDoc({ pack: true })}</article>
     ${pre}${pipe}${alloc}
@@ -119,6 +122,11 @@ export function render(el) {
     ${minutes}
   </div>`;
   $('#print-pack').addEventListener('click', () => window.print());
+  el.querySelectorAll('[data-brief]').forEach((b) => b.addEventListener('click', () => {
+    briefPapers = b.dataset.brief === '1';
+    el.querySelector('.pack').classList.toggle('pack-brief', briefPapers);
+    el.querySelectorAll('[data-brief]').forEach((x) => x.setAttribute('aria-pressed', String((x.dataset.brief === '1') === briefPapers)));
+  }));
   el.querySelectorAll('[data-jump]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jumpTo(a.dataset.jump); }));
   el.querySelectorAll('.pack .fn').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jumpTo(a.getAttribute('href').slice(1)); }));
   void rankOf;

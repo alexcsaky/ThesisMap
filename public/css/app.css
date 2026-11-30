@@ -630,3 +630,9 @@ kbd { font: 600 11px/1 var(--mono); border: 1px solid var(--rule-2); border-bott
 .brief-note { display: none; }
 
 @media (max-width: 600px), (pointer: coarse) { .keys-hint { display: none; } }
+
+/* Board pack with one-page papers (default): the same parts are left out on screen as on paper. */
+.pack-brief .paper :is(.sec-p-change, .sec-p-research, .sec-p-notes, .sec-p-risks) { display: none; }
+.pack-brief .paper .align-path ~ .align-path { display: none; }
+.pack-brief .paper .sec-p-reps tbody tr:nth-child(n+4) { display: none; }
+.pack-brief .paper .brief-note { display: block; font-size: 12px; color: var(--ink-3); margin-top: 6px; }
