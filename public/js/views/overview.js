@@ -24,7 +24,7 @@ function page(ov, res, pl) {
   const f = ov.freshness;
   const pctOf = (a, b) => (b ? Math.round((100 * a) / b) : 0);
   const funnel = [
-    { label: 'Open opportunities', value: c.total, foot: `${dupNote(state.status)}; fetched ${relTime(ov.data_as_of)}`, to: href('pipeline', null, { view: 'all' }), ic: 'layers', note: 'considered' },
+    { label: 'Open opportunities', value: c.total, foot: `Manifund and grantmaking.ai, duplicates merged · fetched ${relTime(ov.data_as_of)}`, title: dupNote(state.status), to: href('pipeline', null, { view: 'all' }), ic: 'layers', note: 'considered' },
     { label: 'Close matches', value: c.close_matches, foot: `${pctOf(c.close_matches, c.total)}% fit your threat models${c.excluded ? ` · ${c.excluded} excluded by your constraints` : ''}`, to: href('pipeline', null, { view: 'all' }), ic: 'target' },
     { label: 'Pass the quality gate', value: c.passing_close, foot: `${pctOf(c.passing_close, c.close_matches)}% of close matches · ${c.gate_failed_close} fail`, to: href('pipeline', null, { view: 'passing' }), ic: 'shieldCheck', gate: true },
     { label: 'Shortlisted', value: c.shortlist, foot: ov.fallback_used ? 'Fallback: closest fits, flagged' : 'Highest fit among those passing', to: href('pipeline', null, { view: 'shortlist' }), ic: 'flag', hero: true },
@@ -41,7 +41,7 @@ function page(ov, res, pl) {
   ${ov.fallback_used ? `<div class="callout warn ov-fallback">${icon('warn')}<div><b>No option that fits passed the quality gate.</b> The shortlist shows the closest fits, flagged: possibly low quality, but the only close match. Read each gate result before relying on any of them.</div></div>` : ''}
 
   <section class="ov-funnel" aria-label="From open opportunities to your shortlist">
-    ${funnel.map((x, i) => `<a class="kpi ov-step${x.hero ? ' is-hero' : ''}" href="${x.to}">
+    ${funnel.map((x, i) => `<a class="kpi ov-step${x.hero ? ' is-hero' : ''}" href="${x.to}"${x.title ? ` title="${esc(x.title)}"` : ''}>
       <span class="label">${icon(x.ic)}${esc(x.label)}</span>
       <span class="figure">${num(x.value)}</span>
       <span class="foot">${esc(x.foot)}</span>
