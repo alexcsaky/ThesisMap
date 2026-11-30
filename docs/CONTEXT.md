@@ -26,7 +26,7 @@ The map is the whole interface: one SVG canvas with four bands (the funder's wor
 | `public/js/dock.js` | The question dock, rendered from the last tool turn: crux fork card, pushback, template marks, summary, sealed first read. |
 | `public/js/panel.js` | The right panel: shortlist, and sheets for an option (gate before fit), step (crux and what-if), threat model, word, gap, first read, and the portfolio, evidence, gaps and decisions lenses. |
 | `public/js/views.js` | Rail panels: decision log, data and connections, evaluation. |
-| `public/js/mobile.js` | Under 760 px: a guided vertical version of the same layout, where each station names its destination. |
+| `public/js/mobile.js` | 760 px wide or narrower: a guided vertical version of the same layout, where each station names its destination. |
 | `public/js/util.js` | `esc`, `safeUrl`, `link`, `api`, text measuring and wrapping, labels. |
 | `scripts/ui-check.js` | Plays the persona through the UI to an exported log, then shoots every stage and view at 1440×900 and 390×844 in light and dark (`npm run ui-check`). It fails on any console error, failed request or sideways scroll. |
 | `scripts/walkthrough.js` | Records `docs/overnight/walkthrough.webm`. |

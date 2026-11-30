@@ -16,7 +16,7 @@ One screen. Nothing replaces the canvas; everything else docks to it or slides o
 | **Route strip** (foot of the map) | When an option is selected, its whole chain in one line: the funder's exact phrases → threat model → step and their stance → kind of work and the listing's matching words → gate → option and fit. |
 | **Right panel** | Either the ranked **shortlist** (synchronised with the canvas both ways) or a **sheet** for whatever is selected: option (gate first, then fit with its paths lit on the canvas, then claims, research, reliability, decision), threat model, step (the crux, the funder's words, "what if I am wrong" preview), a word card, a gap, the first read. |
 | **Quiet rail** (far left) | Map, Decision log, Your data & connections, Evaluation; New session, Demo persona, theme. Rail panels slide over the left part of the canvas, never replacing it. |
-| **Phone** (under 760 px) | The canvas becomes a guided vertical atlas of the same structure (words, threat models with their stations, options), the dock is a bottom sheet and sheets go full screen. |
+| **Phone** (760 px wide or narrower) | The canvas becomes a guided vertical atlas of the same structure (words, threat models with their stations, options), the dock is a bottom sheet and sheets go full screen. |
 
 ## Type
 
