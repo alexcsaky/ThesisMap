@@ -142,12 +142,12 @@ function secHead(ic, title, sub, right = '') {
 function overridesHtml(o) {
   if (!o.decisions) {
     return `<section class="card ev-sec" id="ev-overrides">
-    ${secHead('flag', 'Where funders override the tool', `${plural(o.sessions, 'real thesis', 'real theses')} · demo persona excluded`)}
+    ${secHead('flag', 'Where funders override the tool', `${plural(o.sessions, 'thesis', 'theses')} on this machine · demo persona excluded`)}
     <div class="card-body"><div class="ev-notyet">${icon('flag')}<div><b>Not enough real use yet.</b> This fills in as funders record decisions in their own theses: how often they fund the tool's top picks, fund something that failed the gate, or pass on a top-three option, with their notes in their own words. Demo-persona runs are left out on purpose.</div></div></div></section>`;
   }
   const fig = (k, v, s = '') => `<div class="ev-mini"><span class="k">${esc(k)}</span><b>${v}</b>${s ? `<span class="s">${s}</span>` : ''}</div>`;
   return `<section class="card ev-sec" id="ev-overrides">
-    ${secHead('flag', 'Where funders override the tool', `${plural(o.sessions, 'real thesis', 'real theses')}, ${plural(o.decisions, 'decision')} · demo persona excluded`)}
+    ${secHead('flag', 'Where funders override the tool', `${plural(o.sessions, 'thesis', 'theses')} and ${plural(o.decisions, 'decision')} on this machine · demo persona excluded`)}
     <div class="card-body">
       ${o.caveat ? `<div class="callout info ev-caveat">${icon('info')}<div>${esc(o.caveat)}</div></div>` : ''}
       <div class="ev-minis">
@@ -160,7 +160,7 @@ function overridesHtml(o) {
       </div>
       <h3 class="ev-h3">Funders' notes</h3>
       ${o.notes?.length ? `<ul class="ev-notes">${o.notes.map((n) => { const d = DECISION[n.decision] || { label: n.decision, cls: 'neutral' }; return `<li><div class="ev-note-top"><span class="badge ${esc(d.cls)} square">${esc(d.label)}</span><span class="ev-note-t">${esc(n.title)}</span><span class="ev-note-r">${n.rank != null ? `Tool rank #${num(n.rank)}` : 'Not ranked'}</span></div><p class="words quote">${esc(n.note)}</p></li>`; }).join('')}</ul>`
-        : `<p class="ev-empty-line">${icon('quote')}No notes yet. When a funder records a decision with a note in a real thesis, it appears here in their words.</p>`}
+        : `<p class="ev-empty-line">${icon('quote')}No notes yet. When a funder records a decision with a note in their own thesis, it appears here in their words.</p>`}
     </div></section>`;
 }
 
