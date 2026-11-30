@@ -100,8 +100,41 @@ details > summary { list-style: none; }
 .pull p, .epigraph p, .sealed blockquote p { text-indent: 0 !important; }
 .contents-block a { border-bottom: 0; }
 blockquote.applicant p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
-.profile.rest { display: none !important; }
-.print-rest { break-before: page; }
+.print-rest { display: none !important; }
+.profile { break-before: page; border-top: 0; margin-top: 0; padding-top: 0; }
+.profile .extras, .profile .rel-note, .profile .extras + * { display: none !important; }
+blockquote.applicant p { -webkit-line-clamp: 3; font-size: 9pt; }
+.profile { font-size: 9.5pt; }
+.profile .pr-title { font-size: 15pt; }
+.profile .checks, .profile .paths { font-size: 8.5pt; }
+.profile .ck { padding: 2pt 0; }
+.profile .pr-h { font-size: 11pt; padding-bottom: 2pt; margin-bottom: 3pt; }
+.profile .pr-meta { margin: 3pt 0 6pt; }
+.profile .why-fit { margin-bottom: 4pt; }
+.profile .gate > p.faint { display: none; }
+.profile .paths li:nth-child(n+3) { display: none; }
+.profile .claim-list li.cl-claimed { padding: 3pt 0; }
+.profile .pr-block { margin-top: 8pt; }
+.glance { font-size: 8.5pt; }
+/* The map prints as its outline: legible at A4, faithful to the structure */
+.map-scroll { display: none !important; }
+.map-outline { display: block !important; columns: 2; column-gap: 10mm; }
+.map-outline::before { content: 'Option numbers refer to the profiles in section 6.'; display: block; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; color: var(--ink-2); margin-bottom: 6pt; column-span: all; }
+.mo-tm { break-inside: avoid; border-top: 1.5pt solid #111; padding-top: 4pt; margin-bottom: 10pt; }
+.mo-tm h3 { font-size: 12pt; margin: 0 0 3pt; }
+.mo-words { font-size: 8.5pt; }
+.mo-steps { padding-left: 14pt; margin: 3pt 0; font-size: 9pt; }
+.mo-step { margin-bottom: 4pt; break-inside: avoid; }
+.mo-sl { font-weight: 600; }
+.mo-pos { font-size: 7.5pt; color: var(--ink-2); }
+.mo-opts { list-style: none; padding: 0; margin: 1pt 0 0; font-size: 8.5pt; display: flex; flex-wrap: wrap; gap: 0 5pt; }
+.mo-opts li { padding: 0 !important; }
+.mo-opts li::before { content: none !important; }
+.mo-opts .mo-t { display: none; }
+.mo-opts li.failed .rk { text-decoration: line-through; }
+.mo-opts .rk { font-weight: 600; color: var(--accent); }
+.mo-none { font-size: 7.5pt; color: var(--ink-3); margin: 0; }
+#s4 .figure figcaption { margin-top: 4pt; }
 .people li:nth-child(n+4) { display: none; }
 .notes { font-size: 7pt; }
 .cl-unchecked details > ul { display: none; }

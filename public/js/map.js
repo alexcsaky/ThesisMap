@@ -111,7 +111,7 @@ function outlineHtml(map) {
       <ol class="mo-steps">${steps.map((s) => {
         const opts = map.edges.filter((e) => e.from === s.id && e.kind === 'addresses').map((e) => nodes[e.to]).filter(Boolean).sort((a, b) => a.rank - b.rank);
         return `<li class="mo-step st-${esc(s.state || '')}"><span class="mo-sl">${esc(s.text)}</span>${POS[s.state] ? ` <span class="mo-pos">${esc(POS[s.state])}</span>` : ''}
-          ${opts.length ? `<ul class="mo-opts">${opts.map((o) => `<li class="${!o.passed || o.fallback ? 'failed' : ''}"><a href="#${anchorOf(o.id.slice(2))}"><span class="rk">${o.rank}</span> ${esc(o.text)}</a></li>`).join('')}</ul>` : '<p class="mo-none">No shortlisted option.</p>'}</li>`;
+          ${opts.length ? `<ul class="mo-opts">${opts.map((o) => `<li class="${!o.passed || o.fallback ? 'failed' : ''}"><a href="#${anchorOf(o.id.slice(2))}"><span class="rk">6.${o.rank}</span><span class="mo-t"> ${esc(o.text)}</span></a></li>`).join('')}</ul>` : '<p class="mo-none">No shortlisted option.</p>'}</li>`;
       }).join('')}</ol>
     </section>`;
   }).join('')}</div>`;

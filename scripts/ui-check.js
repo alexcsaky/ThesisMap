@@ -154,7 +154,7 @@ async function main() {
     await page.emulateMedia({ media: 'print' });
     // Print layout guard: no text squeezed into a sliver (a collapsed grid cell or column).
     const slivers = await page.evaluate(() => [...document.querySelectorAll('#brief p, #brief li, #brief span, #brief cite, #brief td, #brief dd')]
-      .filter((e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return cs.display !== 'inline' && r.width > 0 && r.width < 80 && e.textContent.trim().length > 30; })
+      .filter((e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return cs.display !== 'inline' && r.width > 0 && r.width < 80 && e.innerText.trim().length > 30; })
       .slice(0, 5).map((e) => `${e.tagName.toLowerCase()}.${[...e.classList].join('.')} "${e.textContent.trim().slice(0, 40)}"`));
     if (slivers.length) problems.push(`print: text squeezed into a narrow column: ${slivers.join('; ')}`);
     const pdf = join(ROOT, 'docs', 'overnight', 'brief.pdf');

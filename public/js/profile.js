@@ -43,7 +43,8 @@ function profileHtml(x, i, s, opts = {}) {
     const n = addNote({ kind: 'record', text: v.text, status: v.status === 'verified' ? 'verified' : 'claimed', source_url: v.source_url, verified_by: v.verified_by, fetched_at: v.checked_at || o.fetched_at, optId: x.id, title: o.title });
     return `<li>${mark(v.status === 'verified' ? 'verified' : 'claimed')} <span class="cl-text">${esc(v.text)}</span>${v.verified_by ? ` <span class="faint">(${esc(v.verified_by)})</span>` : ''}${ref(n)}</li>`;
   }).join('');
-  const claims = (o.claims || []).filter((c) => c.text && c.field !== 'oneLiner').map((c) => {
+  const norm = (t) => String(t || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const claims = (o.claims || []).filter((c) => c.text && c.field !== 'oneLiner' && norm(c.text) !== norm(o.what)).map((c) => {
     const n = addNote({ kind: 'claim', text: c.text, label: c.label, status: 'claimed', source_url: c.source_url, fetched_at: o.fetched_at, optId: x.id, title: o.title });
     return `<li class="cl-claimed"><span class="cl-head">${mark('claimed')} <span class="cl-label">${esc(c.label)}</span>${ref(n)}</span><blockquote class="applicant"><p>${q(c.text)}</p></blockquote></li>`;
   }).join('');
@@ -158,7 +159,7 @@ function researchExtras(R) {
 function relHtml(x) {
   const rel = x.reliability || [];
   if (!rel.length) return '';
-  return `<div class="m-note"><span class="label">Reliability checks</span>${rel.map((r) => `${esc(r.name)} <span class="faint">(${esc(r.role)})</span>: ${r.status === 'complete' ? `${esc(r.label)} ${r.report_url ? link(r.report_url, 'report') : ''}` : esc(r.status === 'little_public_record' ? 'little public record' : r.label)}`).join('<br>')}</div>`;
+  return `<div class="m-note rel-note"><span class="label">Reliability checks</span>${rel.map((r) => `${esc(r.name)} <span class="faint">(${esc(r.role)})</span>: ${r.status === 'complete' ? `${esc(r.label)} ${r.report_url ? link(r.report_url, 'report') : ''}` : esc(r.status === 'little_public_record' ? 'little public record' : r.label)}`).join('<br>')}</div>`;
 }
 
 // ---------- margin: decisions ----------
