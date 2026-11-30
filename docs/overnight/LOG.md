@@ -43,3 +43,4 @@
 - 02:21 Data and connections: the optional services row fills its width (two columns) instead of leaving an empty third.
 - 02:22 Tool research: "partly supported" verdicts that rest on a record of work the applicant cites (not of the applicant) carry an "about cited work" badge, and the summary counts them ("5 of the 7 'partly supported' are public records of work the applicant cites").
 - 02:22 Compare drawer: a closing date and "No deadline" share one style, with the time left under the date.
+- 02:25 Full ui-check caught a phone regression from tonight's verified-record wording (an option page scrolled sideways by 71 px); the claims header now wraps on phones. Full run with axe passes.

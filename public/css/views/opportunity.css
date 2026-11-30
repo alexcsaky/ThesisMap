@@ -163,7 +163,7 @@
 .op-c-by { display: flex; align-items: center; gap: 5px; margin-top: 5px; font-size: 12px; color: var(--muted); }
 .op-c-by svg { width: 12px; height: 12px; flex: none; }
 .op-c-empty { color: var(--muted); font-size: 13px; }
-.op-counts { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.op-counts { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; max-width: 100%; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .op-counts .sep { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
 .op-clamp { display: -webkit-box; -webkit-line-clamp: var(--lines, 3); -webkit-box-orient: vertical; overflow: hidden; }
 .op-clamp.open { display: block; -webkit-line-clamp: unset; }
@@ -425,3 +425,4 @@ button.op-tally[aria-pressed="true"] .badge { box-shadow: 0 0 0 2px var(--accent
 .op-excnote { display: flex; gap: 8px; align-items: flex-start; margin: -4px 0 0; padding: 8px 10px; border: 1px solid var(--warn-line); border-radius: var(--r-1); background: var(--warn-bg); color: var(--ink); font-size: 12.5px; line-height: 18px; }
 .op-excnote[hidden] { display: none; }
 .op-excnote svg { flex: none; width: 15px; height: 15px; margin-top: 1px; color: var(--warn); }
+@media (max-width: 760px) { .op-sec > .card-head:has(.op-counts) { flex-wrap: wrap; } .op-sec > .card-head > .op-counts { flex: 1 1 100%; margin-left: 0; } }
