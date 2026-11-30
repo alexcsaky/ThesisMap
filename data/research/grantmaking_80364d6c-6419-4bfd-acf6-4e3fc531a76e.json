@@ -1,18 +1,10 @@
 {
- "id": "grantmaking:80364d6c-6419-4bfd-acf6-4e3fc531a76e",
- "title": "Doom Debates — Serious AI X-Risk Debates as Mainstream Infotainment",
- "source_url": "https://app.grantmaking.ai/projects/3f96c1e8-4d00-4b86-85f2-16b9b57d630a",
- "ran_at": "2026-11-29T02:52:27.746Z",
- "llm": {
-  "enabled": false,
-  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
- },
- "text_chars": 11422,
  "claims": {
   "claims": [
    {
-    "span": "Michael Levitt (Nobel Prize)",
-    "type": "award",
+    "span": "The show gets over 20,000 YouTube watch-hours/month and over 10,000 podcast downloads/month.",
+    "type": "traction",
+    "what_would_verify": "YouTube Studio analytics and podcast host download stats for recent months",
     "refs": {
      "arxiv": [],
      "dois": [],
@@ -21,15 +13,102 @@
      "urls": [],
      "orgs": []
     },
-    "extracted_by": "rules",
-    "verdict": "could not check",
-    "reason": "No public API covers this kind of claim; needs web research.",
-    "method": "rules",
+    "extracted_by": "llm",
+    "verdict": "partly supported",
+    "reason": "The exact figures (20,000+ YouTube watch-hours/month, 10,000+ podcast downloads/month) appear only in Shapira's own Manifund project page and Doom Debates Substack. Other numbers he has given himself are broadly similar, but no independent source confirms the audience figures.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://manifund.org/projects/doom-debates---podcast--debate-show-to-help-ai-x-risk-discourse-go-mainstream",
+      "ok": true,
+      "detail": "Doom Debates — Serious AI X-Risk Debates & Analysis as Mainstream Infotainment"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lironshapira.substack.com/p/support-doom-debates",
+      "ok": true,
+      "detail": "Would You Consider Supporting Doom Debates?"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lironshapira.substack.com/p/liron-frame-fellowship-talk",
+      "ok": true,
+      "detail": "Why I Started Doom Debates & How to Succeed in AI Risk Communications"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://api.substack.com/feed/podcast/1777870.rss",
+      "ok": true,
+      "detail": "<![CDATA[Doom Debates!]]>"
+     }
+    ]
+   },
+   {
+    "span": "(For comparison, Dwarkesh Podcast is currently about 25x ahead of Doom Debates in terms of watch & listen time.)",
+    "type": "traction",
+    "what_would_verify": "Comparative public metrics of Dwarkesh Podcast vs Doom Debates",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "not found",
+    "reason": "No public source compares watch or listen time between Dwarkesh Podcast and Doom Debates, so the 25x figure can't be checked. Public figures do show Dwarkesh is far larger. A Dwarkesh YouTube page showed 1.48M subscribers and one video with 157K views. A third-party podcast directory listed about 1.54M total YouTube views for Doom Debates as of September 2025. These are subscriber and view counts, not watch time. Shapira's 'State of the Show 2026' post mentions a '25X' figure, but the snippet seen ties it to audience growth, not to a comparison with Dwarkesh. The full post was not reviewed because the search limit was reached.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.youtube.com/watch?v=0GMWxuYuxJI",
+      "ok": true,
+      "detail": "“I find it almost disturbing that the universe favors life this strongly”"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.podengine.ai/podcasts/doom-debates",
+      "ok": true,
+      "detail": "Doom Debates"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lironshapira.substack.com/p/support-doom-debates",
+      "ok": true,
+      "detail": "Would You Consider Supporting Doom Debates?"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lironshapira.substack.com/p/doom-debates-state-of-the-show-2026",
+      "ok": true,
+      "detail": "Doom Debates State of the Show 2026 - by Liron Shapira"
+     }
+    ]
+   },
+   {
+    "span": "Michael Levitt (Nobel Prize)",
+    "type": "traction",
+    "what_would_verify": "Doom Debates episode featuring Michael Levitt on YouTube/podcast feed",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "not found",
+    "reason": "Web research gave a verdict without a source it actually retrieved; treated as not found.",
+    "method": "llm+web",
     "evidence": []
    },
    {
     "span": "Moshe Vardi (Turing Award)",
-    "type": "award",
+    "type": "traction",
+    "what_would_verify": "Doom Debates episode featuring Moshe Vardi",
     "refs": {
      "arxiv": [],
      "dois": [],
@@ -38,21 +117,281 @@
      "urls": [],
      "orgs": []
     },
-    "extracted_by": "rules",
-    "verdict": "could not check",
-    "reason": "No public API covers this kind of claim; needs web research.",
-    "method": "rules",
+    "extracted_by": "llm",
+    "verdict": "partly supported",
+    "reason": "Moshe Vardi was a guest on Shapira's Doom Debates podcast. The episode exists, though the evidence for it comes from Shapira's own Substack. But the '(Turing Award)' label is wrong: Wikipedia, ACM and Rice sources show Vardi's honours include the Gödel Prize (2000), the Kanellakis Award (2005) and the Knuth Prize (2021), not the Turing Award.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lironshapira.substack.com/p/moshe-vardi-ai-doom-debate",
+      "ok": true,
+      "detail": "AI Will Take Our Jobs But SPARE Our Lives —Top AI Professor Moshe Vardi (Rice University)"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lironshapira.substack.com/p/support-doom-debates",
+      "ok": true,
+      "detail": "Would You Consider Supporting Doom Debates?"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://en.wikipedia.org/wiki/Moshe_Vardi",
+      "ok": true,
+      "detail": "Moshe Vardi"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.acm.org/media-center/2021/june/sigact-knuth-godel-prizes-2021",
+      "ok": true,
+      "detail": "ACM SIGACT Announces 2021 Knuth And Gӧdel Prizes"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://news.rice.edu/news/2021/moshe-vardi-wins-knuth-prize",
+      "ok": true,
+      "detail": "Moshe Vardi wins Knuth Prize"
+     }
+    ]
+   },
+   {
+    "span": "Vitalik Buterin",
+    "type": "traction",
+    "what_would_verify": "Doom Debates episode featuring Vitalik Buterin",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "partly supported",
+    "reason": "The claim is just a name and doesn't say what the connection is, so it can't be fully checked. Liron Shapira's own Substack has a Doom Debates episode titled 'Debate with Vitalik Buterin', and independent crypto media reported Buterin publicly disputing Shapira's prediction that AI could crash Bitcoin. That confirms a real professional link, but the debate episode itself is documented mainly by the applicant's own pages.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lironshapira.substack.com/p/debate-with-vitalik-buterin-will",
+      "ok": true,
+      "detail": "Debate with Vitalik Buterin — Will “d/acc” Protect Humanity from Superintelligent AI?"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://podcasts.apple.com/si/podcast/doom-debates/id1751366208",
+      "ok": true,
+      "detail": "Doom Debates - Podcast - Apple Podcasts"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://civic.ai/doom-debate/",
+      "ok": true,
+      "detail": "Doom Debate — Civic AI"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.tradingview.com/news/cryptobriefing:d7dca81b7094b:0-vitalik-buterin-rejects-claims-ai-could-crash-bitcoin-by-50/",
+      "ok": true,
+      "detail": "Vitalik Buterin rejects claims AI could crash Bitcoin by 50% — TradingView News"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://cryptorank.io/news/feed/0369f-vitalik-buterin-rejects-ai-warning-that-bitcoin-could-crash-50",
+      "ok": true,
+      "detail": "Vitalik Buterin Rejects AI Warning That Bitcoin Could Crash 50%"
+     }
+    ]
+   },
+   {
+    "span": "Max Tegmark",
+    "type": "traction",
+    "what_would_verify": "Doom Debates episode with Max Tegmark (and Dean Ball debate)",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "supported",
+    "reason": "The claim is only a name with no context. I read it as saying that Max Tegmark was a guest on Liron Shapira's podcast, Doom Debates, which is the most likely meaning. The Cognitive Revolution podcast, an independent source, published the episode 'Superintelligence: To Ban or Not to Ban? Max Tegmark & Dean Ball join Liron Shapira on Doom Debates'. If the applicant meant some other connection to Tegmark, that was not checked.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.cognitiverevolution.ai/supintelligence-to-ban-or-not-to-ban-max-tegmark-dean-ball-join-liron-shapira-on-doom-debates/",
+      "ok": true,
+      "detail": "Superintelligence: To Ban or Not to Ban? Max Tegmark & Dean Ball join Liron Shapira on Doom Debates"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://podcasts.apple.com/bb/podcast/doom-debates/id1751366208",
+      "ok": true,
+      "detail": "Doom Debates - Podcast - Apple Podcasts"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://x.com/liron/status/1989441273652969803",
+      "ok": true,
+      "detail": "Liron Shapira on X: \"𝘕𝘦𝘹𝘵 𝘞𝘦𝘦𝘬 𝘰𝘯 𝘋𝘰𝘰𝘮 𝘋𝘦𝘣𝘢𝘵𝘦𝘴: SHOULD WE BAN ARTIFICIAL SUPERINTELLIGENCE? Featuring: 👤 Max Tegmark (@tegmark) 👤 Dean Ball (@deanwball) This is the debate the world needs right now, between two of the clearest voices on both sides. Topics covered: ◻️ Should https://t.co/btG8lo5Acn\" / X"
+     }
+    ]
+   },
+   {
+    "span": "Eliezer Yudkowsky (interview on separate channel)",
+    "type": "traction",
+    "what_would_verify": "Published interview with Yudkowsky by Liron Shapira on another channel",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "supported",
+    "reason": "In July 2025 Liron Shapira posted on X that an interview with Eliezer Yudkowsky was 'officially confirmed' as part of Yudkowsky's book tour and that it would 'be published on my personal YouTube channel'. A later post said it would premiere on that channel. His Doom Debates podcast feed links to the interview video (youtube.com/watch?v=wQtpSQmMNP0), separately from the Doom Debates episodes. All of these sources are Liron's own, so they show the interview exists rather than independently confirming it. I hit the search limit before I could find a third-party source or open the video page itself.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://x.com/liron/status/1946217062109466944",
+      "ok": true,
+      "detail": "Liron Shapira on X: \"GET READY FOR THE ELIEZER YUDKOWSKY INTERVIEW — OFFICIALLY CONFIRMED! I’m excited to be interviewing the original AI alignment person as part of his upcoming book tour. (It’ll be published on my personal YouTube channel.) This’ll be a big one for me personally. Like Morpheus … / X"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://x.com/liron/status/1967421747218522325",
+      "ok": true,
+      "detail": "Liron Shapira on X: \"THE ELIEZER YUDKOWSKY INTERVIEW IS PREMIERING TOMORROW @ 9:00AM PT 🚨 I can't believe it… We are entering the launch week for 𝘐𝘧 𝘈𝘯𝘺𝘰𝘯𝘦 𝘉𝘶𝘪𝘭𝘥𝘴 𝘐𝘵, 𝘌𝘷𝘦𝘳𝘺𝘰𝘯𝘦 𝘋𝘪𝘦𝘴 by @ESYudkowsky & @So8res! 🏗️🤖→⚰️⚰️⚰️ This is a hell of a book. I highly recommend i… / X"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://api.substack.com/feed/podcast/1777870.rss",
+      "ok": true,
+      "detail": "<![CDATA[Doom Debates!]]>"
+     }
+    ]
+   },
+   {
+    "span": "Dr. Phil, Jubilee \"Middle Ground\", Destiny, Mike Israetel, Rob Miles, Siliconversations, Wes Roth, Robert Wright, Steve Bannon's War Room",
+    "type": "other",
+    "what_would_verify": "Published appearances/collaborations or invitation correspondence",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [
+      "Middle Ground"
+     ],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "not found",
+    "reason": "I couldn't check this claim. My first search failed because of a bug in my code, and every search after that was blocked by the tool's usage limit. So I found no evidence either for or against Liron Shapira appearing on any of the shows or channels listed.",
+    "method": "llm+web",
     "evidence": []
+   },
+   {
+    "span": "We spend $150k/year on production.",
+    "type": "other",
+    "what_would_verify": "Financial records, producer payroll",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "partly supported",
+    "reason": "Shapira's own Substack post and the Manifund project page he wrote for Doom Debates both say \"We spend $150k/year on production\" ($120k producer salary plus $30k for interns and outside help). I found no independent source, such as audited accounts or a statement from Manifund, that confirms the actual spending. His other posts give similar figures: expenses \"over $100k/yr\" and a \"$200,000-a-year production budget\" in 2026.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lironshapira.substack.com/p/support-doom-debates",
+      "ok": true,
+      "detail": "Would You Consider Supporting Doom Debates?"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://manifund.org/projects/doom-debates---podcast--debate-show-to-help-ai-x-risk-discourse-go-mainstream",
+      "ok": true,
+      "detail": "Doom Debates — Serious AI X-Risk Debates & Analysis as Mainstream Infotainment"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://grantmaking.aisafety.com/projects/88874576-5807-4728-89ee-35ac9f8981cc",
+      "ok": true,
+      "detail": "Doom Debates — Serious AI X-Risk Debates & Analysis as Mainstream Infotainment"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lironshapira.substack.com/p/doom-debates-state-of-the-show-2026",
+      "ok": true,
+      "detail": "Doom Debates State of the Show 2026 - by Liron Shapira"
+     }
+    ]
+   },
+   {
+    "span": "I have not been drawing any income from Doom Debates in 2024-2025",
+    "type": "other",
+    "what_would_verify": "Doom Debates financial statements / payroll records",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "partly supported",
+    "reason": "The applicant has repeatedly said in public that he takes no income from Doom Debates. On his Substack he says he has drawn no income from the show in 2024-2025 and commits to drawing none in 2026-2027. The same wording appears on the show's Manifund project page, which he wrote himself. I found no independent source, such as financial records from the fiscal sponsor, Manifund, or a third-party report, that confirms this, so the claim rests only on his own statements.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://manifund.org/projects/doom-debates---podcast--debate-show-to-help-ai-x-risk-discourse-go-mainstream",
+      "ok": true,
+      "detail": "Doom Debates — Serious AI X-Risk Debates & Analysis as Mainstream Infotainment"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lironshapira.substack.com/p/support-doom-debates",
+      "ok": true,
+      "detail": "Would You Consider Supporting Doom Debates?"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lironshapira.substack.com/p/doom-debates-state-of-the-show-2026",
+      "ok": true,
+      "detail": "Doom Debates State of the Show 2026 - by Liron Shapira"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lironshapira.substack.com/p/become-a-mission-partner",
+      "ok": true,
+      "detail": "Donate to Doom Debates — YOU can meaningfully contribute to lowering AI x-risk!"
+     }
+    ]
    }
   ],
   "tally": {
-   "supported": 0,
-   "partly supported": 0,
+   "supported": 2,
+   "partly supported": 5,
    "contradicted": 0,
-   "not found": 0,
-   "could not check": 2
+   "not found": 3,
+   "could not check": 0
   },
-  "method": "pattern rules + public APIs"
+  "method": "claude + public APIs"
  },
  "delivery": {
   "status": "poor record",
@@ -76,13 +415,92 @@
     "comparison": null
    }
   ],
-  "method": "Manifund MCP; outcome from presence and timing of reports"
+  "method": "Manifund MCP + Claude comparison of promises and reports"
  },
  "structure": {
-  "steps": [],
-  "step_support": {},
-  "method": "sentence-to-step matching (rules)",
-  "runs": 1
+  "steps": [
+   {
+    "span": "Funding production operations (e.g. research, content prep, editing, guest outreach) accelerates the show's growth & impact snowball, wherein a larger audience attracts higher-caliber guests who attract a larger audience.",
+    "maps_to": []
+   },
+   {
+    "span": "Produce a consistent stream of high-quality interviews and debates with thought leaders across a wide spectrum of AI x-risk positions",
+    "maps_to": []
+   },
+   {
+    "span": "These help move the Overton window to where everyone is expected to have a thoughtful position on AI extinction risk, and ideally one that doesn’t dismiss it as meaningless or &lt;1% chance.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s4",
+      "label": "Restraint looks futile without coordination",
+      "confidence": 0.15
+     },
+     {
+      "template": "race-to-deploy",
+      "step": "s2",
+      "label": "Safety is traded for speed",
+      "confidence": 0.12
+     }
+    ]
+   },
+   {
+    "span": "Since 2024, we’ve been building society-wide common knowledge that experts, leaders, and famous people of every kind are taking AI extinction risk seriously.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s4",
+      "label": "Restraint looks futile without coordination",
+      "confidence": 0.15
+     },
+     {
+      "template": "race-to-deploy",
+      "step": "s1",
+      "label": "Actors race for decisive advantage",
+      "confidence": 0.02
+     }
+    ]
+   },
+   {
+    "span": "We plan to help millions gain a deeper, more nuanced, more useful, and more actionable understanding of AI extinction risk.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s2",
+      "label": "Safety is traded for speed",
+      "confidence": 0.12
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s4": {
+    "mean": 0.15,
+    "spread": 0,
+    "span": "These help move the Overton window to where everyone is expected to have a thoughtful position on AI extinction risk, and ideally one that doesn’t dismiss it as meaningless or &lt;1% chance.",
+    "runs": 3
+   },
+   "race-to-deploy:s2": {
+    "mean": 0.12,
+    "spread": 0.05,
+    "span": "These help move the Overton window to where everyone is expected to have a thoughtful position on AI extinction risk, and ideally one that doesn’t dismiss it as meaningless or &lt;1% chance.",
+    "runs": 3
+   },
+   "race-to-deploy:s1": {
+    "mean": 0.02,
+    "spread": 0.05,
+    "span": "Since 2024, we’ve been building society-wide common knowledge that experts, leaders, and famous people of every kind are taking AI extinction risk seriously.",
+    "runs": 3
+   },
+   "race-to-deploy:s5": {
+    "mean": 0.03,
+    "spread": 0.1,
+    "span": "Since 2024, we’ve been building society-wide common knowledge that experts, leaders, and famous people of every kind are taking AI extinction risk seriously.",
+    "runs": 3
+   }
+  },
+  "method": "Claude, 3 independent readings in shuffled order (mean and spread)",
+  "runs": 3
  },
  "review": {
   "budget": {
@@ -110,16 +528,198 @@
    "budget_lines": 1,
    "success_criteria": false
   },
-  "panel": null,
-  "criteria": null,
-  "overall_median": null,
-  "method": "evidence only (no Claude reviewers without a key)"
+  "panel": [
+   {
+    "reviewer": "methods",
+    "scores": [
+     {
+      "criterion": "specificity_and_feasibility",
+      "score": 3,
+      "reason": "This is an ongoing show with a demonstrated production track record, which makes continued output feasible. The plan itself is generic, though: there are no milestones, no episode targets, and no success criteria. The application text is also duplicated.",
+      "quote": "Produce a consistent stream of high-quality interviews and debates with thought leaders across a wide spectrum of AI x-risk positions"
+     },
+     {
+      "criterion": "budget_fits_scope",
+      "score": 3,
+      "reason": "The budget lines ($120k producer, $30k interns) add up to the stated $150k/year. Even so, $50k is presented as covering the show 'to the end of 2026', which is unclear relative to that burn rate. The ask is high compared with typical comms grants, but plausible for a running production. The host's self-funding is only a claim.",
+      "quote": "We spend $150k/year on production. $50k gets us to the end of 2026:"
+     },
+     {
+      "criterion": "novelty_given_prior_work",
+      "score": 4,
+      "reason": "A debate-format show focused specifically on AI x-risk appears to be a distinct niche. The prior-art check found no similar listings, and the testimonials (unverified) say the same.",
+      "quote": "it doesn’t seem like other projects are directly competing with us to fill the same gap."
+     },
+     {
+      "criterion": "theory_of_change",
+      "score": 2,
+      "reason": "The plausible mechanism is a snowball of audience growth and guest quality, followed by an Overton window shift. However, the 10-100x growth claim is speculative. The application offers no measurement of attitude change and no outcome evidence that would show minds actually change.",
+      "quote": "we believe Doom Debates is well positioned to grow these metrics by 10-100x in the next 1-3 years."
+     }
+    ]
+   },
+   {
+    "reviewer": "grantmaker",
+    "scores": [
+     {
+      "criterion": "specificity_and_feasibility",
+      "score": 3,
+      "reason": "An existing show with a track record of named guests and stated metrics makes continued production feasible. However, the application has no milestones or success criteria, and the plan amounts to 'continue to' produce content.",
+      "quote": "Produce a consistent stream of high-quality interviews and debates with thought leaders across a wide spectrum of AI x-risk positions"
+     },
+     {
+      "criterion": "budget_fits_scope",
+      "score": 3,
+      "reason": "$150k/year for a producer plus interns is reasonable for a podcast, and the host is unpaid. The $50k ask is framed confusingly as 'gets us to the end of 2026' without explaining the funding gap or other sources. It also sits high relative to comparable comms grants.",
+      "quote": "We spend $150k/year on production. $50k gets us to the end of 2026:"
+     },
+     {
+      "criterion": "novelty_given_prior_work",
+      "score": 4,
+      "reason": "A debate-format show dedicated to x-risk with mainstream crossover appears to be a genuine niche, and third-party quotes support this. The claim of no competitors should still be treated as a claim rather than a fact.",
+      "quote": "it doesn’t seem like other projects are directly competing with us to fill the same gap."
+     },
+     {
+      "criterion": "theory_of_change",
+      "score": 3,
+      "reason": "The Overton-window and common-knowledge story is plausible but loose. Growth of 10-100x is speculative and depends on exogenous interest. The application gives no measure of attitude change or of actionable outcomes beyond reach.",
+      "quote": "These impacts scale with the show's audience and caliber of guests."
+     }
+    ]
+   },
+   {
+    "reviewer": "sceptic",
+    "scores": [
+     {
+      "criterion": "specificity_and_feasibility",
+      "score": 3,
+      "reason": "The show is ongoing, and the application gives concrete current metrics and a named team, which makes continuation feasible. However, it has no milestones and no success criteria. The '10-100x' growth claim is a hopeful range rather than a plan.",
+      "quote": "we believe Doom Debates is well positioned to grow these metrics by 10-100x in the next 1-3 years."
+     },
+     {
+      "criterion": "budget_fits_scope",
+      "score": 3,
+      "reason": "The budget is simple and plausible for continuing production, and the host forgoes salary. The $50k ask is high relative to comparable grants. It is also unclear how $50k against a $150k/yr burn 'gets us to the end of 2026'. Other funding is presumably assumed but never stated.",
+      "quote": "We spend $150k/year on production. $50k gets us to the end of 2026:"
+     },
+     {
+      "criterion": "novelty_given_prior_work",
+      "score": 3,
+      "reason": "No direct prior art was found, and a debate show dedicated to x-risk is a distinct niche. Still, many AI podcasts already cover x-risk (Dwarkesh, Cognitive Revolution, MLST, Robert Wright). The claim of no competition is asserted rather than shown.",
+      "quote": ""
+     },
+     {
+      "criterion": "theory_of_change",
+      "score": 2,
+      "reason": "The theory of change runs from audience reach to an Overton shift. This chain is plausible but unmeasured, with no outcome metrics beyond watch-hours. Growth is premised on an anticipated rise in mainstream interest. There are also risks: preaching to the converted, a polarizing 'doom' brand, and debates that platform dismissive views. None of these are addressed.",
+      "quote": "These help move the Overton window to where everyone is expected to have a thoughtful position on AI extinction risk"
+     }
+    ]
+   }
+  ],
+  "criteria": {
+   "specificity_and_feasibility": {
+    "median": 3,
+    "min": 3,
+    "max": 3,
+    "notes": [
+     {
+      "reason": "This is an ongoing show with a demonstrated production track record, which makes continued output feasible. The plan itself is generic, though: there are no milestones, no episode targets, and no success criteria. The application text is also duplicated.",
+      "quote": "Produce a consistent stream of high-quality interviews and debates with thought leaders across a wide spectrum of AI x-risk positions"
+     },
+     {
+      "reason": "An existing show with a track record of named guests and stated metrics makes continued production feasible. However, the application has no milestones or success criteria, and the plan amounts to 'continue to' produce content.",
+      "quote": "Produce a consistent stream of high-quality interviews and debates with thought leaders across a wide spectrum of AI x-risk positions"
+     },
+     {
+      "reason": "The show is ongoing, and the application gives concrete current metrics and a named team, which makes continuation feasible. However, it has no milestones and no success criteria. The '10-100x' growth claim is a hopeful range rather than a plan.",
+      "quote": "we believe Doom Debates is well positioned to grow these metrics by 10-100x in the next 1-3 years."
+     }
+    ]
+   },
+   "budget_fits_scope": {
+    "median": 3,
+    "min": 3,
+    "max": 3,
+    "notes": [
+     {
+      "reason": "The budget lines ($120k producer, $30k interns) add up to the stated $150k/year. Even so, $50k is presented as covering the show 'to the end of 2026', which is unclear relative to that burn rate. The ask is high compared with typical comms grants, but plausible for a running production. The host's self-funding is only a claim.",
+      "quote": "We spend $150k/year on production. $50k gets us to the end of 2026:"
+     },
+     {
+      "reason": "$150k/year for a producer plus interns is reasonable for a podcast, and the host is unpaid. The $50k ask is framed confusingly as 'gets us to the end of 2026' without explaining the funding gap or other sources. It also sits high relative to comparable comms grants.",
+      "quote": "We spend $150k/year on production. $50k gets us to the end of 2026:"
+     },
+     {
+      "reason": "The budget is simple and plausible for continuing production, and the host forgoes salary. The $50k ask is high relative to comparable grants. It is also unclear how $50k against a $150k/yr burn 'gets us to the end of 2026'. Other funding is presumably assumed but never stated.",
+      "quote": "We spend $150k/year on production. $50k gets us to the end of 2026:"
+     }
+    ]
+   },
+   "novelty_given_prior_work": {
+    "median": 4,
+    "min": 3,
+    "max": 4,
+    "notes": [
+     {
+      "reason": "A debate-format show focused specifically on AI x-risk appears to be a distinct niche. The prior-art check found no similar listings, and the testimonials (unverified) say the same.",
+      "quote": "it doesn’t seem like other projects are directly competing with us to fill the same gap."
+     },
+     {
+      "reason": "A debate-format show dedicated to x-risk with mainstream crossover appears to be a genuine niche, and third-party quotes support this. The claim of no competitors should still be treated as a claim rather than a fact.",
+      "quote": "it doesn’t seem like other projects are directly competing with us to fill the same gap."
+     },
+     {
+      "reason": "No direct prior art was found, and a debate show dedicated to x-risk is a distinct niche. Still, many AI podcasts already cover x-risk (Dwarkesh, Cognitive Revolution, MLST, Robert Wright). The claim of no competition is asserted rather than shown.",
+      "quote": ""
+     }
+    ]
+   },
+   "theory_of_change": {
+    "median": 2,
+    "min": 2,
+    "max": 3,
+    "notes": [
+     {
+      "reason": "The plausible mechanism is a snowball of audience growth and guest quality, followed by an Overton window shift. However, the 10-100x growth claim is speculative. The application offers no measurement of attitude change and no outcome evidence that would show minds actually change.",
+      "quote": "we believe Doom Debates is well positioned to grow these metrics by 10-100x in the next 1-3 years."
+     },
+     {
+      "reason": "The Overton-window and common-knowledge story is plausible but loose. Growth of 10-100x is speculative and depends on exogenous interest. The application gives no measure of attitude change or of actionable outcomes beyond reach.",
+      "quote": "These impacts scale with the show's audience and caliber of guests."
+     },
+     {
+      "reason": "The theory of change runs from audience reach to an Overton shift. This chain is plausible but unmeasured, with no outcome metrics beyond watch-hours. Growth is premised on an anticipated rise in mainstream interest. There are also risks: preaching to the converted, a polarizing 'doom' brand, and debates that platform dismissive views. None of these are addressed.",
+      "quote": "These help move the Overton window to where everyone is expected to have a thoughtful position on AI extinction risk"
+     }
+    ]
+   }
+  },
+  "overall_median": 3,
+  "method": "3 Claude reviewers with different briefs, shuffled order; median and range"
  },
- "seconds": 1,
+ "id": "grantmaking:80364d6c-6419-4bfd-acf6-4e3fc531a76e",
+ "title": "Doom Debates — Serious AI X-Risk Debates as Mainstream Infotainment",
+ "source_url": "https://app.grantmaking.ai/projects/3f96c1e8-4d00-4b86-85f2-16b9b57d630a",
+ "ran_at": "2026-11-29T23:55:31.987Z",
+ "llm": {
+  "enabled": true,
+  "model": "claude-opus-5-5",
+  "worker_model": "claude-opus-5-5"
+ },
+ "text_chars": 11422,
+ "seconds": 85,
  "llm_usage": {
-  "calls": 0,
-  "input_tokens": 0,
-  "output_tokens": 0,
-  "web_searches": 0
- }
+  "calls": 18,
+  "input_tokens": 328645,
+  "output_tokens": 16840,
+  "web_searches": 38,
+  "cost_usd_list": 2.0314
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
 }

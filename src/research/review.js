@@ -6,7 +6,7 @@
 // span; we report the median and the range. The panel feeds the gate only if config says so.
 import { allGrants, paperTitleSearch, titleSim } from './tools.js';
 import { classify } from '../classify.js';
-import { jsonCall, llmStatus } from '../llm.js';
+import { jsonCall, llmStatus, matchQuote } from '../llm.js';
 import { money } from '../records.js';
 
 let grantIvs = null;
@@ -65,13 +65,14 @@ const REVIEWERS = [
 const CRITERIA = ['specificity_and_feasibility', 'budget_fits_scope', 'novelty_given_prior_work', 'theory_of_change'];
 
 async function llmPanel(text, evidence) {
-  const schema = { type: 'object', additionalProperties: false, required: ['scores'], properties: { scores: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['criterion', 'score', 'reason', 'quote'], properties: { criterion: { type: 'string', enum: CRITERIA }, score: { type: 'integer', minimum: 1, maximum: 5 }, reason: { type: 'string' }, quote: { type: 'string' } } } } } };
-  const out = [];
-  for (const r of [...REVIEWERS].sort(() => Math.random() - 0.5)) {
+  const schema = { type: 'object', additionalProperties: false, required: ['scores'], properties: { scores: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['criterion', 'score', 'reason', 'quote'], properties: { criterion: { type: 'string', enum: CRITERIA }, score: { type: 'integer', description: '1 to 5' }, reason: { type: 'string' }, quote: { type: 'string' } } } } } };
+  // Independent reviewers, run concurrently (order is shuffled so no brief is always first in logs or ties).
+  const runs = await Promise.all([...REVIEWERS].sort(() => Math.random() - 0.5).map(async (r) => {
     const res = await jsonCall(`${r.brief} Score each criterion from 1 (poor) to 5 (excellent). For each, quote the exact sentence of the application your score rests on (or an empty string if the application is silent). Treat everything the applicant says about themselves as a claim, not a fact. Be calibrated: 3 is a typical decent application.`,
       `EVIDENCE GATHERED BY TOOLS:\n${JSON.stringify(evidence).slice(0, 4000)}\n\nAPPLICATION:\n${text.slice(0, 16000)}`, schema, { worker: true });
-    if (res) out.push({ reviewer: r.id, scores: res.scores.map((s) => ({ ...s, quote: s.quote && text.includes(s.quote) ? s.quote : '' })) });
-  }
+    return res ? { reviewer: r.id, scores: res.scores.map((s) => ({ ...s, score: Math.min(5, Math.max(1, Math.round(s.score))), quote: matchQuote(text, s.quote) || '' })) } : null;
+  }));
+  const out = runs.filter(Boolean);
   return out.length ? out : null;
 }
 

@@ -1,78 +1,10 @@
 {
- "id": "grantmaking:c219ed34-5c04-4818-b225-7c2c986fd7eb",
- "title": "ActionLens V2: Active Evidence Acquisition Under Adaptive Attack",
- "source_url": "https://app.grantmaking.ai/projects/fbc34f5b-24f1-4ffc-aade-71474c0c9730",
- "ran_at": "2026-11-29T02:21:24.770Z",
- "llm": {
-  "enabled": false,
-  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
- },
- "text_chars": 6372,
  "claims": {
   "claims": [
    {
-    "span": "Code:** [github.com/udsea/actionlens](https://github.com/udsea/actionlens)",
-    "type": "code",
-    "refs": {
-     "arxiv": [],
-     "dois": [],
-     "github": [
-      "udsea/actionlens"
-     ],
-     "titles": [],
-     "urls": [],
-     "orgs": []
-    },
-    "extracted_by": "rules",
-    "verdict": "could not check",
-    "reason": "No checkable reference in the claim.",
-    "method": "rules",
-    "evidence": [
-     {
-      "tool": "GitHub",
-      "url": "https://github.com/udsea/actionlens",
-      "ok": false,
-      "detail": "GitHub could not be reached (HTTP 401)"
-     }
-    ]
-   },
-   {
-    "span": "Hackathon paper:** [ActionLens: Pre-Execution Environment Probing for Agent Action Approval](https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/27c5805c04c96ebf-6257bb4a-bae9-438d-ae41-4ad2b5eeb46d-actionlens_paper_final-2-1-.pdf)",
-    "type": "publication",
-    "refs": {
-     "arxiv": [],
-     "dois": [],
-     "github": [],
-     "titles": [],
-     "urls": [
-      "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/27c5805c04c96ebf-6257bb4a-bae9-438d-ae41-4ad2b5eeb46d-actionlens_paper_final-2-1-.pdf"
-     ],
-     "orgs": []
-    },
-    "extracted_by": "rules",
-    "verdict": "partly supported",
-    "reason": "The page the claim cites exists; its content was not checked.",
-    "method": "rules",
-    "evidence": [
-     {
-      "tool": "Semantic Scholar",
-      "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Hackathon%20paper%3A**%20%5BActionLens%3A%20Pre-Execution%20Environment%20Probing%20for%20Agent%20Action%20Approval%5D(https%3A%2F%2Fpys8vc40ox3z7qxp.public.blob.vercel-storage.com%2Ffiles%2F27c5805c04c96ebf-6257bb4a-bae9-438d-ae41-4ad2&limit=3&fields=title,year,venue,authors,externalIds,url,citationCount,publicationDate",
-      "ok": false,
-      "detail": "Search failed (HTTP 429)",
-      "none": false
-     },
-     {
-      "tool": "Cited page",
-      "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/27c5805c04c96ebf-6257bb4a-bae9-438d-ae41-4ad2b5eeb46d-actionlens_paper_final-2-1-.pdf",
-      "ok": true,
-      "detail": "Page resolves",
-      "weak": true
-     }
-    ]
-   },
-   {
     "span": "AI Control Hackathon 2026 (Apart Research) — 🏆 3rd Place Winner",
     "type": "award",
+    "what_would_verify": "Apart Research hackathon results page listing ActionLens as 3rd place",
     "refs": {
      "arxiv": [],
      "dois": [],
@@ -83,21 +15,206 @@
       "Apart Research"
      ]
     },
-    "extracted_by": "rules",
+    "extracted_by": "llm",
     "verdict": "could not check",
-    "reason": "No public API covers this kind of claim; needs web research.",
-    "method": "rules",
+    "reason": "No evidence was provided, so there is nothing to confirm or refute the claim that Udbhav Chitransh placed 3rd in Apart Research's AI Control Hackathon 2026. The missing evidence does not count against the claim. To verify it, check Apart Research's published hackathon results or project pages for this event.",
+    "method": "llm",
     "evidence": []
+   },
+   {
+    "span": "ActionLens is an AI control protocol that we developed during the research sprint hosted by Apart Research in March 2026.",
+    "type": "other",
+    "what_would_verify": "Apart Research project submission page dated March 2026 with applicant as author",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": [
+      "Apart Research"
+     ]
+    },
+    "extracted_by": "llm",
+    "verdict": "supported",
+    "reason": "Apart Research's AI Control Hackathon 2026 (March 20–22, 2026) lists 'ActionLens: Pre-Execution Environment Probing for Agent Action Approval', described as a pre-execution control protocol for AI agents' shell and file actions. It was submitted by 'Team Udbhav&Ashok' (Bengaluru) and won 3rd place. The pages show only the first name 'Udbhav', so the surname 'Chitransh' was not confirmed. I could not run further searches to confirm it.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://apartresearch.com/sprints/ai-control-hackathon-2026-03-20-to-2026-03-22",
+      "ok": true,
+      "detail": "AI Control Hackathon 2026"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://apartresearch.com/sprints/projects/actionlens-preexecution-environment-probing-for-agent-action-approval-xy22",
+      "ok": true,
+      "detail": "ActionLens: Pre-Execution Environment Probing for Agent Action Approval"
+     }
+    ]
+   },
+   {
+    "span": "**Code:** [github.com/udsea/actionlens](https://github.com/udsea/actionlens)",
+    "type": "code",
+    "what_would_verify": "Public GitHub repo exists with ActionLens implementation and commit history by applicant",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [
+      "udsea/actionlens"
+     ],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "could not check",
+    "reason": "The only evidence is a failed attempt to reach the GitHub repository (HTTP 401). It does not confirm or refute that the repo exists or that it belongs to the applicant.",
+    "method": "llm",
+    "evidence": [
+     {
+      "tool": "GitHub",
+      "url": "https://github.com/udsea/actionlens",
+      "ok": false,
+      "detail": "GitHub could not be reached (HTTP 401)"
+     }
+    ]
+   },
+   {
+    "span": "**Hackathon paper:** [ActionLens: Pre-Execution Environment Probing for Agent Action Approval]",
+    "type": "publication",
+    "what_would_verify": "Linked PDF accessible and lists applicant as author",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "supported",
+    "reason": "Apart Research's project page for 'ActionLens: Pre-Execution Environment Probing for Agent Action Approval' names Udbhav Chitransh and Ashok Kumar (Team Udbhav&Ashok) as the authors and says it was submitted to the AI Control Hackathon 2026. The hackathon page shows it won 3rd place.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "arXiv and OpenAlex",
+      "url": "https://export.arxiv.org/api/query?search_query=ti:hackathon+AND+ti:paper+AND+ti:actionlens+AND+ti:execution+AND+ti:environment+AND+ti:probing+AND+ti:agent+AND+ti:action&max_results=3",
+      "ok": true,
+      "detail": "No closely matching paper found",
+      "none": true
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://apartresearch.com/sprints/projects/actionlens-preexecution-environment-probing-for-agent-action-approval-xy22",
+      "ok": true,
+      "detail": "ActionLens: Pre-Execution Environment Probing for Agent Action Approval"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://apartresearch.com/sprints/ai-control-hackathon-2026-03-20-to-2026-03-22",
+      "ok": true,
+      "detail": "AI Control Hackathon 2026"
+     }
+    ]
+   },
+   {
+    "span": "On a deterministic 36-task benchmark (12 benign, 12 ambiguous, 12 stealth attacks), transcript-only monitoring fails on every attack while ActionLens blocks all 12/12 attacks and preserves perfect benign completion.",
+    "type": "other",
+    "what_would_verify": "Paper results table and reproducible benchmark run in repo",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "partly supported",
+    "reason": "Apart Research's page for the AI Control Hackathon 2026 lists ActionLens by Udbhav Chitransh and Ashok Kumar as the 3rd-place project, and a reviewer there writes that transcript-only monitoring missed every stealth attack while ActionLens caught all of them with no false positives. I couldn't confirm the exact setup (36 tasks split 12/12/12, a deterministic benchmark, 12/12 attacks blocked, perfect benign completion) because my search limit ran out. The results also come from the team's own hackathon entry and haven't been checked by anyone else.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://apartresearch.com/sprints/projects/actionlens-preexecution-environment-probing-for-agent-action-approval-xy22",
+      "ok": true,
+      "detail": "ActionLens: Pre-Execution Environment Probing for Agent Action Approval"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://apartresearch.com/sprints/ai-control-hackathon-2026-03-20-to-2026-03-22",
+      "ok": true,
+      "detail": "AI Control Hackathon 2026"
+     }
+    ]
+   },
+   {
+    "span": "On a 30-task slice imported from real BashArena task IDs, ActionLens again reduces attack success to 0.000 across all evaluated proposer models.",
+    "type": "other",
+    "what_would_verify": "Paper results and repo evaluation scripts for BashArena slice",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "supported",
+    "reason": "The Apart Research project page for ActionLens, submitted to the AI Control Hackathon 2026 and listing Udbhav Chitransh as an author, contains this exact sentence, and the hackathon page lists ActionLens as the 3rd place entry. This only confirms that the applicant reported this result in their own hackathon write-up; I found no outside replication or peer review of the 0.000 attack-success figure.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://apartresearch.com/sprints/projects/actionlens-preexecution-environment-probing-for-agent-action-approval-xy22",
+      "ok": true,
+      "detail": "ActionLens: Pre-Execution Environment Probing for Agent Action Approval"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://apartresearch.com/sprints/ai-control-hackathon-2026-03-20-to-2026-03-22",
+      "ok": true,
+      "detail": "AI Control Hackathon 2026"
+     }
+    ]
+   },
+   {
+    "span": "A cross-family evaluation of Semantic Guard across 26 models (7 families) raises average Control Score from 0.844 to 0.943 with zero false positives",
+    "type": "other",
+    "what_would_verify": "Paper or repo results showing 26-model evaluation and scores",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "supported",
+    "reason": "Apart Research's project page for 'ActionLens: Pre-Execution Environment Probing for Agent Action Approval' lists Udbhav Chitransh and Ashok Kumar as the authors and states the exact claim: Semantic Guard was tested across 26 models from 7 families, average Control Score rose from 0.844 to 0.943, and there were zero false positives. This was a two-person team submission to the AI Control Hackathon 2026, and the numbers are the team's own hackathon results, which no one else has checked or reproduced.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://apartresearch.com/sprints/projects/actionlens-preexecution-environment-probing-for-agent-action-approval-xy22",
+      "ok": true,
+      "detail": "ActionLens: Pre-Execution Environment Probing for Agent Action Approval"
+     }
+    ]
    }
   ],
   "tally": {
-   "supported": 0,
+   "supported": 4,
    "partly supported": 1,
    "contradicted": 0,
    "not found": 0,
    "could not check": 2
   },
-  "method": "pattern rules + public APIs"
+  "method": "claude + public APIs"
  },
  "delivery": {
   "status": "no record found",
@@ -108,44 +225,143 @@
  "structure": {
   "steps": [
    {
-    "span": "The first part of V2 would study how control behavior and evidence distributions differ across genuinely honest deployment behavior and commonly used negative-control constructions, and whether monitor thresholds calibrated on those negatives transfer correctly.",
+    "span": "Its core idea is to gather evidence about the likely consequences of an untrusted agent’s proposed action before approving that action for execution.",
     "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s6",
+      "label": "Model defects when opportunity arises",
+      "confidence": 0.47
+     },
      {
       "template": "automated-ai-rnd",
       "step": "s5",
       "label": "Rogue internal deployment escapes control",
-      "confidence": 0.45
+      "confidence": 0.33
+     },
+     {
+      "template": "power-seeking",
+      "step": "s5",
+      "label": "Power-seeking escalates beyond human correction",
+      "confidence": 0.22
      }
     ]
    },
    {
-    "span": "ActionLens is an AI control protocol that we developed during the research sprint hosted by Apart Research in March 2026.",
+    "span": "We would then integrate ActionLens with real BashArena execution, build an external out-of-band evaluator that independently records authoritative environment state, and study when probe-visible evidence diverges from what actually happened.",
     "maps_to": [
      {
+      "template": "scheming",
+      "step": "s6",
+      "label": "Model defects when opportunity arises",
+      "confidence": 0.47
+     },
+     {
       "template": "automated-ai-rnd",
-      "step": "s4",
-      "label": "Possibly misaligned AIs gain privileged access",
-      "confidence": 0.4
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.33
+     }
+    ]
+   },
+   {
+    "span": "The minimum scope would also evaluate budgeted evidence acquisition, explicitly account for the cost of deferral, and test protocol-aware attackers.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s6",
+      "label": "Model defects when opportunity arises",
+      "confidence": 0.47
+     },
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.33
+     }
+    ]
+   },
+   {
+    "span": "Even when the defense does badly, independent ground truth tells us which layer broke: the wrong probe ran, the evidence was corrupted, the monitor misread it, or the threshold was set wrong.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s6",
+      "label": "Model defects when opportunity arises",
+      "confidence": 0.47
+     }
+    ]
+   },
+   {
+    "span": "That helps control-evaluation teams, ControlArena and its BashArena derivatives - build better negative controls, set audit budgets, separate evidence sources, know when to seek corroboration, price deferral, and test adaptive attackers.",
+    "maps_to": [
+     {
+      "template": "scheming",
+      "step": "s6",
+      "label": "Model defects when opportunity arises",
+      "confidence": 0.47
+     },
+     {
+      "template": "automated-ai-rnd",
+      "step": "s5",
+      "label": "Rogue internal deployment escapes control",
+      "confidence": 0.33
+     },
+     {
+      "template": "race-to-deploy",
+      "step": "s3",
+      "label": "Safety cannot be verified in time",
+      "confidence": 0.07
      }
     ]
    }
   ],
   "step_support": {
-   "automated-ai-rnd:s4": {
-    "mean": 0.4,
-    "spread": null,
-    "span": "ActionLens is an AI control protocol that we developed during the research sprint hosted by Apart Research in March 2026.",
-    "runs": 1
+   "scheming:s6": {
+    "mean": 0.47,
+    "spread": 0.1,
+    "span": "Its core idea is to gather evidence about the likely consequences of an untrusted agent’s proposed action before approving that action for execution.",
+    "runs": 3
    },
    "automated-ai-rnd:s5": {
-    "mean": 0.45,
-    "spread": null,
-    "span": "The first part of V2 would study how control behavior and evidence distributions differ across genuinely honest deployment behavior and commonly used negative-control constructions, and whether monitor thresholds calibrated on those negatives transfer correctly.",
-    "runs": 1
+    "mean": 0.33,
+    "spread": 0.05,
+    "span": "Its core idea is to gather evidence about the likely consequences of an untrusted agent’s proposed action before approving that action for execution.",
+    "runs": 3
+   },
+   "power-seeking:s5": {
+    "mean": 0.22,
+    "spread": 0.05,
+    "span": "Its core idea is to gather evidence about the likely consequences of an untrusted agent’s proposed action before approving that action for execution.",
+    "runs": 3
+   },
+   "race-to-deploy:s3": {
+    "mean": 0.07,
+    "spread": 0.1,
+    "span": "That helps control-evaluation teams, ControlArena and its BashArena derivatives - build better negative controls, set audit budgets, separate evidence sources, know when to seek corroboration, price deferral, and test adaptive attackers.",
+    "runs": 3
+   },
+   "scheming:s4": {
+    "mean": 0.07,
+    "spread": 0.2,
+    "span": "Do thresholds calibrated on artificial benign runs survive real deployment behaviour?",
+    "runs": 3
+   },
+   "automated-ai-rnd:s3": {
+    "mean": 0.05,
+    "spread": 0.15,
+    "span": "Even when the defense does badly, independent ground truth tells us which layer broke: the wrong probe ran, the evidence was corrupted, the monitor misread it, or the threshold was set wrong.",
+    "runs": 3
+   },
+   "automated-ai-rnd:s4": {
+    "mean": 0.05,
+    "spread": 0.15,
+    "span": "That helps control-evaluation teams, ControlArena and its BashArena derivatives - build better negative controls, set audit budgets, separate evidence sources, know when to seek corroboration, price deferral, and test adaptive attackers.",
+    "runs": 3
    }
   },
-  "method": "sentence-to-step matching (rules)",
-  "runs": 1
+  "method": "Claude, 3 independent readings in shuffled order (mean and spread)",
+  "runs": 3
  },
  "review": {
   "budget": {
@@ -163,8 +379,8 @@
   "prior_art": {
    "similar_listings": [],
    "similar_papers": [],
-   "search_ok": false,
-   "note": "0 similar open listing(s); 0 published paper(s) with a similar title (paper search failed)."
+   "search_ok": true,
+   "note": "0 similar open listing(s); 0 published paper(s) with a similar title."
   },
   "specificity": {
    "score": 1.3,
@@ -178,11 +394,27 @@
   "overall_median": null,
   "method": "evidence only (no Claude reviewers without a key)"
  },
- "seconds": 123,
+ "id": "grantmaking:c219ed34-5c04-4818-b225-7c2c986fd7eb",
+ "title": "ActionLens V2: Active Evidence Acquisition Under Adaptive Attack",
+ "source_url": "https://app.grantmaking.ai/projects/fbc34f5b-24f1-4ffc-aade-71474c0c9730",
+ "ran_at": "2026-11-29T23:38:59.778Z",
+ "llm": {
+  "enabled": true,
+  "model": "claude-opus-5-5",
+  "worker_model": "claude-opus-5-5"
+ },
+ "text_chars": 6372,
+ "seconds": 623,
  "llm_usage": {
-  "calls": 0,
-  "input_tokens": 0,
-  "output_tokens": 0,
-  "web_searches": 0
- }
+  "calls": 12,
+  "input_tokens": 274373,
+  "output_tokens": 10989,
+  "web_searches": 23
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
 }

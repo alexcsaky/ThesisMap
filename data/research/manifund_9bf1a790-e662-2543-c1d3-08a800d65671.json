@@ -1,51 +1,168 @@
 {
- "id": "manifund:9bf1a790-e662-2543-c1d3-08a800d65671",
- "title": "BASE Research at EA Global: New York City 2026 ",
- "source_url": "https://manifund.org/projects/base-research-at-ea-global-new-york-city-2026-",
- "ran_at": "2026-11-29T03:14:00.370Z",
- "llm": {
-  "enabled": false,
-  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
- },
- "text_chars": 2380,
  "claims": {
   "claims": [
    {
-    "span": "Funding-related engagements with Coefficient Giving and the Transformative AI Fund, strategy sessions with CBAI and the African Leadership Group, and discussions on biosecurity and governance differ in their preparation and stakeholders.",
-    "type": "prior_funding",
+    "span": "building on the current biosecurity track",
+    "type": "other",
+    "what_would_verify": "BASE Research website or program materials showing an existing biosecurity track in its fellowship",
     "refs": {
      "arxiv": [],
      "dois": [],
      "github": [],
      "titles": [],
      "urls": [],
-     "orgs": [
-      "Coefficient Giving"
-     ]
+     "orgs": []
     },
-    "extracted_by": "rules",
-    "verdict": "not found",
-    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
-    "method": "rules",
+    "extracted_by": "llm",
+    "verdict": "partly supported",
+    "reason": "Lawrence Wagner's own LinkedIn posts say his BASE Fellowship (run by Black in AI Safety & Ethics) has three tracks: catastrophic risk, biosecurity and responsible AI. An independent EdTech Innovation Hub article confirms that he announced the fellowship, but the part I could see doesn't mention a biosecurity track, so only his own posts confirm that track exists.",
+    "method": "llm+web",
     "evidence": [
      {
-      "tool": "grantmaking.ai grants database",
-      "url": "https://app.grantmaking.ai/database",
+      "tool": "Web search (Claude)",
+      "url": "https://www.linkedin.com/in/lawrence-wagner-2169b06/",
       "ok": true,
-      "none": true,
-      "detail": "No public grant found to lawrence wagner"
+      "detail": "Lawrence Wagner - Black in AI Safety & Ethics"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.linkedin.com/in/kyleigh-driscoll-sept31999/",
+      "ok": true,
+      "detail": "Kyleigh Driscoll - Systems Engineer at DEKA Research & ..."
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.edtechinnovationhub.com/news/black-in-ai-safety-and-ethics-opens-applications-for-first-base-fellowship",
+      "ok": true,
+      "detail": "BASE Fellowship opens applications for AI safety researchers"
      }
     ]
+   },
+   {
+    "span": "Improve the fellowship at BASE Research.",
+    "type": "other",
+    "what_would_verify": "Evidence that BASE Research runs a fellowship (website, past cohort listings)",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "partly supported",
+    "reason": "The quoted text reads more like a goal than a claim about the past, so there is no measurable improvement to check. Public sources do show that Lawrence Wagner leads the BASE Research fellowship. His own LinkedIn and Manifund pages call him Executive Director and co-founder of Black in AI Safety & Ethics (BASE) and say he oversaw fellowship projects, and a colleague's LinkedIn mentions presenting BASE with him. I found no independent source, such as an organiser page or third-party report, showing that he improved the fellowship.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.linkedin.com/in/lawrence-wagner/",
+      "ok": true,
+      "detail": "Lawrence Wagner - BASE Research"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.linkedin.com/in/lawrence-wagner-2169b06/",
+      "ok": true,
+      "detail": "Lawrence Wagner - Black in AI Safety & Ethics"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://manifund.org/projects/reducing-risk-in-ai-safety-through-expanding-capacity",
+      "ok": true,
+      "detail": "Reducing Risk in AI Safety Through Expanding Capacity."
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.linkedin.com/in/abigailyohannes/",
+      "ok": true,
+      "detail": "Abigail Yohannes M.S. - Ambient.ai"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.baseresearch.org/",
+      "ok": true,
+      "detail": "BASE Research"
+     }
+    ]
+   },
+   {
+    "span": "Distribute meetings across the four team members",
+    "type": "employment",
+    "what_would_verify": "BASE Research team page listing four executive team members",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "not found",
+    "reason": "I found no public source that mentions a Lawrence Wagner sharing out meetings among a four-person team. The claim describes an internal task that would rarely appear online. The searches turned up several unrelated people called Lawrence Wagner, and none could be matched to this applicant or this claim.",
+    "method": "llm+web",
+    "evidence": []
+   },
+   {
+    "span": "EA Global would have been the first time the BASE Research executive committee had met in person.",
+    "type": "other",
+    "what_would_verify": "Confirmation from team members that they have not previously met in person",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "not found",
+    "reason": "I found no public source that says whether the BASE Research executive committee had met in person before EA Global. Lawrence Wagner's Manifund profile lists a project called 'BASE Research at EA Global: New York City 2026', and other pages confirm he co-founded and runs BASE. But my search tool hit its usage limit before I could open that project page, and it is his own submission anyway, so it could not count as independent evidence.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://manifund.org/ltwagner28",
+      "ok": true,
+      "detail": "Manifund"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://manifund.org/projects/base-technical-ai-safety-training-initiative",
+      "ok": true,
+      "detail": "BASE Technical AI Safety Training Initiative"
+     }
+    ]
+   },
+   {
+    "span": "Round-trip flights from San Francisco and Seattle to New York",
+    "type": "other",
+    "what_would_verify": "Team members' locations in San Francisco and Seattle (profiles, team page)",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "not found",
+    "reason": "The quoted text doesn't say Lawrence Wagner did anything; it reads like a travel budget line item, and no public professional source mentions him in connection with round-trip flights from San Francisco and Seattle to New York. Searches returned only airline booking pages and unrelated profiles, so there was nothing to confirm or contradict.",
+    "method": "llm+web",
+    "evidence": []
    }
   ],
   "tally": {
    "supported": 0,
-   "partly supported": 0,
+   "partly supported": 2,
    "contradicted": 0,
-   "not found": 1,
+   "not found": 3,
    "could not check": 0
   },
-  "method": "pattern rules + public APIs"
+  "method": "claude + public APIs"
  },
  "delivery": {
   "status": "good record",
@@ -132,11 +249,28 @@
   "overall_median": null,
   "method": "evidence only (no Claude reviewers without a key)"
  },
- "seconds": 6,
+ "id": "manifund:9bf1a790-e662-2543-c1d3-08a800d65671",
+ "title": "BASE Research at EA Global: New York City 2026 ",
+ "source_url": "https://manifund.org/projects/base-research-at-ea-global-new-york-city-2026-",
+ "ran_at": "2026-11-29T23:56:55.236Z",
+ "llm": {
+  "enabled": true,
+  "model": "claude-opus-5-5",
+  "worker_model": "claude-opus-5-5"
+ },
+ "text_chars": 2380,
+ "seconds": 97,
  "llm_usage": {
-  "calls": 0,
-  "input_tokens": 0,
-  "output_tokens": 0,
-  "web_searches": 0
- }
+  "calls": 7,
+  "input_tokens": 166123,
+  "output_tokens": 5887,
+  "web_searches": 19,
+  "cost_usd_list": 0.9722
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
 }

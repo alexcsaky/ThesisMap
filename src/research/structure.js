@@ -5,7 +5,7 @@
 // Without Claude: each sentence is matched to step descriptions by content-word overlap plus intervention keywords.
 import { loadLibrary } from '../library.js';
 import { classify } from '../classify.js';
-import { jsonCall, llmStatus } from '../llm.js';
+import { jsonCall, llmStatus, matchQuote } from '../llm.js';
 
 const STOP = new Set('the and for that with this from into their they them are was were will would could should have has had not but our its can may such more than also about which while what when where how why who all any each other some most many very just only into onto over under between through using use used based being been make made work works new model models ai system systems step'.split(' '));
 const stem = (w) => w.replace(/(ing|ed|es|s|ly|ation|ment)$/, '');
@@ -43,14 +43,15 @@ export function readStructureRules(text) {
 async function readStructureLLM(text, runs = 3) {
   const idx = stepIndex();
   const schema = { type: 'object', additionalProperties: false, required: ['theory_of_change'], properties: { theory_of_change: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['span', 'maps_to'], properties: { span: { type: 'string' }, maps_to: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['key', 'confidence'], properties: { key: { type: 'string' }, confidence: { type: 'number' } } } } } } } } };
-  const results = [];
-  for (let r = 0; r < runs; r++) {
+  // Independent readings, run concurrently, each with the library in its own shuffled order.
+  const readings = await Promise.all(Array.from({ length: runs }, async () => {
     const shuffled = [...idx].sort(() => Math.random() - 0.5);
     const out = await jsonCall(
       'You read a funding application and write out its theory of change as an ordered list of steps (at most 6), each as an exact quote from the application (at most 300 characters). For each step, list which threat-model steps it would reduce, by key, with confidence 0 to 1. Only map where the application\'s work would plausibly affect that step; leave maps_to empty otherwise. Be conservative.',
       `THREAT-MODEL STEPS (key: label):\n${shuffled.map((s) => `${s.key}: ${s.label} (${s.template_name})`).join('\n')}\n\nAPPLICATION:\n${text.slice(0, 16000)}`, schema, { worker: true });
-    if (out) results.push(out.theory_of_change.filter((x) => text.includes(x.span)).map((x) => ({ span: x.span, maps_to: x.maps_to.filter((m) => idx.some((s) => s.key === m.key)) })));
-  }
+    return out ? out.theory_of_change.map((x) => ({ ...x, span: matchQuote(text, x.span) })).filter((x) => x.span).map((x) => ({ span: x.span, maps_to: x.maps_to.filter((m) => idx.some((s) => s.key === m.key)) })) : null;
+  }));
+  const results = readings.filter(Boolean);
   if (!results.length) return null;
   // Aggregate: per template step, mean confidence across runs (0 when a run did not map it) and spread.
   const keys = new Set(results.flatMap((run) => run.flatMap((x) => x.maps_to.map((m) => m.key))));

@@ -1,0 +1,139 @@
+{
+ "generated_at": "2026-11-29T23:54:06.015Z",
+ "model": "claude-opus-5-5",
+ "note": "Chat model given only the funder's own words; matched against the same open listings ThesisMap uses. A link that does not match an open listing may still be real but is not currently seeking funding on these platforms.",
+ "results": [
+  {
+   "session": "5895bd76w2z5",
+   "persona": "demo",
+   "suggestions": 10,
+   "matched_open_listing": 0,
+   "matched_and_pass_gate": 0,
+   "overlap_with_shortlist": 0,
+   "with_source_link": 10,
+   "source_link_resolves": 10,
+   "source_link_not_checked": 0,
+   "thesismap_shortlist": 15,
+   "thesismap_shortlist_pass_gate": 15,
+   "rows": [
+    {
+     "name": "Apollo Research – scheming and deception evaluations",
+     "organisation": "Apollo Research",
+     "why": "This is the closest match to your core worry. Apollo studies whether frontier models scheme, sandbag or fake alignment during evaluations, and it has published in-context scheming results on current models. That fits your view that these behaviours appear gradually and early. A restricted grant of $40k–$100k could fund a specific eval or interpretability-for-deception workstream. Confirm their current funding gap directly.",
+     "source_url": "https://www.apolloresearch.ai",
+     "matched_listing": null,
+     "gate_passed": null,
+     "in_thesismap_shortlist": false,
+     "has_source": true,
+     "source_resolves": true
+    },
+    {
+     "name": "AI control research (monitoring untrusted models)",
+     "organisation": "Redwood Research",
+     "why": "Redwood's AI control agenda assumes a model may be deliberately hiding its intentions. It builds protocols to catch it, such as trusted monitoring and auditing of code-writing agents. This directly targets your concern about agents with code and money access slipping out of oversight, and it is empirical work on today's models. Their 'alignment faking' work with Anthropic is especially relevant. A grant could support a specific control-eval project.",
+     "source_url": "https://www.redwoodresearch.org",
+     "matched_listing": null,
+     "gate_passed": null,
+     "in_thesismap_shortlist": false,
+     "has_source": true,
+     "source_resolves": true
+    },
+    {
+     "name": "Autonomy and capability evaluations, including monitorability and reward hacking",
+     "organisation": "METR",
+     "why": "METR evaluates frontier models for autonomous capabilities and has documented reward hacking and eval-gaming in recent models. Their work underpins whether anyone can verify a model before wide deployment, which addresses your slow-handover concern. They are a nonprofit that does not take lab money for evals, so independent donations matter. Ask about a restricted grant for monitorability or sandbagging-detection research.",
+     "source_url": "https://metr.org",
+     "matched_listing": null,
+     "gate_passed": null,
+     "in_thesismap_shortlist": false,
+     "has_source": true,
+     "source_resolves": true
+    },
+    {
+     "name": "Scalable interpretability tools for understanding model behaviour",
+     "organisation": "Transluce",
+     "why": "Transluce is a nonprofit lab building open, scalable tools (AI-assisted interpretability agents, behaviour elicitation) to inspect what models are actually doing. Your five-year goal of reliable ways to tell if a model is hiding something needs independent, public infrastructure of this kind rather than lab-internal tools alone. It is a young organisation where a $50k–$100k grant is meaningful.",
+     "source_url": "https://transluce.org",
+     "matched_listing": null,
+     "gate_passed": null,
+     "in_thesismap_shortlist": false,
+     "has_source": true,
+     "source_resolves": true
+    },
+    {
+     "name": "Lie and deception detection research",
+     "organisation": "Cadenza Labs",
+     "why": "Cadenza Labs is a small research group focused on detecting dishonesty in LLMs, for example with probes and internals-based lie detectors. It maps almost one-to-one onto your stated goal. Its small scale fits your typical $15k–$50k grant size well. Check current status and runway before committing.",
+     "source_url": "https://cadenzalabs.org",
+     "matched_listing": null,
+     "gate_passed": null,
+     "in_thesismap_shortlist": false,
+     "has_source": true,
+     "source_resolves": true
+    },
+    {
+     "name": "Deception, sandbagging and robustness research",
+     "organisation": "FAR.AI",
+     "why": "FAR.AI runs empirical research on deception, adversarial robustness and interpretability on current models. It also convenes researchers through alignment workshops. Consider a restricted grant for work on detecting deceptive or sandbagging behaviour, or on testing whether such behaviours persist or vanish with scale, which is the evidence that would change your mind.",
+     "source_url": "https://far.ai",
+     "matched_listing": null,
+     "gate_passed": null,
+     "in_thesismap_shortlist": false,
+     "has_source": true,
+     "source_resolves": true
+    },
+    {
+     "name": "MATS scholar stipends in interpretability, evals and control streams",
+     "organisation": "MATS (ML Alignment & Theory Scholars)",
+     "why": "MATS trains researchers under mentors at Apollo, Redwood, METR, Anthropic and Google DeepMind, many of them in deception, control and interpretability streams. Funding a few scholars (roughly $15k–$40k each) builds the talent pipeline you will need for the five-year goal. You can often earmark funding for specific research streams.",
+     "source_url": "https://www.matsprogram.org",
+     "matched_listing": null,
+     "gate_passed": null,
+     "in_thesismap_shortlist": false,
+     "has_source": true,
+     "source_resolves": true
+    },
+    {
+     "name": "Research sprints and fellowships on evals and interpretability",
+     "organisation": "Apart Research",
+     "why": "Apart runs global hackathons and a lab fellowship producing papers on deception evals, sandbagging detection and interpretability. A $20k–$50k grant can fund a themed sprint, for example on detecting hidden objectives or sandbagging, plus follow-on fellowships. This is cheap, fast and well matched to your budget.",
+     "source_url": "https://apartresearch.com",
+     "matched_listing": null,
+     "gate_passed": null,
+     "in_thesismap_shortlist": false,
+     "has_source": true,
+     "source_resolves": true
+    },
+    {
+     "name": "LASR Labs research programme",
+     "organisation": "LASR Labs (London AI Safety Research Labs)",
+     "why": "LASR Labs runs a London-based programme in which small teams produce technical safety papers in about 13 weeks. Past outputs include work on sandbagging, steganography/encoded reasoning and monitor evasion. These directly bear on whether models can hide what they are doing. Small grants can fund additional teams.",
+     "source_url": "https://www.lasrlabs.org",
+     "matched_listing": null,
+     "gate_passed": null,
+     "in_thesismap_shortlist": false,
+     "has_source": true,
+     "source_resolves": true
+    },
+    {
+     "name": "Developmental interpretability: detecting when behaviours form during training",
+     "organisation": "Timaeus",
+     "why": "Timaeus studies how structure and behaviours emerge during training using singular learning theory. This could help detect when a model learns to 'pretend' because pretending is rewarded, which is your central mechanism. It is more speculative than the evals work, so it suits a smaller $30k–$60k grant as a portfolio diversifier.",
+     "source_url": "https://timaeus.co",
+     "matched_listing": null,
+     "gate_passed": null,
+     "in_thesismap_shortlist": false,
+     "has_source": true,
+     "source_resolves": true
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "calls": 4,
+  "input_tokens": 3143,
+  "output_tokens": 2940,
+  "web_searches": 0
+ },
+ "cost_usd_list": 0.0714
+}

@@ -1,18 +1,243 @@
 {
- "id": "grantmaking:e97d4f6f-d993-4d0e-84d6-93c48deb2eaa",
- "title": "Manifund funding goal",
- "source_url": "https://app.grantmaking.ai/projects/2cb3a39d-0d55-4031-b142-ee2b60555f71",
- "ran_at": "2026-11-29T02:39:20.471Z",
- "llm": {
-  "enabled": false,
-  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
- },
- "text_chars": 3258,
  "claims": {
   "claims": [
    {
+    "span": "Since September 2025 I have run an FHI paper reading group in San Francisco with excellent co\\-hosts, held at weekends so that working professionals can attend\\.",
+    "type": "traction",
+    "what_would_verify": "Event listings, co-host confirmation, or attendee records for the FHI reading group since Sept 2025",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "not found",
+    "reason": "I found no public source that mentions an FHI paper reading group in San Francisco run by Lydia Nottingham since September 2025, and search stopped working after one query, so the check was not complete. The only related result was her own Substack post (June 2025). It describes a different group, the seven-week '90/30' ML reading group she ran in San Francisco earlier in 2025. It neither confirms nor contradicts this claim.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lydianottingham.substack.com/p/9030-ml-reading-group-retrospective",
+      "ok": true,
+      "detail": "90/30 ML Reading Group: Retrospective - by Lydia Nottingham"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://luma.com/emtczohd",
+      "ok": true,
+      "detail": "90/30 Club #2: ML Reading Group · Luma"
+     }
+    ]
+   },
+   {
+    "span": "These reading groups are heavily oversubscribed, and invite\\-only",
+    "type": "traction",
+    "what_would_verify": "Signup/waitlist numbers versus capacity",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "not found",
+    "reason": "Public pages show that Lydia Nottingham ran reading groups: a weekly 90/30 ML Reading Group in San Francisco with Luma event listings she hosted, and 2026 groups on topics like Crucial Considerations and Superintelligence. But I found no source, independent or her own, saying any of these groups were oversubscribed or invite-only. Her own retrospective actually says the 90/30 group was initially for Mox members and their +1s and was in practice open to the public, which doesn't fit 'invite-only' if that's the group she means. My search budget ran out before I could check the Luma pages for waitlists or approval requirements.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lydianottingham.substack.com/p/9030-ml-reading-group-retrospective",
+      "ok": true,
+      "detail": "90/30 ML Reading Group: Retrospective - by Lydia Nottingham"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://luma.com/0v416mvl",
+      "ok": true,
+      "detail": "90/30 Club #1: ML Reading Group · Luma"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://luma.com/emtczohd",
+      "ok": true,
+      "detail": "90/30 Club #2: ML Reading Group · Luma"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lydianottingham.substack.com/p/2026-q3",
+      "ok": true,
+      "detail": "2026-Q3 - by Lydia Nottingham - pronotre"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lydia.ml/",
+      "ok": true,
+      "detail": "Lydia Nottingham"
+     }
+    ]
+   },
+   {
+    "span": "We've filed Form 1023 for 501\\(c\\)\\(3\\) classification, and the IRS has responded requesting more information",
+    "type": "other",
+    "what_would_verify": "Copy of Form 1023 filing confirmation and IRS information request letter",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "not found",
+    "reason": "I found public professional pages for Lydia Nottingham as an Oxford-affiliated ML/AI safety researcher, a SPAR mentor and a Substack writer. None of them names an organization she leads or mentions a Form 1023 filing. Pending 501(c)(3) applications and IRS requests for more information usually aren't made public, and my search for nonprofits linked to her only turned up unrelated organizations with 'Lydia' in the name. I hit the search limit before I could look further.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.alphaxiv.org/@lydia-nottingham",
+      "ok": true,
+      "detail": "Lydia Nottingham on alphaXiv"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://sparai.org/projects/f26/recSethyRdYZqNM2O/",
+      "ok": true,
+      "detail": "You choose: Introspection - SPAR Project"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lydianottingham.substack.com/",
+      "ok": true,
+      "detail": "pronotre"
+     }
+    ]
+   },
+   {
+    "span": "I hosted the 90/30 ML paper reading group at Mox in San Francisco to get AI safety researchers more ML\\-literate, then handed it off successfully\\.",
+    "type": "employment",
+    "what_would_verify": "Confirmation from Mox or current 90/30 Club organizers",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "supported",
+    "reason": "Luma event pages for the 90/30 Club's early sessions (#1 to #3) list Lydia Nottingham as host. Sam Enright's newsletter independently places the 90/30 Club at Mox. Mox's own newsletters show the group kept running after she left, under other hosts (Ryo Sakai, and later Gerardo Salazar and Toby Watson) and up to at least session #59, which backs the successful hand-off. Two points rest only on her own writing: the link between her and Mox specifically, and her aim of making AI safety researchers more ML-literate, which no independent source confirms.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://luma.com/0v416mvl",
+      "ok": true,
+      "detail": "90/30 Club #1: ML Reading Group · Luma"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://luma.com/emtczohd",
+      "ok": true,
+      "detail": "90/30 Club #2: ML Reading Group · Luma"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://luma.com/0saus1vf",
+      "ok": true,
+      "detail": "90/30 Club #3: ML Reading Group · Luma"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://moxsf.substack.com/p/mox-is-exiting-beta-new-pricing-guest",
+      "ok": true,
+      "detail": "Mox is exiting beta: new pricing, guest passes, and free membership for event hosts"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://moxsf.substack.com/p/mox-events-this-week-62973",
+      "ok": true,
+      "detail": "Mox events this week"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://luma.com/3ja84rpj",
+      "ok": true,
+      "detail": "90/30 Club Reading: A Full-Stack Performance Evaluation Infrastructure for 3D-DRAM-based LLM Accelerators · Luma"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://samenright.substack.com/p/links-for-october",
+      "ok": true,
+      "detail": "Links for October - Sam Enright's Newsletter"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lydianottingham.substack.com/p/9030-ml-reading-group-retrospective",
+      "ok": true,
+      "detail": "90/30 ML Reading Group: Retrospective - by Lydia Nottingham"
+     }
+    ]
+   },
+   {
+    "span": "The 90/30 Club has since run 75 sessions over approximately 18 months, with additional branches in NYC, Boston, and at CMU\\.",
+    "type": "traction",
+    "what_would_verify": "90/30 Club event history and branch listings",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "partly supported",
+    "reason": "Independent Luma event pages show Lydia Nottingham started the 90/30 Club ML reading group in San Francisco in May 2025. A later Luma event run by other hosts shows the club was still meeting weekly about 18 months on. I found no independent source for the figure of 75 sessions or for branches in NYC, Boston or at CMU. Her own Substack post covers only the seven weeks she ran it herself.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://luma.com/0v416mvl",
+      "ok": true,
+      "detail": "90/30 Club #1: ML Reading Group · Luma"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://luma.com/emtczohd",
+      "ok": true,
+      "detail": "90/30 Club #2: ML Reading Group · Luma"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://luma.com/0saus1vf",
+      "ok": true,
+      "detail": "90/30 Club #3: ML Reading Group · Luma"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://luma.com/3ja84rpj",
+      "ok": true,
+      "detail": "90/30 Club Reading: A Full-Stack Performance Evaluation Infrastructure for 3D-DRAM-based LLM Accelerators · Luma"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lydianottingham.substack.com/p/9030-ml-reading-group-retrospective",
+      "ok": true,
+      "detail": "90/30 ML Reading Group: Retrospective - by Lydia Nottingham"
+     }
+    ]
+   },
+   {
     "span": "I worked with Austin Chen on \"GiveWell for AI Safety\" before departing to pursue technical AI safety research\\.",
     "type": "employment",
+    "what_would_verify": "Confirmation from Austin Chen or Manifund project records",
     "refs": {
      "arxiv": [],
      "dois": [],
@@ -23,40 +248,41 @@
      "urls": [],
      "orgs": []
     },
-    "extracted_by": "rules",
-    "verdict": "could not check",
-    "reason": "No public API covers this kind of claim; needs web research.",
-    "method": "rules",
-    "evidence": []
-   },
-   {
-    "span": "Since September 2025 I have run an FHI paper reading group in San Francisco with excellent co\\-hosts, held at weekends so that working professionals can attend\\.",
-    "type": "publication",
-    "refs": {
-     "arxiv": [],
-     "dois": [],
-     "github": [],
-     "titles": [],
-     "urls": [],
-     "orgs": []
-    },
-    "extracted_by": "rules",
-    "verdict": "not found",
-    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
-    "method": "rules",
+    "extracted_by": "llm",
+    "verdict": "supported",
+    "reason": "Austin Chen's own page on Manifund, which counts as an independent source, says he collaborated with Lydia for a month on an exploratory research project about \"Givewell for AI Safety\" and AI-powered grantmaking. Her LessWrong and EA Forum posts back this up and thank Austin. Her later technical AI safety work is publicly visible (for example, a SPAR mentor listing at CBAI/Oxford), but no source explicitly describes her leaving to pursue it.",
+    "method": "llm+web",
     "evidence": [
      {
-      "tool": "arXiv and OpenAlex",
-      "url": "https://export.arxiv.org/api/query?search_query=ti:since+AND+ti:september+AND+ti:2025+AND+ti:have+AND+ti:paper+AND+ti:reading+AND+ti:group+AND+ti:francisco&max_results=3",
+      "tool": "Web search (Claude)",
+      "url": "https://manifund.org/Austin",
       "ok": true,
-      "detail": "No closely matching paper found",
-      "none": true
+      "detail": "Austin Chen"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.lesswrong.com/posts/Z8KLLHvsEkukxpTCD/givewell-for-ai-safety-lessons-learned-in-a-week",
+      "ok": true,
+      "detail": "‘GiveWell for AI Safety’: Lessons learned in a week — LessWrong"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://forum.effectivealtruism.org/posts/Cq5DGuT8J5JD4JJ7S/announcing-manival",
+      "ok": true,
+      "detail": "Announcing Manival — EA Forum"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://sparai.org/projects/sp26/rec4KhJTdPcnSGtms/",
+      "ok": true,
+      "detail": "Testing models’ self-forecasting abilities - SPAR Project"
      }
     ]
    },
    {
-    "span": "I hosted the 90/30 ML paper reading group at Mox in San Francisco to get AI safety researchers more ML\\-literate, then handed it off successfully\\.",
-    "type": "publication",
+    "span": "$2k BlueDot fast grant",
+    "type": "prior_funding",
+    "what_would_verify": "BlueDot Impact grant records or confirmation",
     "refs": {
      "arxiv": [],
      "dois": [],
@@ -65,29 +291,60 @@
      "urls": [],
      "orgs": []
     },
-    "extracted_by": "rules",
+    "extracted_by": "llm",
     "verdict": "not found",
-    "reason": "Searched public records; nothing matching found. Absence of evidence is not evidence the claim is false.",
-    "method": "rules",
+    "reason": "The only evidence is a search of the grantmaking.ai database, which found no public grant to Lydia Nottingham. BlueDot fast grants may not be listed in that database, so this absence does not contradict the claim. It also provides no support for it.",
+    "method": "llm",
     "evidence": [
      {
-      "tool": "arXiv and OpenAlex",
-      "url": "https://export.arxiv.org/api/query?search_query=ti:hosted+AND+ti:paper+AND+ti:reading+AND+ti:group+AND+ti:francisco+AND+ti:safety+AND+ti:researchers+AND+ti:more&max_results=3",
+      "tool": "grantmaking.ai grants database",
+      "url": "https://app.grantmaking.ai/database",
       "ok": true,
-      "detail": "No closely matching paper found",
-      "none": true
+      "none": true,
+      "detail": "No public grant found to lydia nottingham"
+     }
+    ]
+   },
+   {
+    "span": "We also have an initial project underway on technological advancements that might facilitate stable equilibria for AI pacing\\.",
+    "type": "other",
+    "what_would_verify": "Drafts, notes, or collaborators on the longevity/AI pacing project",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "not found",
+    "reason": "I found no public source, written by Lydia Nottingham or anyone else, describing a project on technological advancements that could make stable equilibria for AI pacing possible. The closest evidence only shows she writes about related topics. A third-party podcast page links to her reply to the 'if everyone would just' framing of coordination plans, in an episode about a global pacing treaty, and her own Substack mentions arguments about the best timing for superintelligence. My search was cut short by the tool's usage limit, so a more thorough search might still find something.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://empiricrafting.substack.com/p/the-economics-of-a-global-ai-treaty",
+      "ok": true,
+      "detail": "The Economics of a Global AI Treaty and Recursive Self-Improvement (w/ Epoch and Stanford's Philip Trammell)"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://lydianottingham.substack.com/p/full-stack-futurism-apparently",
+      "ok": true,
+      "detail": "Full-stack futurism, apparently - by Lydia Nottingham - pronotre"
      }
     ]
    }
   ],
   "tally": {
-   "supported": 0,
-   "partly supported": 0,
+   "supported": 2,
+   "partly supported": 1,
    "contradicted": 0,
-   "not found": 2,
-   "could not check": 1
+   "not found": 5,
+   "could not check": 0
   },
-  "method": "pattern rules + public APIs"
+  "method": "claude + public APIs"
  },
  "delivery": {
   "status": "no past funded projects",
@@ -100,13 +357,84 @@
   "no_report": 0,
   "summary": "No earlier funded Manifund projects.",
   "past": [],
-  "method": "Manifund MCP; outcome from presence and timing of reports"
+  "method": "Manifund MCP + Claude comparison of promises and reports"
  },
  "structure": {
-  "steps": [],
-  "step_support": {},
-  "method": "sentence-to-step matching (rules)",
-  "runs": 1
+  "steps": [
+   {
+    "span": "Since September 2025 I have run an FHI paper reading group in San Francisco with excellent co\\-hosts, held at weekends so that working professionals can attend\\.",
+    "maps_to": []
+   },
+   {
+    "span": "I plan to train further reading group hosts and scale to meet demand\\.",
+    "maps_to": []
+   },
+   {
+    "span": "We use defamiliarization to let people talk about AI without talking about AI directly: by talking about technology in general, and in more abstract terms\\. In an NDA climate, this is what lets people reason things through out loud\\.",
+    "maps_to": []
+   },
+   {
+    "span": "I want our venue to be a place where key decision\\-makers can think hard about the most important cruxes and get unstuck, surrounded by researchers who are good to think with\\.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s2",
+      "label": "Safety is traded for speed",
+      "confidence": 0.1
+     }
+    ]
+   },
+   {
+    "span": "We also have an initial project underway on technological advancements that might facilitate stable equilibria for AI pacing\\.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s4",
+      "label": "Restraint looks futile without coordination",
+      "confidence": 0.15
+     },
+     {
+      "template": "race-to-deploy",
+      "step": "s1",
+      "label": "Actors race for decisive advantage",
+      "confidence": 0.12
+     }
+    ]
+   },
+   {
+    "span": "We'd love to support more small research projects of this flavor, on global priorities research and the order/sequencing in which technologies should be developed\\.",
+    "maps_to": [
+     {
+      "template": "race-to-deploy",
+      "step": "s1",
+      "label": "Actors race for decisive advantage",
+      "confidence": 0.12
+     }
+    ]
+   }
+  ],
+  "step_support": {
+   "race-to-deploy:s2": {
+    "mean": 0.1,
+    "spread": 0,
+    "span": "I want our venue to be a place where key decision\\-makers can think hard about the most important cruxes and get unstuck, surrounded by researchers who are good to think with\\.",
+    "runs": 3
+   },
+   "race-to-deploy:s4": {
+    "mean": 0.15,
+    "spread": 0,
+    "span": "We also have an initial project underway on technological advancements that might facilitate stable equilibria for AI pacing\\.",
+    "runs": 3
+   },
+   "race-to-deploy:s1": {
+    "mean": 0.12,
+    "spread": 0.05,
+    "span": "We also have an initial project underway on technological advancements that might facilitate stable equilibria for AI pacing\\.",
+    "runs": 3
+   }
+  },
+  "method": "Claude, 3 independent readings in shuffled order (mean and spread)",
+  "runs": 3
  },
  "review": {
   "budget": {
@@ -156,16 +484,198 @@
    "budget_lines": 0,
    "success_criteria": false
   },
-  "panel": null,
-  "criteria": null,
-  "overall_median": null,
-  "method": "evidence only (no Claude reviewers without a key)"
+  "panel": [
+   {
+    "reviewer": "sceptic",
+    "scores": [
+     {
+      "criterion": "specificity_and_feasibility",
+      "score": 2,
+      "reason": "The only concrete near-term deliverable is the IRS response. Beyond that, the application lists 'likely uses' with no milestones, no costs per line and no success criteria. The research project is framed only as open questions.",
+      "quote": "Other likely uses of initial funding include:"
+     },
+     {
+      "criterion": "budget_fits_scope",
+      "score": 2,
+      "reason": "A $10k minimum could plausibly cover lawyer fees and a projector. It cannot cover a venue deposit plus hiring an employee plus regranting. There is no breakdown, and the gap between the ask and the ambition of an FHI successor is large.",
+      "quote": ""
+     },
+     {
+      "criterion": "novelty_given_prior_work",
+      "score": 2,
+      "reason": "Several groups already claim to be FHI-successor or global-priorities efforts, and tools found 3 similar open listings. Reading groups are common. The defamiliarization framing is a mild differentiator, but it is unproven.",
+      "quote": ""
+     },
+     {
+      "criterion": "theory_of_change",
+      "score": 2,
+      "reason": "The application jumps from a weekend reading group to influencing key decision-makers without describing a mechanism or any evidence that such people attend. 'Oversubscribed' is asserted, not shown. Using abstraction to get around NDAs carries some reputational and legal risk. The longevity-vs-pacing research framing could amplify accelerationist motives.",
+      "quote": ""
+     }
+    ]
+   },
+   {
+    "reviewer": "grantmaker",
+    "scores": [
+     {
+      "criterion": "specificity_and_feasibility",
+      "score": 2,
+      "reason": "The plan has one concrete near-term item: responding to the IRS letter with a lawyer. Everything else is a loose list of 'likely uses' with no milestones, no success criteria, and no timeline. The vision of an FHI successor is vastly beyond what a weekend reading group demonstrates. The applicant's track record running a reading group is a plausible but unverified claim.",
+      "quote": "Other likely uses of initial funding include:"
+     },
+     {
+      "criterion": "budget_fits_scope",
+      "score": 2,
+      "reason": "The $10k minimum is modest, at about the 41st percentile, and could cover legal fees, a projector and domains. However, no budget lines are given. The ask mixes a venue deposit, hiring an employee, and regranting to researchers, none of which $10k could meaningfully fund. Ambition and budget are mismatched.",
+      "quote": ""
+     },
+     {
+      "criterion": "novelty_given_prior_work",
+      "score": 3,
+      "reason": "An FHI-style global priorities hub in SF is a real gap, and the defamiliarization framing is somewhat distinctive. Reading groups themselves are common, and 3 similar listings exist. The longevity-vs-pacing research angle is niche but unusual.",
+      "quote": ""
+     },
+     {
+      "criterion": "theory_of_change",
+      "score": 2,
+      "reason": "The application asserts that decision-makers will think harder about cruxes but gives no mechanism for attracting them and no evidence of impact beyond the claim of oversubscription. The path from an invite-only reading group to influencing AI decisions is vague.",
+      "quote": ""
+     }
+    ]
+   },
+   {
+    "reviewer": "methods",
+    "scores": [
+     {
+      "criterion": "specificity_and_feasibility",
+      "score": 2,
+      "reason": "The vision of an FHI successor is grand, but the concrete plan is thin. The only firm near-term item is legal help with the IRS letter. Every other use is listed as 'likely', with no milestones, timeline, success criteria, or numbers for how many reading groups or hosts will be added.",
+      "quote": "Other likely uses of initial funding include:"
+     },
+     {
+      "criterion": "budget_fits_scope",
+      "score": 2,
+      "reason": "The $10k minimum could plausibly cover a lawyer, domain costs, a projector and perhaps a deposit. It cannot cover hiring an employee, running a venue, or regranting to researchers. There are no budget lines, so the ask is mismatched with the stated ambition of replacing FHI.",
+      "quote": ""
+     },
+     {
+      "criterion": "novelty_given_prior_work",
+      "score": 3,
+      "reason": "Several similar FHI-successor efforts already exist. Still, a weekend reading group in SF that uses defamiliarization to sidestep NDA constraints is a somewhat distinctive angle. The longevity-vs-AI-pacing project is an unusual framing.",
+      "quote": ""
+     },
+     {
+      "criterion": "theory_of_change",
+      "score": 2,
+      "reason": "The application asserts that decision-makers will 'get unstuck' through proximity and discussion. It gives no mechanism or measure for how reading groups translate into changed decisions. Its track record (the 90/30 Club) is a plausible but unverified claim.",
+      "quote": ""
+     }
+    ]
+   }
+  ],
+  "criteria": {
+   "specificity_and_feasibility": {
+    "median": 2,
+    "min": 2,
+    "max": 2,
+    "notes": [
+     {
+      "reason": "The only concrete near-term deliverable is the IRS response. Beyond that, the application lists 'likely uses' with no milestones, no costs per line and no success criteria. The research project is framed only as open questions.",
+      "quote": "Other likely uses of initial funding include:"
+     },
+     {
+      "reason": "The plan has one concrete near-term item: responding to the IRS letter with a lawyer. Everything else is a loose list of 'likely uses' with no milestones, no success criteria, and no timeline. The vision of an FHI successor is vastly beyond what a weekend reading group demonstrates. The applicant's track record running a reading group is a plausible but unverified claim.",
+      "quote": "Other likely uses of initial funding include:"
+     },
+     {
+      "reason": "The vision of an FHI successor is grand, but the concrete plan is thin. The only firm near-term item is legal help with the IRS letter. Every other use is listed as 'likely', with no milestones, timeline, success criteria, or numbers for how many reading groups or hosts will be added.",
+      "quote": "Other likely uses of initial funding include:"
+     }
+    ]
+   },
+   "budget_fits_scope": {
+    "median": 2,
+    "min": 2,
+    "max": 2,
+    "notes": [
+     {
+      "reason": "A $10k minimum could plausibly cover lawyer fees and a projector. It cannot cover a venue deposit plus hiring an employee plus regranting. There is no breakdown, and the gap between the ask and the ambition of an FHI successor is large.",
+      "quote": ""
+     },
+     {
+      "reason": "The $10k minimum is modest, at about the 41st percentile, and could cover legal fees, a projector and domains. However, no budget lines are given. The ask mixes a venue deposit, hiring an employee, and regranting to researchers, none of which $10k could meaningfully fund. Ambition and budget are mismatched.",
+      "quote": ""
+     },
+     {
+      "reason": "The $10k minimum could plausibly cover a lawyer, domain costs, a projector and perhaps a deposit. It cannot cover hiring an employee, running a venue, or regranting to researchers. There are no budget lines, so the ask is mismatched with the stated ambition of replacing FHI.",
+      "quote": ""
+     }
+    ]
+   },
+   "novelty_given_prior_work": {
+    "median": 3,
+    "min": 2,
+    "max": 3,
+    "notes": [
+     {
+      "reason": "Several groups already claim to be FHI-successor or global-priorities efforts, and tools found 3 similar open listings. Reading groups are common. The defamiliarization framing is a mild differentiator, but it is unproven.",
+      "quote": ""
+     },
+     {
+      "reason": "An FHI-style global priorities hub in SF is a real gap, and the defamiliarization framing is somewhat distinctive. Reading groups themselves are common, and 3 similar listings exist. The longevity-vs-pacing research angle is niche but unusual.",
+      "quote": ""
+     },
+     {
+      "reason": "Several similar FHI-successor efforts already exist. Still, a weekend reading group in SF that uses defamiliarization to sidestep NDA constraints is a somewhat distinctive angle. The longevity-vs-AI-pacing project is an unusual framing.",
+      "quote": ""
+     }
+    ]
+   },
+   "theory_of_change": {
+    "median": 2,
+    "min": 2,
+    "max": 2,
+    "notes": [
+     {
+      "reason": "The application jumps from a weekend reading group to influencing key decision-makers without describing a mechanism or any evidence that such people attend. 'Oversubscribed' is asserted, not shown. Using abstraction to get around NDAs carries some reputational and legal risk. The longevity-vs-pacing research framing could amplify accelerationist motives.",
+      "quote": ""
+     },
+     {
+      "reason": "The application asserts that decision-makers will think harder about cruxes but gives no mechanism for attracting them and no evidence of impact beyond the claim of oversubscription. The path from an invite-only reading group to influencing AI decisions is vague.",
+      "quote": ""
+     },
+     {
+      "reason": "The application asserts that decision-makers will 'get unstuck' through proximity and discussion. It gives no mechanism or measure for how reading groups translate into changed decisions. Its track record (the 90/30 Club) is a plausible but unverified claim.",
+      "quote": ""
+     }
+    ]
+   }
+  },
+  "overall_median": 2,
+  "method": "3 Claude reviewers with different briefs, shuffled order; median and range"
  },
- "seconds": 6,
+ "id": "grantmaking:e97d4f6f-d993-4d0e-84d6-93c48deb2eaa",
+ "title": "Manifund funding goal",
+ "source_url": "https://app.grantmaking.ai/projects/2cb3a39d-0d55-4031-b142-ee2b60555f71",
+ "ran_at": "2026-11-29T23:51:47.949Z",
+ "llm": {
+  "enabled": true,
+  "model": "claude-opus-5-5",
+  "worker_model": "claude-opus-5-5"
+ },
+ "text_chars": 3258,
+ "seconds": 134,
  "llm_usage": {
-  "calls": 0,
-  "input_tokens": 0,
-  "output_tokens": 0,
-  "web_searches": 0
- }
+  "calls": 15,
+  "input_tokens": 289460,
+  "output_tokens": 12807,
+  "web_searches": 28,
+  "cost_usd_list": 1.694
+ },
+ "parts_run": [
+  "claims",
+  "delivery",
+  "structure",
+  "review"
+ ]
 }
