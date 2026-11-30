@@ -1,5 +1,5 @@
 // The shelf: earlier briefs listed as documents, each with its date and the funder's opening line (verbatim).
-import { esc, api, fmtDate, fmtTime, q, plural } from './util.js';
+import { esc, api, fmtShort, fmtTime, q, plural } from './util.js';
 import { state, tname } from './state.js';
 
 const STAGE = { results: 'Brief ready', first_read: 'Awaiting the sealed note', summary: 'Being read back', confirm: 'Choosing threat models', crux: 'At the cruxes' };
@@ -13,7 +13,7 @@ export async function renderShelf(main) {
     const href = s.stage === 'results' ? `/brief/${s.id}` : `/interview/${s.id}`;
     return `<li class="shelf-item${s.stage === 'results' ? '' : ' draft'}">
       <a class="shelf-doc" href="${esc(href)}" data-nav>
-        <span class="sd-top"><span class="kicker">${esc(fmtDate(s.created_at))} · ${esc(fmtTime(s.created_at))}</span>${s.persona ? '<span class="tag demo">demo persona</span>' : ''}</span>
+        <span class="sd-top"><span class="kicker">${esc(fmtShort(s.created_at))} · ${esc(fmtTime(s.created_at))}</span>${s.persona ? '<span class="tag demo">demo persona</span>' : ''}</span>
         <span class="sd-title">Your giving thesis</span>
         <span class="sd-open">${s.opening ? q(s.opening) : '<span class="faint">No opening statement yet.</span>'}</span>
         <span class="sd-meta sans">${esc(STAGE[s.stage] || 'In interview')}${s.templates?.length ? ` · ${s.templates.map((t) => esc(tname(t))).join(', ')}` : ''}${s.decisions ? ` · ${plural(s.decisions, 'decision')}` : ''}</span>

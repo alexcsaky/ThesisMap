@@ -108,6 +108,17 @@ async function main() {
     await page.waitForSelector('.profile .dec-now');
     const second = await page.$$('.profile');
     if (second[1]) { await second[1].scrollIntoViewIfNeeded(); await (await second[1].$('[data-decide="maybe"]')).click(); await page.waitForSelector(`#${await second[1].getAttribute('id')} .dec-now`); }
+    // The research waiting state. The research endpoints are intercepted in this test only, so the check never
+    // spends money or rewrites the committed data/research files; the waiting UI itself is the real one.
+    if (!VIDEO) {
+      await page.route('**/api/research/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(route.request().method() === 'POST' ? { state: 'queued' } : { state: 'running' }) }));
+      await scrollTo(page, '.profile', -70);
+      await page.click('.profile .run-research');
+      await page.waitForSelector('.profile .research-wait');
+      await page.waitForTimeout(3600);
+      await shot(page, '12b-brief-research-waiting-desktop-light', { el: '.profile .m-sticky' });
+      await page.unroute('**/api/research/**');
+    }
     await scrollTo(page, '#s7');
     if (VIDEO) await page.waitForTimeout(2500);
     const appendixRows = await page.$$eval('#appendix table.data tbody tr', (r) => r.length);

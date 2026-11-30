@@ -202,7 +202,7 @@ function s2(s) {
   const lib = state.library;
   const kept = s.funder.templates.filter((t) => t.status !== 'rejected');
   const rejected = s.funder.templates.filter((t) => t.status === 'rejected');
-  const intro = passage(`<p class="lede">Your account matches ${words(kept.length)} of the ${lib.templates.length} threat models in the ThesisMap library. Each is set out below as its standard argument, step by step, with your position on each step you were asked about. The steps are what the options in this brief are matched against.</p>`,
+  const intro = passage(`<p class="lede">Your account matches ${words(kept.length)} of the ${words(lib.templates.length)} threat models in the ThesisMap library. Each is set out below as its standard argument, step by step, with your position on each step you were asked about. The steps are what the options in this brief are matched against.</p>`,
     rejected.length ? `<div class="inference"><span class="label">Set aside</span>You said ${rejected.map((t) => `<b>${esc(tname(t.id))}</b>`).join(', ')} does not fit, so it carries no weight.</div>` : '');
   const body = kept.map((ft, ti) => {
     const t = lib.templateById[ft.id];

@@ -60,7 +60,12 @@ p, li, blockquote { orphans: 3; widows: 3; }
 .figure.wide { max-width: none; }
 .map-fig { border: 0; padding: 0; }
 .map-scroll { overflow: visible; }
-.map-svg { min-width: 0; width: 100%; }
+.map-svg { min-width: 0; width: 100%; max-height: 190mm; }
+.map-wrap.tracing .node.sel .hit, .map-svg .node .hit { fill: transparent !important; stroke: none !important; }
+.map-wrap.tracing .edge.on { stroke: var(--ink-3); }
+.map-wrap.tracing .edge.matched { stroke: var(--accent); }
+#s4 .sec-body > .passage { margin-bottom: 0; }
+#s4 .lede { font-size: 10.5pt; }
 .map-wrap.tracing .node, .map-wrap.tracing .edge { opacity: 1 !important; }
 .map-svg .edge { opacity: .45; }
 .table-wrap { overflow: visible; }
