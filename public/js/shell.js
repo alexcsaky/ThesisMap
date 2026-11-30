@@ -130,7 +130,7 @@ export function mountShell() {
       </div>
       <nav class="nav">${NAV.map((g) => `<div class="nav-group"><div class="nav-label">${esc(g.group)}</div>${g.items.map((it) => `<a href="#/${it.id}" data-id="${it.id}">${icon(it.ic)}<span>${esc(it.label)}</span><span class="count" data-count="${it.id}"></span></a>`).join('')}</div>`).join('')}</nav>
       <section class="sys" aria-label="System status">
-        <div class="sys-title"><span class="overline">System</span><button class="btn ghost sm icon" id="sys-refresh" title="Refresh status" aria-label="Refresh status">${icon('refresh')}</button></div>
+        <div class="sys-title"><span class="overline">System</span><span class="spacer"></span><button class="btn ghost sm icon" id="help-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">${icon('command')}</button><button class="btn ghost sm icon" id="sys-refresh" title="Refresh status" aria-label="Refresh status">${icon('refresh')}</button></div>
         <ul class="sys-list" id="sys-list"><li><span class="dot"></span><span>Checking…</span></li></ul>
       </section>
     </aside>
@@ -154,6 +154,7 @@ export function mountShell() {
   $('#demo-btn').addEventListener('click', async () => { if (state.demo) { const { stopDemo } = await import('./demo.js'); stopDemo(); } else startDemo(); });
   $('#sys-refresh').addEventListener('click', async () => { await loadStatus(); toast('Status refreshed'); });
   $('#thesis-switch').addEventListener('click', toggleThesisMenu);
+  $('#help-btn').addEventListener('click', () => openHelp());
   document.addEventListener('keydown', globalKeys);
   window.addEventListener('hashchange', route);
   onChange(() => { renderSidebar(); renderTopbar(); });
