@@ -9,7 +9,7 @@ export function render(el) {
   const c = state.results?.comparison;
   el.className = 'view';
   if (!state.results && !state.resultsError) loadResults();
-  const attribution = !c ? skeleton(6) : (() => {
+  const attribution = !c ? (state.resultsError ? `<div class="banner fail"><b>The comparison could not be loaded.</b> ${esc(state.resultsError)}</div>` : skeleton(6)) : (() => {
     const rows = [
       ...c.agree.map((x) => ({ name: x.name, fr: 'Named', tool: x.tool_options, attr: ['concur', 'In both'], why: 'Kinds of work in the first read that the pipeline also holds.' })),
       ...c.tool_only.map((x) => ({ name: x.name, fr: '—', tool: x.tool_options, attr: ['dissent', 'Tool only'], why: x.why })),

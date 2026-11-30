@@ -9,7 +9,7 @@ let sort = { key: 'rank', dir: 1 };
 let filter = null; // { id, optIds, label }
 let stage = 'all'; // committee stage filter
 let sid = null; // session the view state belongs to
-const beyond = { q: '', researched: null, rows: null, timer: null }; // search across every open opportunity
+const beyond = { q: '', researched: null, rows: null, timer: null, seq: 0 }; // search across every open opportunity
 const STAGES = [['all', 'All'], ['open', 'Under diligence'], ['maybe', 'Held for discussion'], ['fund', 'Approved'], ['pass', 'Declined']];
 const stageOf = (id) => decisionFor(id)?.decision || 'open';
 
@@ -28,7 +28,7 @@ export function render(root, params) {
 }
 export function update(what) {
   if (!el || !document.body.contains(el)) return false;
-  if (what === 'decision' || what === 'results') { if (state.results) paint(); return true; }
+  if (what === 'decision' || what === 'results') { if (state.results) paint(); else render(el, []); return true; }
   return false;
 }
 
@@ -142,7 +142,7 @@ function paint() {
 function exportCsv() {
   const R = state.results;
   // Applicant text is untrusted: a leading = + - @ would run as a formula in a spreadsheet, so it is quoted.
-  const cell = (v) => { let s = v == null ? '' : String(v); if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const cell = (v) => { let s = v == null ? '' : String(v); if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`; return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   const head = ['list', 'rank', 'title', 'applicant', 'source', 'url', 'ask_min_usd', 'ask_ideal_usd', 'diligence', 'checks', 'mandate_fit', 'top_step', 'verified_records', 'applicant_claims', 'research_supported', 'research_partly', 'research_contradicted', 'closes', 'decision', 'decision_amount_usd', 'decision_reason'];
   const rows = [...R.shortlist.map((x, i) => ['pipeline', i + 1, x]), ...R.gate_failed_close.map((x) => ['declined at diligence', '', x])].map(([list, rank, x]) => {
     const o = x.opportunity; const t = x.research?.claims?.tally || {}; const d = decisionFor(x.id);
@@ -186,11 +186,14 @@ function policyHtml() {
 
 // ---------- beyond the pipeline: search every open opportunity ----------
 async function searchBeyond() {
+  const my = ++beyond.seq;
   if (!beyond.q.trim() && !beyond.researched) { beyond.rows = null; } else {
     try {
       const qs = new URLSearchParams({ q: beyond.q.trim(), limit: '20', ...(beyond.researched ? { researched: beyond.researched } : {}) });
-      beyond.rows = (await api(`/api/opportunities?${qs}`)).results;
-    } catch { beyond.rows = []; }
+      const rows = (await api(`/api/opportunities?${qs}`)).results;
+      if (my !== beyond.seq) return;
+      beyond.rows = rows;
+    } catch { if (my !== beyond.seq) return; beyond.rows = []; }
   }
   const box = $('#opp-results');
   if (box) box.innerHTML = beyondHtml();
@@ -247,7 +250,7 @@ function drawMap(map) {
     const n = p.n;
     const cls = ['node', n.kind, n.state || '', n.fallback || (n.kind === 'option' && !n.passed) ? 'fb' : ''].join(' ');
     const tip = n.kind === 'step' ? `${n.description || n.text}\nThe funder's position: ${n.state}${n.reasoning ? ` (${n.reasoning})` : ''}` : n.kind === 'template' ? `${n.one_line}\nStatus: ${n.status}` : n.text;
-    svg += `<g class="${cls}" data-id="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(`${n.kind}: ${n.text}`.slice(0, 160))}"><title>${esc(tip)}</title><rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="2"/>`;
+    svg += `<g class="${esc(cls)}" data-id="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(`${n.kind}: ${n.text}`.slice(0, 160))}"><title>${esc(tip)}</title><rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="2"/>`;
     p.lines.forEach((l, k) => { svg += `<text x="${p.x + 9}" y="${p.y + 19 + k * 15}">${esc(l)}</text>`; });
     svg += '</g>';
   }

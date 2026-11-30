@@ -22,7 +22,7 @@ export function render(root, params = []) {
 }
 export function update(what) {
   if (!el || !document.body.contains(el)) return false;
-  if (what === 'results' || what === 'decision') { if (state.results) paint(); return true; }
+  if (what === 'results' || what === 'decision') { if (state.results) paint(); else render(el, []); return true; }
   return false;
 }
 

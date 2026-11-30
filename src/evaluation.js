@@ -3,6 +3,7 @@
 //   - override analysis: where funders' decisions depart from the tool's ranking (decision log);
 //   - blind set: options without tool scores, for experienced grantmakers to rate; agreement once returned;
 //   - chat-model ablation (scripts/ablation.js -> data/eval/ablation.json): does the tool beat asking a chat model?
+import { csvCell } from './csv.js';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './cache.js';
@@ -43,7 +44,7 @@ export function blindSetCsv(ranked, n = 20) {
   const pick = [...pool].sort(() => Math.random() - 0.5).slice(0, n);
   const key = pick.map((r, i) => ({ item: `B${i + 1}`, id: r.id, gate_passed: r.gate.passed, fit: r.fit.score }));
   writeFileSync(join(LOCAL_EVAL, `blind-key-${Date.now()}.json`), JSON.stringify(key, null, 1));
-  const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const esc = (v) => csvCell(v ?? '', { alwaysQuote: true });
   const rows = pick.map((r, i) => [`B${i + 1}`, r.opportunity.title, r.opportunity.what, r.opportunity.amount?.min || '', r.opportunity.amount?.ideal || '', r.opportunity.source_url, '', '', ''].map(esc).join(','));
   return ['item,title,what_they_say,ask_min,ask_ideal,link,would_fund_1_to_5,can_use_money_well_1_to_5,comment', ...rows].join('\n');
 }

@@ -57,6 +57,7 @@ export function route() {
   const el = $('#view');
   const same = current.id === id && JSON.stringify(current.params) === JSON.stringify(params);
   current = { id, params, mod: VIEWS[id] };
+  state.routeSeq++;
   el.className = 'view';
   renderRail();
   if (!same) { window.scrollTo(0, 0); $('#toast').classList.remove('show'); }

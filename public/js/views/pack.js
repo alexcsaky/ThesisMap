@@ -6,6 +6,8 @@ import { state, loadResults, decisionFor, rankOf, templateName, stepLabel, fetch
 import { mandateDoc } from './mandate.js';
 import { paperDoc } from './paper.js';
 
+const tried = new Set(); // opportunities already fetched once (a failed one is not retried in a loop)
+
 export function render(el) {
   el.className = 'view wide';
   if (!state.results) {
@@ -20,12 +22,14 @@ export function render(el) {
   const allocated = new Set((pf?.items || []).map((i) => i.id));
   const all = [...R.shortlist, ...R.gate_failed_close];
   // Decisions taken on papers outside the shortlist: fetch those opportunities once, then draw the pack again.
-  const missing = [...decided].filter((id) => !all.some((x) => x.id === id) && !state.extra[id]);
+  const missing = [...decided].filter((id) => !all.some((x) => x.id === id) && !state.extra[id] && !tried.has(`${s.id}:${id}`));
   if (missing.length) {
+    missing.forEach((id) => tried.add(`${s.id}:${id}`));
     el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 10 · Record</div><h1>Board pack</h1></div></div>${skeleton(8)}`;
-    Promise.allSettled(missing.map((id) => fetchItem(id))).then(() => { if (document.body.contains(el)) render(el); });
+    Promise.allSettled(missing.map((id) => fetchItem(id))).then(() => { if (location.hash.startsWith('#/pack')) render(el); });
     return;
   }
+  const unavailable = [...decided].filter((id) => !all.some((x) => x.id === id) && !state.extra[id]);
   all.push(...Object.values(state.extra).filter((x) => decided.has(x.id) && !all.some((y) => y.id === x.id)));
   const papers = all.filter((x) => decided.has(x.id) || allocated.has(x.id));
   const funder = s.persona ? 'the demo funder (fictional)' : 'the funder';
@@ -86,6 +90,7 @@ export function render(el) {
     ${cover}
     <article class="sheet pack-sheet" id="pk-mandate">${mandateDoc({ pack: true })}</article>
     ${pre}${pipe}${alloc}
+    ${unavailable.length ? `<p class="small no-print" style="margin:0">${unavailable.length} decided ${unavailable.length === 1 ? 'opportunity is' : 'opportunities are'} no longer listed, so ${unavailable.length === 1 ? 'its paper' : 'their papers'} cannot be drawn; the decisions remain in the minutes.</p>` : ''}
     <div id="pk-papers">${papers.map((x, i) => `<article class="sheet pack-sheet paper">${paperDoc(x, { pack: true, prefix: `p${i}-` }).replace('<span>Committee paper', `<span>Part 5.${i + 1} · Committee paper`)}</article>`).join('') || '<article class="sheet pack-sheet"><p class="empty-line">No committee papers: nothing has been decided or allocated yet.</p></article>'}</div>
     ${minutes}
   </div>`;

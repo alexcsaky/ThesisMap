@@ -20,7 +20,7 @@ export function render(root, params) {
 }
 export function update(what) {
   if (!el || !document.body.contains(el)) return false;
-  if (what === 'decision' || what === 'results' || what === 'research') { if (state.results) paint(); return true; }
+  if (what === 'decision' || what === 'results' || what === 'research') { if (state.results) paint(); else render(el, []); return true; }
   return false;
 }
 
@@ -204,8 +204,8 @@ function paint() {
   if (!x) {
     const want = currentId;
     el.innerHTML = `<div class="paper-wrap"><article class="sheet paper">${skeleton(12)}</article></div>`;
-    fetchItem(want).then(() => { if (currentId === want && document.body.contains(el)) paint(); }).catch(() => {
-      if (currentId !== want) return;
+    fetchItem(want).then(() => { if (currentId === want && location.hash.startsWith('#/paper/')) paint(); }).catch(() => {
+      if (currentId !== want || !location.hash.startsWith('#/paper/')) return;
       el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 04 · Committee paper</div><h1>Paper not found</h1><p class="lede">There is no open opportunity with this reference. It may have closed since the listings were fetched.</p></div><div class="actions"><a class="btn" href="#/pipeline">Back to the pipeline</a></div></div>`;
     });
     return;

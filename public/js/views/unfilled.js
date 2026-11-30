@@ -80,7 +80,13 @@ function paint() {
   $$('[data-rfp]', el).forEach((b) => b.addEventListener('click', async () => {
     const i = Number(b.dataset.rfp);
     b.disabled = true; b.textContent = 'Drafting…';
-    try { drafts[i] = await api(`/api/sessions/${state.session.id}/rfp`, { method: 'POST', body: { index: i } }); paint(); }
+    const sid0 = state.session.id;
+    try { const d = await api(`/api/sessions/${sid0}/rfp`, { method: 'POST', body: { index: i } }); if (state.session?.id !== sid0) return; drafts[i] = d; if (location.hash.startsWith('#/unfilled')) paint(); }
     catch (e) { toast(e.message); b.disabled = false; b.textContent = 'Draft a request for proposals'; }
   }));
+}
+
+export function update(what) {
+  if (what === 'results') { render(el); return true; }
+  return false;
 }

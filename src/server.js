@@ -22,6 +22,7 @@ import { buildPortfolio, sensitivity } from './portfolio.js';
 import { evaluationSummary, blindSetCsv, importRatings } from './evaluation.js';
 import { evidenceOf } from './minutes.js';
 import { searchOpportunities, placeIn } from './lookup.js';
+import { csvCell } from './csv.js';
 
 const PORT = Number(process.env.PORT || 3000);
 const PUB = join(ROOT, 'public');
@@ -110,7 +111,7 @@ async function body(req) {
   for await (const chunk of req) { data += chunk; if (data.length > 5e6) throw new Error('body too large'); }
   return data ? JSON.parse(data) : {};
 }
-function csvEscape(v) { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
+function csvEscape(v) { return csvCell(v); }
 
 function logRows(sessions) {
   const rows = [];

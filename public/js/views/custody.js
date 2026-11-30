@@ -15,8 +15,8 @@ export function render(root) {
   el.className = 'view';
   if (state.status) paint(); else el.innerHTML = `${headHtml()}${skeleton(8)}`;
   Promise.all([loadStatus(), api('/api/sessions').then((l) => { sessionsCount = l.length; }).catch(() => {})])
-    .then(() => { if (my === token && el.isConnected) paint(); })
-    .catch((e) => { if (my === token && !state.status) el.innerHTML = `${headHtml()}<div class="banner fail"><b>Status could not be loaded.</b> ${esc(e.message)}</div>`; });
+    .then(() => { if (my === token && location.hash.startsWith('#/custody')) paint(); })
+    .catch((e) => { if (my === token && location.hash.startsWith('#/custody') && !state.status) el.innerHTML = `${headHtml()}<div class="banner fail"><b>Status could not be loaded.</b> ${esc(e.message)}</div>`; });
 }
 
 function headHtml() {
@@ -173,5 +173,5 @@ function wire() {
 
 async function refresh() {
   try { await loadStatus(); } catch { /* keep the last status */ }
-  if (el?.isConnected) paint();
+  if (location.hash.startsWith('#/custody')) paint();
 }

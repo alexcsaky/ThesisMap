@@ -15,8 +15,8 @@ export function render(root) {
   const my = ++token;
   el.className = 'view';
   el.innerHTML = `${headHtml()}${skeleton(8)}`;
-  api('/api/eval').then((e) => { if (my === token && el.isConnected) paint(e); })
-    .catch((err) => { if (my === token) el.innerHTML = `${headHtml()}<div class="banner fail"><b>The track record could not be loaded.</b> ${esc(err.message)}</div>`; });
+  api('/api/eval').then((e) => { if (my === token && location.hash.startsWith('#/record')) paint(e); })
+    .catch((err) => { if (my === token && location.hash.startsWith('#/record')) el.innerHTML = `${headHtml()}<div class="banner fail"><b>The track record could not be loaded.</b> ${esc(err.message)}</div>`; });
 }
 
 function headHtml(meta = '') {
@@ -240,6 +240,6 @@ function wire() {
       ratingsMsg = r.error || `Imported ${plural(r.n, 'rating')} from ${f.name}.`;
     } catch (err) { ratingsMsg = `Import failed: ${err.message}`; }
     msg.textContent = ratingsMsg;
-    setTimeout(() => { if (el?.isConnected && $('#ratings-msg')) render(el); }, 800);
+    setTimeout(() => { if (location.hash.startsWith('#/record') && $('#ratings-msg')) render(el); }, 800);
   });
 }

@@ -3,6 +3,7 @@
 // Research is never called "verified": tool research keeps its own verdict labels.
 import { $, $$, esc, moneyFull, dateTime, dateOnly, timeOnly, plural, api, toast, skeleton, VERDICT_LABEL , decisionName } from '../util.js';
 import { state, resumeSession, templateName } from '../state.js';
+import { stopDemo } from '../demo.js';
 
 let el = null;
 let token = 0;
@@ -177,6 +178,7 @@ async function loadSessions(my) {
   $('#min-showall', box)?.addEventListener('click', () => { showAll = true; loadSessions(token); });
   $('#min-drafts', box)?.addEventListener('click', () => { showDrafts = !showDrafts; loadSessions(token); });
   $$('[data-open]', box).forEach((b) => b.addEventListener('click', async () => {
+    stopDemo();
     b.disabled = true;
     const s = await resumeSession(b.dataset.open);
     if (!s) { b.disabled = false; toast('That session could not be opened.'); return; }

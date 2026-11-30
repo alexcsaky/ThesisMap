@@ -5,6 +5,7 @@ export const state = {
   session: null, results: null, library: null, status: null, config: null,
   demo: false, statuses: {}, resultsError: null, busy: false,
   extra: {}, // opportunities outside the shortlist, fetched for their committee papers
+  routeSeq: 0, // increases on every navigation: a slow fetch checks it before painting
 };
 
 const listeners = new Set();
@@ -22,44 +23,59 @@ export async function loadConfig() { try { state.config = await api('/api/config
 export async function startSession(persona = null) {
   state.results = null; state.statuses = {}; state.resultsError = null; state.extra = {};
   state.session = await api('/api/sessions', { method: 'POST', body: { persona } });
+  state.results = null; state.resultsError = null; state.extra = {}; state.statuses = {};
   store.set('thesismap.session', state.session.id);
   emit('session');
   return state.session;
 }
 
 export async function resumeSession(id) {
-  try { state.session = await api(`/api/sessions/${encodeURIComponent(id)}`); }
+  let s;
+  try { s = await api(`/api/sessions/${encodeURIComponent(id)}`); }
   catch { return null; }
-  state.results = null; state.resultsError = null; state.extra = {};
+  state.session = s;
+  state.results = null; state.resultsError = null; state.extra = {}; state.statuses = {};
   store.set('thesismap.session', id);
   emit('session');
   if (state.session.first_read) await loadResults();
   return state.session;
 }
+// Guards for async work: the answer belongs to the session it was asked for, or it is dropped.
+const same = (id) => state.session?.id === id;
 
 export async function reply(input) {
   if (!state.session || state.busy) return;
+  const id = state.session.id;
   state.busy = true; emit('busy');
+  let s;
   try {
-    state.session = await api(`/api/sessions/${state.session.id}/reply`, { method: 'POST', body: input });
+    s = await api(`/api/sessions/${id}/reply`, { method: 'POST', body: input });
   } finally { state.busy = false; emit('busy'); }
+  if (!same(id)) return;
+  state.session = s;
   emit('session');
   if (state.session.first_read && !state.results) await loadResults();
 }
 
 export async function loadResults() {
   if (!state.session?.first_read) return null;
+  const id = state.session.id;
   try {
-    state.results = await api(`/api/sessions/${state.session.id}/results`);
-    state.session = await api(`/api/sessions/${state.session.id}`);
+    const r = await api(`/api/sessions/${id}/results`);
+    const s = await api(`/api/sessions/${id}`);
+    if (!same(id)) return null;
+    state.results = r; state.session = s;
     state.resultsError = null;
-  } catch (e) { state.resultsError = e.message; }
+  } catch (e) { if (!same(id)) return null; state.resultsError = e.message; }
   emit('results');
   return state.results;
 }
 
 export async function decide(opportunityId, decision, amount, note) {
-  state.session = await api(`/api/sessions/${state.session.id}/decision`, { method: 'POST', body: { opportunity_id: opportunityId, decision, amount, note } });
+  const id = state.session.id;
+  const s = await api(`/api/sessions/${id}/decision`, { method: 'POST', body: { opportunity_id: opportunityId, decision, amount, note } });
+  if (!same(id)) return;
+  state.session = s;
   emit('decision');
 }
 
@@ -69,7 +85,9 @@ export const allItems = () => (state.results ? [...state.results.shortlist, ...s
 export const findItem = (id) => allItems().find((x) => x.id === id) || state.extra[id] || null;
 /** Fetch any open opportunity ranked against this mandate (for a paper outside the shortlist). */
 export async function fetchItem(id) {
-  const r = await api(`/api/sessions/${state.session.id}/opportunities/${encodeURIComponent(id)}`);
+  const sid = state.session.id;
+  const r = await api(`/api/sessions/${sid}/opportunities/${encodeURIComponent(id)}`);
+  if (!same(sid)) throw new Error('The session changed.');
   state.extra[id] = r;
   return r;
 }
