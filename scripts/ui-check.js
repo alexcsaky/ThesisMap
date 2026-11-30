@@ -66,6 +66,8 @@ function watch(page, label) {
   page.on('pageerror', (e) => fail(`[${label}] page error: ${e.message}`));
   page.on('requestfailed', (r) => { const u = r.url(); if (!/\/api\/log\/export|\/export$|download/.test(u)) fail(`[${label}] request failed: ${u} ${r.failure()?.errorText || ''}`); });
   page.on('response', (r) => { if (r.status() >= 500) fail(`[${label}] HTTP ${r.status()} ${r.url()}`); });
+  // Same-origin and offline-safe: the page itself never fetches from another origin (links the user opens are not requests).
+  page.on('request', (r) => { const u = r.url(); if (/^https?:/.test(u) && !/^http:\/\/localhost:\d+\//.test(u)) fail(`[${label}] request to another origin: ${u}`); });
 }
 
 let shotN = 0;
