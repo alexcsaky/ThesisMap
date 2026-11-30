@@ -11,12 +11,47 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref_name != 'claude/relaxed-noether-44kkke'
     runs-on: ubuntu-latest
     env:
       MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
       MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install modal==1.6.4
+      - run: modal deploy deploy/modal_app.py
+
+  # Run from the coordination branch only: deploys each overnight version to its own preview app
+  # (thesismap-a, -b, -c1, -c2), using this branch's deploy script, without touching those branches or main.
+  previews:
+    if: github.ref_name == 'claude/relaxed-noether-44kkke'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { branch: claude/overnight-a-console, variant: a }
+          - { branch: claude/overnight-b-committee, variant: b }
+          - { branch: claude/overnight-c1-atlas, variant: c1 }
+          - { branch: claude/overnight-c2-brief, variant: c2 }
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.branch }}
+      - uses: actions/checkout@v4
+        with:
+          path: _coord
+      - run: |
+          cp _coord/deploy/modal_app.py deploy/modal_app.py
+          rm -rf _coord
+          echo "${{ matrix.variant }}" > deploy/variant.txt
+          git log -1 --format='Deploying %h %s'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
