@@ -70,7 +70,7 @@ function draw({ frame = null } = {}) {
   document.body.dataset.lens = state.lens;
   const base = state.view ? state.view.map : (state.live || { nodes: [], edges: [] });
   const focus = cruxFocus();
-  const L = layout({ session: s, base, results: state.view, statuses: s.stage === 'confirm' ? state.statuses : null, focus, showFailed: state.showFailed, expanded: state.expanded });
+  const L = layout({ session: s, base, results: state.view, statuses: s.stage === 'confirm' ? state.statuses : null, focus, showFailed: state.showFailed, expanded: state.expanded, always: alwaysShow() });
   state.lastL = L;
   const V = state.view;
   const cmp = V?.comparison;
@@ -79,6 +79,7 @@ function draw({ frame = null } = {}) {
   const words = s.statements.filter((x) => x.kind !== 'first_read').length;
   const ctx = {
     lens: state.lens, selected: state.selected, decisions: state.decisions, alloc, delta: rankDelta(), allocMax: alloc ? Math.max(...Object.values(alloc)) : 0,
+    askMax: state.lens === 'money' && V ? Math.max(...[...V.shortlist, ...V.gate_failed_close].map((x) => x.opportunity.amount?.ideal || x.opportunity.amount?.min || 0), 1) : 0,
     firstReadIvs: new Set((cmp?.agree || []).map((a) => a.id)), namedIds: new Set((cmp?.named || []).map((n) => n.id)),
     stepLabel: (tid, sid) => L.byId[`s:${tid}:${sid}`]?.data.text || null,
     focusAuthor: focus?.author, focusDep: focus ? { sub: focus.sub, author: focus.depAuthor } : null, openCount: state.status?.data?.count, flips: state.flips, whatIf: !!state.whatIf,
@@ -133,7 +134,7 @@ function renderTop() {
 
 const LEGENDS = {
   routes: 'Link weight shows fit. Solid routes reach options that pass the quality gate; dashed routes reach options that fail it.',
-  money: 'Node labels show the proposed portfolio; the thick routes carry the money. The top bar compares it with your budget.',
+  money: 'The bar under each option is its ask on one scale (dark: minimum, light: up to the ideal); the green outline is what the proposed portfolio would give. Thick routes carry the money. The top bar compares it with your budget.',
   evidence: 'Each option counts its verified platform records, claims the tool’s research found support for (never called verified), and claims only the applicant makes. Open one for every claim with its source.',
   gaps: 'Hatched places are empty ground: steps in your argument where no open option passes the gate. Open one for a plan and people to check.',
   decisions: 'Options you have decided on are marked fund, maybe or pass. The rest are faded.',
@@ -519,6 +520,12 @@ function nudgeBeside() {
   if (!L || isPhone()) return;
   const target = L.nodes.find((n) => n.kind === 'firstread') || L.nodes.find((n) => n.kind === 'template') || L.nodes.find((n) => n.kind === 'word');
   if (target) ensureVisible(target.id);
+}
+function alwaysShow() {
+  const ids = new Set(Object.keys(state.decisions));
+  if (state.lens === 'money') for (const it of state.view?.portfolio?.items || []) ids.add(it.id);
+  if (state.panel?.kind === 'option') ids.add(state.panel.id);
+  return ids;
 }
 function V_alloc(n) { return state.view?.portfolio?.items?.some((i) => i.id === n.r.id); }
 

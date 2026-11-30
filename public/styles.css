@@ -245,6 +245,10 @@ body[data-demo="running"] #btn-demo { color: var(--pass); }
 .node.option .o-k { font: 650 10px var(--sans) !important; letter-spacing: .1em; fill: var(--ink-3) !important; }
 .node.option .o-num { font: 650 12.5px var(--sans) !important; font-variant-numeric: tabular-nums; }
 .node.option .o-ask { font-weight: 600; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ask-bar .ab-bg { fill: var(--band); }
+.ask-bar .ab-range { fill: color-mix(in srgb, var(--ink) 18%, transparent); }
+.ask-bar .ab-min { fill: color-mix(in srgb, var(--ink) 40%, transparent); }
+.ask-bar .ab-alloc { fill: none; stroke: var(--pass); stroke-width: 2; }
 .alloc-pill { display: none; }
 .alloc-pill rect { fill: var(--ink); }
 .alloc-pill text { font: 750 9.5px var(--sans) !important; letter-spacing: .08em; fill: var(--ground) !important; }

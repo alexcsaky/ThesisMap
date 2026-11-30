@@ -211,7 +211,7 @@ export function layout(p) {
       // keep every route in view: show the first three options of each, the rest one click away (the shortlist has all)
       const CAP = 3;
       const open = p.expanded?.has(`x:${sid}`) || opts.length <= CAP + 1;
-      const shown = open ? opts : opts.slice(0, CAP);
+      const shown = open ? opts : opts.filter((e, i) => i < CAP || p.always?.has(e.it.r.id));
       const hidden = opts.length - shown.length;
       const list = [...shown, ...all.filter((e) => e.kind === 'gap')];
       const passing = opts.filter((e) => e.it.r.gate.passed).length;

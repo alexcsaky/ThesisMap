@@ -264,6 +264,11 @@ function nodeHtml(n, ctx) {
       const d = ctx.decisions?.[r.id];
       const alloc = ctx.alloc?.[r.id];
       const tags = [];
+      const askBar = ctx.askMax ? (() => {
+        const lo = o.amount?.min || o.amount?.ideal || 0, hi = o.amount?.ideal || lo;
+        const W = w - 58, sc = (v) => Math.max(1.5, (W * Math.sqrt(v)) / Math.sqrt(ctx.askMax));
+        return `<g class="ask-bar" transform="translate(44,${h - 9})"><rect class="ab-bg" width="${W}" height="4" rx="2"/><rect class="ab-range" width="${sc(hi).toFixed(1)}" height="4" rx="2"/><rect class="ab-min" width="${sc(lo).toFixed(1)}" height="4" rx="2"/>${alloc ? `<rect class="ab-alloc" y="-2" width="${sc(alloc).toFixed(1)}" height="8" rx="2"/>` : ''}</g>`;
+      })() : '';
       const flagRow = (n.flags || []).length ? `<text class="o-flags" x="44" y="${rowY + 40}">${n.flags.map(([c, t], i) => `${i ? '<tspan> · </tspan>' : ''}<tspan class="tag-${c}">${esc(t)}</tspan>`).join('')}</text>` : '';
 
       const gateWord = n.passed ? 'Passes gate' : 'Fails gate';
@@ -283,7 +288,7 @@ function nodeHtml(n, ctx) {
         <g class="evm">${seg(sm.verified, 'v', 224)}${seg(sm.supported, 's', 224 + w1)}${seg(sm.claimed, 'c', 224 + w1 + w2)}</g></g>
         <g class="row-ev"><text class="o-ev" x="44" y="${rowY}"><tspan class="v">${sm.verified} VERIFIED</tspan><tspan> · </tspan><tspan class="s">${sm.supported} SUPPORTED</tspan><tspan> · </tspan><tspan class="c">${sm.claimed} ONLY CLAIMED</tspan>${sm.contradicted ? `<tspan> · </tspan><tspan class="x">${sm.contradicted} CONTRADICTED</tspan>` : ''}</text></g>
         ${alloc && !d ? (() => { const t = `${money(alloc).toUpperCase()} PROPOSED`; const tw = t.length * 6.2 + 14; return `<g class="alloc-pill" transform="translate(${w - tw - 8},-9)"><rect width="${tw}" height="18" rx="9"/><text x="${tw / 2}" y="12.5" text-anchor="middle">${esc(t)}</text></g>`; })() : ''}
-        <text class="o-sub" x="44" y="${rowY + 22}"><tspan class="gate-word ${n.passed ? 'pass' : 'fail'}">${gateWord}</tspan><tspan class="o-ask"> · asks ${esc(sm.ask)}</tspan>${tags.map((t) => `<tspan> · </tspan>${t}`).join('')}</text>${flagRow}`;
+        <text class="o-sub" x="44" y="${rowY + 22}"><tspan class="gate-word ${n.passed ? 'pass' : 'fail'}">${gateWord}</tspan><tspan class="o-ask"> · asks ${esc(sm.ask)}</tspan>${tags.map((t) => `<tspan> · </tspan>${t}`).join('')}</text>${flagRow}${askBar}`;
     }
     case 'more':
       return `<rect class="mr-hit" width="${w}" height="${h}" rx="8"/><text class="mr-t" x="14" y="19">${n.open ? 'Show fewer on this route' : `+ ${n.hidden} more on this route`}</text><text class="mr-s" x="${w - 12}" y="19" text-anchor="end">${n.open ? '' : 'all are in the shortlist'}</text>`;
