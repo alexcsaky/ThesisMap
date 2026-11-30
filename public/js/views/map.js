@@ -267,11 +267,11 @@ export async function render(host, { query }) {
   const optionsFor = (ids) => [...ids].map((id) => byId.get(id)).filter((n) => n?.kind === 'option').sort((a, b) => a.rank - b.rank);
   function optTable(opts, empty) {
     if (!opts.length) return `<p class="mp-empty">${esc(empty)}</p>`;
-    return `<div class="table-wrap"><table class="table mp-table"><thead><tr><th class="num" scope="col">#</th><th scope="col">Option</th><th scope="col">Gate</th><th scope="col">Fit</th></tr></thead><tbody>
+    return `<div class="table-wrap"><table class="table mp-table"><thead><tr><th class="num" scope="col">#</th><th scope="col">Option · gate</th><th scope="col">Fit</th></tr></thead><tbody>
       ${opts.map((n) => {
         const it = items.get(n.id.slice(2));
         const passed = it ? it.gate.passed : n.passed;
-        return `<tr><td class="num mp-rank">${esc(n.rank)}</td><td class="mp-title"><a href="${href('pipeline', n.id.slice(2))}">${esc(n.text)}</a>${n.fallback ? '<div class="mp-flag"><span class="badge warn mvsq">Fallback</span></div>' : ''}${n.private ? `<div class="mp-flag">${privateBadge()}</div>` : ''}</td><td>${it ? gateBadgeFor(it.gate, true) : passed ? `<span class="badge pass mvsq" title="Passes the quality gate">${icon('check')}Pass</span>` : `<span class="badge fail mvsq" title="Fails the quality gate">${icon('x')}Fail</span>`}</td><td>${fitMeter(it ? it.fit.score : n.fit)}</td></tr>`;
+        return `<tr><td class="num mp-rank">${esc(n.rank)}</td><td class="mp-title"><a href="${href('pipeline', n.id.slice(2))}">${esc(n.text)}</a><div class="mp-flag">${it ? gateBadgeFor(it.gate, true) : passed ? `<span class="badge pass mvsq" title="Passes the quality gate">${icon('check')}Pass</span>` : `<span class="badge fail mvsq" title="Fails the quality gate">${icon('x')}Fail</span>`}${n.fallback ? ' <span class="badge warn mvsq">Fallback</span>' : ''}${n.private ? ` ${privateBadge()}` : ''}</div></td><td>${fitMeter(it ? it.fit.score : n.fit)}</td></tr>`;
       }).join('')}</tbody></table></div>`;
   }
   const panelHead = (overline, title, titleCls = '') => `<div class="mp-head"><div class="mp-titles"><div class="overline">${overline}</div>${title ? `<h2 class="${titleCls}">${title}</h2>` : ''}</div><button class="btn sm ghost icon" type="button" data-clear aria-label="Clear selection (Esc)" title="Clear selection (Esc)">${icon('x')}</button></div>`;

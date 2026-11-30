@@ -159,12 +159,13 @@
 .mp-table td { padding: 8px; vertical-align: top; }
 .mp-table th:first-child, .mp-table td:first-child { padding-left: 10px; }
 .mp-table .mp-rank { color: var(--muted); width: 24px; }
-.mp-table .mp-title a { color: var(--ink); font-weight: 550; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.mp-table .mp-title a { color: var(--ink); font-weight: 550; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; }
 .mp-table .mp-title a:hover { color: var(--accent-ink); }
 .mp-table .mp-flag { margin-top: 4px; }
 .mp-table .fit-meter { gap: 6px; }
 .mp-table .fit-meter .bar { width: 32px; }
-.mp-table td:last-child, .mp-table td:nth-child(3) { white-space: nowrap; }
+.mp-table td:last-child { white-space: nowrap; }
+.mp-table .mp-flag { display: flex; flex-wrap: wrap; gap: 4px; }
 .mp-body .table-wrap { border: 1px solid var(--line); }
 
 .map-group-label { display: none; }
