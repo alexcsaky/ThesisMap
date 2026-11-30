@@ -54,6 +54,7 @@ function paint() {
   <article class="tor" id="gap-a${i}" aria-labelledby="gap-${i}">
     <div>
       <div class="ref">Unfilled mandate ${i + 1} · ${esc(g.template_name)}</div>
+      ${excluded(g) ? `<div class="banner" style="margin:6px 0 10px"><b>Excluded by the mandate's constraints.</b> The funder ruled out this kind of work (“${esc(state.session.funder.constraints?.text || '')}”); it is listed because the step is still unfilled, not as something to commission.</div>` : ''}
       <h2 id="gap-${i}">${esc(gapTitle(g))}</h2>
       <p class="doc-body" style="font-size:15px">${esc(g.what)}</p>
       <p class="small"><b>Why it is unfilled.</b> ${esc(whyGap(g))}${(() => { const n = state.results.shortlist.filter((x) => x.fit.paths.some((p) => p.template === g.template && p.step === g.step)).length; return n ? ` The pipeline does hold ${n} ${n === 1 ? 'opportunity' : 'opportunities'} on this step through other kinds of work; what is missing is ${esc(g.intervention_name.toLowerCase())}.` : ''; })()}</p>
@@ -111,10 +112,10 @@ export function summaryHtml(gaps, { links = true } = {}) {
     const papers = g.literature?.papers_total;
     return [rg?.n ? `${plural(rg.n, 'recent public grant')}${rg.total_usd ? ` (${money(rg.total_usd)})` : ''}` : '', papers != null ? plural(papers, 'recent paper') : ''].filter(Boolean).join(', ') || 'not checked';
   };
-  const first = gaps.findIndex((g) => !g.supply_passing);
+  const first = gaps.findIndex((g) => !g.supply_passing && !excluded(g));
   return `<section class="sec" style="margin-top:8px"><div class="sec-head"><span class="no">1</span><h2>At a glance</h2><span class="aside">Ordered by how much the mandate wants the work and how little the open market offers</span></div>
     <div class="table-wrap"><table class="ledger stack"><thead><tr><th>#</th><th>Kind of work and step</th><th>In the open pipeline</th><th>Elsewhere</th><th></th></tr></thead><tbody>
-    ${gaps.map((g, i) => `<tr><td class="num">${i + 1}</td><td data-l="Kind of work"><b>${esc(g.intervention_name)}</b><span class="sub">${esc(g.step_label)} · ${esc(g.template_name)}</span></td>
+    ${gaps.map((g, i) => `<tr><td class="num">${i + 1}</td><td data-l="Kind of work"><b>${esc(g.intervention_name)}</b>${excluded(g) ? ' <span class="waived-tag">excluded by your constraints</span>' : ''}<span class="sub">${esc(g.step_label)} · ${esc(g.template_name)}</span></td>
       <td data-l="Open pipeline"><span class="verdict ${g.supply_passing ? 'neutral' : 'dissent'}">${g.supply_passing ? 'thin' : 'unfilled'}</span><span class="sub">${g.supply_passing ? `${plural(g.supply_passing, 'option passes', 'options pass')} diligence` : 'nothing passes diligence'}</span></td>
       <td data-l="Elsewhere">${esc(g.gap_level || 'not checked')}<span class="sub">${esc(elsewhere(g))}</span></td>
       <td>${i === first ? '<b>Commission first</b>' : ''}${links ? `${i === first ? '<br>' : ''}<a class="nowrap" href="#/unfilled" data-gap="${i}">Terms of reference</a>` : ''}</td></tr>`).join('')}
@@ -125,3 +126,8 @@ export function summaryHtml(gaps, { links = true } = {}) {
 
 // The engine's reason a gap is unfilled, in plain English (counts of zero and one read naturally).
 export const whyGap = (g) => String(g.why_gap || '').replace(/\b1 open options? that pass\b/, '1 open option that passes').replace(/\(1 including those that fail it\)/, '(1 including any that fail it)').replace(/^0 open options that pass the quality gate address\b/, 'No open option that passes the quality gate addresses').replace(/\(0 including those that fail it\)/, '(none, even counting those that fail it)');
+
+// A gap whose kind of work the funder's constraints exclude ("no policy work"): still shown, never put first.
+function excluded(g) {
+  return (state.session?.funder?.constraints?.exclude_interventions || []).includes(g.intervention);
+}

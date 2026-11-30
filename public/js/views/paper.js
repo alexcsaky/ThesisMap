@@ -1,7 +1,7 @@
 // 04 Committee paper: one page per opportunity, designed to print on A4. Diligence (the gate) and alignment
 // (fit) are separate sections and never combined. Every representation carries its status and a footnoted source.
 import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo, unmd, hasText, gateLabel, method , decisionName , errText , scenarioLabel , reasonText , plural , tidy , refOnly, refOnlyCount , weakMatch } from '../util.js';
-import { state, portfolio, findItem, fetchItem, decisionFor, decide, parseAmount, rankOf, loadResults, emit } from '../state.js';
+import { stanceOn, state, portfolio, findItem, fetchItem, decisionFor, decide, parseAmount, rankOf, loadResults, emit } from '../state.js';
 import { verifiedCount, claimedCount, picked } from './pipeline.js';
 
 let el = null;
@@ -58,6 +58,8 @@ function alignmentHtml(x) {
   const paths = [...f.paths].sort((a, b) => b.contrib * tw(b) - a.contrib * tw(a)).slice(0, 3).map((p) => {
     const reason = s.statements.find((st) => st.kind === 'crux_reason' && st.ref?.template === p.template && st.ref?.step === p.step);
     const stance = s.statements.find((st) => st.kind === 'crux' && st.ref?.template === p.template && st.ref?.step === p.step);
+    const amend = s.statements.filter((st) => st.kind === 'crux_amendment' && st.ref?.template === p.template && st.ref?.step === p.step).at(-1);
+    const how = stanceOn(p.template, p.step);
     let belief = '';
     if (!seenT.has(p.template)) {
       seenT.add(p.template);
@@ -68,9 +70,10 @@ function alignmentHtml(x) {
     return `<div class="align-path">
       ${belief}
       <div class="chain"><span class="tmn">${esc(p.template_name)}</span><span class="arr">→</span><span class="stp">${esc(p.step_label)}</span><span class="arr">→</span><span class="ivn">${esc(p.intervention_name)}</span><span class="muted num" style="margin-left:auto" title="How strongly this path counts towards the fit: how well the work matches the step, times the step's weight in the mandate and the threat model's weight">counts ${Math.round(p.contrib * tw(p) * 100)}${tw(p) < 1 ? ` <span class="muted">(×${tw(p)}: threat model adopted in part)</span>` : ''}</span></div>
-      <div class="small" style="margin-top:4px">On this step the funder ${esc(POS[p.step_state] || p.step_state)}.${p.evidence.length ? ` Words in the listing: ${p.evidence.map((w) => `<span class="quote">“${esc(w)}”</span>`).join(', ')}.` : ''}${weakMatch(p) ? (toldWeak++ ? ' <span class="waived-tag">weak match</span>' : ' <b>Weak match:</b> only generic words or the applicant\'s own platform tags tie this listing to the step; read the summary before relying on it.') : ''}</div>
+      <div class="small" style="margin-top:4px">On this step the funder ${how === 'amended' ? 'first dissented, then accepted the consensus view after the challenge (accepted amendment)' : how === 'own_words' ? 'answered in their own words, which the tool read as agreement' : esc(POS[p.step_state] || p.step_state)}.${p.evidence.length ? ` Words in the listing: ${p.evidence.map((w) => `<span class="quote">“${esc(w)}”</span>`).join(', ')}.` : ''}${weakMatch(p) ? (toldWeak++ ? ' <span class="waived-tag">weak match</span>' : ' <b>Weak match:</b> only generic words or the applicant\'s own platform tags tie this listing to the step; read the summary before relying on it.') : ''}</div>
       ${p.structure ? `<div class="small muted" style="margin-top:4px">Structured reading of the application (${Math.round(p.structure.mean * 100)}%${p.structure.spread != null ? ` ± ${Math.round(p.structure.spread * 50)}` : ''}): <span class="quote">“${esc(p.structure.span || '')}”</span> ${claimedMark()}</div>` : ''}
-      ${stance && stance.ref?.choice !== 'same' ? `<blockquote class="words sm" style="margin-top:8px">${esc(stance.text)}<cite>The funder's position on this step · verbatim</cite></blockquote>` : ''}
+      ${stance && stance.ref?.choice !== 'same' ? `<blockquote class="words sm" style="margin-top:8px">${esc(stance.text)}<cite>${amend ? 'The funder\'s first position on this step' : 'The funder\'s position on this step'} · verbatim</cite></blockquote>` : ''}
+      ${amend ? `<blockquote class="words sm">${esc(amend.text || 'I accept the consensus view.')}<cite>After the challenge: accepted amendment · verbatim</cite></blockquote>` : ''}
       ${reason ? `<blockquote class="words sm">${esc(reason.text)}<cite>The funder's reasoning · verbatim</cite></blockquote>` : ''}
     </div>`;
   }).join('');
@@ -167,8 +170,8 @@ function changeHtml(x) {
     return `<tr${c.weakens ? ' class="weak"' : ''}><td data-l="Scenario">${n >= 0 ? `<span class="muted num">S${n + 1}</span> ` : ''}${esc(scenarioLabel(label).replace(/^If you are wrong/, 'Wrong').replace(/^If /, '').replace(/^./, (ch) => ch.toUpperCase()))}</td><td data-l="Fit" class="r num nowrap">${a} → ${b}</td><td data-l="Change" class="r num">${b === a ? '0' : `${b > a ? '+' : '−'}${Math.abs(b - a)}`}</td><td data-l="Result">${c.weakens ? '<b style="color:var(--fail)">weakens</b>' : 'holds'}</td></tr>`;
   }).join('')}</tbody></table></div>
     <p class="plain" style="margin-top:6px">Each belief reversed in turn and the fit re-scored; it weakens if fit falls by ${Math.round(drop * 100)}% or more. A rise means a step the mandate discounted counts for more once that belief is reversed.${inAlloc ? ' This opportunity is in the proposed allocation, so these are the same results as the stress-test grid in section 05.' : ''}</p>` : '<p class="empty-line">The mandate took no positions on the challenges, so there is nothing to reverse.</p>';
-  const tmpl = new Set(x.fit.paths.map((p) => p.template));
-  const minds = s.statements.filter((st) => st.kind === 'crux_reason' && tmpl.has(st.ref?.template));
+  const stepsHere = new Set(x.fit.paths.map((p) => `${p.template}:${p.step}`));
+  const minds = s.statements.filter((st) => st.kind === 'crux_reason' && stepsHere.has(`${st.ref?.template}:${st.ref?.step}`));
   return `${table}
     ${minds.length ? `<p class="small" style="margin-top:12px">In the funder's own words, what would change their mind on the steps this opportunity addresses:</p>${minds.map((m) => `<blockquote class="words sm">${esc(m.text)}<cite>Verbatim, from the challenge</cite></blockquote>`).join('')}` : ''}`;
 }

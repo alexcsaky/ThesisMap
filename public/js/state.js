@@ -121,9 +121,20 @@ export function parseAmount(raw) {
 setStanceLookup((templateName, stepLabel) => {
   const t = state.library?.templates?.find((x) => x.name === templateName);
   const step = t?.steps?.find((x) => x.label === stepLabel);
-  const ft = state.session?.funder?.templates?.find((x) => x.id === t?.id);
-  return step && ft ? ft.steps?.[step.id] || null : null;
+  return step ? stanceOn(t.id, step.id) : null;
 });
+
+// How the funder stands on a step: the engine's weight state, refined by what they actually said. An accepted
+// amendment and a free-text answer the tool read as agreement are told apart from a plain concurrence.
+export function stanceOn(templateId, stepId) {
+  const ft = state.session?.funder?.templates?.find((x) => x.id === templateId);
+  const st = ft?.steps?.[stepId] || null;
+  const said = (kind) => (state.session?.statements || []).filter((x) => x.kind === kind && x.ref?.template === templateId && x.ref?.step === stepId).at(-1);
+  if (said('crux_amendment')) return 'amended';
+  const c = said('crux');
+  if (st === 'agree' && c && !c.ref?.choice) return 'own_words';
+  return st;
+}
 
 // The paper to open first: the best-evidenced one in the pipeline (full diligence, most verified records), not
 // necessarily rank 1, which may have passed only by the small-ask waiver.

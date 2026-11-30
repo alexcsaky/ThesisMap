@@ -115,6 +115,8 @@ const STANCE_LABEL = {
   depart: (x) => `If you are wrong to doubt “${x}” (you dissented)`,
   partly: (x) => `If you are wrong to partly doubt “${x}”`,
   reject_framing: (x) => `If you are wrong to reject the framing of “${x}”`,
+  amended: (x) => `If you were wrong to accept “${x}” after the challenge (accepted amendment)`,
+  own_words: (x) => `If “${x}” does not hold (you answered in your own words; the tool read it as agreement)`,
 };
 export const scenarioLabel = (l) => {
   const s = String(l || '').replace(/\bIf Your own chain\b/g, 'If your own chain');

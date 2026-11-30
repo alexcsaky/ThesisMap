@@ -312,6 +312,7 @@ dl.facts dd { margin: 0; }
 .seal .stamp { font: 500 11.5px/1.4 var(--sans); color: var(--ink-3); margin-top: 8px; font-variant-numeric: tabular-nums; }
 .seal.pending { border-style: dashed; border-color: var(--rule-2); }
 .seal.pending::after { content: 'NOT YET RECORDED'; color: var(--ink-3); border-color: var(--rule-2); transform: none; }
+.seal.pending { padding-right: 18px; padding-top: 40px; }
 .signoff { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
 .signoff div { border-top: 1px solid var(--ink); padding-top: 6px; font-size: 11.5px; color: var(--ink-3); }
 

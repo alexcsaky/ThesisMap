@@ -52,7 +52,7 @@ export function render(el) {
       const cells = [
         ['Budget', pf ? money(pf.budget) : '—', pf ? pf.budget_source : 'no budget given'],
         ['Proposed', pf ? money(pf.allocated) : '—', pf ? `${pf.items.length} grants that passed diligence` : ''],
-        ['Committed', money(fundedAmt), `${nDec} ${nDec === 1 ? 'opportunity' : 'opportunities'} decided${(s.decisions || []).length > nDec ? ` in ${(s.decisions || []).length} minutes` : ''}`],
+        ['Committed', money(fundedAmt), `${nDec} ${nDec === 1 ? 'opportunity' : 'opportunities'} decided${(s.decisions || []).length > nDec ? `; ${(s.decisions || []).length} minuted decisions in all` : ''}`],
         ['Weakens in the worst scenario', worst && worst.ex ? money(worst.ex) : '—', worst && worst.ex ? scenarioLabel(worst.sc.label).replace(/^If /, 'if ') : 'no belief moves the allocation'],
         ...(pf ? [(() => { const u = unverifiedShare(pf, R.shortlist); return ['No verified record', money(u.amount), `${plural(u.n, 'grant')} passed by the small-ask waiver or on research alone`]; })()] : []),
       ];

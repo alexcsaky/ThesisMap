@@ -58,12 +58,14 @@ function rows(list) {
 }
 
 function th(key, label, cls = '') {
-  const a = sort.key === key ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none';
+  // dili, fit and reps sort on negated values (best first), so dir 1 shows them descending.
+  const up = ['dili', 'fit', 'reps'].includes(key) ? sort.dir === -1 : sort.dir === 1;
+  const a = sort.key === key ? (up ? 'ascending' : 'descending') : 'none';
   return `<th class="${cls}" aria-sort="${a}"><button class="sort" type="button" data-sort="${key}">${label}</button></th>`;
 }
 
 function tableHtml(list, failed = false) {
-  if (!list.length) return '<div class="empty"><h3>Nothing here</h3><p>No option in the pipeline connects to this part of the map. See the unfilled mandates for what the market does not offer.</p></div>';
+  if (!list.length) return !failed && stage !== 'all' && !filter ? `<div class="empty"><h3>Nothing at this stage</h3><p>No opportunity in the pipeline is ${esc(({ open: 'under diligence', maybe: 'held for discussion', fund: 'funded', pass: 'declined' })[stage] || 'at this stage')} yet. Decisions are taken on each committee paper.</p></div>` : '<div class="empty"><h3>Nothing here</h3><p>No option in the pipeline connects to this part of the map. See the unfilled mandates for what the market does not offer.</p></div>';
   return `<div class="table-wrap"><table class="ledger stack pipe">
     <thead><tr><th class="pick-col"><span class="sr">Compare</span></th>${th('rank', '<span aria-hidden="true">#</span><span class="sr">Rank</span>')}${th('title', 'Opportunity')}${th('ask', 'Ask', 'r')}${th('dili', 'Diligence')}${th('fit', 'Mandate fit', 'r')}${th('reps', 'Represent&shy;ations')}${th('closes', 'Closes', 'col-closes')}<th>Decision</th></tr></thead>
     <tbody>${rows(list).map(({ x, rank }) => {

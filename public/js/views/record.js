@@ -149,7 +149,7 @@ function overridesHtml(o) {
   const rows = [
     ['Real sessions (demo persona excluded)', o.sessions],
     ...(o.sessions_with_first_read != null ? [['Sessions with a sealed first read', o.sessions_with_first_read]] : []),
-    ['Decisions', `${o.decisions} <span class="muted">· ${o.fund} fund, ${o.maybe} maybe, ${o.pass} pass</span>`],
+    ['Decisions', `${o.decisions} <span class="muted">· ${o.fund} fund, ${o.maybe} hold, ${o.pass} decline</span>`],
     ["Funded options in the tool's top 5", o.fund_in_top5],
     ['Funded despite failing the quality gate', o.fund_gate_failed],
     ['Funded from outside the shortlist', o.fund_outside_shortlist],
