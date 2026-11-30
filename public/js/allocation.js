@@ -1,6 +1,6 @@
 // Section 7: a possible allocation. The portfolio as a table and a figure, the stress test of each crux,
 // and the funder's own decisions reflected beside it. Worded as a starting point, never as advice to fund.
-import { $, $$, esc, link, money, q, words } from './util.js';
+import { $, $$, esc, ty, link, money, q, words } from './util.js';
 import { decisionsFor, anchorOf } from './profile.js';
 
 const passage = (text, margin = '', cls = '') => `<div class="passage ${cls}"><div class="text">${text}</div><aside class="margin" aria-label="Margin notes">${margin}</aside></div>`;
@@ -45,7 +45,7 @@ export function allocationHtml(pf, s, r) {
   const sc = pf.scenarios || [];
   const fig3 = sc.length ? `<figure class="figure fig-stress" id="fig-3">
     <div class="stress" role="table" aria-label="Stress test: grants that still hold if each view is wrong">
-      ${sc.map((x) => `<div class="st-row" role="row"><span class="st-label" role="rowheader">${esc(x.label)}</span><span class="st-track" role="cell" aria-label="${x.holds} of ${x.of} hold"><span class="st-area"><span class="st-bar" style="width:${((100 * x.holds) / Math.max(1, x.of)).toFixed(1)}%"></span></span><span class="st-val num">${x.holds} of ${x.of} hold</span></span>${x.drops.length ? `<span class="st-drops small sans faint">Weaker: ${x.drops.slice(0, 3).map((d) => esc(d.title)).join('; ')}${x.drops.length > 3 ? `; and ${x.drops.length - 3} more` : ''}</span>` : ''}</div>`).join('')}
+      ${sc.map((x) => `<div class="st-row" role="row"><span class="st-label" role="rowheader">${ty(x.label)}</span><span class="st-track" role="cell" aria-label="${x.holds} of ${x.of} hold"><span class="st-area"><span class="st-bar" style="width:${((100 * x.holds) / Math.max(1, x.of)).toFixed(1)}%"></span></span><span class="st-val num">${x.holds} of ${x.of} hold</span></span>${x.drops.length ? `<span class="st-drops small sans faint">Weaker: ${x.drops.slice(0, 3).map((d) => esc(d.title)).join('; ')}${x.drops.length > 3 ? `; and ${x.drops.length - 3} more` : ''}</span>` : ''}</div>`).join('')}
     </div>
     <figcaption><span class="fig-n">Figure 3.</span> If you are wrong. For each threat model and each crux position, how many of the ${pf.items.length} grants keep their fit if that view turns out to be mistaken.</figcaption>
   </figure>` : '<p class="muted">You took no positions on cruxes, so there is nothing to stress-test.</p>';
@@ -57,9 +57,18 @@ export function allocationHtml(pf, s, r) {
     passage(`<div class="table-wrap"><table class="data"><caption class="sr-only">Allocation, grant by grant</caption><thead><tr><th>#</th><th>Option and the step it addresses</th><th class="r">Amount</th><th class="r">Fit</th><th>Others likely to fund</th><th>Your decision</th></tr></thead><tbody>${rows}</tbody>
       <tfoot><tr><td></td><td>Allocated, of ${money(pf.budget)}</td><td class="num r">${money(pf.allocated)}</td><td colspan="3" class="faint">${money(pf.remaining)} not allocated</td></tr></tfoot></table></div>`,
     `<div class="m-note"><span class="label">Spread across steps</span>${spread.map(([k, v]) => `${esc(k.split(': ').pop())}: <span class="num">${money(v)}</span>`).join('<br>')}</div>`) +
-    passage(`<h3 class="sub">The stress test</h3><p>Your brief rests on views about how AI goes wrong. ${words(sc.length) === 'no' ? '' : `Here are ${words(sc.length)} ways you might be wrong, and what each would do to this allocation.`}</p>`) +
-    fig3 +
-    passage(`<p class="small muted">${esc(pf.method)}</p>`);
+    passage(`<h3 class="sub">The stress test</h3><p>Your brief rests on views about how AI goes wrong. ${stressSentence(sc)}</p>`) +
+    fig3;
+}
+
+// One sentence that says what the stress test shows, computed from the scenarios.
+function stressSentence(sc) {
+  if (!sc.length) return '';
+  const full = sc.filter((x) => x.holds === x.of);
+  const worst = [...sc].sort((a, b) => a.holds / a.of - b.holds / b.of)[0];
+  const lower = (t) => t.replace(/^If /, 'if ');
+  if (full.length === sc.length) return `In all ${words(sc.length)} ways tested that you might be wrong, every grant keeps its fit.`;
+  return `${full.length ? `In ${words(full.length)} of the ${words(sc.length)} ways tested that you might be wrong, every grant keeps its fit. ` : ''}The most exposed case is ${esc(lower(worst.label))}: then only ${worst.holds} of ${worst.of} grants still fit.`;
 }
 
 export function wireAllocation(root) { void root; void $; void $$; void q; }

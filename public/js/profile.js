@@ -45,23 +45,23 @@ function profileHtml(x, i, s, opts = {}) {
   }).join('');
   const claims = (o.claims || []).filter((c) => c.text && c.field !== 'oneLiner').map((c) => {
     const n = addNote({ kind: 'claim', text: c.text, label: c.label, status: 'claimed', source_url: c.source_url, fetched_at: o.fetched_at, optId: x.id, title: o.title });
-    return `<li>${mark('claimed')} <span class="cl-label">${esc(c.label)}.</span> <span class="cl-text">${esc(c.text)}</span>${ref(n)}</li>`;
+    return `<li class="cl-claimed"><span class="cl-head">${mark('claimed')} <span class="cl-label">${esc(c.label)}</span>${ref(n)}</span><blockquote class="applicant"><p>${q(c.text)}</p></blockquote></li>`;
   }).join('');
   const R = x.research;
-  const checked = (R?.claims?.claims || []).map((c) => {
+  const checkedItems = (R?.claims?.claims || []).map((c) => {
     const n = addNote({ kind: 'research', text: c.span, status: VERDICT_KIND[c.verdict] || c.verdict, reason: c.reason, method: c.method, evidence: c.evidence || [], fetched_at: R.ran_at, optId: x.id, title: o.title, llm: R.llm });
-    return `<li>${mark(VERDICT_KIND[c.verdict] || c.verdict)} <span class="faint small">on a claim by the applicant:</span> <span class="cl-quote">${q(c.span)}</span>${ref(n)}</li>`;
-  }).join('');
+    return { verdict: c.verdict, html: `<li>${mark(VERDICT_KIND[c.verdict] || c.verdict)}${ref(n)}<span class="cl-on">On the applicant's claim</span> <span class="cl-quote">${q(c.span)}</span></li>` };
+  });
+  const decided = checkedItems.filter((c) => c.verdict !== 'could not check');
+  const unchecked = checkedItems.filter((c) => c.verdict === 'could not check');
+  const checked = decided.map((c) => c.html).join('') + (unchecked.length ? `<li class="cl-unchecked"><details><summary>${mark('could not check')} <span class="cl-on">${unchecked.length === 1 ? 'One claim' : `${unchecked.length} claims`} could not be checked against a public record</span></summary><ul class="claim-list inner">${unchecked.map((c) => c.html).join('')}</ul></details></li>` : '');
   const lastNote = notes.length;
 
-  // Fit paths back to the funder's words.
-  const paths = f.paths.slice(0, 3).map((p) => {
-    const w = wordsFor(s, p.template);
-    return `<li><span class="path-head">Addresses <b>${esc(p.step_label)}</b> in ${esc(p.template_name)}, through ${esc(p.intervention_name.toLowerCase())}.</span>
-      <span class="path-sub">${p.step_state ? `${esc(STANCE[p.step_state] || p.step_state)}` : ''}${w.length ? `; this model rests on your words ${w.slice(0, 3).map((x2) => `<mark class="phrase">${q(x2)}</mark>`).join(', ')}` : ''}.</span>
-      ${p.evidence?.length ? `<span class="path-ev faint">Matched in the listing: ${esc(p.evidence.join(', '))}</span>` : ''}
-      ${p.structure ? `<span class="path-ev faint">Structured reading (${Math.round(p.structure.mean * 100)}%): ${q(p.structure.span || '')}</span>` : ''}</li>`;
-  }).join('');
+  // Fit: the paths to the funder's threat models, and the applicant's own sentence the match rests on.
+  const paths = f.paths.slice(0, 3).map((p) => `<li><span class="path-head">Addresses <b>${esc(p.step_label)}</b> (${esc(p.template_name)}) through ${esc(p.intervention_name.toLowerCase())}.</span>
+      <span class="path-sub">${esc(STANCE[p.step_state] || '')}${p.step_state ? '.' : ''} <span class="faint">${p.structure ? `Structured reading of the application, ${Math.round(p.structure.mean * 100)}% confident.` : p.evidence?.length ? `Matched on the listing's words: ${esc(p.evidence.join(', '))}.` : ''}</span></span></li>`).join('');
+  const why = quoteFromListing(o, f.paths[0]?.evidence || []);
+  const method = f.paths.some((p) => p.structure) ? 'a structured reading of the application, checked against keyword rules' : 'keyword rules over the listing, not a reading of it';
   const failedOpt = !g.passed;
   const amount = `${money(o.amount?.min)}${o.amount?.ideal && o.amount.ideal !== o.amount.min ? ` to ${money(o.amount.ideal)}` : ''}`;
   const who = o.who?.org ? o.who.org.name : o.who?.name || 'unknown';
@@ -82,14 +82,15 @@ function profileHtml(x, i, s, opts = {}) {
     ${x.fallback ? '<div class="warn-box"><strong>Possibly low quality, but the only close match.</strong>This option failed the quality gate. It is included because nothing that fits passed.</div>' : ''}
     <div class="pr-block gate ${g.passed ? 'is-pass' : 'is-fail'}">
       <h4 class="pr-h"><span class="pr-hn">I</span> Quality gate <span class="verdict ${g.passed ? 'pass' : 'fail'}">${g.passed ? '✓ passed' : '✗ failed'}</span></h4>
-      <ul class="checks">${g.checks.map((c) => `<li class="ck ck-${c.result === 'n/a' ? 'na' : c.result}"><span class="ck-ic" aria-hidden="true">${CHECK[c.result]}</span><span class="sr-only">${CHECK_LABEL[c.result]}:</span><span class="ck-t"><b>${esc(c.label)}.</b> ${esc(c.reason)}</span></li>`).join('')}</ul>
+      <ul class="checks">${g.checks.map((c) => `<li class="ck ck-${c.result === 'n/a' ? 'na' : c.result}"><span class="ck-ic" aria-hidden="true">${CHECK[c.result]}</span><span class="sr-only">${CHECK_LABEL[c.result]}:</span><span class="ck-t"><b>${esc(c.label)}.</b>${c.id === 'track' && c.result === 'pass' && /^little public record/i.test(c.reason) ? ' <span class="ck-waived">waived for a small ask</span>' : ''} ${esc(c.reason)}</span></li>`).join('')}</ul>
       ${g.little_public_record ? '<p class="faint small sans">Little public record: there is not much outside the listing to check this team against.</p>' : ''}
     </div>
     <div class="pr-block fit">
       <h4 class="pr-h"><span class="pr-hn">II</span> Fit to your threat models <span class="fit-score num">${Math.round(f.score * 100)}<span class="of">/100</span></span></h4>
       <div class="fitbar" role="img" aria-label="Fit ${Math.round(f.score * 100)} out of 100"><span style="width:${Math.min(100, Math.round(f.score * 100))}%"></span></div>
+      ${why ? `<figure class="why-fit"><figcaption class="label">The sentence the match rests on ${mark('claimed', { short: true })}</figcaption><blockquote class="applicant"><p>“${why}”</p></blockquote></figure>` : ''}
       ${paths ? `<ol class="paths">${paths}</ol>` : '<p class="faint">No step in your threat models matched.</p>'}
-      <p class="small sans muted">Size: ${esc(f.size_reason)}</p>
+      <p class="small sans muted">Size: ${esc(f.size_reason)} Matched by ${method}.</p>
     </div>
     <div class="pr-block claims">
       <h4 class="pr-h"><span class="pr-hn">III</span> What is verified, and what the applicant claims</h4>
@@ -109,6 +110,22 @@ function profileHtml(x, i, s, opts = {}) {
   return `<article class="profile${failedOpt ? ' is-failed' : ''}${x.fallback ? ' is-fallback' : ''}" id="${anchor}" data-id="${esc(x.id)}" tabindex="-1">
     <div class="passage"><div class="text">${text}</div><aside class="margin" aria-label="Margin for ${esc(o.title)}">${margin}</aside></div>
   </article>`;
+}
+
+// The applicant's own sentence containing the word the keyword match rests on (verbatim; shortened with an ellipsis).
+function quoteFromListing(o, evidence) {
+  const terms = evidence.filter((t) => !/^platform tag/i.test(t)).map((t) => t.toLowerCase());
+  const texts = [o.what, ...(o.claims || []).map((c) => c.text)].filter(Boolean);
+  for (const term of terms) {
+    for (const t of texts) {
+      const sent = t.split(/(?<=[.!?])\s+/).find((x) => x.toLowerCase().includes(term));
+      if (!sent || sent.length < 25) continue;
+      const short = sent.length > 260 ? `${sent.slice(0, 257).replace(/\s+\S*$/, '')}…` : sent;
+      const i = short.toLowerCase().indexOf(term);
+      return i < 0 ? esc(short) : `${esc(short.slice(0, i))}<mark class="hit">${esc(short.slice(i, i + term.length))}</mark>${esc(short.slice(i + term.length))}`;
+    }
+  }
+  return null;
 }
 
 function noteLine(nt) {
@@ -160,7 +177,7 @@ function researchMargin(x) {
   return `<p class="label">Tool research</p>
     <p class="small sans">${R?.ran_at ? `Last run ${esc(fmtDate(R.ran_at))}${R.llm ? ` with ${esc(R.llm)}` : ', public records and rules only'}.` : 'Not yet researched.'}</p>
     <button type="button" class="btn small run-research" data-id="${esc(x.id)}">${R?.ran_at ? 'Run research again' : 'Run research'}</button>
-    <p class="faint small sans">${llm ? 'Checks each claim against public records and the web with Claude: about two minutes, roughly $1.80.' : 'Checks each claim against public records (Crossref, OpenAlex, DataCite, Manifund). Without Claude it takes under a minute.'}</p>`;
+    <p class="faint small sans">${llm ? 'Checks each claim against public records and the web with Claude: about two minutes, roughly $1.80.' : 'Checks each claim against public records (Crossref, OpenAlex, DataCite, Manifund) without Claude. Usually two to three minutes, because the public APIs are rate-limited.'}</p>`;
 }
 function waitingHtml(id) {
   const r = running.get(id);
@@ -218,13 +235,23 @@ function rerenderProfile(x) {
 }
 
 // ---------- evidence in the margin ----------
+// For a plain claim: what independent evidence exists for this application at all.
+function independentHtml(optId) {
+  const x = findItem(optId);
+  if (!x) return '';
+  const sig = x.opportunity.signals || {};
+  const recs = [...(sig.prior_grants || []), ...(sig.platform_funding || []), ...(sig.endorsements || [])].filter((v) => v.status === 'verified').length;
+  const t = x.research?.claims?.tally;
+  const tally = t ? Object.entries(t).filter(([, v]) => v).map(([k, v]) => `${v} ${k}`).join(', ') : null;
+  return `<p class="small sans"><b>Independent evidence for this application.</b> ${recs ? `${recs} verified platform record${recs > 1 ? 's' : ''}` : 'No verified platform record'}; ${tally ? `tool research on its checkable claims: ${esc(tally)}` : 'no tool research yet'}.</p>`;
+}
 function evidenceHtml(nt) {
   const ev = (nt.evidence || []).map((e) => `<li>${esc(e.tool)}: ${esc(e.detail)} ${link(e.url, 'source')}</li>`).join('');
   return `<div class="evidence-card" tabindex="-1">
     <p class="label">Note ${nt.n} · evidence</p>
     <p class="ev-status">${mark(nt.status)}</p>
-    <p class="ev-text">${q(nt.text.length > 360 ? `${nt.text.slice(0, 357)}…` : nt.text)}</p>
-    ${nt.kind === 'claim' ? '<p class="small sans muted">The applicant wrote this in their listing. ThesisMap has not checked it; it is a claim, not a fact.</p>' : ''}
+    <p class="ev-text">${q(nt.text.length > 200 ? `${nt.text.slice(0, 197).replace(/\s+\S*$/, '')}…` : nt.text)}</p>
+    ${nt.kind === 'claim' ? `<p class="small sans"><b>Where it comes from.</b> The applicant's own listing${nt.label ? ` (${esc(nt.label.replace(/ \(excerpt\)/, '').toLowerCase())})` : ''}. ThesisMap has not checked this text itself: it is a claim, not a fact.</p>${independentHtml(nt.optId)}` : ''}
     ${nt.kind === 'record' ? `<p class="small sans muted">${nt.status === 'verified' ? `A platform record${nt.verified_by ? ` (${esc(nt.verified_by)})` : ''}: money moved or a grant recorded by a third party, not the applicant's own statement.` : 'Reported, not verified.'}</p>` : ''}
     ${nt.kind === 'research' ? `<p class="small sans">${esc(nt.reason || '')}</p><p class="faint small sans">Method: ${esc(nt.method || 'rules')}. Tool research is weaker than a platform record; open the source.</p>` : ''}
     ${ev ? `<ul class="ev-list small sans">${ev}</ul>` : ''}

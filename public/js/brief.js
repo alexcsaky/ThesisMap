@@ -121,12 +121,12 @@ export const passage = (text, margin = '', cls = '') => `<div class="passage ${c
 // ---------- title page ----------
 function titlePage(s) {
   const goal = s.statements.find((x) => x.kind === 'goal');
-  const who = ctx.persona ? `${esc(ctx.persona.name)} <span class="tag demo">fictional demo funder</span>` : 'you';
+  const who = ctx.persona ? `${esc(ctx.persona.name)}${/fictional/i.test(ctx.persona.name) ? '' : ' <span class="tag demo">fictional</span>'}` : 'you';
   const st = state.status;
   return `<header class="titlepage">
     <p class="tp-kicker kicker"><span class="acc">ThesisMap</span> · A briefing for one funder</p>
     <h1 class="tp-title">Your giving thesis</h1>
-    <p class="tp-sub">How you think AI goes wrong, where you depart from the standard argument, and the open funding asks most likely to produce the change you want</p>
+    <p class="tp-sub">How you think AI goes wrong, where you depart from the standard argument, and the open funding asks most likely to produce the change you want.</p>
     ${goal ? `<blockquote class="epigraph"><p>${q(goal.text)}</p><footer>${ctx.persona ? esc(ctx.persona.name) : 'You'}, in conversation, ${esc(fmtDate(goal.at))}</footer></blockquote>` : ''}
     <dl class="tp-meta">
       <div><dt>Prepared for</dt><dd>${who}</dd></div>
@@ -154,12 +154,9 @@ function twoMinutes(s, r) {
   const pf = r.portfolio;
   const top = r.shortlist.slice(0, 3);
   return `<p class="kicker">In two minutes</p>
-    <div class="tm-grid">
-      <div class="tm-cell"><span class="tm-num">${r.counts.total}</span><span class="tm-cap">open funding asks read against your threat models</span></div>
-      <div class="tm-cell"><span class="tm-num">${r.counts.close_matches}</span><span class="tm-cap">address a step in the way you think AI goes wrong</span></div>
-      <div class="tm-cell"><span class="tm-num">${r.counts.passing_close}</span><span class="tm-cap">of those pass the quality gate</span></div>
-      <div class="tm-cell"><span class="tm-num">${r.shortlist.length}</span><span class="tm-cap">profiled in this brief, best fit first</span></div>
-    </div>
+    <figure class="funnel" aria-label="From all open asks to this shortlist">
+      ${[[r.counts.total, 'open funding asks on Manifund and grantmaking.ai, read against your threat models'], [r.counts.close_matches, 'address a step in the way you think AI goes wrong'], [r.counts.passing_close, 'of those pass the quality gate'], [r.shortlist.length, 'are profiled in this brief, best fit first']].map(([n, cap], i) => `<div class="fn-row"><span class="fn-num num">${n}</span><span class="fn-body"><span class="fn-bar" style="--p:${(n / Math.max(1, r.counts.total)).toFixed(4)}"></span><span class="fn-cap">${esc(cap)}</span></span></div>`).join('')}
+    </figure>
     <ul class="tm-points">
       <li>Your account rests on ${words(kept.length)} standard threat model${kept.length === 1 ? '' : 's'}: ${kept.map((t) => `<b>${esc(tname(t.id))}</b>${t.status === 'partly' ? ' (in part)' : ''}`).join(' and ')}. You depart from the usual argument on ${departs.length ? `${words(departs.length)} step${departs.length > 1 ? 's' : ''} (<a href="#s3">section 3</a>)` : 'no step'}.</li>
       ${r.fallback_used ? `<li class="warn-line"><b>No option that fits passed the quality gate.</b> The closest fits are profiled with a warning: possibly low quality, but the only close match.</li>` : ''}
@@ -176,6 +173,7 @@ const GROUPS = [
   ['past_grants', 'A grant you would be glad of, and one you would regret'], ['grant_size', 'What you give'], ['budget', 'Your budget'], ['constraints', 'What you will not fund'], ['correction', 'Your corrections'],
 ];
 function s1(s) {
+  shownInf = new Set();
   const intro = passage(`<p class="lede">Everything in this brief begins with what you said. Your statements are reproduced exactly as you gave them, without tidying. Where the tool has read something into them, it says so in the margin, labelled as a tool inference.</p>`);
   const blocks = GROUPS.map(([k, label]) => {
     const st = s.statements.filter((x) => x.kind === k);
@@ -185,12 +183,13 @@ function s1(s) {
   }).join('');
   return intro + blocks;
 }
+let shownInf = new Set();
 function marginInferences(s, sts) {
   const ids = new Set(sts.map((x) => x.id));
-  const inf = s.inferences.filter((i) => (i.basis || []).some((b) => ids.has(b)));
+  const inf = s.inferences.filter((i) => (i.basis || []).some((b) => ids.has(b)) && !shownInf.has(i.text) && shownInf.add(i.text));
   const money1 = sts.some((x) => x.kind === 'grant_size' || x.kind === 'budget');
   const m = s.funder.money;
-  const out = inf.map((i) => `<div class="inference"><span class="label">${esc(i.label)}</span>${esc(i.text)}${i.phrases?.length ? ` <span class="faint">On: ${i.phrases.map((p) => q(p)).join(', ')}.</span>` : ''}</div>`);
+  const out = inf.map((i) => `<div class="inference"><span class="label">${esc(i.label)}</span>${ty(i.text)}${i.phrases?.length ? ` <span class="faint">On: ${i.phrases.map((p) => q(p)).join(', ')}.</span>` : ''}</div>`);
   if (money1 && !inf.length && sts[0].kind === 'grant_size') out.push(`<div class="inference"><span class="label">Tool inference</span>Read as a typical grant of ${money(m.typical_grant?.best)}, range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)}.</div>`);
   if (money1 && !inf.length && sts[0].kind === 'budget') out.push(`<div class="inference"><span class="label">Tool inference</span>Read as a total budget of ${money(m.total_budget)}.</div>`);
   if (!inf.length && sts[0].kind === 'constraints') { const c = s.funder.constraints || {}; out.push(`<div class="inference"><span class="label">Tool inference</span>Filters applied: ${esc((c.applied || []).join('; ') || 'none')}.${c.not_applied?.length ? ` Noted but not applied by machine: ${c.not_applied.map((x) => q(x)).join(', ')}.` : ''}</div>`); }
@@ -340,6 +339,7 @@ function s9(s, r, config, ev) {
       <p>An option passes only if no applicable check fails. The checks: the ask is specified; an unproven team asks for no more than ${money(g.max_ask_without_verified_record_usd)}; an ask is at most ${g.max_ask_to_largest_verified_funding_ratio ?? '—'} times the largest verified funding; at least ${g.min_verified_track_record_signals ?? 1} verified track-record signal (a prior grant, platform donations of at least ${money(g.min_platform_donations_usd)}, a public endorsement, a past project delivered). Asks of ${money(g.small_ask_without_record_usd)} or less pass the track-record check without a record, still labelled “little public record”. Unknown results count as ${esc(g.unknown_is || 'fail')}.</p>
       <h3 class="sub">Fit</h3>
       <p>Among options that pass, fit measures how directly an option addresses the steps of your threat models, weighted by your stance on each step (accept ×${f.step_weight?.agree ?? 1}, partly ×${f.step_weight?.partly ?? '—'}, depart ×${f.step_weight?.depart ?? '—'}) and by how well each model fits you (confirmed ×${f.template_weight?.confirmed ?? 1}, partly ×${f.template_weight?.partly ?? '—'}). It is then adjusted for size: how well your typical grant matches the ask (weight ${f.size_weight ?? '—'}). Gate and fit are never combined into one number.</p>
+      ${r.portfolio?.method ? `<h3 class="sub">The allocation</h3><p class="small">${esc(r.portfolio.method)}</p>` : ''}
       <h3 class="sub">Where the data came from</h3>
       <p>Listings come from the official, documented public APIs of Manifund ${dataCites[0]} and grantmaking.ai ${dataCites[1]}, fetched ${esc(fmtDateTime(st?.data?.generated_at))}. ${st?.data?.count ?? ''} open asks after merging duplicates. Everything an applicant writes is treated as a claim; only platform records (money moved, third-party grants with a source, named public endorsements) are marked verified. Tool research uses public APIs first and is never called verified. Gap evidence searches OpenAlex ${dataCites[2]}.</p>`,
     `<div class="m-note"><span class="label">Live settings</span>Every weight and threshold lives in <code>config/ranking.json</code> and is re-read on each request.</div>

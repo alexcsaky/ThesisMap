@@ -52,7 +52,7 @@
 .iv-err { font-family: var(--sans); font-size: var(--fs-s); color: var(--fail); min-height: 1.2em; margin: .5rem 0 0; }
 
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.1rem 0 1rem; }
-.chip { font-family: var(--sans); font-size: var(--fs-s); padding: .45rem .85rem; border: 1px solid var(--rule-2); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s; }
+.chip { font-family: var(--sans); font-size: var(--fs-s); padding: .45rem .85rem; border: 1px solid var(--line-ui); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s; }
 .chip:hover { border-color: var(--ink); }
 .chip.pressed { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
@@ -72,9 +72,9 @@
 .tm-words, .tm-why { font-size: var(--fs-s); margin-bottom: .6rem; }
 .tm-words .label, .tm-why .label { margin-right: .35rem; }
 mark.phrase { background: var(--sel); color: var(--ink); padding: 0 .15em; border-radius: 2px; font-style: italic; }
-.seg { display: inline-flex; border: 1px solid var(--rule-2); border-radius: var(--radius); overflow: hidden; }
+.seg { display: inline-flex; border: 1px solid var(--line-ui); border-radius: var(--radius); overflow: hidden; }
 .seg button { font-family: var(--sans); font-size: var(--fs-s); background: var(--paper); color: var(--ink-2); border: 0; padding: .4rem .85rem; cursor: pointer; }
-.seg button + button { border-left: 1px solid var(--rule-2); }
+.seg button + button { border-left: 1px solid var(--line-ui); }
 .seg button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
 .tm-actions { display: flex; gap: .6rem; margin-top: 1.2rem; flex-wrap: wrap; }
 
@@ -118,3 +118,5 @@ body.demo-running .iv-cover .kicker::after { content: ' · playing'; color: var(
   .sealed { padding: 1.4rem 1.1rem 1.2rem; }
   .seg button { padding: .45rem .6rem; }
 }
+
+@media (pointer: coarse) { .composer-row .faint { display: none; } .composer-row { justify-content: flex-end; } }

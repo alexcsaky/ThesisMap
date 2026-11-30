@@ -172,7 +172,6 @@ a.cite:hover { text-decoration: underline; }
 .st-label { font-size: var(--fs-m); line-height: 1.35; }
 .st-track { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem; align-items: center; gap: .6rem; }
 .st-area { display: block; min-width: 0; background: linear-gradient(var(--rule), var(--rule)) left center / 100% 1px no-repeat; }
-.st-track::before { content: ''; }
 .st-bar { display: block; height: 10px; background: var(--ink); border-radius: 0 3px 3px 0; min-width: 2px; }
 .st-val { font-family: var(--sans); font-size: var(--fs-xs); color: var(--ink-2); background: var(--paper); padding: 0 .3rem; white-space: nowrap; }
 .st-drops { line-height: 1.4; }
@@ -356,3 +355,39 @@ sup.fn { line-height: 0; margin-left: .12em; }
   table.data tr.has-dec td:first-child { box-shadow: none; padding-left: 0; }
   table.data tr.has-dec { box-shadow: inset 3px 0 0 var(--accent); padding-left: .6rem; }
 }
+
+/* Applicant text is quoted matter, never the brief's own voice. */
+blockquote.applicant { margin: .3rem 0 .2rem; padding: .05rem 0 .05rem .95rem; border-left: 2px solid var(--line-ui); }
+blockquote.applicant p { font-style: italic; font-size: var(--fs-m); line-height: 1.55; color: var(--ink-2); margin: 0; }
+.claim-list li.cl-claimed { padding: .7rem 0 .6rem; }
+.cl-head { display: flex; align-items: baseline; gap: .5rem; font-family: var(--sans); font-size: var(--fs-s); }
+.cl-head .cl-label { font-weight: 600; color: var(--ink); }
+.cl-on { font-family: var(--sans); font-size: var(--fs-xs); color: var(--ink-3); margin: 0 .3rem 0 .4rem; }
+.cl-unchecked details summary { cursor: pointer; list-style: none; }
+.cl-unchecked details summary::-webkit-details-marker { display: none; }
+.cl-unchecked details summary::after { content: ' ▸'; font-family: var(--sans); font-size: var(--fs-xs); color: var(--ink-3); }
+.cl-unchecked details[open] summary::after { content: ' ▾'; }
+.claim-list.inner { margin: .3rem 0 0 1.4rem; }
+.claim-list.inner li { border-bottom: 0; padding: .25rem 0; font-size: var(--fs-s); }
+.why-fit { margin: .2rem 0 .9rem; }
+.why-fit .label { display: flex; gap: .4rem; align-items: baseline; margin-bottom: .2rem; }
+mark.hit { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.ck-waived { font-family: var(--sans); font-size: var(--fs-xs); font-weight: 600; color: var(--unknown); border: 1px solid currentColor; border-radius: 2px; padding: 0 .3rem; margin-left: .2rem; white-space: nowrap; }
+
+/* Two minutes: a funnel from every open ask to the shortlist */
+.funnel { margin: .9rem 0 1.1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); display: grid; gap: .55rem; }
+.fn-row { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); align-items: center; gap: .9rem; }
+.fn-num { font-size: var(--fs-xl); font-weight: 600; line-height: 1; text-align: right; letter-spacing: -.01em; }
+.fn-body { display: grid; gap: .2rem; }
+.fn-bar { display: block; height: 7px; width: max(3px, calc(100% * var(--p))); background: var(--ink); border-radius: 0 2px 2px 0; }
+.fn-row:last-child .fn-bar { background: var(--accent); }
+.fn-cap { font-family: var(--sans); font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.35; }
+/* Stress test: label, then a track you can read the fraction off */
+.st-row { grid-template-columns: minmax(0, 1fr) 15rem; column-gap: 1.4rem; row-gap: .15rem; align-items: center; border-top: 1px solid var(--rule); padding-top: .55rem; }
+.st-label { font-size: var(--fs-s); line-height: 1.4; }
+.st-drops { grid-column: 1 / -1; }
+.stress { gap: .55rem; }
+@media (max-width: 640px) { .st-row { grid-template-columns: 1fr; } }
+/* Allocation figure: titles wrap to two lines rather than being cut */
+.bar-label { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3; }
+.bars { gap: 8px; }
