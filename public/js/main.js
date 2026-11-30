@@ -303,7 +303,9 @@ const actions = {
     renderDock(state);
     announce();
     const f = cruxFocus();
-    draw({ frame: { bandsTo: 'steps', focus: f ? `s:${f.template}:${f.step}` : landing || null } });
+    // follow the answer only while it shapes the argument; money and limits answers keep the argument in view
+    const shapes = newest && ['goal', 'worry', 'crux', 'crux_reason'].includes(newest.kind);
+    draw({ frame: { bandsTo: 'steps', focus: f ? `s:${f.template}:${f.step}` : shapes ? landing : null } });
     if (from && landing && newest?.text === typed && !isPhone()) flyIntoMap(typed, from, landing);
     focusInput();
   },

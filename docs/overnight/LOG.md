@@ -58,3 +58,4 @@
 - **Mon 30 Nov 04:58 PST** · Checked: reduced motion (options fully visible at once, no route drawing, lenses fine, no errors); the gap sheet's request-for-proposals draft renders (deterministic without a key).
 - **Mon 30 Nov 05:02 PST** · Hosted-style check: behind HTTP Basic auth (as on Modal) every module and both fonts load, no failed requests. Shortlist rows say what a gate pass rests on.
 - **Mon 30 Nov 05:11 PST** · Laptop size (1366×768) checked: on short screens the crux card clamps the standard view behind 'Read the whole argument' so its source stays in view; results map fits. Keyboard flows re-checked. Stray list bullets stripped from quoted applicant text.
+- **Mon 30 Nov 05:15 PST** · The camera follows answers only while they shape the argument (aims, story, cruxes); for money, limits and corrections it keeps the threat models and steps in view.
