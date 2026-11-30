@@ -3,7 +3,7 @@
 import { $, $$, esc, ty, link, money, q, words } from './util.js';
 import { decisionsFor, anchorOf } from './profile.js';
 
-const passage = (text, margin = '', cls = '') => `<div class="passage ${cls}"><div class="text">${text}</div><aside class="margin" aria-label="Margin notes">${margin}</aside></div>`;
+const passage = (text, margin = '', cls = '') => `<div class="passage ${cls}"><div class="text">${text}</div><div class="margin">${margin}</div></div>`;
 
 export function allocationHtml(pf, s, r) {
   if (!pf || pf.status !== 'ok') return passage(`<p class="lede">${esc(pf?.note || 'No allocation could be drawn up from the options that pass the gate.')}</p>`);

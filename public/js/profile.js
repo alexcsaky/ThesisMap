@@ -108,7 +108,7 @@ function profileHtml(x, i, s, opts = {}) {
     ${relHtml(x)}
   </div>`;
   return `<article class="profile${i >= 5 ? ' rest' : ''}${failedOpt ? ' is-failed' : ''}${x.fallback ? ' is-fallback' : ''}" id="${anchor}" data-id="${esc(x.id)}" tabindex="-1">
-    <div class="passage"><div class="text">${text}</div><aside class="margin" aria-label="Margin for ${esc(o.title)}">${margin}</aside></div>
+    <div class="passage"><div class="text">${text}</div><div class="margin">${margin}</div></div>
   </article>`;
 }
 
@@ -158,9 +158,9 @@ function relHtml(x) {
 function decideHtml(x, s) {
   const d = decisionsFor(s).get(x.id);
   return `<p class="label">Your decision</p>
-    ${d ? `<p class="dec-now"><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span>${d.amount ? ` <b class="num">${money(d.amount)}</b>` : ''}<span class="faint small sans"> · ${esc(fmtDateTime(d.at))}</span>${d.note ? `<br><span class="small">${q(d.note)}</span>` : ''}</p>` : ''}
+    ${d ? `<p class="dec-now" tabindex="-1"><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span>${d.amount ? ` <b class="num">${money(d.amount)}</b>` : ''}<span class="faint small sans"> · ${esc(fmtDateTime(d.at))}</span>${d.note ? `<br><span class="small">${q(d.note)}</span>` : ''}</p>` : ''}
     <div class="dec-btns" role="group" aria-label="Decide on this option">
-      <button type="button" class="btn small" data-decide="fund">Fund</button><button type="button" class="btn small" data-decide="maybe">Maybe</button><button type="button" class="btn small" data-decide="pass">Pass</button>
+      ${['fund', 'maybe', 'pass'].map((v) => `<button type="button" class="btn small" data-decide="${v}" aria-pressed="${d?.decision === v}">${{ fund: 'Fund', maybe: 'Maybe', pass: 'Pass' }[v]}</button>`).join('')}
     </div>
     <label class="sr-only" for="amt-${esc(anchorOf(x.id))}">Amount</label>
     <input type="text" inputmode="numeric" class="dec-amt" id="amt-${esc(anchorOf(x.id))}" placeholder="Amount, e.g. 40k">
@@ -182,9 +182,9 @@ function researchMargin(x) {
 function waitingHtml(id) {
   const r = running.get(id);
   const secs = Math.max(0, Math.round((Date.now() - r.started) / 1000));
-  return `<div class="research-wait" role="status">
-    <p class="label">Tool research under way</p>
-    <p class="rw-clock num"><span class="rw-dot" aria-hidden="true"></span>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')} <span class="faint">${esc(r.phase || 'queued')}</span></p>
+  return `<div class="research-wait" tabindex="-1">
+    <p class="label" role="status">Tool research under way: <span class="rw-phase">${esc(r.phase || 'queued')}</span></p>
+    <p class="rw-clock num" aria-hidden="true"><span class="rw-dot"></span><span class="rw-time">${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}</span> <span class="faint">elapsed</span></p>
     <ol class="rw-steps small sans">
       <li>Each claim, against public records</li>
       <li>Past delivery on earlier projects</li>
@@ -199,7 +199,14 @@ async function runResearch(x, profileEl) {
   running.set(x.id, { started: Date.now(), phase: 'queued' });
   const box = $('.m-research', profileEl);
   box.innerHTML = waitingHtml(x.id);
-  const tick = setInterval(() => { if (running.has(x.id)) box.innerHTML = waitingHtml(x.id); }, 1000);
+  $('.research-wait', box)?.focus({ preventScroll: true });
+  const tick = setInterval(() => {
+    const r = running.get(x.id);
+    if (!r) return;
+    const secs = Math.round((Date.now() - r.started) / 1000);
+    const t = $('.rw-time', box); if (t) t.textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+    const ph = $('.rw-phase', box); if (ph && ph.textContent !== r.phase) ph.textContent = r.phase;
+  }, 1000);
   try {
     await api(`/api/research/${encodeURIComponent(x.id)}`, { method: 'POST' });
     for (let k = 0; k < 120; k++) {
@@ -270,9 +277,12 @@ function openEvidence(n) {
   $$(`.fn-ref[data-note="${n}"]`).forEach((a) => a.classList.add('active'));
   const card = $('.evidence-card', slot);
   card.classList.add('flash');
-  $('.ev-close', card).addEventListener('click', () => { slot.innerHTML = ''; $$('.fn-ref.active').forEach((a) => a.classList.remove('active')); });
+  const opener = document.activeElement?.closest?.('.fn-ref') || $(`.fn-ref[data-note="${n}"]`);
+  const close = () => { slot.innerHTML = ''; $$('.fn-ref.active').forEach((a) => a.classList.remove('active')); opener?.focus(); };
+  $('.ev-close', card).addEventListener('click', close);
+  card.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); close(); } });
   // On a phone the margin sits beneath the profile: bring the card into view.
-  if (matchMedia('(max-width: 760px)').matches) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (matchMedia('(max-width: 760px)').matches) card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
   card.focus({ preventScroll: true });
 }
 
@@ -306,6 +316,7 @@ async function decide(btn) {
     state.session = await api(`/api/sessions/${state.session.id}/decision`, { method: 'POST', body: { opportunity_id: id, decision: btn.dataset.decide, amount, note } });
     const x = findItem(id);
     box.innerHTML = decideHtml(x, state.session);
+    $('.dec-now', box)?.focus({ preventScroll: true });
     box.classList.add('flash');
     onDecided();
     toast(`Recorded: ${btn.dataset.decide}${amount ? ` ${money(amount)}` : ''}. See the allocation and the appendix.`);
@@ -322,6 +333,6 @@ export function failedHtml(list) {
       const fails = x.gate.checks.filter((c) => c.result === 'fail' || c.result === 'unknown');
       return `<li><span class="fl-title">${link(x.opportunity.source_url, x.opportunity.title)}</span> <span class="faint num">· fit ${Math.round(x.fit.score * 100)} · asks ${money(x.opportunity.amount?.min)}</span>${x.opportunity.private ? ' <span class="tag local">your data · local</span>' : ''}
         <span class="fl-why">${fails.map((c) => `<span class="ck-ic" aria-hidden="true">${CHECK[c.result]}</span> ${esc(c.label)}: ${esc(c.reason)}`).join('<br>')}</span></li>`;
-    }).join('')}</ol></div><aside class="margin"><div class="m-note"><span class="label">Why not here</span>Quality is a gate, not a weight: a strong fit cannot make up for a team that may not be able to use the money well.</div></aside></div>`;
+    }).join('')}</ol></div><div class="margin"><div class="m-note"><span class="label">Why not here</span>Quality is a gate, not a weight: a strong fit cannot make up for a team that may not be able to use the money well.</div></div></div>`;
 }
 void tname;

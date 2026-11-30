@@ -141,7 +141,8 @@ a.cite:hover { text-decoration: underline; }
 .map-svg .option .dot { fill: var(--ink); stroke: var(--ink); stroke-width: 1.5; }
 .map-svg .option.failed .dot { fill: var(--paper); stroke: var(--fail); }
 .map-svg .option.priv .dot { fill: var(--pass); stroke: var(--pass); }
-.map-wrap.tracing .node:not(.on) { opacity: .28; }
+.map-wrap.tracing .node:not(.on) .box, .map-wrap.tracing .node:not(.on) .dot, .map-wrap.tracing .node:not(.on) .tbar { opacity: .35; }
+.map-wrap.tracing .node:not(.on) text { fill: var(--ink-3); }
 .map-wrap.tracing .edge { opacity: .07; }
 .map-wrap.tracing .edge.on { opacity: .9; stroke: var(--accent); }
 .map-wrap.tracing .node.sel .hit { fill: var(--sel); }
@@ -329,7 +330,7 @@ sup.fn { line-height: 0; margin-left: .12em; }
   .map-scroll { display: none; }
   .map-outline { display: block; }
   .mo-tm { border-top: 2px solid var(--ink); padding-top: .6rem; margin-bottom: 1.4rem; }
-  .mo-tm h4 { font-size: var(--fs-l); margin-bottom: .3rem; }
+  .mo-tm h3 { font-size: var(--fs-l); margin-bottom: .3rem; }
   .mo-words { font-size: var(--fs-s); line-height: 1.8; }
   .mo-steps { padding-left: 1.2rem; margin: .4rem 0; }
   .mo-step { margin-bottom: .7rem; }
@@ -416,3 +417,11 @@ mark.hit { background: none; color: inherit; text-decoration: underline; text-de
 .m-decide input { border: 0; border-bottom: 1px solid var(--line-ui); border-radius: 0; background: transparent; padding: .35rem 0; margin-top: .25rem; }
 .m-decide input:focus { outline: none; border-bottom: 2px solid var(--accent); }
 .dec-now { padding: .35rem .5rem; background: var(--paper-2); border-radius: var(--radius); }
+
+/* Accessibility: focus rings never clipped, placeholders legible, nothing hidden under the phone bar */
+.dec-btns .btn:focus-visible, .seg button:focus-visible { outline-offset: -3px; }
+.evidence-card:focus-visible, .research-wait:focus-visible, .dec-now:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.m-decide input::placeholder { color: var(--ink-2); }
+.rail-in a:focus-visible, .table-wrap :focus-visible, .m-sticky :focus-visible { outline-offset: -2px; }
+.rail-in { padding-left: 3px; padding-right: 3px; }
+@media (max-width: 1200px) { html { scroll-padding-bottom: 4.5rem; } }

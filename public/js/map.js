@@ -102,11 +102,11 @@ const POS = { agree: 'you accept', depart: 'you depart', partly: 'you partly acc
 function outlineHtml(map) {
   const nodes = Object.fromEntries(map.nodes.map((n) => [n.id, n]));
   const templates = map.nodes.filter((n) => n.kind === 'template');
-  return `<div class="map-outline" aria-label="The map as an outline">${templates.map((t) => {
+  return `<div class="map-outline" role="region" aria-label="The map as an outline">${templates.map((t) => {
     const words = map.edges.filter((e) => e.to === t.id && e.kind === 'matched').flatMap((e) => e.phrases || []);
     const steps = map.edges.filter((e) => e.from === t.id && e.kind === 'chain').map((e) => nodes[e.to]).filter(Boolean);
     return `<section class="mo-tm">
-      <h4>${esc(t.text)}</h4>
+      <h3>${esc(t.text)}</h3>
       ${words.length ? `<p class="mo-words">Rests on your words ${[...new Set(words)].map((w) => `<mark class="phrase">${q(w)}</mark>`).join(' ')}</p>` : ''}
       <ol class="mo-steps">${steps.map((s) => {
         const opts = map.edges.filter((e) => e.from === s.id && e.kind === 'addresses').map((e) => nodes[e.to]).filter(Boolean).sort((a, b) => a.rank - b.rank);
@@ -142,7 +142,7 @@ function select(id) {
   const c = connected(id);
   el.dataset.sel = id;
   el.classList.add('tracing');
-  $$('.node', el).forEach((g) => { g.classList.toggle('on', c.nodes.has(g.dataset.id)); g.classList.toggle('sel', g.dataset.id === id); });
+  $$('.node', el).forEach((g) => { g.classList.toggle('on', c.nodes.has(g.dataset.id)); g.classList.toggle('sel', g.dataset.id === id); g.setAttribute('aria-pressed', String(g.dataset.id === id)); });
   $$('path.edge', el).forEach((p) => p.classList.toggle('on', c.edges.has(Number(p.dataset.i))));
   const node = map.nodes.find((n) => n.id === id);
   const opts = map.nodes.filter((n) => n.kind === 'option' && c.nodes.has(n.id)).sort((a, b) => a.rank - b.rank);
@@ -171,5 +171,6 @@ function clear() {
   delete el.dataset.sel;
   el.classList.remove('tracing');
   $$('.on,.sel', el).forEach((x) => x.classList.remove('on', 'sel'));
+  $$('.node', el).forEach((g) => g.setAttribute('aria-pressed', 'false'));
   $('#map-trace').innerHTML = '';
 }

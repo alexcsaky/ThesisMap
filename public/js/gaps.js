@@ -3,7 +3,7 @@
 // check, professional information only, never contact details).
 import { $$, esc, ty, link, api, cap, toast, glyph } from './util.js';
 
-const passage = (text, margin = '', cls = '') => `<div class="passage ${cls}"><div class="text">${text}</div><aside class="margin" aria-label="Margin notes">${margin}</aside></div>`;
+const passage = (text, margin = '', cls = '') => `<div class="passage ${cls}"><div class="text">${text}</div><div class="margin">${margin}</div></div>`;
 const LEVEL_MARK = { 'likely gap': glyph('claimed'), 'active elsewhere': glyph('verified'), 'partly covered': glyph('supported') };
 
 export function gapsHtml(gaps, s, status) {

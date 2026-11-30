@@ -119,7 +119,7 @@ function section(id, n, title, body) {
   </section>`;
 }
 function fillSec(id, html) { const el = $(`#${id}-body`); if (el) { el.innerHTML = html; el.classList.add('filled'); labelTables(el); } }
-export const passage = (text, margin = '', cls = '') => `<div class="passage ${cls}"><div class="text">${text}</div><aside class="margin" aria-label="Margin notes">${margin}</aside></div>`;
+export const passage = (text, margin = '', cls = '') => `<div class="passage ${cls}"><div class="text">${text}</div><div class="margin">${margin}</div></div>`;
 
 // ---------- title page ----------
 function titlePage(s) {
@@ -311,7 +311,7 @@ function s6(r) {
   const c = r.counts;
   const intro = passage(`<p class="lede">Of ${c.total} open funding asks, ${c.close_matches} address a step in your threat models closely enough to consider. ${c.passing_close} of those pass the quality gate. The ${r.shortlist.length} below are the best fits among them${r.fallback_used ? ', with a warning: none of them passed the gate' : ''}.</p>
     <p>Each profile puts the <b>quality gate</b> first: a pass or a fail, check by check, because a good idea from a team that cannot use the money well is not fundable. <b>Fit</b> follows separately, with the path from the option back to your words. Then come the applicant's claims, each with a status mark and a numbered note to its source.</p>
-    <div class="legend-marks" aria-label="Key to status marks">
+    <div class="legend-marks" role="group" aria-label="Key to status marks">
       <span class="label">Key</span>
       ${[['verified', 'verified: a platform record'], ['claimed', 'claimed by applicant'], ['supported', 'supported by tool research'], ['partly supported', 'partly supported'], ['contradicted', 'contradicted'], ['not found', 'not found'], ['could not check', 'could not check']].map(([k, l]) => `<span class="mark ${MARKS[k].cls}">${glyph(k)}<span class="lbl">${l}</span></span>`).join('')}
     </div>`, `<div class="m-note screen-only"><span class="label">Using the margin</span>Select a note number to open its evidence here. Record a decision on any option (fund, maybe or pass) and it appears in the allocation and in the appendix.</div>`);
@@ -359,7 +359,7 @@ function s9(s, r, config, ev) {
   const backtest = b ? passage(`<h3 class="sub">Does the gate predict delivery? A back-test</h3>
       <p>${b.counts.delivered + b.counts.no_report} historical Manifund AI safety grants with a known outcome. Of those the gate would have passed, ${rate(b.by_gate?.pass)} delivered a report (${b.by_gate?.pass?.delivered} of ${b.by_gate?.pass?.n}); of those it would have failed, ${rate(b.by_gate?.fail)} (${b.by_gate?.fail?.delivered} of ${b.by_gate?.fail?.n}). The base rate is ${Math.round((100 * b.counts.delivered) / Math.max(1, b.counts.delivered + b.counts.no_report))}%. ${pv?.by_gate != null ? `The difference is not statistically significant (Fisher p = ${pv.by_gate}); read it as indicative.` : ''} Delivery here means posting a report, a proxy, not proof of quality.</p>`,
     `<div class="m-note"><span class="label">More</span><a href="/evaluation" data-nav>The evaluation pages</a> give the back-test in full, overrides, and a blind comparison with grantmakers.</div>`) : '';
-  const list = `<div class="passage"><div class="text"><h3 class="sub">References</h3><ol class="references">${refs.list.map((x, i) => `<li id="ref-${i + 1}"><span class="ref-n">${i + 1}.</span> ${x.author ? `${esc(x.author)}. ` : ''}${x.year ? `(${esc(x.year)}). ` : ''}<cite>${link(x.url, x.title || x.url)}</cite>.${x.publisher ? ` ${esc(x.publisher)}.` : ''}${x.note ? ` ${esc(x.note)}.` : ''}</li>`).join('')}</ol></div><aside class="margin"></aside></div>`;
+  const list = `<div class="passage"><div class="text"><h3 class="sub">References</h3><ol class="references">${refs.list.map((x, i) => `<li id="ref-${i + 1}"><span class="ref-n">${i + 1}.</span> ${x.author ? `${esc(x.author)}. ` : ''}${x.year ? `(${esc(x.year)}). ` : ''}<cite>${link(x.url, x.title || x.url)}</cite>.${x.publisher ? ` ${esc(x.publisher)}.` : ''}${x.note ? ` ${esc(x.note)}.` : ''}</li>`).join('')}</ol></div><div class="margin"></div></div>`;
   return method + backtest + list;
 }
 

@@ -35,11 +35,11 @@ export async function renderInterview(main, id) {
     <div class="iv-grid">
       <div class="iv-main">
         <header class="iv-cover" id="iv-cover"></header>
-        <div class="iv-pages" id="iv-pages" aria-label="Your answers so far"></div>
+        <div class="iv-pages" id="iv-pages" role="region" aria-label="Your answers so far"></div>
         <section class="iv-current" id="iv-current" aria-live="polite"></section>
       </div>
       <aside class="iv-side" aria-label="Tool inferences">
-        <div class="iv-side-in">
+        <div class="iv-side-in" tabindex="0" role="region" aria-label="Tool inferences">
           <p class="kicker">Kept apart</p>
           <h2 class="iv-side-title">Tool inferences</h2>
           <p class="side-note">Your words are stored exactly as you wrote them. Anything the tool reads into them is set out here, labelled, so you can see and correct it.</p>
@@ -217,7 +217,7 @@ function confirmHtml(t) {
       <p class="tm-line">${ty(o.one_line || '')}</p>
       <p class="tm-words">${o.phrases.length ? `<span class="label">Rests on your words</span> ${o.phrases.map((p) => `<mark class="phrase">${q(p)}</mark>`).join(' ')}` : '<span class="faint">No direct overlap with your words.</span>'}</p>
       ${o.why ? `<p class="tm-why"><span class="label">Why (model)</span> ${esc(o.why)}</p>` : ''}
-      <div class="seg" role="radiogroup" aria-label="Does ${esc(o.name)} fit?">${['fits', 'partly', 'no'].map((v) => `<button type="button" role="radio" aria-checked="${state.statuses[o.id] === v}" data-v="${v}">${{ fits: 'Fits', partly: 'Partly', no: 'Does not fit' }[v]}</button>`).join('')}</div>
+      <div class="seg" role="group" aria-label="Does ${esc(o.name)} fit?">${['fits', 'partly', 'no'].map((v) => `<button type="button" aria-pressed="${state.statuses[o.id] === v}" data-v="${v}">${{ fits: 'Fits', partly: 'Partly', no: 'Does not fit' }[v]}</button>`).join('')}</div>
     </div>`).join('')}
     <div class="tm-actions"><button type="button" class="btn primary" id="confirm-go">Continue <span aria-hidden="true">→</span></button><button type="button" class="btn quiet" id="confirm-own">None fit: use my own chain</button></div>
   </div>`;
@@ -252,7 +252,7 @@ function wireCurrent() {
   $$('.chip', root).forEach((b) => b.addEventListener('click', () => send({ choice: b.dataset.choice, text: input?.value || '' })));
   $$('.tm-opt', root).forEach((el) => $$('.seg button', el).forEach((b) => b.addEventListener('click', () => {
     state.statuses[el.dataset.id] = b.dataset.v;
-    $$('.seg button', el).forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+    $$('.seg button', el).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   })));
   $('#confirm-go', root)?.addEventListener('click', () => send({ statuses: state.statuses }));
   $('#confirm-own', root)?.addEventListener('click', () => send({ choice: 'own_chain', statuses: state.statuses }));
@@ -304,7 +304,7 @@ export async function playDemo() {
       for (const [id, v] of Object.entries(inp.statuses || {})) {
         state.statuses[id] = v;
         const el = root.querySelector(`.tm-opt[data-id="${CSS.escape(id)}"]`);
-        el?.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.v === v)));
+        el?.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === v)));
         await sleep(700 * pace);
       }
       await sleep(1600 * pace);

@@ -119,6 +119,14 @@ async function main() {
     await page.fill('.profile .dec-why', 'Small, concrete and close to what I care about.');
     await page.click('.profile [data-decide="fund"]');
     await page.waitForSelector('.profile .dec-now');
+    if (!(await page.evaluate(() => document.activeElement?.classList.contains('dec-now')))) problems.push('focus not placed on the recorded decision');
+    // Keyboard: Escape closes the evidence card and returns focus to its note number.
+    await page.focus('.profile .fn-ref');
+    await page.keyboard.press('Enter');
+    await page.waitForSelector('.profile .evidence-card');
+    await page.keyboard.press('Escape');
+    if (await page.$('.profile .evidence-card')) problems.push('Escape did not close the evidence card');
+    if (!(await page.evaluate(() => document.activeElement?.classList.contains('fn-ref')))) problems.push('focus not returned to the note number');
     const second = await page.$$('.profile');
     if (second[1]) { await second[1].scrollIntoViewIfNeeded(); await (await second[1].$('[data-decide="maybe"]')).click(); await page.waitForSelector(`#${await second[1].getAttribute('id')} .dec-now`); }
     // The research waiting state. The research endpoints are intercepted in this test only, so the check never

@@ -76,7 +76,7 @@ mark.phrase { background: var(--sel); color: var(--ink); padding: 0 .15em; borde
 .seg { display: inline-flex; border: 1px solid var(--line-ui); border-radius: var(--radius); overflow: hidden; }
 .seg button { font-family: var(--sans); font-size: var(--fs-s); background: var(--paper); color: var(--ink-2); border: 0; padding: .4rem .85rem; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--line-ui); }
-.seg button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .tm-actions { display: flex; gap: .6rem; margin-top: 1.2rem; flex-wrap: wrap; }
 
 .readback .label { display: block; margin: 1rem 0 .35rem; }
