@@ -214,8 +214,8 @@ async function main() {
       await scrollTo(p, `#${pid}`, -70);
       await p.click(`#${pid} .pr-block.claims .fn-ref`);
       await p.waitForSelector(`#${pid} .evidence-card`);
-      if (dev === 'desktop') await scrollTo(p, `#${pid} .pr-block.claims`, -120);
-      await p.waitForTimeout(250);
+      await scrollTo(p, `#${pid} .pr-block.claims`, -120);
+      await p.waitForTimeout(600);
       await shot(p, `18-brief-evidence-in-margin-${tag}`);
       for (const [path, name, wait] of [['/shelf', '19-shelf', '.shelf-list'], ['/data', '20-data-and-connections', '.endpoints'], ['/evaluation', '21-evaluation', '.doc-sec']]) {
         await go(path); await p.waitForSelector(wait); await p.waitForTimeout(200);

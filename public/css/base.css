@@ -172,7 +172,7 @@ input[type="file"] { font-family: var(--sans); font-size: var(--fs-s); max-width
 .colophon .off::before { content: '○ '; }
 
 .view-in { animation: viewin .35s var(--ease) both; }
-@keyframes viewin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes viewin { from { opacity: 0; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }

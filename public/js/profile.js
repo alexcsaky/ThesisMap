@@ -302,11 +302,11 @@ function openEvidence(n) {
   const card = $('.evidence-card', slot);
   card.classList.add('flash');
   const opener = document.activeElement?.closest?.('.fn-ref') || $(`.fn-ref[data-note="${n}"]`);
-  const close = () => { slot.innerHTML = ''; $$('.fn-ref.active').forEach((a) => a.classList.remove('active')); opener?.focus(); };
+  document.body.classList.add('sheet-open');
+  const close = () => { slot.innerHTML = ''; document.body.classList.remove('sheet-open'); $$('.fn-ref.active').forEach((a) => a.classList.remove('active')); opener?.focus(); };
   $('.ev-close', card).addEventListener('click', close);
   card.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); close(); } });
   // On a phone the margin sits beneath the profile: bring the card into view.
-  if (matchMedia('(max-width: 760px)').matches) card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
   card.focus({ preventScroll: true });
 }
 

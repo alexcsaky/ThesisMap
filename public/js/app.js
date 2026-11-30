@@ -21,6 +21,7 @@ async function route() {
   const [, a, b] = path.split('/');
   $$('.mast-nav [data-route]').forEach((el) => { if (el.dataset.route === a) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
   document.body.dataset.view = a || 'home';
+  document.body.classList.remove('sheet-open');
   document.title = { interview: 'Interview · ThesisMap', shelf: 'Your shelf · ThesisMap', data: 'Your data and connections · ThesisMap', evaluation: 'Evaluation · ThesisMap' }[a] || 'ThesisMap';
   window.scrollTo({ top: 0 });
   try {

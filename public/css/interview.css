@@ -53,7 +53,7 @@
 .iv-err { font-family: var(--sans); font-size: var(--fs-s); color: var(--fail); min-height: 1.2em; margin: .5rem 0 0; }
 
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.1rem 0 1rem; }
-.chip { font-family: var(--sans); font-size: var(--fs-s); padding: .45rem .85rem; border: 1px solid var(--line-ui); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s; }
+.chip { font-family: var(--sans); font-size: var(--fs-s); padding: .45rem .85rem; border: 1px solid var(--line-ui); border-radius: var(--radius); background: var(--paper); color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s; }
 .chip:hover { border-color: var(--ink); }
 .chip.pressed { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
