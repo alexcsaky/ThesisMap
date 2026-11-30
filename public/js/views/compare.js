@@ -37,7 +37,7 @@ export function render(el, params) {
   const grp = (label) => `<tr class="grp"><th colspan="${items.length + 1}" scope="rowgroup">${esc(label)}</th></tr>`;
   const bestIdx = (vals, hi = true) => { const v = vals.map((x) => (x == null ? null : x)); const m = hi ? Math.max(...v.filter((x) => x != null)) : Math.min(...v.filter((x) => x != null)); return v.map((x) => x != null && x === m && v.filter((y) => y === m).length < v.length); };
 
-  const checkIds = [...new Map(items.flatMap((x) => x.gate.checks.map((c) => [c.id, c.label]))).entries()];
+  const checkIds = [...new Map(items.flatMap((x) => x.gate.checks.map((c) => [c.id, c.id === 'track' ? 'Track record' : c.label]))).entries()];
   const fits = items.map((x) => Math.round(x.fit.score * 100));
   const fitBest = bestIdx(fits);
   const ver = items.map((x) => verifiedCount(x.opportunity));
