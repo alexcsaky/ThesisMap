@@ -133,5 +133,5 @@ export const saidVerbatim = (p, said) => !!said && normWords(said).includes(norm
 export function phraseChip(p, said) {
   return saidVerbatim(p, said)
     ? `<span class="quote-inline">${esc(p)}</span>`
-    : `<span class="tool-kw" title="A keyword from the threat-model library, matched loosely to your words; not your exact words">${esc(p)}</span>`;
+    : `<span class="tool-kw" title="A keyword from the threat-model library, matched loosely to your words; not your exact words">${esc(p)}<span class="sr-only"> (library keyword, not your exact words)</span></span>`;
 }
