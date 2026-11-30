@@ -72,3 +72,4 @@
 ## 06:27 PST: hand-over verification
 
 - Fresh clone of the pushed branch (1b87725): `npm test` 33 pass, 0 fail; `ui-check --quick` against it on port 3008: PASS (no console errors, no failed requests, no sideways scrolling). Server stopped, clone removed.
+- 06:30 PST: hand-over audit found the phone gaps shots missing (the ui-check phone branch skipped the gaps lens). Added them; full `ui-check` PASS; screenshots regenerated. Feature work stopped.

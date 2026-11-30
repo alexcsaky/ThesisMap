@@ -253,6 +253,12 @@ async function stageShots(browser, resultsId) {
       await page.waitForSelector('.pf-sheet');
       await shot(page, `12-money-${c.tag}`);
       await page.keyboard.press('Escape');
+      await page.click('.lens-btn[data-lens="gaps"]');
+      await page.waitForSelector('.gaps-sheet');
+      await page.waitForTimeout(400);
+      await shot(page, `13-gaps-${c.tag}`);
+      await page.keyboard.press('Escape');
+      await page.click('.lens-btn[data-lens="routes"]');
       await page.locator('.mv-step').filter({ hasText: /differs/i }).first().click().catch(() => {});
       await page.waitForTimeout(500);
       await shot(page, `14-step-crux-${c.tag}`);
