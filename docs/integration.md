@@ -46,6 +46,13 @@ Returns each template with a score and the funder's phrases it rests on.
 
 - `GET /api/sessions/{id}/export`: one session (beliefs verbatim, inferences, first read, what was shown with the config used, decisions).
 - `GET /api/log/export?format=json|csv`: all sessions.
+- Each decision in a session also carries `evidence` (added 30 Nov 2026): the state of the evidence when it was taken — `gate_passed`, `gate_checks` (pass, fail, unknown, not applicable counts), `failed_checks`, `fit`, `fallback`, `verified_records`, `applicant_claims`, `research` (run date, whether Claude was used, verdict tally) and `data_as_of`. Older decisions have no `evidence`.
+
+## Any open opportunity (added 30 Nov 2026)
+
+- `GET /api/opportunities?q=words&researched=claude|any&limit=30`: search every open opportunity by title, organisation, applicant and summary. Returns `{ results: [{ id, title, source_label, org, amount, private, researched }] }`, where `researched` is `claude`, `rules` or null.
+- `GET /api/sessions/{id}/opportunities/{opportunityId}`: one opportunity ranked against that session's mandate, in the same shape as a shortlist item (`opportunity`, `gate`, `fit`, `reliability`, `research`), plus `place`: `{ list: 'shortlist' | 'gate_failed_close' | 'other', rank }`. Returns 409 before the first read is recorded, like the results.
+- Each portfolio scenario in the results now also carries `changes`: the re-scored fit of every grant in the allocation (`{ id, from, to }`), alongside the existing `holds` and `drops`.
 
 ## Reliability API (outbound)
 
