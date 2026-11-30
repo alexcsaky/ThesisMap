@@ -116,3 +116,9 @@ Defaults were chosen so work could carry on.
   - "Nothing over £150k" and "no lab-funded orgs" were recorded but not applied as filters.
   - Size fit gives full marks to asks far below the typical grant (a $5k ask against a $40k typical grant scores 100), which helps tiny asks reach the top of the shortlist.
   - The goal statement does not feed into fit, so a goal about audits and compute governance did not pull those options forward.
+- **A6. Engine findings from the overnight usability test** (a tester with their own thesis on concentration of power, Claude off). None changed here, because the engine stays shared between versions; each is a candidate for the next engine session:
+  - No concentration-of-power threat model in the library, so that funder's main worry matched nothing above 28%. The Console now says so plainly at the threat-model step and points to "use my own chain".
+  - "£25k to £100k, typically about £40k" was read as dollars, and the typical figure was missed; a typed correction then changed the range unexpectedly (`parseGrantSize` in `src/elicitation.js`).
+  - "Nothing over £150k" and "no lab-funded orgs" were recorded but not applied as filters.
+  - Size fit gives full marks to asks far below the typical grant (a $5k ask against a $40k typical grant scores 100), which helps tiny asks reach the top of the shortlist.
+  - The goal statement does not feed into fit, so a goal about audits and compute governance did not pull those options forward.
