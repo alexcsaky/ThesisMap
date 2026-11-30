@@ -513,3 +513,8 @@ a.inline-url { font-family: var(--sans); font-style: normal; font-size: .85em; }
 .bar-total { font-size: var(--fs-s); color: var(--ink-2); border-top: 1px solid var(--ink); padding-top: .5rem; margin: .7rem 0 0; }
 .print-tip { font-family: var(--sans); font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.45; margin: .5rem 0 0; }
 @media (max-width: 640px) { .bb-dec a { display: none; } }
+
+.nowrap { white-space: nowrap; }
+.endmark { text-align: center; color: var(--accent); margin: 3rem 0 .6rem; max-width: var(--measure); letter-spacing: .3em; }
+.endnote { font-size: var(--fs-xs); color: var(--ink-3); max-width: 34rem; margin: 0 auto 0 calc((var(--measure) - 34rem) / 2); text-align: center; line-height: 1.5; }
+@media (max-width: 1000px) { .endnote { margin: 0 auto; } }

@@ -65,6 +65,8 @@ export async function renderBrief(main, id) {
         ${section('s8', 8, SECTIONS[7][1], placeholder('Looking for gaps'))}
         ${section('s9', 9, SECTIONS[8][1], placeholder('Gathering method and sources'))}
         ${section('appendix', 'A', SECTIONS[9][1], '')}
+        <p class="endmark" aria-hidden="true">◆</p>
+        <p class="endnote sans">This brief was assembled by ThesisMap from your own words and public listings. It is a starting point for your judgement, not advice to fund. Every claim carries its status and source; check them before you decide.</p>
       </article>
     </div>
   </div>
@@ -410,7 +412,7 @@ export function refreshDecisions() {
     ${committed ? `<p class="rd-line">${money(committed)} committed${budget ? ` of ${money(budget)}` : ''}</p><div class="rd-bar" aria-hidden="true"><span style="width:${Math.min(100, Math.round((100 * committed) / (budget || committed)))}%"></span></div>` : ''}
     <a href="#appendix" class="small sans">The decision log</a>` : '<p class="rd-line faint">None yet. Decide in the margin of any profile.</p>'}`;
   // Appendix
-  const rows = ds.map((d) => `<tr><td class="num">${esc(fmtShort(d.at))}, ${esc(fmtTime(d.at))}</td><td>${esc(d.title)}</td><td><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span></td><td class="num">${d.amount ? money(d.amount) : '—'}</td><td>${d.tool_rank ?? '—'}</td><td>${d.gate_passed == null ? '—' : d.gate_passed ? 'passed' : 'failed'}</td><td>${d.note ? q(d.note) : ''}</td></tr>`).join('');
+  const rows = ds.map((d) => `<tr><td class="num nowrap">${esc(fmtShort(d.at))}<br>${esc(fmtTime(d.at))}</td><td>${esc(d.title)}</td><td><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span></td><td class="num">${d.amount ? money(d.amount) : '—'}</td><td>${d.tool_rank ?? '—'}</td><td>${d.gate_passed == null ? '—' : d.gate_passed ? 'passed' : 'failed'}</td><td>${d.note ? q(d.note) : ''}</td></tr>`).join('');
   fillSec('appendix', passage(`<p class="lede">Every decision is recorded with the time, the tool's rank and gate result at that moment, and your reason in your own words. Later decisions on the same option supersede earlier ones in the allocation; all are kept here.</p>
     <div class="table-wrap"><table class="data"><thead><tr><th>When</th><th>Option</th><th>Decision</th><th>Amount</th><th>Tool rank</th><th>Gate</th><th>Your reason</th></tr></thead><tbody>${rows || '<tr><td colspan="7" class="faint">No decisions yet.</td></tr>'}</tbody></table></div>
     <p class="export-links sans small"><a href="/api/sessions/${esc(s.id)}/export" download="thesismap-${esc(s.id)}.json" data-export="json">Export this brief's decision log (JSON)</a> · <a href="/api/log/export?format=csv" download="thesismap-log.csv" data-export="csv">All decisions on this machine (CSV)</a></p>`,
