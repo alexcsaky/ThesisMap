@@ -69,6 +69,7 @@ export async function render(host) {
     send({ text: t });
   });
   $('#th-input', host).addEventListener('input', disarm);
+  $('#th-input', host).addEventListener('input', (e) => saveDraft(e.target.value));
   const grow = () => { const ta = $('#th-input'); if (!ta) return; ta.style.height = 'auto'; ta.style.height = `${Math.min(160, ta.scrollHeight + 2)}px`; };
   $('#th-input', host).addEventListener('input', grow);
   $('#th-input', host).addEventListener('keydown', (e) => {
@@ -87,15 +88,25 @@ export async function render(host) {
   rendered = 0; renderedFor = null;
   draw(true);
   const off = onChange((what) => { if (what === 'session' || what === 'sending' || what === 'decision') draw(what === 'session'); });
-  if (!state.demo) setTimeout(() => $('#th-input')?.focus({ preventScroll: true }), 50);
+  if (!state.demo) {
+    const ta = $('#th-input');
+    const d = loadDraft();
+    if (ta && d && !ta.value && state.session?.stage !== 'results') { ta.value = d; ta.dispatchEvent(new Event('input')); }
+    setTimeout(() => $('#th-input')?.focus({ preventScroll: true }), 50);
+  }
   return () => off();
 }
+
+// ---------- unsent draft (this browser only; a convenience, never the record) ----------
+const draftKey = () => (state.session ? `thesismap.draft.${state.session.id}` : null);
+function saveDraft(v) { const k = draftKey(); if (!k) return; try { if (v.trim()) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch { /* storage unavailable */ } }
+function loadDraft() { const k = draftKey(); if (!k) return ''; try { return localStorage.getItem(k) || ''; } catch { return ''; } }
 
 // ---------- sending ----------
 export async function send(input) {
   if (!state.session || state.sending) return;
   state.sending = true; emit('sending');
-  try { await reply(input); const ta = $('#th-input'); if (ta) { ta.value = ''; ta.style.height = ''; } }
+  try { await reply(input); const ta = $('#th-input'); if (ta) { ta.value = ''; ta.style.height = ''; } saveDraft(''); }
   catch (e) { toast(e.message || 'Could not send', { kind: 'error' }); }
   finally { state.sending = false; emit('sending'); if (!state.demo) restoreFocus(); }
 }

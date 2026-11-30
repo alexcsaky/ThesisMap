@@ -61,3 +61,4 @@
 - 03:05 Measured layout shift on every screen at desktop and phone width: cumulative layout shift at most 0.003 (good is under 0.1). Reduced motion: CSS cuts animations and transitions, every scripted smooth scroll checks the preference, and the Overview's count-up is skipped.
 - 03:07 Same-origin check: across all ten screens the page makes 50 requests, all to its own server; ui-check now fails on any request to another origin.
 - 03:09 Rendering safety probe: a private application with markup and a javascript: link in every field renders as plain text on the Pipeline, Overview, Map, Portfolio, Data and its own page; ui-check now runs this probe on every full run (in its temporary state, removed afterwards).
+- 03:11 Reload mid-thesis: the conversation was already restored from the server; an unsent draft is now kept in this browser per thesis and put back when the Thesis screen opens (cleared once sent; a convenience only, never the record).
