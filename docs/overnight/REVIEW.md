@@ -27,7 +27,7 @@ No build step and no framework: plain ES modules in `public/js/`, CSS in `public
 **Notes from a rehearsal with this audience in mind** (a reviewer playing someone who builds automated grantmaking software; persona to Overview in 66 s, every screen under a second):
 
 - The strongest moments for that audience were the gate checks on option 3 (each with its reason, platform money as a verified record, tool research labelled as not a verification, the fit arithmetic written out), the live **Send request** on `/api/v1/match` and `/api/v1/rank` under Data and connections, and the pushback card.
-- Demo option 3, not option 1: option 1 passes by exception and its claims are mostly unchecked.
+- Demo option 3, not option 1: option 1 passes by exception and its claims are mostly unchecked. If asked why so many of the shortlist pass by exception (8 of 15 for the demo persona), sort the Pipeline by "Quality gate" (passes on a record first, then by exception, each by fit) or filter the gate to "Passes on a record"; the ranking itself is unchanged, and the cause is in STATUS.md (Version A, A6).
 - On Evaluation, say first that a chat model is good at naming established groups; ThesisMap's edge is live asks, the gate and sources. Expect "why not give Claude the 311 listings?": the answer is the gate (a record, not a judgement of the pitch), statuses that separate verified from claimed, and the funder's first read on the record before any ranking.
 - The step under "Addresses" in the Pipeline rests on keyword matches, now shown as "Keywords …" under each row. Some will look off-topic; that is `src/classify.js`, and Claude tagging is on the roadmap.
 

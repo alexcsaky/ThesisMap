@@ -116,7 +116,8 @@ const DECISION_ORDER = { fund: 3, maybe: 2, pass: 1 };
 const SORTS = {
   rank: (r) => r.shortlist_rank ?? Infinity,
   title: (r) => String(r.title || '').toLowerCase(),
-  gate: (r) => (r.gate.passed ? 1000 : 0) + r.gate.checks.filter((c) => c.result === 'pass').length * 10 - (r.gate.little_public_record ? 1 : 0),
+  // Passes on a record, then passes by exception, then fails; fit within each. A view choice: the ranking itself is unchanged.
+  gate: (r) => (r.gate.passed ? (isGateException(r.gate) ? 1 : 2) : 0) * 1000 + (r.fit.score || 0) * 100,
   fit: (r) => r.fit.score || 0,
   ask: (r) => r.ask_min ?? -1,
   claims: (r) => r.claims + r.verified_signals * 100,
@@ -138,7 +139,7 @@ function sortRows(rows, key, dir) {
   return k.map((x) => x.r);
 }
 
-const MSORT = [['rank:asc', 'Shortlist rank'], ['fit:desc', 'Fit, highest first'], ['gate:desc', 'Gate, passing first'], ['ask:asc', 'Ask, smallest first'], ['ask:desc', 'Ask, largest first'], ['closes:asc', 'Closing soonest'], ['listed:desc', 'Newest listings'], ['claims:desc', 'Most claims and records'], ['decision:desc', 'Decision'], ['title:asc', 'Title, A to Z']];
+const MSORT = [['rank:asc', 'Shortlist rank'], ['fit:desc', 'Fit, highest first'], ['gate:desc', 'Gate: on a record, then by exception'], ['ask:asc', 'Ask, smallest first'], ['ask:desc', 'Ask, largest first'], ['closes:asc', 'Closing soonest'], ['listed:desc', 'Newest listings'], ['claims:desc', 'Most claims and records'], ['decision:desc', 'Decision'], ['title:asc', 'Title, A to Z']];
 
 // ---------- cells ----------
 const COLS = [

@@ -52,3 +52,4 @@
 - 02:47 Sidebar's Pipeline count (148 close matches) now shows on every screen once any results load, not only after the Pipeline or Overview.
 - 02:49 Gaps: grouped co-authors show a people icon instead of a bare count, and names are separated with middle dots so a "Surname, Given" name no longer reads as two people.
 - 02:49 Map: phones already trace a tapped statement (the page moves to its connections); the description no longer says the panel is "beside the map".
+- 02:50 Pipeline: sorting by Quality gate puts passes on a record first, then passes by exception, then fails, each by fit (a view choice; the ranking is unchanged). REVIEW.md tells Alex how to answer "why so many exceptions?" in the room.
