@@ -574,7 +574,8 @@ export async function render(host, { query = {} } = {}) {
     draw();
   }
   function clearAll() { activeCustom = null; for (const k of FILTER_KEYS) filters[k] = null; $('#pl-q', host).value = ''; draw(); $('#pl-q', host).focus(); }
-  function open(id) { navigate('pipeline', id, { from: viewId }); }
+  // Remember the row a keyboard user opened, so Back returns focus to it.
+  function open(id) { try { sessionStorage.setItem('thesismap.pl.lastRow', id); } catch { /* storage unavailable */ } navigate('pipeline', id, { from: viewId }); }
 
   // filters
   $$('[data-filter]', host).forEach((b) => {
@@ -675,6 +676,12 @@ export async function render(host, { query = {} } = {}) {
   $('#pl-save-btn', host).addEventListener('click', startSave);
 
   draw();
+  try {
+    const last = sessionStorage.getItem('thesismap.pl.lastRow');
+    sessionStorage.removeItem('thesismap.pl.lastRow');
+    const tr = last && [...host.querySelectorAll('tr[data-id]')].find((x) => x.dataset.id === last);
+    if (tr) requestAnimationFrame(() => { tr.focus({ preventScroll: true }); tr.scrollIntoView({ block: 'center' }); });
+  } catch { /* storage unavailable */ }
 
   // Re-draw when a decision is recorded elsewhere (the pipeline cache is cleared by decide()).
   const off = onChange(async (what) => {
