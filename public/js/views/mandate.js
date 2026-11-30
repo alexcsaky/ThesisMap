@@ -6,6 +6,7 @@ import { state, reply, templateName } from '../state.js';
 let el = null;
 const seen = new Set();
 let firstPaint = true;
+let pane = 'interview'; // narrow screens show one pane at a time
 const shownTurns = new Set(); // turns already on screen: only new ones animate in
 
 const STAGE_NAME = { goal: 'Objectives', worry: 'Beliefs', worry_more: 'Beliefs', confirm: 'Threat models', crux: 'Challenge', past: 'Lessons', grant_size: 'Ticket size', budget: 'Budget', constraints: 'Constraints', summary: 'Review', first_read: 'Pre-commitment', results: 'Signed' };
@@ -14,7 +15,11 @@ export function render(root) {
   el = root;
   firstPaint = true;
   el.className = 'view wide';
-  el.innerHTML = `<div class="mandate-grid">
+  el.innerHTML = `<div class="pane-switch" role="group" aria-label="Show">
+      <button type="button" data-pane="interview" aria-pressed="${pane === 'interview'}">Interview</button>
+      <button type="button" data-pane="doc" aria-pressed="${pane === 'doc'}">Mandate <span class="num" id="pane-count"></span></button>
+    </div>
+    <div class="mandate-grid pane-${pane}">
     <section class="interview" aria-label="Mandate interview">
       <div class="interview-head"><div><div class="kicker">Section 01 · Drawing up the mandate</div><h1>Interview</h1></div><span class="plain" id="stage-name"></span></div>
       <div class="steps" id="steps" aria-hidden="true"></div>
@@ -32,6 +37,12 @@ export function render(root) {
     </section>
     <section class="mandate-doc" aria-label="Mandate document"><article class="sheet" id="mdoc"></article></section>
   </div>`;
+  $$('[data-pane]', el).forEach((b) => b.addEventListener('click', () => {
+    pane = b.dataset.pane;
+    $$('[data-pane]', el).forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.pane === pane)));
+    $('.mandate-grid', el).className = `mandate-grid pane-${pane}`;
+    window.scrollTo(0, 0);
+  }));
   $('#composer').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#input').value.trim(); if (t) send({ text: t }); });
   $('#input').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#composer').requestSubmit(); } });
   paint();
@@ -64,6 +75,7 @@ function paint() {
   $('#steps').innerHTML = Array.from({ length: p.of }, (_, i) => `<i class="${i + 1 < p.step || done ? 'done' : i + 1 === p.step ? 'now' : ''}"></i>`).join('');
   $('#step-label').innerHTML = done ? '<span>Interview complete · mandate signed</span>' : `<span>Step ${p.step} of ${p.of}${lt.card?.type === 'crux' ? ` · challenge ${lt.card.n} of ${lt.card.of}` : ''}</span><span>${esc(STAGE_NAME[s.stage] || '')}</span>`;
   $('#stage-name').textContent = s.persona ? 'Demo funder (fictional)' : '';
+  if ($('#pane-count')) $('#pane-count').textContent = s.statements.length ? `· ${s.statements.length} ${s.statements.length === 1 ? 'entry' : 'entries'}` : '';
   paintThread();
   paintComposer();
   paintDoc();
