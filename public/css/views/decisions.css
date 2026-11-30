@@ -145,6 +145,6 @@
   .dl-table td[data-label="Thesis"] { grid-column: 1 / -1; }
   .dl-table td[data-label="Started"], .dl-table td[data-label="Stage"] { font-size: 12.5px; color: var(--muted); grid-column: 1; }
   .dl-table td[data-label="Decisions"] { grid-column: 2; grid-row: 2; text-align: right; font-size: 12.5px; }
-  .dl-table td[data-label="Decisions"]::after { content: " decisions"; color: var(--muted); }
+  .dl-table td[data-label="Decisions"]::before { content: "Decisions: "; color: var(--muted); }
   .dl-table td.dl-actions { grid-column: 1 / -1; text-align: left; margin-top: 6px; }
 }
