@@ -199,7 +199,7 @@ function renderCrumbs(r) {
   if (r.name === 'opportunity') html = `<span class="faint">ThesisMap</span><span class="sep">/</span><a href="#/pipeline">Pipeline</a><span class="sep">/</span><b class="truncate" id="crumb-leaf" style="max-width:40ch">Opportunity</b>`;
   $('#crumbs').innerHTML = html;
 }
-export function setCrumbLeaf(text) { const el = $('#crumb-leaf'); if (el) el.textContent = text; }
+export function setCrumbLeaf(text) { const el = $('#crumb-leaf'); if (el) el.textContent = text; if (text) document.title = `${text} · ThesisMap`; }
 
 export function renderSidebar() {
   const s = state.session;
