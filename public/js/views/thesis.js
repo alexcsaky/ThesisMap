@@ -117,7 +117,7 @@ function draw(sessionChanged) {
   drawComposer(s);
   drawPanel(s);
   $('#th-typing').classList.toggle('hidden', !state.sending);
-  if (state.sending) scrollDown();
+  if (state.sending && !sessionChanged) scrollDown(); // the typing indicator; a reply that adds turns places its own scroll
 }
 
 function phaseIndex(stage) { return Math.max(0, PHASES.findIndex((p) => p.stages.includes(stage))); }

@@ -116,10 +116,10 @@ async function demoRun(browser, base) {
   ok('demo persona started');
   // Moment 1: the thesis panel filling in, and a crux card pushing back with its source.
   await page.waitForSelector('.crux-card', { timeout: 60000 });
-  await page.waitForTimeout(500);
+  await scrollSettled(page, '#th-scroll');
   await shot(page, 'thesis-crux', 'desktop', 'light', { full: false });
   await page.waitForSelector('.pushback-card', { timeout: 60000 });
-  await page.waitForTimeout(400);
+  await scrollSettled(page, '#th-scroll');
   const pb = await page.locator('.pushback-card').last().evaluate((el) => ({ src: !!el.querySelector('a[href^="http"]'), text: el.textContent.length }));
   if (pb.src) ok('pushback card cites a source with a link'); else fail('pushback card has no source link');
   await shot(page, 'thesis-pushback', 'desktop', 'light', { full: false });
