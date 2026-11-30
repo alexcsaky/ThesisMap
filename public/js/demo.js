@@ -2,7 +2,7 @@
 // beats. On each beat the page dims except the region that matters and a short caption says what is happening; the
 // conversation steps between beats run quickly and quietly. Nothing is short-circuited: every answer goes through the
 // same API a real funder uses, and every figure on screen is real.
-import { $, sleep, store } from './util.js';
+import { $, sleep, store, num } from './util.js';
 import { state, emit, newSession, reply, api, getPipeline } from './api.js';
 import { navigate, toast, newThesis } from './shell.js';
 import { startTour, endTour, beat, lift, setWaiting, finish, tourActive } from './tour.js';
@@ -22,11 +22,11 @@ export const BEATS = {
   crux: { sel: '.crux-card:not(.is-past)', caption: 'At each crux: the standard argument, and who makes it.', prepare: pane('convo') },
   pushback: { sel: '.pushback-card', caption: 'They disagree. The tool pushes back with a published view.', prepare: pane('convo') },
   lock: { sel: '.locked-card', caption: 'Before any recommendation, they say what they would fund. Locked.', prepare: pane('convo') },
-  funnel: { route: '#/overview', sel: '.ov-funnel', caption: '311 open asks down to 15: quality gate first, then fit.', block: 'start', settle: 1800 },
+  funnel: { route: '#/overview', sel: '.ov-funnel', caption: () => { const c = state.overview?.counts; return c ? `${num(c.total)} open asks: ${num(c.close_matches)} fit their thesis, ${num(c.passing_close)} pass the quality gate.` : 'Open asks narrowed down: fit to their thesis, then the quality gate.'; }, block: 'start', settle: 1800 },
   compare: { route: '#/overview', sel: '.ov-cmp', caption: 'Their first read, set against the tool’s shortlist.' },
-  gate: { sel: '#op-det-gate', caption: 'One option: the quality gate, check by check, with reasons.', prepare: openDet('op-det-gate'), block: 'start' },
+  gate: { sel: '#op-det-gate', caption: 'One shortlisted option: the quality gate, check by check, with reasons.', prepare: openDet('op-det-gate'), block: 'start' },
   fit: { sel: '.op-blk-fit', caption: 'Fit to their thesis is scored separately, after the gate.' },
-  claims: { sel: '#op-det-claims', caption: 'Every claim has a status and a source: verified or claimed.', prepare: openDet('op-det-claims'), block: 'start' },
+  claims: { sel: '#op-det-claims', caption: 'Every claim shows its status, verified or claimed, and its source.', prepare: openDet('op-det-claims'), block: 'start' },
 };
 const ORDER = ['goal', 'words', 'models', 'crux', 'pushback', 'lock', 'funnel', 'compare', 'gate', 'fit', 'claims'];
 const TOTAL = ORDER.length + 1; // plus "Your turn"

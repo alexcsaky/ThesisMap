@@ -117,7 +117,9 @@ export async function beat(def) {
   if (!root) return;
   if (def.settle) { await sleep(def.settle); el = await waitFor(def); if (!root) return; }
   // Remember where the beat was shown, so Back can return to it from another screen.
-  beats.push({ ...def, route: def.route || location.hash }); view = beats.length - 1;
+  // A caption may be computed from the data on screen (figures are never typed into the script).
+  const caption = typeof def.caption === 'function' ? def.caption() : def.caption;
+  beats.push({ ...def, caption, route: def.route || location.hash }); view = beats.length - 1;
   await show(beats[view], el);
   await new Promise((resolve) => {
     release = resolve;
@@ -126,7 +128,7 @@ export async function beat(def) {
 }
 async function autoDwell(i) {
   const words = String(beats[i]?.caption || '').split(/\s+/).length;
-  let left = Math.max(3200, 1700 + words * 360) * speed();
+  let left = Math.max(3600, 2000 + words * 400) * speed();
   while (left > 0) {
     await sleep(100);
     if (!root || release == null) return;

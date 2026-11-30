@@ -4,6 +4,7 @@
 //   node scripts/demo-frames.js                       # 1440x900 and 1280x720, light and dark, to docs/overnight/demo-frames/
 //   node scripts/demo-frames.js --sizes=1440x900 --themes=light --out=/tmp/frames
 //   node scripts/demo-frames.js --step                # Step mode, driven by the keyboard only (→ / Space)
+//   SLOW_MS=4000 node scripts/demo-frames.js          # every reply held 4 s, as with a slow Claude: beats must wait
 //   BASE=http://localhost:3000 HTTP_PASSWORD=... node scripts/demo-frames.js
 // Fails on any console error, page error, a beat that never shows, or a demo that does not reach "Your turn".
 import { spawn } from 'node:child_process';
@@ -117,6 +118,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) (async () => {
       const label = `${w}x${h}-${theme}${STEP ? '-step' : ''}`;
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: theme, ...CREDS });
       await ctx.addInitScript(({ sp, step }) => { try { if (!sessionStorage.getItem('df')) { localStorage.clear(); sessionStorage.setItem('df', '1'); } localStorage.setItem('thesismap.demoSpeed', String(sp)); localStorage.setItem('thesismap.demoMode', step ? 'step' : 'auto'); } catch { /* storage */ } }, { sp: SPEED, step: STEP });
+      // SLOW_MS: hold every conversation reply that long, as a slow Claude would; the beats must wait, not run ahead.
+      if (process.env.SLOW_MS) await ctx.route(/\/reply$/, async (route) => { await new Promise((r) => setTimeout(r, Number(process.env.SLOW_MS))); await route.continue(); });
       const page = await ctx.newPage();
       page.on('console', (m) => { if (m.type() === 'error') fail(`[${label}] console error: ${m.text()}`); });
       page.on('pageerror', (e) => fail(`[${label}] page error: ${e.message}`));
