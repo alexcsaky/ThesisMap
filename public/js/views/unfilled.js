@@ -1,7 +1,7 @@
 // 06 Unfilled mandates: exposures the mandate wants and the market does not offer, with the evidence that it is
 // a gap, a draft terms of reference (a starting point, not a recommendation to fund), people to consider
 // (suggestions from public sources, never contact details) and the private talent slot.
-import { $$, esc, link, money, api, toast, skeleton, privMark } from '../util.js';
+import { $$, esc, link, money, api, toast, skeleton, privMark, plural, jumpTo } from '../util.js';
 import { state, loadResults } from '../state.js';
 
 let el = null;
@@ -49,8 +49,9 @@ function paint() {
   el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 06 · Allocation</div><h1>Unfilled mandates</h1>
     <p class="lede">Steps the mandate weights where little or no open work passes diligence. Each comes with the evidence that it is a gap, and draft terms of reference written by the tool as a starting point, not a recommendation to fund. People named are suggestions from public sources for the funder to check; no contact details are held.</p>
     ${gaps.length && !gaps.some((g) => g.private_talent?.connected) ? `<p class="small" style="margin-top:8px">${privMark()} Your talent pool is not connected. <a href="#/custody">Add your talent list</a> to see who in it matches each unfilled mandate; it stays on this machine.</p>` : ''}</div></div>
+  ${gaps.length ? summaryHtml(gaps) : ''}
   ${gaps.length ? gaps.map((g, i) => `
-  <article class="tor" aria-labelledby="gap-${i}">
+  <article class="tor" id="gap-a${i}" aria-labelledby="gap-${i}">
     <div>
       <div class="ref">Unfilled mandate ${i + 1} · ${esc(g.template_name)}</div>
       <h2 id="gap-${i}">${esc(gapTitle(g))}</h2>
@@ -78,6 +79,7 @@ function paint() {
       <p class="small">${g.private_talent.matches.length ? g.private_talent.matches.map((m) => `<b>${esc(m.name)}</b>${m.role ? ` (${esc(m.role)})` : ''} <span class="muted">matched on ${esc(m.evidence.join(', '))}</span>`).join('; ') : 'No matches in your list.'}</p>` : ''}
     </div>
   </article>`).join('') : '<div class="empty"><h3>No unfilled mandates</h3><p>Every step the mandate weights has open work that passes diligence.</p></div>'}`;
+  $$('[data-gap]', el).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jumpTo(`gap-a${a.dataset.gap}`); }));
   $$('[data-copy]', el).forEach((b) => b.addEventListener('click', async () => {
     const d = drafts[Number(b.dataset.copy)];
     try { await navigator.clipboard.writeText(`${d.title}\n\n${d.body}`); toast('Request for proposals copied.'); }
@@ -100,3 +102,22 @@ export function update(what) {
 // The engine's gap titles are templated ("Oversight methods that still work at “…”"); the committee names the kind of
 // work and the step plainly instead.
 export const gapTitle = (g) => `${g.intervention_name} for the step “${g.step_label}”`;
+
+// The gaps at a glance, in the engine's order (most demand and least open supply first), so the eye goes to the one
+// to commission first: no open option that passes diligence, and the least activity elsewhere.
+function summaryHtml(gaps) {
+  const elsewhere = (g) => {
+    const rg = g.literature?.recent_grants;
+    const papers = g.literature?.papers_total;
+    return [rg?.n ? `${plural(rg.n, 'recent public grant')}${rg.total_usd ? ` (${money(rg.total_usd)})` : ''}` : '', papers != null ? plural(papers, 'recent paper') : ''].filter(Boolean).join(', ') || 'not checked';
+  };
+  const first = gaps.findIndex((g) => !g.supply_passing);
+  return `<section class="sec" style="margin-top:8px"><div class="sec-head"><span class="no">1</span><h2>At a glance</h2><span class="aside">Ordered by how much the mandate wants the work and how little the open market offers</span></div>
+    <div class="table-wrap"><table class="ledger stack"><thead><tr><th>#</th><th>Kind of work and step</th><th>In the open pipeline</th><th>Elsewhere</th><th></th></tr></thead><tbody>
+    ${gaps.map((g, i) => `<tr><td class="num">${i + 1}</td><td data-l="Kind of work"><b>${esc(g.intervention_name)}</b><span class="sub">${esc(g.step_label)} · ${esc(g.template_name)}</span></td>
+      <td data-l="Open pipeline"><span class="verdict ${g.supply_passing ? 'neutral' : 'dissent'}">${g.supply_passing ? 'thin' : 'unfilled'}</span><span class="sub">${g.supply_passing ? `${plural(g.supply_passing, 'option passes', 'options pass')} diligence` : 'nothing passes diligence'}</span></td>
+      <td data-l="Elsewhere">${esc(g.gap_level || 'not checked')}<span class="sub">${esc(elsewhere(g))}</span></td>
+      <td>${i === first ? '<b>Commission first</b><br>' : ''}<a class="nowrap" href="#/unfilled" data-gap="${i}">Terms of reference</a></td></tr>`).join('')}
+    </tbody></table></div>
+    <p class="plain" style="margin-top:6px">“Unfilled” means no open application that passes diligence does this kind of work on this step; “elsewhere” is what public grants and papers show others doing nearby. Terms of reference are starting points, not recommendations to fund.</p></section>`;
+}
