@@ -113,6 +113,12 @@ function paint() {
     ${R.gate_failed_close.length ? tableHtml(R.gate_failed_close, true) : '<p class="empty-line">None: every close match passed diligence.</p>'}</section>`;
   $$('[data-sort]', el).forEach((b) => b.addEventListener('click', () => { const k = b.dataset.sort; const inFailed = !!b.closest('.sec'); sort = { key: k, dir: sort.key === k ? -sort.dir : 1 }; paint(); $$(`[data-sort="${k}"]`, el)[inFailed ? 1 : 0]?.focus({ preventScroll: true }); }));
   $$('[data-tab]', el).forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; paint(); $(`[data-tab="${tab}"]`, el)?.focus({ preventScroll: true }); }));
+  // Whole rows open the paper; the title link stays the keyboard and screen-reader route.
+  $$('table.pipe tbody tr', el).forEach((tr) => tr.addEventListener('click', (e) => {
+    if (e.target.closest('a, button') || window.getSelection()?.toString()) return;
+    const a = tr.querySelector('a.t-title');
+    if (a) location.hash = a.getAttribute('href');
+  }));
   $$('[data-stage]', el).forEach((b) => b.addEventListener('click', () => { stage = b.dataset.stage; paint(); $(`[data-stage="${stage}"]`, el)?.focus({ preventScroll: true }); }));
   $('#fclear')?.addEventListener('click', () => { filter = null; paint(); $('[data-tab="table"]', el)?.focus({ preventScroll: true }); });
   if (tab === 'map') drawMap(R.map);

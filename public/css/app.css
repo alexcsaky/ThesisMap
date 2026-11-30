@@ -547,3 +547,5 @@ h1[tabindex="-1"]:focus, .doc-title:focus { outline: none; }
 .stages button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .stages button[aria-pressed="true"] b { color: var(--paper); }
 @media (max-width: 600px) { .stages { width: 100%; } .stages button { flex: 1 1 45%; border-bottom: 1px solid var(--rule-2); } }
+
+table.pipe tbody tr { cursor: pointer; }
