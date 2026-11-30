@@ -219,7 +219,7 @@ function fresh(rawId) {
 function positionsHtml() {
   const s = state.session;
   const cards = s.turns.filter((t) => t.card?.type === 'crux');
-  if (!cards.length) return '<p class="empty-line">Where the mandate departs from the consensus view on a step, it is recorded here with the source, as a noted dissent or as agreement.</p>';
+  if (!cards.length) return '<p class="empty-line">Where the mandate departs from the consensus view on a step, it is recorded here with the source, as concurrence, a noted dissent or an accepted amendment.</p>';
   return cards.map((t) => {
     const c = t.card;
     const ref = (x) => x.ref?.template === c.template && x.ref?.step === c.step;
@@ -318,7 +318,7 @@ function docHtml(pack) {
     ${sec('1', 'Objectives', 'What the giving should change', words('goal'))}
     ${sec('2', 'Beliefs', 'How it goes wrong, in the funder\'s words', words('worry'))}
     ${sec('3', 'Threat models adopted', 'Library matches the funder confirmed', templatesHtml())}
-    ${sec('4', 'Challenges to the consensus view', 'Concurrence and noted dissent, with sources', positionsHtml())}
+    ${sec('4', 'Challenges to the consensus view', 'Concurrence, noted dissent or amendment, with sources', positionsHtml())}
     ${sec('5', 'Lessons from past grants', 'Glad and regretted', words('past_grants', 'What separates a grant the funder is glad of from one they regret.'))}
     ${sec('6', 'Ticket size and budget', 'Per grant and per year', moneyHtml())}
     ${sec('7', 'Constraints', 'Exclusions and must-haves', constraintsHtml())}
