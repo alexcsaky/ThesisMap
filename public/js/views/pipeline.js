@@ -92,7 +92,7 @@ function paint() {
   <div class="page-head"><div><div class="kicker">Section 03 · Diligence</div><h1>Pipeline</h1>
     <p class="lede">Every open opportunity, screened against the mandate. Diligence, the quality gate, is a pass or fail on each check and comes first; fit to the mandate is scored separately. The two are never combined into one number.</p>
     <div class="meta"><span>Data as of ${esc(dateTime(R.data_as_of))}</span><span>Sources: Manifund and grantmaking.ai public APIs</span>${state.status?.private?.applications ? `<span>Plus ${state.status.private.applications} of your own applications (local)</span>` : ''}</div></div>
-    <div class="actions"><a class="btn" href="#/allocation">Allocation</a><a class="btn primary" href="#/paper/${encodeURIComponent(R.shortlist[0]?.id || '')}">Read the first paper</a></div></div>
+    <div class="actions"><button class="btn" type="button" id="pipe-csv">Export (CSV)</button><a class="btn" href="#/allocation">Allocation</a><a class="btn primary" href="#/paper/${encodeURIComponent(R.shortlist[0]?.id || '')}">Read the first paper</a></div></div>
   <div class="funnel six">
     <div><div class="k">Screened</div><div class="v">${c.total}</div><div class="l">open opportunities considered</div></div>
     <div><div class="k">Within constraints</div><div class="v">${c.total - c.excluded}</div><div class="l">${c.excluded ? `${c.excluded} excluded by your constraints` : (state.session.funder.constraints?.applied || []).length ? `<span title="${esc(state.session.funder.constraints.applied.join('; '))}">none excluded by your ${state.session.funder.constraints.applied.length === 1 ? 'constraint' : `${state.session.funder.constraints.applied.length} constraints`}</span>` : 'no constraints set'}</div></div>
@@ -130,9 +130,28 @@ function paint() {
   }));
   $('#opp-q', el)?.addEventListener('input', (e) => { beyond.q = e.target.value; clearTimeout(beyond.timer); beyond.timer = setTimeout(searchBeyond, 220); });
   $('#opp-claude', el)?.addEventListener('click', (e) => { beyond.researched = beyond.researched === 'claude' ? null : 'claude'; e.currentTarget.setAttribute('aria-pressed', String(beyond.researched === 'claude')); searchBeyond(); });
+  $('#pipe-csv', el)?.addEventListener('click', exportCsv);
   $$('[data-stage]', el).forEach((b) => b.addEventListener('click', () => { stage = b.dataset.stage; paint(); $(`[data-stage="${stage}"]`, el)?.focus({ preventScroll: true }); }));
   $('#fclear')?.addEventListener('click', () => { filter = null; paint(); $('[data-tab="table"]', el)?.focus({ preventScroll: true }); });
   if (tab === 'map') drawMap(R.map);
+}
+
+// ---------- export: the pipeline and the declined close fits as a spreadsheet ----------
+function exportCsv() {
+  const R = state.results;
+  // Applicant text is untrusted: a leading = + - @ would run as a formula in a spreadsheet, so it is quoted.
+  const cell = (v) => { let s = v == null ? '' : String(v); if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const head = ['list', 'rank', 'title', 'applicant', 'source', 'url', 'ask_min_usd', 'ask_ideal_usd', 'diligence', 'checks', 'mandate_fit', 'top_step', 'verified_records', 'applicant_claims', 'research_supported', 'research_partly', 'research_contradicted', 'closes', 'decision', 'decision_amount_usd', 'decision_reason'];
+  const rows = [...R.shortlist.map((x, i) => ['pipeline', i + 1, x]), ...R.gate_failed_close.map((x) => ['declined at diligence', '', x])].map(([list, rank, x]) => {
+    const o = x.opportunity; const t = x.research?.claims?.tally || {}; const d = decisionFor(x.id);
+    return [list, rank, o.title, o.who?.org?.name || o.who?.name || '', o.source_label, o.source_url, o.amount?.min ?? '', o.amount?.ideal ?? '', gateLabel(x.gate).short, checkSummary(x.gate), Math.round(x.fit.score * 100), x.fit.paths[0]?.step_label || '', verifiedCount(o), statedCount(o), t.supported ?? '', t['partly supported'] ?? '', t.contradicted ?? '', o.closes_at ? o.closes_at.slice(0, 10) : '', d?.decision || '', d?.amount ?? '', d?.note || ''];
+  });
+  const csv = [head, ...rows].map((r) => r.map(cell).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = `thesismap-pipeline-${state.session.id}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
 // ---------- the diligence policy, read live from config/ranking.json ----------

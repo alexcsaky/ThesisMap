@@ -56,3 +56,10 @@ a { color: inherit; text-decoration: none; }
 .pack-sheet { break-before: page; margin: 0 !important; }
 .pack-sheet.pack-cover { break-before: auto; }
 #pk-papers { display: block !important; }
+
+/* Tables on paper: headers wrap, titles keep a readable width; interactive-only parts are dropped. */
+.ledger th { white-space: normal !important; letter-spacing: .03em; }
+.ledger .t-title { display: block; min-width: 44mm; }
+.ledger td .sub { min-width: 30mm; }
+.stages, .search-row, #beyond, .pane-switch, .scen-picker + p, #clear-scen { display: none !important; }
+table.pipe tbody tr { cursor: auto; }
