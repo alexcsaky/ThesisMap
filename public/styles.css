@@ -359,6 +359,8 @@ body[data-stage="results"] .l-position.hl .main { stroke: var(--ink); opacity: .
 .l-bundle.to-gap .main { stroke: var(--unknown); stroke-dasharray: 2 5; stroke-width: 2; opacity: .7; }
 .l-addresses.fail .main { stroke: var(--ink-3); stroke-dasharray: 5 5; stroke-width: calc(var(--w, 2) * .7); }
 .l-addresses.fail.hl .main { opacity: .75; }
+.l-fr .main { stroke: var(--research); stroke-width: 1.6; stroke-dasharray: 3 3; opacity: 0; transition: opacity .25s; }
+.l-fr.hl .main { opacity: .9; }
 .l-gap .main { stroke: var(--unknown); stroke-width: 1.4; stroke-dasharray: 2 4; opacity: 0; transition: opacity .25s; }
 .l-gap.hl .main { opacity: .8; }
 .node.option .o-flags { font: 650 11.5px var(--sans) !important; fill: var(--ink-3) !important; }

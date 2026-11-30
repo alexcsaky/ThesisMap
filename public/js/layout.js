@@ -238,6 +238,9 @@ export function layout(p) {
         if (e.kind === 'option') {
           const r = e.it.r;
           const n = put({ id: `o:${r.id}`, kind: 'option', band: 'options', x: B.options.x + 14, y, w: B.options.w - 14, h: e.h, lines: e.lines, flags: e.flags, r, rank: e.it.rank, failedList: e.it.failedList, passed: r.gate.passed, fallback: !!r.fallback, group: tn.id });
+          // the sealed first read is linked to the options it agrees with (same kind of work, or named)
+          const cmpR = results.comparison;
+          if (cmpR && byId.firstread && (cmpR.agree.some((a) => a.id === r.fit.paths[0]?.intervention) || cmpR.named.some((x) => x.id === r.id))) links.push({ id: `firstread>${n.id}`, kind: 'fr', from: 'firstread', to: n.id, template: byId[e.best?.sid]?.template });
           for (const pth of e.paths) links.push({ id: `${pth.sid}>${n.id}`, kind: 'addresses', from: pth.sid, to: n.id, weight: pth.w, passed: r.gate.passed, template: byId[pth.sid].template, intervention: pth.pth.intervention_name, primary: pth === e.best });
         } else {
           const g = e.g;

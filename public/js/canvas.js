@@ -395,6 +395,10 @@ function linkPath(l, P) {
   const a = g(l.from), b = g(l.to);
   let x1, y1, x2, y2;
   if (l.kind === 'matched' || l.kind === 'own') { x1 = a.x + a.w; y1 = a.y + Math.min(a.h / 2, 46); x2 = b.x; y2 = b.y + b.h / 2; }
+  else if (l.kind === 'fr') {
+    const xa = a.x + a.w, ya = a.y + a.h - 24, xb = b.x + b.w, yb = b.y + 22;
+    return { d: `M${xa},${ya} C${xa + 26},${ya} ${xb + 26},${yb} ${xb},${yb}` };
+  }
   else if (l.kind === 'bundle') { x1 = a.x + Math.min(a.w, 44 + (a.labelW || a.w) + 10); y1 = a.y + 22; x2 = b.x - 6; y2 = b.y + 17; }
   else if (l.kind === 'position') { x1 = a.x + a.w; y1 = a.y + Math.min(a.h / 2, 46); x2 = stationX(b) - 8; y2 = b.y + 22; }
   else { x1 = a.x + Math.min(a.w, 44 + (a.labelW || a.w) + 10); y1 = a.y + 22; x2 = b.x; y2 = b.y + Math.min(28, b.h / 2); }
@@ -409,7 +413,7 @@ function drawLinks(P) {
     const { d, std } = linkPath(l, P) || {};
     if (!d) continue;
     {
-      const title = l.kind === 'bundle' ? `${l.count} option${l.count === 1 ? '' : 's'} via this step, ${l.passing} pass the gate` : l.kind === 'matched' ? `Tool inference: matched on ${l.phrases.map((p) => `“${p}”`).join(', ')}` : l.kind === 'addresses' ? `${l.passed ? 'Gate passed' : 'Gate failed'} · via ${l.intervention || 'this step'} · fit contribution ${pct(l.weight)}` : l.kind === 'position' ? 'Your words on this step' : l.kind === 'gap' ? 'No gate-passing option here' : '';
+      const title = l.kind === 'fr' ? 'In your first read: the same kind of work' : l.kind === 'bundle' ? `${l.count} option${l.count === 1 ? '' : 's'} via this step, ${l.passing} pass the gate` : l.kind === 'matched' ? `Tool inference: matched on ${l.phrases.map((p) => `“${p}”`).join(', ')}` : l.kind === 'addresses' ? `${l.passed ? 'Gate passed' : 'Gate failed'} · via ${l.intervention || 'this step'} · fit contribution ${pct(l.weight)}` : l.kind === 'position' ? 'Your words on this step' : l.kind === 'gap' ? 'No gate-passing option here' : '';
       if (!el.firstChild) el.innerHTML = `${l.kind === 'line' ? '<path class="std"/>' : ''}<path class="halo"/><path class="main"><title></title></path>`;
       const t = el.querySelector('title');
       if (t && t.textContent !== title) t.textContent = title;
