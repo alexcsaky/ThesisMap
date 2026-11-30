@@ -179,7 +179,7 @@ function policyHtml() {
   ];
   return `<section class="sec" id="policy"><div class="sec-head"><span class="no">C</span><h2>Diligence policy</h2><span class="aside">The rules every opportunity is held to</span></div>
     <p class="plain">Quality is a gate, not a weight: an opportunity passes only if no applicable check fails, and only then is its fit to the mandate considered. These are the settings in force now, read from <code>config/ranking.json</code>; section 08 tests how this policy would have done on past grants.</p>
-    <div class="table-wrap"><table class="ledger stack"><tbody>${rows.map(([k, v], i) => `<tr><td data-l="Rule" style="width:26%"><span class="rank" style="margin-right:8px">${i + 1}</span><b>${esc(k)}</b></td><td data-l="Setting">${v}</td></tr>`).join('')}</tbody></table></div></section>`;
+    <div class="table-wrap"><table class="ledger stack"><tbody>${rows.map(([k, v], i) => `<tr><td data-l="Rule" class="policy-rule"><span class="rank" style="margin-right:8px">${i + 1}</span><b>${esc(k)}</b></td><td data-l="Setting">${v}</td></tr>`).join('')}</tbody></table></div></section>`;
 }
 
 // ---------- beyond the pipeline: search every open opportunity ----------
