@@ -1,6 +1,10 @@
 /* Print: A4, black on white, the document only. Committee papers, the mandate and the allocation print as
    board papers; navigation and controls are dropped. Linked from index.html with media="print". */
-@page { size: A4; margin: 16mm 16mm 18mm; }
+@page {
+  size: A4; margin: 16mm 16mm 18mm;
+  @bottom-left { content: "ThesisMap · Committee"; font: 7.5pt Inter, sans-serif; color: #555; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt Inter, sans-serif; color: #555; }
+}
 :root, :root[data-theme="dark"] {
   --paper: #fff; --paper-2: #fff; --sheet: #fff; --well: #f6f4ef;
   --ink: #111; --ink-2: #333; --ink-3: #555; --rule: #ccc; --rule-2: #999; --rule-strong: #111;
@@ -63,3 +67,5 @@ a { color: inherit; text-decoration: none; }
 .ledger td .sub { min-width: 30mm; }
 .stages, .search-row, #beyond, .pane-switch, .scen-picker + p, #clear-scen { display: none !important; }
 table.pipe tbody tr { cursor: auto; }
+/* Sources in the printed mandate keep their address. */
+.position a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 7pt; color: #555; word-break: break-all; }
