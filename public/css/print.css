@@ -101,7 +101,12 @@ details > summary { list-style: none; }
 .contents-block a { border-bottom: 0; }
 blockquote.applicant p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
 .print-rest { display: none !important; }
-.profile { break-before: page; border-top: 0; margin-top: 0; padding-top: 0; }
+.profile { break-before: auto; border-top: 1.5pt solid #111; margin-top: 18pt; padding-top: 8pt; }
+.profile .pr-head, .profile .glance, .profile .gate { break-inside: avoid; }
+.profile .pr-head { break-after: avoid; }
+.notes { columns: 2; column-gap: 8mm; font-size: 7.5pt; line-height: 1.35; break-inside: auto; }
+.notes li { break-inside: avoid; }
+.pr-nav { display: none !important; }
 .profile .extras, .profile .rel-note, .profile .extras + * { display: none !important; }
 blockquote.applicant p { -webkit-line-clamp: 3; font-size: 9pt; }
 .profile { font-size: 9.5pt; }

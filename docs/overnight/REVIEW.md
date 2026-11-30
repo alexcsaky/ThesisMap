@@ -69,6 +69,6 @@ Independent subagents reviewed the screenshots three times, ran an accessibility
 
 See "Waiting on Alex" in `docs/STATUS.md`. The decisions specific to this version are:
 
-1. **Print edition length.** The default is full profiles for the top five and a one-line table for options 6 onwards, which gives about 40 A4 pages. Say if you would rather have all fifteen in full (about 60 pages) or only the top three.
+1. **Print edition length.** The default is full profiles for the top five and a one-line table for options 6 onwards, which gives about 50 A4 pages, every profile included. Say if you would rather have all fifteen in full (about 60 pages) or only the top three.
 2. **Engine-side upload validation** (see Known issues): reject non-object rows and read amounts with k/m suffixes in `src/private.js`.
 3. **Demo runs on the shelf.** The default folds earlier demo-persona runs under the latest. A "clear demo runs" control would need a new DELETE endpoint; it was not added.
