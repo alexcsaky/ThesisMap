@@ -275,12 +275,41 @@ export function toast(msg, { kind = 'ok', html = false, ms = 3200 } = {}) {
 
 // ---------- command palette ----------
 let pal = null;
+// Two-key shortcuts (g then a letter), as in most consoles.
+const GO = { o: 'overview', t: 'thesis', p: 'pipeline', m: 'map', f: 'portfolio', a: 'gaps', d: 'decisions', e: 'evaluation', c: 'data' };
+let gPending = 0;
 function globalKeys(e) {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal ? closePalette() : openPalette(); return; }
-  if (e.key === 'Escape') { if (pal) closePalette(); closeNav(); closeThesisMenu(); }
+  if (e.key === 'Escape') { if (pal) closePalette(); closeNav(); closeThesisMenu(); closeHelp(); }
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
-  if (!typing && !pal && e.key === '/' ) { e.preventDefault(); openPalette(); }
+  if (typing || pal || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === '/') { e.preventDefault(); openPalette(); return; }
+  if (e.key === '?') { e.preventDefault(); helpOpen ? closeHelp() : openHelp(); return; }
+  if (gPending && Date.now() - gPending < 1200 && GO[e.key]) { e.preventDefault(); gPending = 0; closeHelp(); navigate(GO[e.key]); return; }
+  gPending = e.key === 'g' ? Date.now() : 0;
 }
+
+// ---------- keyboard shortcuts help ----------
+let helpOpen = null;
+function openHelp() {
+  if (helpOpen) return;
+  const scrim = document.createElement('div'); scrim.className = 'scrim'; scrim.addEventListener('click', closeHelp);
+  const box = document.createElement('div'); box.className = 'palette help'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Keyboard shortcuts');
+  const row = (keys, label) => `<div class="help-row"><span>${esc(label)}</span><span class="help-keys">${keys.map((k) => `<kbd>${esc(k)}</kbd>`).join('')}</span></div>`;
+  const mod = navigator.platform?.includes('Mac') ? '⌘' : 'Ctrl';
+  box.innerHTML = `<div class="help-head"><h2>Keyboard shortcuts</h2><button class="btn ghost sm icon" data-close aria-label="Close">${icon('x')}</button></div>
+    <div class="help-body"><div><div class="pal-group">Anywhere</div>${row([mod, 'K'], 'Jump to a screen, opportunity or action')}${row(['/'], 'Search')}${row(['?'], 'Show these shortcuts')}${row(['Esc'], 'Close')}
+    <div class="pal-group">Go to</div>${Object.entries(GO).map(([k, v]) => row(['g', k], ALL.find((x) => x.id === v)?.label || v)).join('')}</div>
+    <div><div class="pal-group">Pipeline</div>${row(['↑', '↓'], 'Move between rows')}${row(['↵'], 'Open the option')}
+    <div class="pal-group">Opportunity</div>${row(['j'], 'Next option')}${row(['k'], 'Previous option')}
+    <div class="pal-group">Map</div>${row(['↵'], 'Select a node and trace its paths')}${row(['Esc'], 'Clear the selection')}
+    <div class="pal-group">Thesis</div>${row(['↵'], 'Send your answer')}${row(['⇧', '↵'], 'New line')}</div></div>`;
+  document.body.append(scrim, box);
+  helpOpen = { scrim, box, prev: document.activeElement };
+  box.querySelector('[data-close]').addEventListener('click', closeHelp);
+  box.querySelector('[data-close]').focus();
+}
+function closeHelp() { if (!helpOpen) return; helpOpen.scrim.remove(); helpOpen.box.remove(); helpOpen.prev?.focus?.(); helpOpen = null; }
 async function paletteItems() {
   const items = [];
   for (const it of ALL) items.push({ group: 'Screens', label: it.label, ic: it.ic, hint: it.locked && !hasFirstRead() ? 'After first read' : '', run: () => navigate(it.id) });
@@ -288,7 +317,14 @@ async function paletteItems() {
   items.push({ group: 'Actions', label: state.demo ? 'Stop the demo persona' : 'Play the demo persona', ic: 'play', run: async () => { if (state.demo) (await import('./demo.js')).stopDemo(); else startDemo(); } });
   items.push({ group: 'Actions', label: 'Switch colour theme', ic: 'moon', run: toggleTheme });
   items.push({ group: 'Actions', label: 'Export the decision log (CSV)', ic: 'download', run: () => { location.href = '/api/log/export?format=csv'; } });
+  items.push({ group: 'Actions', label: 'Keyboard shortcuts', ic: 'command', hint: '?', run: openHelp });
   if (hasFirstRead()) {
+    for (const t of (state.session.funder?.templates || []).filter((x) => x.status !== 'rejected')) {
+      const name = state.library?.templateById?.[t.id]?.name || t.id;
+      items.push({ group: 'Your threat models', label: name, ic: 'layers', hint: 'Show on the map', run: () => navigate('map', null, { node: `t:${t.id}` }) });
+      items.push({ group: 'Your threat models', label: `${name}: open options`, ic: 'pipeline', hint: 'Filter the pipeline', run: () => navigate('pipeline', null, { template: t.id, view: 'all' }) });
+    }
+    (state.results?.gaps || []).forEach((g, i) => items.push({ group: 'Gaps', label: g.title, ic: 'gaps', hint: g.template_name, run: () => navigate('gaps', null, { i }) }));
     try {
       const p = await getPipeline();
       for (const r of p.rows) items.push({ group: 'Opportunities', label: r.title, ic: r.gate.passed ? 'shieldCheck' : 'shield', hint: `${r.gate.passed ? 'Passes gate' : 'Fails gate'} · fit ${Math.round(r.fit.score * 100)} · ${money(r.ask_min)}`, run: () => navigate('pipeline', r.id) });
