@@ -826,6 +826,7 @@ body[data-panel="open"] .toasts { left: calc((100% - min(470px, 100%) + var(--ra
 .mv-word.sel, .mv-opt.sel, .mv-step.sel, .mv-tm-h.sel, .mv-gap.sel { border-color: var(--ink); }
 .mv-k { font: 650 10px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 .mv-said { font: 400 15.5px/1.5 var(--serif); }
+.mv-said mark { background: color-mix(in srgb, var(--tm, var(--unknown)) 16%, transparent); color: inherit; box-shadow: inset 0 -1.6px 0 var(--tm, var(--unknown)); border-radius: 3px 3px 0 0; padding: 0 1px; }
 .mv-said.it { font-style: italic; }
 .mv-fr { border-color: var(--ink); }
 .mv-tm { border-left: 5px solid var(--tm); padding-left: 10px; margin-bottom: 14px; }

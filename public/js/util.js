@@ -72,6 +72,22 @@ export function clampLines(lines, n) {
   return kept;
 }
 
+/** Mark phrases inside text. phrases: [{ text, colour? }] or strings. Matches on raw text; every piece is escaped. */
+export function markText(text, phrases) {
+  const raw = String(text ?? '');
+  const low = raw.toLowerCase();
+  const items = (phrases || []).map((p) => (typeof p === 'string' ? { text: p } : p)).filter((p) => p.text).sort((a, b) => b.text.length - a.text.length);
+  const ranges = [];
+  for (const p of items) {
+    const i = low.indexOf(String(p.text).toLowerCase());
+    if (i >= 0 && !ranges.some(([a, b]) => i < b && i + p.text.length > a)) ranges.push([i, i + p.text.length, p.colour]);
+  }
+  ranges.sort((a, b) => a[0] - b[0]);
+  let out = '', at = 0;
+  for (const [a, b, c] of ranges) { out += `${esc(raw.slice(at, a))}<mark${c ? ` style="--tm:${c}"` : ''}>${esc(raw.slice(a, b))}</mark>`; at = b; }
+  return out + esc(raw.slice(at));
+}
+
 // Threat-model line colours (CSS custom properties --tm-0..5, --tm-own).
 const TM_ORDER = ['scheming', 'power-seeking', 'gradual-disempowerment', 'automated-ai-rnd', 'goal-misgeneralisation', 'race-to-deploy'];
 export function tmIndex(id) {

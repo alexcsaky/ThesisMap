@@ -1,6 +1,6 @@
 // Phone: the canvas becomes a guided, vertical version of the same structure. Same nodes, same order,
 // same encodings (gate marker, fit bar, evidence meter, forks, empty ground), read top to bottom.
-import { $, $$, esc, pct, clock, tmColour, KIND_LABEL, STANCE_SHORT } from './util.js';
+import { $, $$, esc, pct, clock, tmColour, KIND_LABEL, STANCE_SHORT, markText } from './util.js';
 import { GROUP_LABEL, optionSummary } from './layout.js';
 
 export const isPhone = () => matchMedia('(max-width: 760px)').matches;
@@ -23,9 +23,12 @@ export function renderMobile(state, L, actions) {
     return `<button type="button" class="mv-dest" data-go="${anchor(t.id)}" style="--tm:${tmColour(t.template)}">→ ${esc(bits.join(' · '))}</button>`;
   };
   const sec = (n, title, sub, body) => `<section class="mv-sec" aria-labelledby="mv-h${n}"><div class="mv-head"><span class="mv-n">${n}</span><div><h2 id="mv-h${n}">${esc(title)}</h2><p>${esc(sub)}</p></div></div>${body}</section>`;
+  // the phrases each threat model rests on, coloured by that model (same marks as on the desktop map)
+  const kept = new Set(L.nodes.filter((n) => n.kind === 'template' && n.data.status !== 'rejected').map((n) => n.template));
+  const phrasesFor = (sid) => (s.matches || []).filter((m) => kept.has(m.template)).flatMap((m) => (m.evidence || []).filter((e) => e.statement_id === sid).flatMap((e) => e.phrases.map((t) => ({ text: t, colour: tmColour(m.template) }))));
   const wordHtml = (list) => list.map((n) => (n.kind === 'heading'
     ? `<h3 class="mv-group">${esc(n.text)}</h3>`
-    : `<button type="button" class="mv-word${sel(n.id)}" data-id="${esc(n.id)}"><span class="mv-k">${esc(n.st.kind === 'crux' || n.st.kind === 'crux_reason' ? KIND_LABEL[n.st.kind] : clock(n.st.at))}</span><span class="mv-said">${esc(n.st.text)}</span></button>`)).join('');
+    : `<button type="button" class="mv-word${sel(n.id)}" data-id="${esc(n.id)}"><span class="mv-k">${esc(n.st.kind === 'crux' || n.st.kind === 'crux_reason' ? KIND_LABEL[n.st.kind] : clock(n.st.at))}</span><span class="mv-said">${markText(n.st.text, phrasesFor(n.st.id))}</span></button>`)).join('');
   const wordsHtml = words.length ? wordHtml(words) : '<p class="empty">Your answers will appear here, word for word.</p>';
   // after results, keep the core of the argument (what they want to change, how it goes wrong) in view
   const coreEnd = words.findIndex((n) => n.kind === 'heading' && !/change|wrong/i.test(n.text));
