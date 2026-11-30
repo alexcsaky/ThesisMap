@@ -43,7 +43,7 @@
 - 02:21 Data and connections: the optional services row fills its width (two columns) instead of leaving an empty third.
 - 02:22 Tool research: "partly supported" verdicts that rest on a record of work the applicant cites (not of the applicant) carry an "about cited work" badge, and the summary counts them ("5 of the 7 'partly supported' are public records of work the applicant cites").
 - 02:22 Compare drawer: a closing date and "No deadline" share one style, with the time left under the date.
-- 02:25 Full ui-check caught a phone regression from tonight's verified-record wording (an option page scrolled sideways by 71 px); the claims header now wraps on phones. Full run with axe passes.
+- 02:25 Full ui-check caught a phone regression from tonight's verified-record wording (an option page scrolled sideways by 71 px); the claims header now wraps on phones. Full run passes. (Correction, 03:48: this run was started with AXE=1, which is not a path, so axe-core did not run; see 03:48.)
 - 02:31 ui-check waits for the conversation's smooth scroll to settle before the first-read shot, so the hand-over screenshot shows the whole first-read card (the app itself was fine; the shot was mid-scroll).
 - 02:34 Pipeline: the Gate filter separates "Passes on a record" (53) from "Passes by exception" (64), matching the Overview's split; the "Passes gate" view says it includes exception passes. Walkthrough recording dry-run: 1 min 40 s to record, 11.4 MB.
 - 02:36 Memo and thesis report carry the same honesty as the screens: an exception pass says what the exception is and how such grants did in the back-test; claims that rest on cited work are marked "about cited work"; the report counts exception passes on the shortlist (8 of 15).
@@ -82,3 +82,4 @@
 - 03:45 Map opens on the funder's goal, so it shows the paths from their own words rather than every edge at once (an explicit node in the link still wins); ui-check's second map shot now traces option 3 back to the funder's words.
 - 03:46 Toasts appear at the bottom centre (above the phone decision bar where it shows), so a "Recorded" toast no longer covers the decision history.
 - 03:47 Shortlist says how it splits ("7 pass on a record, 8 by exception") with one-click "record first" and "only on a record", answering the review's point without changing the ranking.
+- 03:50 axe-core (WCAG 2.1 AA) run properly on every screen at desktop and phone, light and dark: it flagged only tonight's new shortlist links inside a sentence (now underlined); clean after that. ui-check now says when AXE is set but is not a file, so the pass can no longer be skipped silently.

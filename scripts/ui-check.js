@@ -86,6 +86,7 @@ async function settle(page, ms = 350) {
 }
 async function go(page, hash) { await page.evaluate((h) => { location.hash = h; }, hash); await settle(page); }
 const AXE = process.env.AXE && existsSync(process.env.AXE) ? process.env.AXE : null;
+if (process.env.AXE && !AXE) console.log(`note: AXE=${process.env.AXE} is not a file, so the axe-core pass is skipped (give the path to axe.min.js)`);
 async function axeCheck(page, label) {
   if (!AXE) return;
   await page.addScriptTag({ path: AXE });
