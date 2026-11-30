@@ -98,8 +98,8 @@ function profileHtml(x, i, s, opts = {}) {
     ${x.fallback ? '<div class="warn-box"><strong>Possibly low quality, but the only close match.</strong>This option failed the quality gate. It is included because nothing that fits passed.</div>' : ''}
     <div class="pr-block gate ${g.passed ? 'is-pass' : 'is-fail'}">
       <h4 class="pr-h"><span class="pr-hn">I</span> Quality gate <span class="verdict ${g.passed ? 'pass' : 'fail'}">${g.passed ? '✓ passed' : '✗ failed'}</span></h4>
-      <ul class="checks">${g.checks.map((c) => `<li class="ck ck-${c.result === 'n/a' ? 'na' : esc(c.result)}"><span class="ck-ic" aria-hidden="true">${CHECK[c.result]}</span><span class="sr-only">${CHECK_LABEL[c.result]}:</span><span class="ck-t">${checkText(c)}</span></li>`).join('')}</ul>
-      ${g.little_public_record ? '<p class="faint small sans">Little public record: there is not much outside the listing to check this team against.</p>' : ''}
+      <ul class="checks">${g.checks.map((c) => { const wv = isWaived(c); return `<li class="ck ck-${wv ? 'wv' : c.result === 'n/a' ? 'na' : esc(c.result)}"><span class="ck-ic" aria-hidden="true">${wv ? '–' : CHECK[c.result]}</span><span class="sr-only">${wv ? 'waived' : CHECK_LABEL[c.result]}:</span><span class="ck-t">${checkText(c)}</span></li>`; }).join('')}</ul>
+      ${g.little_public_record && !g.checks.some((c) => /^little public record/i.test(c.reason || '')) ? '<p class="faint small sans">Little public record: there is not much outside the listing to check this team against.</p>' : ''}
     </div>
     <div class="pr-block fit">
       <h4 class="pr-h"><span class="pr-hn">II</span> Fit to your threat models <span class="fit-score num">${Math.round(f.score * 100)}<span class="of">/100</span></span></h4>
@@ -205,7 +205,7 @@ function waitingHtml(id) {
   const r = running.get(id);
   const secs = Math.max(0, Math.round((Date.now() - r.started) / 1000));
   return `<div class="research-wait" tabindex="-1">
-    <p class="label" role="status">Tool research under way: <span class="rw-phase">${esc(r.phase || 'queued')}</span></p>
+    <p class="label" role="status">Tool research: <span class="rw-phase">${esc(r.phase || 'queued')}</span></p>
     <p class="rw-clock num" aria-hidden="true"><span class="rw-dot"></span><span class="rw-time">${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}</span> <span class="faint">elapsed</span></p>
     <ol class="rw-steps small sans">
       <li>Each claim, against public records</li>
@@ -331,8 +331,9 @@ function openEvidence(n) {
 // evidence instead, each signal with its real status. Tool research is never called verified.
 const signalStatus = (e) => (/^tool research/i.test(e.verified_by || '') ? 'not verified' : /self-reported/i.test(e.verified_by || '') ? 'self-reported delivery, recorded on the platform' : 'verified');
 const SIGNAL_PLURAL = { 'claim supported by tool research': 'claims supported by tool research', 'prior grant': 'prior grants', endorsement: 'endorsements', 'delivered a past grant': 'delivered past grants' };
+const isWaived = (c) => c.id === 'track' && c.result === 'pass' && /^little public record/i.test(c.reason || '');
 function checkText(c) {
-  const waived = c.id === 'track' && c.result === 'pass' && /^little public record/i.test(c.reason || '');
+  const waived = isWaived(c);
   const ev = c.id === 'track' && !waived ? (c.evidence || []) : [];
   if (ev.length && ev.some((e) => signalStatus(e) !== 'verified')) {
     const groups = new Map();
@@ -340,7 +341,9 @@ function checkText(c) {
     const parts = [...groups.values()].map((g) => `${esc(g.n > 1 ? `${esc(g.n)} ${SIGNAL_PLURAL[g.kind] || g.kind}` : g.kind)} (${esc(g.status)})`);
     return `<b>Track record.</b> ${ev.length} signal${ev.length > 1 ? 's' : ''}: ${parts.join('; ')}.`;
   }
-  return `<b>${esc(c.label)}.</b>${waived ? ' <span class="ck-waived">waived for a small ask</span>' : ''} ${esc(c.reason)}`;
+  // A waived check is not a verified record: no tick, and the label does not say "verified".
+  if (waived) return `<b>Track record.</b> <span class="ck-waived">waived for a small ask</span> ${esc(c.reason)}`;
+  return `<b>${esc(c.label)}.</b> ${esc(c.reason)}`;
 }
 
 const ordinal = (n) => { const v = Math.abs(n) % 100; return `${n}${v >= 11 && v <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[v % 10] || 'th')}`; };

@@ -27,6 +27,11 @@ const linkPart = (raw) => {
   return `<a class="inline-url" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="${esc(u)}">${esc(short.slice(0, 32))}${short.length > 32 ? '…' : ''}</a>`;
 };
 export const qLinked = (s) => `“${String(s ?? '').split(/(<https?:\/\/[^\s<>"]+>|https?:\/\/[^\s<>"')\]]+)/g).map((part, i) => (i % 2 ? linkPart(part) : esc(part))).join('')}”`;
+// A crux answer may be a button, typed words, or both. The engine stores the typed words (or, with none, a fixed
+// line for the button) and the button in ref.choice. Split them so a button is never shown as the funder's words.
+const CHOICE_LABEL = { same: 'It doesn’t differ', partly: 'Partly', differs: 'It differs', reject: 'I reject this framing' };
+const CHOICE_LINES = new Set(["It doesn't differ.", 'Partly.', 'It differs.', 'I reject this framing.']);
+export const choiceParts = (st) => ({ label: CHOICE_LABEL[st?.ref?.choice] || null, typed: st && !CHOICE_LINES.has(st.text) ? st.text : null });
 export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 export const words = (n) => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n] ?? String(n);
 export const cap = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);

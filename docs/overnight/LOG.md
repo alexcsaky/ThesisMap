@@ -92,3 +92,10 @@
 - Cycle 47 (04:20 PST): ui-check 1c gains two regressions from the code review: a persona-next failure mid-demo must leave the answer box usable, and typed words that look like a skip or a button label must be quoted verbatim. The old interview code fails them (the demo never stops); the new code passes.
 - Cycle 48 (04:24 PST): Enter in a profile's amount field moves to the reason; Enter in the reason moves to the Fund, Maybe, Pass buttons with a short status message (Enter cannot know which decision is meant). Checked by keyboard only: 25k, Enter, reason, Enter, Enter records Fund $25k with the reason. Quick ui-check passed.
 - Cycle 49 (04:26 PST): performance on a throttled link (1.5 Mbit/s, 150 ms): the brief is ready in about 4.4 s and transfers 629 KB, most of it fonts, which were re-sent on every visit (no-store). Vendored fonts are now sent with private, max-age=604800 (pages and the API stay no-store); a repeat visit no longer downloads them. Tested in server-robust.test.js. Quick ui-check passed.
+- Cycle 50 (04:36 PST): fresh-eyes visual review (subagent), first fixes:
+  - a waived track-record check showed a green tick and the label "Verified track record": it now has a neutral amber "–" mark, reads "Track record. waived for a small ask", and screen readers hear "waived";
+  - the "Little public record" line under the gate repeated the track-record row: shown only when no check says it;
+  - "Tool research under way: queued" contradicted itself: now "Tool research: queued", then the phase;
+  - a crux answered with a button and typed words: the button is now a "Chose" label and only the typed words are quoted (interview record, section 1 and section 3's "Your stance"), via one helper (choiceParts in util.js);
+  - ui-check now runs its server on a fresh state directory and checks the regressions after the screenshots, so the shelf screenshot shows only this run's brief, never test sessions.
+  npm test 34/34; full ui-check passed twice (one earlier run failed with an error whose output was lost; watching for it).

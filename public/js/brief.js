@@ -1,6 +1,6 @@
 // The brief: "Your giving thesis", a typeset document assembled from the funder’s own words and the real data.
 // Sections render as their data arrives; a section waiting for data shows a placeholder, never a half-built page.
-import { $, $$, esc, ty, link, money, moneyFull, api, store, fmtDate, fmtShort, fmtDateTime, fmtTime, q, words, plural, cap, pct, labelTables, MARKS, glyph } from './util.js';
+import { $, $$, esc, ty, link, money, moneyFull, api, store, fmtDate, fmtShort, fmtDateTime, fmtTime, q, words, plural, cap, pct, labelTables, MARKS, glyph, choiceParts } from './util.js';
 import { state, tname } from './state.js';
 import { renderMap } from './map.js';
 import { profilesHtml, failedHtml, wireProfiles, decisionsFor } from './profile.js';
@@ -224,8 +224,8 @@ function s1(s) {
     const st = s.statements.filter((x) => x.kind === k);
     if (!st.length) return '';
     const inf = marginInferences(s, st);
-    return passage(`<h3 class="sub">${esc(label)}</h3>${st.map((x, xi) => (x.ref?.choice && x.text.length < 40
-      ? `<p class="chosen sans"><span class="label">Chose</span> ${q(x.text)}${x.ref?.step && state.stepRefs?.[`${x.ref.template}:${x.ref.step}`] ? ` <span class="faint">on <a href="#${state.stepRefs[`${x.ref.template}:${x.ref.step}`].id}">${esc(state.stepRefs[`${x.ref.template}:${x.ref.step}`].label)}</a></span>` : x.ref?.template ? ` <span class="faint">on ${esc(tname(x.ref.template))}</span>` : ''} <span class="faint">· from the options offered, ${esc(fmtTime(x.at))}</span></p>`
+    return passage(`<h3 class="sub">${esc(label)}</h3>${st.map((x, xi) => (x.ref?.choice
+      ? `<p class="chosen sans"><span class="label">Chose</span> ${esc(choiceParts(x).label || x.text)}${x.ref?.step && state.stepRefs?.[`${x.ref.template}:${x.ref.step}`] ? ` <span class="faint">on <a href="#${state.stepRefs[`${x.ref.template}:${x.ref.step}`].id}">${esc(state.stepRefs[`${x.ref.template}:${x.ref.step}`].label)}</a></span>` : x.ref?.template ? ` <span class="faint">on ${esc(tname(x.ref.template))}</span>` : ''} <span class="faint">· from the options offered, ${esc(fmtTime(x.at))}</span></p>${choiceParts(x).typed ? `<blockquote class="pull"><p>${q(choiceParts(x).typed)}</p></blockquote>` : ''}`
       : `<blockquote class="pull"><p>${q(x.text)}</p>${(() => { const t = fmtTime(x.at); const shown = t !== lastTime; lastTime = t; const bits = [shown ? esc(t) : '', x.ref?.template ? `on ${esc(tname(x.ref.template))}` : ''].filter(Boolean); return bits.length ? `<footer>${bits.join(' · ')}</footer>` : ''; })()}</blockquote>`)).join('')}`, inf);
   }).join('');
   return intro + blocks;
@@ -316,7 +316,7 @@ function s3(s) {
       <p class="faint small sans">${esc(it.t.name)}${it.crux ? ` · the crux: ${ty(it.crux.question)}` : ''}</p>
       <div class="dep-grid">
         <div class="dep-col"><p class="label">The standard view</p><p>${ty(it.crux?.standard_view || it.step?.description || '')} ${stdSrc ? refs.cite(stdSrc) : ''}</p></div>
-        <div class="dep-col yours"><p class="label">Your stance</p>${it.sts.map((x) => `<blockquote class="pull small"><p>${q(x.text)}</p></blockquote>`).join('') || `<p>${esc(STATE_WORD[it.pos])}</p>`}</div>
+        <div class="dep-col yours"><p class="label">Your stance</p>${it.sts.map((x) => { const cp = choiceParts(x); return `${x.ref?.choice && cp.label ? `<p class="chosen sans"><span class="label">Chose</span> ${esc(cp.label)}</p>` : ''}${!x.ref?.choice || cp.typed ? `<blockquote class="pull small"><p>${q(x.ref?.choice ? cp.typed : x.text)}</p></blockquote>` : ''}`; }).join('') || `<p>${esc(STATE_WORD[it.pos])}</p>`}</div>
       </div>
       ${it.dep ? `<p class="dep-follow"><span class="label">If that challenge is right</span> ${ty(it.dep.implication || '')}</p>` : ''}
       ${optionsForStep(it.t.id, it.step?.id)}`,

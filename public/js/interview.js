@@ -1,7 +1,7 @@
 // The interview: one question in focus, set large; the funder’s earlier answers build up above it as the
 // opening pages of their brief. The server owns the conversation (src/elicitation.js); we post replies and
 // re-render what comes back.
-import { $, $$, esc, ty, link, money, api, store, sleep, fmtTime, fmtDate, fmtDateTime, q, toast, cap } from './util.js';
+import { $, $$, esc, ty, link, money, api, store, sleep, fmtTime, fmtDate, fmtDateTime, q, toast, cap, choiceParts } from './util.js';
 import { state, tname } from './state.js';
 
 const SECTION = {
@@ -129,7 +129,10 @@ function entryHtml(t, answers, s) {
     // ref.choice; the engine's fixed lines for skips and "Looks right" have no statement at all.
     const st = s.statements.find((x) => x.turn_id === a.id);
     const when = esc(fmtTime(a.at || s.created_at));
-    if (st?.ref?.choice) return `<p class="iv-record"><span class="label">Chose</span> ${esc(a.text)} <span class="faint">· from the options offered, ${when}</span></p>`;
+    if (st?.ref?.choice) {
+      const cp = choiceParts(st);
+      return `${cp.label ? `<p class="iv-record"><span class="label">Chose</span> ${esc(cp.label)} <span class="faint">· from the options offered, ${when}</span></p>` : ''}${cp.typed ? `<blockquote class="pull"><p>${q(cp.typed)}</p><footer>You, ${when}</footer></blockquote>` : ''}`;
+    }
     if (!st && ENGINE_LINES.has(a.text)) return /^\(.+\)$/.test(a.text)
       ? `<p class="iv-record">${esc(cap(a.text.slice(1, -1)))} <span class="faint">· ${when}</span></p>`
       : `<p class="iv-record"><span class="label">Chose</span> ${esc(a.text)} <span class="faint">· from the options offered, ${when}</span></p>`;

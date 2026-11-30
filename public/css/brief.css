@@ -229,6 +229,7 @@ table.data tr.has-dec td:first-child { box-shadow: inset 3px 0 0 var(--accent); 
 .ck-fail .ck-ic { color: var(--fail); }
 .ck-unknown .ck-ic { color: var(--unknown); }
 .ck-na .ck-ic, .ck-na .ck-t { color: var(--ink-3); }
+.ck-wv .ck-ic { color: var(--unknown); font-weight: 600; }
 .fit-score { margin-left: auto; font-family: var(--sans); font-weight: 600; font-size: var(--fs-l); }
 .fit-score .of { font-size: var(--fs-xs); color: var(--ink-3); font-weight: 500; }
 .fitbar { height: 5px; background: var(--rule); border-radius: 3px; margin: .1rem 0 .8rem; overflow: hidden; }
@@ -601,3 +602,4 @@ a.cite { padding: 0; }
 .gl-jump { font-weight: 600; color: var(--accent); text-decoration: none; }
 .m-decide { scroll-margin-top: 5rem; }
 @media (max-width: 760px) { .glance .narrow-only { display: inline; } }
+.dep-col .pull + .pull { margin-top: .6rem; }

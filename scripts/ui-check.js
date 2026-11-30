@@ -7,7 +7,8 @@
 //   UI_CHECK_URL=http://localhost:3000 node scripts/ui-check.js
 //   node scripts/ui-check.js --video    # also records docs/overnight/walkthrough.webm (normal pacing)
 import { spawn, execFileSync } from 'node:child_process';
-import { mkdirSync, existsSync, readdirSync, unlinkSync, renameSync, statSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, existsSync, readdirSync, unlinkSync, renameSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -25,10 +26,14 @@ const problems = [];
 const t0 = Date.now();
 const log = (...a) => console.log(`[${((Date.now() - t0) / 1000).toFixed(1)}s]`, ...a);
 
+let STATE = null;
 async function startServer() {
   if (process.env.UI_CHECK_URL) return null;
   const env = { ...process.env, PORT: String(PORT) };
   delete env.THESISMAP_ANTHROPIC_API_KEY; delete env.ANTHROPIC_API_KEY;
+  // A fresh state directory for each run, so screenshots show only what this run made (the shelf especially),
+  // never sessions left by earlier runs or by hand.
+  if (!process.env.UI_CHECK_KEEP_STATE) { STATE = mkdtempSync(join(tmpdir(), 'thesismap-ui-check-')); env.THESISMAP_STATE_DIR = STATE; }
   const srv = spawn(process.execPath, ['src/server.js'], { cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe'] });
   srv.stderr.on('data', (d) => { const s = String(d); if (/error/i.test(s)) problems.push(`server: ${s.trim().slice(0, 300)}`); });
   for (let i = 0; i < 50; i++) { try { const r = await fetch(`${BASE}/api/status`); if (r.ok) return srv; } catch { /* not yet */ } await new Promise((r) => setTimeout(r, 200)); }
@@ -237,7 +242,65 @@ async function main() {
       await hc.close();
     }
 
-    // ---------- 1c. Regressions found by exploratory testing ----------
+    // ---------- 2. Screens in demo order, every size and theme ----------
+    const confirm = await personaTo('confirm');
+    const crux = await personaTo('crux');
+    const pushback = await personaUntil((t) => t?.sub === 'challenge');
+    const summary = await personaTo('summary');
+    const sealed = await personaTo('first_read');
+    const combos = QUICK ? [['desktop', 'light']] : [['desktop', 'light'], ['desktop', 'dark'], ['phone', 'light'], ['phone', 'dark']];
+    for (const [dev, theme] of combos) {
+      const c = await browser.newContext({ viewport: dev === 'desktop' ? { width: 1440, height: 900 } : { width: 390, height: 844 }, colorScheme: theme, deviceScaleFactor: 1, ...(dev === 'phone' ? { isMobile: true, hasTouch: true } : {}) });
+      const p = await c.newPage();
+      const tag = `${dev}-${theme}`;
+      watch(p, tag);
+      const go = async (path) => { await p.goto(`${BASE}${path}`); await p.waitForLoadState('networkidle'); };
+      const fresh = await api('/api/sessions', {});
+      await go(`/interview/${fresh.id}`); await p.waitForSelector('.iv-qbig');
+      await shot(p, `01-interview-start-${tag}`); await noSideways(p, `interview ${tag}`); await axeCheck(p, `interview ${tag}`);
+      await go(`/interview/${confirm.id}`); await p.waitForSelector('.tm-confirm');
+      await p.waitForTimeout(300);
+      await shot(p, `02a-interview-threat-models-${tag}`); await noSideways(p, `confirm ${tag}`); await axeCheck(p, `confirm ${tag}`);
+      await go(`/interview/${crux.id}`); await p.waitForSelector('.crux.live');
+      await p.waitForTimeout(300);
+      await shot(p, `02b-interview-crux-${tag}`); await noSideways(p, `crux ${tag}`);
+      await go(`/interview/${pushback.id}`); await p.waitForSelector('.crux.depart');
+      await p.waitForTimeout(300);
+      await shot(p, `02c-interview-pushback-${tag}`); await noSideways(p, `pushback ${tag}`);
+      await go(`/interview/${summary.id}`); await p.waitForSelector('.readback');
+      await p.waitForTimeout(300);
+      await shot(p, `02d-interview-read-back-${tag}`);
+      await go(`/interview/${sealed.id}`); await p.waitForSelector('.sealed.is-open');
+      await p.waitForTimeout(300);
+      await shot(p, `03-interview-sealed-note-${tag}`);
+      await go(`/brief/${briefId}`); await p.waitForSelector('body[data-brief-ready="true"]');
+      await p.waitForTimeout(300);
+      await shot(p, `04-brief-title-page-${tag}`); await noSideways(p, `brief ${tag}`); await axeCheck(p, `brief ${tag}`);
+      const secs = [['#twomin', '05-brief-two-minutes'], ['#s1', '06-brief-1-your-words'], ['#s2', '07-brief-2-threat-models'], ['#s3', '08-brief-3-departures'], ['#s4', '09-brief-4-map'], ['#s5', '10-brief-5-first-read'], ['#s6', '11-brief-6-shortlist'], ['.profile', '12-brief-6-profile'], ['#s7', '13-brief-7-allocation'], ['#fig-3', '14-brief-7-stress-test'], ['#s8', '15-brief-8-gaps'], ['#s9', '16-brief-9-method'], ['#appendix', '17-brief-appendix']];
+      for (const [sel, name] of secs) { await scrollTo(p, sel); await shot(p, `${name}-${tag}`); }
+      // The evidence moment: open the note on a verified record (the demo uses the first profile that has one).
+      const pid = await p.evaluate(() => ([...document.querySelectorAll('.profile')].find((x) => x.querySelector('.claim-list .m-verified')) || document.querySelector('.profile')).id);
+      await scrollTo(p, `#${pid}`, -70);
+      await p.click(`#${pid} .pr-block.claims .fn-ref`);
+      await p.waitForSelector(`#${pid} .evidence-card`);
+      await scrollTo(p, `#${pid} .pr-block.claims`, -120);
+      await p.waitForTimeout(600);
+      await shot(p, `18-brief-evidence-in-margin-${tag}`);
+      for (const [path, name, wait] of [['/shelf', '19-shelf', '.shelf-list'], ['/data', '20-data-and-connections', '.endpoints'], ['/evaluation', '21-evaluation', '.doc-sec']]) {
+        await go(path); await p.waitForSelector(wait); await p.waitForTimeout(200);
+        await shot(p, `${name}-${tag}`); await noSideways(p, `${name} ${tag}`); await axeCheck(p, `${name} ${tag}`);
+        if (path === '/data') {
+          await p.fill('#try-text', 'Labs will deploy models that only pretend to be aligned, and nobody can check them.');
+          await p.click('#try-form button');
+          await p.waitForSelector('#try-out .try-list, #try-out p');
+          await scrollTo(p, '.tryit', -90);
+          await shot(p, `20b-data-try-the-api-${tag}`); await noSideways(p, `try-it ${tag}`);
+        }
+      }
+      await c.close();
+      log('screens done', tag);
+    }
+    // ---------- 3. Regressions found by exploratory testing and review (after the screens, so the sessions they create never appear in a screenshot) ----------
     {
       const rc = await browser.newContext({ viewport: { width: 1280, height: 860 } });
       const rp = await rc.newPage();
@@ -304,68 +367,10 @@ async function main() {
       await rc.close();
       log('regression checks done');
     }
-
-    // ---------- 2. Screens in demo order, every size and theme ----------
-    const confirm = await personaTo('confirm');
-    const crux = await personaTo('crux');
-    const pushback = await personaUntil((t) => t?.sub === 'challenge');
-    const summary = await personaTo('summary');
-    const sealed = await personaTo('first_read');
-    const combos = QUICK ? [['desktop', 'light']] : [['desktop', 'light'], ['desktop', 'dark'], ['phone', 'light'], ['phone', 'dark']];
-    for (const [dev, theme] of combos) {
-      const c = await browser.newContext({ viewport: dev === 'desktop' ? { width: 1440, height: 900 } : { width: 390, height: 844 }, colorScheme: theme, deviceScaleFactor: 1, ...(dev === 'phone' ? { isMobile: true, hasTouch: true } : {}) });
-      const p = await c.newPage();
-      const tag = `${dev}-${theme}`;
-      watch(p, tag);
-      const go = async (path) => { await p.goto(`${BASE}${path}`); await p.waitForLoadState('networkidle'); };
-      const fresh = await api('/api/sessions', {});
-      await go(`/interview/${fresh.id}`); await p.waitForSelector('.iv-qbig');
-      await shot(p, `01-interview-start-${tag}`); await noSideways(p, `interview ${tag}`); await axeCheck(p, `interview ${tag}`);
-      await go(`/interview/${confirm.id}`); await p.waitForSelector('.tm-confirm');
-      await p.waitForTimeout(300);
-      await shot(p, `02a-interview-threat-models-${tag}`); await noSideways(p, `confirm ${tag}`); await axeCheck(p, `confirm ${tag}`);
-      await go(`/interview/${crux.id}`); await p.waitForSelector('.crux.live');
-      await p.waitForTimeout(300);
-      await shot(p, `02b-interview-crux-${tag}`); await noSideways(p, `crux ${tag}`);
-      await go(`/interview/${pushback.id}`); await p.waitForSelector('.crux.depart');
-      await p.waitForTimeout(300);
-      await shot(p, `02c-interview-pushback-${tag}`); await noSideways(p, `pushback ${tag}`);
-      await go(`/interview/${summary.id}`); await p.waitForSelector('.readback');
-      await p.waitForTimeout(300);
-      await shot(p, `02d-interview-read-back-${tag}`);
-      await go(`/interview/${sealed.id}`); await p.waitForSelector('.sealed.is-open');
-      await p.waitForTimeout(300);
-      await shot(p, `03-interview-sealed-note-${tag}`);
-      await go(`/brief/${briefId}`); await p.waitForSelector('body[data-brief-ready="true"]');
-      await p.waitForTimeout(300);
-      await shot(p, `04-brief-title-page-${tag}`); await noSideways(p, `brief ${tag}`); await axeCheck(p, `brief ${tag}`);
-      const secs = [['#twomin', '05-brief-two-minutes'], ['#s1', '06-brief-1-your-words'], ['#s2', '07-brief-2-threat-models'], ['#s3', '08-brief-3-departures'], ['#s4', '09-brief-4-map'], ['#s5', '10-brief-5-first-read'], ['#s6', '11-brief-6-shortlist'], ['.profile', '12-brief-6-profile'], ['#s7', '13-brief-7-allocation'], ['#fig-3', '14-brief-7-stress-test'], ['#s8', '15-brief-8-gaps'], ['#s9', '16-brief-9-method'], ['#appendix', '17-brief-appendix']];
-      for (const [sel, name] of secs) { await scrollTo(p, sel); await shot(p, `${name}-${tag}`); }
-      // The evidence moment: open the note on a verified record (the demo uses the first profile that has one).
-      const pid = await p.evaluate(() => ([...document.querySelectorAll('.profile')].find((x) => x.querySelector('.claim-list .m-verified')) || document.querySelector('.profile')).id);
-      await scrollTo(p, `#${pid}`, -70);
-      await p.click(`#${pid} .pr-block.claims .fn-ref`);
-      await p.waitForSelector(`#${pid} .evidence-card`);
-      await scrollTo(p, `#${pid} .pr-block.claims`, -120);
-      await p.waitForTimeout(600);
-      await shot(p, `18-brief-evidence-in-margin-${tag}`);
-      for (const [path, name, wait] of [['/shelf', '19-shelf', '.shelf-list'], ['/data', '20-data-and-connections', '.endpoints'], ['/evaluation', '21-evaluation', '.doc-sec']]) {
-        await go(path); await p.waitForSelector(wait); await p.waitForTimeout(200);
-        await shot(p, `${name}-${tag}`); await noSideways(p, `${name} ${tag}`); await axeCheck(p, `${name} ${tag}`);
-        if (path === '/data') {
-          await p.fill('#try-text', 'Labs will deploy models that only pretend to be aligned, and nobody can check them.');
-          await p.click('#try-form button');
-          await p.waitForSelector('#try-out .try-list, #try-out p');
-          await scrollTo(p, '.tryit', -90);
-          await shot(p, `20b-data-try-the-api-${tag}`); await noSideways(p, `try-it ${tag}`);
-        }
-      }
-      await c.close();
-      log('screens done', tag);
-    }
   } finally {
     await browser.close();
     srv?.kill();
+    if (STATE && STATE.includes('thesismap-ui-check-')) rmSync(STATE, { recursive: true, force: true });
   }
   const uniq = [...new Set(problems)];
   if (uniq.length) { console.error(`\nUI CHECK FAILED (${uniq.length} problems):\n- ${uniq.join('\n- ')}`); process.exit(1); }
