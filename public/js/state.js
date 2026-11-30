@@ -42,7 +42,7 @@ export async function reply(input) {
   state.busy = true; emit('busy');
   try {
     state.session = await api(`/api/sessions/${state.session.id}/reply`, { method: 'POST', body: input });
-  } finally { state.busy = false; }
+  } finally { state.busy = false; emit('busy'); }
   emit('session');
   if (state.session.first_read && !state.results) await loadResults();
 }

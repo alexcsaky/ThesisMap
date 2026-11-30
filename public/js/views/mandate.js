@@ -1,6 +1,6 @@
 // 01 Mandate: the interview on the left, and the mandate document assembling itself on the right.
 // The funder's statements are quoted verbatim; anything the tool inferred is labelled "Tool inference".
-import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, toast } from '../util.js';
+import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, toast , errText } from '../util.js';
 import { state, reply, templateName } from '../state.js';
 
 let el = null;
@@ -61,7 +61,7 @@ async function send(input) {
   try {
     await reply(input);
     $('#input') && ($('#input').value = '');
-  } catch (e) { toast(e.message); }
+  } catch (e) { toast(errText(e)); }
 }
 
 const lastTool = () => [...state.session.turns].reverse().find((t) => t.role === 'tool');

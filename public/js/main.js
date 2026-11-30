@@ -132,6 +132,11 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeRail(
 window.addEventListener('hashchange', () => { closeRail(); route(); });
 // Read-only handle for scripts/ui-check.js (lets the check wait for results without guessing at timing).
 window.thesismap = { state };
+// Anything that fails without its own handler (a dropped connection, a restarted server) says so plainly.
+window.addEventListener('unhandledrejection', (e) => {
+  const m = String(e.reason?.message || e.reason || '');
+  toast(/fetch|network|Failed to fetch|Load failed/i.test(m) ? 'The server could not be reached. Check the connection and try again; nothing you entered has been lost.' : `Something went wrong: ${m.slice(0, 140)}`);
+});
 
 (async () => {
   $('#view').innerHTML = '<div class="skeleton" aria-busy="true"><i></i><i></i><i></i></div>';

@@ -93,3 +93,6 @@ export const method = (m) => METHOD[m] || String(m || '').replace(/_/g, ' ');
 // Decisions as the committee sees them (the stored values stay fund / maybe / pass).
 export const DECISION = { fund: 'Fund', maybe: 'Hold', pass: 'Decline' };
 export const decisionName = (d) => DECISION[d] || String(d || '');
+
+// Errors in plain language: a dropped connection is not the funder's fault and loses nothing.
+export const errText = (e) => (/fetch|network|load failed/i.test(String(e?.message || e)) ? 'The server could not be reached. Check the connection and try again; nothing you entered has been lost.' : String(e?.message || e));

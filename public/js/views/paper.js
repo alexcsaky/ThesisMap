@@ -1,6 +1,6 @@
 // 04 Committee paper: one page per opportunity, designed to print on A4. Diligence (the gate) and alignment
 // (fit) are separate sections and never combined. Every representation carries its status and a footnoted source.
-import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo, unmd, hasText, gateLabel, method , decisionName } from '../util.js';
+import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo, unmd, hasText, gateLabel, method , decisionName , errText } from '../util.js';
 import { state, findItem, fetchItem, decisionFor, decide, parseAmount, rankOf, loadResults, emit } from '../state.js';
 import { verifiedCount, statedCount } from './pipeline.js';
 
@@ -277,7 +277,7 @@ function wire(x) {
     b.disabled = true;
     const which = b.dataset.decide;
     try { await decide(x.id, which, amount, note); toast(`Minuted: ${decisionName(which)}${amount ? ` ${money(amount)}` : ''}.`); $(`[data-decide="${which}"]`)?.focus({ preventScroll: true }); }
-    catch (e) { toast(e.message); b.disabled = false; }
+    catch (e) { toast(errText(e)); b.disabled = false; }
   }));
   $('#run-research')?.addEventListener('click', () => startResearch(x.id));
 }
