@@ -501,6 +501,7 @@ function metaHtml(x, row) {
       ${item('Cited organisations', (cited.orgs || []).length ? `<div class="op-tagrow">${cited.orgs.map((t) => `<span class="op-tag">${esc(t)}</span>`).join('')}</div>` : '')}
       ${item('Interventions matched', Object.keys(x.interventions || {}).length ? `<div class="op-tagrow">${Object.entries(x.interventions).map(([k, v]) => `<span class="op-tag" title="${esc((v.hits || []).join(', '))}">${esc(state.library?.interventionById?.[k]?.name || k)} <b>${fit100(v.score)}</b></span>`).join('')}</div><div class="op-small faint" style="margin-top:4px">Tool inference from words in the listing</div>` : '')}
       ${item('ID', `<span class="op-id"><code>${esc(x.id)}</code><button type="button" class="btn ghost sm icon" id="op-copy" aria-label="Copy ID" title="Copy ID">${COPY_ICON}</button></span>`)}
+      ${state.session ? item('As data', `<a href="/api/sessions/${esc(encodeURIComponent(state.session.id))}/opportunities/${esc(encodeURIComponent(x.id))}" target="_blank" rel="noopener">Open this record as JSON</a><span class="op-json-note">The same record this page is drawn from; see Data and connections for the endpoints.</span>`) : ''}
     </dl></div>
   </section>`;
 }
