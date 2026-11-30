@@ -75,7 +75,7 @@ function draw({ initial = false } = {}) {
     <p class="kicker"><span class="acc">ThesisMap</span> · ${s.persona ? 'Demo persona · ' : ''}${esc(fmtDate(s.created_at))}</p>
     <h1 class="iv-title">Your giving thesis</h1>
     <p class="iv-dek">${started ? 'Notes towards your brief. Each answer is kept in your own words and becomes the opening pages of the document.' : 'A short interview of about eleven questions. Your answers, in your own words, become the opening pages of a brief: how you think AI goes wrong, where you depart from the standard argument, and the open funding asks most likely to produce the change you want.'}</p>
-    ${!started && !state.demo ? '<p class="iv-or sans">Or <button type="button" class="linkish" id="iv-watch">watch a fictional funder answer</button> through the same interview, about seventy seconds.</p>' : ''}
+    ${!started && !state.demo ? '<p class="iv-or sans">Or <button type="button" class="linkish" id="iv-watch">watch a fictional funder answer</button> through the same interview, about a minute.</p>' : ''}
     <ol class="iv-steps" aria-label="Progress">${STAGE_ORDER.map((k) => `<li class="${doneKeys.has(k) ? 'done' : ''}${stageKey(s.stage) === k ? ' now' : ''}"><span>${esc({ goal: 'Aim', worry: 'Story', confirm: 'Models', crux: 'Cruxes', past: 'Lessons', money: 'Money', summary: 'Read-back', first_read: 'Sealed note' }[k])}</span></li>`).join('')}</ol>
     ${p && p.step > p.of ? '<p class="iv-progress label">Interview complete</p>' : p ? `<p class="iv-progress label">Question ${esc(p.step)} of ${esc(p.of)}${lt.card?.type === 'crux' ? ` · crux ${esc(lt.card.n)} of ${esc(lt.card.of)}` : ''} · any question can be skipped</p>` : ''}`;
   $('#iv-pages', root).innerHTML = pagesHtml(s);
@@ -355,14 +355,14 @@ async function typeInto(text, alive = () => state.demo) {
   if (!el) return;
   el.value = '';
   if (state.fast) { el.value = text; return; }
-  for (let i = 0; i < text.length; i += 3) { if (!alive()) return; el.value = text.slice(0, i + 3); el.scrollTop = el.scrollHeight; await sleep(26); }
+  for (let i = 0; i < text.length; i += 3) { if (!alive()) return; el.value = text.slice(0, i + 3); el.scrollTop = el.scrollHeight; await sleep(20); }
 }
 export async function playDemo({ resume = false } = {}) {
   if (state.demo) return;
   const run = ++demoRun;
   state.demo = true;
   document.body.classList.add('demo-running');
-  const pace = state.fast ? 0.05 : 1;
+  const pace = state.fast ? 0.05 : 0.75; // about a minute at normal speed (it was 75 s; the demo has two minutes)
   let done = false;
   let sid = null;
   // Whatever happens (a failed request included), the run ends by stopping the demo and redrawing, so the reader's

@@ -103,3 +103,4 @@
 - Cycle 52 (04:44 PST): visual review, third fixes: the footer explains 311 ("less 33 listed on both"); Figure 2's scale ends on a round figure ($125k, not the leftover $123k) and each bar lines up with the first line of its row, beside its amount. Full ui-check passed.
 - Cycle 53 (04:46 PST): library source titles ("Who argues it", the challenge's source, the reference list) are set with typographic quotes (New report: “Scheming AIs…”); applicant titles are untouched.
 - Cycle 54 (04:46 PST): the Data page's live call to /api/v1/match showed "score 56" while the interview says "match 80%" for the same measure; now "match 56%" (the raw JSON response is unchanged).
+- Cycle 55 (04:49 PST): the persona took about 75 s of a two-minute demo; pauses are now three-quarters as long and typing a little quicker: measured 56 s at normal speed (first crux at 15 s), no errors. The invitation now says "about a minute"; REVIEW and STATUS timings updated.

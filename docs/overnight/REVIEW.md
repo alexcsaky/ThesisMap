@@ -12,15 +12,15 @@ npm install
 npm start            # http://localhost:3000 (no key needed)
 ```
 
-Click **Demo persona** in the masthead. A fictional funder answers the interview through the real API (about 75 seconds), and the brief opens when the note is sealed. To check everything at once: `node scripts/ui-check.js` (about 100 seconds; screenshots in `docs/overnight/shots/`, a PDF in `docs/overnight/brief.pdf`).
+Click **Demo persona** in the masthead. A fictional funder answers the interview through the real API (about a minute), and the brief opens when the note is sealed. To check everything at once: `node scripts/ui-check.js` (about 100 seconds; screenshots in `docs/overnight/shots/`, a PDF in `docs/overnight/brief.pdf`).
 
 Before the demo, consider clearing earlier runs from the shelf: they live in `data/local/sessions/` (git-ignored). The shelf already folds earlier demo-persona runs away under the latest one.
 
 ## Two-minute demo script
 
-Timings were checked by a rehearsal at 1440×900 with no Claude key. The persona takes about 75 seconds to answer the interview, so for a strict two minutes, play it once before the meeting and open that interview from the **Shelf**; otherwise press **Demo persona** live and talk over it.
+Timings were checked by a rehearsal at 1440×900 with no Claude key. The rehearsal found the persona took about 75 seconds; it was then quickened to about 56 seconds (first crux at about 15 s). For a strict two minutes, play it once before the meeting and open that interview from the **Shelf**; otherwise press **Demo persona** live and talk over it.
 
-1. **The interview (20 s, or 75 s live).** Each answer becomes a pull-quote in the opening pages, not a chat bubble, and the tool's inferences are kept apart in the right-hand column. At the crux (about 23 s into a live run), the standard argument is set as an aside: who argues it, with the link, and the question. When the persona departs from it, the tool sets out a known challenge to the standard view, with its source, and asks for the funder's reasoning and what would change their mind.
+1. **The interview (20 s, or about a minute live).** Each answer becomes a pull-quote in the opening pages, not a chat bubble, and the tool's inferences are kept apart in the right-hand column. At the crux (about 15 s into a live run), the standard argument is set as an aside: who argues it, with the link, and the question. When the persona departs from it, the tool sets out a known challenge to the standard view, with its source, and asks for the funder's reasoning and what would change their mind.
 2. **The sealed note (10 s).** Before anything is ranked, the funder writes what they would fund today. The brief opens as soon as it is sealed, so show the sealed, timestamped, locked note in section 5 of the brief.
 3. **Moment one: the title page (15 s).** *Your giving thesis*, the funder's own words as the epigraph, the date, and what it is drawn from (311 open asks, with fetch date). Under the metadata, **The finding** gives the strongest fit that passes the gate and one allocation in a line. Scroll to **In two minutes**: a funnel from 311 asks to 148 close matches to 117 that pass the gate to the 15 profiled, then five short points, including where the sealed note and the tool agree.
 4. **The map (15 s).** Section 4. Each step lists the numbers of the options that address it. Select the dashed step the funder disputes (*Model games training to protect its goals*): one path lights up from their words to option 12; scroll down to see option 12 and the profile listed beneath the map. (Option 12 is the only option the rules put on that step; its title is in Spanish.)
