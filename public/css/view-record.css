@@ -1,8 +1,8 @@
 /* record view styles (08 Track record) */
 .rec-intro { max-width: 72ch; color: var(--ink-2); }
-.rec-sig { max-width: 880px; }
+.rec-sig { }
 .rec-signote { display: block; margin-top: 6px; }
-.rec-chart { margin: 0 0 var(--s4); max-width: 920px; }
+.rec-chart { margin: 0 0 var(--s4); }
 .rec-row { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) 128px; gap: 16px; align-items: center; padding: 5px 0; }
 .rec-row:hover .rec-lab { color: var(--ink); }
 .rec-lab { font-size: 13px; color: var(--ink-2); }
@@ -17,7 +17,7 @@
 .rec-axis + .rec-chart-sec { border-top: 0; margin-top: 0; }
 .rec-chart .ci { background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--rule) calc(25% - 1px) 25%); background-size: 100% 100%; }
 .rec-chart figcaption { margin-top: 10px; }
-.rec-details { margin: var(--s4) 0; max-width: 920px; }
+.rec-details { margin: var(--s4) 0; }
 .rec-details > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-2); padding: 6px 0; }
 .rec-details > summary:hover { color: var(--ink); }
 .rec-details .table-wrap { margin-top: 8px; }

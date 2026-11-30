@@ -67,7 +67,7 @@ export function render(el, params) {
       ${row('Decision', items.map((x) => { const d = decisionFor(x.id); return d ? `<span class="decided-tag ${esc(d.decision)}">${esc(decisionName(d.decision))}</span>${d.amount ? ` <span class="num">${money(d.amount)}</span>` : ''}` : '<span class="muted">open</span>'; }))}
     </tbody></table></div>
     <p class="plain" style="margin-top:8px">An underline marks the strongest value in a row where they differ. It is a reading aid, not a recommendation; open each paper for the sources.</p>`;
-  el.innerHTML = head + table;
+  el.innerHTML = head + '<p class="plain phone-only" style="margin:0 0 8px">Swipe the table sideways to see every opportunity.</p>' + table;
   $('#print-cmp').addEventListener('click', () => window.print());
   void pct; void link;
 }

@@ -21,7 +21,7 @@ export function render(root) {
 
 function headHtml(meta = '') {
   return `<div class="page-head"><div>
-    <div class="kicker">Section 08</div>
+    <div class="kicker">Section 08 · Record</div>
     <h1>Track record</h1>
     <p class="lede">How well the tool has judged so far: the quality gate tested on grants whose outcome is known, where funders overrode it, how it compares with experienced grantmakers rating blind, and what a plain chat model suggests instead.</p>
     ${meta}

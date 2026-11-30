@@ -21,7 +21,7 @@ export function render(root) {
 
 function headHtml() {
   return `<div class="page-head"><div>
-    <div class="kicker">Section 09</div>
+    <div class="kicker">Section 09 · Record</div>
     <h1>Custody</h1>
     <p class="lede">Who holds each piece of information, where it lives, and what leaves this machine. Public listings stay with the platforms that publish them; your own applications, talent list and records stay here.</p>
   </div></div>`;

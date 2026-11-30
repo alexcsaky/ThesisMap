@@ -518,7 +518,7 @@ pre.rfp { white-space: pre-wrap; font: 400 14px/1.6 var(--serif); background: va
 .pack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; justify-items: start; }
 .pack-sheet { width: 100%; max-width: 880px; }
 #pk-papers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; width: 100%; }
-.pack-toc { list-style: none; padding: 0; margin: 36px 0 28px; border-top: 1px solid var(--rule-strong); max-width: 560px; }
+.pack-toc { list-style: none; padding: 0; margin: 36px 0 28px; border-top: 1px solid var(--rule-strong); }
 .pack-toc li { border-bottom: 1px solid var(--rule); }
 .pack-toc a { display: grid; grid-template-columns: 32px 1fr; padding: 10px 0; font: 500 17px/1.3 var(--serif); color: var(--ink); text-decoration: none; }
 .pack-toc a:hover { color: var(--accent); }
@@ -595,3 +595,6 @@ table.pipe tbody tr { cursor: pointer; }
 .page-head + .tor { border-top: 0; padding-top: 0; }
 
 @media (max-width: 600px) { .interview-head { flex-direction: column; align-items: flex-start; gap: 2px; } }
+
+.phone-only { display: none; }
+@media (max-width: 900px) { .phone-only { display: block; } }
