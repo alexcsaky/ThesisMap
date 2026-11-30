@@ -45,7 +45,7 @@ function beliefsFor(template) {
   const ids = R.map.edges.filter((e) => e.to === `t:${template}` && e.from.startsWith('b:')).map((e) => e.from.slice(2));
   return state.session.statements.filter((s) => ids.includes(s.id));
 }
-const POS = { agree: 'concurs with the consensus view', partly: 'partly dissents', depart: 'dissents from the consensus view', reject_framing: 'rejects the framing', emphasised: 'stresses this step', unanswered: 'was not challenged on this step in the interview (standard weight)' };
+const POS = { agree: 'concurs with the consensus view', partly: 'partly dissents', depart: 'dissents from the consensus view', reject_framing: 'rejects the framing', emphasised: 'stresses this step', unanswered: 'was not challenged in the interview (standard weight)' };
 
 function alignmentHtml(x) {
   const f = x.fit;
