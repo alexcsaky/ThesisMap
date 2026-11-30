@@ -192,6 +192,7 @@ route('POST', '/api/sessions/:id/reply', async (req, p) => {
   const s = loadSession(p.id);
   if (!s) return { error: 'not found', _code: 404 };
   const b = await body(req);
+  if ((b.text != null && typeof b.text !== 'string') || (b.choice != null && typeof b.choice !== 'string')) return { error: '"text" and "choice", if given, must be strings.', _code: 400 };
   await advance(s, b);
   return saveSession(s);
 });
@@ -236,9 +237,17 @@ route('GET', '/api/log/export', (req, p, url) => {
   }
   return { exported_at: new Date().toISOString(), format: 'thesismap-decision-log/v1', sessions };
 });
-route('POST', '/api/private/applications', async (req) => uploadApplications(await body(req)));
+// An upload replaces what is loaded, so a malformed or empty one is refused rather than wiping the stack (DELETE clears it).
+function uploadProblem(b) {
+  if (!['csv', 'json'].includes(b.format)) return '"format" must be "csv" or "json".';
+  if (typeof b.content !== 'string' || !b.content.trim()) return '"content" must be the file\'s text. To remove what is loaded, use DELETE.';
+  if (b.format === 'json') { try { const d = JSON.parse(b.content); const rows = Array.isArray(d) ? d : d.applications || d.rows || []; if (!rows.length) return 'The JSON holds no rows (an array, or { "rows": [...] }).'; } catch { return 'The content is not valid JSON.'; } }
+  else if (b.content.trim().split(/\r?\n/).filter((l) => l.trim()).length < 2) return 'The CSV has a header but no rows.';
+  return null;
+}
+route('POST', '/api/private/applications', async (req) => { const b = await body(req); const bad = uploadProblem(b); return bad ? { error: bad, _code: 400 } : uploadApplications(b); });
 route('DELETE', '/api/private/applications', () => { privateApps.save([]); return { count: 0 }; });
-route('POST', '/api/private/talent', async (req) => uploadTalent(await body(req)));
+route('POST', '/api/private/talent', async (req) => { const b = await body(req); const bad = uploadProblem(b); return bad ? { error: bad, _code: 400 } : uploadTalent(b); });
 route('DELETE', '/api/private/talent', () => { privateTalent.save([]); return { count: 0 }; });
 route('GET', '/api/reliability/:id', (req, p) => {
   const o = allOpportunities().find((x) => x.id === decodeURIComponent(p.id));
@@ -292,7 +301,7 @@ route('GET', '/api/eval/blind-set', (req, p, url) => {
   const ranked = rank(allOpportunities(), funderFor(s), reliabilityAdapter);
   return { _raw: blindSetCsv(ranked, Number(url.searchParams.get('n')) || 20), _type: 'text/csv' };
 });
-route('POST', '/api/eval/ratings', async (req) => { const b = await body(req); return importRatings(b.content || '', b.rater || 'anonymous'); });
+route('POST', '/api/eval/ratings', async (req) => { const b = await body(req); const r = await importRatings(typeof b.content === 'string' ? b.content : '', typeof b.rater === 'string' && b.rater.trim() ? b.rater : 'anonymous'); return r?.error ? { ...r, _code: 400 } : r; });
 route('POST', '/api/persona', async () => { const s = await runPersona(); return saveSession(s); });
 route('GET', '/api/persona', () => ({ id: PERSONA.id, name: PERSONA.name, description: PERSONA.description }));
 // Next scripted answer for the demo persona; the UI then sends it through the normal reply endpoint.

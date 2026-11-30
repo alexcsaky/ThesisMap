@@ -8,6 +8,12 @@ import { classifyOpportunity } from '../src/classify.js';
 import { sessionTemplates } from '../src/elicitation.js';
 import { pipelineRows, overviewFigures } from '../src/console.js';
 
+// A port the operating system says is free, so a test server never collides with another server on this machine.
+async function freePort() {
+  const net = await import('node:net');
+  return new Promise((resolve) => { const srv = net.createServer(); srv.listen(0, () => { const { port } = srv.address(); srv.close(() => resolve(port)); }); });
+}
+
 async function setup() {
   const s = await runPersona();
   const opps = JSON.parse(readFileSync('data/opportunities.json', 'utf8')).opportunities.map((o) => ({ ...o, _ivs: classifyOpportunity(o) }));
@@ -76,7 +82,7 @@ test('a thesis can be named over HTTP, the name is listed, and bad JSON is a 400
   const { mkdtempSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');
   const { join } = await import('node:path');
-  const port = 3900 + Math.floor(Math.random() * 90);
+  const port = await freePort();
   const env = { ...process.env, PORT: String(port), THESISMAP_STATE_DIR: mkdtempSync(join(tmpdir(), 'tm-name-')) };
   delete env.THESISMAP_ANTHROPIC_API_KEY; delete env.ANTHROPIC_API_KEY;
   const child = spawn(process.execPath, ['src/server.js'], { env, stdio: 'ignore' });
@@ -117,7 +123,7 @@ test('a funder can remove an inferred filter, and it is logged', async () => {
   const { mkdtempSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');
   const { join } = await import('node:path');
-  const port = 3990 + Math.floor(Math.random() * 9);
+  const port = await freePort();
   const dir = mkdtempSync(join(tmpdir(), 'tm-filter-'));
   const env = { ...process.env, PORT: String(port), THESISMAP_STATE_DIR: dir };
   delete env.THESISMAP_ANTHROPIC_API_KEY; delete env.ANTHROPIC_API_KEY;
@@ -197,7 +203,7 @@ test('a crux reply with no words and an unrecognised choice is a skip, not an un
 
 test('/api/v1/rank answers a funder with no known threat model with a 400, not an empty shortlist', async () => {
   const { spawn } = await import('node:child_process');
-  const port = 3500 + Math.floor(Math.random() * 300);
+  const port = await freePort();
   const child = spawn(process.execPath, ['src/server.js'], { env: { ...process.env, PORT: String(port), THESISMAP_ANTHROPIC_API_KEY: '', ANTHROPIC_API_KEY: '' }, stdio: 'ignore' });
   const base = `http://localhost:${port}`;
   try {
@@ -209,4 +215,34 @@ test('/api/v1/rank answers a funder with no known threat model with a 400, not a
     assert.equal(ok.status, 200);
     assert.ok((await ok.json()).shortlist.length > 0);
   } finally { child.kill(); }
+});
+
+test('malformed uploads, ratings and replies are 400s, and a bad upload leaves the private stack alone', async () => {
+  const { spawn } = await import('node:child_process');
+  const { mkdtempSync, mkdirSync, cpSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  // A throwaway copy so the private stack on this machine is untouched.
+  const dir = mkdtempSync(join(tmpdir(), 'tm-val-'));
+  for (const d of ['src', 'public', 'config', 'data/library', 'data/research', 'data/eval']) cpSync(d, join(dir, d), { recursive: true });
+  for (const f of ['data/opportunities.json', 'package.json']) cpSync(f, join(dir, f));
+  mkdirSync(join(dir, 'data/local'), { recursive: true });
+  const port = await freePort();
+  const child = spawn(process.execPath, ['src/server.js'], { cwd: dir, env: { ...process.env, PORT: String(port), THESISMAP_ANTHROPIC_API_KEY: '', ANTHROPIC_API_KEY: '' }, stdio: 'ignore' });
+  const base = `http://localhost:${port}`;
+  const post = (p, b) => fetch(`${base}${p}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
+  try {
+    for (let i = 0; i < 60; i++) { try { await fetch(`${base}/api/status`); break; } catch { await new Promise((r) => setTimeout(r, 100)); } }
+    const good = await post('/api/private/applications', { format: 'csv', content: 'title,summary,amount_min\nA test,Interpretability work,5000\n' });
+    assert.equal(good.status, 200);
+    assert.equal((await good.json()).count, 1);
+    for (const b of [{}, { format: 'xml', content: 'x' }, { format: 'csv', content: 'title,summary\n' }, { format: 'json', content: '{not json' }, { format: 'json', content: '[]' }]) {
+      assert.equal((await post('/api/private/applications', b)).status, 400, JSON.stringify(b));
+    }
+    const st = await (await fetch(`${base}/api/status`)).json();
+    assert.equal(st.private.applications, 1, 'a refused upload does not replace what is loaded');
+    assert.equal((await post('/api/eval/ratings', {})).status, 400);
+    const s = await (await post('/api/sessions', {})).json();
+    assert.equal((await post(`/api/sessions/${s.id}/reply`, { text: 123 })).status, 400);
+  } finally { child.kill(); (await import('node:fs')).rmSync(dir, { recursive: true, force: true }); }
 });
