@@ -110,3 +110,4 @@
   #demo-btn span { display: none; }
   #demo-btn { width: 32px; padding: 0; }
 }
+#view:focus { outline: none; }

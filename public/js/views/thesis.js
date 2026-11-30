@@ -246,7 +246,7 @@ function drawPanel(s) {
     const stance = s.funder.templates.find((x) => x.id === st.ref?.template)?.steps?.[st.ref?.step];
     const reason = s.statements.find((x) => x.kind === 'crux_reason' && x.ref?.template === st.ref?.template && x.ref?.step === st.ref?.step);
     const inf = s.inferences.find((x) => x.kind === 'reasoning_check' && x.template === st.ref?.template && x.step === st.ref?.step);
-    return item(`cx:${st.id}:${reason?.id || ''}`, `<div class="cx-head"><span class="cx-step">${esc(step?.label || st.ref?.step || '')}</span>${stance ? `<span class="stance stance-${esc(stance)}">${esc(stanceLabel(stance))}</span>` : ''}</div>
+    return item(`cx:${st.id}:${reason?.id || ''}`, `<div class="cx-head"><span class="cx-step">${esc(step?.label || st.ref?.step || '')}</span>${stance ? `<span class="th-stance th-stance-${esc(stance)}">${esc(stanceLabel(stance))}</span>` : ''}</div>
       <div class="cx-tmpl faint xs">${esc(t?.name || '')}</div>
       <div class="quote words">${esc(st.text)}</div>
       ${reason ? `<div class="quote words cx-reason">${esc(reason.text)}</div>` : ''}

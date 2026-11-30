@@ -62,6 +62,8 @@ export function navigate(name, id = null, query = null, { replace = false } = {}
 
 let cleanup = null;
 let routeSeq = 0;
+let lastScreen = null;
+let focusView = false;
 export async function route() {
   const seq = ++routeSeq;
   let r = parseHash();
@@ -75,6 +77,9 @@ export async function route() {
   const el = $('#view');
   const meta = ALL.find((x) => x.id === navId);
   $('#content').classList.toggle('wide', ['thesis', 'map'].includes(r.name));
+  // New screen: start at the top and move focus to the content, so keyboard and screen-reader users land on it.
+  const screenKey = `${r.name}/${r.id || ''}`;
+  if (screenKey !== lastScreen) { window.scrollTo(0, 0); lastScreen = screenKey; focusView = true; }
   if (meta?.locked && !hasFirstRead()) { el.innerHTML = `<div class="view">${lockedState(meta)}</div>`; wireLocked(el); return; }
   el.innerHTML = '<div class="view" aria-busy="true"><div class="skel" style="height:30px;width:260px;margin-bottom:24px"></div><div class="grid cols-4">' + '<div class="skel block"></div>'.repeat(4) + '</div><div class="skel" style="height:320px;margin-top:16px"></div></div>';
   try {
@@ -92,6 +97,8 @@ export async function route() {
     $('[data-retry]', el)?.addEventListener('click', route);
   }
   document.title = `${meta?.label || 'ThesisMap'} · ThesisMap`;
+  if (focusView && document.activeElement === document.body) { $('#view')?.focus({ preventScroll: true }); }
+  focusView = false;
 }
 
 function lockedState(meta) {
