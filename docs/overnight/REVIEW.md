@@ -12,7 +12,7 @@ ThesisMap presented as the paperwork of a serious investment committee: the inte
 git checkout claude/overnight-b-committee
 npm install
 npm start            # http://localhost:3000
-npm test             # 35 tests
+npm test             # 36 tests
 npm run ui-check     # demo funder end to end, every screen, desktop and phone, light and dark (about 20 s)
 node scripts/walkthrough.js   # records docs/overnight/walkthrough.webm at real pace
 ```
@@ -30,6 +30,7 @@ No key is needed. Press **Play demo** in the left rail to watch the fictional fu
 ## What changed in the engine (additive only)
 
 - `POST /api/sessions/:id/decision`: each decision also stores `evidence`, the state of the evidence when it was taken (gate result and check counts, failed and waived checks, the minimum ask diligence tested, fit, verified records against applicant claims, research tally, data date). New `src/minutes.js`; test `test/minutes.test.js`.
+- Results: `portfolio_waiver_capped`, the allocation with waived passes sized within the small-ask ceiling (the default `portfolio` is unchanged; tested).
 - Results: each portfolio scenario also carries `changes` (re-scored fit of every grant); results also carry `sensitivity` (the same belief reversals applied to every pipeline item and every close fit that failed). In `src/portfolio.js`; tests in `test/research.test.js`.
 - New read-only endpoints: `GET /api/opportunities` (search every open opportunity) and `GET /api/sessions/:id/opportunities/:oppId` (one opportunity ranked against that mandate, with its sensitivity). In `src/lookup.js`; test `test/lookup.test.js`.
 - `src/server.js`: MIME types for `.woff2`, `.png`, `.webm`, `.txt`, `.md`; text responses gzipped when the client accepts it (results 467 KB → 76 KB, for poor wifi; transparent to browsers and to `curl --compressed`, unchanged for clients that do not ask).
@@ -44,7 +45,7 @@ No key is needed. Press **Play demo** in the left rail to watch the fictional fu
 
 Defaults were chosen so the work could carry on; each is reversible.
 
-1. **Allocator sizing for small-ask waivers (engine, not changed).** The shared allocator (`src/portfolio.js`) sizes a grant at about the typical ticket even when the opportunity passed diligence only by the small-ask waiver: in the demo, 7 of 12 positions ($136k of $277k) passed only by the waiver, and 3 of them ($105k) are sized above the $10k ceiling, AgentDojo at $40k on a $5k minimum. Default: engine unchanged, because the engine is shared across versions. This version flags it in the allocation, adds a risk line to the paper, records the tested ask in the minutes, and asks for confirmation before a fund decision above the ceiling is minuted. Decide whether the allocator should cap waived positions at the ceiling, or leave them out.
+1. **Allocator sizing for small-ask waivers (engine, not changed).** The shared allocator (`src/portfolio.js`) sizes a grant at about the typical ticket even when the opportunity passed diligence only by the small-ask waiver: in the demo, 7 of 12 positions ($136k of $277k) passed only by the waiver, and 3 of them ($105k) are sized above the $10k ceiling, AgentDojo at $40k on a $5k minimum. Default: engine unchanged, because the engine is shared across versions. This version flags it in the allocation, adds a risk line to the paper, records the tested ask in the minutes, and asks for confirmation before a fund decision above the ceiling is minuted. An additive option now builds the capped allocation as well (`buildPortfolio(..., { waiverCap: true })`, shown as `portfolio_waiver_capped` and as a switch on the allocation screen: $202k instead of $277k for the demo funder). Decide whether the capped allocation should become the default.
 2. **CSV exports neutralise formulas (small behaviour change).** The decision-log and blind-set CSVs now prefix text cells that start with = + - @ with an apostrophe (`src/csv.js`), so a funder's note or an applicant's title cannot run as a spreadsheet formula. Shapes are unchanged; only such cells differ.
 3. **Clear the session store before demoing on a machine used for testing.** `data/local/sessions/` is git-ignored, so a fresh clone starts empty; the Minutes list hides unfinished drafts by default either way.
 4. **GitHub token for research.** Repository claims show "could not check" because GitHub answers HTTP 401 to unauthenticated requests from the server; set `GITHUB_TOKEN` to check them. Papers now say which lookups failed instead of footnoting them as sources.
