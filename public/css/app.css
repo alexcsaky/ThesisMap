@@ -549,3 +549,7 @@ h1[tabindex="-1"]:focus, .doc-title:focus { outline: none; }
 @media (max-width: 600px) { .stages { width: 100%; } .stages button { flex: 1 1 45%; border-bottom: 1px solid var(--rule-2); } }
 
 table.pipe tbody tr { cursor: pointer; }
+
+/* ---------- beyond the pipeline ---------- */
+.search-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 4px 0 14px; }
+.search-row input { flex: 1 1 280px; min-height: 36px; padding: 7px 12px; border: 1px solid var(--field); border-radius: 3px; background: var(--sheet); font: 400 14px/1.3 var(--sans); }

@@ -21,6 +21,7 @@ import { draftRfp } from './research/gaps.js';
 import { buildPortfolio } from './portfolio.js';
 import { evaluationSummary, blindSetCsv, importRatings } from './evaluation.js';
 import { evidenceOf } from './minutes.js';
+import { searchOpportunities, placeIn } from './lookup.js';
 
 const PORT = Number(process.env.PORT || 3000);
 const PUB = join(ROOT, 'public');
@@ -206,6 +207,23 @@ route('POST', '/api/sessions/:id/rfp', async (req, p) => {
   const r = results(s);
   const gap = r.gaps[Number(b.index) || 0];
   return gap ? draftRfp(gap, s.funder) : { error: 'no such gap', _code: 404 };
+});
+// Any open opportunity, not only the shortlist (additive): search, then one opportunity ranked against a session's mandate.
+route('GET', '/api/opportunities', (req, p, url) => {
+  const researched = ['claude', 'any'].includes(url.searchParams.get('researched')) ? url.searchParams.get('researched') : null;
+  const limit = Math.min(100, Number(url.searchParams.get('limit')) || 30);
+  return { results: searchOpportunities(allOpportunities(), url.searchParams.get('q') || '', { researched, limit }) };
+});
+route('GET', '/api/sessions/:id/opportunities/:oppId', (req, p) => {
+  const s = loadSession(p.id);
+  if (!s) return { error: 'not found', _code: 404 };
+  if (!s.first_read) return { error: 'Record your first read before seeing recommendations.', _code: 409 };
+  const opps = allOpportunities();
+  const id = decodeURIComponent(p.oppId);
+  if (!opps.some((o) => o.id === id)) return { error: 'No open opportunity with that id.', _code: 404 };
+  const ranked = rank(opps, funderFor(s), reliabilityAdapter);
+  const r = ranked.all.find((x) => x.id === id);
+  return { ...slim(r), place: placeIn(ranked, id) };
 });
 route('GET', '/api/eval', () => evaluationSummary());
 route('GET', '/api/eval/blind-set', (req, p, url) => {

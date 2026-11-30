@@ -2,7 +2,7 @@
 // a committee paper for every opportunity decided or allocated, and the minutes, as one document that prints on
 // A4 with a page break between parts. Everything is drawn from the same session and results as the other screens.
 import { $, esc, money, pct, dateTime, dateOnly, timeOnly, skeleton, checkSummary, jumpTo } from '../util.js';
-import { state, loadResults, decisionFor, rankOf, templateName, stepLabel } from '../state.js';
+import { state, loadResults, decisionFor, rankOf, templateName, stepLabel, fetchItem } from '../state.js';
 import { mandateDoc } from './mandate.js';
 import { paperDoc } from './paper.js';
 
@@ -19,6 +19,14 @@ export function render(el) {
   const decided = new Set((s.decisions || []).map((d) => d.opportunity_id));
   const allocated = new Set((pf?.items || []).map((i) => i.id));
   const all = [...R.shortlist, ...R.gate_failed_close];
+  // Decisions taken on papers outside the shortlist: fetch those opportunities once, then draw the pack again.
+  const missing = [...decided].filter((id) => !all.some((x) => x.id === id) && !state.extra[id]);
+  if (missing.length) {
+    el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 10 · Record</div><h1>Board pack</h1></div></div>${skeleton(8)}`;
+    Promise.allSettled(missing.map((id) => fetchItem(id))).then(() => { if (document.body.contains(el)) render(el); });
+    return;
+  }
+  all.push(...Object.values(state.extra).filter((x) => decided.has(x.id) && !all.some((y) => y.id === x.id)));
   const papers = all.filter((x) => decided.has(x.id) || allocated.has(x.id));
   const funder = s.persona ? 'the demo funder (fictional)' : 'the funder';
   const parts = [['pk-mandate', 'Mandate'], ['pk-pre', 'Pre-commitment record and attribution'], ['pk-pipe', 'Pipeline under diligence'], ['pk-alloc', 'Proposed allocation and scenario analysis'], ['pk-papers', `Committee papers (${papers.length})`], ['pk-minutes', 'Minutes']];

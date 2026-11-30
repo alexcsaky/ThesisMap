@@ -4,6 +4,7 @@ import { api, store } from './util.js';
 export const state = {
   session: null, results: null, library: null, status: null, config: null,
   demo: false, statuses: {}, resultsError: null, busy: false,
+  extra: {}, // opportunities outside the shortlist, fetched for their committee papers
 };
 
 const listeners = new Set();
@@ -19,7 +20,7 @@ export async function loadLibrary() {
 export async function loadConfig() { try { state.config = await api('/api/config'); } catch { state.config = null; } return state.config; }
 
 export async function startSession(persona = null) {
-  state.results = null; state.statuses = {}; state.resultsError = null;
+  state.results = null; state.statuses = {}; state.resultsError = null; state.extra = {};
   state.session = await api('/api/sessions', { method: 'POST', body: { persona } });
   store.set('thesismap.session', state.session.id);
   emit('session');
@@ -29,7 +30,7 @@ export async function startSession(persona = null) {
 export async function resumeSession(id) {
   try { state.session = await api(`/api/sessions/${encodeURIComponent(id)}`); }
   catch { return null; }
-  state.results = null; state.resultsError = null;
+  state.results = null; state.resultsError = null; state.extra = {};
   store.set('thesismap.session', id);
   emit('session');
   if (state.session.first_read) await loadResults();
@@ -65,7 +66,13 @@ export async function decide(opportunityId, decision, amount, note) {
 // ---------- lookups ----------
 export const hasFirstRead = () => !!state.session?.first_read;
 export const allItems = () => (state.results ? [...state.results.shortlist, ...state.results.gate_failed_close] : []);
-export const findItem = (id) => allItems().find((x) => x.id === id) || null;
+export const findItem = (id) => allItems().find((x) => x.id === id) || state.extra[id] || null;
+/** Fetch any open opportunity ranked against this mandate (for a paper outside the shortlist). */
+export async function fetchItem(id) {
+  const r = await api(`/api/sessions/${state.session.id}/opportunities/${encodeURIComponent(id)}`);
+  state.extra[id] = r;
+  return r;
+}
 export const decisionFor = (id) => [...(state.session?.decisions || [])].reverse().find((d) => d.opportunity_id === id) || null;
 export const templateName = (id) => (id === 'own-chain' ? 'Your own chain' : state.library?.templateById?.[id]?.name || id);
 export function stepLabel(templateId, stepId) {

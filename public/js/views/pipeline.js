@@ -1,6 +1,6 @@
 // 03 Pipeline: the funnel from every open opportunity to the shortlist, a dense sortable table, and the
 // alignment map from the funder's own words to options. Diligence (the gate) and alignment (fit) stay separate.
-import { $, $$, esc, link, money, dateOnly, dateTime, pips, plural, skeleton, checkSummary } from '../util.js';
+import { $, $$, esc, link, money, dateOnly, dateTime, pips, plural, skeleton, checkSummary, api } from '../util.js';
 import { state, decisionFor, loadResults } from '../state.js';
 
 let el = null;
@@ -8,6 +8,7 @@ let tab = 'table';
 let sort = { key: 'rank', dir: 1 };
 let filter = null; // { id, optIds, label }
 let stage = 'all'; // committee stage filter
+const beyond = { q: '', researched: null, rows: null, timer: null }; // search across every open opportunity
 const STAGES = [['all', 'All'], ['open', 'Under diligence'], ['maybe', 'Held for discussion'], ['fund', 'Approved'], ['pass', 'Declined']];
 const stageOf = (id) => decisionFor(id)?.decision || 'open';
 
@@ -110,7 +111,12 @@ function paint() {
   ${tableHtml(list)}
   <section class="sec"><div class="sec-head"><span class="no">B</span><h2>Declined at diligence</h2><span class="aside">Close to the mandate, but at least one check failed</span></div>
     <p class="plain">Shown so the gate can be second-guessed. Open a paper to see which check failed and why.</p>
-    ${R.gate_failed_close.length ? tableHtml(R.gate_failed_close, true) : '<p class="empty-line">None: every close match passed diligence.</p>'}</section>`;
+    ${R.gate_failed_close.length ? tableHtml(R.gate_failed_close, true) : '<p class="empty-line">None: every close match passed diligence.</p>'}</section>
+  <section class="sec" id="beyond"><div class="sec-head"><span class="no">C</span><h2>Beyond the pipeline</h2><span class="aside">Any open opportunity, ranked against this mandate</span></div>
+    <p class="plain">Search all ${c.total} open opportunities and open a committee paper for any of them. Its diligence and fit are computed against this mandate, and a decision on it is minuted as outside the shortlist.</p>
+    <div class="search-row"><label class="sr" for="opp-q">Search open opportunities</label><input type="search" id="opp-q" placeholder="Search titles, organisations, applicants…" value="${esc(beyond.q)}" autocomplete="off">
+      <button type="button" class="btn sm" id="opp-claude" aria-pressed="${beyond.researched === 'claude'}">Researched with Claude</button></div>
+    <div id="opp-results" aria-live="polite">${beyondHtml()}</div></section>`;
   $$('[data-sort]', el).forEach((b) => b.addEventListener('click', () => { const k = b.dataset.sort; const inFailed = !!b.closest('.sec'); sort = { key: k, dir: sort.key === k ? -sort.dir : 1 }; paint(); $$(`[data-sort="${k}"]`, el)[inFailed ? 1 : 0]?.focus({ preventScroll: true }); }));
   $$('[data-tab]', el).forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; paint(); $(`[data-tab="${tab}"]`, el)?.focus({ preventScroll: true }); }));
   // Whole rows open the paper; the title link stays the keyboard and screen-reader route.
@@ -119,9 +125,36 @@ function paint() {
     const a = tr.querySelector('a.t-title');
     if (a) location.hash = a.getAttribute('href');
   }));
+  $('#opp-q', el)?.addEventListener('input', (e) => { beyond.q = e.target.value; clearTimeout(beyond.timer); beyond.timer = setTimeout(searchBeyond, 220); });
+  $('#opp-claude', el)?.addEventListener('click', (e) => { beyond.researched = beyond.researched === 'claude' ? null : 'claude'; e.currentTarget.setAttribute('aria-pressed', String(beyond.researched === 'claude')); searchBeyond(); });
   $$('[data-stage]', el).forEach((b) => b.addEventListener('click', () => { stage = b.dataset.stage; paint(); $(`[data-stage="${stage}"]`, el)?.focus({ preventScroll: true }); }));
   $('#fclear')?.addEventListener('click', () => { filter = null; paint(); $('[data-tab="table"]', el)?.focus({ preventScroll: true }); });
   if (tab === 'map') drawMap(R.map);
+}
+
+// ---------- beyond the pipeline: search every open opportunity ----------
+async function searchBeyond() {
+  if (!beyond.q.trim() && !beyond.researched) { beyond.rows = null; } else {
+    try {
+      const qs = new URLSearchParams({ q: beyond.q.trim(), limit: '20', ...(beyond.researched ? { researched: beyond.researched } : {}) });
+      beyond.rows = (await api(`/api/opportunities?${qs}`)).results;
+    } catch { beyond.rows = []; }
+  }
+  const box = $('#opp-results');
+  if (box) box.innerHTML = beyondHtml();
+}
+function beyondHtml() {
+  if (beyond.rows == null) return '<p class="empty-line">Type to search, or show the applications researched with Claude: their representations were checked against the web, with sources.</p>';
+  if (!beyond.rows.length) return '<p class="empty-line">No open opportunity matches.</p>';
+  const R = state.results;
+  return `<div class="table-wrap"><table class="ledger stack"><thead><tr><th>Opportunity</th><th class="r">Ask</th><th>Research</th><th>Place</th></tr></thead><tbody>${beyond.rows.map((o) => {
+    const i = R.shortlist.findIndex((x) => x.id === o.id);
+    const failed = R.gate_failed_close.some((x) => x.id === o.id);
+    return `<tr><td data-l="Opportunity"><a class="t-title" href="#/paper/${encodeURIComponent(o.id)}">${esc(o.title)}</a><span class="sub">${esc(o.org || 'Applicant not named')} · ${esc(o.source_label)}</span></td>
+      <td data-l="Ask" class="r num nowrap">${money(o.amount?.min)}${o.amount?.ideal && o.amount.ideal !== o.amount.min ? `<span class="sub">to ${money(o.amount.ideal)}</span>` : ''}</td>
+      <td data-l="Research">${o.researched === 'claude' ? '<span class="st researched">with Claude</span>' : o.researched === 'rules' ? '<span class="muted">rules only</span>' : '<span class="muted">not run</span>'}</td>
+      <td data-l="Place">${i >= 0 ? `in the pipeline, ${i + 1} of ${R.shortlist.length}` : failed ? 'declined at diligence' : '<span class="muted">outside the pipeline</span>'}</td></tr>`;
+  }).join('')}</tbody></table></div>`;
 }
 
 // ---------- alignment map: four columns, stacked boxes, cubic edges ----------

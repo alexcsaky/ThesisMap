@@ -1,7 +1,7 @@
 // 04 Committee paper: one page per opportunity, designed to print on A4. Diligence (the gate) and alignment
 // (fit) are separate sections and never combined. Every representation carries its status and a footnoted source.
-import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo } from '../util.js';
-import { state, findItem, decisionFor, decide, parseAmount, rankOf, loadResults, emit } from '../state.js';
+import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo, unmd, hasText } from '../util.js';
+import { state, findItem, fetchItem, decisionFor, decide, parseAmount, rankOf, loadResults, emit } from '../state.js';
 import { verifiedCount, statedCount } from './pipeline.js';
 
 let el = null;
@@ -80,10 +80,10 @@ function repsHtml(x, fn) {
   const rows = [];
   const row = (a, b, c) => `<tr><td data-l="Representation">${a}</td><td data-l="Status">${b}</td><td data-l="Source">${c}</td></tr>`;
   for (const v of rec) rows.push(row(`${esc(v.text)}${v.verified_by ? `<span class="sub">${esc(v.verified_by)}</span>` : ''}`, statusMark(v.status), `Platform record${fn.ref(v.source_url, 'Platform record')}`));
-  for (const c of (o.claims || []).filter((c) => c.text)) rows.push(row(`<b>${esc(c.label)}.</b> ${esc(c.text)}`, claimedMark(), `Application${fn.ref(c.source_url, `Application on ${o.source_label}`)}`));
+  for (const c of (o.claims || []).filter((c) => hasText(c.text))) rows.push(row(`<b>${esc(c.label)}.</b> ${esc(unmd(c.text))}`, claimedMark(), `Application${fn.ref(c.source_url, `Application on ${o.source_label}`)}`));
   const R = x.research;
   for (const c of R?.claims?.claims || []) {
-    rows.push(row(`<span class="quote">“${esc(c.span)}”</span><span class="sub">${esc(c.reason)} (${esc(c.method)})</span>`, `${claimedMark()}<div style="margin-top:4px">${verdictMark(c.verdict)}</div>`, `Tool research${(c.evidence || []).map((e) => fn.ref(e.url, `${e.tool}: ${e.detail}`)).join('')}`));
+    rows.push(row(`<span class="quote">“${esc(unmd(c.span))}”</span><span class="sub">${esc(c.reason)} (${esc(c.method)})</span>`, `${claimedMark()}<div style="margin-top:4px">${verdictMark(c.verdict)}</div>`, `Tool research${[...new Set((c.evidence || []).map((e) => fn.ref(e.url, `${e.tool}: ${e.detail}`)))].join('')}`));
   }
   if (!rows.length) return '<p class="empty-line">No representations recorded.</p>';
   return `<p class="plain">Platform records are <b>verified</b>. Everything the applicant wrote is <b>claimed by applicant</b>. Tool research reports what public evidence it found; it is never called verified.</p>
@@ -192,7 +192,12 @@ function paint() {
   const x = findItem(currentId);
   el.className = 'view wide';
   if (!x) {
-    el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 04 · Committee paper</div><h1>Paper not found</h1><p class="lede">This opportunity is not in the current pipeline. It may have closed since the data was fetched.</p></div><div class="actions"><a class="btn" href="#/pipeline">Back to the pipeline</a></div></div>`;
+    const want = currentId;
+    el.innerHTML = `<div class="paper-wrap"><article class="sheet paper">${skeleton(12)}</article></div>`;
+    fetchItem(want).then(() => { if (currentId === want && document.body.contains(el)) paint(); }).catch(() => {
+      if (currentId !== want) return;
+      el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 04 · Committee paper</div><h1>Paper not found</h1><p class="lede">There is no open opportunity with this reference. It may have closed since the listings were fetched.</p></div><div class="actions"><a class="btn" href="#/pipeline">Back to the pipeline</a></div></div>`;
+    });
     return;
   }
   const list = R.shortlist;
@@ -203,7 +208,7 @@ function paint() {
     <aside class="paper-side no-print" aria-label="Paper tools">
       <div class="box"><h4>This paper</h4><div style="display:grid;gap:6px"><button class="btn sm" type="button" id="print-paper">Print or save as PDF (A4)</button><a class="btn sm" href="#/pack">Board pack with all papers</a><a class="btn sm" href="#/pipeline">Back to the pipeline</a></div></div>
       <div class="box"><h4>Contents</h4><div style="display:grid;gap:3px">${[['p-summary', '1 Summary'], ['p-diligence', '2 Due diligence'], ['p-alignment', '3 Fit to the mandate'], ['p-reps', '4 Representations'], ['p-risks', '5 Risks'], ['p-change', '6 What would change the view'], ['p-research', '7 Research record'], ['p-decision', '8 Decision']].map(([id, t]) => `<a href="#${id}" data-jump="${id}">${esc(t)}</a>`).join('')}</div></div>
-      <div class="box"><h4>Pipeline</h4>${prev ? `<a href="#/paper/${encodeURIComponent(prev.id)}">← ${esc(prev.opportunity.title)}</a><br>` : ''}${next ? `<a href="#/paper/${encodeURIComponent(next.id)}">${esc(next.opportunity.title)} →</a>` : ''}${!prev && !next ? '<span class="muted">Only paper.</span>' : ''}</div>
+      <div class="box"><h4>Pipeline</h4>${prev ? `<a href="#/paper/${encodeURIComponent(prev.id)}">← ${esc(prev.opportunity.title)}</a><br>` : ''}${next ? `<a href="#/paper/${encodeURIComponent(next.id)}">${esc(next.opportunity.title)} →</a>` : ''}${!prev && !next ? `<span class="muted">${idx < 0 ? 'Outside the pipeline.' : 'Only paper.'}</span>` : ''}</div>
     </aside></div>`;
   wire(x);
 }
@@ -221,7 +226,7 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
   const risks = risksOf(x);
   const reps = repsHtml(x, fn);
   const head = `
-    <div class="doc-kicker"><span>Committee paper${rank ? ` · ${rank} of ${list.length} in the pipeline` : ' · declined at diligence'}</span><span>Prepared ${esc(dateOnly(new Date().toISOString()))} · data as of ${esc(dateOnly(R.data_as_of))}</span></div>
+    <div class="doc-kicker"><span>Committee paper${rank ? ` · ${rank} of ${list.length} in the pipeline` : x.place?.list === 'other' ? ' · outside the pipeline' : ' · declined at diligence'}</span><span>Prepared ${esc(dateOnly(new Date().toISOString()))} · data as of ${esc(dateOnly(R.data_as_of))}</span></div>
     <${pack ? 'h2' : 'h1'} class="doc-title" tabindex="-1">${esc(o.title)}</${pack ? 'h2' : 'h1'}>
     <div class="doc-meta"><span>${esc(o.who?.org?.name || o.who?.name || 'Applicant not named')}${o.who?.org ? '' : o.who?.kind ? ` (${esc(o.who.kind)})` : ''}</span><span>Listed on ${o.private ? privMark() : link(o.source_url, o.source_label)}${(o.also_listed || []).map((a) => `, also ${link(a.url, a.source)}`).join('')}</span><span class="num">Ask ${money(o.amount?.min)}${o.amount?.ideal && o.amount.ideal !== o.amount.min ? ` to ${money(o.amount.ideal)}` : ''}</span>${o.closes_at ? `<span>Closes ${esc(dateOnly(o.closes_at))}</span>` : ''}</div>
     <div class="status-strip">
@@ -232,8 +237,8 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
     </div>
     ${x.fallback ? '<div class="banner fail"><b>Possibly low quality, but the only close match.</b> This opportunity failed diligence; it is shown because nothing that fits the mandate passed.</div>' : ''}`;
   const body = `
-    ${sec('1', id('p-summary'), 'Summary', 'What is proposed, in the applicant\'s words', `<div class="doc-body"><p>${esc(o.what)} ${claimedMark()}</p></div>
-      <p class="small">The tool does not recommend. It reports: this opportunity ${g.passed ? 'passes' : '<b>fails</b>'} diligence and ${x.fallback ? `is shown as ${rank} of ${list.length} closest fits only because nothing that fits the mandate passed diligence` : rank ? `ranks ${rank} of ${list.length} on fit to the mandate among those that pass` : 'is shown only because it is close to the mandate'}. The decision is the committee's.</p>
+    ${sec('1', id('p-summary'), 'Summary', 'What is proposed, in the applicant\'s words', `<div class="doc-body"><p>${hasText(o.what) ? `${esc(unmd(o.what))} ${claimedMark()}` : '<span class="empty-line">The listing gives no summary.</span>'}</p></div>
+      <p class="small">The tool does not recommend. It reports: this opportunity ${g.passed ? 'passes' : '<b>fails</b>'} diligence and ${x.fallback ? `is shown as ${rank} of ${list.length} closest fits only because nothing that fits the mandate passed diligence` : rank ? `ranks ${rank} of ${list.length} on fit to the mandate among those that pass` : x.place?.list === 'other' ? `is not in the pipeline: its fit to the mandate is ${Math.round(x.fit.score * 100)}${list.length ? `, against ${Math.round(list.at(-1).fit.score * 100)} for the last opportunity in the pipeline` : ''}. It was opened by hand, so any decision on it is minuted as outside the shortlist` : 'is shown only because it is close to the mandate'}. The decision is the committee's.</p>
       ${preCommitLine(x)}
       ${(o.platform_tags || []).length ? `<p class="plain">Platform tags: ${o.platform_tags.map(esc).join(', ')}</p>` : ''}`)}
     ${sec('2', id('p-diligence'), 'Due diligence', 'The quality gate: pass or fail, check by check', `<ul class="checklist">${g.checks.map((c) => { const st = checkState(c, g); return `<li>${CHECK_MARK[st] || ''}<div><span class="lab">${esc(c.label)}.</span>${st === 'waived' ? '<span class="waived-tag">waived: small ask</span>' : ''} <span class="why">${esc(c.reason)}</span></div></li>`; }).join('')}</ul>
