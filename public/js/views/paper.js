@@ -233,7 +233,7 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
     ${x.fallback ? '<div class="banner fail"><b>Possibly low quality, but the only close match.</b> This opportunity failed diligence; it is shown because nothing that fits the mandate passed.</div>' : ''}`;
   const body = `
     ${sec('1', id('p-summary'), 'Summary', 'What is proposed, in the applicant\'s words', `<div class="doc-body"><p>${esc(o.what)} ${claimedMark()}</p></div>
-      <p class="small">The tool does not recommend. It reports: this opportunity ${g.passed ? 'passes' : '<b>fails</b>'} diligence and ${rank ? `ranks ${rank} of ${list.length} on fit to the mandate among those that pass` : 'is shown only because it is close to the mandate'}. The decision is the committee's.</p>
+      <p class="small">The tool does not recommend. It reports: this opportunity ${g.passed ? 'passes' : '<b>fails</b>'} diligence and ${x.fallback ? `is shown as ${rank} of ${list.length} closest fits only because nothing that fits the mandate passed diligence` : rank ? `ranks ${rank} of ${list.length} on fit to the mandate among those that pass` : 'is shown only because it is close to the mandate'}. The decision is the committee's.</p>
       ${preCommitLine(x)}
       ${(o.platform_tags || []).length ? `<p class="plain">Platform tags: ${o.platform_tags.map(esc).join(', ')}</p>` : ''}`)}
     ${sec('2', id('p-diligence'), 'Due diligence', 'The quality gate: pass or fail, check by check', `<ul class="checklist">${g.checks.map((c) => { const st = checkState(c, g); return `<li>${CHECK_MARK[st] || ''}<div><span class="lab">${esc(c.label)}.</span>${st === 'waived' ? '<span class="waived-tag">waived: small ask</span>' : ''} <span class="why">${esc(c.reason)}</span></div></li>`; }).join('')}</ul>

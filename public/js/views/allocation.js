@@ -35,6 +35,11 @@ function paint() {
     return;
   }
   const items = pf.items;
+  if (!items.length) {
+    el.innerHTML = `${head}<div class="empty"><h3>Nothing to allocate</h3><p>The allocation is built only from opportunities that pass diligence, and none of the close matches did. The closest fits are in the pipeline, flagged as possibly low quality but the only close matches; the committee can still decide on each from its paper.</p><a class="btn" href="#/pipeline">Open the pipeline</a> <a class="btn" href="#/unfilled">Unfilled mandates</a></div>`;
+    $('#print-alloc')?.addEventListener('click', () => window.print());
+    return;
+  }
   const sc = pick != null ? pf.scenarios[pick] : null;
   const weak = new Map((sc?.drops || []).map((d) => [d.id, d]));
   const chg = (scn, id) => scn?.changes?.find((c) => c.id === id) || null;
