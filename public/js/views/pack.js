@@ -110,7 +110,7 @@ export function render(el) {
   el.innerHTML = `<div class="page-head no-print"><div><div class="kicker">Section 10 · Record</div><h1>Board pack</h1>
       <p class="lede">The whole record as one document for the committee: the signed mandate, the sealed first read, the pipeline, the proposed allocation with its scenario test, a committee paper for every opportunity decided or allocated, the unfilled mandates and the minutes. Prints on A4, one part per page; each committee paper as its one-page summary, or in full with every source.</p>
       <div class="meta"><span>${papers.length} committee papers: every opportunity with a minuted decision or in the proposed allocation</span></div></div>
-    <div class="actions" style="flex-direction:column;align-items:flex-end;gap:8px"><button class="btn primary" type="button" id="print-pack">Print or save as PDF</button>
+    <div class="actions pack-actions"><button class="btn primary" type="button" id="print-pack">Print or save as PDF</button>
       <div class="seg" role="group" aria-label="Committee papers in the pack"><button type="button" data-brief="1" aria-pressed="${briefPapers}">One-page papers</button><button type="button" data-brief="0" aria-pressed="${!briefPapers}">Full papers</button></div></div></div>
   <div class="pack${briefPapers ? ' pack-brief' : ''}">
     ${cover}

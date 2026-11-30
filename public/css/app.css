@@ -636,3 +636,6 @@ kbd { font: 600 11px/1 var(--mono); border: 1px solid var(--rule-2); border-bott
 .pack-brief .paper .align-path ~ .align-path { display: none; }
 .pack-brief .paper .sec-p-reps tbody tr:nth-child(n+4) { display: none; }
 .pack-brief .paper .brief-note { display: block; font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+
+.pack-actions { flex-direction: column; align-items: flex-end; gap: 8px; }
+@media (max-width: 900px) { .pack-actions { align-items: flex-start; } }
