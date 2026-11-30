@@ -417,6 +417,7 @@ tr.weak td:first-child { box-shadow: inset 3px 0 0 var(--fail); }
 .map-box .node { cursor: pointer; }
 .map-box .node:focus-visible rect, .map-box .node.sel rect { stroke: var(--ink); stroke-width: 2; }
 .map-box .edge { fill: none; stroke: var(--rule-2); stroke-width: 1.1; }
+.map-box .node, .map-box .edge { transition: opacity .12s; }
 .map-box.filtering .node:not(.hl) { opacity: .25; }
 .map-box.filtering .edge:not(.hl) { opacity: .1; }
 .map-box.filtering .edge.hl { stroke: var(--accent); stroke-width: 1.8; }

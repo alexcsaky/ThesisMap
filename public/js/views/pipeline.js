@@ -33,7 +33,7 @@ export function verifiedCount(o) {
   return [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].filter((v) => v.status === 'verified').length;
 }
 export const statedCount = (o) => (o.claims || []).filter((c) => c.text).length;
-const gateScore = (g) => (g.passed ? 1000 : 0) + g.checks.filter((c) => c.result === 'pass').length;
+const gateScore = (g) => (g.passed ? 1000 : 0) + (gateLabel(g).cls === 'pass' ? 100 : 0) + g.checks.filter((c) => c.result === 'pass').length;
 
 function rows(list) {
   const R = state.results;
@@ -201,7 +201,14 @@ function drawMap(map) {
   }
   box.innerHTML = svg + '</svg>';
   if (filter) highlight(filter.id);
+  const clearHl = () => { box.classList.remove('filtering'); $$('.hl,.sel', box).forEach((n) => n.classList.remove('hl', 'sel')); };
   $$('.node', box).forEach((g) => {
+    // Hover (or keyboard focus) traces a box's paths without filtering; click filters the pipeline.
+    g.addEventListener('mouseenter', () => highlight(g.dataset.id));
+    g.addEventListener('focus', () => highlight(g.dataset.id));
+    const back = () => { if (filter) highlight(filter.id); else clearHl(); };
+    g.addEventListener('mouseleave', back);
+    g.addEventListener('blur', back);
     const act = () => select(g.dataset.id);
     g.addEventListener('click', act);
     g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); act(); } });
