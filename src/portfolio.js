@@ -99,3 +99,30 @@ export function buildPortfolio(ranked, funder, templates) {
     method: `Greedy allocation: value = fit × (1 − ${pc.others_fund_discount} × chance others fund it) × ${pc.diversity_decay}^(grants already on the same step). Robustness: a grant "holds" if its fit falls by less than ${Math.round(pc.robustness_drop * 100)}%.`,
   };
 }
+
+/**
+ * Sensitivity (additive): the same belief reversals as the portfolio's scenarios, applied to any ranked items
+ * (the shortlist and the close fits that failed the gate), so every committee paper can say what would change
+ * the view. Returns { scenarios: [{ label }], items: { [id]: [{ from, to, weakens }] } } in scenario order.
+ */
+export function sensitivity(items, funder, templates) {
+  const cfg = rankingConfig();
+  const drop = cfg.portfolio.robustness_drop;
+  const variants = [];
+  for (const ft of funder.templates.filter((t) => t.status !== 'rejected')) {
+    const t = templates.find((x) => x.id === ft.id);
+    if (!t) continue;
+    for (const [stepId, st] of Object.entries(ft.steps || {})) {
+      variants.push({ label: `If you are wrong about "${t.steps.find((s) => s.id === stepId)?.label || stepId}" (${t.name})`, funder: { ...funder, templates: funder.templates.map((x) => (x.id === ft.id ? { ...x, steps: { ...x.steps, [stepId]: flipState(st) } } : x)) } });
+    }
+    variants.push({ label: `If ${t.name} is not a real risk`, funder: { ...funder, templates: funder.templates.map((x) => (x.id === ft.id ? { ...x, status: 'rejected' } : x)) } });
+  }
+  const out = {};
+  for (const r of items) {
+    out[r.id] = variants.map((v) => {
+      const to = +fit(r.opportunity, v.funder, cfg, r.interventions).score.toFixed(3);
+      return { from: r.fit.score, to, weakens: to < (1 - drop) * r.fit.score };
+    });
+  }
+  return { scenarios: variants.map((v) => ({ label: v.label })), items: out, method: `Each belief reversed in turn and the fit re-scored; a grant weakens if its fit falls by ${Math.round(drop * 100)}% or more.` };
+}

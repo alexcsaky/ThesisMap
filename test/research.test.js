@@ -7,7 +7,7 @@ import { labelOutcome } from '../src/research/delivery.js';
 import { readStructureRules } from '../src/research/structure.js';
 import { specificity } from '../src/research/review.js';
 import { gapVerdict } from '../src/research/gaps.js';
-import { othersLikely, buildPortfolio } from '../src/portfolio.js';
+import { othersLikely, buildPortfolio, sensitivity } from '../src/portfolio.js';
 import { gate, rank } from '../src/ranking.js';
 import { rankingConfig } from '../src/config.js';
 import { runPersona } from '../src/persona.js';
@@ -79,5 +79,23 @@ test('portfolio stays within budget and stress-tests crux positions', async () =
     assert.equal(sc.changes.length, pf.items.length);
     for (const d of sc.drops) assert.equal(sc.changes.find((c) => c.id === d.id).to, d.to);
     assert.equal(sc.holds + sc.drops.length, sc.of);
+  }
+});
+
+test('sensitivity re-scores any ranked item under the same belief reversals as the portfolio', async () => {
+  const s = await runPersona();
+  const opps = JSON.parse(readFileSync('data/opportunities.json', 'utf8')).opportunities.map((o) => ({ ...o, _ivs: classifyOpportunity(o) }));
+  const tm = sessionTemplates(s);
+  const funder = { ...s.funder, _templateById: Object.fromEntries(tm.map((t) => [t.id, t])) };
+  const ranked = rank(opps, funder);
+  const pf = buildPortfolio(ranked, funder, tm);
+  const sens = sensitivity([...ranked.shortlist, ...ranked.gate_failed_close], funder, tm);
+  assert.equal(sens.scenarios.length, pf.scenarios.length);
+  assert.deepEqual(new Set(sens.scenarios.map((x) => x.label)), new Set(pf.scenarios.map((x) => x.label)));
+  for (const r of ranked.shortlist) assert.equal(sens.items[r.id].length, sens.scenarios.length);
+  // Consistent with the portfolio for grants it allocated.
+  for (const sc of pf.scenarios) {
+    const k = sens.scenarios.findIndex((x) => x.label === sc.label);
+    for (const c of sc.changes) assert.equal(sens.items[c.id][k].to, c.to);
   }
 });

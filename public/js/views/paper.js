@@ -123,20 +123,20 @@ function risksOf(x) {
 function changeHtml(x) {
   const R = state.results;
   const s = state.session;
-  const pf = R.portfolio;
-  const inAlloc = pf?.items?.some((i) => i.id === x.id);
-  const lines = [];
-  if (inAlloc) {
-    for (const sc of pf.scenarios) {
-      const d = sc.drops.find((dr) => dr.id === x.id);
-      const c = sc.changes?.find((ch) => ch.id === x.id) || d;
-      const up = c && Math.round(c.to * 100) > Math.round(c.from * 100);
-      lines.push(`<li>${esc(sc.label)}: ${d ? '<b style="color:var(--fail)">weakens</b>' : '<span style="color:var(--pass)">holds</span>'}${c ? `, fit <span class="num">${Math.round(c.from * 100)} → ${Math.round(c.to * 100)}</span>` : ''}${up ? ' <span class="muted">(rises: with that belief reversed, a step the mandate discounted counts for more)</span>' : ''}.</li>`);
-    }
-  }
+  const inAlloc = R.portfolio?.items?.some((i) => i.id === x.id);
+  // Scenarios for any opportunity: from the results (pipeline and declined) or from the item fetched on its own.
+  const scen = R.sensitivity?.items?.[x.id] ? { labels: R.sensitivity.scenarios.map((v) => v.label), changes: R.sensitivity.items[x.id] }
+    : x.sensitivity ? { labels: x.sensitivity.scenarios.map((v) => v.label), changes: x.sensitivity.changes } : null;
+  const drop = state.config?.portfolio?.robustness_drop ?? 0.3;
+  const table = scen?.changes?.length ? `<div class="table-wrap"><table class="ledger stack"><thead><tr><th>If this belief in the mandate is wrong</th><th class="r">Fit</th><th class="r">Change</th><th>Result</th></tr></thead><tbody>${scen.labels.map((label, k) => {
+    const c = scen.changes[k];
+    const a = Math.round(c.from * 100), b = Math.round(c.to * 100);
+    return `<tr${c.weakens ? ' class="weak"' : ''}><td data-l="Scenario">${esc(label.replace(/^If /, '').replace(/^you are wrong about /, 'Wrong about '))}</td><td data-l="Fit" class="r num nowrap">${a} → ${b}</td><td data-l="Change" class="r num">${b === a ? '0' : `${b > a ? '+' : '−'}${Math.abs(b - a)}`}</td><td data-l="Result">${c.weakens ? '<b style="color:var(--fail)">weakens</b>' : '<span style="color:var(--pass)">holds</span>'}</td></tr>`;
+  }).join('')}</tbody></table></div>
+    <p class="plain" style="margin-top:6px">Each belief reversed in turn and the fit re-scored; it weakens if fit falls by ${Math.round(drop * 100)}% or more. A rise means a step the mandate discounted counts for more once that belief is reversed.${inAlloc ? ' This opportunity is in the proposed allocation, so these are the same results as the stress-test grid in section 05.' : ''}</p>` : '<p class="empty-line">The mandate took no positions on the challenges, so there is nothing to reverse.</p>';
   const tmpl = new Set(x.fit.paths.map((p) => p.template));
   const minds = s.statements.filter((st) => st.kind === 'crux_reason' && tmpl.has(st.ref?.template));
-  return `${inAlloc ? `<p class="small">This opportunity is in the proposed allocation. Re-scored with each of the funder's beliefs reversed:</p><ul class="risk-list">${lines.join('')}</ul>` : '<p class="small">Not in the proposed allocation, so no scenario was run on it. See section 05 for scenario analysis.</p>'}
+  return `${table}
     ${minds.length ? `<p class="small" style="margin-top:12px">In the funder's own words, what would change their mind on the steps this opportunity addresses:</p>${minds.map((m) => `<blockquote class="words sm">${esc(m.text)}<cite>Verbatim, from the challenge</cite></blockquote>`).join('')}` : ''}`;
 }
 
@@ -153,7 +153,7 @@ function researchHtml(x, pack = false) {
       <ul class="agents"><li>Claims: extracts each checkable claim and looks for public evidence</li><li>Delivery: links the applicant to earlier funded projects and their reports</li><li>Structure: reads the theory of change into threat-model steps</li><li>Review: the ask against comparable grants, prior work, plan specificity</li></ul></div></div>`;
   } else {
     head = `<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap" class="no-print"><span class="small">${R?.ran_at ? `Research ran ${esc(dateTime(R.ran_at))} ${R.llm ? `with ${esc(R.llm)}` : 'without Claude (public APIs and rules only)'}.` : 'Not researched yet.'}${run?.state === 'error' ? ' <b style="color:var(--fail)">The last run failed.</b>' : ''}</span>
-      <button class="btn sm" type="button" id="run-research">${R?.ran_at ? 'Re-run research' : 'Run research'}</button></div>`;
+      ${R?.llm && !llm ? '<span class="small muted" style="max-width:34ch">Claude is off on this machine, so re-running would replace this Claude research with rule-based checks. Re-run where Claude is on.</span>' : `<button class="btn sm" type="button" id="run-research">${R?.ran_at ? 'Re-run research' : 'Run research'}</button>`}</div>`;
   }
   if (!R?.ran_at) return head;
   const d = R.delivery, rv = R.review, st = R.structure;

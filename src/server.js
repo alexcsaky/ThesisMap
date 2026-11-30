@@ -18,7 +18,7 @@ import { llmStatus } from './llm.js';
 import { runPersona, personaInput, PERSONA } from './persona.js';
 import { loadAllResearch, enqueueResearch, researchState } from './research/runner.js';
 import { draftRfp } from './research/gaps.js';
-import { buildPortfolio } from './portfolio.js';
+import { buildPortfolio, sensitivity } from './portfolio.js';
 import { evaluationSummary, blindSetCsv, importRatings } from './evaluation.js';
 import { evidenceOf } from './minutes.js';
 import { searchOpportunities, placeIn } from './lookup.js';
@@ -93,6 +93,7 @@ function results(s) {
     gate_failed_close: ranked.gate_failed_close.map(slim),
     map, comparison, gaps,
     portfolio: buildPortfolio(ranked, funderFor(s), sessionTemplates(s)),
+    sensitivity: sensitivity([...ranked.shortlist, ...ranked.gate_failed_close], funderFor(s), sessionTemplates(s)),
     templates: sessionTemplates(s),
     data_as_of: publicOpportunities().generated_at,
   };
@@ -223,7 +224,8 @@ route('GET', '/api/sessions/:id/opportunities/:oppId', (req, p) => {
   if (!opps.some((o) => o.id === id)) return { error: 'No open opportunity with that id.', _code: 404 };
   const ranked = rank(opps, funderFor(s), reliabilityAdapter);
   const r = ranked.all.find((x) => x.id === id);
-  return { ...slim(r), place: placeIn(ranked, id) };
+  const sens = sensitivity([r], funderFor(s), sessionTemplates(s));
+  return { ...slim(r), place: placeIn(ranked, id), sensitivity: { scenarios: sens.scenarios, changes: sens.items[id], method: sens.method } };
 });
 route('GET', '/api/eval', () => evaluationSummary());
 route('GET', '/api/eval/blind-set', (req, p, url) => {
