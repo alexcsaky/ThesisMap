@@ -29,7 +29,7 @@ const handlers = {};
 export const on = (ev, fn) => { (handlers[ev] ||= []).push(fn); };
 export const emit = (ev, ...a) => { for (const fn of handlers[ev] || []) fn(...a); };
 
-export function toast(msg, kind = 'info', ms = 4200) {
+export function toast(msg, kind = 'info', ms = 3400) {
   const host = $('#toasts');
   if (!host) return;
   for (const old of [...host.children]) old.remove(); // one message at a time

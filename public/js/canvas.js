@@ -226,7 +226,7 @@ function nodeHtml(n, ctx) {
         candidate: t.score > 0 ? `Tool inference · match ${pct(t.score)}%` : 'Tool inference · no overlap with your words', confirmed: 'You said it fits', partly: 'You said it partly fits',
         inferred_unconfirmed: 'Tool inference · unmarked', rejected: 'You said it does not fit',
       }[t.status] || t.status;
-      const label = t.template === 'own-chain' ? 'Your own chain' : sub;
+      const label = t.template === 'own-chain' ? 'Built from your sentences' : sub;
       return `<rect class="card" width="${w}" height="${h}" rx="10"/>
         <rect class="bar" width="5" height="${h}" rx="2" style="fill:${tmColour(t.template)}"/>
         <text class="t-k" x="18" y="24">${esc(label.toUpperCase())}</text>
@@ -607,6 +607,23 @@ function insets() {
   return { ...ins, w: r.width, h: r.height };
 }
 
+/** With a panel open, move the left edge of the view to a band boundary so no band is shown as scraps. */
+function snapToBand(target, keepId) {
+  if (!document.querySelector('#panel[data-open="true"], #railpanel[data-open="true"]')) return target;
+  const I = insets();
+  const k = target.k;
+  const left = (I.left - target.x) / k;
+  const band = BANDS.find((b) => left > b.x - 22 + 4 && left < b.x + b.w + 22);
+  if (!band) return target;
+  const keep = keepId && S.L?.byId[keepId];
+  const fits = (x) => !keep || (x + (keep.x + keep.w) * k <= I.w - I.right + 1 && x + keep.x * k >= I.left - 1);
+  const atStart = I.left - (band.x - 22) * k; // show the whole band
+  const next = BANDS[BANDS.indexOf(band) + 1];
+  const atNext = next ? I.left - (next.x - 22) * k : null; // or start cleanly at the next one
+  if (fits(atStart)) return { ...target, x: atStart };
+  if (atNext != null && fits(atNext)) return { ...target, x: atNext };
+  return target;
+}
 function animateView(target) {
   cancelAnimationFrame(S.camAnim);
   const from = { ...S.view };
@@ -660,7 +677,7 @@ export function autoFrame({ all = false, focus = null, bandsTo = null, minK = 0.
     cy = y0 + ah / k / 2;
   }
   S.userMoved = false;
-  animateView({ k, x: I.left + aw / 2 - cx * k, y: I.top + ah / 2 - cy * k });
+  animateView(snapToBand({ k, x: I.left + aw / 2 - cx * k, y: I.top + ah / 2 - cy * k }, null));
 }
 
 export function ensureVisible(id, { centre = false } = {}) {
@@ -686,7 +703,7 @@ export function ensureVisible(id, { centre = false } = {}) {
   if (sh + 2 * pad > ah) dy = I.top + pad - sy;
   else if (sy < I.top + pad) dy = I.top + pad - sy;
   else if (sy + sh > I.h - I.bottom - pad) dy = I.h - I.bottom - pad - (sy + sh);
-  animateView({ k, x: x + dx, y: y + dy });
+  animateView(snapToBand({ k, x: x + dx, y: y + dy }, id));
 }
 
 // ---------------------------------------------------------------- minimap

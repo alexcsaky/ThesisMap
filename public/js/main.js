@@ -121,7 +121,7 @@ function renderTop() {
   if (pf?.status === 'ok') {
     const funded = Object.values(state.decisions).filter((d) => d.decision === 'fund').reduce((a, d) => a + (d.amount || 0), 0);
     meter.hidden = false;
-    meter.innerHTML = `<span class="bm-l">Budget ${money(pf.budget)}</span><span class="bm-bar" role="img" aria-label="${esc(`Proposed allocation ${money(pf.allocated)}; recorded as fund ${money(funded)}; budget ${money(pf.budget)}`)}"><span class="m-a" style="width:${pct(Math.min(1, pf.allocated / pf.budget))}%"></span><span class="m-d" style="width:${pct(Math.min(1, funded / pf.budget))}%"></span></span><span class="bm-v">${state.lens === 'decisions' ? `${money(funded)} of ${money(pf.budget)} decided` : `${money(pf.allocated)} of ${money(pf.budget)} proposed`}</span>`;
+    meter.innerHTML = `<span class="bm-l">Budget ${money(pf.budget)}</span><span class="bm-bar" role="img" aria-label="${esc(`Proposed allocation ${money(pf.allocated)}; recorded as fund ${money(funded)}; budget ${money(pf.budget)}`)}"><span class="m-a" style="width:${pct(Math.min(1, pf.allocated / pf.budget))}%"></span><span class="m-d" style="width:${pct(Math.min(1, funded / pf.budget))}%"></span></span><span class="bm-v">${state.lens === 'decisions' ? `${money(funded)} of ${money(pf.budget)} decided` : `${money(pf.allocated)} of ${money(pf.budget)} proposed${state.whatIf ? ' (preview)' : ''}`}</span>`;
   } else meter.hidden = true;
   const st = state.status;
   if (st) {
@@ -129,7 +129,7 @@ function renderTop() {
     $('#topstat').setAttribute('aria-label', `${st.data.count} open asks, data from ${new Date(st.data.generated_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}, Claude ${st.llm.enabled ? 'on' : 'off'}. Open data and connections`);
     $('#topstat').title = `Data fetched ${new Date(st.data.generated_at).toLocaleString('en-GB')}. Claude assist ${st.llm.enabled ? 'on' : 'off (deterministic matcher)'}. Reliability API ${st.reliability.configured ? 'connected' : 'not connected'}. Private stack: ${st.private.applications} applications, ${st.private.talent} people (local only).`;
   }
-  $('#session-label').textContent = s ? (s.persona ? 'Fictional demo funder' : `Session ${s.id}`) : '';
+  $('#session-label').textContent = s ? (s.persona ? 'Fictional demo funder' : 'Your session') : '';
   $('#session-label').title = s?.persona ? 'A fictional funder whose answers are scripted; everything else is real data' : '';
 }
 

@@ -265,6 +265,7 @@ body[data-demo="running"] #btn-demo { color: var(--pass); }
 .tag-fr { fill: var(--research); font-weight: 650; }
 .tag-lpr { fill: var(--unknown); font-weight: 650; }
 .tag-res { fill: var(--research); font-weight: 650; }
+.tag-loose { fill: var(--fail); font-weight: 650; }
 .node.terminal { cursor: pointer; }
 .node.terminal .x-hit { fill: transparent; }
 .node.terminal:hover .x-hit, .node.terminal:focus-visible .x-hit { fill: color-mix(in srgb, var(--surface) 70%, transparent); stroke: var(--line); }
@@ -499,6 +500,7 @@ body[data-panel="open"] .dock.mini { opacity: 0; pointer-events: none; }
 .chip:hover { background: var(--band); border-color: var(--ink-3); }
 .composer .row { display: flex; gap: 8px; align-items: flex-end; }
 .composer textarea { flex: 1; resize: none; border: 1px solid var(--line-2); background: var(--surface); border-radius: 10px; padding: 9px 11px; font: 400 16px/1.45 var(--serif); min-height: 44px; max-height: 160px; }
+.composer textarea::placeholder { font-family: var(--sans); font-size: 14px; }
 .composer textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent); }
 .composer .primary { height: 44px; padding: 0 16px; }
 .kbd-hint { margin: 5px 0 0; font-size: 11px; color: var(--ink-3); }
@@ -807,6 +809,7 @@ body[data-panel="open"] .toasts { left: calc((100% - min(470px, 100%) + var(--ra
 .ev-bar .v { background: var(--verified); }
 .ev-bar .s { background: color-mix(in srgb, var(--research) 45%, transparent); box-shadow: inset 0 0 0 1px var(--research); }
 .ev-bar .c { background: repeating-linear-gradient(90deg, var(--claimed) 0 2px, transparent 2px 4px); opacity: .7; }
+.ev-head { display: flex; justify-content: space-between; font: 700 10px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 10px 0 0; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
 .ev-n { font-size: 11.5px; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .mv-dest { display: block; margin: -2px 0 6px 20px; border: 0; background: none; padding: 2px 0; font: 600 12px var(--sans); color: var(--ink-2); text-align: left; text-decoration: underline; text-decoration-color: var(--tm); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .mv-fold summary { cursor: pointer; font: 600 13px var(--sans); color: var(--ink-2); padding: 8px 12px; border: 1px dashed var(--line-2); border-radius: 10px; }
