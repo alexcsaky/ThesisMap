@@ -69,8 +69,8 @@ async function main() {
   });
   await go(`#/paper/${encodeURIComponent(id)}`, 4000);
   for (let i = 0; i < 5; i++) await scrollBy(650, 2000);
-  await page.fill('#dec-amount', '40k');
-  await page.fill('#dec-note', 'Strong team; fits the evaluations step.');
+  await page.fill('#dec-amount', '18k');
+  await page.fill('#dec-note', 'Verified record and two named endorsements; fits the interpretability step.');
   await sleep(800);
   await page.click('[data-decide="fund"]');
   await sleep(2500);
