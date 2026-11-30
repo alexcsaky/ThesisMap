@@ -61,4 +61,9 @@ npm run ui-check     # optional: plays the demo persona through the UI, saves sc
 
 ## Waiting on Alex
 
-See `docs/STATUS.md`.
+Full list in `docs/STATUS.md` (items A to F for this branch). In short:
+
+- **A.** Which front end to ship. `main` is untouched; merging this branch would change the hosted demo on its next deploy.
+- **B.** Clear `data/local/sessions/` before a live demo on a machine that has run the UI check, if you want an empty log.
+- **D.** Whether decisions made during a what-if preview (now tagged `what_if`) count in the override analysis.
+- **E and F.** Engine follow-ups: reword "verified signals" when they are tool research; break fit ties on evidence; cap allocations to options whose track record was waived.
