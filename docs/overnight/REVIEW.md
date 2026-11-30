@@ -36,6 +36,11 @@ No key is needed. Press **Play demo** in the left rail to watch the fictional fu
 - **Paper 14 ranks 14 of 15 on fit**: the button opens the best-evidenced paper, not the best fit. Fit and diligence are separate on purpose.
 - **Avoid** the *Uncapped* allocation switch, *Show unfinished drafts* and opening other sessions in Minutes during the demo.
 
+## Screenshots and walkthrough
+
+- `docs/overnight/shots/`: every screen in demo order (`01-mandate` to `10-pack`, with `03b` the mandate map, `04b` a minuted decision, `04c` the comparison, `05b` a scenario), each at desktop 1440×900 light and dark, laptop 1024×768 and phone 390×844 light and dark; `-full` files are whole pages. `04d-paper-one-page.pdf` is the one-page A4 summary as printed. All are written by `npm run ui-check` from the demo funder.
+- `docs/overnight/walkthrough.webm`: the demo funder at real pace through the whole flow (about 2 minutes 25 seconds, 1440×900), recorded by `node scripts/walkthrough.js`.
+
 ## What changed in the engine (additive only)
 
 - `POST /api/sessions/:id/decision`: each decision also stores `evidence`, the state of the evidence when it was taken (gate result and check counts, failed and waived checks, the minimum ask diligence tested, fit, verified records against applicant claims, research tally, data date, the statements research checked, how many "partly supported" verdicts are a cited reference only, whether the track record rests only on research). New `src/minutes.js`; test `test/minutes.test.js`.
