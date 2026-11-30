@@ -260,7 +260,7 @@ function openMenu(btn, def, current, onPick, root) {
   let g = null;
   menu.innerHTML = `<div class="pl-menu-head">${esc(def.label)}</div>${def.options.length ? def.options.map((o) => {
     const grp = o.group && o.group !== g ? `<div class="pl-menu-group">${esc((g = o.group))}</div>` : '';
-    return `${grp}<button type="button" role="menuitemradio" aria-checked="${o.id === current}" data-v="${esc(o.id)}"><span class="tick">${o.id === current ? icon('check') : ''}</span><span>${esc(o.label)}</span></button>`;
+    return `${grp}<button type="button" role="menuitemradio" aria-checked="${o.id === current}" data-v="${esc(o.id)}"><span class="tick">${o.id === current ? icon('check') : ''}</span><span>${esc(o.label)}</span>${o.n != null ? `<span class="pl-menu-n${o.n ? '' : ' zero'}">${num(o.n)}</span>` : ''}</button>`;
   }).join('') : '<div class="pl-menu-group">No options in this list</div>'}${current ? `<div class="pl-menu-sep"></div><button type="button" role="menuitem" data-v=""><span class="tick">${icon('x')}</span><span>Clear ${esc(def.label.toLowerCase())}</span></button>` : ''}`;
   btn.parentElement.appendChild(menu);
   const items = $$('button', menu);
@@ -566,7 +566,10 @@ export async function render(host, { query = {} } = {}) {
     b.addEventListener('click', () => {
       if (b.getAttribute('aria-expanded') === 'true') { closeMenus(host); return; }
       const d = defs.find((x) => x.key === b.dataset.filter);
-      const opts = d.key === 'step' && filters.template ? { ...d, options: d.options.filter((o) => o.template === filters.template) } : d;
+      const base = d.key === 'step' && filters.template ? { ...d, options: d.options.filter((o) => o.template === filters.template) } : d;
+      // Each option shows how many rows it would leave, within the current view and the other filters.
+      const inThisView = p.rows.filter(inView[viewId] || (() => true));
+      const opts = { ...base, options: base.options.map((o) => ({ ...o, n: applyFilters(inThisView, { ...filters, [d.key]: o.id }, p).length })) };
       openMenu(b, opts, filters[d.key], (v) => setFilter(d.key, v), host);
     });
     b.addEventListener('keydown', (e) => { if ((e.key === 'Backspace' || e.key === 'Delete') && filters[b.dataset.filter]) { e.preventDefault(); setFilter(b.dataset.filter, null); } });
