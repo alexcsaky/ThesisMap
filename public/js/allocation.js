@@ -18,18 +18,22 @@ export function allocationHtml(pf, s, r) {
   const bars = pf.items.map((it, i) => {
     const w = Math.max(0.006, it.amount / max);
     const d = dec.get(it.id);
-    return `<div class="bar-row${d ? ` has-dec dec-${esc(d.decision)}` : ''}" title="${esc(it.title)}: ${money(it.amount)}">
-      <span class="bar-label"><span class="num faint">${i + 1}</span><span class="bl-t">${esc(it.title)}</span></span>
-      <span class="bar-track"><span class="bar" style="--p:${w.toFixed(4)}"></span><span class="bar-val num">${money(it.amount)}${it.co_funding_needed ? ' · co-funding needed' : ''}${d ? ` · <b>${esc(d.decision)}</b>` : ''}</span></span>
+    return `<div class="fg-row${d ? ` has-dec dec-${esc(d.decision)}` : ''}" role="row">
+      <span class="fg-n num" role="cell">${i + 1}</span>
+      <span class="fg-t" role="rowheader">${inShort.has(it.id) ? `<a href="#${anchorOf(it.id)}">${esc(it.title)}</a>` : esc(it.title)}${d ? ` <span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span>` : ''}${it.co_funding_needed ? ' <span class="faint small">co-funding needed</span>' : ''}</span>
+      <span class="fg-bar" role="cell" aria-hidden="true"><span class="bar" style="--p:${w.toFixed(4)}"></span></span>
+      <span class="fg-v num" role="cell">${money(it.amount)}</span>
     </div>`;
   }).join('');
   const remW = pf.remaining / max;
   void rowH; void labelW;
   const fig2 = `<figure class="figure fig-bars" id="fig-2">
-    <div class="bars" role="img" aria-label="${esc(`Allocation of ${money(pf.budget)}: ${pf.items.map((it) => `${it.title} ${money(it.amount)}`).join('; ')}; unallocated ${money(pf.remaining)}`)}">${bars}
-      <div class="bar-row remainder"><span class="bar-label"><span></span><span class="bl-t">Not allocated</span></span><span class="bar-track"><span class="bar" style="--p:${remW.toFixed(4)}"></span><span class="bar-val num">${money(pf.remaining)}</span></span></div>
+    <div class="fig-grid" role="table" aria-label="${esc(`Allocation of ${money(pf.budget)}: ${pf.items.map((it) => `${it.title} ${money(it.amount)}`).join('; ')}; unallocated ${money(pf.remaining)}`)}">
+      <div class="fg-row fg-head" role="row"><span role="columnheader"></span><span role="columnheader">Grant, in the order chosen</span><span role="columnheader" class="fg-scale"><span>$0</span><span>${money(max)}</span></span><span role="columnheader" class="r">Amount</span></div>
+      ${bars}
+      <div class="fg-row remainder" role="row"><span role="cell"></span><span class="fg-t" role="rowheader">Not allocated, left for what the shortlist does not cover (<a href="#s8">section 8</a>)</span><span class="fg-bar" role="cell" aria-hidden="true"><span class="bar" style="--p:${remW.toFixed(4)}"></span></span><span class="fg-v num" role="cell">${money(pf.remaining)}</span></div>
+      <div class="fg-row fg-total" role="row"><span role="cell"></span><span class="fg-t" role="rowheader">${pf.items.length} grants allocated, of ${money(pf.budget)}</span><span role="cell"></span><span class="fg-v num" role="cell">${money(pf.allocated)}</span></div>
     </div>
-    <p class="bar-total sans"><b>${pf.items.length} grants · ${money(pf.allocated)}</b> of ${money(pf.budget)} · ${money(pf.remaining)} not allocated, left for what the shortlist does not cover (<a href="#s8">section 8</a>). Listed in the order they were chosen.</p>
     <figcaption><span class="fig-n">Figure 2.</span> One way to spend ${money(pf.budget)} (${esc(pf.budget_source)}): ${pf.items.length} grants from options that pass the gate, drawn to one scale: the longest bar is the largest amount. Decisions you record in the margin are marked on the bars.</figcaption>
   </figure>`;
 
@@ -48,8 +52,9 @@ export function allocationHtml(pf, s, r) {
   const exposed = sc.filter((x) => x.holds < x.of);
   const steady = sc.filter((x) => x.holds === x.of);
   const fig3 = exposed.length ? `<figure class="figure fig-stress" id="fig-3">
-    <div class="stress" role="table" aria-label="Stress test: grants that still hold if each view is wrong">
-      ${exposed.map((x) => `<div class="st-row" role="row"><span class="st-label" role="rowheader">${ty(x.label)}</span><span class="st-track" role="cell" aria-label="${esc(`${x.holds} of ${x.of} hold`)}"><span class="st-area"><span class="st-bar" style="width:${((100 * x.holds) / Math.max(1, x.of)).toFixed(1)}%"></span></span><span class="st-val num">${x.holds} of ${x.of} hold</span></span>${x.drops.length ? `<span class="st-drops small sans faint">Weaker: ${x.drops.slice(0, 3).map((d) => esc(d.title)).join('; ')}${x.drops.length > 3 ? `; and ${x.drops.length - 3} more` : ''}</span>` : ''}</div>`).join('')}
+    <div class="fig-grid stress" role="table" aria-label="Stress test: grants that still hold if each view is wrong">
+      <div class="fg-row fg-head" role="row"><span role="columnheader"></span><span role="columnheader">If this view is wrong</span><span role="columnheader" class="fg-scale"><span>0</span><span>${exposed[0]?.of ?? ''}</span></span><span role="columnheader" class="r">Hold</span></div>
+      ${exposed.map((x) => `<div class="fg-row" role="row"><span role="cell"></span><span class="fg-t" role="rowheader">${ty(x.label)}${x.drops.length ? `<span class="st-drops small sans faint">Weaker: ${x.drops.slice(0, 3).map((d) => esc(d.title)).join('; ')}${x.drops.length > 3 ? `; and ${x.drops.length - 3} more` : ''}</span>` : ''}</span><span class="fg-bar" role="cell" aria-hidden="true"><span class="bar" style="--p:${(x.holds / Math.max(1, x.of)).toFixed(4)}"></span></span><span class="fg-v num" role="cell">${x.holds} of ${x.of}</span></div>`).join('')}
     </div>
     <figcaption><span class="fig-n">Figure 3.</span> If you are wrong. The views on which this allocation depends: for each, how many of the ${pf.items.length} grants keep their fit if that view turns out to be mistaken.${steady.length ? ` Every grant keeps its fit if you are wrong about any of the other ${words(steady.length)}: ${steady.map((x) => ty(x.label.replace(/^If (you are wrong about )?/, '').replace(/ is not a real risk$/, ' being a real risk'))).join('; ')}.` : ''}</figcaption>
   </figure>` : sc.length ? `<p>Every grant keeps its fit whichever single view turns out to be wrong.</p>` : '<p class="muted">You took no positions on cruxes, so there is nothing to stress-test.</p>';
