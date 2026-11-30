@@ -499,3 +499,5 @@ a.xref:hover { text-decoration: underline; }
 .bl-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 .dec-say { font-family: var(--sans); font-size: var(--fs-s); }
+
+.more-people summary { cursor: pointer; color: var(--ink-2); margin: -.4rem 0 .8rem; }
