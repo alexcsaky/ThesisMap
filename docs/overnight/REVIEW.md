@@ -14,6 +14,7 @@ npm install
 npm start            # http://localhost:3000, no key needed
 npm run ui-check     # plays the demo persona end to end, then three typed-in funders; screenshots to docs/overnight/shots/
 npm run word-count   # interface words per screen (show, don't tell)
+npm run hosted-check # as on the preview host: password, empty state, data files at mtime 0, persona and a typed-in funder
 ```
 
 `npm run ui-check` (about 50 seconds; `--quick` for the desktop pass only) starts its own server on a temporary state, plays the demo persona, records a decision, exports the log, and then visits every screen at desktop and phone width in light and dark. It fails on any console error, failed request, server error, request to another origin, or sideways scroll on a 390 px phone; it checks the pushback cites a source, the first read locks, the funder's words appear verbatim, the skip link keeps the route, and that markup in a private application renders as plain text. With `AXE=/path/to/axe.min.js` it also runs axe-core (WCAG 2.1 AA) on every screen. `npm run walkthrough` records the demo as `docs/overnight/walkthrough.webm`. Both are committed as of the hand-over (51 screenshots named in demo order; an 11.6 MB recording). To re-check without changing the committed screenshots, run `SHOTS_DIR=/tmp/shots npm run ui-check`.

@@ -2,7 +2,7 @@
 
 Branch `claude/polish-a-console`, from `claude/overnight-a-console` at `bf4dc24`. Alex's feedback: "they are quite wordy. The key here should be 'show not tell'. I think the less text on the page the better - it should just be obvious what things are and where they go. Where there is text, it should be clear what is required of the user/being shown." Also: deslop with his design skill, and make it work end to end for a person testing it by hand.
 
-Front end only (`public/`), plus three scripts. No engine change; `npm test` 41 of 41.
+Front end (`public/`), four scripts, and one engine fix found on the preview host (below); `npm test` 42 of 42.
 
 ## Words per screen
 
@@ -206,6 +206,22 @@ A full `npm run ui-check` now runs it at the end (`--no-hand` skips it), and all
 - "1 steps".
 
 **Found in the test, not a UI fault:** with Claude on, the server's copy of a session changes while a reply is still being processed. The test now waits for the UI's own reply request instead of polling the session.
+
+## Hosted conditions
+
+On the preview host every file has a modification time of zero. The opportunities cache in `src/server.js` started at mtime 0 and reloaded only when the mtime changed, so the listings never loaded. As a result `/api/status` answered 500 and the Overview showed "Screen failed to load". This bug was on every branch, including `main`.
+
+- **Fixed:** the cache now loads whenever nothing is loaded yet. `test/hosted.test.js` sets the file to mtime 0 and checks status and ranking; it fails without the fix.
+- **Same assumption elsewhere:** none. This was the only cache keyed on a file time. The research memo is keyed on `Date.now()` and the fetch cache on `fetched_at`.
+- **Screens degrade:** the welcome screen and Data read `/api/status` directly. They now fall back to a status object whose figures show as "—", and Data adds one line, "Status unavailable: reload to try again".
+- **`npm run hosted-check`** (`scripts/hosted-check.js`) runs the app as on the host:
+  - `THESISMAP_PASSWORD` set, and requests without it are refused;
+  - an empty state directory;
+  - all 352 files under `data/` at mtime 0, restored afterwards;
+  - a first visit, the demo persona, and one typed-in funder;
+  - then every screen with `/api/status` and `/api/library` forced to fail.
+
+  Without the guards, the Overview and Data died. With them, all ten screens render. It passes with Claude off, and with Claude on (`THESISMAP_SPEND_CAP_USD=5`).
 
 ## What is left
 
