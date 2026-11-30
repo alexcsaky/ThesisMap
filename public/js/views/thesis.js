@@ -29,7 +29,11 @@ export async function render(host) {
     <div class="actions"><button class="btn" data-new>${icon('plus')}New thesis</button></div>
   </div>
   <div class="th-steps"><div class="th-steplabel" id="th-steplabel" aria-hidden="true"></div><ol class="stepper th-stepper" id="th-stepper" aria-label="Progress"></ol></div>
-  <div class="th-grid">
+  <div class="seg th-switch" role="tablist" aria-label="Show">
+    <button type="button" role="tab" data-pane="convo" aria-pressed="true" aria-selected="true">Conversation</button>
+    <button type="button" role="tab" data-pane="panel" aria-pressed="false" aria-selected="false">Your thesis<span class="th-switch-n" id="th-switch-n"></span></button>
+  </div>
+  <div class="th-grid" data-pane="convo">
     <section class="card th-convo" aria-label="Conversation">
       <div class="th-scroll" id="th-scroll"><div class="th-turns" id="th-turns" aria-live="polite" aria-relevant="additions"></div><div class="th-typing hidden" id="th-typing" aria-hidden="true"><span class="ava">${brandMark}</span><span class="dots"><i></i><i></i><i></i></span></div></div>
       <form class="th-composer" id="th-composer" autocomplete="off">
@@ -49,6 +53,12 @@ export async function render(host) {
   const grow = () => { const ta = $('#th-input'); if (!ta) return; ta.style.height = 'auto'; ta.style.height = `${Math.min(160, ta.scrollHeight + 2)}px`; };
   $('#th-input', host).addEventListener('input', grow);
   $('#th-input', host).addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#th-composer').requestSubmit(); } });
+  // Phones and narrow windows: the conversation and the thesis panel are two panes with a switch.
+  host.querySelectorAll('.th-switch button').forEach((b) => b.addEventListener('click', () => {
+    host.querySelector('.th-grid').dataset.pane = b.dataset.pane;
+    host.querySelectorAll('.th-switch button').forEach((x) => { const on = x === b; x.setAttribute('aria-pressed', String(on)); x.setAttribute('aria-selected', String(on)); });
+    if (b.dataset.pane === 'convo') scrollDown();
+  }));
   rendered = 0; renderedFor = null;
   draw(true);
   const off = onChange((what) => { if (what === 'session' || what === 'sending' || what === 'decision') draw(what === 'session'); });
@@ -224,6 +234,8 @@ function wordsItem(st) { return item(`st:${st.id}`, `<div class="quote words">${
 const pending = (text) => `<div class="tp-pending">${esc(text)}</div>`;
 
 function drawPanel(s) {
+  const n = $('#th-switch-n');
+  if (n) n.textContent = s.statements.length ? ` · ${s.statements.length}` : '';
   const lib = state.library;
   const goals = statementsOf(s, 'goal');
   const worries = statementsOf(s, 'worry');

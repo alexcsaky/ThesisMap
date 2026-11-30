@@ -172,3 +172,12 @@
   .th-stepper li + li { flex: 1; }
   .th-stepper { width: 100%; }
 }
+.th-switch { display: none; }
+@media (max-width: 1100px) {
+  .th-switch { display: flex; width: 100%; margin-bottom: 12px; }
+  .th-switch button { flex: 1; height: 32px; }
+  .th-grid[data-pane="convo"] .th-panel { display: none; }
+  .th-grid[data-pane="panel"] .th-convo { display: none; }
+  .th-switch-n { color: var(--muted); font-variant-numeric: tabular-nums; }
+}
+@media (max-width: 700px) { .th-head .desc { display: none; } .th-head { margin-bottom: 12px; align-items: center; } }
