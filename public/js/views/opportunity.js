@@ -1,7 +1,7 @@
 // Opportunity detail: one option fully accounted for. Gate first (every check and reason), then fit (score and paths),
 // then every claim with its status and source, tool research, reliability. Decision controls and metadata on the side.
 import { $, $$, esc, safeUrl, link, srcLink, money, num, pct, fit100, fmtDate, fmtDateTime, relTime, plural, emptyState,
-  verdictBadge, claimedBadge, verifiedBadge, privateBadge, gateBadge, gateBadgeFor, isGateException, CHECK_ICON, checkCls, stanceLabel, copyText, parseAmount, edgeFade, checkName } from '../util.js';
+  verdictBadge, claimedBadge, verifiedBadge, privateBadge, gateBadge, gateBadgeFor, isGateException, CHECK_ICON, checkCls, stanceLabel, copyText, parseAmount, edgeFade, checkName, fitBest } from '../util.js';
 import { icon } from '../icons.js';
 import { api, state, getOpportunity, getPipeline, decide, latestDecision, templateName } from '../api.js';
 import { href, navigate, toast, setCrumbLeaf } from '../shell.js';
@@ -254,9 +254,13 @@ function firstReadLink(x) {
 
 function fitHtml(x) {
   const f = x.fit;
-  const paths = f.paths || [];
+  // The path the fit rests on (weighted by how far each threat model fits you) comes first and is marked.
+  const top = fitBest(f);
+  const isTop = (p) => top && p.template === top.template && p.step === top.step && p.intervention === top.intervention;
+  const paths = [...(f.paths || [])].sort((a, b) => Number(isTop(b)) - Number(isTop(a)));
   const pathRow = (p) => `<li class="op-path">
       <div class="op-path-main">
+        ${isTop(p) ? '<span class="badge outline op-path-top" title="The path the fit score rests on, after weighting by how far each threat model fits you">Fit rests on this</span>' : ''}
         <div class="op-path-line">Addresses <b>${esc(p.step_label)}</b> in ${esc(p.template_name)} via <b>${esc(String(p.intervention_name || '').toLowerCase())}</b></div>
         <div class="op-path-meta">
           <span class="op-stance${p.step_state === 'unanswered' || p.step_state === 'skipped' ? ' muted' : ''}" title="Your stance on this step, from the thesis conversation">${icon('flag')}You: ${esc(stanceLabel(p.step_state))}</span>
