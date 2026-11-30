@@ -440,3 +440,7 @@ button.op-tally[aria-pressed="true"] .badge { box-shadow: 0 0 0 2px var(--accent
 .op-showall { margin: 4px 0 4px; }
 .op-showall[hidden] { display: none; }
 .op-json-note { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+@media print {
+  .op-checked li[data-more][hidden] { display: block !important; }
+  .op-showall, .op-sticky, .op-jump { display: none !important; }
+}
