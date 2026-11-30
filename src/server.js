@@ -100,9 +100,9 @@ function results(s) {
 
 // ---------- HTTP plumbing ----------
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.csv': 'text/csv', '.woff2': 'font/woff2', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8' };
-function send(res, code, body, type = 'application/json') {
+function send(res, code, body, type = 'application/json', extra = {}) {
   const out = maybeCompress(res.req?.headers?.['accept-encoding'], type, type === 'application/json' ? JSON.stringify(body) : body);
-  res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', vary: 'accept-encoding', ...(out.encoding ? { 'content-encoding': out.encoding } : {}) });
+  res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', vary: 'accept-encoding', ...(out.encoding ? { 'content-encoding': out.encoding } : {}), ...extra });
   res.end(out.body);
 }
 async function body(req) {
@@ -276,7 +276,9 @@ createServer(async (req, res) => {
     if (path === '/' || !extname(path)) path = '/index.html';
     const file = join(PUB, path);
     if (!file.startsWith(PUB) || !existsSync(file)) return send(res, 404, 'Not found', 'text/plain');
-    send(res, 200, readFileSync(file), MIME[extname(file)] || 'application/octet-stream');
+    // Vendored fonts never change; let the browser keep them for a week (private: the hosted demo sits behind a password).
+    const cache = path.startsWith('/vendor/fonts/') ? { 'cache-control': 'private, max-age=604800' } : {};
+    send(res, 200, readFileSync(file), MIME[extname(file)] || 'application/octet-stream', cache);
   } catch (e) {
     console.error(e);
     send(res, 500, { error: e.message });

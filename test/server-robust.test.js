@@ -44,6 +44,12 @@ test('malformed paths and Host headers get an answer, and the server keeps servi
     assert.match(c, /^HTTP\/1\.1 200/);
     const r = await fetch(`http://127.0.0.1:${PORT}/api/status`);
     assert.equal(r.status, 200);
+    // Vendored fonts may be cached; pages and the API may not.
+    const font = await fetch(`http://127.0.0.1:${PORT}/vendor/fonts/ibm-plex-mono-latin-400-normal.woff2`);
+    assert.equal(font.status, 200);
+    assert.match(font.headers.get('cache-control'), /max-age=\d+/);
+    assert.equal((await fetch(`http://127.0.0.1:${PORT}/`)).headers.get('cache-control'), 'no-store');
+    assert.equal(r.headers.get('cache-control'), 'no-store');
     assert.equal(srv.exitCode, null);
   } finally {
     srv.kill();
