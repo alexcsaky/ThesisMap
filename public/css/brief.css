@@ -484,3 +484,9 @@ a.xref:hover { text-decoration: underline; }
 @keyframes sheet { from { transform: translateY(30%); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (max-width: 760px) { body.sheet-open .brief-bar { display: none; } }
 @media (max-width: 640px) { table.data td > * { justify-self: start; } }
+
+/* Map: step-to-option curves only when traced; option numbers written under each step */
+.map-svg .edge.addresses { opacity: 0; }
+.map-wrap.tracing .edge.addresses.on { opacity: .85; stroke: var(--accent); }
+.map-svg .step text.ranks { font-size: 10.5px; font-weight: 600; fill: var(--accent); letter-spacing: .02em; }
+.map-svg .step text.ranks.none { fill: var(--ink-3); font-weight: 400; font-style: italic; }

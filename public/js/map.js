@@ -8,7 +8,7 @@ const COLS = [
   { x: 0, w: 268, title: 'Your words', chars: 40, max: 12 },
   { x: 318, w: 150, title: 'Threat models', chars: 18, max: 4 },
   { x: 524, w: 196, title: 'Steps in the argument', chars: 29, max: 3 },
-  { x: 768, w: 232, title: 'Open options', chars: 26, max: 3 },
+  { x: 768, w: 232, title: 'Open options', chars: 26, max: 6 },
 ];
 const LINE = [17, 17, 15, 16];
 
@@ -21,6 +21,18 @@ function wrap(text, max) {
   return lines;
 }
 
+// 1,2,3,4,8 -> '1–4, 8'
+function runs(nums) {
+  const out = [];
+  for (let i = 0; i < nums.length; i++) {
+    let j = i;
+    while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++;
+    out.push(j - i >= 2 ? `${nums[i]}–${nums[j]}` : j > i ? `${nums[i]}, ${nums[j]}` : `${nums[i]}`);
+    i = j;
+  }
+  return out.join(', ');
+}
+
 let current = null; // { map, pos, el }
 
 export function renderMap(el, map, session) {
@@ -31,6 +43,11 @@ export function renderMap(el, map, session) {
   // Steps grouped under their template; options by rank.
   const byCol = [0, 1, 2, 3].map((c) => map.nodes.filter((n) => n.col === c));
   byCol[3].sort((a, b) => a.rank - b.rank);
+  // Which options address each step, by rank: written beside the step instead of drawn as curves.
+  const rankOf = Object.fromEntries(byCol[3].map((o) => [o.id, o.rank]));
+  const stepRanks = {};
+  for (const e of map.edges) if (e.kind === 'addresses' && rankOf[e.to] != null) (stepRanks[e.from] ||= []).push(rankOf[e.to]);
+  for (const k of Object.keys(stepRanks)) stepRanks[k] = [...new Set(stepRanks[k])].sort((a, b) => a - b);
   for (const [c, nodes] of byCol.entries()) {
     let lastTemplate = null;
     for (const n of nodes) {
@@ -40,8 +57,8 @@ export function renderMap(el, map, session) {
       if (lines.length > C.max) { lines = lines.slice(0, C.max); lines[lines.length - 1] = `${lines[lines.length - 1].replace(/[\s,.;:”]+$/, '')}…”`.replace(/…”$/, n.kind === 'belief' ? '…”' : '…'); }
       if (n.kind === 'step' && lastTemplate && n.template !== lastTemplate) ys[c] += 14;
       lastTemplate = n.template || lastTemplate;
-      const h = 10 + lines.length * LINE[c] + (n.kind === 'belief' ? 14 : 0);
-      pos[n.id] = { x: C.x, y: ys[c], w: C.w, h, lines, n };
+      const h = 10 + lines.length * LINE[c] + (n.kind === 'belief' ? 14 : 0) + (n.kind === 'step' ? 15 : 0);
+      pos[n.id] = { x: C.x, y: ys[c], w: C.w, h, lines, n, ranks: stepRanks[n.id] || [] };
       ys[c] += h + (n.kind === 'step' ? 8 : n.kind === 'option' ? 10 : 16);
     }
   }
@@ -70,7 +87,7 @@ export function renderMap(el, map, session) {
     const x1 = a.x + a.w + 6, y1 = a.y + Math.min(a.h / 2, 22), x2 = b.x - 6, y2 = b.y + Math.min(b.h / 2, 18);
     const mx = (x1 + x2) / 2;
     const sw = e.weight ? (0.6 + e.weight * 1.6).toFixed(2) : e.kind === 'matched' ? 1.6 : 1;
-    svg += `<path class="edge ${e.kind}${e.kind === 'addresses' && best[e.to] !== e ? ' minor' : ''}" data-i="${i}" stroke-width="${sw}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`;
+    svg += `<path class="edge ${e.kind}" data-i="${i}" stroke-width="${sw}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`;
   }
   svg += '</g><g class="nodes">';
   for (const p of Object.values(pos)) {
@@ -85,6 +102,7 @@ export function renderMap(el, map, session) {
     if (n.kind === 'option') svg += `<circle class="dot" cx="${p.x + 6}" cy="${p.y + 12}" r="4.5"/>`;
     const tx = n.kind === 'option' ? p.x + 18 : n.kind === 'template' ? p.x + 10 : n.kind === 'step' ? p.x + 8 : p.x;
     p.lines.forEach((l, k) => { svg += `<text x="${tx}" y="${p.y + 16 + k * LINE[n.col]}">${k === 0 && n.kind === 'option' ? `<tspan class="rk">${n.rank}</tspan> ` : ''}${esc(l)}</text>`; });
+    if (n.kind === 'step') svg += `<text class="ranks${p.ranks.length ? '' : ' none'}" x="${tx}" y="${p.y + 16 + p.lines.length * LINE[2] + 1}">${p.ranks.length ? `→ ${runs(p.ranks)}` : 'no option on the shortlist'}</text>`;
     if (n.kind === 'belief') svg += `<text class="meta" x="${p.x}" y="${p.y + 16 + p.lines.length * LINE[0] + 2}">${esc((n.statement_kind || '').replace('_', ' '))}</text>`;
     svg += '</g>';
   }
