@@ -6,6 +6,7 @@ import { state, reply, templateName } from '../state.js';
 let el = null;
 const seen = new Set();
 let firstPaint = true;
+const shownTurns = new Set(); // turns already on screen: only new ones animate in
 
 const STAGE_NAME = { goal: 'Objectives', worry: 'Beliefs', worry_more: 'Beliefs', confirm: 'Threat models', crux: 'Challenge', past: 'Lessons', grant_size: 'Ticket size', budget: 'Budget', constraints: 'Constraints', summary: 'Review', first_read: 'Pre-commitment', results: 'Signed' };
 
@@ -74,7 +75,8 @@ function paintThread() {
   const s = state.session;
   const lt = lastTool();
   const thread = $('#thread');
-  thread.innerHTML = s.turns.map((t) => turnHtml(t, t === lt)).join('') + (s.stage === 'results' ? completeHtml() : '');
+  thread.innerHTML = s.turns.map((t) => turnHtml(t, t === lt).replace('class="turn ', `class="${shownTurns.has(`${s.id}:${t.id}`) || firstPaint ? 'old ' : ''}turn `)).join('') + (s.stage === 'results' ? completeHtml() : '');
+  s.turns.forEach((t) => shownTurns.add(`${s.id}:${t.id}`));
   wireConfirm();
   thread.scrollTop = thread.scrollHeight;
 }
@@ -171,7 +173,8 @@ function words(kind, empty = 'To be stated in the interview.') {
   if (!list.length) return `<p class="empty-line">${esc(empty)}</p>`;
   return list.map((x) => `<blockquote class="words ${fresh(x.id)}">${esc(x.text)}<cite>Stated ${esc(timeOnly(x.at))} · verbatim</cite></blockquote>`).join('');
 }
-function fresh(id) {
+function fresh(rawId) {
+  const id = `${state.session.id}:${rawId}`;
   if (seen.has(id)) return '';
   seen.add(id);
   return firstPaint ? '' : 'm-entry';
@@ -264,6 +267,10 @@ function paintDoc() {
   $('#print-mandate')?.addEventListener('click', () => window.print());
   if (state.demo && !firstPaint) {
     const n = $$('#mdoc .m-entry').pop();
-    if (n && window.matchMedia('(min-width: 1181px)').matches) n.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (n && window.matchMedia('(min-width: 1181px)').matches) {
+      const r = n.getBoundingClientRect();
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (r.bottom > window.innerHeight - 24 || r.top < 0) window.scrollBy({ top: r.top < 0 ? r.top - 80 : Math.min(r.top - 120, r.bottom - window.innerHeight + 48), behavior: reduce ? 'auto' : 'smooth' });
+    }
   }
 }

@@ -87,7 +87,7 @@ function paint() {
     <p class="lede">Every open opportunity, screened against the mandate. Diligence, the quality gate, is a pass or fail on each check and comes first; alignment with the mandate is scored separately. The two are never combined into one number.</p>
     <div class="meta"><span>Data as of ${esc(dateTime(R.data_as_of))}</span><span>Sources: Manifund and grantmaking.ai public APIs</span>${state.status?.private?.applications ? `<span>Plus ${state.status.private.applications} of your own applications (local)</span>` : ''}</div></div>
     <div class="actions"><a class="btn" href="#/allocation">Allocation</a><a class="btn primary" href="#/paper/${encodeURIComponent(R.shortlist[0]?.id || '')}">Read the first paper</a></div></div>
-  <div class="funnel" style="grid-template-columns:repeat(6,minmax(0,1fr))">
+  <div class="funnel six">
     <div><div class="k">Screened</div><div class="v">${c.total}</div><div class="l">open opportunities considered</div></div>
     <div><div class="k">Within constraints</div><div class="v">${c.total - c.excluded}</div><div class="l">${c.excluded ? `${c.excluded} excluded by your constraints` : 'none excluded by your constraints'}</div></div>
     <div><div class="k">Close to mandate</div><div class="v">${c.close_matches}</div><div class="l">alignment ${thr != null ? `${Math.round(thr * 100)} or more` : 'above the threshold'}</div></div>

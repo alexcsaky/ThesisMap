@@ -139,6 +139,7 @@ function wire() {
     try { await api(url, { method: 'DELETE' }); msgs[key] = 'Removed from this machine.'; }
     catch (e) { msgs[key] = `Could not remove: ${e.message}`; }
     await refresh();
+    $(key === 'apps' ? '#up-apps' : '#up-talent')?.focus(); // the Remove button is now disabled; keep focus nearby
   };
   $('#up-apps')?.addEventListener('change', () => up('#up-apps', '/api/private/applications', 'apps', 'application', 'applications'));
   $('#up-talent')?.addEventListener('change', () => up('#up-talent', '/api/private/talent', 'talent', 'person', 'people'));

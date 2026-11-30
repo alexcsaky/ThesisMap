@@ -57,7 +57,7 @@ export function route() {
   current = { id, params, mod: VIEWS[id] };
   el.className = 'view';
   renderRail();
-  if (!same) { window.scrollTo(0, 0); }
+  if (!same) { window.scrollTo(0, 0); $('#toast').classList.remove('show'); }
   if (meta.sealed && !hasFirstRead()) { el.innerHTML = lockedPage(meta); document.title = `${meta.t} · ThesisMap`; return; }
   document.title = `${meta.t} · ThesisMap`;
   VIEWS[id].render(el, params);

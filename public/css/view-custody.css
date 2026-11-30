@@ -23,3 +23,5 @@
   .cu-upload, .cu-upload + .cu-upload { padding: 16px 0 8px; border-left: 0; }
   .cu-upload + .cu-upload { border-top: 1px solid var(--rule); }
 }
+.custody .who-holds code { text-transform: none; letter-spacing: 0; font-size: 11px; }
+@media (max-width: 600px) { .cu-endpoints .endpoint { grid-template-columns: minmax(0, 1fr); gap: 2px; } .cu-endpoints .endpoint .d { grid-column: 1; } }

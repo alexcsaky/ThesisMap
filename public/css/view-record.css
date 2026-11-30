@@ -39,3 +39,4 @@
   .rec-ov { grid-template-columns: 1fr; gap: 24px; }
 }
 .rec-ov-table tr:last-child th[scope="row"] { border-bottom: 0; }
+.rec-axis .kicker { font-size: 10.5px; }

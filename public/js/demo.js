@@ -46,6 +46,7 @@ export async function playDemo() {
       if (!state.demo) break;
       await sleep(PACE.beforeSend);
       await reply(inp);
+      if ($('#input')) $('#input').value = '';
     }
   } finally {
     state.demo = false; emit('demo');
