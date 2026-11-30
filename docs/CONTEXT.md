@@ -1,5 +1,7 @@
 # Context for a new agent (written 30 Nov 2026, for UI, UX and front-end work)
 
+> **On branch `claude/overnight-c2-brief` (Version C2, "The Brief")** the front end described under "The front end as it stands" has been replaced. `public/app.js` and `public/styles.css` are gone; the interface is now ES modules in `public/js/` (`app` router, `interview`, `brief`, `profile`, `map`, `allocation`, `gaps`, `shelf`, `data`, `evaluation`, `state`, `util`) and stylesheets in `public/css/`, with vendored fonts in `public/vendor/`. Views are paths (`/interview/:id`, `/brief/:id`, `/shelf`, `/data`, `/evaluation`) rather than toggled sections. The nine things under "What the interface must keep" all still hold. See `docs/overnight/REVIEW.md` and `docs/overnight/DESIGN.md`; check changes with `node scripts/ui-check.js`.
+
 Read `AGENTS.md` first: it is the brief and the rules. This file is the hand-over for someone changing the interface. `docs/STATUS.md` has the current facts, spend and the decisions waiting on Alex; update and commit it at the end of every session.
 
 ## What the product is, in one paragraph
