@@ -292,6 +292,7 @@ function sealHtml() {
 function paintDoc() {
   $('#mdoc').innerHTML = mandateDoc();
   $('#print-mandate')?.addEventListener('click', () => window.print());
+  $('#md-mandate')?.addEventListener('click', downloadMarkdown);
   paintDocScroll();
 }
 
@@ -310,7 +311,7 @@ function docHtml(pack) {
     <div class="doc-kicker"><span>Investment mandate · Giving policy statement</span><span>${signed ? `Signed ${esc(dateTime(s.first_read.at))}` : 'Draft'}</span></div>
     <h2 class="doc-title">${s.persona ? 'Mandate of the demo funder' : 'The funder\'s mandate'}</h2>
     <div class="doc-meta"><span>Ref. ${esc(s.id)}</span><span>Opened ${esc(dateTime(s.created_at))}</span>${s.persona ? '<span>Fictional funder: scripted answers replayed at speed, so the times are compressed</span>' : ''}<span>Quoted verbatim; tool inferences labelled</span></div>
-    ${signed && !pack ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px" class="no-print"><button class="btn sm" type="button" id="print-mandate">Print or save as PDF</button><a class="btn sm" href="/api/sessions/${esc(s.id)}/export" download="thesismap-mandate-${esc(s.id)}.json">Export record (JSON)</a></div>` : ''}
+    ${signed && !pack ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px" class="no-print"><button class="btn sm" type="button" id="print-mandate">Print or save as PDF</button><a class="btn sm" href="/api/sessions/${esc(s.id)}/export" download="thesismap-mandate-${esc(s.id)}.json">Export record (JSON)</a><button class="btn sm" type="button" id="md-mandate">Download as text (Markdown)</button></div>` : ''}
     <div class="doc-body">
     ${sec('1', 'Objectives', 'What the giving should change', words('goal'))}
     ${sec('2', 'Beliefs', 'How it goes wrong, in the funder\'s words', words('worry'))}
@@ -333,4 +334,38 @@ function paintDocScroll() {
       if (r.bottom > window.innerHeight - 24 || r.top < 0) window.scrollBy({ top: r.top < 0 ? r.top - 80 : Math.min(r.top - 120, r.bottom - window.innerHeight + 48), behavior: reduce ? 'auto' : 'smooth' });
     }
   }
+}
+
+// The signed mandate as plain text, for a memo or a board paper elsewhere. Built from the stored words, verbatim.
+function downloadMarkdown() {
+  const s = state.session;
+  const q = (t) => String(t).split('\n').map((l) => `> ${l}`).join('\n');
+  const said = (kind) => s.statements.filter((x) => x.kind === kind).map((x) => q(x.text)).join('\n\n') || '_Not stated._';
+  const lines = [`# ${s.persona ? 'Mandate of the demo funder (fictional)' : "The funder's mandate"}`, '',
+    `Ref. ${s.id} · opened ${dateTime(s.created_at)} · signed ${dateTime(s.first_read?.at)}. Quotations are verbatim; tool inferences are labelled.`, '',
+    '## 1. Objectives', '', said('goal'), '', '## 2. Beliefs', '', said('worry'), '',
+    '## 3. Threat models adopted (tool inference, marked by the funder)', '',
+    ...s.funder.templates.map((t) => `- ${templateName(t.id)}: ${(TSTATUS[t.status] || ['', t.status])[1]}`), '',
+    '## 4. Challenges to the consensus view', ''];
+  for (const t of s.turns.filter((x) => x.card?.type === 'crux')) {
+    const c = t.card;
+    const ref = (x) => x.ref?.template === c.template && x.ref?.step === c.step;
+    const stance = s.statements.find((x) => x.kind === 'crux' && ref(x));
+    const reason = s.statements.find((x) => x.kind === 'crux_reason' && ref(x));
+    const v = stance ? (VERDICT[stance.ref?.choice] || ['', 'Recorded'])[1] : 'Not answered';
+    lines.push(`### ${c.step_label} (${c.template_name}): ${v}`, '', `Consensus view: ${c.standard_view}${c.source?.url ? ` Source: ${c.source.title || c.source.author} <${c.source.url}>` : ''}`, '');
+    if (stance) lines.push(q(stance.text), '');
+    if (reason) lines.push(q(reason.text), '');
+  }
+  const m = s.funder.money;
+  lines.push('## 5. Lessons from past grants', '', said('past_grants'), '', '## 6. Ticket size and budget', '', said('grant_size'), '', said('budget'), '',
+    `Tool inference: typical ticket ${money(m.typical_grant?.best)} (range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)}); annual budget ${money(m.total_budget)}.`, '',
+    '## 7. Constraints', '', said('constraints'), '');
+  if (s.statements.some((x) => x.kind === 'correction')) lines.push('## 7a. Amendments', '', said('correction'), '');
+  lines.push('## 8. Pre-commitment record (sealed)', '', s.first_read ? q(s.first_read.text) : '_Not recorded._', '', s.first_read ? `Sealed ${dateTime(s.first_read.at)}, before any recommendation was shown.` : '');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/markdown' }));
+  a.download = `thesismap-mandate-${s.id}.md`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
