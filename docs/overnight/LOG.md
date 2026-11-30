@@ -84,3 +84,4 @@
 - 06:52 PST: the phone "14 step and crux" shots showed the options list, not a step: the ui-check matched "differs" but phone labels say "You differ", and the miss was swallowed. Now selects `li.disputed .mv-step` and waits for the step sheet. Phone-dark checked (PASS); the 07:00 full run regenerates the rest.
 - 06:54 PST: the phone "08 reveal" shots showed the top of the page (the words). The ui-check now scrolls to "3 Funding options", clearing the sticky top bar. Phone-light checked (PASS); the 07:00 full run regenerates both themes.
 - 06:55 PST: the phone "12 money" shots caught the sheet mid-slide; the ui-check now waits for it to settle. Phone-light checked (PASS).
+- 06:56 PST: bug from the 06:21 pressed-state change: opening another sheet over the shortlist left `aria-expanded="true"` on the Shortlist button (wrong for screen readers, and it looked pressed). `openSheet` now resets it. Quick desktop ui-check PASS; the 07:00 full run covers the rest.

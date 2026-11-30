@@ -255,6 +255,7 @@ function restoreFocus(fallbackId) {
 function openSheet(kind, id, opts = {}) {
   rememberOpener();
   state.panel = { mode: 'sheet', kind, id, ...opts };
+  $('#btn-shortlist').setAttribute('aria-expanded', 'false'); // a sheet replaces the shortlist
   refreshPanel();
   if (!opts.noFocus) $('#pn-close')?.focus({ preventScroll: true });
   document.body.dataset.panel = 'open';
