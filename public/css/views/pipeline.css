@@ -270,3 +270,22 @@
 .pl-below { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 11.5px; color: var(--muted); }
 .pl-below svg { width: 12px; height: 12px; flex: none; }
 .pl-table .fit-meter .bar { width: 52px; }
+
+/* Phones: denser cards. Labels only where the value is not self-explanatory; addresses as one line. */
+@media (max-width: 760px) {
+  .pl-table tr.pl-row, .pl-table tr.pl-row:has(td.c-rank .faint) {
+    row-gap: 6px; padding: 12px 14px; grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "rank title title" "gate gate fit" "addr addr addr" "ask ask closes" "claims claims decision";
+  }
+  .pl-table tr.pl-row:has(td.c-rank .faint) { grid-template-areas: "title title title" "gate gate fit" "addr addr addr" "ask ask closes" "claims claims decision"; }
+  .pl-table td.c-ask { display: flex !important; gap: 8px; align-items: baseline; }
+  .pl-table td.c-gate::before, .pl-table td.c-fit::before, .pl-table td.c-addr::before, .pl-table td.c-ask::before, .pl-table td.c-closes::before, .pl-table td.c-decision::before { display: none !important; }
+  .pl-table td.c-claims::before { margin-bottom: 2px !important; }
+  .pl-table td.c-addr .pl-step { display: inline; -webkit-line-clamp: unset; font-size: 12.5px; color: var(--ink-2); }
+  .pl-table td.c-addr .pl-sub { display: none; }
+  .pl-table td.c-closes, .pl-table td.c-decision { font-size: 12.5px; }
+  .pl-table td.c-closes .pl-sub, .pl-table td.c-closes br { display: none; }
+  .pl-table td.c-claims { display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .pl-table td.c-claims .pl-tally { margin-top: 0; }
+  .pl-table td.c-claims .pl-twrap2 { grid-auto-flow: column; align-items: center; gap: 8px; }
+}
