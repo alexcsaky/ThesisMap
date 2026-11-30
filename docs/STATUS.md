@@ -88,6 +88,14 @@ Nothing half-done. Next steps, in priority order:
 
 ## Waiting on Alex
 
+**From the Version B (Committee) overnight build** (details in `docs/overnight/REVIEW.md`, "Waiting on Alex"; each has a default and is reversible):
+- Waived passes are sized within the $10k small-ask ceiling on every Committee screen (`portfolio_waiver_capped`); the engine's own allocator still sizes them like any grant. Decide whether the engine default should change.
+- Rule-based research calls a claim "partly supported" when only a cited work or page exists; the Committee screens mark these "reference only" and count them apart. Consider a separate engine status.
+- The gate's track-record reason says "verified signals" even when they are tool-research findings; reworded on screen only.
+- CSV exports neutralise spreadsheet formulas (`src/csv.js`).
+- Set `GITHUB_TOKEN` so repository claims can be checked; clear `data/local/sessions/` before demoing on a test machine.
+- Merge the branch by squash: its history holds about 1.9 GB of superseded screenshots.
+
 **To go live on Modal (about 5 minutes, steps in `docs/deploy.md`):** add GitHub repository secrets `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET`; create the Modal secret `thesismap` with `THESISMAP_PASSWORD` and `THESISMAP_ANTHROPIC_API_KEY`; then run the "Deploy to Modal" workflow.
 
 Defaults were chosen for each of these so work could carry on.
