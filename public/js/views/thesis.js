@@ -276,7 +276,7 @@ function drawComposer(s) {
   $('#th-send span').textContent = fr ? 'Record and lock' : 'Send';
   $('#th-send').innerHTML = `${icon(fr ? 'lock' : 'arrowRight')}<span>${fr ? 'Record and lock' : 'Send'}</span>`;
   $('#th-input').placeholder = fr ? 'What would you fund today, and roughly how much?' : 'Answer in your own words…';
-  const hint = fr ? 'Locked once recorded. Enter adds a new line; press the button (or Ctrl+Enter) when ready.' : stage === 'crux' && !lt?.departure ? 'Choose an answer, or explain in your own words. Any question can be skipped.' : stage === 'summary' ? 'Type a correction and it is added in your words, or choose “Looks right now” to go on.' : stage === 'results' ? '' : lt?.hint && lt?.stage !== 'first_read' ? '' : 'Enter to send · Shift+Enter for a new line';
+  const hint = fr ? 'Locked once recorded. Enter adds a new line; press the button (or Ctrl+Enter) when ready.' : stage === 'crux' && !lt?.departure ? 'Choose an answer, or explain in your own words. Any question can be skipped.' : stage === 'summary' ? 'Type a correction and it is added in your words, or choose “Looks right” to go on.' : stage === 'results' ? '' : lt?.hint && lt?.stage !== 'first_read' ? '' : 'Enter to send · Shift+Enter for a new line';
   $('#th-hint').textContent = hint;
   const busy = !!state.sending;
   $('#th-send').disabled = busy; $$('button', chips).forEach((b) => { b.disabled = busy; });
