@@ -68,3 +68,7 @@
 - **Mon 30 Nov 06:03 PST** · Reviewed the walkthrough video frame by frame: after a crux answer the camera now shows the step the answer is about (not the card at the foot of the words band); the walkthrough script's visibility test no longer skips the funding decision (104 s, 11.6 MB).
 - **Mon 30 Nov 06:15 PST** · Hand-over started. Found and fixed while making the fallback shots: two gaps on the same step shared an id, so one was drawn empty (only seen when a step has two gaps); routes now say 'and 2 gaps'. Final screenshot set, fallback pair and walkthrough regenerated; screenshots and video now committed.
 - **Mon 30 Nov 06:21 PST** · Top-bar Transcript and Shortlist buttons show a pressed state while open. Screenshots regenerated (UI check passes). Feature work stops here; hand-over checks follow.
+
+## 06:27 PST: hand-over verification
+
+- Fresh clone of the pushed branch (1b87725): `npm test` 33 pass, 0 fail; `ui-check --quick` against it on port 3008: PASS (no console errors, no failed requests, no sideways scrolling). Server stopped, clone removed.
