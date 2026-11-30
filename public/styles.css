@@ -559,6 +559,10 @@ body[data-busy] .composer { opacity: .7; }
 .sh-title a { text-decoration-thickness: 1px; }
 .sh-sub { color: var(--ink-2); margin: 0 0 10px; font-size: 13px; }
 .what { margin: 8px 0 4px; color: var(--ink-2); }
+.route-line { margin: 8px 0; padding: 8px 10px; border-left: 4px solid var(--tm); background: var(--surface-2); border-radius: 0 8px 8px 0; font-size: 12.5px; line-height: 1.6; }
+.route-line b { color: var(--tm); }
+.rl-k { display: block; font: 750 9.5px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.rl-words { font: 400 14px var(--serif); background: color-mix(in srgb, var(--tm) 14%, transparent); box-shadow: inset 0 -1.6px 0 var(--tm); padding: 0 3px; border-radius: 3px 3px 0 0; }
 .fr-note { margin: 6px 0; font-size: 12.5px; color: var(--research); font-weight: 600; }
 .sec { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; }
 .sec h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; font: 650 14px/1.3 var(--sans); margin: 0 0 6px; }

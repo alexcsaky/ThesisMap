@@ -36,3 +36,4 @@
 - **Mon 30 Nov 02:51 PST** · A tall map now fits the width and reads from the top (87% at 1440 px, 95% at 1920 px, was 78%). Zoom and key moved into a left gutter so no control covers the funder's words.
 - **Mon 30 Nov 02:55 PST** · Tablet width (1024 px) checked: top bar compacts and the route strip steps aside when a panel leaves no room.
 - **Mon 30 Nov 03:00 PST** · Presenter conveniences: the Demo button becomes Stop while the persona plays; the data panel offers 'Show them on the map' for private uploads.
+- **Mon 30 Nov 03:04 PST** · Option sheet opens with 'Your route here': the funder's phrases, threat model, step and stance, so phones get the chain too.

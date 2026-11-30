@@ -1,6 +1,6 @@
 // The right-hand panel: the ranked shortlist (synchronised with the canvas both ways) or a sheet for whatever is
 // selected on the map. Gate always comes before fit; every claim carries a status and a source.
-import { $, $$, esc, link, money, pct, when, clock, api, toast, tmColour, KIND_LABEL, STANCE_LABEL, DISPUTED, VERDICT } from './util.js';
+import { $, $$, esc, link, money, pct, when, clock, api, toast, tmColour, KIND_LABEL, STANCE_LABEL, STANCE_SHORT, DISPUTED, VERDICT } from './util.js';
 import { optionSummary } from './layout.js';
 
 let A = {};
@@ -77,6 +77,7 @@ export function optionHtml(state, x) {
     <p class="sh-sub">${o.who?.org ? `Organisation: ${esc(o.who.org.name)}` : `Listed by ${esc(o.who?.name || 'unknown')}`} · asks ${money(o.amount?.min)}${o.amount?.ideal && o.amount.ideal !== o.amount.min ? ` to ${money(o.amount.ideal)}` : ''} <span class="badge verified" title="Platform field">${esc(o.amount?.status || 'platform field')}</span>${o.closes_at ? ` · closes ${esc(when(o.closes_at, { dateStyle: 'medium' }))}` : ''}${(o.also_listed || []).map((a) => ` · also on ${link(a.url, a.source)}`).join('')}</p>
     ${x.fallback ? '<div class="banner warn" role="alert"><b>Possibly low quality, but the only close match.</b> This option failed the quality gate; it is shown because nothing that fits passed.</div>' : ''}
     ${named ? `<p class="fr-note">You named this in your first read (${esc(named.matched_on)}).</p>` : inFR ? '<p class="fr-note">This kind of work was in your first read.</p>' : ''}
+    ${routeLine(state, x)}
     <p class="what"><span class="badge claimed">claimed by applicant</span> ${esc(o.what)}</p>
 
     <section class="sec gate-sec"><h3><span class="sec-n">1</span> Quality gate <span class="gate-chip lg ${g.passed ? 'pass' : 'fail'}">${g.passed ? 'Passed' : 'Failed'}</span></h3>
@@ -116,6 +117,18 @@ export function optionHtml(state, x) {
       <p class="sec-note">Decisions go into the decision log with what the tool showed at the time.</p>
     </section>`}
   </article>`;
+}
+
+// The chain from the funder's own phrases to this option, as one line (the map shows the same as routes).
+function routeLine(state, x) {
+  const p = x.fit.paths[0];
+  if (!p) return '';
+  const m = state.session.matches?.find((mm) => mm.template === p.template);
+  const phrases = [...new Set((m?.evidence || []).flatMap((e) => e.phrases))].slice(0, 2);
+  const ft = state.session.funder.templates.find((t) => t.id === p.template);
+  const stance = ft?.steps?.[p.step];
+  return `<p class="route-line" style="--tm:${tmColour(p.template)}"><span class="rl-k">Your route here</span>
+    ${phrases.length ? `${phrases.map((ph) => `<q class="rl-words">${esc(ph)}</q>`).join(' ')} → ` : ''}<b>${esc(p.template_name)}</b> → ${esc(p.step_label)}${stance && STANCE_SHORT[stance] ? ` <span class="muted">(${esc(STANCE_SHORT[stance].toLowerCase())})</span>` : ''}</p>`;
 }
 
 const RS_STEPS = ['Claims: extract checkable claims and look for public evidence', 'Past delivery: earlier funded projects and their reports', 'Structured reading: map the theory of change to your steps', 'Review evidence: budget against comparable grants, prior work'];
