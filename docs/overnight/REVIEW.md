@@ -65,7 +65,7 @@ Independent subagents reviewed the screenshots four times, ran an accessibility 
 - **The pushback's "known challenge" comes from the library and is not matched to the direction of the funder's departure.** In the persona run, the funder departs from the scheming argument by saying it can happen *earlier*, and the library offers the counting-argument critique, which says it is *less* likely. The interface now labels it "a known challenge to the standard view" and "if that challenge is right", not "your position". Choosing a departure that matches the funder's direction is an engine change (`src/elicitation.js`).
 - **Keyword matching can miss a negation.** "I am *less* worried about a sudden intelligence explosion" is still matched to the automated AI R&D model; the funder rejects it at the confirmation step, and the brief strikes the inference through.
 - **Private uploads are parsed by the engine without validation** (`src/private.js`): the Data page now refuses malformed files before sending them, but a client calling the endpoint directly can still upload a null row (which makes `/results` fail) or amounts like "$1m", which the engine reads as $1. Amounts in other currencies are read as dollars. A server-side check would be a behaviour change to the engine, so it was left for Alex.
-- **Every "New brief" creates a session on the server**, including abandoned ones; the shelf hides those with no answers.
+- **Every "New brief", and every visit to `/` with no stored session, creates a session on the server**, including abandoned ones; the shelf hides those with no answers. Creating the session on the first answer instead would change the interview flow, so it was left.
 
 ## Waiting on Alex
 
