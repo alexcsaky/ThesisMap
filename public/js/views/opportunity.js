@@ -100,7 +100,7 @@ function headerHtml(x, nav, row) {
   `;
 }
 function decisionFact(d) {
-  if (!d) return '<span class="op-big sm muted">Undecided</span><span class="op-fsub">Fund, Maybe or Pass</span>';
+  if (!d) return '<span class="op-big sm muted">Undecided</span><span class="op-fsub"><button type="button" class="link-btn op-jump" data-jump="op-decide-slot">Fund, Maybe or Pass</button></span>';
   return `<span class="op-dec ${esc(d.decision)}">${esc(DEC_LABEL[d.decision] || d.decision)}${d.amount ? ` <span class="amt">${money(d.amount)}</span>` : ''}</span><span class="op-fsub">${esc(relTime(d.at))}</span>`;
 }
 
@@ -675,6 +675,13 @@ export async function render(host, { id, query = {} } = {}) {
     sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     sec.setAttribute('tabindex', '-1'); sec.focus({ preventScroll: true });
   }));
+  host.addEventListener('click', (e) => {
+    const j = e.target.closest('[data-jump]');
+    const el = j && document.getElementById(j.dataset.jump);
+    if (!el) return;
+    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    el.querySelector('button, input, textarea')?.focus({ preventScroll: true });
+  });
   $('#op-copy', host)?.addEventListener('click', async () => { toast((await copyText(id)) ? 'ID copied' : 'Could not copy the ID', { kind: 'info' }); });
 
   // j / k between options

@@ -415,3 +415,9 @@ button.op-tally[aria-pressed="true"] .badge { box-shadow: 0 0 0 2px var(--accent
 .op-evd-wrap { margin-top: 8px; }
 .op-evd-wrap > summary { font-size: 12.5px; color: var(--muted); }
 .op-evd-wrap[open] > summary { margin-bottom: 6px; }
+
+/* phones: read the gate, fit and claims before the decision form; the header's decision fact jumps to it */
+@media (max-width: 760px) {
+  .op-grid { grid-template-areas: "main" "decide" "side"; }
+}
+.op-jump { font-size: inherit; text-align: left; }
