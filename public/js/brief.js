@@ -104,6 +104,7 @@ export async function renderBrief(main, id) {
   fillSec('s4', s4(r));
   renderMap($('#map-figure'), r.map, ctx.s);
   fillSec('s3', s3(ctx.s));
+  $('#s3-body')?.insertAdjacentHTML('beforeend', departureEffect(ctx.s, r));
   fillSec('s5', s5(ctx.s, r));
   fillSec('s6', s6(r));
   wireProfiles($('#s6'), ctx, refreshDecisions);
@@ -311,6 +312,21 @@ function optionsForStep(tid, sid) {
   const hits = r.shortlist.map((x, i) => ({ x, i })).filter(({ x }) => x.fit.paths.some((p) => p.template === tid && p.step === sid));
   const ref = state.stepRefs[`${tid}:${sid}`];
   return `<p class="dep-opts sans small"><span class="label">In this brief</span> ${hits.length ? `${hits.length === 1 ? 'One option addresses' : `${hits.length} options address`} this step: ${hits.map(({ x, i }) => `<a href="#${profileAnchor(x)}" title="${esc(x.opportunity.title)}">6.${i + 1}</a>`).join(', ')}.` : 'No shortlisted option addresses this step; see <a href="#s8">what is missing</a>.'}${ref ? ` The argument: <a href="#${ref.id}">${esc(ref.label)}</a>.` : ''}</p>`;
+}
+
+// What the departures did to the ranking, computed from the fit paths: which options rest mainly on a disputed step.
+function departureEffect(s, r) {
+  const disputed = new Set();
+  for (const ft of s.funder.templates) for (const [st, pos] of Object.entries(ft.steps)) if (['depart', 'partly', 'reject_framing', 'reject'].includes(pos)) disputed.add(`${ft.id}:${st}`);
+  if (!disputed.size) return '';
+  const top = r.shortlist.slice(0, 5);
+  const resting = r.shortlist.map((x, i) => ({ x, i })).filter(({ x }) => x.fit.paths[0] && disputed.has(`${x.fit.paths[0].template}:${x.fit.paths[0].step}`));
+  const topResting = resting.filter(({ i }) => i < 5);
+  const text = !resting.length
+    ? `None of the ${r.shortlist.length} options rests mainly on a step you dispute: their strongest paths run through steps you accept or were not asked about. Your departures lower the weight of some secondary paths, so they move the ranking only at the margins.`
+    : `${resting.length === 1 ? 'One option rests' : `${cap(words(resting.length))} options rest`} mainly on a step you dispute (${resting.map(({ x, i }) => `<a href="#${profileAnchor(x)}">6.${i + 1}</a>`).join(', ')}), and ${topResting.length ? `${words(topResting.length)} of ${topResting.length === 1 ? 'them is' : 'them are'} in the top five` : 'none is in the top five'}: your departures weight ${resting.length === 1 ? 'it' : 'them'} down, so if you are wrong to depart, ${resting.length === 1 ? 'it would' : 'they would'} rank higher.`;
+  void top;
+  return passage(`<h3 class="sub">What your departures do to the shortlist</h3><p>${text}</p>`, `<div class="inference"><span class="label">Tool inference</span>Computed from each option’s strongest path to your threat models.</div>`);
 }
 
 // ---------- 4. The map ----------

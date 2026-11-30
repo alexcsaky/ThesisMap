@@ -45,3 +45,4 @@
 - 02:43 — Cycle 27: print: profiles flow on from one another (each header kept with its gate), notes in two columns at 7.5 pt; no near-empty pages; 49 pages.
 - 02:46 — Cycle 28: the interview's tool-inference column grouped by kind (threat models, your stance on each step, money, limits), without the repeated 'Read as:'.
 - 02:54 — Cycle 29: on phones each profile's at-a-glance line has 'Decide on this option ↓' (the decision control sits 3,400 px below the title there); comparison columns tightened; walkthrough re-recorded (13.6 MB, follows the demo script).
+- 02:57 — Cycle 30: section 3 ends with 'What your departures do to the shortlist', computed from each option's strongest path (for the persona: none of the 15 rests mainly on a disputed step, so the departures move the ranking only at the margins). An honest answer to what the pushback changed.
