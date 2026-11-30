@@ -34,6 +34,7 @@ No key is needed. Press **Play demo** in the left rail to watch the fictional fu
 - **Words to use**: AgentDojo passed *with waiver* (small ask, nothing verified); Benchmark Reporting Census passed *on research*. Paper 14's verified grant ($22k) is funding to the same project, so it is not an independent track record (the paper says so under Risks).
 - **The back-test**: the difference between gate passes and fails is not significant (p = 0.11), and the screen says so; present it as indicative, not as validation. The chat-model comparison is illustrative: the chat model never saw the listings.
 - **Paper 14 ranks 14 of 15 on fit**: the button opens the best-evidenced paper, not the best fit. Fit and diligence are separate on purpose.
+- **Use the demo funder.** Off the scripted path the engine is weakest on the own-chain route and on ticket answers given in words (Waiting on Alex 9).
 - **Avoid** the *Uncapped* allocation switch, *Show unfinished drafts* and opening other sessions in Minutes during the demo.
 
 ## Screenshots and walkthrough
@@ -77,5 +78,11 @@ Defaults were chosen so the work could carry on; each is reversible.
    - **No threat model covers misuse** (bio or cyber) or concentration of power. The library's six are all misalignment or disempowerment, so such a funder gets "could not match confidently" and a pipeline that does not reflect them.
    - **A free-text answer to a challenge** ("Partly. The labs race, yes, but…") is weighted as agreement. This version now says "you answered in your own words; the tool read it as agreement" wherever that weight is used.
    - **A counter-position with no citation**: power-seeking's "Strong incentives to deploy autonomous agents" departure ("Autonomous agents are already being deployed…") has no source in `data/library/`; the mandate now says so instead of leaving the line blank.
+   - **A second test, a small-ticket field-building donor who chose "own chain"**:
+     - The own chain is built from every sentence of the beliefs answer, so "Honestly I'm not sure." becomes a step. Fit, the pipeline and the allocation then rest on it ("Largest step exposure 100% · Honestly I'm not sure.").
+     - The funder's objective (grow the field) is not used for fit, so 18 field-building options that pass diligence never reach the pipeline.
+     - The own-chain path asks no challenge.
+     - The allocator sized one grant at $16k against a stated $15k maximum ("co-funding needed").
+     - The same ticket parsing fault (a yearly total read as the top of the range) appears again.
    Default: engine unchanged before the demo. Fix the parser and add a misuse template to `data/library/` after.
 10. **Build step.** None added (plain ES modules, no framework); none needed for this version.
