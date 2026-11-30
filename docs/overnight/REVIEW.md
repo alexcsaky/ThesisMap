@@ -47,7 +47,7 @@ No build step and no framework. ES modules in `public/js/`: `app` (router), `sta
 - sideways scrolling at 390 px;
 - text squeezed into a narrow column in print;
 - focus not landing where it should (after a decision, and when Escape closes the evidence);
-- the demo persona posting into the reader's own interview after Back; a quick-answer click dropping text in the box; a skip shown as a quotation; a finished interview not saying so; an unreadable amount being recorded; an unknown path not saying so;
+- the demo persona posting into the reader's own interview after Back; a failed request during the demo locking the reader's interview; a quick-answer click dropping text in the box; a skip shown as a quotation, or typed words that look like one not quoted; a finished interview not saying so; an unreadable amount being recorded; an unknown path not saying so;
 - a contents link or Back rebuilding the brief;
 - an axe-core accessibility violation (WCAG 2.1 A and AA) on the interview, threat-model step, brief, shelf, Data or Evaluation, in every size and theme;
 - **hostile data**: every untrusted string in the results, session and persona replaced by an injection payload and every URL by `javascript:`; numbers too (in the results, status, config, library, shelf list and evaluation data). The brief, shelf, Data and Evaluation are opened, and the check fails if anything is rendered as markup.
