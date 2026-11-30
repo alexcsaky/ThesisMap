@@ -103,7 +103,7 @@ export async function send(input) {
 // of the new card (the threat-model step has no text box). Leaves focus alone if it is still somewhere sensible.
 function restoreFocus() {
   const a = document.activeElement;
-  if (a && a !== document.body && a.isConnected) return;
+  if (a && a !== document.body && a.isConnected && a.offsetParent !== null) return;
   const ta = $('#th-input');
   if (ta && ta.offsetParent && !ta.disabled) { ta.focus({ preventScroll: true }); return; }
   const live = [...document.querySelectorAll('#th-turns .turn[data-live="1"]')].at(-1);
