@@ -10,7 +10,7 @@ ThesisMap rebuilt as a SaaS console in the tradition of the Stripe Dashboard, th
 git checkout claude/overnight-a-console
 npm install
 npm start            # http://localhost:3000, no key needed
-node scripts/ui-check.js   # plays the demo persona end to end; screenshots to docs/overnight/shots/
+npm run ui-check     # plays the demo persona end to end; screenshots to docs/overnight/shots/
 ```
 
 No build step and no framework: plain ES modules in `public/js/`, CSS in `public/css/`, fonts vendored in `public/vendor/` (Inter, Source Serif 4 italic, JetBrains Mono; all SIL OFL). Works offline and same-origin, so it runs behind the hosted app's Basic auth unchanged.
