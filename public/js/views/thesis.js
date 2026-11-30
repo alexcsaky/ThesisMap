@@ -48,7 +48,7 @@ export async function render(host) {
     </section>
     <aside class="th-panel" id="th-panel" aria-label="Your thesis so far" tabindex="0"></aside>
   </div>`;
-  // On a phone the conversation fills the screen below the header, so the reply box is visible without scrolling.
+  // The conversation fills the screen below the header (laptop or phone), so the reply box is visible without scrolling.
   const fitConvo = (e) => {
     const c = $('.th-convo', host);
     if (!host.isConnected || !c) { removeEventListener('resize', fitConvo); ro?.disconnect(); return; }
