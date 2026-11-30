@@ -6,16 +6,26 @@ import { $$, esc, ty, link, api, cap, toast, glyph } from './util.js';
 const passage = (text, margin = '', cls = '') => `<div class="passage ${cls}"><div class="text">${text}</div><div class="margin">${margin}</div></div>`;
 const LEVEL_MARK = { 'likely gap': glyph('claimed'), 'active elsewhere': glyph('verified'), 'partly covered': glyph('supported') };
 
+const STANCE = { agree: 'you accept this step', depart: 'you depart from the standard argument here', partly: 'you partly accept this step', emphasised: 'you stressed this step', reject_framing: 'you reject the framing' };
+// Why it is a gap, from the engine's counts (the engine's own sentence is kept on hover).
+function whyGap(g) {
+  const kind = esc(g.intervention_name.toLowerCase());
+  const lead = g.supply_passing === 0
+    ? (g.supply_any === 0 ? `No open funding ask works on this step through ${kind}, whether or not it would pass the gate.` : `No open ask that passes the quality gate works on this step through ${kind}; ${g.supply_any === 1 ? 'one does' : `${g.supply_any} do`}, but ${g.supply_any === 1 ? 'it fails' : 'they fail'} the gate.`)
+    : `Only ${g.supply_passing === 1 ? 'one open ask' : `${g.supply_passing} open asks`} that ${g.supply_passing === 1 ? 'passes' : 'pass'} the gate ${g.supply_passing === 1 ? 'works' : 'work'} on this step through ${kind}.`;
+  return `<span title="${esc(g.why_gap)}">${lead}</span>`;
+}
+
 export function gapsHtml(gaps, s, status) {
   if (!gaps?.length) return passage('<p class="lede">No clear gaps: every step you weighted has open work that passes the gate.</p>');
   const talent = status?.private?.talent > 0;
   const intro = passage(`<p class="lede">These are steps in your threat models where little or no open work passes the gate. For each, the tool sketches what a project could look like and names people whose public work touches it. The plans are starting points written by the tool; the people are suggestions for you to check, drawn from public sources, with no contact details.</p>`);
   return intro + gaps.map((g, i) => {
     const people = g.people.slice(0, 6);
-    return passage(`<h3 class="sub"><span class="subn">8.${i + 1}</span> ${ty(g.title)}</h3>
-      <p class="faint small sans">${esc(g.template_name)} · step: ${esc(g.step_label)}</p>
+    return passage(`<h3 class="sub"><span class="subn">8.${i + 1}</span> ${esc(g.step_label)}</h3>
+      <p class="gap-kicker sans"><span class="label">Missing</span> ${esc(g.intervention_name)} <span class="faint">· ${esc(g.template_name)}${g.step_state && g.step_state !== 'unanswered' ? ` · ${esc(STANCE[g.step_state] || g.step_state)}` : ''}</span></p>
       <p>${ty(g.what)}</p>
-      <p class="muted">${ty(g.why_gap)}</p>
+      <p class="muted">${whyGap(g)}</p>
       <div class="gap-plan">
         <p class="label">A starting plan <span class="faint">(written by the tool)</span></p>
         <ol>${g.first_steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
