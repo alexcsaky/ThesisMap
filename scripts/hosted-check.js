@@ -72,7 +72,7 @@ const freePort = () => new Promise((resolve) => { const s = createNetServer(); s
     // First visit with no sessions, then the demo persona.
     {
       const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, ...creds });
-      await ctx.addInitScript(() => { try { localStorage.setItem('thesismap.demoSpeed', '0.2'); } catch { /* storage */ } });
+      await ctx.addInitScript(() => { try { localStorage.setItem('thesismap.demoSpeed', '0.3'); localStorage.setItem('thesismap.demoMode', 'auto'); } catch { /* storage */ } });
       const page = await ctx.newPage(); watch(page, 'first visit');
       await page.goto(`${base}/`); await page.waitForLoadState('networkidle'); await page.waitForTimeout(600);
       if (await dead(page)) fail('first visit: the welcome screen failed to load');
@@ -81,11 +81,15 @@ const freePort = () => new Promise((resolve) => { const s = createNetServer(); s
       const figs = await page.locator('.ov-hf .n').allInnerTexts();
       if (figs[0] && /\d/.test(figs[0])) ok(`welcome shows real figures (${figs.slice(0, 3).join(', ')})`); else fail(`welcome figures missing (${figs.join(', ')})`);
       if (SHOTS) await page.screenshot({ path: join(SHOTS, 'hosted-welcome.png') });
-      await page.click('#demo-btn');
-      await page.waitForURL(/#\/thesis/, { timeout: 15000 }).catch(() => fail('demo persona did not open the Thesis'));
-      await page.waitForURL(/#\/overview/, { timeout: 180000 }).catch(() => fail('demo persona did not reach the Overview'));
-      await page.waitForTimeout(1500);
-      if (await page.locator('.ov-funnel').count()) ok('demo persona reaches the Overview with the funnel'); else fail('no funnel after the demo persona');
+      // The guided demo: every beat must wait for its region (slow replies with Claude on), never run ahead.
+      const { playGuided } = await import('./demo-frames.js');
+      const g = await playGuided(page, { label: 'hosted', out: SHOTS, timeout: 300000 });
+      if (g.reachedEnd && g.seen.length >= 12) ok(`guided demo: ${g.seen.length} beats in ${g.seconds.toFixed(0)}s, ends on "Your turn"`);
+      else fail(`guided demo stopped after ${g.seen.length} beats (${g.seen.at(-1) || 'none'})`);
+      // Each beat's region was on screen when its caption showed (demo-frames waits for the light, not a timer).
+      await page.click('.tour-cap button:has-text("Explore this one")').catch(() => fail('no "Explore this one" at the end'));
+      await page.goto(`${base}/#/overview`); await page.waitForLoadState('networkidle'); await page.waitForTimeout(1500);
+      if (await page.locator('.ov-funnel').count()) ok('the demo thesis opens on the Overview with the funnel'); else fail('no funnel after the demo persona');
       if (SHOTS) await page.screenshot({ path: join(SHOTS, 'hosted-overview.png') });
       await ctx.close();
     }

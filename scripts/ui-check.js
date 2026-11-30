@@ -138,8 +138,14 @@ async function demoRun(browser, base) {
   else notes.push('first-read prompt passed too quickly to capture');
   if (await page.waitForSelector('.locked-card', { timeout: 60000 }).then(() => true).catch(() => false)) await shot(page, 'thesis-locked', 'desktop', 'light', { full: false });
   else notes.push('lock card passed too quickly to capture');
-  // Demo hands over to the Overview by itself.
-  await page.waitForURL(/#\/overview/, { timeout: 30000 });
+  // The guided demo runs its beats (thesis, overview, one option) and ends on "Your turn".
+  await page.waitForSelector('.tour.is-end', { timeout: 180000 });
+  const beatsShown = await page.evaluate(() => Number(document.documentElement.dataset.tourBeat || 0));
+  if (beatsShown >= 12) ok(`guided demo shows ${beatsShown} beats and ends on "Your turn"`); else fail(`guided demo ended after ${beatsShown} beats`);
+  await shot(page, 'demo-end', 'desktop', 'light', { full: false });
+  await page.click('.tour-cap button:has-text("Explore this one")');
+  if (await page.locator('.tour').count()) fail('the demo layer stayed after "Explore this one"');
+  await go(page, '#/overview');
   await settle(page, 700);
   await page.waitForTimeout(1600); // the arrival count-up after the lock
   if (await page.locator('.ov-funnel').count()) ok('overview shows the pipeline funnel'); else fail('overview funnel missing after first read');

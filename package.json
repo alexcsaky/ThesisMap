@@ -16,7 +16,8 @@
     "walkthrough": "node scripts/walkthrough.js",
     "hand-test": "node scripts/hand-test.js",
     "word-count": "node scripts/word-count.js",
-    "hosted-check": "node scripts/hosted-check.js"
+    "hosted-check": "node scripts/hosted-check.js",
+    "demo-frames": "node scripts/demo-frames.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0"
