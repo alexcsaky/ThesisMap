@@ -80,7 +80,7 @@ function decisionsTable(decs) {
 function researchLine(r) {
   if (!r) return '';
   const t = r.tally || {};
-  const parts = Object.keys(VERDICT_LABEL).filter((k) => t[k]).map((k) => `${t[k]} ${VERDICT_LABEL[k]}`);
+  const parts = Object.keys(VERDICT_LABEL).filter((k) => t[k]).map((k) => `${t[k]} ${VERDICT_LABEL[k]}${k === 'partly supported' && r.reference_only ? (r.reference_only === t[k] ? ' (references only)' : ` (${r.reference_only} references only)`) : ''}`);
   return `<li>Tool research ${esc(dateOnly(r.ran_at))}${r.with_claude ? ' (with Claude)' : ' (rules and public APIs)'}: ${parts.length ? esc(parts.join(', ')) : 'no claims checked'}</li>`;
 }
 

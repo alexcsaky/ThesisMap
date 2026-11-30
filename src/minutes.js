@@ -27,7 +27,9 @@ export function evidenceOf(r, dataAsOf = null) {
     research_claims: (R?.claims?.claims || []).length,
     // The track record rests only on tool research findings (passes, but nothing about the team is verified).
     track_on_research: (() => { const v = r.gate?.verified_signals || []; return v.length > 0 && v.every((x) => /tool research/i.test(x.kind || '')); })(),
-    research: R?.ran_at ? { ran_at: R.ran_at, with_claude: !!R.llm?.enabled, tally: R.claims?.tally || null } : null,
+    research: R?.ran_at ? { ran_at: R.ran_at, with_claude: !!R.llm?.enabled, tally: R.claims?.tally || null,
+      // "Partly supported" only because a cited work or page exists, with nothing tying it to the applicant.
+      reference_only: (R.claims?.claims || []).filter((c) => c.verdict === 'partly supported' && /does not clearly name the applicant|its content was not checked/.test(c.reason || '')).length } : null,
     data_as_of: dataAsOf,
   };
 }

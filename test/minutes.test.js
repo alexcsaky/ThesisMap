@@ -39,5 +39,9 @@ test('evidenceOf summarises gate, fit, records, claims and research', () => {
   assert.equal(res.applicant_claims, 1);
   assert.equal(res.research_claims, 2);
   assert.equal(res.track_on_research, true);
+  const ref = evidenceOf({ opportunity: { _research: { ran_at: 'x', claims: { tally: { 'partly supported': 2 }, claims: [
+    { verdict: 'partly supported', reason: 'A public record matches the work cited, but it does not clearly name the applicant.' },
+    { verdict: 'partly supported', reason: 'Independent records confirm part of it.' }] } } }, gate: { passed: true, checks: [] }, fit: { score: 0.5 } });
+  assert.equal(ref.research.reference_only, 1);
   assert.equal(evidenceOf(null), null);
 });
