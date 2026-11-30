@@ -503,7 +503,7 @@ pre.rfp { white-space: pre-wrap; font: 400 14px/1.6 var(--serif); background: va
 .matrix td, .matrix th { padding: 6px 8px; }
 .matrix td.c, .matrix th.c { text-align: center; width: 40px; }
 .matrix td.on { background: var(--well); }
-.matrix .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; display: block; }
+.matrix .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 290px; display: block; }
 .matrix td.c, .matrix th.c { width: 34px; padding-left: 4px; padding-right: 4px; }
 .people details summary { cursor: pointer; font-size: 12.5px; color: var(--accent); padding: 6px 0; }
 

@@ -78,7 +78,7 @@ function paint() {
       <td data-l="Of budget" class="r num nowrap">${pct(i.amount / pf.budget)}<span class="meter" aria-hidden="true"><i style="width:${Math.round((100 * i.amount) / Math.max(...items.map((y) => y.amount)))}%"></i></span></td>
       <td data-l="Mandate fit" class="r num">${Math.round(i.fit * 100)}</td>
       <td data-l="Others likely to fund">${esc(i.others_likely.level)}${i.others_likely.reasons.length ? `<span class="sub">${esc(i.others_likely.reasons.join('; '))}</span>` : ''}</td>
-      ${sc ? (() => { const c = chg(sc, i.id); const ft = c ? `${Math.round(c.from * 100)} → ${Math.round(c.to * 100)}` : ''; return `<td data-l="In this scenario">${d ? `<span class="chg down">weakens · fit ${ft}</span>` : `<span class="chg hold">holds</span>${ft ? ` <span class="muted num">· fit ${ft}</span>` : ''}`}</td>`; })() : ''}
+      ${sc ? (() => { const c = chg(sc, i.id); const ft = c ? `<span class="nowrap">fit ${Math.round(c.from * 100)} → ${Math.round(c.to * 100)}</span>` : ''; return `<td data-l="In this scenario">${d ? `<span class="chg down">weakens · ${ft}</span>` : `<span class="chg hold">holds</span>${ft ? ` <span class="muted num">· ${ft}</span>` : ''}`}</td>`; })() : ''}
       <td data-l="Decision">${dec ? `<span class="decided-tag ${esc(dec.decision)}">${esc(decisionName(dec.decision))}</span>${dec.amount ? `<span class="sub num">minuted ${money(dec.amount)}${dec.amount !== i.amount ? `, against ${money(i.amount)} proposed` : ''}</span>` : ''}` : '<span class="muted">—</span>'}</td>
     </tr>`;
   }).join('');
@@ -142,7 +142,7 @@ function paint() {
           return `<p class="small" style="margin-top:10px"><b>${quiet.map(({ k }) => `S${k + 1}`).join(', ')}:</b> every grant holds${worst < 0 ? `; the largest fall in fit is ${-worst} points` : ''}. Only ${pf.scenarios.length - quiet.length === 1 ? 'one belief carries' : `${pf.scenarios.length - quiet.length} beliefs carry`} real exposure.</p>`;
         })()}
         ${pick != null ? '<button class="quiet" type="button" id="clear-scen" style="margin-top:8px">Clear the scenario</button>' : '<p class="plain" style="margin-top:8px">Choose a scenario to see it on the allocation below.</p>'}</div>
-      <div>${sc ? `<div class="banner ${sc.drops.length ? 'fail' : 'info'}" style="margin-top:0"><b>${esc(scenarioLabel(sc.label))}:</b> ${sc.holds} of ${sc.of} grants hold. ${sc.drops.length ? `${money(exposed)} (${pct(exposed / Math.max(1, pf.allocated))} of the proposed allocation) sits in grants whose fit falls by ${pct(cfg.robustness_drop ?? 0.3)} or more.` : 'Nothing in the allocation depends on this belief.'}</div>` : ''}
+      <div>${sc ? `<div class="banner ${sc.drops.length ? 'fail' : 'info'}" style="margin-top:0"><b>${esc(scenarioLabel(sc.label))}:</b> ${sc.holds} of ${sc.of} grants hold. ${sc.drops.length ? `${money(exposed)} (${pct(exposed / Math.max(1, pf.allocated))} of the proposed allocation) sits in grants whose fit falls by ${pct(cfg.robustness_drop ?? 0.3)} or more.` : heldNote(sc, items)}</div>` : ''}
         <div class="kicker" style="margin-bottom:8px">Stress-test grid</div>${matrix}<p class="plain" style="margin-top:6px">Change in mandate fit (out of 100) with that belief reversed. <b style="color:var(--fail)">Red</b>: falls by ${pct(cfg.robustness_drop ?? 0.3)} or more, so the grant weakens; anything smaller holds. A grant that also serves another threat model in the mandate barely moves when one is dropped; a reversed dissent can raise fit.</p></div>
     </div></section>
   <section class="sec"><div class="sec-head"><span class="no">2</span><h2>Positions</h2><span class="aside" style="margin-left:0">in the order the allocator chose them, highest value first</span><span class="aside">${money(pf.allocated)} across ${plural(items.length, 'grant')}${sc ? ` · scenario S${pick + 1} applied` : ''}</span></div>
@@ -158,4 +158,21 @@ function paint() {
   $('#clear-scen')?.addEventListener('click', () => { pick = null; paint(); });
   $('#print-alloc').addEventListener('click', () => window.print());
   $$('[data-cap]', el).forEach((b) => b.addEventListener('click', () => { state.capWaived = b.dataset.cap === '1'; pick = null; paint(); $(`[data-cap="${b.dataset.cap}"]`, el)?.focus({ preventScroll: true }); }));
+}
+
+// When every grant holds, say whether that is because nothing rests on the belief, or because the grants that rest on
+// it (by their strongest path) also fit what remains of the mandate: fit is re-scored against the threat models and
+// steps that remain, so a grant serving two threat models barely moves when one is dropped.
+function heldNote(sc, items) {
+  const tm = sc.label.match(/^If (.+) is not a real risk$/);
+  const st = sc.label.match(/^If you are wrong about "(.+)" \((.+)\)$/);
+  const on = items.filter((i) => {
+    const [t, s] = i.step.split(':');
+    if (tm) return templateName(t) === tm[1];
+    if (st) return templateName(t) === st[2] && stepLabel(t, s) === st[1];
+    return false;
+  });
+  const amt = on.reduce((a, i) => a + i.amount, 0);
+  if (!on.length) return 'No grant in the allocation has this as its strongest path, and none weakens.';
+  return `${plural(on.length, 'grant')} (${money(amt)}) ${on.length === 1 ? 'has this as its' : 'have this as their'} strongest path, yet ${on.length === 1 ? 'it' : 'each'} also fits ${tm ? 'the threat models that remain' : 'other steps the mandate weights'} about as well, so its fit barely changes: fit is re-scored against what remains of the mandate.`;
 }

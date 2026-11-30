@@ -102,7 +102,27 @@ export const decisionName = (d) => DECISION[d] || String(d || '');
 export const errText = (e) => (/fetch|network|load failed/i.test(String(e?.message || e)) ? 'The server could not be reached. Check the connection and try again; nothing you entered has been lost.' : String(e?.message || e));
 
 // Scenario labels come from the engine; "Your own chain" is a name, but mid-sentence it reads lower-case.
-export const scenarioLabel = (l) => String(l || '').replace(/\bIf Your own chain\b/g, 'If your own chain');
+// Scenario labels come from the engine as "If you are wrong about "<step>" (<threat model>)", whatever the funder's
+// position on that step. Shown by stance instead (display only; the stored label is unchanged): a step the funder
+// accepted reads "wrong to accept", one they dissented on "wrong to doubt". The stance lookup is registered by
+// state.js so this module stays free of application state.
+let stanceOf = () => null;
+export const setStanceLookup = (fn) => { stanceOf = fn; };
+const STANCE_LABEL = {
+  agree: (x) => `If you are wrong to accept “${x}” (you concurred with the consensus)`,
+  emphasised: (x) => `If you are wrong to stress “${x}”`,
+  unanswered: (x) => `If “${x}” does not hold (you gave no view on it)`,
+  depart: (x) => `If you are wrong to doubt “${x}” (you dissented)`,
+  partly: (x) => `If you are wrong to partly doubt “${x}”`,
+  reject_framing: (x) => `If you are wrong to reject the framing of “${x}”`,
+};
+export const scenarioLabel = (l) => {
+  const s = String(l || '').replace(/\bIf Your own chain\b/g, 'If your own chain');
+  const m = s.match(/^If you are wrong about "(.+)" \((.+)\)$/);
+  if (!m) return s;
+  const st = stanceOf(m[2], m[1]);
+  return STANCE_LABEL[st] ? `${STANCE_LABEL[st](m[1])} (${m[2]})` : s;
+};
 
 // Gate reasons come from the engine. When a track-record signal is a claim supported by tool research, it is a
 // research finding, not a verified record, so the reason is shown as "track-record signals" (display only).

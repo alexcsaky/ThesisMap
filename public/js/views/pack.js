@@ -52,7 +52,7 @@ export function render(el) {
         ['Budget', pf ? money(pf.budget) : '—', pf ? pf.budget_source : 'no budget given'],
         ['Proposed', pf ? money(pf.allocated) : '—', pf ? `${pf.items.length} grants that passed diligence` : ''],
         ['Committed', money(fundedAmt), `${nDec} ${nDec === 1 ? 'opportunity' : 'opportunities'} decided${(s.decisions || []).length > nDec ? ` in ${(s.decisions || []).length} minutes` : ''}`],
-        ['Most exposed belief', worst && worst.ex ? money(worst.ex) : '—', worst && worst.ex ? worst.sc.label.replace(/^If /, 'if ') : 'no belief moves the allocation'],
+        ['Most exposed belief', worst && worst.ex ? money(worst.ex) : '—', worst && worst.ex ? scenarioLabel(worst.sc.label).replace(/^If /, 'if ') : 'no belief moves the allocation'],
       ];
       return `<div class="kpis" style="margin-top:28px">${cells.map(([k, v, sub]) => `<div><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div><div class="s">${esc(sub)}</div></div>`).join('')}</div>`;
     })()}

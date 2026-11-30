@@ -1,5 +1,5 @@
 // Application state and every call to the JSON API. Views read from `state` and call these actions.
-import { api, store } from './util.js';
+import { api, store, setStanceLookup } from './util.js';
 
 export const state = {
   session: null, results: null, library: null, status: null, config: null,
@@ -116,3 +116,11 @@ export function parseAmount(raw) {
   if (isNaN(n)) return null;
   return n * (m[2]?.toLowerCase() === 'k' ? 1e3 : m[2]?.toLowerCase() === 'm' ? 1e6 : 1);
 }
+
+// The funder's position on a step, looked up by the names a scenario label carries (for scenario wording).
+setStanceLookup((templateName, stepLabel) => {
+  const t = state.library?.templates?.find((x) => x.name === templateName);
+  const step = t?.steps?.find((x) => x.label === stepLabel);
+  const ft = state.session?.funder?.templates?.find((x) => x.id === t?.id);
+  return step && ft ? ft.steps?.[step.id] || null : null;
+});
