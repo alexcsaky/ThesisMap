@@ -433,6 +433,20 @@ body[data-demo="running"] #btn-demo { color: var(--pass); }
 .intro-a { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; position: relative; }
 .intro-or { font-size: 12.5px; color: var(--ink-3); }
 
+/* the route strip: the selected option's chain in one line */
+.routestrip { position: absolute; bottom: 16px; left: 196px; right: calc(min(470px, 100%) + 16px); z-index: 11; display: flex; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; background: color-mix(in srgb, var(--raise) 96%, transparent); border: 1px solid var(--line); border-left: 4px solid var(--tm); border-radius: 10px; padding: 7px 12px; box-shadow: var(--shadow-sm); font-size: 12.5px; animation: node-in .3s ease both; }
+body[data-panel="closed"] .routestrip { right: 16px; }
+.routestrip > * { flex: 0 1 auto; }
+.rs-k { font: 750 9.5px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.rs-words q { font: 400 14px var(--serif); background: color-mix(in srgb, var(--tm) 14%, transparent); box-shadow: inset 0 -1.6px 0 var(--tm); padding: 0 3px; border-radius: 3px 3px 0 0; }
+.rs-arr { color: var(--ink-3); }
+.rs-tm { font-weight: 650; color: var(--tm); }
+.rs-step { color: var(--ink); }
+.rs-step i { font-style: normal; color: var(--ink-3); }
+.rs-opt { font-weight: 650; }
+.rs-fit { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+body[data-panel="open"] .band-heads { opacity: 1; }
+
 /* what-if banner */
 .whatif { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 16; width: min(640px, calc(100% - 32px)); background: var(--unknown-bg); border: 1px solid color-mix(in srgb, var(--unknown) 55%, transparent); border-radius: var(--r); padding: 10px 14px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center; }
 .whatif p { margin: 0; font-size: 13px; grid-column: 1; }

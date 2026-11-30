@@ -1,5 +1,5 @@
 // ThesisMap Atlas: boot and orchestration. No framework, no build step.
-import { $, $$, esc, money, pct, api, store, toast, on, sleep, clock, DISPUTED } from './util.js';
+import { $, $$, esc, money, pct, api, store, toast, on, sleep, clock, DISPUTED, STANCE_SHORT, tmColour } from './util.js';
 import { layout, connected } from './layout.js';
 import { initCanvas, render as renderCanvas, autoFrame, revealFrame, ensureVisible, setHover, highlight, focusNodeEl } from './canvas.js';
 import { initDock, renderDock, closeTranscript, focusInput } from './dock.js';
@@ -99,6 +99,7 @@ function draw({ frame = null } = {}) {
   $('#intro').hidden = !(s.stage === 'goal' && !s.statements.length) || isPhone();
   $('#legend').hidden = !$('#intro').hidden;
   renderWhatIf();
+  renderRouteStrip();
   if (isPhone()) renderMobile(state, L, actions);
   if (frame) requestAnimationFrame(() => autoFrame(frame));
 }
@@ -173,6 +174,27 @@ function renderWhatIf() {
     <p>As if you ${ap.map((a) => `${DISPUTED.has(a.from) ? 'agreed with the standard view' : 'differed from the standard view'} on <b>“${esc(lbl(a))}”</b>`).join(' and ')}: re-ranked by the engine, ${enter} enter the shortlist, ${leave} leave, ${moved} change rank. Nothing is saved.</p>
     <button type="button" class="primary sm" id="wi-off">Return to your view</button>`;
   $('#wi-off').addEventListener('click', () => { state.flips = []; applyWhatIf(); });
+}
+
+// The chain for the selected option, in one line: your exact phrases → threat model → step → option.
+function renderRouteStrip() {
+  const el = $('#routestrip');
+  const id = state.selected?.startsWith('o:') ? state.selected.slice(2) : null;
+  const x = id && findItem(id);
+  const p = x?.fit.paths[0];
+  if (!x || !p || isPhone()) { el.hidden = true; el.innerHTML = ''; return; }
+  const m = state.session.matches?.find((mm) => mm.template === p.template);
+  const phrases = [...new Set((m?.evidence || []).flatMap((e) => e.phrases))].slice(0, 2);
+  const stance = state.lastL?.byId[`s:${p.template}:${p.step}`]?.data.state;
+  const tname = state.view.templates?.find((t) => t.id === p.template)?.name || p.template_name;
+  el.hidden = false;
+  el.style.setProperty('--tm', tmColour(p.template));
+  el.innerHTML = `<span class="rs-k">Route</span>
+    ${phrases.length ? `<span class="rs-words" title="Your exact words">${phrases.map((ph) => `<q>${esc(ph)}</q>`).join(' ')}</span><span class="rs-arr" aria-hidden="true">→</span>` : ''}
+    <span class="rs-tm">${esc(tname)}</span><span class="rs-arr" aria-hidden="true">→</span>
+    <span class="rs-step">${esc(p.step_label)}${stance && STANCE_SHORT[stance] ? ` <i>(${esc(STANCE_SHORT[stance].toLowerCase())})</i>` : ''}</span><span class="rs-arr" aria-hidden="true">→</span>
+    <span class="gate-chip ${x.gate.passed ? 'pass' : 'fail'}">${x.gate.passed ? 'Passes gate' : 'Fails gate'}</span>
+    <span class="rs-opt">${esc(x.opportunity.title)}</span><span class="rs-fit">fit ${pct(x.fit.score)}</span>`;
 }
 
 // ------------------------------------------------------------------ panel
