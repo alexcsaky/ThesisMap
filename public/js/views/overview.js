@@ -236,7 +236,7 @@ async function renderWelcome(host) {
         ${inProgress ? `<a class="btn primary lg" href="#/thesis">${icon('thesis')}Continue your thesis</a>` : `<button class="btn primary lg" data-new>${icon('plus')}Start a thesis</button>`}
         <button class="btn lg" data-demo>${icon('play')}Play the demo persona</button>
       </div>
-      ${inProgress ? `<p class="xs muted" style="margin-top:10px">In progress: ${esc(STAGE_LABEL[s.stage] || s.stage)}. Pipeline, map and portfolio unlock after your first read.</p>` : '<p class="xs muted" style="margin-top:10px">About five minutes. The demo persona is a fictional funder answering through the same flow.</p>'}
+      ${inProgress ? `<p class="xs muted" style="margin-top:10px">In progress: ${esc(STAGE_LABEL[s.stage] || s.stage)}. Pipeline, map and portfolio unlock after your first read.</p>` : '<p class="xs muted" style="margin-top:10px">About five minutes in your own words. The demo persona, a fictional funder answering through the same flow, takes about a minute.</p>'}
       <div class="ov-api"><a href="#/data">${icon('plug')}<span>For grantmaking software: the same engine as <code>/api/v1</code> endpoints</span>${icon('arrowRight')}</a></div>
     </div>
     <div class="ov-hero-figs" aria-label="What is behind the conversation">

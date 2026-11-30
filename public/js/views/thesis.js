@@ -386,7 +386,7 @@ function drawPanel(s) {
       <div class="cx-tmpl faint xs">${esc(t?.name || '')}${how ? ` · ${esc(how)}` : ''}</div>
       <div class="quote words">${esc(st.text)}</div>
       ${reason ? `<div class="quote words cx-reason">${esc(reason.text)}</div>` : ''}
-      ${inf ? `<div class="cx-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span> ${esc(inf.text)}</div>` : ''}`);
+      ${inf ? `<div class="cx-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span> ${esc(inf.explained === false ? 'The tool found no reason or evidence in your words for this departure yet.' : inf.explained ? 'The tool reads your words above as a reason for departing from the standard argument.' : inf.text)}</div>` : ''}`);
   }).join('');
 
   // money and constraints

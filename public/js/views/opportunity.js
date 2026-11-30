@@ -45,12 +45,13 @@ const askText = (a) => (a?.min == null ? (a?.ideal != null ? money(a.ideal) : 'â
 /** Applicant text that may be long: clamp it, with a real button to show all. */
 function longText(text, lines = 3, min = 240) {
   // Mirrored listings start with a link line ("grantmaking.ai link: <https://...> ---"); the source link is beside it already.
-  const t = String(text || '').replace(/^\s*[a-z.]+ link:\s*<?https?:\/\/\S+?>?\s*-{3,}\s*/i, '');
+  const t = unescapeMd(String(text || '').replace(/^\s*[a-z.]+ link:\s*<?https?:\/\/\S+?>?\s*-{3,}\s*/i, ''));
   if (t.length <= min) return `<span class="op-text">${esc(t)}</span>`;
   return `<span class="op-text op-clamp" style="--lines:${lines}">${esc(t)}</span><button type="button" class="link-btn op-more" aria-expanded="false">Show all</button>`;
 }
 // Platforms escape Markdown ("2026\\."); show the applicant's text without those escape characters.
-const unescapeMd = (t) => String(t ?? '').replace(/\\([\\`*_{}\[\]()#+\-.!|>~])/g, '$1');
+// Listing and research text can carry Markdown: show links as their text, drop bold markers, then unescape.
+const unescapeMd = (t) => String(t ?? '').replace(/(?<!\\)\[([^\]\n]+)\]\((?:https?:\/\/|www\.)[^)\s]*\)/g, '$1').replace(/(?<!\\)\[([^\]\n]+)\]\s*$/, '$1').replace(/(?<!\\)\*\*(?=\S)([^*\n]+?)\*\*/g, '$1').replace(/(?<!\\)__(?=\S)([^_\n]+?)__/g, '$1').replace(/\\([\\`*_{}\[\]()#+\-.!|>~])/g, '$1');
 function aquote(text) { return `<blockquote class="op-aquote">${esc(unescapeMd(text))}</blockquote>`; }
 function meter(v, label) {
   const w = Math.max(0, Math.min(100, Math.round((v || 0) * 100)));
@@ -491,7 +492,7 @@ function decideHtml(x) {
       <div class="op-seg" role="radiogroup" aria-label="Decision">
         ${['fund', 'maybe', 'pass'].map((k) => `<button type="button" role="radio" aria-checked="${d?.decision === k}" data-d="${k}" class="op-segbtn ${k}">${icon(k === 'fund' ? 'check' : k === 'maybe' ? 'question' : 'x')}${DEC_LABEL[k]}</button>`).join('')}
       </div>
-      <label class="field"><span>Amount <span class="faint">(optional)</span></span><span class="op-amt"><span class="cur">$</span><input class="input" name="amount" inputmode="decimal" autocomplete="off" placeholder="${ph ? esc(ph >= 1000 ? String(Math.round(ph / 1000)) + 'k' : String(ph)) : 'e.g. 40k'}" value="${d?.amount ? esc(Number(d.amount).toLocaleString('en-GB')) : ''}"></span></label>
+      <label class="field"><span>Amount <span class="faint">(optional)</span></span><span class="op-amt"><span class="cur">$</span><input class="input" name="amount" inputmode="decimal" autocomplete="off" placeholder="${ph ? esc(`e.g. ${ph >= 1000 ? String(Math.round(ph / 1000)) + 'k' : String(ph)}`) : 'e.g. 40k'}" value="${d?.amount ? esc(Number(d.amount).toLocaleString('en-GB')) : ''}"></span></label>
       ${exc ? '<p class="op-excnote" id="op-excnote" role="status" hidden></p>' : ''}
       <label class="field"><span>Why <span class="faint">(optional, kept in the log)</span></span><textarea class="textarea" name="note" rows="2" placeholder="What tipped it"></textarea></label>
       <button type="submit" class="btn primary op-save" disabled>Record decision</button>
