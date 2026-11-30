@@ -56,3 +56,4 @@
 - **Mon 30 Nov 04:48 PST** · Fresh-clone check: a clean clone of the branch installs, boots without a key and passes the quick UI check (every font and module is committed). Dead code and unused imports removed.
 - **Mon 30 Nov 04:57 PST** · Phone word cards carry the same phrase marks as the desktop map, coloured by threat model (shared safe highlighter in util.js). Shorter steps subtitle.
 - **Mon 30 Nov 04:58 PST** · Checked: reduced motion (options fully visible at once, no route drawing, lenses fine, no errors); the gap sheet's request-for-proposals draft renders (deterministic without a key).
+- **Mon 30 Nov 05:02 PST** · Hosted-style check: behind HTTP Basic auth (as on Modal) every module and both fonts load, no failed requests. Shortlist rows say what a gate pass rests on.
