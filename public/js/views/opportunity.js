@@ -232,7 +232,9 @@ function researchHtml(x, run) {
   const R = x.research || {};
   const running = run || ['queued', 'running'].includes(R.state);
   const done = !!R.ran_at;
-  const btn = `<button class="btn${done ? '' : ' primary'}" id="op-run"${running ? ' disabled' : ''}>${icon(done ? 'refresh' : 'bolt')}${running ? 'Researching…' : done ? 'Re-run' : 'Run research'}</button>`;
+  const claudeOn = !!state.status?.llm?.enabled;
+  const runTitle = claudeOn ? 'With Claude on: about two minutes and roughly $1.80 in model calls per option' : 'Without Claude: public APIs and rules only, about a minute, no model cost';
+  const btn = `<button class="btn${done ? '' : ' primary'}" id="op-run" title="${esc(runTitle)}"${running ? ' disabled' : ''}>${icon(done ? 'refresh' : 'bolt')}${running ? 'Researching…' : done ? 'Re-run' : 'Run research'}</button>`;
   let body = '';
   if (running) body = runningPanel(x, R);
   else if (R.state === 'error' && !done) body = emptyState({ ic: 'warn', title: 'Research could not finish', body: 'The last run stopped with an error. Public APIs are sometimes slow or rate-limited; try again in a minute.' });
