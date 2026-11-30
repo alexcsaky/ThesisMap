@@ -166,7 +166,8 @@ function drawBands(L) {
   const h = Math.max(L.extent.h + 40, 560);
   S.gBands.innerHTML = BANDS.map((b, i) => {
     const empty = !L.nodes.some((n) => n.band === b.id && n.kind !== 'heading');
-    const hint = empty && EMPTY_HINT[b.id] ? wrapText(EMPTY_HINT[b.id], '400 13px "Inter Variable", sans-serif', b.w - 30) : null;
+    const started = L.nodes.some((n) => n.kind === 'word');
+    const hint = empty && EMPTY_HINT[b.id] && (started || b.id === 'steps') ? wrapText(EMPTY_HINT[b.id], '400 13px "Inter Variable", sans-serif', b.w - 30) : null;
     return `<rect class="band b${i}" x="${b.x - 22}" y="-48" width="${b.w + 44}" height="${h}" rx="18"/>${hint ? `<text class="band-hint" x="${b.x + b.w / 2}" y="40" text-anchor="middle">${hint.map((t, j) => `<tspan x="${b.x + b.w / 2}" dy="${j ? 19 : 0}">${esc(t)}</tspan>`).join('')}</text>` : ''}`;
   }).join('');
 }
