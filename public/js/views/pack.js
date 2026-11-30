@@ -95,7 +95,7 @@ export function render(el) {
     ${(R.gaps || []).length ? R.gaps.map((g, i) => `<section class="doc-sec"><h3><span class="no">6.${i + 1}</span>${esc(g.title)}<span class="plain">${esc(g.template_name)} · ${esc(g.step_label)}</span></h3>
       <p class="doc-body" style="font-size:14px">${esc(g.what)}</p>
       <p class="small"><b>Why it is unfilled.</b> ${esc(String(g.why_gap || '').replace(/\b1 open options that pass\b/, '1 open option that passes').replace(/\b1 open option that pass\b/, '1 open option that passes'))}</p>
-      <p class="small"><b>Is it really a gap?</b> ${esc(g.gap_level || 'not checked')}. ${esc(g.evidence_note || '')}</p>
+      <p class="small"><b>In the open pipeline:</b> ${g.supply_passing ? `thin; ${g.supply_passing} open ${g.supply_passing === 1 ? 'option passes' : 'options pass'} diligence for this kind of work on this step` : 'unfilled; no open option that passes diligence does this kind of work on this step'}. <b>Elsewhere:</b> ${esc(g.gap_level || 'not checked')}. ${esc(g.evidence_note || '')}</p>
       <p class="small"><b>Draft terms of reference.</b> ${g.first_steps.map((x, k) => `${k + 1}. ${esc(x)}`).join(' ')} Indicative cost: ${esc(g.cost)}. Who could do it: ${esc(g.profile)}</p></section>`).join('') : '<p class="empty-line">Every step the mandate weights has open work that passes diligence.</p>'}
     <p class="plain" style="margin-top:12px">People to consider are listed on the screen, as suggestions from public sources for the funder to check; they are left out of the printed pack.</p></article>`;
   const minutes = `<article class="sheet pack-sheet" id="pk-minutes"><div class="doc-kicker"><span>Part 7</span><span>Minutes</span></div>
