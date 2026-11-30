@@ -4,7 +4,7 @@
 
 ## What this version is
 
-ThesisMap presented as the paperwork of a serious investment committee: the interview draws up a **mandate** in the funder's own words while the document assembles beside it; a **challenge** records where they depart from the consensus view, with sources, as concurrence or noted dissent; their first read is **sealed** before anything is shown. Then a **pipeline** under diligence, a **committee paper** for any open opportunity (A4, footnoted), an **allocation** stress-tested against every belief, **unfilled mandates**, **minutes** with the evidence at the time of each decision, the **track record**, data **custody**, and a printable **board pack** of the whole record. Authority comes from restraint: Source Serif and Inter (vendored), tabular figures, hairline rules, numbered sections and footnotes, a print stylesheet made for A4, light and a "reading room" dark theme.
+ThesisMap presented as the paperwork of a serious investment committee: the interview draws up a **mandate** in the funder's own words while the document assembles beside it; a **challenge** records where they depart from the consensus view, with sources, as concurrence, noted dissent or an accepted amendment; their first read is **sealed** before anything is shown. Then a **pipeline** under diligence, a **committee paper** for any open opportunity (A4, footnoted), an **allocation** stress-tested against every belief, **unfilled mandates**, **minutes** with the evidence at the time of each decision, the **track record**, data **custody**, and a printable **board pack** of the whole record. Authority comes from restraint: Source Serif and Inter (vendored), tabular figures, hairline rules, numbered sections and footnotes, a print stylesheet made for A4, light and a "reading room" dark theme.
 
 ## How to run it
 
@@ -13,7 +13,7 @@ git checkout claude/overnight-b-committee
 npm install
 npm start            # http://localhost:3000
 npm test             # 37 tests
-npm run ui-check     # demo funder end to end, every screen, desktop and phone, light and dark (about 20 s)
+npm run ui-check     # demo funder end to end, every screen; desktop, laptop (1024) and phone, light and dark (about 25 s)
 node scripts/walkthrough.js   # records docs/overnight/walkthrough.webm at real pace
 ```
 
@@ -25,7 +25,7 @@ No key is needed. Press **Play demo** in the left rail to watch the fictional fu
 2. **Pre-commitment (0:55–1:05).** The last answer is sealed and time-stamped before anything is shown. *02 Pre-commitment*: the sealed record and the attribution table against the pipeline.
 3. **Pipeline (1:05–1:15).** Funnel: 311 screened → 148 close to the mandate → 117 pass diligence → 15 in the pipeline. The table keeps diligence and mandate fit in separate columns; amber "passed with waiver" marks small asks that passed with nothing verified. *Full diligence only* hides the 8 waived passes. Section 3 is the diligence policy, read live from the config. Tick two or three rows and press *Compare* for a side-by-side tear sheet.
 4. **Committee paper (1:15–1:40).** Open paper **14** (*Formally verified autoresearch…*: four verified records, no waiver) or paper **3**. Diligence checklist, fit to the mandate with the funder's words, representations footnoted with status (verified / claimed by applicant / tool-research verdicts), risks, a table of what would change the view, decision block. Minute *Fund*, then *Print or save as PDF (A4)* (five pages, numbered). **Moment 2.** If asked about the gate: on paper 1 (AgentDojo, a small-ask waiver), minuting $40k asks for confirmation, because nothing about that team has been verified. For the strongest representations table, open *03 Pipeline → 4 Beyond the pipeline → Researched with Claude → Simulating the Impact of Transformative AI on Farmed Animals*: the applicant's "nearly $600k" is set against $232k in SFF's records, marked *partly supported*, with sources.
-5. **Allocation (1:40–2:00).** Choose **S1 If Scheming is not a real risk**: 4 of 12 grants hold, $176k (64%) of the proposal weakens; the stress-test grid shows the fit change for every grant under every scenario, and the note says the other five beliefs barely move anything. **Moment 3.** Close on *10 Board pack*: a cover with budget, proposed, committed and the most exposed belief, then the whole record as one printable document (about 60 A4 pages).
+5. **Allocation (1:40–2:00).** Choose **S1 If Scheming is not a real risk**: 4 of 12 grants hold, $176k (64%) of the proposal weakens; the stress-test grid shows the fit change for every grant under every scenario, and the note says the other five beliefs barely move anything. Then press *Waived passes within the $10k ceiling*: the allocation the gate actually supports ($202k). **Moment 3.** Close on *10 Board pack*: a cover with budget, proposed, committed and the most exposed belief, then the whole record as one printable document (about 60 A4 pages).
 
 ## What changed in the engine (additive only)
 
@@ -36,7 +36,7 @@ No key is needed. Press **Play demo** in the left rail to watch the fictional fu
 - New read-only endpoints: `GET /api/opportunities` (search every open opportunity) and `GET /api/sessions/:id/opportunities/:oppId` (one opportunity ranked against that mandate, with its sensitivity). In `src/lookup.js`; test `test/lookup.test.js`.
 - `src/server.js`: MIME types for `.woff2`, `.png`, `.webm`, `.txt`, `.md`; text responses gzipped when the client accepts it (results 467 KB → 76 KB, for poor wifi; transparent to browsers and to `curl --compressed`, unchanged for clients that do not ask).
 - `src/csv.js`: CSV cells that would run as spreadsheet formulas are neutralised (see Waiting on Alex 2).
-- Documented in `docs/integration.md`. `npm test`: 34 tests (29 before), all passing. Existing response shapes are unchanged.
+- Documented in `docs/integration.md`. `npm test`: 37 tests (29 before), all passing. Existing response shapes are unchanged.
 
 ## Known issues
 
