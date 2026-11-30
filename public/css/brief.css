@@ -525,3 +525,6 @@ a.inline-url { font-family: var(--sans); font-style: normal; font-size: .85em; }
 .pr-nav .label { display: block; margin-bottom: .15rem; }
 .pr-next { text-align: right; }
 @media (max-width: 640px) { .pr-nav { grid-template-columns: 1fr; gap: .7rem; } .pr-next { text-align: left; } }
+
+.nobr { white-space: nowrap; }
+@media (max-width: 400px) { .pr-title .nobr { white-space: normal; } }

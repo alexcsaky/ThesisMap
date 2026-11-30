@@ -8,6 +8,10 @@ let notes = []; // document-wide numbered notes: { n, kind, text, status, source
 let ctxRef = null;
 let onDecided = () => {};
 
+// Titles keep hyphenated words whole ("Open-Source" never breaks at the hyphen). Text is escaped first.
+const keepHyphens = (html) => html.replace(/([^\s<>&;]+(?:-[^\s<>&;]+)+)/g, '<span class="nobr">$1</span>');
+const titleLink = (u, t) => (safeUrl(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${keepHyphens(esc(t))}</a>` : keepHyphens(esc(t)));
+
 export const anchorOf = (id) => `p-${id.replace(/[^a-zA-Z0-9]+/g, '-')}`;
 
 // Latest decision per option.
@@ -74,7 +78,7 @@ function profileHtml(x, i, s, opts = {}) {
   const text = `
     <header class="pr-head">
       <p class="pr-kicker kicker"><span class="acc">6.${i + 1}</span> · ${sourceTag} ${failedOpt ? '<span class="tag accent">failed the gate</span>' : ''}</p>
-      <h3 class="pr-title">${link(o.source_url, o.title)}</h3>
+      <h3 class="pr-title">${titleLink(o.source_url, o.title)}</h3>
       <p class="glance" aria-label="At a glance">
         <span class="gl gl-gate ${g.passed ? (waived ? 'waived' : 'ok') : 'no'}"><span class="gl-k">Gate</span> ${g.passed ? (waived ? '✓ passed, track record waived for a small ask' : '✓ passed') : '✗ failed'}</span>
         <span class="gl"><span class="gl-k">Fit</span> <span class="num">${Math.round(f.score * 100)}</span>/100 <span class="faint">${f.paths.some((p) => p.structure) ? 'read from the application' : 'by keyword rules'}</span></span>
