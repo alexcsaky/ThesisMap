@@ -130,7 +130,7 @@ export function mountShell() {
       </div>
       <nav class="nav">${NAV.map((g) => `<div class="nav-group" role="group" aria-label="${esc(g.group)}">${g.items.map((it) => `<a href="#/${it.id}" data-id="${it.id}">${icon(it.ic)}<span>${esc(it.label)}</span><span class="count" data-count="${it.id}"></span></a>`).join('')}</div>`).join('')}</nav>
       <div class="sys" id="sys">
-        <button class="sys-btn" id="sys-btn" aria-haspopup="true" aria-expanded="false" aria-controls="sys-pop" title="System status"><span class="dot" id="sys-dot"></span><span class="sys-sum" id="sys-sum">Status</span>${icon('chevronUp')}</button>
+        <button class="sys-btn" id="sys-btn" aria-haspopup="true" aria-expanded="false" aria-controls="sys-pop" title="System status"><span class="dot" id="sys-dot"></span><span class="sys-sum" id="sys-sum">Status</span></button>
         <div class="popover sys-pop hidden" id="sys-pop" role="dialog" aria-label="System status">
           <ul class="sys-list" id="sys-list"></ul>
           <div class="pop-sep"></div>
@@ -143,7 +143,7 @@ export function mountShell() {
         <button class="btn ghost icon menu-btn" id="menu-btn" aria-label="Open navigation">${icon('menu')}</button>
         <div class="crumbs" id="crumbs"></div>
         <button class="search-btn" id="search-btn" aria-keyshortcuts="Control+K Meta+K" aria-label="Search" title="Search screens, options and actions">${icon('search')}<span class="label">Search</span><span class="kbds"><kbd>${navigator.platform?.includes('Mac') ? '⌘' : 'Ctrl'}</kbd><kbd>K</kbd></span></button>
-        <button class="btn ghost icon" id="demo-btn" aria-label="Play demo" title="Play demo: a fictional funder through the real flow">${icon('play')}</button>
+        <button class="btn ghost icon" id="demo-btn" aria-label="Play demo" title="Play demo">${icon('play')}</button>
         <button class="btn ghost icon" id="theme-btn" aria-label="Switch colour theme">${icon('moon')}</button>
       </header>
       <main class="content" id="content"><div id="view" tabindex="-1"></div></main>
@@ -241,7 +241,7 @@ export function renderSidebar() {
     // One compact line in the sidebar foot: the listings count and age; the rest one click away.
     const fresh = asOf && Date.now() - Date.parse(asOf) < 7 * 86400000;
     $('#sys-dot').className = `dot ${st.data.count > 0 ? (fresh ? 'on' : 'warn') : 'off'}`;
-    $('#sys-sum').textContent = asOf ? `${num(st.data.count)} open · ${ago(asOf)}` : 'No listings';
+    $('#sys-sum').textContent = asOf ? `${num(st.data.count)} open · fetched ${ago(asOf)}` : 'No listings';
     $('#sys-btn').title = items.map((x) => `${x.k}: ${x.v}`).join('\n');
     $('#sys-btn').setAttribute('aria-label', `System status: ${items.map((x) => `${x.k} ${x.v}`).join(', ')}`);
   }
@@ -254,7 +254,7 @@ function renderTopbar() {
   db.classList.toggle('icon', !state.demo);
   db.classList.toggle('ghost', !state.demo);
   db.setAttribute('aria-label', state.demo ? 'Stop demo' : 'Play demo');
-  db.title = state.demo ? 'Stop demo' : 'Play demo: a fictional funder through the real flow';
+  db.title = state.demo ? 'Stop demo' : 'Play demo';
   db.classList.toggle('is-selected', state.demo);
 }
 

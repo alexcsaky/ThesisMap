@@ -14,6 +14,8 @@ const PHASES = [
   { id: 'summary', label: 'Summary', stages: ['summary'] },
   { id: 'first', label: 'First read', stages: ['first_read', 'results'] },
 ];
+// What each crux choice records, on hover.
+const CHIP_TITLE = { same: 'Records that you agree with the standard view on this step', partly: 'Records that you partly differ; you are asked why', differs: 'Records that you differ on this step; you are asked why', reject: 'Records that you reject how the step is framed; you are asked how you would frame it', skip: 'Leaves this step unanswered' };
 // Placeholders say what to type; the server's hint examples become the placeholder where they help.
 const PLACEHOLDER = { first_read: 'What would you fund today, and how much?', grant_size: 'e.g. $20k to $150k, usually $50k', budget: 'e.g. about $400k this year', summary: 'Type a correction, or choose Looks right', crux: 'Type your answer, or choose above' };
 
@@ -279,7 +281,7 @@ function pushbackHtml(t) {
   <div class="th-card pushback-card">
     <div class="crux-top"><span class="pb-label">${icon('flag')}Pushback</span>${d.source ? '' : '<span class="faint xs">No source yet</span>'}</div>
     <blockquote class="pb-view">${esc(d.view)}</blockquote>
-    ${d.implication ? `<p class="pb-impl"><span class="muted">If yours:</span> ${esc(d.implication)}</p>` : ''}
+    ${d.implication ? `<p class="pb-impl"><span class="muted">If you're right:</span> ${esc(d.implication)}</p>` : ''}
     ${d.source ? `<div class="crux-src" title="Who argues this">${icon('book')}<span><span class="sr-only">Who argues this: </span>${link(d.source, d.source_title || (() => { try { return new URL(d.source).hostname.replace(/^www\./, ''); } catch { return d.source; } })())}${d.source_author ? ` <span class="muted">· ${esc(d.source_author)}</span>` : ''}</span></div>` : ''}
   </div>
   <p class="tool-text follow">${esc(tail)}</p>`;
@@ -302,7 +304,7 @@ function confirmHtml(c, live) {
   const optHtml = (o) => `<div class="tm-opt" data-id="${esc(o.id)}">
       <div class="tm-row">
         ${o.one_line ? `<details class="tm-desc"><summary><span class="tm-name">${esc(o.name)}</span></summary><p class="tm-line">${esc(o.one_line)}</p></details>` : `<span class="tm-name">${esc(o.name)}</span>`}
-        <span class="tm-score" title="How closely your words match this threat model">${Math.round(o.score * 100)}%</span>
+        <span class="tm-score" title="How closely your words match this threat model">${Math.round(o.score * 100)}% match</span>
         ${live ? `<div class="seg" role="group" aria-label="Does ${esc(o.name)} fit?">${['fits', 'partly', 'no'].map((v) => `<button type="button" data-v="${v}" aria-pressed="${state.statuses[o.id] === v}">${{ fits: 'Fits', partly: 'Partly', no: 'No' }[v]}</button>`).join('')}</div>` : ''}
       </div>
       ${o.phrases.length ? `<div class="tm-words" title="${o.phrases.every((p) => saidVerbatim(p, saidAll)) ? 'Your words this match rests on' : 'What the match rests on'}">${o.phrases.map((p) => phraseChip(p, saidAll)).join(' ')}</div>` : ''}
@@ -351,7 +353,7 @@ function drawComposer(s) {
   $('#th-inputrow').classList.toggle('hidden', !showText);
   // At the summary, "Looks right" is the way on, so it carries the primary style and Send steps back to secondary.
   const okPrimary = stage === 'summary';
-  if (stage !== 'results') chips.innerHTML = (lt?.chips || []).map((c) => `<button type="button" class="chip-btn${okPrimary && c.choice === 'ok' ? ' is-primary' : ''}" data-choice="${esc(c.choice)}">${okPrimary && c.choice === 'ok' ? icon('check') : ''}${esc(c.label)}</button>`).join('');
+  if (stage !== 'results') chips.innerHTML = (lt?.chips || []).map((c) => `<button type="button" class="chip-btn${okPrimary && c.choice === 'ok' ? ' is-primary' : ''}" data-choice="${esc(c.choice)}"${CHIP_TITLE[c.choice] && stage === 'crux' ? ` title="${esc(CHIP_TITLE[c.choice])}"` : ''}>${okPrimary && c.choice === 'ok' ? icon('check') : ''}${esc(c.label)}</button>`).join('');
   $$('[data-choice]', chips).forEach((b) => b.addEventListener('click', () => send({ choice: b.dataset.choice, text: $('#th-input').value.trim() })));
   const fr = stage === 'first_read';
   const comp = $('#th-composer');
@@ -378,10 +380,10 @@ function statementsOf(s, kind) { return s.statements.filter((x) => x.kind === ki
 function moneyFrom(s, re) { const inf = (s.inferences || []).filter((x) => x.kind === 'money' && re.test(x.text || '')).at(-1); const id = inf?.basis?.[0]; return id ? s.statements.find((x) => x.id === id) : null; }
 function wordsItem(st) { return item(`st:${st.id}`, `<div class="quote words">${esc(st.text)}</div><div class="tp-meta">${esc(fmtTime(st.at))}</div>`); }
 // An empty dashed slot: the section fills in as the funder answers. The note is for screen readers and hover only.
-const pending = (text) => `<div class="tp-pending" title="${esc(text)}"><span class="sr-only">${esc(text)}</span></div>`;
+const pending = (text) => `<div class="tp-pending" title="${esc(text)}">Not yet<span class="sr-only">: ${esc(text)}</span></div>`;
 // Filters the tool inferred from the funder's words, each removable by the funder (logged, words untouched).
 function filterListHtml(s, lead) {
-  return `<div class="cx-inf tp-filters"><span class="inference-label">${icon('sparkle')}Tool inference</span> ${esc(lead)}<ul>${filterItems(s).map((f) => `<li><span>${esc(f.label)}</span><button type="button" class="link-btn" data-unfilter="${esc(f.kind)}" data-value="${esc(f.value ?? '')}" aria-label="Remove the filter: ${esc(f.label)}" title="Remove this filter">${icon('x')}</button></li>`).join('')}</ul></div>`;
+  return `<div class="cx-inf tp-filters"><span class="inference-label">${icon('sparkle')}Tool inference</span> ${esc(lead)}<ul>${filterItems(s).map((f) => `<li><span>${esc(f.label)}</span><button type="button" class="btn ghost sm icon tp-unfilter" data-unfilter="${esc(f.kind)}" data-value="${esc(f.value ?? '')}" aria-label="Remove filter: ${esc(f.label)}" title="Remove filter">${icon('x')}</button></li>`).join('')}</ul></div>`;
 }
 
 function drawPanel(s) {
@@ -417,7 +419,7 @@ function drawPanel(s) {
       <div class="cx-tmpl faint xs">${esc(t?.name || '')}${how ? ` · ${esc(how)}` : ''}</div>
       <div class="quote words">${esc(st.text)}</div>
       ${reason ? `<div class="quote words cx-reason">${esc(reason.text)}</div>` : ''}
-      ${inf ? `<div class="cx-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span> ${esc(inf.explained === false ? 'No reason given yet' : inf.explained ? 'Reason given' : inf.text)}</div>` : ''}`);
+      ${inf ? `<div class="cx-inf" title="${esc(inf.explained === false ? 'The tool found no reason or evidence in your words for this departure yet' : inf.explained ? 'The tool reads your words above as a reason for departing from the standard argument' : inf.text)}"><span class="inference-label">${icon('sparkle')}Tool inference</span> ${esc(inf.explained === false ? 'No reason given yet' : inf.explained ? 'Reason given' : inf.text)}</div>` : ''}`);
   }).join('');
 
   // money and constraints

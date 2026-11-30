@@ -214,3 +214,20 @@ a.ov-dec-fig:hover { border-color: var(--accent-line); text-decoration: none; }
   .ov-chip { max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .ov-brow { transition: none; } }
+
+/* review fixes */
+.ov-gkey { flex-wrap: wrap; gap: 4px 12px; font-weight: 550; }
+.ov-gfail { display: inline-flex; align-items: center; gap: 3px; margin-top: 6px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ov-gfail svg { width: 12px; height: 12px; }
+.ov-chip { padding: 0 4px 0 4px; max-width: 420px; }
+.ov-chip .badge { flex: none; height: 18px; font-size: 12px; padding: 0 6px; }
+.ov-chip b { background: none; padding: 0 4px; font-weight: 600; }
+.ov-chip.is-down b::before, .ov-chip.is-up b::before { content: none; }
+.ov-legend .lg { width: 16px; height: 10px; }
+.ov-legend .lg.fail { background: repeating-linear-gradient(135deg, var(--fail) 0 2px, color-mix(in srgb, var(--fail) 45%, var(--surface)) 2px 4px); }
+.ov-api-ic svg { width: 26px; height: 26px; color: var(--accent-ink); margin: 3px 0; }
+.ov-api .l svg { width: 14px; height: 14px; color: var(--accent-ink); }
+.ov-how li { height: auto; padding: 0; border: 0; background: none; border-radius: 0; cursor: default; color: var(--muted); }
+.ov-how li svg { color: var(--muted); }
+.ov-how li + li { margin-left: 18px; }
+.ov-how li + li::before { width: 12px; margin-left: -15px; margin-right: 3px; }

@@ -55,12 +55,10 @@
 .tm-why { margin-top: 6px; font-size: 12.5px; color: var(--ink-2); }
 .confirm-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 
-.firstread-card { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-color: var(--accent-line); background: var(--accent-soft); }
-.firstread-card .fr-ic { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--surface); color: var(--accent-ink); border: 1px solid var(--accent-line); }
-.firstread-card .fr-ic svg { width: 15px; height: 15px; }
-.fr-title { font-weight: 550; font-size: 13px; color: var(--accent-ink); }
-.firstread-card.is-live .fr-ic { animation: pulse-ring 2.4s ease-out infinite; }
-@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 35%, transparent); } 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.firstread-card { display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; border-radius: 0; }
+.firstread-card .fr-ic { display: inline-grid; place-items: center; color: var(--muted); }
+.firstread-card .fr-ic svg { width: 14px; height: 14px; }
+.fr-title { font-size: 13px; color: var(--muted); }
 
 .locked-card { border-color: var(--accent-line); }
 .lk-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
@@ -120,7 +118,7 @@
 .tp-item.arrive { border-radius: 6px; }
 .tp-item .words { font-size: 14.5px; line-height: 22px; }
 .tp-meta { margin-top: 2px; padding-left: 14px; font-size: 12px; color: var(--faint); }
-.tp-pending { height: 28px; border: 1px dashed var(--line-strong); border-radius: var(--r-1); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--surface-2) 6px 12px); }
+.tp-pending { font-size: 12.5px; color: var(--faint); padding-left: 14px; border-left: 2px dashed var(--line-strong); }
 .tm-mini { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
 .tm-mini .tm-name { font-size: 13px; font-weight: 550; }
 .tm-mini.is-rejected .tm-name { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--faint); }
@@ -203,9 +201,10 @@
 .sum-money-list > div { display: grid; grid-template-columns: 72px 1fr; gap: 8px; align-items: baseline; }
 .sum-money-list dt { color: var(--muted); font-size: 12.5px; }
 .sum-money-list dd { margin: 0; }
-.tp-filters .link-btn { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; color: var(--muted); }
-.tp-filters .link-btn:hover { background: var(--surface-3); color: var(--ink); text-decoration: none; }
-.tp-filters .link-btn svg { width: 12px; height: 12px; }
+.tp-filters li { align-items: center; }
+.btn.tp-unfilter { flex: none; width: 24px; height: 24px; border: 1px solid var(--line-strong); color: var(--muted); }
+.btn.tp-unfilter:hover { color: var(--fail); border-color: var(--faint); }
+.tp-unfilter svg { width: 12px; height: 12px; }
 .tp-none { padding: 4px 0; }
 .cx-inf .inference-label, .tp-filters .inference-label { height: 18px; padding: 0 6px; }
 /* an answered crux folds to its step name */

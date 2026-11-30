@@ -69,7 +69,7 @@ export async function render(host, { query }) {
           <div class="map-canvas" data-mode="cols">
             <svg class="map-edges" aria-hidden="true" focusable="false"></svg>
             ${cols.map((c, ci) => `<div class="map-col" data-col="${ci}" role="group" aria-label="${esc(c.title)}">
-              <div class="map-col-head"><h2 class="map-col-t">${esc(c.title)}</h2><span class="pill-count">${c.nodes.length}</span>${c.sub ? `<span class="map-col-sub inf">${icon('sparkle')}${esc(c.sub)}</span>` : ''}</div>
+              <div class="map-col-head"><h2 class="map-col-t">${esc(c.title)}</h2><span class="pill-count"${ci === 3 && c.nodes.length < (r.shortlist || []).length ? ` title="The top ${c.nodes.length} of your ${(r.shortlist || []).length} shortlisted options are drawn"` : ''}>${ci === 3 && c.nodes.length < (r.shortlist || []).length ? `Top ${c.nodes.length} of ${(r.shortlist || []).length}` : c.nodes.length}</span>${c.sub ? `<span class="map-col-sub inf">${icon('sparkle')}${esc(c.sub)}</span>` : ''}</div>
               <div class="map-col-body">${(ci === 2 ? stepListHtml(c.nodes) : c.nodes.map(nodeHtml).join('')) || '<p class="map-col-empty">None</p>'}</div>
             </div>`).join('')}
           </div>

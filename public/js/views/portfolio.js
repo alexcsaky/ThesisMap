@@ -55,13 +55,13 @@ export async function render(host) {
   const latest = new Map((state.session?.decisions || []).map((d) => [d.opportunity_id, d]));
   const decidedHere = items.filter((it) => latest.has(it.id));
   const committed = [...latest.values()].filter((d) => d.decision === 'fund').reduce((a, d) => a + (d.amount || 0), 0);
-  const decNote = latest.size ? `<a class="pf-decnote" href="#/decisions" title="${esc(`This starting point is computed from the ranking alone; your decisions are not subtracted.${decidedHere.length ? ` ${plural(decidedHere.length, 'grant')} below already ${decidedHere.length === 1 ? 'has' : 'have'} a decision (marked).` : ''}`)}">${icon('decisions')}<span>Before your decisions</span><b class="num">${esc(moneyFull(committed))}</b><span>committed</span></a>` : '';
+  const decNote = latest.size ? `<a class="pf-decnote" href="#/decisions" title="${esc(`This starting point is computed from the ranking alone; your decisions are not subtracted.${decidedHere.length ? ` ${plural(decidedHere.length, 'grant')} below already ${decidedHere.length === 1 ? 'has' : 'have'} a decision (marked).` : ''}`)}">${icon('decisions')}<span>Committed</span><b class="num">${esc(moneyFull(committed))}</b><span>(not included)</span></a>` : '';
   host.innerHTML = `${head}${decNote}
     <div class="pf-kpis">
       <div class="kpi" title="${esc(`From ${pf.budget_source}`)}"><div class="label">${icon('scale')}Budget</div><div class="figure">${esc(moneyFull(B))}</div></div>
       <div class="kpi"><div class="label"><i class="pf-sw"></i>Allocated</div><div class="figure">${esc(moneyFull(pf.allocated))}<small>${esc(pct(share(pf.allocated)))}</small></div><div class="foot">${esc(plural(items.length, 'grant'))}</div></div>
       <div class="kpi" title="Left for your own picks"><div class="label"><i class="pf-sw rest"></i>Remaining</div><div class="figure">${esc(moneyFull(pf.remaining))}<small>${esc(pct(share(pf.remaining)))}</small></div></div>
-      ${weakest ? `<a class="kpi" href="#pf-stress" data-jump="pf-stress" title="${esc(`Worst case: ${worstText(weakest.label)}`)}"><div class="label">${icon('shield')}Worst crux flip</div><div class="figure">${weakest.holds}<small>of ${weakest.of} hold</small></div>${icon('arrowRight', 'go')}</a>` : ''}
+      ${weakest ? `<a class="kpi" href="#pf-stress" data-jump="pf-stress" title="${esc(`Worst case: ${worstText(weakest.label)}`)}"><div class="label">${icon('shield')}If a crux flips</div><div class="figure">${weakest.holds}<small>of ${weakest.of} still hold</small></div>${icon('arrowRight', 'go')}</a>` : ''}
     </div>
 
     <section class="card pf-alloc" aria-labelledby="pf-alloc-h">
@@ -69,18 +69,18 @@ export async function render(host) {
       <div class="card-body">
         <div class="pf-bar-wrap">
           <div class="pf-bar" role="list" aria-label="Budget of ${esc(moneyFull(B))}: ${esc(moneyFull(pf.allocated))} allocated across ${plural(items.length, 'grant')}, ${esc(moneyFull(pf.remaining))} unallocated">
-            ${items.map((it) => `<a role="listitem" class="pf-seg" href="${href('pipeline', it.id)}" data-id="${esc(it.id)}" style="flex-grow:${it.amount}" aria-label="${esc(`${it.rank ? `Rank ${it.rank}: ` : ''}${it.title}, ${moneyFull(it.amount)}, ${pct(share(it.amount))} of the budget`)}"><span class="pf-seg-l">${esc(money(it.amount))}</span></a>`).join('')}
+            ${items.map((it) => `<a role="listitem" class="pf-seg" href="${href('pipeline', it.id)}" data-id="${esc(it.id)}" style="flex-grow:${it.amount}" title="${esc(`${it.rank ? `#${it.rank} ` : ''}${it.title}: ${moneyFull(it.amount)}`)}" aria-label="${esc(`${it.rank ? `Rank ${it.rank}: ` : ''}${it.title}, ${moneyFull(it.amount)}, ${pct(share(it.amount))} of the budget`)}"><span class="pf-seg-l">${esc(money(it.amount))}</span></a>`).join('')}
             ${pf.remaining > 0 ? `<span role="listitem" class="pf-seg rest" style="flex-grow:${pf.remaining}" tabindex="0" data-rest aria-label="${esc(`Unallocated: ${moneyFull(pf.remaining)}, ${pct(share(pf.remaining))} of the budget`)}"><span class="pf-seg-l">${esc(money(pf.remaining))} left</span></span>` : ''}
           </div>
           <div class="pf-tip" role="tooltip" hidden></div>
         </div>
-        <div class="pf-scale"><span>$0</span><span class="pf-scale-b">Budget ${esc(money(B))}</span></div>
+        <div class="pf-scale"><span>$0</span>${B && pf.allocated ? `<span class="pf-scale-a${share(pf.allocated) < 0.3 ? ' is-left' : ''}" style="left:${(100 * share(pf.allocated)).toFixed(2)}%">Allocated ${esc(money(pf.allocated))}</span>` : ''}<span class="pf-scale-b">Budget ${esc(money(B))}</span></div>
       </div>
       <div class="table-wrap pf-table-wrap">
         <table class="table pf-table">
-          <thead><tr><th class="num" scope="col" title="Rank on your shortlist. Gaps mean a shortlisted option was left out: another grant already covers its step, or the budget ran out.">Rank</th><th scope="col">Option</th><th scope="col">Gate</th><th scope="col">Fit</th><th scope="col" title="Rough chance that someone else funds it">Others</th><th class="num" scope="col">Amount</th></tr></thead>
+          <thead><tr><th class="num" scope="col" title="Shortlist rank. Gaps mean a shortlisted option was left out: another grant already covers its step, or the budget ran out.">Shortlist #</th><th scope="col">Option</th><th scope="col">Gate</th><th scope="col">Fit</th><th scope="col" title="Rough chance that someone else funds it: more filled bars, more likely">Others may fund</th><th class="num" scope="col">Amount</th></tr></thead>
           <tbody>${items.length ? items.map((it) => `<tr data-id="${esc(it.id)}">
-            <td class="num pf-rank">${it.rank ?? '—'}</td>
+            <td class="num pf-rank"${it.rank ? ' title="Shortlist rank"' : ''}>${it.rank ? `#${it.rank}` : '—'}</td>
             <td class="pf-opt"><a class="title-cell" href="${href('pipeline', it.id)}">${esc(it.title)}</a>${latest.has(it.id) ? ` <span class="badge accent sm" title="Your recorded decision">You: ${esc({ fund: 'Fund', maybe: 'Maybe', pass: 'Pass' }[latest.get(it.id).decision] || latest.get(it.id).decision)}${latest.get(it.id).amount ? ` ${esc(money(latest.get(it.id).amount))}` : ''}</span>` : ''}
               <div class="sub-cell pf-opt-sub" title="${esc(it.rests ? `Fit rests on ${it.rests.template_name}: ${it.rests.step_label}` : `${it.where.template}: ${it.where.step}`)}">${srcLink(it.source_url, it.sourceLabel)}</div></td>
             <td class="pf-gate">${it.gate ? (isGateException(it.gate) ? gateBadgeFor(it.gate, true) : it.gate.passed ? `<span class="pf-pass" role="img" aria-label="Passes gate" title="Passes the quality gate on a record">${icon('check')}</span>` : gateBadge(false)) : '<span class="badge neutral">Not ranked</span>'}</td>

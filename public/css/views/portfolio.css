@@ -170,3 +170,15 @@
   .pf-table .pf-others::before { content: "Others"; display: inline; margin: 0 6px 0 0; }
   .pf-table .pf-others { display: flex; align-items: center; }
 }
+
+/* review fixes */
+.pf-scale { position: relative; }
+.pf-scale-a { position: absolute; top: 0; transform: translateX(-100%); padding-right: 6px; border-right: 2px solid var(--accent); font-weight: 600; color: var(--accent-ink); white-space: nowrap; }
+.pf-table th:first-child, .pf-table td:first-child { width: 88px; }
+.pf-others { width: 120px; }
+@media (max-width: 700px) {
+  .pf-table .pf-others::before { content: "Others may fund"; }
+  .pf-table tr { grid-template-columns: 34px minmax(0, 1fr) auto; }
+  .pf-scale-a { display: none; }
+}
+.pf-scale-a.is-left { transform: none; padding: 0 0 0 6px; border-right: 0; border-left: 2px solid var(--accent); }

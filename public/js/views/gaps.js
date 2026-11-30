@@ -8,9 +8,9 @@ import { href, toast } from '../shell.js';
 // Each level says what the literature and grant search outside the open listings found (see "Is it really a gap?").
 const LEVEL = {
   'likely gap': { label: 'Likely gap', cls: 'warn', ic: 'flag', tip: 'Little recent work or funding of this kind found outside the open listings either.' },
-  'partly covered': { label: 'Partly covered elsewhere', cls: 'neutral', ic: 'layers', tip: 'Some recent papers or public grants of this kind exist outside the open listings; check whether they address this step.' },
-  'active elsewhere': { label: 'Active elsewhere', cls: 'neutral', ic: 'layers', tip: 'Plenty of recent work or funding of this kind exists outside the open listings; the gap is only among open asks.' },
-  unchecked: { label: 'Not yet checked', cls: 'neutral', ic: 'question', tip: 'The literature and grant search has not been run for this gap.' },
+  'partly covered': { label: 'Some work outside listings', cls: 'neutral', ic: 'layers', tip: 'Missing from the open listings, but some recent papers or public grants of this kind exist outside them; check whether they address this step.' },
+  'active elsewhere': { label: 'Much work outside listings', cls: 'neutral', ic: 'layers', tip: 'Missing from the open listings, but plenty of recent work or funding of this kind exists outside them.' },
+  unchecked: { label: 'Outside not checked', cls: 'neutral', ic: 'question', tip: 'The literature and grant search has not been run for this gap.' },
 };
 const levelBadge = (l) => { const x = LEVEL[l] || { label: l || 'Unclear', cls: 'neutral', ic: 'question' }; return `<span class="badge ${x.cls}"${x.tip ? ` title="${esc(x.tip)}"` : ''}>${icon(x.ic)}${esc(x.label)}</span>`; };
 const drafts = new Map(); // `${session}:${index}` -> rfp, kept while the app is open
@@ -56,7 +56,7 @@ export async function render(host, { query }) {
         ${gaps.map((g, i) => `<button class="gp-item" type="button" data-i="${i}" aria-current="false">
           <span class="gp-item-k">${esc(g.template_name)}</span>
           <span class="gp-item-t">${esc(g.title)}</span>
-          <span class="gp-item-m">${levelBadge(g.gap_level)}<span class="gp-supply" title="${esc(`${num(g.supply_passing)} open options of this kind pass the gate, of ${num(g.supply_any)} in total`)}">${icon('shieldCheck')}<b>${num(g.supply_passing)}</b> / ${num(g.supply_any)}</span></span>
+          <span class="gp-item-m">${levelBadge(g.gap_level)}<span class="gp-supply" title="${esc(`Open options of this kind: ${num(g.supply_passing)} pass the gate, of ${num(g.supply_any)} in total`)}">${icon('shieldCheck')}Pass gate <b>${num(g.supply_passing)}</b> of ${num(g.supply_any)}</span></span>
         </button>`).join('')}
       </nav>
       <article class="card gp-detail" id="gp-detail" tabindex="-1" aria-live="polite"></article>
@@ -95,12 +95,12 @@ export async function render(host, { query }) {
       </header>
 
       <section class="gp-sec gp-why" aria-labelledby="gp-why-h" title="${esc(g.why_gap || '')}">
-        <h3 id="gp-why-h" class="sr-only">Supply</h3>
+        <h3 id="gp-why-h" class="gp-figs-h">Open listings</h3>
         <div class="gp-figs">
-          <div class="gp-fig" title="${esc(`Open options for ${lc(g.intervention_name)} that pass the gate`)}"><div class="gp-fig-v">${num(g.supply_passing)}</div><div class="gp-fig-l">pass gate</div></div>
-          <div class="gp-fig" title="${esc(`Open options for ${lc(g.intervention_name)}, of any quality`)}"><div class="gp-fig-v">${num(g.supply_any)}</div><div class="gp-fig-l">any quality</div></div>
+          <div class="gp-fig" title="${esc(`Open options for ${lc(g.intervention_name)} that pass the gate`)}"><div class="gp-fig-v">${num(g.supply_passing)}</div><div class="gp-fig-l">this kind, pass gate</div></div>
+          <div class="gp-fig" title="${esc(`Open options for ${lc(g.intervention_name)}, of any quality`)}"><div class="gp-fig-v">${num(g.supply_any)}</div><div class="gp-fig-l">this kind, any quality</div></div>
           ${st ? `<div class="gp-fig" title="Gate-passing options on this step through other kinds of work"><div class="gp-fig-v">${num(st.passing)}</div><div class="gp-fig-l">other work on step</div></div>` : ''}
-          <div class="gp-fig" title="Threat-model weight × step weight, from your answers (0 to 1)"><div class="gp-fig-v">${esc(Number(g.demand).toFixed(2).replace(/\.?0+$/, '') || '0')}</div><div class="gp-fig-l">your weight</div></div>
+          <div class="gp-fig" title="How much this step weighs in your thesis: threat-model weight × step weight, from your answers (0 to 1)"><div class="gp-fig-v">×${esc(Number(g.demand).toFixed(2).replace(/\.?0+$/, '') || '0')}</div><div class="gp-fig-l">your weight</div></div>
         </div>
       </section>
 
@@ -122,7 +122,7 @@ export async function render(host, { query }) {
       </section>
 
       <section class="gp-sec" aria-labelledby="gp-real-h">
-        <div class="gp-sec-h"><h3 id="gp-real-h">Work elsewhere</h3>${levelBadge(g.gap_level)}${lit ? '<span class="gp-check" title="Matches come from a keyword search; check each is relevant">check relevance</span>' : ''}</div>
+        <div class="gp-sec-h"><h3 id="gp-real-h">Outside open listings</h3>${levelBadge(g.gap_level)}${lit ? '<span class="badge outline gp-check" title="Matches come from a keyword search; check each is relevant">Check relevance</span>' : ''}</div>
         ${lit ? `<div class="gp-ev" title="${esc(g.evidence_note || '')}">
           <details class="gp-evd"${lit.top_papers?.length ? '' : ' data-empty'}>
             <summary>${icon('file')}<b class="gp-ev-v">${num(lit.papers_total)}</b><span class="gp-ev-l">recent papers</span>${lit.top_papers?.length ? icon('chevronDown', 'gp-chev') : ''}</summary>

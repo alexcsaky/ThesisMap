@@ -37,7 +37,7 @@
 .gp-p { font-size: 13.5px; line-height: 21px; color: var(--ink-2); max-width: 78ch; }
 .gp-muted { font-size: 13px; color: var(--muted); }
 .gp-label { font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.gp-check { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--warn); background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 4px; padding: 0 5px; line-height: 16px; }
+.gp-check { height: 20px; font-size: 12px; font-weight: 500; cursor: help; }
 
 .gp-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); border: 1px solid var(--line); border-radius: var(--r-2); overflow: hidden; }
 .gp-fig { cursor: help; }
@@ -122,3 +122,5 @@ details[open] > summary .gp-chev { transform: rotate(180deg); }
 .gp-group .gp-av { background: var(--accent-soft); color: var(--accent-ink); }
 .gp-av-group svg { width: 15px; height: 15px; }
 
+
+.gp-sec h3.gp-figs-h { font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 8px; }

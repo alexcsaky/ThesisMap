@@ -314,3 +314,6 @@
 .pl-menu-n.zero { color: var(--faint); }
 .pl-split a { text-decoration: underline; text-underline-offset: 2px; }
 .pl-unapplied .quote-inline { margin-right: 4px; }
+.pl-tally { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 0; }
+.pl-tally .badge { cursor: help; }
+.pl-gate { height: auto; }

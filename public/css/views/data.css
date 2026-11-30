@@ -202,3 +202,10 @@
 .dc-group.is-optional .dc-conns-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 760px) { .dc-group.is-optional .dc-conns-row { grid-template-columns: minmax(0, 1fr); } }
 .dc-sec .section-head .sub[title] { display: inline-flex; align-items: center; }
+.dc-setup { margin-top: 10px; }
+.dc-setup > summary { font-size: 12.5px; color: var(--muted); }
+.dc-setup .dc-conn-rows { margin-top: 6px; }
+.dc-merged { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12.5px; color: var(--muted); cursor: help; }
+.dc-merged svg { width: 13px; height: 13px; }
+.dc-ro svg { color: var(--muted) !important; }
+.dc-conn-top[title], .dc-set-row[title], .dc-set .badge[title] { cursor: help; }

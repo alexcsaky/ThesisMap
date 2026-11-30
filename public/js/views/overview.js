@@ -22,6 +22,7 @@ const skeleton = () => `<div class="skel" style="height:30px;width:220px;margin-
 function cruxImpact(s, cfg) {
   const w = cfg?.fit?.step_weight || {};
   const lib = state.library?.templateById || {};
+  const CHIP_STANCE = { depart: 'Differs', partly: 'Partly', reject_framing: 'Rejects', emphasised: 'Stresses' };
   const WORD = { depart: 'differ on', partly: 'partly differ on', reject_framing: 'reject the framing of', emphasised: 'stress' };
   const items = [];
   for (const t of s?.funder?.templates || []) {
@@ -35,11 +36,11 @@ function cruxImpact(s, cfg) {
   const tip = (x) => `You ${WORD[x.stance]} “${x.label}”: options resting on this step count ${x.w}× in fit${x.w < 1 ? ', whichever way your reason points' : ''}`;
   return `<div class="ov-impact" title="Your positions reshape the ranking">
     <span class="inference-label">${icon('sparkle')}Tool inference</span>
-    ${items.map((x) => `<span class="ov-chip ${x.w < 1 ? 'is-down' : 'is-up'}" title="${esc(tip(x))}"><b class="num">${x.w}×</b><span class="truncate">${esc(x.label)}</span></span>`).join('')}
+    ${items.map((x) => `<span class="ov-chip ${x.w < 1 ? 'is-down' : 'is-up'}" title="${esc(tip(x))}"><span class="badge outline sm">${esc(CHIP_STANCE[x.stance] || x.stance)}</span><span class="truncate">${esc(x.label)}</span><b class="num">Weight ×${x.w}</b></span>`).join('')}
   </div>`;
 }
 
-const gateKey = (sp) => `<span class="ov-gkey" aria-hidden="true"><span class="rec">${icon('check')}${num(sp.rec)}</span><span class="exc">${icon('minus')}${num(sp.exc)}</span>${sp.fail != null ? `<span class="fail">${icon('x')}${num(sp.fail)}</span>` : ''}</span>`;
+const gateKey = (sp) => `<span class="ov-gkey"><span class="rec">${icon('check')}${num(sp.rec)} on record</span><span class="exc">${icon('minus')}${num(sp.exc)} by exception</span></span>${sp.fail != null ? `<span class="ov-gfail">${icon('x')}${num(sp.fail)} fail</span>` : ''}`;
 
 function page(ov, res, pl, cfg) {
   const c = ov.counts;
@@ -74,7 +75,7 @@ function page(ov, res, pl, cfg) {
     ${funnel.map((x, i) => `<a class="kpi ov-step${x.hero ? ' is-hero' : ''}" href="${x.to}" title="${esc(x.title)}">
       <span class="label">${icon(x.ic)}${esc(x.label)}${x.fallback ? ' <span class="badge warn">Fallback</span>' : ''}</span>
       <span class="figure">${num(x.value)}</span>
-      ${x.split ? `<span class="ov-gsplit" role="img" aria-label="${esc(x.title)}"><i class="rec" style="flex-grow:${x.split.rec}"></i><i class="exc" style="flex-grow:${x.split.exc}"></i>${x.split.fail != null ? `<i class="fail" style="flex-grow:${x.split.fail}"></i>` : ''}</span>${gateKey(x.split)}` : ''}
+      ${x.split ? `<span class="ov-gsplit" role="img" aria-label="${esc(x.title)}"><i class="rec" style="flex-grow:${x.split.rec}"></i><i class="exc" style="flex-grow:${x.split.exc}"></i></span>${gateKey(x.split)}` : ''}
       ${i < funnel.length - 1 ? `<span class="ov-arrow" aria-hidden="true">${icon('chevronRight')}</span>` : ''}
       ${icon('arrowRight', 'go')}
     </a>`).join('')}
@@ -85,9 +86,9 @@ function page(ov, res, pl, cfg) {
       <div class="card-head"><h2>Asks against budget</h2></div>
       <div class="card-body">
         ${budget ? budgetChart([
-          { k: 'Shortlist minimum', v: m.shortlist_min_ask, to: href('pipeline', null, { view: 'shortlist' }), t: `Minimum asks of the ${plural(c.shortlist, 'shortlisted option')}` },
-          { k: 'Shortlist ideal', v: m.shortlist_ideal_ask, to: href('pipeline', null, { view: 'shortlist' }), soft: true, t: 'Ideal asks of the shortlist' },
-          { k: 'All passing minimum', v: m.passing_min_ask, to: href('pipeline', null, { view: 'passing' }), soft: true, t: `Minimum asks of all ${plural(c.passing_close, 'gate-passing close match', 'gate-passing close matches')}` },
+          { k: 'Shortlist (min)', v: m.shortlist_min_ask, to: href('pipeline', null, { view: 'shortlist' }), t: `Minimum asks of the ${plural(c.shortlist, 'shortlisted option')}` },
+          { k: 'Shortlist (ideal)', v: m.shortlist_ideal_ask, to: href('pipeline', null, { view: 'shortlist' }), soft: true, t: 'Ideal asks of the shortlist' },
+          { k: 'All passing (min)', v: m.passing_min_ask, to: href('pipeline', null, { view: 'passing' }), soft: true, t: `Minimum asks of all ${plural(c.passing_close, 'gate-passing close match', 'gate-passing close matches')}` },
           { k: 'Committed', v: m.committed, to: href('decisions'), committed: true, t: d.fund ? `Your fund decisions: ${plural(d.fund, 'grant')}` : 'No fund decisions yet' },
         ], budget, m.typical_grant) : `<p class="muted small">No budget given.</p>`}
       </div>
@@ -109,7 +110,7 @@ function page(ov, res, pl, cfg) {
 
   <section class="card ov-split">
     <div class="card-head"><h2 title="Each option counted once, at the step its fit rests on">Close matches by step</h2>
-      <span class="ov-legend"><span><i class="lg pass">${icon('check')}</i>Pass</span><span><i class="lg fail">${icon('x')}</i>Fail</span></span></div>
+      <span class="ov-legend"><span><i class="lg pass" aria-hidden="true"></i>Pass</span><span><i class="lg fail" aria-hidden="true"></i>Fail</span></span></div>
     <div class="card-body ov-split-body">${cruxImpact(state.session, cfg)}${splitHtml(ov.split)}</div>
   </section>
 
@@ -258,7 +259,7 @@ async function renderWelcome(host) {
       <div class="ov-hf" title="${esc(`${dupNote(st)} · fetched ${relTime(listingsFetchedAt())}`)}"><span class="n num">${num(st.data.count)}</span><span class="l">Open asks</span></div>
       <div class="ov-hf" title="${esc(lib ? lib.templates.map((t) => t.name).join(' · ') : '')}"><span class="n num">${num(st.library.templates)}</span><span class="l">Threat models</span></div>
       <div class="ov-hf" title="Each step of each threat model lists the work that addresses it"><span class="n num">${num(st.library.interventions)}</span><span class="l">Intervention types</span></div>
-      <a class="ov-hf ov-api" href="#/data" title="The same engine as endpoints for grantmaking software"><span class="n"><code>/api/v1</code></span><span class="l">${icon('plug')}Integration API</span></a>
+      <a class="ov-hf ov-api" href="#/data" title="The same engine as endpoints for grantmaking software"><span class="n ov-api-ic">${icon('plug')}</span><span class="l">Integration API${icon('arrowRight')}</span></a>
     </div>
   </section>`;
   host.querySelector('[data-demo]')?.addEventListener('click', () => startDemo());

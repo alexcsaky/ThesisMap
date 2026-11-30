@@ -22,6 +22,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ONLY = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7);
 const SHOTS = process.env.SHOTS_DIR || null;
 const problems = [];
+let CUR = '';
 const log = (...a) => console.log(...a);
 const ok = (m) => log(`  ✓ ${m}`);
 const fail = (m) => { problems.push(m); log(`  ✗ ${m}`); };
@@ -134,6 +135,10 @@ async function converse(page, f, label) {
       continue;
     }
     const st = s.stage;
+    // Wait for the UI's own reply request to finish, not for the stored session: with Claude on, the server's copy
+    // changes while the reply is still being processed.
+    const replied = page.waitForResponse((r) => /\/reply$/.test(new URL(r.url()).pathname) && r.request().method() === 'POST', { timeout: 180000 });
+    CUR = `${st}${s.pending_challenge ? ' (reason)' : ''} #${cruxI}`;
     if (st === 'confirm') {
       if (Array.isArray(f.confirm)) {
         const opts = page.locator('#view .tm-opt[data-id]:visible');
@@ -172,12 +177,13 @@ async function converse(page, f, label) {
         else await typeAndSend(page, 'skip');
       } else await typeAndSend(page, v);
     }
+    await replied;
     await waitForTurn(page, before);
     // Focus is never lost after a re-render: it sits on the reply box or a control in the conversation.
     const s2 = await sessionOf(page);
     if (s2.stage !== 'results') {
       const foc = await page.evaluate(() => { const a = document.activeElement; return a && a !== document.body ? (a.id || a.className || a.tagName) : null; });
-      if (!foc) fail(`${label}: focus lost after the ${st} reply`);
+      if (!foc) fail(`${label}: focus lost after the ${CUR} reply`);
     }
   }
   ok(`${label}: conversation finished and first read locked`);
@@ -260,7 +266,7 @@ async function newAndResume(page, label, base, oldId) {
         if (SHOTS) { await page.goto(`${srv.base}/#/thesis`); await settle(page, 500); await page.screenshot({ path: join(SHOTS, `${key}-thesis.png`) }); }
         await results(page, key, srv.base);
         await newAndResume(page, key, srv.base, id);
-      } catch (e) { fail(`${key}: ${e.message.split('\n')[0]}`); if (SHOTS) await page.screenshot({ path: join(SHOTS, `${key}-error.png`) }).catch(() => {}); }
+      } catch (e) { fail(`${key}: at ${CUR}: ${e.message.split('\n')[0]}`); if (SHOTS) await page.screenshot({ path: join(SHOTS, `${key}-error.png`) }).catch(() => {}); }
       await ctx.close();
     }
     // Opening the app with sessions already in the state directory: the last one is resumed.

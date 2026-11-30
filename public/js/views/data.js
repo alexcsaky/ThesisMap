@@ -11,10 +11,12 @@ const TALENT_COLS = ['name', 'role', 'skills', 'notes'];
 // ---------- connections ----------
 // Status by shape and colour: connected is a filled check, anything else a hollow dashed ring with a word.
 function statusPill(kind, text) { return `<span class="dc-pill ${kind}">${icon(kind === 'on' ? 'check' : kind === 'none' ? 'minus' : 'x')}${esc(text)}</span>`; }
-function connCard({ mono, cls = '', name, kind, pill, tip = '', rows = [], foot = '' }) {
-  return `<article class="dc-conn ${cls}"${tip ? ` title="${esc(tip)}"` : ''}>
-    <div class="dc-conn-top"><span class="dc-logo" aria-hidden="true">${mono}</span><div class="dc-conn-t"><h3>${esc(name)}</h3><span class="dc-kind">${kind}</span></div>${pill}</div>
-    ${rows.length ? `<dl class="dc-conn-rows">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+function connCard({ mono, cls = '', name, kind, pill, tip = '', rows = [], setup = [], foot = '' }) {
+  const dl = (list) => `<dl class="dc-conn-rows">${list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  return `<article class="dc-conn ${cls}">
+    <div class="dc-conn-top"${tip ? ` title="${esc(tip)}"` : ''}><span class="dc-logo" aria-hidden="true">${mono}</span><div class="dc-conn-t"><h3>${esc(name)}</h3><span class="dc-kind">${kind}</span></div>${pill}</div>
+    ${rows.length ? dl(rows) : ''}
+    ${setup.length ? `<details class="disclose dc-setup"><summary>Setup</summary>${dl(setup)}</details>` : ''}
     ${foot ? `<div class="dc-conn-foot">${foot}</div>` : ''}
   </article>`;
 }
@@ -28,24 +30,26 @@ function connectionsHtml(st) {
   const cards = [
     connCard({ mono: 'M', name: 'Manifund', kind: 'Public API', pill: statusPill(mf.count ? 'on' : 'off', mf.count ? 'Connected' : 'Not connected'),
       tip: 'Open AI safety proposals and their platform records: money already moved, earlier projects, reports. Read only.',
-      rows: [['Open asks', `<b class="tnum">${num(mf.count ?? 0)}</b>`], ['Fetched', fetched], ['Endpoint', apiRow(mf.api)]],
-      foot: `${mf.docs ? link(mf.docs, 'API docs') : ''}${refresh}` }),
+      rows: [['Open asks', `<b class="tnum">${num(mf.count ?? 0)}</b>`], ['Fetched', fetched]],
+      setup: [['Endpoint', apiRow(mf.api)], ['Refresh', refresh], ...(mf.docs ? [['Docs', link(mf.docs, 'API docs')]] : [])] }),
     connCard({ mono: 'g', name: 'grantmaking.ai', kind: 'Public API', pill: statusPill(gm.count ? 'on' : 'off', gm.count ? 'Connected' : 'Not connected'),
       tip: 'Open funding asks, with public grant records used as verified prior funding. Read only.',
-      rows: [['Open asks', `<b class="tnum">${num(gm.count ?? 0)}</b>`], ['Fetched', fetched], ['Endpoint', apiRow(gm.api)]],
-      foot: `${gm.docs ? link(gm.docs, 'API docs') : ''}${refresh}` }),
+      rows: [['Open asks', `<b class="tnum">${num(gm.count ?? 0)}</b>`], ['Fetched', fetched]],
+      setup: [['Endpoint', apiRow(gm.api)], ['Refresh', refresh], ...(gm.docs ? [['Docs', link(gm.docs, 'API docs')]] : [])] }),
     connCard({ mono: icon('shieldCheck'), name: 'Reliability API', kind: 'Background checks', pill: statusPill(st.reliability.configured ? 'on' : 'off', st.reliability.configured ? 'Connected' : 'Not connected'),
       tip: 'Background checks on the organisations and bodies behind each option, shown beside the gate and cached for 14 days.',
-      rows: [['Set', '<code>RELIABILITY_API_URL</code> <code>RELIABILITY_API_KEY</code>']] }),
+      setup: [['Set', '<code>RELIABILITY_API_URL</code> <code>RELIABILITY_API_KEY</code>']] }),
     connCard({ mono: icon('sparkle'), name: 'Claude', kind: 'Optional model', pill: statusPill(st.llm.enabled ? 'on' : 'off', st.llm.enabled ? 'Connected' : 'Not connected'),
       tip: st.llm.enabled ? 'Research agents gather evidence with public APIs first, then Claude judges it.' : 'No key on this server. Every step has a deterministic fallback.',
-      rows: st.llm.enabled && st.llm.model ? [['Model', `<code>${esc(st.llm.model)}</code>`]] : [['Set', '<code>THESISMAP_ANTHROPIC_API_KEY</code>']] }),
+      setup: st.llm.enabled && st.llm.model ? [['Model', `<code>${esc(st.llm.model)}</code>`]] : [['Set', '<code>THESISMAP_ANTHROPIC_API_KEY</code>']] }),
     null, null,
     connCard({ mono: icon('link'), cls: 'future', name: "Other funders' stacks", kind: 'Next integration point', pill: statusPill('none', 'Not built'),
       tip: 'Each funder connects their own application stack and talent pool through the same endpoints, so an option found in one stack can be surfaced, with permission, to another. The endpoints below are the shape that layer would call.' }),
   ];
-  const group = (title, list, cls = '') => `<div class="dc-group ${cls}"><div class="dc-group-h"><h3>${esc(title)}</h3></div><div class="dc-conns-row">${list.join('')}</div></div>`;
-  return group('Sources', cards.slice(0, 2)) + group('Services', [cards[3], cards[2], cards[6]], 'is-optional');
+  const group = (title, list, cls = '', after = '') => `<div class="dc-group ${cls}"><div class="dc-group-h"><h3>${esc(title)}</h3></div><div class="dc-conns-row">${list.join('')}</div>${after}</div>`;
+  const merged = st.data.count != null && (mf.count || 0) + (gm.count || 0) !== st.data.count
+    ? `<p class="dc-merged" title="Listings that appear on both platforms are merged into one option">${icon('layers')}${num(st.data.count)} open after merging duplicates</p>` : '';
+  return group('Sources', cards.slice(0, 2), '', merged) + group('Services', [cards[3], cards[2], cards[6]], 'is-optional');
 }
 
 // ---------- private uploads ----------
@@ -221,17 +225,17 @@ function settingsHtml(cfg) {
   const SIG = { verified_prior_grant: 'Verified prior grant', platform_donations: 'Money moved on the platform', public_endorsement: 'Public named endorsement', reliability_score: 'Reliability score', hackathon_origin: 'Hackathon origin', research_supported_claim: 'Claim supported by tool research', delivered_past_project: 'Delivered a past grant' };
   const STANCE = { agree: 'Agrees', partly: 'Partly differs', depart: 'Differs', reject_framing: 'Rejects the framing', unanswered: 'Not asked', emphasised: 'Stressed' };
   return `<section class="dc-sec" id="dc-settings" aria-labelledby="dc-set-h">
-    <div class="section-head"><h2 id="dc-set-h">Ranking settings</h2><span class="sub" title="Read on every request; edit the file to tune. Each value is explained in docs/ranking.md"><code>config/ranking.json</code></span></div>
+    <div class="section-head"><h2 id="dc-set-h">Ranking settings</h2><span class="sub dc-ro" title="Read on every request; edit config/ranking.json to tune. Each value is explained in docs/ranking.md">${icon('lock')}Read only · set in <code>config/ranking.json</code></span></div>
     <div class="dc-sets">
       <div class="card dc-set"><div class="card-head"><h2>${icon('shieldCheck')}Gate</h2></div><dl class="card-body">
         ${row('Max ask, no record', esc(usd(g.max_ask_without_verified_record_usd)), 'Largest ask without a verified record; above this, unproven teams fail')}
         ${row('Ask / verified funding', `${esc(g.max_ask_to_largest_verified_funding_ratio)}×`, 'Ask against the largest verified funding, at most')}
         ${row('Signals needed', esc(g.min_verified_track_record_signals), `Track-record signals needed; an unknown result counts as ${g.unknown_is}`)}
         ${row('Exception up to', esc(usd(g.small_ask_without_record_usd)), 'Small first asks let through without a record, shown as passed by exception')}
-        <div class="dc-set-row"><dt>Track record</dt><dd class="dc-set-tags">${Object.entries(g.track_record_signals || {}).map(([k, on]) => `<span class="badge ${on ? 'outline' : 'neutral'}">${on ? icon('check') : icon('minus')}${esc(SIG[k] || k)}</span>`).join('')}</dd></div>
+        <div class="dc-set-row" title="Signals that count towards the track-record check"><dt>Track record</dt><dd class="dc-set-tags">${Object.entries(g.track_record_signals || {}).map(([k, on]) => `<span class="badge ${on ? 'outline' : 'neutral'}" title="${esc(`${SIG[k] || k}: ${on ? 'counts' : 'does not count'} as track record`)}">${on ? icon('check') : icon('minus')}${esc(SIG[k] || k)}</span>`).join('')}</dd></div>
       </dl></div>
       <div class="card dc-set"><div class="card-head"><h2>${icon('target')}Fit</h2></div><dl class="card-body">
-        <div class="dc-set-row" title="Weight of a step by your stance"><dt>Step weight</dt><dd class="dc-set-tags">${Object.entries(f.step_weight || {}).map(([k, v]) => `<span class="badge outline">${esc(STANCE[k] || k)} <b class="tnum">${esc(v)}</b></span>`).join('')}</dd></div>
+        <div class="dc-set-row" title="Weight of a step by your stance"><dt>Step weight</dt><dd class="dc-set-tags">${Object.entries(f.step_weight || {}).map(([k, v]) => `<span class="badge outline" title="${esc(`Weight of a step where your stance is “${STANCE[k] || k}”: ×${v}`)}">${esc(STANCE[k] || k)} <b class="tnum">${esc(v)}</b></span>`).join('')}</dd></div>
         ${row('Close match', esc(Math.round((f.close_match_threshold || 0) * 100)), 'Close-match threshold, fit out of 100')}
         ${row('Size weight', esc(f.size_weight), 'Weight of grant size in fit')}
         ${row('Shortlist', esc(cfg.shortlist?.max_options ?? '—'), 'Shortlist length')}
@@ -250,7 +254,7 @@ export async function render(host) {
     <div class="actions"><a class="btn" href="#dc-endpoints" data-jump>${icon('terminal')}Endpoints</a><a class="btn" href="#dc-uploads" data-jump>${icon('upload')}Upload data</a></div></div>
 
   <section class="dc-sec" id="dc-connections" aria-labelledby="dc-con-h">
-    <div class="section-head"><h2 id="dc-con-h">Connections</h2><span class="sub">${num(st.data.count)} open · ${num(st.library.templates)} threat models · ${num(st.library.interventions)} kinds of work</span></div>
+    <div class="section-head"><h2 id="dc-con-h">Connections</h2><span class="sub">${num(st.library.templates)} threat models · ${num(st.library.interventions)} kinds of work</span></div>
     <div class="dc-conns" id="dc-conns">${connectionsHtml(st)}</div>
   </section>
 

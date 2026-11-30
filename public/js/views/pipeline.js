@@ -1,6 +1,6 @@
 // Pipeline: every close match as a resource list. Saved views, filters in the URL, sortable table, stacked cards on phones.
 // Gate and fit are always separate columns; the gate comes first.
-import { $, $$, esc, money, num, fmtDate, fmtShortDate, relTime, plural, emptyState, fitMeter, gateDots, isGateException, edgeFade, coverageNote, checkName, fitBest } from '../util.js';
+import { $, $$, esc, money, num, fmtDate, fmtShortDate, relTime, plural, emptyState, fitMeter, isGateException, edgeFade, coverageNote, checkName, fitBest } from '../util.js';
 import { icon } from '../icons.js';
 import { getPipeline, onChange, decide, getOpportunity, state, listingsFetchedAt, filtersInForce } from '../api.js';
 import { href, navigate, toast } from '../shell.js';
@@ -164,17 +164,22 @@ const TALLY = [
   ['not found', 'notfound', 'not found'],
   ['could not check', 'unchecked', 'could not check'],
 ];
-const SHORT = { supported: 'supported', 'partly supported': 'partly', contradicted: 'contradicted', 'not found': 'not found', 'could not check': 'could not check' };
-// Tool research as one segmented mini-bar (colour per verdict) and one line of words; the full breakdown is in the title.
-function tallyPills(t, citedOnly = 0) {
-  if (!t) return '';
+// Evidence as the same status badges used everywhere, in one fixed order: verified records, then tool research
+// (supported, partly supported, contradicted). When research found none of those, the commonest other verdict is shown.
+// The full breakdown is in the title.
+function evidenceBadges(r) {
+  const out = [];
+  if (r.verified_signals) out.push(`<span class="badge verified sm" title="Verified platform records: prior grants, money moved, endorsements">${icon('check')}${num(r.verified_signals)} verified</span>`);
+  const res = r.research;
+  if (!res) { out.push('<span class="pl-sub" title="Tool research has not run on this option">Not researched</span>'); return out.join(''); }
+  const t = res.tally || {};
   const total = TALLY.reduce((a, [k]) => a + (t[k] || 0), 0);
-  if (!total) return '';
-  const full = TALLY.filter(([k]) => t[k]).map(([k, , l]) => `${t[k]} ${l}`).join(', ') + (citedOnly ? `; ${citedOnly} of the partly supported rest only on work the applicant cites` : '');
-  const bar = TALLY.filter(([k]) => t[k]).map(([k, cls]) => `<i class="pl-seg ${cls}" style="flex-grow:${t[k]}"></i>`).join('');
-  const lead = [['supported', 'supported'], ['partly supported', 'partly'], ['contradicted', 'contradicted']].filter(([k]) => t[k]).map(([k, w]) => `${num(t[k])} ${w}`);
-  const words = lead.length ? `${lead.join(' · ')} of ${total}` : `0 supported of ${total}`;
-  return `<span class="pl-twrap2" title="${esc(`Tool research on ${plural(total, 'claim')}: ${full}`)}" aria-label="${esc(`Tool research on ${plural(total, 'claim')}: ${full}`)}"><span class="pl-segbar" aria-hidden="true">${bar}</span><span class="pl-tw2">${esc(words)}</span></span>`;
+  if (!total) { out.push('<span class="pl-sub" title="Tool research found no checkable claims">No claims</span>'); return out.join(''); }
+  const full = `Tool research on ${plural(total, 'claim')}: ${TALLY.filter(([k]) => t[k]).map(([k, , l]) => `${t[k]} ${l}`).join(', ')}${res.cited_only ? `; ${res.cited_only} of the partly supported rest only on work the applicant cites` : ''}`;
+  const main = TALLY.slice(0, 3).filter(([k]) => t[k]);
+  const shown = main.length ? main : [TALLY.slice(3).filter(([k]) => t[k]).sort((x, y) => t[y[0]] - t[x[0]])[0]];
+  for (const [k, cls, l] of shown) out.push(`<span class="badge ${cls} sm" title="${esc(full)}">${num(t[k])} ${esc(k === 'supported' ? 'supported' : l)}</span>`);
+  return out.join('');
 }
 function decisionBadge(d) {
   if (!d) return '<span class="faint">—</span>';
@@ -191,18 +196,19 @@ function closesCell(r, now) {
 
 // Three kinds of pass, each with its own shape, colour and word: on a verified record (solid), on tool research alone
 // (outlined, "Pass" with a research mark), and by exception (dashed amber, "Exception"). The reason is in the title.
-function verdictHtml(r) {
+function verdictHtml(r, checks = '') {
   const g = r.gate;
-  if (!g.passed) return `<span class="pl-verdict fail" title="Fails at least one gate check">${icon('x')}Fail</span>`;
-  if (isGateException(g)) return `<span class="pl-verdict exc" title="Passes by exception: a small first ask with no verified record (little public record)">${icon('minus')}Exception</span>`;
-  if (!r.verified_signals) return `<span class="pl-verdict pass nvr" title="Passes without a verified platform record, on claims supported by tool research. Open the option for the evidence.">${icon('search')}Pass</span>`;
-  return `<span class="pl-verdict pass" title="Passes on a verified platform record">${icon('check')}Pass</span>`;
+  const t = (why) => esc(`${why}\n\n${checks}`);
+  if (!g.passed) return `<span class="pl-verdict fail" title="${t('Fails at least one gate check')}">${icon('x')}Fail</span>`;
+  if (isGateException(g)) return `<span class="pl-verdict exc" title="${t('Passes by exception: a small first ask with no verified record (little public record)')}">${icon('minus')}Exception</span>`;
+  if (!r.verified_signals) return `<span class="pl-verdict pass nvr" title="${t('Passes without a verified platform record, on claims supported by tool research')}">${icon('search')}Pass</span>`;
+  return `<span class="pl-verdict pass" title="${t('Passes on a verified platform record')}">${icon('check')}Pass</span>`;
 }
 
 function rowHtml(r, view, from, now, sel = null) {
   const reasons = view === 'look' ? lookReasons(r, now) : [];
   const g = r.gate;
-  const gateTitle = g.checks.map((c) => `${checkName(c)}: ${c.result}`).join('\n');
+  const gateTitle = g.checks.map((c) => `${checkName(c)}: ${c.id === 'track' && c.result === 'pass' && isGateException(g) ? 'by exception' : c.result}`).join('\n');
   const research = r.research;
   return `<tr class="pl-row${r.fallback ? ' is-fallback' : ''}" tabindex="0" data-id="${esc(r.id)}" aria-label="${esc(r.title)}">
     <td class="c-rank" data-label="Rank"><input type="checkbox" class="pl-check" data-sel="${esc(r.id)}" aria-label="${esc(`Select ${r.title}`)}"${sel?.has(r.id) ? ' checked' : ''} tabindex="-1">${r.shortlist_rank ? `<span class="pl-rank">${r.shortlist_rank}</span>` : '<span class="faint">—</span>'}</td>
@@ -213,18 +219,14 @@ function rowHtml(r, view, from, now, sel = null) {
       ${r.excluded ? `<div class="pl-below" title="${esc(`Excluded by your constraints: ${r.excluded}`)}">${icon('filter')}<span>Excluded</span></div>` : !r.close_match ? `<div class="pl-below" title="Below the close-match threshold for your thesis">${icon('minus')}<span>Not close</span></div>` : ''}
     </td>
     <td class="c-gate" data-label="Gate">
-      <div class="pl-gate" title="${esc(gateTitle)}">
-        ${verdictHtml(r)}
-        ${gateDots(g.checks.map((c) => (c.id === 'track' && c.result === 'pass' && g.little_public_record ? { ...c, result: 'unknown' } : c)))}
-      </div>
+      <div class="pl-gate">${verdictHtml(r, gateTitle)}</div>
       ${r.fallback ? '<span class="badge warn sm pl-fb" title="Possibly low quality, but the only close match">Fallback</span>' : g.little_public_record && !g.passed ? '<span class="pl-sub pl-lpr" title="No verified prior grants, platform funding or endorsements found">Little record</span>' : ''}
     </td>
     <td class="c-fit" data-label="Fit">${fitMeter(r.fit.score)}</td>
     <td class="c-addr" data-label="Step">${r.best ? `<div class="pl-step clamp-2${r.best.template === 'own-chain' ? ' words' : ''}" title="${esc(`${r.best.template_name}: ${r.best.step_label}`)}">${esc(r.best.step_label)}</div>${r.best.template !== 'own-chain' && r.best.evidence?.length ? `<div class="pl-kw" title="${esc(`Keyword match (tool inference): the listing's text contains ${r.best.evidence.join(', ')}`)}"><span class="pl-kwchip" data-content>${esc(r.best.evidence[0].replace(/^platform tag: /, ''))}</span>${r.best.evidence.length > 1 ? `<span class="pl-kwmore">+${r.best.evidence.length - 1}</span>` : ''}</div>` : ''}` : '<span class="faint" title="No step matched">—</span>'}</td>
     <td class="c-ask num" data-label="Ask"><span class="pl-ask" title="${esc(r.ask_ideal && r.ask_ideal !== r.ask_min ? `Minimum ${money(r.ask_min)}, ideal ${money(r.ask_ideal)}` : 'Ask')}">${askText(r)}</span>${r.closes_at ? `<span class="pl-ask-close pl-sub">${icon('clock')}${esc(fmtShortDate(r.closes_at))}</span>` : ''}</td>
     <td class="c-claims" data-label="Evidence">
-      ${r.verified_signals ? `<div class="pl-claims"><span class="pl-ver" title="Verified platform records: prior grants, money moved, endorsements">${icon('check')}${num(r.verified_signals)} verified</span></div>` : ''}
-      <div class="pl-tally">${research ? tallyPills(research.tally, research.cited_only) || '<span class="pl-sub" title="Tool research found no checkable claims">No claims</span>' : '<span class="pl-sub" title="Tool research has not run on this option">Not researched</span>'}</div>
+      <div class="pl-tally">${evidenceBadges(r)}</div>
     </td>
     <td class="c-closes" data-label="Closes">${closesCell(r, now)}</td>
     <td class="c-decision" data-label="Decision">${decisionBadge(r.decision)}</td>
@@ -409,11 +411,6 @@ export async function render(host, { query = {} } = {}) {
         </table>
       </div>
       <div id="pl-empty"></div>
-      <div class="pl-legend" aria-label="Legend">
-        <span class="lg" title="Gate checks"><span class="gate-dots"><i class="pass"></i></span>pass</span><span class="lg"><span class="gate-dots"><i class="fail"></i></span>fail</span><span class="lg" title="Unknown, or passed by exception"><span class="gate-dots"><i class="unknown"></i></span>unknown</span>
-        <span class="pl-legsep" aria-hidden="true"></span>
-        <span class="lg"><i class="pl-dot research"></i>supported by tool research</span><span class="lg"><i class="pl-dot partly"></i>partly supported</span><span class="lg"><i class="pl-dot contradicted"></i>contradicted</span><span class="lg" title="Not found, or could not check"><i class="pl-dot notfound"></i>not found</span>
-      </div>
     </div>
   </div>`;
 
@@ -525,7 +522,6 @@ export async function render(host, { query = {} } = {}) {
     body.innerHTML = shown.map((r) => rowHtml(r, viewId, viewId, now, selected)).join('');
     drawBulk();
     $('.pl-tablewrap', host).hidden = !shown.length;
-    $('.pl-legend', host).hidden = !shown.length;
     let empty = '';
     if (!shown.length) {
       if (base.length && activeCount()) {

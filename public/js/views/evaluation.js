@@ -96,15 +96,15 @@ function backtestHtml(b, smallAsk = 10000) {
   const ci = (g) => (g?.ci?.[0] != null ? `<span class="ev-ci" title="95% interval">${esc(pct(g.ci[0]))}–${esc(pct(g.ci[1]))}</span>` : '');
   const ex = (k, v) => `<div class="ex" title="Excluded from the rates"><dt>${esc(k)}</dt><dd>${num(v)}</dd></div>`;
   return `<section class="card ev-sec" id="ev-backtest">
-    ${secHead('evaluation', 'Gate back-test', `<span title="${esc(`Historical Manifund AI safety grants. Run ${fmtDateTime(b.generated_at)}`)}">Manifund${w ? ` · ${esc(fmtDate(w.from))} to ${esc(fmtDate(w.to))}` : ''}</span>`)}
+    ${secHead('evaluation', 'Gate back-test', `<span title="${esc(`Historical Manifund AI safety grants. Run ${fmtDateTime(b.generated_at)}`)}">Manifund${w ? ` · ${esc(fmtDate(w.from))} to ${esc(fmtDate(w.to))}` : ''}</span>`, `<span class="ev-strict" title="${esc(`Tested without the small-ask exception: the live gate lets first asks of ${money(smallAsk)} or less pass without a record (“by exception”); here they count as fails. So “passes” means passes on a record.`)}">${icon('shieldCheck')}Strict gate</span>`)}
     <div class="card-body">
       <div class="ev-stats">
-        <div class="ev-stat"><span class="k"><span class="ev-gi pass">${icon('check')}</span>Passes delivered</span><b>${esc(rate(pg))}</b><span class="s">${num(pg?.delivered)} of ${num(pg?.n)}${ci(pg)}</span></div>
-        <div class="ev-stat"><span class="k"><span class="ev-gi fail">${icon('x')}</span>Fails delivered</span><b>${esc(rate(fg))}</b><span class="s">${num(fg?.delivered)} of ${num(fg?.n)}${ci(fg)}</span></div>
+        <div class="ev-stat"><span class="k" title="Grants that pass the strict gate (on a record) and delivered a report"><span class="ev-gi pass">${icon('check')}</span>Strict passes delivered</span><b>${esc(rate(pg))}</b><span class="s">${num(pg?.delivered)} of ${num(pg?.n)}${ci(pg)}</span></div>
+        <div class="ev-stat"><span class="k" title="Grants that fail the strict gate (including small asks with no record) and delivered a report"><span class="ev-gi fail">${icon('x')}</span>Strict fails delivered</span><b>${esc(rate(fg))}</b><span class="s">${num(fg?.delivered)} of ${num(fg?.n)}${ci(fg)}</span></div>
         <div class="ev-stat"><span class="k">Base rate</span><b>${esc(pct(base))}</b><span class="s" title="Grants with a known outcome">${num(c.delivered)} of ${num(c.delivered + c.no_report)}</span></div>
         ${p != null ? `<div class="ev-stat"><span class="k">Difference</span><b>${pg?.rate != null && fg?.rate != null ? `${pg.rate >= fg.rate ? '+' : '−'}${Math.round(Math.abs(pg.rate - fg.rate) * 100)} pts` : '—'}</b><span class="s"><span class="ev-sig ${p < 0.05 ? 'yes' : 'no'}" title="Two-sided Fisher exact test${b.significance?._note ? `. ${esc(String(b.significance._note).replace(/delivered vs no_report/g, 'delivered against no report'))}` : ''}">${icon(p < 0.05 ? 'check' : 'question')}${p < 0.05 ? 'Significant' : 'Not significant'}</span> p = ${esc(pFmt(p))}</span></div>` : ''}
       </div>
-      ${sf?.n ? `<div class="ev-line" title="${esc(`The live gate lets first asks of ${money(smallAsk)} or less through without a record, labelled “passes by exception”. Here such grants count as fails. Read an exception pass as the base rate, not the ${rate(pg)} of a pass on a record.`)}">${icon('warn')}<span>Exception passes score as fails here. Under $10k without a record: <b>${esc(rate(sf))}</b> delivered (${num(sf.delivered)} of ${num(sf.n)}), near the base rate.</span></div>` : ''}
+      ${sf?.n ? `<div class="ev-line" title="${esc(`These are the grants the live gate would pass by exception. Read an exception pass as about the base rate, not the ${rate(pg)} of a pass on a record.`)}">${icon('minus')}<span>Small asks, no record: <b>${esc(rate(sf))}</b> delivered (${num(sf.delivered)} of ${num(sf.n)}) · near base rate</span></div>` : ''}
       <h3 class="ev-h3" title="Share of funded grants that posted a final report or progress update">Delivery rate by group</h3>
       ${rateChart(b)}
       <h3 class="ev-h3" title="Delivery also varies with the size of the ask; comparing within each band separates the gate from ask size">Gate within each ask band</h3>
@@ -125,7 +125,7 @@ function backtestHtml(b, smallAsk = 10000) {
     </div></section>`;
 }
 
-function secHead(ic, title, sub, right = '') {
+function secHead(ic, title, sub = '', right = '') {
   return `<div class="card-head ev-head"><span class="ev-hic">${icon(ic)}</span><div class="ev-ht"><h2>${esc(title)}</h2>${sub ? `<span class="sub">${sub}</span>` : ''}</div>${right}</div>`;
 }
 
@@ -191,10 +191,10 @@ function ablationHtml(a) {
           <tbody>
             <tr><th scope="row">Suggested</th><td class="num"><b>${num(r.thesismap_shortlist)}</b></td><td class="num"><b>${num(r.suggestions)}</b></td></tr>
             <tr><th scope="row" title="Asking for money on these platforms now">Open asks now</th><td class="num"><b>${num(r.thesismap_shortlist)}</b><small> / ${num(r.thesismap_shortlist)}</small></td><td class="num"><b>${num(r.matched_open_listing)}</b><small> / ${num(r.suggestions)}</small></td></tr>
-            <tr><th scope="row" title="On a record or by exception. High by construction: the shortlist is drawn from gate passes.">Pass gate</th><td class="num"><b>${num(r.thesismap_shortlist_pass_gate)}</b><small> / ${num(r.thesismap_shortlist)}</small></td><td class="num faint">—</td></tr>
-            <tr><th scope="row">Source link</th><td class="num faint" title="Every claim carries its own source">—</td><td class="num"><b>${num(r.with_source_link)}</b><small> / ${num(r.suggestions)}</small></td></tr>
-            <tr><th scope="row">Link resolves</th><td class="num faint">—</td><td class="num"><b>${num(r.source_link_resolves)}</b><small> / ${num(r.with_source_link)}</small></td></tr>
-            <tr><th scope="row" title="Chat model suggestions that are on ThesisMap's shortlist">Overlap</th><td class="num" colspan="2"><b>${num(r.overlap_with_shortlist)}</b></td></tr>
+            <tr><th scope="row" title="On a record or by exception. High by construction: the shortlist is drawn from gate passes.">Pass gate</th><td class="num"><b>${num(r.thesismap_shortlist_pass_gate)}</b><small> / ${num(r.thesismap_shortlist)}</small></td><td class="num faint" title="Not applicable">—</td></tr>
+            <tr><th scope="row">Source link</th><td class="num faint" title="Not applicable: every claim carries its own source">—</td><td class="num"><b>${num(r.with_source_link)}</b><small> / ${num(r.suggestions)}</small></td></tr>
+            <tr><th scope="row">Link resolves</th><td class="num faint" title="Not applicable">—</td><td class="num"><b>${num(r.source_link_resolves)}</b><small> / ${num(r.with_source_link)}</small></td></tr>
+            <tr title="Chat-model suggestions that are also on ThesisMap's shortlist"><th scope="row">Overlap</th><td class="num" colspan="2"><b>${num(r.overlap_with_shortlist)}</b><small> in both</small></td></tr>
           </tbody></table></div>
         ${r.rows?.length ? `<details class="disclose ev-disc"><summary>Chat model's suggestions <span class="ev-sumn">${num(r.rows.length)}</span></summary><ol class="ev-sugg">${r.rows.map((x) => `<li><div class="ev-ex-top"><span class="ev-ex-t">${esc(x.name)}</span>${x.matched_listing ? '<span class="ev-outcome yes">Open listing</span>' : '<span class="ev-outcome no">No open listing</span>'}</div>
           <div class="ev-ex-meta">${esc(x.organisation || '')}${x.source_url ? ` · ${srcLink(x.source_url, 'Source it gave')}` : ''}${x.source_resolves === false ? ' · link did not resolve' : ''}</div>

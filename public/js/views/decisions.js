@@ -87,7 +87,7 @@ function gateBadgeAt(passed, byException) {
 function eventHtml(e, s) {
   const line = (title, extra = '') => `<div class="dl-line"><div class="dl-head"><h3>${title}</h3>${extra}</div>${when(e.at)}</div>`;
   switch (e.kind) {
-    case 'start': return `<li class="dl-ev">${evNode('start')}<div class="dl-body">${line('Thesis started', `${s.persona ? '<span class="badge outline square">Demo</span>' : ''}${e.started?.llm && !e.started.llm.enabled ? '<span class="badge outline square" title="Run without Claude, using fixed rules">Fixed rules</span>' : ''}`)}</div></li>`;
+    case 'start': return `<li class="dl-ev">${evNode('start')}<div class="dl-body">${line('Thesis started', `${s.persona ? '<span class="badge outline square">Demo</span>' : ''}${e.started?.llm && !e.started.llm.enabled ? '<span class="badge outline square" title="Run without Claude: every step used the deterministic fallback rules">Rules only (no Claude)</span>' : ''}`)}</div></li>`;
     case 'words': return `<li class="dl-ev">${evNode('words')}<div class="dl-body">${line(e.done ? 'Your words' : 'Thesis in progress', `<span class="dl-count" title="Recorded verbatim">${plural(e.statements.length, 'answer')}</span>`)}
       <details class="disclose dl-more"><summary>Show words</summary><ol class="dl-words">${e.statements.map((x) => `<li><span class="dl-wlabel">${esc(STATEMENT_LABEL[x.kind] || x.kind.replace(/_/g, ' '))}</span><p class="words quote">${esc(x.text)}</p></li>`).join('')}</ol></details></div></li>`;
     case 'marks': {
@@ -107,7 +107,7 @@ function eventHtml(e, s) {
       const hasEx = e.items.some((x) => 'gate_by_exception' in x);
       const ex = e.items.filter((x) => x.gate_by_exception).length;
       return `<li class="dl-ev">${evNode('shown')}<div class="dl-body">${line('Results shown', e.views > 1 ? `<span class="pill-count" title="${esc(`Viewed ${e.views} times, last ${fmtTime(e.last)}`)}">×${num(e.views)}</span>` : '')}
-        <div class="dl-facts"><span class="dl-fact"><b class="tnum">${num(n)}</b><span class="k">shortlisted</span></span><span class="dl-fact"><b class="tnum">${num(gp)}</b><span class="k">pass gate</span></span>${hasEx && ex ? `<span class="dl-fact" title="Small first asks with little public record"><b class="tnum">${num(ex)}</b><span class="k">by exception</span></span>` : ''}</div>
+        <div class="dl-facts"><span class="dl-fact"><b class="tnum">${num(n)}</b><span class="k">shortlisted</span></span>${hasEx && ex ? `<span class="dl-fact" title="Shortlisted options that pass the gate on a record"><b class="tnum">${num(gp - ex)}</b><span class="k">on a record</span></span><span class="dl-fact" title="Shortlisted options that pass by exception: small first asks with little public record"><b class="tnum">${num(ex)}</b><span class="k">by exception</span></span>` : gp < n ? `<span class="dl-fact" title="Shortlisted options that pass the gate"><b class="tnum">${num(gp)}</b><span class="k">of them pass gate</span></span>` : ''}</div>
         ${e.fallback ? `<div class="dl-fb">${icon('warn')}<span><b>Fallback.</b> Possibly low quality, but the only close match.</span></div>` : ''}</div></li>`;
     }
     case 'filter_removed': {
@@ -144,15 +144,13 @@ function summaryHtml(s) {
   const lastShown = (s.shown || []).at(-1);
   const shownIds = new Set(lastShown?.ids || []);
   const reviewed = latest.filter((d) => shownIds.has(d.opportunity_id)).length;
-  const total = latest.length || 1;
-  const share = (k) => (latest.length ? (c[k] / total) * 100 : 0);
   const pctOf = (v) => (budget ? Math.min(100, (v / budget) * 100) : 0);
   return `<div class="dl-kpis">
     <div class="kpi"><div class="label">${icon('decisions')}Decisions</div><div class="figure">${num(latest.length)}</div>
       ${latest.length ? `<div class="foot"${(s.decisions || []).length > latest.length ? ` title="${esc(`${num((s.decisions || []).length)} recorded; the latest per option counts`)}"` : ''}>${esc(relTime((s.decisions || []).at(-1).at))}</div>` : ''}</div>
-    <div class="kpi dl-kpi-split"><div class="label">Split</div>
+    <div class="kpi dl-kpi-split"><div class="label">By decision</div>
       <div class="dl-split"><span><b class="tnum">${num(c.fund)}</b> fund</span><span><b class="tnum">${num(c.maybe)}</b> maybe</span><span><b class="tnum">${num(c.pass)}</b> pass</span></div>
-      <div class="dl-splitbar" role="img" aria-label="${num(c.fund)} fund, ${num(c.maybe)} maybe, ${num(c.pass)} pass">${latest.length ? `<span class="f" style="width:${share('fund')}%"></span><span class="m" style="width:${share('maybe')}%"></span><span class="p" style="width:${share('pass')}%"></span>` : ''}</div></div>
+</div>
     <div class="kpi dl-kpi-wide"><div class="label">Committed</div>
       <div class="figure">${esc(moneyFull(committed))}${budget ? `<small>of ${esc(money(budget))}</small>` : ''}</div>
       ${budget ? `<div class="meter dl-budget" role="img" aria-label="${esc(moneyFull(committed))} committed of ${esc(moneyFull(budget))}"><span style="width:${pctOf(committed)}%"></span>${maybeAmt ? `<span class="soft" style="width:${Math.max(0, Math.min(100 - pctOf(committed), pctOf(maybeAmt)))}%"></span>` : ''}</div>
