@@ -54,3 +54,10 @@ Returns each template with a score and the funder's phrases it rests on.
 ## Not built yet
 
 A network layer where several funders' stacks are connected and options found in one funder's stack can be surfaced (with permission) to another. The endpoints above are the shape that layer would call.
+
+## Front-end helpers added by the Atlas version (read-only, additive)
+
+- `GET /api/sessions/:id/live-map`: the map as it stands during the conversation (beliefs, threat models, steps). Before the funder marks threat models, it also includes the candidate matches with `status: "candidate"` and `inference: true`.
+- `GET /api/sessions/:id/what-if?flip=templateId:stepId[,…]`: the results payload re-ranked as if those crux positions were flipped, plus `what_if.applied`. Nothing is saved. It answers 400 if nothing valid is given to flip.
+- `POST /api/sessions/:id/decision` also accepts `what_if: ["templateId:stepId", …]`, stored on the decision when a choice was made during a preview.
+- `POST /api/sessions/:id/rfp` also accepts `{ "template": "…", "step": "…" }` to name the gap.
