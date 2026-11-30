@@ -25,3 +25,7 @@
 }
 .custody .who-holds code { text-transform: none; letter-spacing: 0; font-size: 11px; }
 @media (max-width: 600px) { .cu-endpoints .endpoint { grid-template-columns: minmax(0, 1fr); gap: 2px; } .cu-endpoints .endpoint .d { grid-column: 1; } }
+
+.try { margin-top: 18px; padding: 16px 18px; border: 1px solid var(--rule); background: var(--sheet); max-width: 960px; }
+.try textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--field); border-radius: 3px; background: var(--paper); font: 400 15px/1.5 var(--serif); resize: vertical; }
+.try .kicker code { text-transform: none; letter-spacing: 0; }

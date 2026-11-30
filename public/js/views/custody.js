@@ -104,6 +104,14 @@ function paint() {
     <div class="sec-head"><span class="no">3</span><h2 id="cu-int">Integration points</h2><span class="aside">JSON over HTTP · see <code>docs/integration.md</code></span></div>
     <p class="cu-intro">ThesisMap is a layer that other grantmaking software can call, not a replacement for it. Your application system can send its records for ranking, read the threat-model library, and take the decision log back. Private records sent here are processed on this machine and not forwarded.</p>
     <div class="cu-endpoints">${endpointsHtml()}</div>
+    <div class="try">
+      <div class="kicker" style="margin-bottom:6px">Try one: <code>POST /api/v1/match</code></div>
+      <p class="plain">Send a funder's statements as another system would, and see the threat models they match, with the phrases each match rests on. Nothing is stored.</p>
+      <label class="sr" for="try-text">Statement to match</label>
+      <textarea id="try-text" rows="3" placeholder="For example: models learn to look aligned in testing, then pursue their own goals once deployed."></textarea>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><button class="btn sm" type="button" id="try-go">Send request</button><span class="plain" id="try-status" role="status"></span></div>
+      <div id="try-out"></div>
+    </div>
     <div class="infer cu-future"><span class="infer-label">Future · not built</span>Other funders' stacks: each funder would connect their own applications and talent pool through these same endpoints, so that, with permission, an option found in one funder's stack could be surfaced to another.</div>
   </section>`;
   wire();
@@ -118,11 +126,27 @@ function endpointsHtml() {
     ['POST', '/api/v1/rank', 'Send a funder profile and your own opportunity records (<code>include_public</code> to add the public listings); returns the shortlist with each gate check and fit reason, and whether the fallback was used.'],
     ['GET', '/api/log/export?format=csv', 'The decision log for every session, one row per decision. <code>format=json</code> for the full record.'],
     ['GET', '/api/sessions/:id/export', 'One session: beliefs verbatim, inferences labelled, the sealed first read, what was shown with the configuration used, and the decisions.'],
+    ['GET', '/api/opportunities?q=', 'Search every open opportunity by title, organisation, applicant or summary; <code>researched=claude</code> keeps those researched with Claude.'],
+    ['GET', '/api/sessions/:id/opportunities/:opportunityId', 'One opportunity ranked against a funder\'s mandate: diligence, fit, research and what would change the view.'],
   ];
   return eps.map(([m, p, d]) => `<div class="endpoint"><span class="m">${m}</span><span class="p">${esc(o + p)}</span><span class="d">${d}</span></div>`).join('');
 }
 
+async function tryMatch() {
+  const text = $('#try-text').value.trim();
+  if (!text) { $('#try-status').textContent = 'Type a statement first.'; return; }
+  $('#try-status').textContent = 'Sending…';
+  const t0 = performance.now();
+  try {
+    const r = await api('/api/v1/match', { method: 'POST', body: { statements: [text] } });
+    $('#try-status').textContent = `Answered in ${Math.round(performance.now() - t0)} ms (${esc(r.matches[0]?.method || 'keywords')}).`;
+    const hits = r.matches.filter((m) => m.score > 0);
+    $('#try-out').innerHTML = hits.length ? `<div class="table-wrap" style="margin-top:10px"><table class="ledger stack"><thead><tr><th>Threat model</th><th class="r">Match</th><th>Phrases it rests on</th></tr></thead><tbody>${hits.map((m) => `<tr><td data-l="Threat model"><b>${esc(m.name)}</b></td><td data-l="Match" class="r num">${Math.round(m.score * 100)}%</td><td data-l="Phrases">${m.evidence.flatMap((e) => e.phrases).map((ph) => `<span class="quote">“${esc(ph)}”</span>`).join(', ') || '<span class="muted">—</span>'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty-line" style="margin-top:8px">No threat model in the library matched those words.</p>';
+  } catch (e) { $('#try-status').textContent = `The request failed: ${e.message}`; }
+}
+
 function wire() {
+  $('#try-go')?.addEventListener('click', tryMatch);
   const up = async (inputSel, url, key, one, many) => {
     const input = $(inputSel);
     const f = input.files[0];
