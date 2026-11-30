@@ -92,7 +92,7 @@ function page(ov, res, pl) {
       <div class="card-head"><h2>Top of the shortlist</h2>${ov.fallback_used ? '' : `<span class="sub">${excN(pl) ? `All pass the quality gate, ${num(excN(pl))} by exception` : 'All pass the quality gate'}</span>`}<a class="btn ghost sm" style="margin-left:auto" href="#/pipeline?view=shortlist">All ${num(c.shortlist)} ${icon('arrowRight')}</a></div>
       <div class="table-wrap"><table class="table">
         <thead><tr><th class="num">#</th><th>Option</th>${ov.fallback_used ? '<th>Gate</th>' : ''}<th>Fit</th></tr></thead>
-        <tbody>${ov.top.map((t) => `<tr class="clickable" data-href="${href('pipeline', t.id)}"><td class="num muted">${t.rank}</td><td><a class="title-cell clamp-2" href="${href('pipeline', t.id)}">${esc(t.title)}</a><div class="sub-cell truncate">Min ask ${money(t.ask_min)}${t.best ? ` · ${esc(t.best.intervention_name)} · ${esc(t.best.step_label)}` : ''}</div></td>${ov.fallback_used ? `<td>${gateBadge(t.gate_passed)}</td>` : ''}<td>${fitMeter(t.fit)}</td></tr>`).join('')}</tbody>
+        <tbody>${ov.top.map((t) => `<tr class="clickable" data-href="${href('pipeline', t.id)}"><td class="num muted">${t.rank}</td><td><a class="title-cell clamp-2" href="${href('pipeline', t.id)}">${esc(t.title)}</a><div class="sub-cell truncate">${(pl?.rows || []).some((r) => r.id === t.id && isExc(r)) ? '<span class="ov-exc">By exception</span> · ' : ''}Min ask ${money(t.ask_min)}${t.best ? ` · ${esc(t.best.intervention_name)} · ${esc(t.best.step_label)}` : ''}</div></td>${ov.fallback_used ? `<td>${gateBadge(t.gate_passed)}</td>` : ''}<td>${fitMeter(t.fit)}</td></tr>`).join('')}</tbody>
       </table></div>
     </section>
   </div>
