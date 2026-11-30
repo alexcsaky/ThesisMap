@@ -78,6 +78,10 @@ async function main() {
   await page.click('.scen-picker button');
   await sleep(4500);
   await scrollBy(600, 2500);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  if (await page.locator('[data-cap="1"]').count()) { await page.click('[data-cap="1"]'); await sleep(3500); await page.click('[data-cap="0"]'); await sleep(800); }
+  const cmp = await page.evaluate(() => window.thesismap.state.results.shortlist.slice(0, 3).map((x) => encodeURIComponent(x.id)).join(','));
+  await go(`#/compare/${cmp}`, 4000);
   await go('#/unfilled', 3500);
   await go('#/minutes', 3500);
   await go('#/record', 3000);
