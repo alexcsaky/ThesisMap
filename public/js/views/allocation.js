@@ -7,8 +7,10 @@ import { state, loadResults, templateName, stepLabel, decisionFor } from '../sta
 let el = null;
 let pick = null; // index of the selected scenario
 
-export function render(root) {
+export function render(root, params = []) {
   el = root;
+  const m = /^s(\d+)$/i.exec(params[0] || '');
+  if (m) pick = Number(m[1]) - 1;
   if (!state.results) {
     el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 05 · Allocation</div><h1>Proposed allocation</h1></div></div>${state.resultsError ? `<div class="banner fail">${esc(state.resultsError)}</div>` : skeleton(8)}`;
     if (!state.resultsError) loadResults();
@@ -35,6 +37,7 @@ function paint() {
     el.innerHTML = `${head}<div class="empty"><h3>No allocation yet</h3><p>${esc(pf?.note || 'The allocation needs a ticket size or a budget in the mandate.')}</p><a class="btn" href="#/mandate">Back to the mandate</a></div>`;
     return;
   }
+  if (pick != null && !pf.scenarios[pick]) pick = null;
   const items = pf.items;
   if (!items.length) {
     el.innerHTML = `${head}<div class="empty"><h3>Nothing to allocate</h3><p>The allocation is built only from opportunities that pass diligence, and none of the close matches did. The closest fits are in the pipeline, flagged as possibly low quality but the only close matches; the committee can still decide on each from its paper.</p><a class="btn" href="#/pipeline">Open the pipeline</a> <a class="btn" href="#/unfilled">Unfilled mandates</a></div>`;

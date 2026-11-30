@@ -229,8 +229,19 @@ function positionsHtml() {
       ${stance && !(stance.ref?.choice === 'same' && /^it doesn.t differ\.?$/i.test(stance.text.trim())) ? `<blockquote class="words sm">${esc(stance.text)}<cite>The funder's position · verbatim</cite></blockquote>` : ''}
       ${challenge ? `<div class="cons"><b>Counter-position put to the funder.</b> <span class="quote">“${esc(challenge.departure.view)}”</span> ${challenge.departure.source ? `<span class="muted">Source: ${link(challenge.departure.source, challenge.departure.source_title || 'link')}</span>` : ''}</div>` : ''}
       ${reason ? `<blockquote class="words sm ${fresh(reason.id)}">${esc(reason.text)}<cite>Reasoning, and what would change the funder's mind · verbatim</cite></blockquote>` : ''}
+      ${scenarioLink(`If you are wrong about "${c.step_label}" (${c.template_name})`)}
     </div>`;
   }).join('');
+}
+
+// Link a recorded position to the allocation scenario that reverses it (once the pipeline exists).
+function scenarioLink(label) {
+  if (packMode) return '';
+  const sc = state.results?.portfolio?.scenarios || [];
+  const k = sc.findIndex((x) => x.label === label);
+  if (k < 0) return '';
+  const x = sc[k];
+  return `<div class="small no-print" style="margin-top:6px"><a href="#/allocation/s${k + 1}">What rests on this belief</a> <span class="muted">· scenario S${k + 1}: ${x.holds} of ${x.of} grants hold if it is wrong</span></div>`;
 }
 
 function templatesHtml() {
@@ -239,7 +250,7 @@ function templatesHtml() {
     return `<div class="infer"><span class="infer-label">Tool inference, marked by the funder</span>${s.funder.templates.map((t) => {
       const v = TSTATUS[t.status] || ['skip', t.status];
       const lib = state.library?.templateById?.[t.id];
-      return `<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--rule)"><span><b>${esc(templateName(t.id))}</b>${lib?.one_line ? `<br><span class="small">${esc(lib.one_line)}</span>` : ''}</span><span class="verdict ${v[0]}" style="align-self:start">${esc(v[1])}</span></div>`;
+      return `<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--rule)"><span><b>${esc(templateName(t.id))}</b>${lib?.one_line ? `<br><span class="small">${esc(lib.one_line)}</span>` : ''}${t.status !== 'rejected' ? scenarioLink(`If ${templateName(t.id)} is not a real risk`) : ''}</span><span class="verdict ${v[0]}" style="align-self:start">${esc(v[1])}</span></div>`;
     }).join('')}</div>`;
   }
   const inf = s.inferences.filter((i) => i.kind === 'template_match');
