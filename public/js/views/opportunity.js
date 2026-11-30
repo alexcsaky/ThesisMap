@@ -449,8 +449,10 @@ function reliabilityHtml(x) {
   return `<section class="card op-sec op-rel" aria-labelledby="op-rel-h">
     <div class="card-head"><span class="op-secic">${icon('plug')}</span><div class="op-sechead"><h2 id="op-rel-h">Reliability checks</h2><span class="sub">Organisations and the bodies the application cites, checked in the background by the external reliability API.</span></div><span class="op-right"><span class="op-conn ${configured ? 'on' : ''}"><span class="dot ${configured ? 'on' : 'off'}"></span>${configured ? 'Connected' : 'Not connected'}</span></span></div>
     <div class="card-body">
-      ${!configured && rel.length ? '<p class="op-note op-note-top">The reliability API is not connected, so these are listed but not checked. Set it up under Data and connections.</p>' : ''}
-      ${rel.length ? `<ul class="op-rellist">${rows}</ul>` : '<p class="muted op-none">Little public record: no organisation or cited bodies to check.</p>'}
+      ${!configured && rel.length
+        ? `<p class="op-note op-note-top">Not connected, so nothing here was checked. When it is (Data and connections), ${rel.length === 1 ? 'this organisation would be' : `these ${rel.length} organisations and bodies would be`} checked in the background: ${esc(rel.slice(0, 3).map((r) => r.name || r.subject).join(', '))}${rel.length > 3 ? ` and ${rel.length - 3} more` : ''}.</p>
+          <details class="disclose op-rel-more"><summary>Show the ${rel.length === 1 ? 'one' : rel.length} that would be checked</summary><ul class="op-rellist">${rows}</ul></details>`
+        : rel.length ? `<ul class="op-rellist">${rows}</ul>` : '<p class="muted op-none">Little public record: no organisation or cited bodies to check.</p>'}
     </div>
   </section>`;
 }

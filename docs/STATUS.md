@@ -126,7 +126,7 @@ Defaults were chosen so work could carry on.
   - The max-ask constraint compares the minimum ask, so a $5k–$200k listing stays under "maximum ask $150k".
   - A decision on an option opened from "All open listings" was logged with `gate_passed: null`. The Console now also records `gate_at_decision` for any option (additive) and shows it in the timeline; whether the evaluation's override analysis should use it is a choice for you.
   - Gap text says "You did not discuss this step" about a step that is the funder's own sentence (`src/results.js`, `stateText`); plan text cuts the funder's sentence mid-word.
-  - `data/library/gap-plans.json` uses the American "advisor" in a profile shown on Gaps; British English is "adviser" (left alone because engine data stays as it is tonight).
+  - `data/library/gap-plans.json` uses the American "advisor" in a profile shown on Gaps; British English is "adviser" (the data is left alone tonight; the Console shows "adviser").
   - 111 listing fields hold the literal text "null" (37 descriptions, 74 claim texts, all grantmaking.ai). The Console treats them as missing; the ingest could drop them.
 - **A7. Engine findings from the overnight rehearsal** (a reviewer playing someone who builds automated grantmaking software). Not changed here, for the same reason:
   - Keyword matches decide "Addresses" (an animal-welfare purchase study sits on a scheming step). The Console now shows the keywords under each Pipeline row; Claude tagging would fix the cause.

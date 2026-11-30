@@ -1,6 +1,6 @@
 // Gaps: steps in the funder's threat models with too little gate-passing work, each with a starting-point plan,
 // evidence on whether it really is a gap, suggested people (public sources only), an RFP draft and the private talent slot.
-import { $, $$, esc, money, moneyFull, num, plural, emptyState, link, srcLink, privateBadge, copyText, stanceLabel } from '../util.js';
+import { $, $$, esc, money, moneyFull, num, plural, emptyState, link, srcLink, privateBadge, copyText, stanceLabel, british } from '../util.js';
 import { icon } from '../icons.js';
 import { api, sid, getResults, getOverview } from '../api.js';
 import { href, toast } from '../shell.js';
@@ -110,10 +110,10 @@ export async function render(host, { query }) {
         <div class="gp-sec-h"><h3 id="gp-plan-h">A starting-point plan</h3><span class="inference-label">${icon('sparkle')}Drafted by the tool from its plan library</span></div>
         <p class="gp-p gp-what">${esc(g.what)}</p>
         <div class="gp-plan">
-          <div class="gp-plan-steps"><div class="gp-label">First steps</div><ol class="gp-steps">${g.first_steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>
+          <div class="gp-plan-steps"><div class="gp-label">First steps</div><ol class="gp-steps">${g.first_steps.map((s) => `<li>${esc(british(s))}</li>`).join('')}</ol></div>
           <dl class="meta-list gp-plan-meta">
             <div><dt>Rough cost</dt><dd>${esc(g.cost)}</dd></div>
-            <div><dt>Who could do it</dt><dd>${esc(g.profile)}</dd></div>
+            <div><dt>Who could do it</dt><dd>${esc(british(g.profile))}</dd></div>
           </dl>
         </div>
       </section>

@@ -122,3 +122,6 @@ export function checkName(c) {
   if (c.id === 'track') return 'Track record';
   return String(c.label || '').replace('Ask is in proportion to verified funding handled before', 'Ask is in proportion to verified funding received');
 }
+
+// Library text shown on screen in British English where the source data uses American spelling.
+export const british = (t) => String(t ?? '').replace(/\badvisor(s?)\b/g, 'adviser$1').replace(/\bAdvisor(s?)\b/g, 'Adviser$1');
