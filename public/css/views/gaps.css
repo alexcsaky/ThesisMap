@@ -103,3 +103,4 @@
 .gp-person-basis.full { -webkit-line-clamp: unset; display: block; }
 .gp-group { grid-column: 1 / -1; }
 .gp-group .gp-av { background: var(--accent-soft); color: var(--accent-ink); }
+.gp-av-group svg { width: 15px; height: 15px; }
