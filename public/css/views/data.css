@@ -157,3 +157,16 @@
 .dc-conn.future { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr); gap: 4px 24px; align-items: start; }
 .dc-conn.future .dc-conn-body { margin-top: 0; }
 @media (max-width: 760px) { .dc-conn.future { grid-template-columns: minmax(0, 1fr); } .dc-conn.future .dc-conn-body { margin-top: 8px; } }
+
+/* ranking settings */
+.dc-sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+.dc-set .card-head h2 { display: inline-flex; align-items: center; gap: 8px; }
+.dc-set .card-head h2 svg { width: 15px; height: 15px; color: var(--muted); }
+.dc-set dl { margin: 0; display: grid; gap: 0; }
+.dc-set-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.dc-set-row:first-child { border-top: 0; }
+.dc-set-row dt { color: var(--ink-2); }
+.dc-set-row dd { margin: 0; display: flex; flex-direction: column; gap: 1px; }
+.dc-set-row dd span { font-size: 12px; color: var(--muted); }
+.dc-set-row dd.dc-set-tags { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+@media (max-width: 560px) { .dc-sets { grid-template-columns: minmax(0, 1fr); } .dc-set-row { grid-template-columns: minmax(0, 1fr); gap: 4px; } }

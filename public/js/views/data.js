@@ -209,8 +209,37 @@ function wireEndpoint(card, ep, origin) {
 }
 
 // ---------- render ----------
+// ---------- ranking settings (read-only view of config/ranking.json) ----------
+function settingsHtml(cfg) {
+  if (!cfg?.gate || !cfg?.fit) return '';
+  const g = cfg.gate, f = cfg.fit;
+  const usd = (n) => (n == null ? '—' : `$${Number(n).toLocaleString('en-GB')}`);
+  const row = (k, v, note = '') => `<div class="dc-set-row"><dt>${esc(k)}</dt><dd><b class="tnum">${v}</b>${note ? `<span>${esc(note)}</span>` : ''}</dd></div>`;
+  const SIG = { verified_prior_grant: 'Verified prior grant', platform_donations: 'Money moved on the platform', public_endorsement: 'Public named endorsement', reliability_score: 'Reliability score', hackathon_origin: 'Hackathon origin', research_supported_claim: 'Claim supported by tool research', delivered_past_project: 'Delivered a past grant' };
+  const STANCE = { agree: 'Agrees', partly: 'Partly differs', depart: 'Differs', reject_framing: 'Rejects the framing', unanswered: 'Not asked', emphasised: 'Stressed' };
+  return `<section class="dc-sec" id="dc-settings" aria-labelledby="dc-set-h">
+    <div class="section-head"><h2 id="dc-set-h">Ranking settings</h2><span class="sub">Read from <code>config/ranking.json</code> on every request; edit the file to tune. Each value is explained in <code>docs/ranking.md</code>.</span></div>
+    <div class="dc-sets">
+      <div class="card dc-set"><div class="card-head"><h2>${icon('shieldCheck')}Quality gate</h2><span class="sub">Pass or fail; never a weight</span></div><dl class="card-body">
+        ${row('Largest ask without a verified record', esc(usd(g.max_ask_without_verified_record_usd)), 'above this, unproven teams fail')}
+        ${row('Ask against largest verified funding', `${esc(g.max_ask_to_largest_verified_funding_ratio)}×`, 'at most')}
+        ${row('Track-record signals needed', esc(g.min_verified_track_record_signals), `an unknown result counts as ${g.unknown_is}`)}
+        ${row('Small first asks let through', esc(usd(g.small_ask_without_record_usd)), 'shown as passed by exception')}
+        <div class="dc-set-row"><dt>Counts as track record</dt><dd class="dc-set-tags">${Object.entries(g.track_record_signals || {}).map(([k, on]) => `<span class="badge ${on ? 'outline' : 'neutral'}">${on ? icon('check') : icon('minus')}${esc(SIG[k] || k)}</span>`).join('')}</dd></div>
+      </dl></div>
+      <div class="card dc-set"><div class="card-head"><h2>${icon('target')}Fit</h2><span class="sub">Ranks what passes the gate</span></div><dl class="card-body">
+        <div class="dc-set-row"><dt>Weight of a step by your stance</dt><dd class="dc-set-tags">${Object.entries(f.step_weight || {}).map(([k, v]) => `<span class="badge outline">${esc(STANCE[k] || k)} <b class="tnum">${esc(v)}</b></span>`).join('')}</dd></div>
+        ${row('Close-match threshold', esc(Math.round((f.close_match_threshold || 0) * 100)), 'fit out of 100')}
+        ${row('Weight of grant size in fit', esc(f.size_weight))}
+        ${row('Shortlist length', esc(cfg.shortlist?.max_options ?? '—'))}
+        ${row('Fallback when nothing passes', cfg.fallback?.enabled ? `up to ${esc(cfg.fallback.max_options)}` : 'off', 'closest fits, flagged')}
+      </dl></div>
+    </div>
+  </section>`;
+}
+
 export async function render(host) {
-  const [st] = await Promise.all([loadStatus(), loadLibrary().catch(() => null)]);
+  const [st, , cfg] = await Promise.all([loadStatus(), loadLibrary().catch(() => null), api('/api/config').catch(() => null)]);
   const origin = location.origin;
   const eps = endpoints();
   host.innerHTML = `
@@ -234,7 +263,8 @@ export async function render(host) {
   <section class="dc-sec" id="dc-endpoints" aria-labelledby="dc-ep-h">
     <div class="section-head"><h2 id="dc-ep-h">Integration endpoints</h2><span class="sub">JSON over HTTP on this server · <code>${esc(origin)}</code></span></div>
     <div class="dc-eps">${eps.map(endpointHtml).join('')}</div>
-  </section>`;
+  </section>
+  ${settingsHtml(cfg)}`;
 
   $$('[data-jump]', host).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); $(a.getAttribute('href'), host)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }));
   eps.forEach((ep) => wireEndpoint($(`[data-ep="${ep.id}"]`, host), ep, origin));
