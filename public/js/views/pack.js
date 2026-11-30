@@ -1,7 +1,7 @@
 // 10 Board pack: the mandate, the pre-commitment, the pipeline, the proposed allocation with its scenario test,
 // a committee paper for every opportunity decided or allocated, the unfilled mandates and the minutes, as one document that prints on
 // A4 with a page break between parts. Everything is drawn from the same session and results as the other screens.
-import { $, esc, money, pct, dateTime, dateOnly, timeOnly, skeleton, checkSummary, jumpTo , decisionName , scenarioLabel , gateLabel } from '../util.js';
+import { $, esc, money, pct, dateTime, dateOnly, timeOnly, skeleton, checkSummary, jumpTo , decisionName , scenarioLabel , gateLabel, unverifiedShare, plural } from '../util.js';
 import { gapTitle, summaryHtml, whyGap } from './unfilled.js';
 import { state, portfolio, loadResults, decisionFor, rankOf, templateName, stepLabel, fetchItem } from '../state.js';
 import { mandateDoc } from './mandate.js';
@@ -53,9 +53,10 @@ export function render(el) {
         ['Budget', pf ? money(pf.budget) : '—', pf ? pf.budget_source : 'no budget given'],
         ['Proposed', pf ? money(pf.allocated) : '—', pf ? `${pf.items.length} grants that passed diligence` : ''],
         ['Committed', money(fundedAmt), `${nDec} ${nDec === 1 ? 'opportunity' : 'opportunities'} decided${(s.decisions || []).length > nDec ? ` in ${(s.decisions || []).length} minutes` : ''}`],
-        ['Most exposed belief', worst && worst.ex ? money(worst.ex) : '—', worst && worst.ex ? scenarioLabel(worst.sc.label).replace(/^If /, 'if ') : 'no belief moves the allocation'],
+        ['Weakens in the worst scenario', worst && worst.ex ? money(worst.ex) : '—', worst && worst.ex ? scenarioLabel(worst.sc.label).replace(/^If /, 'if ') : 'no belief moves the allocation'],
+        ...(pf ? [(() => { const u = unverifiedShare(pf, R.shortlist); return ['No verified record', money(u.amount), `${plural(u.n, 'grant')} passed by the small-ask waiver or on research alone`]; })()] : []),
       ];
-      return `<div class="kpis" style="margin-top:28px">${cells.map(([k, v, sub]) => `<div><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div><div class="s">${esc(sub)}</div></div>`).join('')}</div>`;
+      return `<div class="kpis${cells.length === 5 ? " five" : ""}" style="margin-top:28px">${cells.map(([k, v, sub]) => `<div><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div><div class="s">${esc(sub)}</div></div>`).join('')}</div>`;
     })()}
     <ol class="pack-toc">${parts.map(([id, t], i) => `<li><a href="#${id}" data-jump="${id}"><span class="no">${i + 1}</span>${esc(t)}</a></li>`).join('')}</ol>
     <p class="small" style="max-width:62ch">Every figure in this pack comes from public listings on Manifund and grantmaking.ai, the threat-model library, and the funder's own words, which are quoted verbatim. Diligence (the quality gate) and fit to the mandate are always reported separately. The allocation and the terms of reference are starting points for the committee, not recommendations to fund.</p>

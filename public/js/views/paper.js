@@ -74,7 +74,7 @@ function alignmentHtml(x) {
       ${reason ? `<blockquote class="words sm">${esc(reason.text)}<cite>The funder's reasoning · verbatim</cite></blockquote>` : ''}
     </div>`;
   }).join('');
-  return `<p class="small" style="margin-bottom:10px"><b class="num" style="font-size:15px">${Math.round(f.score * 100)}</b> out of 100, from the threat models and steps below and the ticket size. ${esc(f.size_reason)}</p>${paths}`;
+  return `<p class="small" style="margin-bottom:10px"><b class="num" style="font-size:15px">${Math.round(f.score * 100)}</b> out of 100, from the threat models and steps below and the ticket size. ${esc(f.size_reason)}${(() => { const o = x.opportunity; const lo = state.session.funder?.money?.typical_grant?.low; const max = Math.max(o.amount?.ideal || 0, o.amount?.min || 0); return lo && max && max < lo ? ` The whole ask (${money(max)}) is below the smallest grant in the mandate (${money(lo)}); the size score does not count that.` : ''; })()}</p>${paths}`;
 }
 
 function repsHtml(x, fn) {

@@ -1,7 +1,7 @@
 // 03 Pipeline: the funnel from every open opportunity to the shortlist, a dense sortable table, and the
 // alignment map from the funder's own words to options. Diligence (the gate) and alignment (fit) stay separate.
 import { $, $$, esc, link, money, dateOnly, dateTime, pips, plural, skeleton, checkSummary, api, gateLabel , decisionName , refOnlyCount , weakMatch } from '../util.js';
-import { state, decisionFor, loadResults } from '../state.js';
+import { firstPaperId, state, decisionFor, loadResults } from '../state.js';
 
 let el = null;
 let tab = 'table';
@@ -104,7 +104,7 @@ function paint() {
   <div class="page-head"><div><div class="kicker">Section 03 · Diligence</div><h1>Pipeline</h1>
     <p class="lede">Every open opportunity, screened against the mandate. Diligence, the quality gate, is a pass or fail on each check and comes first; fit to the mandate is scored separately. The two are never combined into one number.</p>
     <div class="meta"><span>Data as of ${esc(dateTime(R.data_as_of))}</span><span>Sources: Manifund and grantmaking.ai public APIs</span>${state.status?.private?.applications ? `<span>Plus ${state.status.private.applications} of your own applications (local)</span>` : ''}</div></div>
-    <div class="actions"><button class="btn" type="button" id="pipe-csv">Export (CSV)</button><a class="btn" href="#/allocation">Allocation</a><a class="btn primary" href="#/paper/${encodeURIComponent(R.shortlist[0]?.id || '')}">Read the first paper</a></div></div>
+    <div class="actions"><button class="btn" type="button" id="pipe-csv">Export (CSV)</button><a class="btn" href="#/allocation">Allocation</a><a class="btn primary" href="#/paper/${encodeURIComponent(firstPaperId() || '')}">Read the best-evidenced paper</a></div></div>
   <div class="funnel six">
     <div><div class="k">Screened</div><div class="v">${c.total}</div><div class="l">open opportunities considered</div></div>
     <div><div class="k">Within constraints</div><div class="v">${c.total - c.excluded}</div><div class="l">${c.excluded ? `${c.excluded} excluded by your constraints` : (state.session.funder.constraints?.applied || []).length ? `<span title="${esc(state.session.funder.constraints.applied.join('; '))}">none excluded by your ${state.session.funder.constraints.applied.length === 1 ? 'constraint' : `${state.session.funder.constraints.applied.length} constraints`}</span>` : 'no constraints set'}</div></div>

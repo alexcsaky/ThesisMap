@@ -151,3 +151,13 @@ export const refOnlyCount = (R) => (R?.claims?.claims || []).filter(refOnly).len
 const GENERIC = new Set(['benchmark', 'benchmarks', 'eval', 'evals', 'evaluation', 'evaluations']);
 export const weakMatch = (p) => !!p && p.intervention !== 'structure' && !p.structure && (p.evidence || []).length > 0
   && (p.evidence || []).every((w) => GENERIC.has(String(w).toLowerCase()) || /^platform tag:/i.test(String(w)));
+
+// Positions in an allocation that rest on no verified record: passed by the small-ask waiver, or on tool research only.
+export function unverifiedShare(pf, shortlist) {
+  const items = (pf?.items || []).filter((i) => { const it = shortlist.find((y) => y.id === i.id); const g = it && gateLabel(it.gate); return g && (g.cls === 'unknown' || g.basis === 'research'); });
+  return { n: items.length, amount: items.reduce((a, i) => a + i.amount, 0) };
+}
+
+// Below the smallest grant the funder said they make ("$15k to $100k"): stated as a fact beside the amount; the fit
+// score is the engine's and is unchanged.
+export const belowTicket = (amount, funder) => { const lo = funder?.money?.typical_grant?.low; return !!(lo && amount && amount < lo); };

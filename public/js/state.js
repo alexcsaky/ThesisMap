@@ -124,3 +124,13 @@ setStanceLookup((templateName, stepLabel) => {
   const ft = state.session?.funder?.templates?.find((x) => x.id === t?.id);
   return step && ft ? ft.steps?.[step.id] || null : null;
 });
+
+// The paper to open first: the best-evidenced one in the pipeline (full diligence, most verified records), not
+// necessarily rank 1, which may have passed only by the small-ask waiver.
+export function firstPaperId() {
+  const list = state.results?.shortlist || [];
+  const ver = (o) => ['prior_grants', 'platform_funding', 'endorsements'].flatMap((k) => o.signals?.[k] || []).filter((v) => v.status === 'verified' && v.kind !== 'origin').length;
+  const full = list.filter((x) => x.gate.passed && (x.gate.verified_signals || []).length && (x.gate.verified_signals || []).some((v) => !/tool research/i.test(v.kind || '')));
+  const best = [...full].sort((a, b) => ver(b.opportunity) - ver(a.opportunity) || list.indexOf(a) - list.indexOf(b))[0];
+  return (best || list[0])?.id || null;
+}

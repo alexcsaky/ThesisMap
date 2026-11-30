@@ -1,7 +1,7 @@
 // 05 Allocation: one way to spend the budget, built only from opportunities that passed diligence, with the limits
 // applied, exposure by threat model and step, others likely to fund, and scenario analysis for each belief.
 // Worded as a starting point for the committee, never as a recommendation to fund.
-import { $, $$, esc, money, pct, skeleton, plural, gateLabel , decisionName , scenarioLabel } from '../util.js';
+import { $, $$, esc, money, pct, skeleton, plural, gateLabel , decisionName , scenarioLabel, unverifiedShare, belowTicket } from '../util.js';
 import { state, portfolio, loadResults, templateName, stepLabel, decisionFor } from '../state.js';
 
 let el = null;
@@ -74,7 +74,7 @@ function paint() {
     return `<tr class="${d ? 'weak' : ''}">
       <td data-l="#"><span class="rank">${n + 1}</span></td>
       <td data-l="Grant"><a class="t-title" href="#/paper/${encodeURIComponent(i.id)}">${esc(i.title)}</a><span class="sub">${esc(k.template)} · ${esc(k.step)}</span></td>
-      <td data-l="Amount" class="r num nowrap">${money(i.amount)}${i.co_funding_needed ? '<span class="sub">co-funding needed</span>' : ''}${(() => { const it = state.results.shortlist.find((y) => y.id === i.id); const min = it?.opportunity.amount?.min; const lim = state.config?.gate?.small_ask_without_record_usd; if (it && gateLabel(it.gate).basis === 'research') return '<span class="sub">passed on research</span>'; if (!it || gateLabel(it.gate).cls !== 'unknown') return ''; return lim && i.amount > lim ? `<span class="sub" style="color:var(--caution)">waiver at ${money(min)}; above the ${money(lim)} ceiling</span>` : '<span class="sub">passed by waiver</span>'; })()}</td>
+      <td data-l="Amount" class="r num nowrap">${money(i.amount)}${belowTicket(i.amount, state.session.funder) ? `<span class="sub" title="Below the smallest grant in the mandate">below your ${money(state.session.funder.money.typical_grant.low)} minimum</span>` : ''}${i.co_funding_needed ? '<span class="sub">co-funding needed</span>' : ''}${(() => { const it = state.results.shortlist.find((y) => y.id === i.id); const min = it?.opportunity.amount?.min; const lim = state.config?.gate?.small_ask_without_record_usd; if (it && gateLabel(it.gate).basis === 'research') return '<span class="sub">passed on research</span>'; if (!it || gateLabel(it.gate).cls !== 'unknown') return ''; return lim && i.amount > lim ? `<span class="sub" style="color:var(--caution)">waiver at ${money(min)}; above the ${money(lim)} ceiling</span>` : '<span class="sub">passed by waiver</span>'; })()}</td>
       <td data-l="Of budget" class="r num nowrap">${pct(i.amount / pf.budget)}<span class="meter" aria-hidden="true"><i style="width:${Math.round((100 * i.amount) / Math.max(...items.map((y) => y.amount)))}%"></i></span></td>
       <td data-l="Mandate fit" class="r num">${Math.round(i.fit * 100)}</td>
       <td data-l="Others likely to fund">${esc(i.others_likely.level)}${i.others_likely.reasons.length ? `<span class="sub">${esc(i.others_likely.reasons.join('; '))}</span>` : ''}</td>
@@ -101,9 +101,10 @@ function paint() {
     <tbody>${items.map((i) => `<tr><td title="${esc(i.title)}"><span class="sub" style="margin:0;color:var(--ink)">${esc(i.title)}</span></td>${pf.scenarios.map((s, k) => { const d = s.drops.find((x) => x.id === i.id); const c = chg(s, i.id); const dl = delta(c); const txt = dl == null ? (d ? '↓' : '✓') : dl === 0 ? '0' : `${dl > 0 ? '+' : '−'}${Math.abs(dl)}`; return `<td class="c num${pick === k ? ' on' : ''}" title="${esc(scenarioLabel(s.label))}: ${d ? 'weakens' : 'holds'}${c ? `, fit ${Math.round(c.from * 100)} → ${Math.round(c.to * 100)}` : ''}"><span class="chg ${d ? 'down' : dl > 0 ? 'hold' : dl < 0 ? 'neg' : 'zero'}">${txt}</span></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
 
   el.innerHTML = `${head}
-  <div class="kpis">
+  <div class="kpis five">
     <div><div class="k">Budget</div><div class="v">${money(pf.budget)}</div><div class="s">${esc(pf.budget_source)}</div></div>
     <div><div class="k">Proposed</div><div class="v">${money(pf.allocated)}</div><div class="s">${pct(pf.allocated / pf.budget)} of budget, ${plural(items.length, 'grant')}</div></div>
+    ${(() => { const u = unverifiedShare(pf, state.results.shortlist); return `<div><div class="k">No verified record</div><div class="v">${money(u.amount)}</div><div class="s">${pct(u.amount / Math.max(1, pf.allocated))} of the proposal, ${plural(u.n, 'grant')} passed by the small-ask waiver or on research alone</div></div>`; })()}
     <div><div class="k">Outside the proposal</div><div class="v">${money(pf.remaining)}</div><div class="s">left for the committee to place</div></div>
     <div><div class="k">${sc ? 'Exposed in this scenario' : 'Largest step exposure'}</div><div class="v">${sc ? money(exposed) : topStep ? pct(topStep[1] / pf.allocated) : '—'}</div><div class="s">${sc ? `${pct(exposed / Math.max(1, pf.allocated))} of the proposed allocation weakens` : topStep ? esc(stepKeyLabel(topStep[0]).step) : ''}</div></div>
   </div>
@@ -121,7 +122,9 @@ function paint() {
       const isW = (id) => { const it = state.results.shortlist.find((y) => y.id === id); return it && gateLabel(it.gate).cls === 'unknown'; };
       const baseOver = base.items.filter((i) => isW(i.id) && limit && i.amount > limit);
       const d = base.allocated - pf.allocated;
-      return `<div class="banner info" style="margin-top:14px"><b>${plural(waived.length, 'grant')} passed diligence only by the small-ask waiver, so each is sized within its ${money(limit)} ceiling.</b> Nothing about these teams has been verified, and above the ceiling the waiver would not apply. ${baseOver.length ? `The shared allocator, uncapped, would size ${baseOver.length} of them above the ceiling (${money(baseOver.reduce((a, i) => a + i.amount, 0))})${d > 0 ? ` and propose ${money(d)} more in all` : ''}.` : ''}${d > 0 && pf.items.length >= (state.config?.portfolio?.max_items ?? Infinity) ? ` The allocator holds at most ${state.config.portfolio.max_items} grants, so the difference stays outside the proposal.` : ''}<br>${toggle}</div>`;
+      const lo = state.session.funder?.money?.typical_grant?.low;
+      const small = pf.items.filter((i) => belowTicket(i.amount, state.session.funder));
+      return `<div class="banner info" style="margin-top:14px"><b>${plural(waived.length, 'grant')} passed diligence only by the small-ask waiver, so each is sized within its ${money(limit)} ceiling.</b>${small.length ? ` That puts ${plural(small.length, 'grant')} (${money(small.reduce((s, i) => s + i.amount, 0))}) below the smallest grant in the mandate (${money(lo)}); the committee may prefer fewer, larger grants.` : ''} Nothing about these teams has been verified, and above the ceiling the waiver would not apply. ${baseOver.length ? `The shared allocator, uncapped, would size ${baseOver.length} of them above the ceiling (${money(baseOver.reduce((a, i) => a + i.amount, 0))})${d > 0 ? ` and propose ${money(d)} more in all` : ''}.` : ''}${d > 0 && pf.items.length >= (state.config?.portfolio?.max_items ?? Infinity) ? ` The allocator holds at most ${state.config.portfolio.max_items} grants, so the difference stays outside the proposal.` : ''}<br>${toggle}</div>`;
     }
     return waived.length ? `<div class="banner" style="margin-top:14px"><b>${plural(waived.length, 'grant')} (${money(sumW)}) passed diligence only by the small-ask waiver; ${over.length} of them (${money(sumO)}) ${over.length === 1 ? 'is' : 'are'} sized above its ${money(limit)} ceiling.</b> Nothing about these teams has been verified, and above the ceiling the waiver would not apply. They are marked in the positions below.<br>${toggle}</div>` : '';
   })()}
