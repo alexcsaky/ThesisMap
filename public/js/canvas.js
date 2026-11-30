@@ -438,7 +438,11 @@ function tweenTo(L) {
 }
 
 // ---------------------------------------------------------------- highlighting
-function hover(id) { S.hover = id; highlight(); }
+function hover(id) {
+  // while the demo persona plays, a resting pointer must not dim the map
+  if (id && document.body.dataset.demo === 'running') return;
+  S.hover = id; highlight();
+}
 export function highlight() {
   if (!S.L) return;
   const focusId = S.hover || S.ctx.selected;
