@@ -6,19 +6,20 @@ ThesisMap, Committee edition, turns a funder's beliefs into the paperwork of a s
 
 ## Information architecture
 
-A left rail holds the binder, numbered like the sections of a board pack. Each item carries its institutional name with the plain meaning beneath it. Sections 02 to 06 stay sealed (lock mark, explanation) until the pre-commitment record exists, which mirrors the server's 409.
+A left rail holds the binder, numbered like the sections of a board pack. Each item carries its institutional name with the plain meaning beneath it. Sections 02 to 06 and 10 stay locked (lock mark, explanation) until the pre-commitment record exists, which mirrors the server's 409.
 
 | # | Screen | Route | What it is for |
 |---|---|---|---|
-| 01 | **Mandate** (your giving policy) | `#/mandate` | The interview on the left and the mandate document assembling itself on the right, quoting the funder verbatim: objectives, beliefs, adopted threat models (tool inference, labelled), challenges with consensus view and source and the funder's recorded position (concurs, noted dissent), constraints, ticket size, lessons from past grants, pre-commitment. Once complete it becomes the signed mandate: print or export. |
+| 01 | **Mandate** (your giving policy) | `#/mandate` | The interview on the left and the mandate document assembling itself on the right, quoting the funder verbatim: objectives, beliefs, adopted threat models (tool inference, labelled), challenges with consensus view and source and the funder's recorded position (concurs, noted dissent, or an accepted amendment when they adopt the consensus view), constraints, ticket size, lessons from past grants, pre-commitment. Once complete it becomes the signed mandate: print or export. |
 | 02 | **Pre-commitment** (your first read) | `#/precommit` | The sealed, time-stamped first read, and the attribution table setting it against the tool's pipeline. |
-| 03 | **Pipeline** (the shortlist) | `#/pipeline` | Funnel from every open opportunity to the shortlist; a dense, sortable table (ask, diligence, alignment, representations verified against stated, source, decision); the alignment map from the funder's words to options as a second tab; failed close fits below, flagged. |
-| 04 | **Committee paper** (one option, in depth) | `#/paper/<id>` | One A4 page per opportunity: summary and status, due-diligence checklist, mandate alignment with the funder's words, footnoted representations, risks, what would change the view, decision block. Prints and saves as PDF. |
-| 05 | **Allocation** (one way to spend the budget) | `#/allocation` | Proposed amounts against the budget, exposure by threat model and step, limits applied, others likely to fund, and scenario analysis: pick a belief, see which grants hold. |
+| 03 | **Pipeline** (the shortlist) | `#/pipeline` | Funnel from every open opportunity to the shortlist; a dense, sortable table (ask, diligence, alignment, representations verified against stated, source, decision); the alignment map from the funder's words to options as a second tab; failed close fits below, flagged; the diligence policy read live from the config; a search of every open opportunity ("Beyond the pipeline"); tick up to four rows for a side-by-side comparison (`#/compare/<ids>`). |
+| 04 | **Committee paper** (one option, in depth) | `#/paper/<id>` | A footnoted paper (about six A4 pages) per opportunity: summary and status, due-diligence checklist, mandate alignment with the funder's words, footnoted representations, risks, what would change the view, decision block. Prints and saves as PDF. |
+| 05 | **Allocation** (one way to spend the budget) | `#/allocation` | Proposed amounts against the budget, exposure by threat model and step, limits applied, others likely to fund, and scenario analysis: pick a belief, see which grants hold, with a stress-test grid of every grant under every belief. Grants that passed diligence only by the small-ask waiver are sized within its ceiling by default; the shared allocator's uncapped sizing is one switch away. |
 | 06 | **Unfilled mandates** (gaps) | `#/unfilled` | What the mandate wants and the market does not offer, with evidence, draft terms of reference, people to consider (suggestions) and the private talent slot. |
 | 07 | **Minutes** (decision log) | `#/minutes` | Every decision with time, reason and the state of the evidence when it was taken; earlier sessions; export JSON and CSV. |
 | 08 | **Track record** (evaluation) | `#/record` | The gate back-test, overrides, blind comparison, and the chat-model comparison. |
-| 09 | **Custody** (your data and connections) | `#/custody` | Public sources, what is held locally for the funder, external services, and the `/api/v1/*` integration points. |
+| 09 | **Custody** (your data and connections) | `#/custody` | Public sources, what is held locally for the funder, external services, and the `/api/v1/*` integration points, with a live "try it" call. |
+| 10 | **Board pack** (the whole record) | `#/pack` | Cover with the headline figures and contents, then mandate, pre-commitment, pipeline, allocation and scenarios, every committee paper, unfilled mandates and minutes as one printable document. |
 
 ## Type
 
@@ -51,7 +52,7 @@ All text tokens pass WCAG AA on `--paper` and `--sheet` in their theme. The them
 
 ## Components
 
-Rail item (number, name, plain meaning, lock) · document head (kicker, title, meta line) · numbered section heading · ledger table (sortable, tabular figures, hairlines) · status mark (verified, claimed by applicant, the five research verdicts, pass, fail, unknown, n/a) · footnote reference and note list · verbatim quote · tool-inference block · diligence row · funnel strip · allocation bar · exposure bars · scenario matrix · seal (pre-commitment) · decision block · buttons (primary, secondary, quiet) · segmented control · fallback banner · empty, loading and error states · toast.
+Rail item (number, name, plain meaning, lock) · document head (kicker, title, meta line) · numbered section heading · ledger table (sortable, tabular figures, hairlines) · status mark (verified, claimed by applicant, the five research verdicts, pass, passed with waiver, passed on research, fail, unknown, n/a) · footnote reference and note list · verbatim quote · tool-inference block · diligence row · funnel strip · allocation bar · exposure bars · scenario matrix · seal (pre-commitment) · decision block · buttons (primary, secondary, quiet) · segmented control · fallback banner · empty, loading and error states · toast.
 
 ## Three moments
 
