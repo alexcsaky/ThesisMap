@@ -35,21 +35,23 @@ Masthead on every screen: wordmark, Shelf, New brief, Demo persona, Data, Evalua
 | `--ink-3` (captions, rules text) | `#6E675D` | `#9A9284` |
 | `--rule` | `#DCD3C3` | `#3A352D` |
 | `--accent` (madder; used sparingly: section numbers, selected state, links on hover) | `#9C2F1E` | `#E58A70` |
-| `--pass` | `#2F5D3A` | `#8CC79A` |
+| `--pass` (verified) | `#2F5D3A` | `#93CDA0` |
+| `--tool` (tool research, never "verified") | `#2C4C7C` | `#A9C1E8` |
+| `--line-ui` (control borders, 3:1) | `#8C8273` | `#776E60` |
 | `--fail` | `#9C2F1E` | `#F08F78` |
 | `--warn-bg` | `#F6E7C8` | `#3A3020` |
 
-Every text/background pair passes WCAG AA in both themes. **Status marks never rely on colour**: each has a shape and a label.
+Every text/background pair passes WCAG AA in both themes (lowest 5.05:1); control borders pass 3:1. **Status marks never rely on colour**: each is a small drawn SVG shape plus a label, identical in print.
 
 | Status | Mark |
 |---|---|
-| verified (platform record) | ● filled disc |
-| claimed by applicant | ○ open circle |
-| supported by tool research | ◑ half disc |
-| partly supported | ◔ quarter disc |
-| contradicted | ✕ |
-| not found | ∅ |
-| could not check | ? |
+| verified (platform record) | filled disc, green |
+| claimed by applicant | open ring, ink |
+| supported by tool research | half-filled ring, blue |
+| partly supported | quarter-filled ring, blue |
+| contradicted | cross, red |
+| not found | slashed ring |
+| could not check | dashed ring |
 | gate check pass / fail / unknown / n/a | ✓ / ✗ / ? / – |
 
 ## Spacing and grid
@@ -62,9 +64,10 @@ Masthead · running head · contents rail with position tracking · section head
 
 ## Figures
 
-- **Figure 1, the map**: four labelled columns (your words → threat models → steps → options). Nodes are typographic (no fills except for the selected path); the funder's words in serif italic; steps they dispute have a dashed rule; options that failed the gate are drawn with an open marker. Selecting a node highlights its path and lists the connected profiles as links beneath the figure; selecting an option goes straight to its profile.
-- **Figure 2, the allocation**: one horizontal bar per grant, in ink, with amounts direct-labelled and the unallocated remainder shown as an outlined bar. Decisions taken in the margin are marked on the bars.
-- **Figure 3, the stress test**: for each crux scenario, a bar showing how many of the grants still hold, out of the total.
+- **Figure 1, the map**: four labelled columns (your words → threat models → steps → options). The funder's words in serif italic, quoted in full; steps they dispute have a dashed rule; options that failed the gate have an open marker. Step-to-option curves are not drawn by default: each step lists the numbers of the options that address it (runs as ranges). Selecting a node traces its path and lists the profiles it leads to; selecting an option goes to its profile. On phones and in print the map is set as an outline.
+- **The funnel** (summary): every open ask → close matches → pass the gate → profiled, as bars on one scale.
+- **Figure 2, the allocation**: one horizontal bar per grant, in ink, amounts direct-labelled, the unallocated remainder hatched, and a total line. Decisions taken in the margin recolour their bars.
+- **Figure 3, the stress test**: only the views on which the allocation actually depends are charted; the caption names the rest in one sentence.
 - All single-series in ink, so no categorical palette is needed. Each has a table equivalent in the text.
 
 ## The three moments
@@ -72,3 +75,7 @@ Masthead · running head · contents rail with position tracking · section head
 1. **The title page**: the funder's own opening words set as the epigraph of a report that is plainly about them, dated today.
 2. **A shortlist profile**: the gate first, then fit traced back to their words, then each claim with a status mark and a numbered note. Clicking the note opens the evidence in the margin.
 3. **Save as PDF**: a title page, running heads, page numbers, notes that stay with their profile, figures that never split. A document they would forward to their board.
+
+## Print edition
+
+A4. Title page with the epigraph and the finding; contents; the two-minute summary; every section starting on a new page; running heads (Chromium page-margin boxes) and page numbers; every profile on its own page, compact, with its notes beneath it; the map as a numbered outline; screen-only instructions, controls and connector status left out.
