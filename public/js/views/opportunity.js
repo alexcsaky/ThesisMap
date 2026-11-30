@@ -347,7 +347,9 @@ function researchDone(x, R) {
     { id: 'structure', label: 'Theory of change', n: st?.steps?.length || 0, off: !st?.steps?.length },
     { id: 'review', label: 'Review evidence', n: null, off: !rv },
   ];
-  const tallyBadges = TALLY.map(([k, cls]) => `<span class="op-tally ${t[k] ? '' : 'zero'}">${verdictBadge(k).replace('</span>', ` <b>${num(t[k] || 0)}</b></span>`)}</span>`).join('');
+  const tallyBadges = TALLY.map(([k]) => (t[k]
+    ? `<button type="button" class="op-tally" data-vfilter="${esc(k)}" aria-pressed="false" title="Show only these claims">${verdictBadge(k).replace('</span>', ` <b>${num(t[k])}</b></span>`)}</button>`
+    : `<span class="op-tally zero">${verdictBadge(k).replace('</span>', ' <b>0</b></span>')}</span>`)).join('');
   const summaryBits = [];
   if (d) summaryBits.push(`<span>Past delivery: <b>${esc(d.status)}</b>${d.rate != null ? ` (${num(d.delivered)} of ${num(d.delivered + d.no_report)})` : ''}</span>`);
   if (rv?.budget?.percentile != null) summaryBits.push(`<span>Ask at the <b>${num(rv.budget.percentile)}th</b> percentile of comparable grants</span>`);
@@ -366,7 +368,10 @@ function researchDone(x, R) {
 
 function rClaims(cl) {
   if (!cl.length) return '<p class="op-none muted">No checkable claims found: nothing in the listing names a paper, repository, grant or organisation that a public API could confirm.</p>';
-  return `<ol class="op-checked">${cl.map((c) => `<li>
+  // Most telling first: contradicted, supported, partly supported, then not found and could not check.
+  const ORDER = { contradicted: 0, supported: 1, 'partly supported': 2, 'not found': 3, 'could not check': 4 };
+  const sorted = cl.map((c, i) => ({ c, i })).sort((a, b) => (ORDER[a.c.verdict] ?? 5) - (ORDER[b.c.verdict] ?? 5) || a.i - b.i).map((x) => x.c);
+  return `<ol class="op-checked">${sorted.map((c) => `<li data-verdict="${esc(c.verdict)}">
       <div class="op-ck-badges">${verdictBadge(c.verdict)}${claimedBadge()}${c.type ? `<span class="op-cktype">${esc(String(c.type).replace(/_/g, ' '))}</span>` : ''}</div>
       ${aquote(c.span)}
       <div class="op-ck-why"><span>${esc(c.reason)}</span><span class="op-method">Method: ${esc(c.method || c.extracted_by || 'rules')}</span></div>
@@ -560,6 +565,14 @@ export async function render(host, { id, query = {} } = {}) {
       });
     });
     $('#op-run', slot)?.addEventListener('click', startResearch);
+    // Verdict badges filter the claims list.
+    $$('[data-vfilter]', slot).forEach((b) => b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      $$('[data-vfilter]', slot).forEach((y) => y.setAttribute('aria-pressed', String(y === b && on)));
+      const claimsTab = $('[data-rt="claims"]', slot);
+      if (claimsTab && claimsTab.getAttribute('aria-selected') !== 'true') claimsTab.click();
+      $$('#op-rp-claims li[data-verdict]', slot).forEach((li) => { li.hidden = on && li.dataset.verdict !== b.dataset.vfilter; });
+    }));
     clearInterval(elapsedTimer);
     const el = $('#op-elapsed', slot);
     if (el) elapsedTimer = setInterval(() => { el.textContent = elapsed(Date.now() - Number(el.dataset.start)); }, 1000);

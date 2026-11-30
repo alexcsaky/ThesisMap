@@ -408,3 +408,7 @@
 .op-memobtn + .op-mapbtn { margin-left: 0; }
 @media (max-width: 700px) { .op-memobtn span { display: none; } .btn.sm.op-memobtn { width: 26px; padding: 0; } }
 .op-others { margin-top: 8px; }
+
+button.op-tally { border: 0; padding: 0; background: none; cursor: pointer; border-radius: 999px; }
+button.op-tally:hover .badge { box-shadow: 0 0 0 2px var(--line-strong); }
+button.op-tally[aria-pressed="true"] .badge { box-shadow: 0 0 0 2px var(--accent); }
