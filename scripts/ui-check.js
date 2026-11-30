@@ -76,7 +76,8 @@ async function shot(page, name, device, theme, { full = true } = {}) {
   if (!(name in ORDER)) ORDER[name] = String(++shotN).padStart(2, '0');
   const file = `${ORDER[name]}-${name}-${device}-${theme}.png`;
   await page.mouse.move(1, 1).catch(() => {});
-  await page.screenshot({ path: join(OUT, file), fullPage: full, animations: 'disabled' });
+  // A full-page capture draws a bar fixed to the bottom of the screen halfway down the page; place it at the foot instead.
+  await page.screenshot({ path: join(OUT, file), fullPage: full, animations: 'disabled', style: full ? '.op-sticky:not([hidden]) { position: static !important; }' : undefined });
   return file;
 }
 async function settle(page, ms = 350) {
