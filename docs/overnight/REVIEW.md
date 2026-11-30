@@ -12,16 +12,16 @@ npm install
 npm start            # http://localhost:3000 (no key needed)
 ```
 
-Click **Demo persona** in the masthead. A fictional funder answers the interview through the real API (about 70 seconds), and the brief opens when the note is sealed. To check everything at once: `node scripts/ui-check.js` (about 75 seconds; screenshots in `docs/overnight/shots/`, a PDF in `docs/overnight/brief.pdf`).
+Click **Demo persona** in the masthead. A fictional funder answers the interview through the real API (about 70 seconds), and the brief opens when the note is sealed. To check everything at once: `node scripts/ui-check.js` (about 95 seconds; screenshots in `docs/overnight/shots/`, a PDF in `docs/overnight/brief.pdf`).
 
 Before the demo, consider clearing earlier runs from the shelf: they live in `data/local/sessions/` (git-ignored). The shelf already folds earlier demo-persona runs away under the latest one.
 
 ## Two-minute demo script
 
-1. **The interview (20 s).** Press **Demo persona**. Point out that each answer becomes a pull-quote in the opening pages, not a chat bubble, and that the tool's inferences are kept apart in the right-hand column. At the crux, the standard argument is set as an aside: who argues it, with the link, and the question. When the persona departs from it, the reply names a known version of that position and its source.
+1. **The interview (20 s).** Press **Demo persona**. Point out that each answer becomes a pull-quote in the opening pages, not a chat bubble, and that the tool's inferences are kept apart in the right-hand column. At the crux, the standard argument is set as an aside: who argues it, with the link, and the question. When the persona departs from it, the tool sets out a known challenge to the standard view, with its source, and asks for the funder's reasoning and what would change their mind.
 2. **The sealed note (10 s).** Before anything is ranked, the funder writes what they would fund today. It is sealed, timestamped and locked.
-3. **Moment one: the title page (15 s).** *Your giving thesis*, the funder's own words as the epigraph, the date, and what it is drawn from (311 open asks, with fetch date). Scroll to **In two minutes**: a funnel from 311 asks to 148 close matches to 117 that pass the gate to the 15 profiled.
-4. **The map (15 s).** Section 4. Select one of the funder's quotes: its paths light up and the profiles it leads to are listed; select an option to jump to its profile.
+3. **Moment one: the title page (15 s).** *Your giving thesis*, the funder's own words as the epigraph, the date, and what it is drawn from (311 open asks, with fetch date). Under the metadata, **The finding** gives the strongest fit that passes the gate and one allocation in a line. Scroll to **In two minutes**: a funnel from 311 asks to 148 close matches to 117 that pass the gate to the 15 profiled, then five sentences, including where the sealed note and the tool agree.
+4. **The map (15 s).** Section 4. Each step lists the numbers of the options that address it. Select the dashed step the funder disputes (*Model games training to protect its goals*): one path lights up from their words to option 12, and the profile is listed beneath; select an option to jump to its profile.
 5. **Moment two: a profile (30 s).** Go to 6.3, *Surrogate base model for Mechanistic Interpretability*: it has a verified platform record (Manifund records $50k moved) beside the applicant's own claims and tool-research verdicts, so all three kinds of status are on one screen. The at-a-glance line gives the gate first, then fit. Below it, the gate check by check, then fit with the applicant's own sentence the match rests on and a cross-reference to the step in section 2. Then the claims, each with a status mark and a numbered note. Click the note on a **partly supported** claim: the evidence opens in the margin, leading with the verdict and what was checked (for example, "a public record matches the work cited, but it does not clearly name the applicant"), with its source. Then click the note on the verified Manifund record, and on a "claimed by applicant" excerpt, to show the three kinds side by side. Record **Fund, 40k** with a reason: the decision appears in the margin, in the rail's "decisions so far", on the allocation figure in section 7, on the title page ("Revised …") and in the appendix.
 6. **Moment three: Save as PDF (20 s).** Click **Save as PDF**. The PDF has a title page with the finding, contents, running heads, page numbers and every profile in full, each with its notes. The file name defaults to *Your giving thesis – [funder] – [date]*.
 7. **If there is time.** Section 7: the stress test leads with one computed sentence. Section 8: gaps, with people offered only as suggestions to check. **Data & connections**: the `/api/v1/*` integration points and the "your data · local" uploads.
@@ -39,30 +39,30 @@ No build step and no framework. ES modules in `public/js/`: `app` (router), `sta
 
 ## How it was checked
 
-`node scripts/ui-check.js` (about 75 seconds, no key, its own server) runs on every commit and fails on any of these:
+`node scripts/ui-check.js` (about 95 seconds, no key, its own server) runs on every commit and fails on any of these:
 - a console error, a failed request or an HTTP error;
 - sideways scrolling at 390 px;
 - text squeezed into a narrow column in print;
 - focus not landing where it should (after a decision, and when Escape closes the evidence);
+- the demo persona posting into the reader's own interview after Back; an unreadable amount being recorded; an unknown path not saying so;
 - a contents link or Back rebuilding the brief;
 - an axe-core accessibility violation (WCAG 2.1 A and AA) on the interview, threat-model step, brief, shelf, Data or Evaluation, in every size and theme;
 - **hostile data**: every untrusted string in the results, session and persona replaced by an injection payload and every URL by `javascript:`. The check fails if anything is rendered as markup.
 
 It plays the persona from the first question to the exported decision log; covers every interview stage, the brief, the shelf, the Data page (including a live call to `POST /api/v1/match`) and Evaluation; and takes screenshots at 1440×900 and 390×844 in light and dark. It also saves a PDF of the brief and renders every page to an image.
 
-Independent subagents reviewed the screenshots three times, ran an accessibility audit (axe-core with no violations on any view, keyboard and focus), audited the code for injection, and did exploratory testing. Their findings are acted on in `docs/overnight/LOG.md`.
+Independent subagents reviewed the screenshots four times, ran an accessibility audit (axe-core with no violations on any view, keyboard and focus), audited the code for injection, and did exploratory testing. Their findings are acted on in `docs/overnight/LOG.md`.
 
 ## Known issues
 
 - **The ranking is the engine's.** On the current data the persona's shortlist includes some options that are only loosely related (for example, safety benchmarks for particular languages or for clinical use), matched by keyword rules. The brief now says how each match was made ("keyword rules over the listing, not a reading of it") and quotes the sentence it rests on, but it does not change the ranking.
 - **The contents page has no page numbers in the PDF.** Chrome does not support `target-counter()`.
-- **The map is dense** with 12 options and 11 steps. Only each option's strongest link is drawn firmly; selecting a node traces the rest. On phones the map is set as an outline instead.
+- **Suggested people in the gaps come from a loose literature search** (OpenAlex); some papers are only loosely related. The brief says so beside each person ("a paper the literature search returned (check its relevance)").
+- **The map is dense** with 12 options and 11 steps. Step-to-option curves are drawn only when a node is traced; each step lists its option numbers instead. On phones and in print the map is set as an outline.
 - **"Run research" without Claude takes two to three minutes**, because the public APIs are rate-limited. With Claude it costs about $1.80 per option. The waiting state shows elapsed time and what is being checked.
 - **No page numbers or running heads in browsers other than Chromium.** Page-margin boxes are a Chromium feature, and Firefox prints without them.
-
 - **The pushback's "known challenge" comes from the library and is not matched to the direction of the funder's departure.** In the persona run, the funder departs from the scheming argument by saying it can happen *earlier*, and the library offers the counting-argument critique, which says it is *less* likely. The interface now labels it "a known challenge to the standard view" and "if that challenge is right", not "your position". Choosing a departure that matches the funder's direction is an engine change (`src/elicitation.js`).
 - **Keyword matching can miss a negation.** "I am *less* worried about a sudden intelligence explosion" is still matched to the automated AI R&D model; the funder rejects it at the confirmation step, and the brief strikes the inference through.
-
 - **Private uploads are parsed by the engine without validation** (`src/private.js`): the Data page now refuses malformed files before sending them, but a client calling the endpoint directly can still upload a null row (which makes `/results` fail) or amounts like "$1m", which the engine reads as $1. Amounts in other currencies are read as dollars. A server-side check would be a behaviour change to the engine, so it was left for Alex.
 - **Every "New brief" creates a session on the server**, including abandoned ones; the shelf hides those with no answers.
 
