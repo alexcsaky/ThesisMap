@@ -3,7 +3,7 @@
 import { esc, money, num, plural, fmtDateTime, fmtDate, relTime, gateBadge, fitMeter, stanceLabel, DECISION, emptyState } from '../util.js';
 import { icon } from '../icons.js';
 import { state, hasFirstRead, getOverview, getResults, getPipeline, loadStatus } from '../api.js';
-import { href, startDemo, newThesis, STAGE_LABEL } from '../shell.js';
+import { href, startDemo, newThesis, STAGE_LABEL, toast } from '../shell.js';
 
 export async function render(host) {
   if (!hasFirstRead()) return renderWelcome(host);
@@ -11,6 +11,7 @@ export async function render(host) {
   const [ov, res, pl] = await Promise.all([getOverview(), getResults().catch(() => null), getPipeline().catch(() => null)]);
   host.innerHTML = page(ov, res, pl);
   arrival(host);
+  host.querySelector('[data-report]')?.addEventListener('click', async () => { const { downloadThesisReport } = await import('../report.js'); await downloadThesisReport(); toast('Thesis report downloaded (Markdown)'); });
   host.querySelectorAll('tr[data-href]').forEach((tr) => tr.addEventListener('click', (e) => { if (!e.target.closest('a')) location.hash = tr.dataset.href; }));
 }
 
@@ -35,7 +36,7 @@ function page(ov, res, pl) {
   return `
   <div class="page-head">
     <div class="titles"><div class="overline ov-kicker">${icon('lock')}First read locked ${esc(fmtDate(s.first_read.at))}${s.persona ? ' · demo persona' : ''}</div><h1>Overview</h1><p class="desc">The open pipeline, reorganised around this thesis. Every figure links to the list behind it.</p></div>
-    <div class="actions"><a class="btn" href="/api/sessions/${esc(s.id)}/export" download="thesismap-${esc(s.id)}.json">${icon('download')}Export decision log</a><a class="btn primary" href="#/pipeline?view=shortlist">${icon('pipeline')}Open shortlist</a></div>
+    <div class="actions"><button class="btn" data-report title="A Markdown report for a funding committee: the funder's words, cruxes, first read, shortlist with gate and fit, decisions">${icon('file')}Thesis report</button><a class="btn" href="/api/sessions/${esc(s.id)}/export" download="thesismap-${esc(s.id)}.json">${icon('download')}Export decision log</a><a class="btn primary" href="#/pipeline?view=shortlist">${icon('pipeline')}Open shortlist</a></div>
   </div>
 
   ${ov.fallback_used ? `<div class="callout warn ov-fallback">${icon('warn')}<div><b>No option that fits passed the quality gate.</b> The shortlist shows the closest fits, flagged: possibly low quality, but the only close match. Read each gate result before relying on any of them.</div></div>` : ''}

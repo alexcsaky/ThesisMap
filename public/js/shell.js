@@ -333,6 +333,7 @@ async function paletteItems() {
   items.push({ group: 'Actions', label: state.demo ? 'Stop the demo persona' : 'Play the demo persona', ic: 'play', run: async () => { if (state.demo) (await import('./demo.js')).stopDemo(); else startDemo(); } });
   items.push({ group: 'Actions', label: 'Switch colour theme', ic: 'moon', run: toggleTheme });
   items.push({ group: 'Actions', label: 'Export the decision log (CSV)', ic: 'download', run: () => { location.href = '/api/log/export?format=csv'; } });
+  if (hasFirstRead()) items.push({ group: 'Actions', label: 'Download the thesis report (Markdown)', ic: 'file', run: async () => { const { downloadThesisReport } = await import('./report.js'); await downloadThesisReport(); toast('Thesis report downloaded (Markdown)'); } });
   items.push({ group: 'Actions', label: 'Keyboard shortcuts', ic: 'command', hint: '?', run: openHelp });
   if (hasFirstRead()) {
     for (const t of (state.session.funder?.templates || []).filter((x) => x.status !== 'rejected')) {
