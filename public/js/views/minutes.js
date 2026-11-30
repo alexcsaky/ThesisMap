@@ -8,6 +8,7 @@ import { stopDemo } from '../demo.js';
 let el = null;
 let token = 0;
 let showAll = false;
+let showDemos = false; // demo-funder replays are hidden unless asked for (the open one is always shown)
 let showDrafts = false; // sessions abandoned before the first read are hidden unless asked for
 
 const STAGE = {
@@ -154,8 +155,14 @@ async function loadSessions(my) {
   const cur = state.session?.id;
   // Mandates signed (first read sealed, stage past it) are the record; drafts abandoned mid-interview are noise.
   const signed = (x) => x.stage === 'results' || x.decisions > 0;
+  // Demo-funder replays are kept apart from real mandates, as in Custody and Track record (one way of counting).
+  const demos = list.filter((x) => x.persona && x.id !== cur).length;
+  if (!showDemos) list = list.filter((x) => !x.persona || x.id === cur);
   const drafts = list.filter((x) => !signed(x) && x.id !== cur).length;
   if (!showDrafts) list = list.filter((x) => signed(x) || x.id === cur);
+  const what = `${showDrafts ? 'session' : 'signed mandate'}${showDemos ? '' : ' by a funder'}`;
+  const whatPl = `${showDrafts ? 'sessions' : 'signed mandates'}${showDemos ? '' : ' by funders'}`;
+  if (!list.length) { box.innerHTML = `<p class="empty-line">No ${whatPl} stored yet.${demos ? ` <button type="button" class="quiet" id="min-demos">Show ${plural(demos, 'demo-funder replay')}</button>` : ''}</p>`; $('#min-demos', box)?.addEventListener('click', () => { showDemos = true; loadSessions(token); }); return; }
   const LIMIT = 10;
   const hiddenN = showAll ? 0 : Math.max(0, list.length - LIMIT);
   const shown = hiddenN ? list.slice(0, LIMIT) : list;
@@ -172,11 +179,13 @@ async function loadSessions(my) {
       <td class="min-act"><button type="button" class="btn sm" data-open="${esc(x.id)}"${x.id === cur ? ' aria-label="Reopen this session"' : ` aria-label="Open session ${esc(x.id)}"`}>Open</button>
         <a class="btn sm" href="/api/sessions/${encodeURIComponent(x.id)}/export" download="thesismap-${esc(x.id)}.json">Export<span class="sr"> session ${esc(x.id)} as JSON</span></a></td>
     </tr>`).join('')}</tbody></table></div>
-    <p class="small muted min-count">${hiddenN ? `Showing the ${LIMIT} most recent of ${list.length} ${showDrafts ? 'sessions' : 'signed mandates'}.` : `${plural(list.length, showDrafts ? 'session' : 'signed mandate')}, newest first.`}
+    <p class="small muted min-count">${hiddenN ? `Showing the ${LIMIT} most recent of ${plural(list.length, what, whatPl)}.` : (() => { const openDemo = !showDemos && list.some((x) => x.id === cur && x.persona); return `${plural(list.length - (openDemo ? 1 : 0), what, whatPl)}${openDemo ? ', and the demo session open now' : ''}; newest first.`; })()}
       ${hiddenN ? `<button type="button" class="quiet" id="min-showall">Show all ${list.length}</button>` : ''}
+      ${demos ? `<button type="button" class="quiet" id="min-demos">${showDemos ? 'Hide' : 'Show'} ${plural(demos, 'demo-funder replay')}</button>` : ''}
       ${drafts ? `<button type="button" class="quiet" id="min-drafts">${showDrafts ? 'Hide' : 'Show'} ${plural(drafts, 'unfinished draft')}</button>` : ''}</p>`;
   $('#min-showall', box)?.addEventListener('click', () => { showAll = true; loadSessions(token); });
   $('#min-drafts', box)?.addEventListener('click', () => { showDrafts = !showDrafts; loadSessions(token); });
+  $('#min-demos', box)?.addEventListener('click', () => { showDemos = !showDemos; loadSessions(token); });
   $$('[data-open]', box).forEach((b) => b.addEventListener('click', async () => {
     stopDemo();
     b.disabled = true;
