@@ -202,7 +202,7 @@ function ablationHtml(a) {
         <td data-l="Suggestions" class="r">${r.suggestions}</td><td data-l="Open listing" class="r">${r.matched_open_listing}</td><td data-l="Pass gate" class="r">${r.matched_and_pass_gate}</td>
         <td data-l="Overlap" class="r">${r.overlap_with_shortlist}</td>
         <td data-l="Source link" class="r">${r.with_source_link ?? '—'}${r.source_link_resolves != null ? `<span class="sub">${r.source_link_resolves} resolve</span>` : ''}</td>
-        <td data-l="ThesisMap" class="r">${r.thesismap_shortlist ?? '—'} open listings<span class="sub">each linked to its listing; all pass the gate by construction, so compare the first two columns, not this one</span></td></tr>`).join('')}</tbody></table></div>
+        <td data-l="ThesisMap" class="r">${r.thesismap_shortlist ?? '—'} open listings<span class="sub">each an open listing that passed the gate, by construction; the like-for-like figure for the chat model is “Match an open listing”</span></td></tr>`).join('')}</tbody></table></div>
       ${res.map((r) => (r.rows?.length ? `<details class="rec-details"><summary>What the chat model suggested · ${r.persona ? 'demo persona' : esc(r.session)} (${plural(r.rows.length, 'suggestion')})</summary>
         <div class="table-wrap"><table class="ledger stack"><thead><tr><th scope="col">Suggestion</th><th scope="col">Its source</th><th scope="col">Open listing</th><th scope="col">Gate</th><th scope="col">In ThesisMap shortlist</th></tr></thead>
         <tbody>${r.rows.map((x) => `<tr><td data-l="Suggestion">${esc(x.name)}${x.organisation ? `<span class="sub">${esc(x.organisation)}</span>` : ''}</td>
