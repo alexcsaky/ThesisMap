@@ -309,7 +309,7 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
     ${sec('7', id('p-research'), 'Research record', 'Tool research: evidence found, never called verified', researchHtml(x, pack))}
     ${sec('8', id('p-decision'), 'Decision', 'Minuted with the evidence as it stands', `${decisionHtml(x, pack)}<div class="signoff ${pack ? '' : 'print-only'}"><div>Committee chair</div><div>Date</div></div>`)}
     <section class="doc-sec sec-p-notes"${pack ? '' : ' id="p-notes"'}><h3><span class="no">§</span>Notes and sources</h3>${fn.html() || '<p class="empty-line">No sources.</p>'}
-      <p class="plain" style="margin-top:8px">Listing fetched ${esc(dateTime(o.fetched_at))} from ${o.source_url ? link(o.source_url, o.source_label) : esc(o.source_label)}.</p></section>`;
+      <p class="plain" style="margin-top:8px">This listing was first fetched ${esc(dateTime(o.fetched_at))} from ${o.source_url ? link(o.source_url, o.source_label) : esc(o.source_label)}; the data set it belongs to (every open listing) was last refreshed ${esc(dateTime(state.results?.data_as_of))}, the “data as of” date at the head of this paper.</p></section>`;
   return head + body;
 }
 
