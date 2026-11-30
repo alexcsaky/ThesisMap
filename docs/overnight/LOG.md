@@ -111,3 +111,4 @@
 - 05:15 Fresh-clone check after the engine changes: clone of the pushed branch, npm install, npm test 38 pass, the server starts and serves the app with no key.
 - 05:17 Demo persona after the audit fixes: first pushback at 21 s, lock at 63 s, Overview at 66 s, no console errors.
 - 05:18 An option whose track record rests only on tool research says so in its summary strip ("track record from tool research only, no verified record"; the persona's option 2), not only further down in the gate check.
+- 05:20 Pipeline: a gate pass with no verified platform record (6 of the 117 passing options; option 2 on the persona's shortlist) carries a muted "No verified record" under its gate badge, as exception passes carry "Little public record".
