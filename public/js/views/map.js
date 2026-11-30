@@ -3,7 +3,7 @@
 // so text stays crisp at any width. Selecting a node highlights its paths and fills the linked panel.
 import { $, $$, esc, fmtDateTime, plural, emptyState, fitMeter, gateBadge, gateBadgeFor, gateDots, privateBadge, srcLink, stanceLabel } from '../util.js';
 import { icon } from '../icons.js';
-import { getResults, templateName } from '../api.js';
+import { getResults, templateName, state } from '../api.js';
 import { href } from '../shell.js';
 
 const COLS = [
@@ -45,7 +45,9 @@ export async function render(host, { query }) {
   const cols = COLS.map((c, i) => ({ ...c, nodes: nodes.filter((n) => n.col === i) }));
   cols[3].nodes.sort((a, b) => (a.rank || 0) - (b.rank || 0));
 
-  const counts = `${plural(cols[0].nodes.length, 'statement')} · ${plural(cols[1].nodes.length, 'threat model')} · ${plural(cols[2].nodes.length, 'step')} · ${cols[3].nodes.length < (r.shortlist || []).length ? `top ${cols[3].nodes.length} of ${(r.shortlist || []).length} shortlisted options` : plural(cols[3].nodes.length, 'option')}`;
+  // Money and constraints stay off the map; say so by counting against all of the funder's statements (as the decision log does).
+  const allWords = (state.session?.statements || []).filter((x) => x.kind !== 'first_read').length;
+  const counts = `${allWords > cols[0].nodes.length ? `${cols[0].nodes.length} of your ${allWords} statements` : plural(cols[0].nodes.length, 'statement')} · ${plural(cols[1].nodes.length, 'threat model')} · ${plural(cols[2].nodes.length, 'step')} · ${cols[3].nodes.length < (r.shortlist || []).length ? `top ${cols[3].nodes.length} of ${(r.shortlist || []).length} shortlisted options` : plural(cols[3].nodes.length, 'option')}`;
   host.innerHTML = `
     <div class="page-head">
       <div class="titles"><h1>Map</h1><p class="desc">From your own words to the open options that address them. Select any node to trace its paths; the panel beside the map shows what it connects to.</p></div>

@@ -426,3 +426,16 @@ button.op-tally[aria-pressed="true"] .badge { box-shadow: 0 0 0 2px var(--accent
 .op-excnote[hidden] { display: none; }
 .op-excnote svg { flex: none; width: 15px; height: 15px; margin-top: 1px; color: var(--warn); }
 @media (max-width: 760px) { .op-sec > .card-head:has(.op-counts) { flex-wrap: wrap; } .op-sec > .card-head > .op-counts { flex: 1 1 100%; margin-left: 0; } }
+/* phones: sticky decision bar while the form is off screen */
+.op-sticky { display: none; }
+@media (max-width: 760px) {
+  .op-sticky:not([hidden]) { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(16, 22, 35, 0.06); }
+  .op-sticky-in { display: flex; align-items: center; gap: 10px; }
+  .op-sticky-fit { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .op-sticky-fit b { color: var(--ink); font-size: 14px; }
+  .op-sticky-dec { margin-left: auto; font-size: 12.5px; }
+  .op-main, .op-side { scroll-margin-bottom: 72px; }
+  #view:has(.op-sticky:not([hidden])) { padding-bottom: 72px; }
+}
+.op-showall { margin: 4px 0 4px; }
+.op-showall[hidden] { display: none; }

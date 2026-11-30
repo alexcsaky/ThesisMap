@@ -66,7 +66,7 @@ export async function render(host) {
     </div>
 
     <section class="card pf-alloc" aria-labelledby="pf-alloc-h">
-      <div class="card-head"><h2 id="pf-alloc-h">Allocation against your budget</h2><span class="sub">${(() => { const n = items.filter((it) => isGateException(it.gate)).length; return n ? `Every grant here passes the quality gate, ${n} by exception (small first asks with no record)` : 'Every grant here passes the quality gate'; })()}</span></div>
+      <div class="card-head"><h2 id="pf-alloc-h">Allocation against your budget</h2><span class="sub">${(() => { const n = items.filter((it) => isGateException(it.gate)).length; const over = excLim ? items.filter((it) => isGateException(it.gate) && it.amount > excLim).length : 0; return n ? `Every grant here passes the quality gate, ${n} by exception (small first asks with no record)${over ? `; ${over} of those ${over === 1 ? 'is' : 'are'} given more than the ${money(excLim)} the exception covers` : ''}` : 'Every grant here passes the quality gate'; })()}</span></div>
       <div class="card-body">
         <div class="pf-bar-wrap">
           <div class="pf-bar" role="list" aria-label="Budget of ${esc(moneyFull(B))}: ${esc(moneyFull(pf.allocated))} allocated across ${items.length} grants, ${esc(moneyFull(pf.remaining))} unallocated">

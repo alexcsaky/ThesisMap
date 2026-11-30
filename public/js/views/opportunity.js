@@ -1,7 +1,7 @@
 // Opportunity detail: one option fully accounted for. Gate first (every check and reason), then fit (score and paths),
 // then every claim with its status and source, tool research, reliability. Decision controls and metadata on the side.
 import { $, $$, esc, safeUrl, link, srcLink, money, num, pct, fit100, fmtDate, fmtDateTime, relTime, plural, emptyState,
-  verdictBadge, claimedBadge, verifiedBadge, privateBadge, gateBadge, gateBadgeFor, isGateException, CHECK_ICON, checkCls, stanceLabel, copyText, parseAmount } from '../util.js';
+  verdictBadge, claimedBadge, verifiedBadge, privateBadge, gateBadge, gateBadgeFor, isGateException, CHECK_ICON, checkCls, stanceLabel, copyText, parseAmount, edgeFade } from '../util.js';
 import { icon } from '../icons.js';
 import { api, state, getOpportunity, getPipeline, decide, latestDecision, templateName } from '../api.js';
 import { href, navigate, toast, setCrumbLeaf } from '../shell.js';
@@ -98,6 +98,13 @@ function headerHtml(x, nav, row) {
     </dl>
   </header>
   `;
+}
+// Phones only (CSS): a slim bar with the gate, the fit and the decision, so the form is one tap away on a long page.
+function stickyHtml(x) {
+  const d = latestDecision(x.id);
+  return `<div class="op-sticky-in">${gateBadgeFor(x.gate, true)}<span class="op-sticky-fit"><b>${fit100(x.fit.score)}</b> fit</span>
+    <span class="op-sticky-dec">${d ? `<span class="op-dec ${esc(d.decision)}">${esc(DEC_LABEL[d.decision] || d.decision)}${d.amount ? ` ${money(d.amount)}` : ''}</span>` : '<span class="muted">Undecided</span>'}</span>
+    <button type="button" class="btn sm primary" data-jump="op-decide-slot">${d ? 'Change' : 'Decide'}</button></div>`;
 }
 function decisionFact(d) {
   if (!d) return '<span class="op-big sm muted">Undecided</span><span class="op-fsub"><button type="button" class="link-btn op-jump" data-jump="op-decide-slot">Fund, Maybe or Pass</button></span>';
@@ -387,12 +394,13 @@ function rClaims(cl) {
   // Most telling first: contradicted, supported, partly supported, then not found and could not check.
   const ORDER = { contradicted: 0, supported: 1, 'partly supported': 2, 'not found': 3, 'could not check': 4 };
   const sorted = cl.map((c, i) => ({ c, i })).sort((a, b) => (ORDER[a.c.verdict] ?? 5) - (ORDER[b.c.verdict] ?? 5) || a.i - b.i).map((x) => x.c);
-  return `<ol class="op-checked">${sorted.map((c) => `<li data-verdict="${esc(c.verdict)}">
+  const FIRST = 4; // the most telling first; the rest one tap away
+  return `<ol class="op-checked">${sorted.map((c, i) => `<li data-verdict="${esc(c.verdict)}"${i >= FIRST ? ' data-more hidden' : ''}>
       <div class="op-ck-badges">${verdictBadge(c.verdict)}${claimedBadge()}${citedWorkOnly(c) ? '<span class="badge outline op-cited-only" title="The public record is of the work the applicant cites; it does not show the applicant did it">about cited work</span>' : ''}${c.type ? `<span class="op-cktype">${esc(String(c.type).replace(/_/g, ' '))}</span>` : ''}</div>
       ${aquote(c.span)}
       <div class="op-ck-why"><span>${esc(c.reason)}</span><span class="op-method">Method: ${esc(c.method || c.extracted_by || 'rules')}</span></div>
       ${c.evidence?.length ? `<details class="disclose op-evd-wrap"><summary>Evidence: ${c.evidence.length} lookup${c.evidence.length === 1 ? '' : 's'}${c.evidence.some((e) => safeUrl(e.url)) ? ', with sources' : ''}</summary><ul class="op-ev">${c.evidence.map((e) => `<li><span class="op-tool">${esc(e.tool)}</span><span class="op-evd">${esc(e.detail)}${e.ok === false && /could not be reached|HTTP (401|403|429|5\d\d)/i.test(e.detail || '') ? '<span class="op-evnote"> · our access failed, not a finding about the applicant</span>' : ''}</span>${srcLink(e.url)}</li>`).join('')}</ul></details>` : ''}
-    </li>`).join('')}</ol>`;
+    </li>`).join('')}</ol>${sorted.length > FIRST ? `<button type="button" class="btn sm op-showall" data-showall>Show all ${num(sorted.length)} checked claims</button>` : ''}`;
 }
 function rDelivery(d) {
   if (!d) return '<p class="op-none muted">No past-delivery check in this run.</p>';
@@ -565,7 +573,8 @@ export async function render(host, { id, query = {} } = {}) {
       </div>
       <div class="op-decide-slot" id="op-decide-slot">${decideHtml(x)}</div>
       <aside class="op-side" aria-label="Details">${tocHtml(x)}${metaHtml(x, row)}</aside>
-    </div>`;
+    </div>
+    <div class="op-sticky" id="op-sticky" hidden>${stickyHtml(x)}</div>`;
   $('#op-memo', host)?.addEventListener('click', () => { downloadMemo(x); toast('Decision memo downloaded (Markdown)'); });
 
   // ----- wiring -----
@@ -597,8 +606,18 @@ export async function render(host, { id, query = {} } = {}) {
       $$('[data-vfilter]', slot).forEach((y) => y.setAttribute('aria-pressed', String(y === b && on)));
       const claimsTab = $('[data-rt="claims"]', slot);
       if (claimsTab && claimsTab.getAttribute('aria-selected') !== 'true') claimsTab.click();
-      $$('#op-rp-claims li[data-verdict]', slot).forEach((li) => { li.hidden = on && li.dataset.verdict !== b.dataset.vfilter; });
+      // A verdict filter shows every claim with that verdict; clearing it returns to the first few.
+      $$('#op-rp-claims li[data-verdict]', slot).forEach((li) => { li.hidden = on ? li.dataset.verdict !== b.dataset.vfilter : li.hasAttribute('data-more') && !showAll; });
+      const sa = $('[data-showall]', slot); if (sa) sa.hidden = on || showAll;
     }));
+    let showAll = false;
+    $('[data-showall]', slot)?.addEventListener('click', (e) => {
+      showAll = true;
+      $$('#op-rp-claims li[data-more]', slot).forEach((li) => { li.hidden = false; });
+      e.currentTarget.hidden = true;
+      $$('#op-rp-claims li[data-more]', slot)[0]?.querySelector('blockquote, .op-ck-why')?.setAttribute('tabindex', '-1');
+      $$('#op-rp-claims li[data-more]', slot)[0]?.querySelector('[tabindex="-1"]')?.focus({ preventScroll: true });
+    });
     clearInterval(elapsedTimer);
     const el = $('#op-elapsed', slot);
     if (el) elapsedTimer = setInterval(() => { el.textContent = elapsed(Date.now() - Number(el.dataset.start)); }, 1000);
@@ -682,6 +701,7 @@ export async function render(host, { id, query = {} } = {}) {
         toast(`Recorded: ${DEC_LABEL[choice]}${amount ? ` ${money(amount)}` : ''} for “${title}”`);
         slot.innerHTML = decideHtml(x);
         $('#op-fact-dec dd', host).innerHTML = decisionFact(latestDecision(id));
+        const stk = $('#op-sticky', host); if (stk) stk.innerHTML = stickyHtml(x);
         wireDecide();
         $('.op-save', slot)?.focus();
       } catch (err) {
@@ -706,6 +726,13 @@ export async function render(host, { id, query = {} } = {}) {
     el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     el.querySelector('button, input, textarea')?.focus({ preventScroll: true });
   });
+  const offFade = edgeFade($('.op-rtabs', host));
+  const sticky = $('#op-sticky', host);
+  let io = null;
+  if (sticky && 'IntersectionObserver' in window) {
+    io = new IntersectionObserver(([e]) => { sticky.hidden = e.isIntersecting; }, { threshold: 0.15 });
+    io.observe($('#op-decide-slot', host));
+  }
   $('#op-copy', host)?.addEventListener('click', async () => { toast((await copyText(id)) ? 'ID copied' : 'Could not copy the ID', { kind: 'info' }); });
 
   // j / k between options
@@ -725,5 +752,5 @@ export async function render(host, { id, query = {} } = {}) {
   };
   document.addEventListener('keydown', onKey);
 
-  return () => { document.removeEventListener('keydown', onKey); clearInterval(elapsedTimer); if (mounted?.id === id) mounted = null; };
+  return () => { document.removeEventListener('keydown', onKey); offFade(); io?.disconnect(); clearInterval(elapsedTimer); if (mounted?.id === id) mounted = null; };
 }

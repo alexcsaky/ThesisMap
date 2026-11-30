@@ -285,3 +285,7 @@ details.disclose[open] > summary::before { transform: rotate(45deg); }
 .help-keys { display: inline-flex; gap: 3px; flex: none; }
 @media (max-width: 700px) { .help-body { grid-template-columns: 1fr; } }
 .callout a:not(.btn) { text-decoration: underline; text-underline-offset: 2px; }
+/* scrolling tab strips fade at the edge that has more */
+.tabs.fade-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+.tabs.fade-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); }
+.tabs.fade-l.fade-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }

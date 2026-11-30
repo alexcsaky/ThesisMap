@@ -1,6 +1,6 @@
 // Pipeline: every close match as a resource list. Saved views, filters in the URL, sortable table, stacked cards on phones.
 // Gate and fit are always separate columns; the gate comes first.
-import { $, $$, esc, money, num, fmtDate, fmtShortDate, relTime, plural, emptyState, fitMeter, gateDots, isGateException } from '../util.js';
+import { $, $$, esc, money, num, fmtDate, fmtShortDate, relTime, plural, emptyState, fitMeter, gateDots, isGateException, edgeFade } from '../util.js';
 import { icon } from '../icons.js';
 import { getPipeline, onChange, decide, getOpportunity, state } from '../api.js';
 import { href, navigate, toast } from '../shell.js';
@@ -298,7 +298,13 @@ async function openCompare(ids) {
   const verdict = (x) => (exception(x) ? `<span class="badge warn">${icon('minus')}By exception</span>` : x.gate.passed ? `<span class="badge pass">${icon('check')}Passes</span>` : `<span class="badge fail">${icon('x')}Fails</span>`);
   const checkIc = (r) => ({ pass: 'check', fail: 'x', unknown: 'question', 'n/a': 'minus' }[r] || 'minus');
   const checkIds = [...new Set(cols.flatMap((x) => x.gate.checks.map((c) => c.id)))];
-  const checkLabel = (id) => cols.flatMap((x) => x.gate.checks).find((c) => c.id === id)?.label || id;
+  // One row per check id. Where options got different wordings of the same check (the ask-size check reads
+  // differently with and without a verified record), the row says so and each cell carries its own wording.
+  const checkLabel = (id) => {
+    const labels = [...new Set(cols.flatMap((x) => x.gate.checks).filter((c) => c.id === id).map((c) => c.label))];
+    return labels.length > 1 ? 'Ask size against the record' : labels[0] || id;
+  };
+  const multiLabel = (id) => new Set(cols.flatMap((x) => x.gate.checks).filter((c) => c.id === id).map((c) => c.label)).size > 1;
   const tally = (x) => x.research?.claims?.tally || null;
   const T = [['supported', 'research', 'supported'], ['partly supported', 'partly', 'partly'], ['contradicted', 'contradicted', 'contradicted'], ['not found', 'notfound', 'not found'], ['could not check', 'unchecked', 'unchecked']];
   const verifiedN = (x) => { const s = x.opportunity.signals || {}; return [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].filter((v) => v.status === 'verified').length; };
@@ -309,7 +315,7 @@ async function openCompare(ids) {
     <tbody>
       <tr class="pl-cmp-sec"><th colspan="${cols.length + 1}">${icon('shieldCheck')}Quality gate</th></tr>
       ${row('Verdict', cols.map(verdict))}
-      ${checkIds.map((id) => row(esc(checkLabel(id)), cols.map((x) => { const c = x.gate.checks.find((y) => y.id === id); if (!c) return '—'; const exc = id === 'track' && exception(x); return `<span class="pl-cmp-chk ${exc ? 'unknown' : c.result === 'n/a' ? 'na' : c.result}" title="${esc(c.reason)}">${icon(checkIc(c.result))}${esc(exc ? 'by exception' : c.result === 'n/a' ? 'not applicable' : c.result)}</span>`; }))).join('')}
+      ${checkIds.map((id) => row(esc(checkLabel(id)), cols.map((x) => { const c = x.gate.checks.find((y) => y.id === id); if (!c) return '—'; const exc = id === 'track' && exception(x); return `<span class="pl-cmp-chk ${exc ? 'unknown' : c.result === 'n/a' ? 'na' : c.result}" title="${esc(c.reason)}">${icon(checkIc(c.result))}${esc(exc ? 'by exception' : c.result === 'n/a' ? 'not applicable' : c.result)}</span>${multiLabel(id) ? `<div class="pl-sub">${esc(c.label)}</div>` : ''}`; }))).join('')}
       <tr class="pl-cmp-sec"><th colspan="${cols.length + 1}">${icon('target')}Fit to your threat models</th></tr>
       ${row('Fit', cols.map((x) => fitMeter(x.fit.score)))}
       ${row('Addresses', cols.map((x) => { const p = x.fit.paths?.[0]; return p ? `${esc(p.step_label)}<div class="pl-sub">${esc(p.template_name)} · ${esc(p.intervention_name)}</div>` : '—'; }))}
@@ -654,5 +660,6 @@ export async function render(host, { query = {} } = {}) {
     if (what !== 'decision') return;
     try { const np = await getPipeline(); if (np) { p.rows = np.rows; draw(); } } catch { /* keep current rows */ }
   });
-  return () => { off(); document.removeEventListener('click', onDocClick); clearTimeout(qt); };
+  const offFade = edgeFade($('#pl-tabs', host));
+  return () => { off(); offFade(); document.removeEventListener('click', onDocClick); clearTimeout(qt); };
 }

@@ -103,7 +103,7 @@ function page(ov, res, pl) {
       ${fresh('Listed in the 14 days before the fetch', f.listed_last_14_days_before_fetch, 'of your close matches are new', 'clock', href('pipeline', null, { view: 'all', sort: 'listed', dir: 'desc' }))}
       ${fresh('Closing in the next 14 days', f.closing_next_14_days, 'close matches have a deadline soon', 'flag', href('pipeline', null, { view: 'all', sort: 'closes', dir: 'asc' }))}
       ${fresh('Closed since the fetch', f.closed_since_fetch, 'deadlines have passed; check before funding', 'warn')}
-      ${fresh('Researched by the tool', f.researched, `of ${num(c.close_matches)} close matches${f.researched_with_claude ? ` · ${f.researched_with_claude} with Claude` : ' · rule-based, without Claude'}`, 'sparkle')}
+      ${fresh('Researched by the tool', f.researched, `of ${num(c.close_matches)} close matches${f.researched_with_claude ? ` · ${f.researched_with_claude} in an earlier run with Claude, the rest rule-based` : ' · rule-based, without Claude'}`, 'sparkle')}
     </div>
   </section>`;
 }
@@ -144,7 +144,7 @@ function nextUp(pl) {
   const t = (r) => (r.closes_at ? Date.parse(r.closes_at) : Infinity);
   const next = rows.sort((a, b) => t(a) - t(b) || a.shortlist_rank - b.shortlist_rank).slice(0, 6);
   return `<div class="ov-next"><div class="ov-next-h"><span class="overline">Next to decide</span><span class="xs muted">Undecided on the shortlist, closing soonest first</span></div>
-    <ul>${next.map((r) => `<li><a href="${href('pipeline', r.id)}"><span class="ov-next-rank num">${r.shortlist_rank}</span><span class="ov-next-t truncate">${esc(r.title)}</span><span class="ov-next-c xs ${r.closes_at && t(r) - Date.now() < 14 * 864e5 ? 'is-soon' : 'muted'}">${r.closes_at ? `closes ${esc(relTime(r.closes_at))}` : 'no deadline'}</span>${icon('chevronRight')}</a></li>`).join('')}</ul></div>`;
+    <ul>${next.map((r) => `<li><a href="${href('pipeline', r.id)}"><span class="ov-next-rank num" title="Shortlist rank ${r.shortlist_rank}">#${r.shortlist_rank}</span><span class="ov-next-t truncate">${esc(r.title)}</span><span class="ov-next-c xs ${r.closes_at && t(r) - Date.now() < 14 * 864e5 ? 'is-soon' : 'muted'}">${r.closes_at ? `closes ${esc(relTime(r.closes_at))}` : 'no deadline'}</span>${icon('chevronRight')}</a></li>`).join('')}</ul></div>`;
 }
 
 function moneyRow(label, value, w, sub, to, soft = false, committed = false, budget = null) {

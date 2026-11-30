@@ -85,3 +85,19 @@ export function parseAmount(raw) {
   if (isNaN(v)) return null;
   return v * (m[2]?.toLowerCase() === 'k' ? 1e3 : m[2]?.toLowerCase() === 'm' ? 1e6 : 1);
 }
+
+// A horizontally scrolling strip (tabs on a phone) fades at whichever edge has more to scroll to,
+// so it is clear there is more. Returns a cleanup function.
+export function edgeFade(el) {
+  if (!el) return () => {};
+  const update = () => {
+    const max = el.scrollWidth - el.clientWidth;
+    el.classList.toggle('fade-r', max > 2 && el.scrollLeft < max - 2);
+    el.classList.toggle('fade-l', max > 2 && el.scrollLeft > 2);
+  };
+  update();
+  el.addEventListener('scroll', update, { passive: true });
+  const ro = new ResizeObserver(update);
+  ro.observe(el);
+  return () => { el.removeEventListener('scroll', update); ro.disconnect(); };
+}
