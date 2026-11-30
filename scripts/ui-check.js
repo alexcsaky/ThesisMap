@@ -217,6 +217,13 @@ async function stageShots(browser, resultsId) {
     await page.goto(`${BASE}/?session=${resultsId}`);
     await ready(page);
     await page.waitForTimeout(1800);
+    if (c.isMobile) { // the reveal is the options section, not the top of the page
+      await page.locator('#mv-h3').evaluate((el) => {
+        el.style.scrollMarginTop = `${(document.querySelector('header.top')?.offsetHeight || 96) + 16}px`; // clear the sticky top bar
+        el.scrollIntoView({ block: 'start', behavior: 'instant' });
+      });
+      await page.waitForTimeout(400);
+    }
     await shot(page, `08-reveal-${c.tag}`);
     await noSideways(page, `${c.tag} results`);
     if (c.isMobile) await page.locator('.mv-opt.pass').first().click(); else await clickVisible(page, '.node.option.pass');
