@@ -94,6 +94,7 @@ function renderRail() {
       <span class="d">${esc(x.d)}</span></a>${sub}`;
   }).join('');
   $('#nav').innerHTML = items;
+  $('#nav .nav-sub [aria-current]')?.scrollIntoView({ block: 'nearest' });
   $('#rail-session').innerHTML = s ? `<span class="kicker">${s.first_read ? 'Mandate signed' : 'Mandate in draft'}</span>
     <span class="who">${s.persona ? 'Demo funder (fictional)' : 'Your mandate'}</span>
     Opened ${esc(dateTime(s.created_at))}<br><span class="muted">Ref. ${esc(s.id)}</span>` : '<span class="muted">No session</span>';
