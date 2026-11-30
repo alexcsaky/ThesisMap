@@ -628,3 +628,5 @@ kbd { font: 600 11px/1 var(--mono); border: 1px solid var(--rule-2); border-bott
 }
 
 .brief-note { display: none; }
+
+@media (max-width: 600px), (pointer: coarse) { .keys-hint { display: none; } }
