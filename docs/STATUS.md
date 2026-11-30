@@ -2,7 +2,7 @@
 
 Last updated: 30 Nov 2026, 06:31 PST, overnight session C1 "Atlas" (branch `claude/overnight-c1-atlas`, Claude Code cloud session). This branch is one of several overnight front-end versions; its review notes are in `docs/overnight/REVIEW.md`, its design in `docs/overnight/DESIGN.md` and its log in `docs/overnight/LOG.md`. Nothing here has been pushed to `main`.
 
-- **Branches (30 Nov)**: `main` now holds everything; `ccr-e2e99024-aueulw` and `ccr-claude-key-test` are fully contained in it and can be deleted. The deploy workflow runs on pushes to `main` (and still to `ccr-e2e99024-aueulw`).
+- **Branches (30 Nov)**: `main` holds all work from before the overnight sessions (not this branch); `ccr-e2e99024-aueulw` and `ccr-claude-key-test` are fully contained in it and can be deleted. The deploy workflow runs on pushes to `main` (and still to `ccr-e2e99024-aueulw`).
 
 ## This branch: C1 Atlas (overnight, 30 Nov 2026)
 
@@ -36,7 +36,7 @@ Last updated: 30 Nov 2026, 06:31 PST, overnight session C1 "Atlas" (branch `clau
   - `npm test`: 29 tests pass without a key (3 new, for the Claude-layer helpers).
 
 - **Whole flow works end to end on real public data**, with no mocked stages: conversation → template matching → crux pushback → money and constraints → summary in the funder's words → locked first read → map + shortlist (gate and fit shown separately) → first-read comparison → gaps → decisions → exportable decision log. Checked in a browser at desktop and phone widths with no console errors; `npm test` passes (9 tests, including a full persona run on the real data).
-- **Data** (`data/opportunities.json`, fetched 29 Nov 2026 01:37 UTC): 337 open opportunities, 226 Manifund proposals (AI safety causes, last 120 days), 120 grantmaking.ai funding asks, 9 merged duplicates. Both via official, documented, keyless APIs; see `docs/data-access.md`. Raw responses are cached locally in `data/cache/` (git-ignored); the committed file keeps structured fields, short excerpts and links.
+- **Data** (`data/opportunities.json`, fetched 30 Nov 2026 00:04 UTC): 311 open opportunities from 226 Manifund proposals (AI safety causes, last 120 days) and 118 grantmaking.ai funding asks, after merging 33 duplicates. Both via official, documented, keyless APIs; see `docs/data-access.md`. Raw responses are cached locally in `data/cache/` (git-ignored); the committed file keeps structured fields, short excerpts and links.
 - **Verified vs claimed**: verified = platform records (Manifund money movements; grantmaking.ai third-party grant records with source links; public named endorsements); everything the applicant writes is "claimed by applicant".
 - **Gate result on the persona run**: 45 of 151 close matches pass the default gate. The fallback (show best fits, flagged) is implemented and tested, but did not trigger on real data with default settings.
 - **Threat-model library**: 6 loss-of-control templates (scheming, power-seeking, gradual disempowerment, automated AI R&D, goal misgeneralisation, race to deploy), each with 5 or 6 steps, 4 cruxes, interventions per step and 6 sources including critiques. 52 source URLs verified on 29 Nov 2026 (`data/library/SOURCES.md`); metadata indexed via the LessWrong GraphQL API (`data/library/source-metadata.json`). BlueDot material not used: no terms of use found, and its public pages are course landing pages.
@@ -76,7 +76,7 @@ Last updated: 30 Nov 2026, 06:31 PST, overnight session C1 "Atlas" (branch `clau
 | Claude Code session 4 (branch tidy-up and context doc) | roughly $2 to $4, estimated; not measured |
 | Claude Code overnight session C1 Atlas (30 Nov, 00:00 to 07:00 PST: one long session plus about seven review and audit subagents of 85k to 220k tokens each) | roughly $40 to $80, estimated from token volume at Opus list prices; not measured |
 | Anthropic API calls made by the app in the C1 session | one Claude-on persona run at 03:36 PST with `THESISMAP_SPEND_CAP_USD=3` (template matching and crux reading; no research): a few cents, by the session-3 measurement of about $0.03 per persona run |
-| **Running total** | **about $102 to $154** (measured $40.25 + $9.10, plus the session 3, 4 and C1 estimates), plus hosting |
+| **Running total** | **about $101 to $153** (measured $40.25 + $9.10, plus the session 3, 4 and C1 estimates), plus hosting |
 
 ## In progress
 
@@ -94,11 +94,11 @@ Nothing half-done. Next steps, in priority order:
 **From the C1 Atlas overnight session** (defaults chosen, work carried on):
 
 - A. **Which front end to ship.** This branch replaces `public/` entirely. Default: leave `main` untouched. Merging the branch would change the hosted demo on the next deploy.
-- B. **Stale local sessions.** The UI check creates demo and empty sessions in `data/local/sessions/`. Default: left in place (git-ignored); the log hides empty ones. Clear the folder before a demo on this machine if you prefer a clean log.
-- C. **Build step.** Not needed: the canvas is plain SVG and ES modules. No framework was added.
+- B. **Stale local sessions.** The UI check creates demo and empty sessions in `data/local/sessions/`. Default: left in place (git-ignored); the log collapses empty ones into a count. Clear the folder before a demo on this machine if you prefer a clean log.
+- C. **Build step.** No decision needed: the canvas is plain SVG and ES modules, with no framework and no build step.
+- D. **Decisions made during a what-if preview** now carry a `what_if` field. The evaluation module does not use it yet. Decide whether overrides made under a preview should count in the override analysis (default: counted as before).
 - E. **Gate wording in the engine.** When claims "supported by tool research" count towards the track-record check, `src/ranking.js` calls them "verified signals" in the check's reason. The Atlas front end does not show that wording. It lists what was counted ("claim supported by tool research" or "verified platform record"), labels a research-only pass "supported by tool research, not verified", and labels a small-ask pass "waived for a small first ask". Default: engine unchanged. Consider rewording the engine's reason so every front end is safe.
 - F. **Ties and waived asks (engine).** Ranking does not break fit ties on evidence. The portfolio can propose more than the small-ask threshold to an option that passed only because its minimum ask was small (the persona: $40k for an option waived at $5k). Suggested: break ties on verified records, then on supported claims; cap allocations to waived options at the waiver threshold. Default: unchanged; the Atlas marks such grants "track record waived".
-- D. **Decisions made during a what-if preview** now carry a `what_if` field. The evaluation module does not use it yet. Decide whether overrides made under a preview should count in the override analysis (default: counted as before).
 
 
 **To go live on Modal (about 5 minutes, steps in `docs/deploy.md`):** add GitHub repository secrets `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET`; create the Modal secret `thesismap` with `THESISMAP_PASSWORD` and `THESISMAP_ANTHROPIC_API_KEY`; then run the "Deploy to Modal" workflow.
@@ -113,7 +113,7 @@ Defaults were chosen for each of these so work could carry on.
 6. **People in gap-finding.** Default: authors of the template sources, plus organisations and named leads who publicly listed related work on Manifund or grantmaking.ai, each with a source and labelled as a suggestion; no contact details. Confirm you are comfortable with naming applicants in this way.
 7. **Committed data snapshot.** `data/opportunities.json` (public listings, short excerpts, links, attribution) is committed so a fresh clone works without an 11-minute ingest. Confirm, or switch to ingest-on-deploy.
 8. **Deployment target.** Default: none. One `Dockerfile`; Railway (as used for the Reliability API) would work with a volume on `data/local/`.
-9. **Claude research over all open applications (311).** Measured: about $1.80 per application with Opus 5.5, so about $600 for all 337 (about 10 hours); roughly half with `THESISMAP_WORKER_MODEL=claude-sonnet-5-5` (untested). Default: not run; only the 5 test applications have Claude results. Options: run it all, run it on the shortlist only (15 to 50 applications, $30 to $90), or switch the worker model and re-measure on 5 first. Set `THESISMAP_SPEND_CAP_USD` for any batch run.
+9. **Claude research over all open applications (311).** Measured: about $1.80 per application with Opus 5.5, so about $560 for all 311 (about 9 hours); roughly half with `THESISMAP_WORKER_MODEL=claude-sonnet-5-5` (untested). Default: not run; only the 5 test applications have Claude results. Options: run it all, run it on the shortlist only (15 to 50 applications, $30 to $90), or switch the worker model and re-measure on 5 first. Set `THESISMAP_SPEND_CAP_USD` for any batch run.
 10. **Claude key**: done. `THESISMAP_ANTHROPIC_API_KEY` is set as an environment variable in the cloud environment and reaches sessions. Anyone or anything using that environment can read it; consider a separate key with its own spend limit in the Anthropic Console for the hosted demo.
 11. **Small-ask rule.** Decided 29 Nov: keep (asks of $10k or less pass the track-record check without a record, still labelled "little public record").
 12. **Optional keys**: `S2_API_KEY` (Semantic Scholar instead of OpenAlex) and `GITHUB_TOKEN`.
