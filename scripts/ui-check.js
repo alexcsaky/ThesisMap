@@ -355,6 +355,17 @@ async function main() {
         const quoted = await rp.$$eval('#iv-pages blockquote.pull p', (els) => els.map((e) => e.textContent));
         for (const t of ['(not sure yet, honestly)', 'Nothing']) if (!quoted.some((x) => x.includes(t))) problems.push(`typed words "${t}" were not quoted verbatim`);
       }
+      // Laptop, projector and tablet sizes: no sideways scrolling on the interview or the brief.
+      for (const [w, h] of [[1280, 720], [1366, 768], [1024, 768]]) {
+        const lc = await browser.newContext({ viewport: { width: w, height: h } });
+        const lp = await lc.newPage();
+        watch(lp, `${w}x${h}`);
+        await lp.goto(`${BASE}/interview/${briefId}`); await lp.waitForSelector('#iv-pages');
+        await noSideways(lp, `interview ${w}x${h}`);
+        await lp.goto(`${BASE}/brief/${briefId}`); await lp.waitForSelector('body[data-brief-ready="true"]');
+        await noSideways(lp, `brief ${w}x${h}`);
+        await lc.close();
+      }
       // A finished interview says so (it once read "Question 12 of 11").
       await rp.goto(`${BASE}/interview/${briefId}`); await rp.waitForSelector('#iv-pages');
       if (!/Interview complete/.test(await rp.textContent('.iv-progress').catch(() => ''))) problems.push('a finished interview did not say it is complete');

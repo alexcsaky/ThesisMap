@@ -45,7 +45,7 @@ No build step and no framework. ES modules in `public/js/`: `app` (router), `sta
 
 `node scripts/ui-check.js` (about 100 seconds, no key, its own server on a fresh state directory, so screenshots show only what that run made; `UI_CHECK_KEEP_STATE=1` uses `data/local/` instead) runs on every commit and fails on any of these:
 - a console error, a failed request or an HTTP error;
-- sideways scrolling at 390 px;
+- sideways scrolling at 390 px, or at 1024×768, 1280×720 and 1366×768 (laptop, projector, tablet);
 - text squeezed into a narrow column in print;
 - focus not landing where it should (after a decision, and when Escape closes the evidence);
 - the demo persona posting into the reader's own interview after Back; a failed request during the demo locking the reader's interview; a quick-answer click dropping text in the box; a skip shown as a quotation, or typed words that look like one not quoted; a finished interview not saying so; an unreadable amount being recorded; an unknown path not saying so;
