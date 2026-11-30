@@ -706,9 +706,15 @@ body[data-panel="open"] .toasts { left: calc((100% - min(470px, 100%) + var(--ra
   .budget .bm-l { display: none; }
   .bm-bar { width: 90px; }
 }
+@media (max-width: 1180px) {
+  .brand-sub, .session-label { display: none; }
+  .bm-bar { width: 60px; }
+  .top-right { gap: 8px; }
+  #btn-transcript, #btn-shortlist { padding: 6px 10px; }
+  body[data-panel="open"] .routestrip { display: none; }
+}
 @media (max-width: 1100px) {
   .lens-btn { padding: 5px 8px; }
-  .session-label { display: none; }
 }
 @media (max-width: 760px) {
   :root { --rail: 0px; --top: 52px; }
