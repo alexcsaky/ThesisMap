@@ -233,6 +233,33 @@ async function demoRun(browser, base) {
   return sid;
 }
 
+// Rendering safety: a private application whose every field carries markup and a javascript: link must render as text.
+async function safetyProbe(browser, base, sid) {
+  log('\nrendering safety');
+  const evil = '<img src=x onerror="window.__pwned=1">"><script>window.__pwned=2</script>';
+  const rec = [{ title: `Probe ${evil}`, applicant: `Eve ${evil}`, organisation: `Org ${evil}`, website: 'javascript:window.__pwned=3', summary: `Interpretability evals for deception ${evil}`, amount_min: 5000, amount_ideal: 20000, track_record: `Did things ${evil}`, tags: 'interpretability' }];
+  const up = await fetch(`${base}/api/private/applications`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ format: 'json', content: JSON.stringify(rec) }) });
+  if (!up.ok) { fail(`safety probe: upload answered ${up.status}`); return; }
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.addInitScript((id) => { try { localStorage.setItem('thesismap.session', id); } catch { /* storage unavailable */ } }, sid);
+  const page = await ctx.newPage();
+  watch(page, 'safety');
+  let dialogs = 0; page.on('dialog', (d) => { dialogs++; d.dismiss(); });
+  try {
+    for (const h of ['#/pipeline?view=open&source=private', '#/overview', '#/map', '#/portfolio', '#/data']) { await page.goto(`${base}/${h}`); await settle(page, 600); }
+    await page.goto(`${base}/#/pipeline?view=open&source=private`); await settle(page, 600);
+    const link = page.locator('#view a[href^="#/pipeline/"]').first();
+    if (await link.count()) { await link.click(); await settle(page, 800); }
+    const r = await page.evaluate(() => ({ pwned: window.__pwned || 0, imgs: [...document.querySelectorAll('img')].filter((i) => i.getAttribute('src') === 'x').length, js: document.querySelectorAll('a[href^="javascript:"]').length, shown: document.body.textContent.includes('<img src=x') }));
+    if (r.pwned || r.imgs || r.js || dialogs) fail(`safety probe: markup was interpreted (${JSON.stringify(r)}, dialogs ${dialogs})`);
+    else if (!r.shown) fail('safety probe: the probe text was not shown as text');
+    else ok('applicant markup and javascript: links render as plain text on every screen');
+  } finally {
+    await ctx.close();
+    await fetch(`${base}/api/private/applications`, { method: 'DELETE' });
+  }
+}
+
 async function sweep(browser, base, sid, device, theme) {
   log(`\n${device} ${theme}: every screen`);
   const vp = device === 'phone' ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 900 } };
@@ -276,6 +303,7 @@ async function sweep(browser, base, sid, device, theme) {
       await sweep(browser, srv.base, sid, 'desktop', 'dark');
       await sweep(browser, srv.base, sid, 'phone', 'light');
       await sweep(browser, srv.base, sid, 'phone', 'dark');
+      await safetyProbe(browser, srv.base, sid);
     }
   } catch (e) {
     fail(`run aborted: ${e.message}`);
