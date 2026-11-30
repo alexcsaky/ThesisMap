@@ -199,13 +199,13 @@ export function stepHtml(state, n) {
       ${words.length ? words.map((w) => `<blockquote class="said"><span class="said-k">${esc(KIND_LABEL[w.kind] || w.kind)} · ${esc(clock(w.at))}</span>${esc(w.text)}</blockquote>`).join('') : '<p class="empty">You were not asked about this step.</p>'}
       ${inf.length ? `<div class="infer-k">Tool inference</div><ul class="sum-inf">${inf.map((i) => `<li>${esc(i.text)}${i.method ? ` <span class="muted">(${esc(i.method)})</span>` : ''}</li>`).join('')}</ul>` : ''}
     </section>
-    ${crux ? `<section class="sec"><h3>The crux</h3><p class="fc-ask">${esc(crux.question)}</p>
-      <div class="fork-card mini"><div class="fc-route std"><div class="fc-k"><span class="fc-line" aria-hidden="true"></span>The standard route</div><p class="fc-text">${esc(crux.standard_view)}</p><p class="fc-src">Argued by ${src ? link(src.url, `${src.author ? `${src.author}, ` : ''}${src.title}`) : link(crux.standard_source, 'the cited source')}</p></div></div>
-      ${(crux.common_departures || []).length ? `<h4>Known departures</h4><ul class="claims">${crux.common_departures.map((d) => `<li>${esc(d.view)}${d.source ? ` ${link(d.source, 'source', 'src')}` : ''}${d.implication ? `<br><span class="muted">${esc(d.implication)}</span>` : ''}</li>`).join('')}</ul>` : ''}</section>` : ''}
     ${canFlip ? `<section class="sec whatif-sec"><h3>What if you are wrong?</h3>
       <p>${flipped ? 'The map is showing a preview with this position flipped. Options have been re-ranked by the engine; your recorded answer is unchanged.' : `Preview the map as if you ${DISPUTED.has(s.state) ? 'agreed with the standard view' : 'differed from the standard view'} here. The engine re-ranks every option; nothing is saved.`}</p>
       ${scen ? `<p class="sec-note">Portfolio stress test: <b>${scen.holds} of ${scen.of}</b> proposed grants still hold if you are wrong about this step${scen.drops.length ? `; weaker: ${scen.drops.slice(0, 3).map((d) => esc(d.title)).join('; ')}${scen.drops.length > 3 ? '…' : ''}` : ''}.</p>` : ''}
       <button type="button" class="${flipped ? 'ghost' : 'primary'}" id="flip-btn" data-key="${esc(key)}">${flipped ? 'Return to your view' : 'Flip this crux and re-flow the map'}</button></section>` : ''}
+    ${crux ? `<section class="sec"><h3>The crux</h3><p class="fc-ask">${esc(crux.question)}</p>
+      <div class="fork-card mini"><div class="fc-route std"><div class="fc-k"><span class="fc-line" aria-hidden="true"></span>The standard route</div><p class="fc-text">${esc(crux.standard_view)}</p><p class="fc-src">Argued by ${src ? link(src.url, `${src.author ? `${src.author}, ` : ''}${src.title}`) : link(crux.standard_source, 'the cited source')}</p></div></div>
+      ${(crux.common_departures || []).length ? `<h4>Known departures</h4><ul class="claims">${crux.common_departures.map((d) => `<li>${esc(d.view)}${d.source ? ` ${link(d.source, 'source', 'src')}` : ''}${d.implication ? `<br><span class="muted">${esc(d.implication)}</span>` : ''}</li>`).join('')}</ul>` : ''}</section>` : ''}
     ${step?.interventions?.length ? `<section class="sec"><h3>Kinds of work that address it</h3><p>${step.interventions.map((iv) => esc(lib.interventionById?.[iv]?.name || iv)).join(' · ')}</p></section>` : ''}
   </article>`;
 }
