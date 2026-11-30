@@ -179,7 +179,7 @@ async function loadSessions(my) {
       <td class="min-act"><button type="button" class="btn sm" data-open="${esc(x.id)}"${x.id === cur ? ' aria-label="Reopen this session"' : ` aria-label="Open session ${esc(x.id)}"`}>Open</button>
         <a class="btn sm" href="/api/sessions/${encodeURIComponent(x.id)}/export" download="thesismap-${esc(x.id)}.json">Export<span class="sr"> session ${esc(x.id)} as JSON</span></a></td>
     </tr>`).join('')}</tbody></table></div>
-    <p class="small muted min-count">${hiddenN ? `Showing the ${LIMIT} most recent of ${plural(list.length, what, whatPl)}.` : (() => { const openDemo = !showDemos && list.some((x) => x.id === cur && x.persona); return `${plural(list.length - (openDemo ? 1 : 0), what, whatPl)}${openDemo ? ', and the demo session open now' : ''}; newest first.`; })()}
+    <p class="small muted min-count">${hiddenN ? `Showing the ${LIMIT} most recent of ${plural(list.length, what, whatPl)}.` : (() => { const openDemo = !showDemos && list.some((x) => x.id === cur && x.persona); const n = list.length - (openDemo ? 1 : 0); return n ? `${plural(n, what, whatPl)}${openDemo ? ', and the demo session open now' : ''}; newest first.` : `No ${whatPl} yet${openDemo ? '; the demo session is open now' : ''}.`; })()}
       ${hiddenN ? `<button type="button" class="quiet" id="min-showall">Show all ${list.length}</button>` : ''}
       ${demos ? `<button type="button" class="quiet" id="min-demos">${showDemos ? 'Hide' : 'Show'} ${plural(demos, 'demo-funder replay')}</button>` : ''}
       ${drafts ? `<button type="button" class="quiet" id="min-drafts">${showDrafts ? 'Hide' : 'Show'} ${plural(drafts, 'unfinished draft')}</button>` : ''}</p>`;
