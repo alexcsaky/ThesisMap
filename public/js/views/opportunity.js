@@ -68,6 +68,7 @@ function headerHtml(x, nav, row) {
   return `
   <div class="op-bar">
     <a class="op-back" href="${esc(nav.back)}">${icon('arrowLeft')}<span>${esc(nav.label)}</span></a>
+    <a class="btn sm op-mapbtn" href="${esc(href('map', null, { option: x.id }))}" title="Trace this option back to your words on the map">${icon('map')}Show on the map</a>
     <div class="op-stepper" role="group" aria-label="Move between options">
       ${nav.pos ? `<span class="op-pos"><b>${num(nav.pos)}</b> of ${num(nav.ids.length)}</span>` : ''}
       <a class="btn sm icon" ${nav.prev ? `href="${esc(href('pipeline', nav.prev, nav.from ? { from: nav.from } : null))}"` : 'aria-disabled="true"'} aria-label="Previous option (k)" title="Previous option (k)" data-nav="prev">${icon('chevronUp')}</a>
