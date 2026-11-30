@@ -571,3 +571,6 @@ table.pipe tbody tr { cursor: pointer; }
 @media (max-width: 900px) { .reps td:nth-child(3) { white-space: normal; } }
 .policy-rule { width: 26%; }
 @media (max-width: 900px) { .policy-rule { width: auto; } }
+
+.map-box .edge.minor { opacity: 0; }
+.map-box.filtering .edge.minor.hl { opacity: 1; }

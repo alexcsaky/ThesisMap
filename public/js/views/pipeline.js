@@ -100,7 +100,7 @@ function paint() {
     <div><div class="k">Within constraints</div><div class="v">${c.total - c.excluded}</div><div class="l">${c.excluded ? `${c.excluded} excluded by your constraints` : (state.session.funder.constraints?.applied || []).length ? `<span title="${esc(state.session.funder.constraints.applied.join('; '))}">none excluded by your ${state.session.funder.constraints.applied.length === 1 ? 'constraint' : `${state.session.funder.constraints.applied.length} constraints`}</span>` : 'no constraints set'}</div></div>
     <div><div class="k">Close to mandate</div><div class="v">${c.close_matches}</div><div class="l">mandate fit ${thr != null ? `${Math.round(thr * 100)} or more` : 'above the threshold'}</div></div>
     <div><div class="k">Pass diligence</div><div class="v">${c.passing_close}</div><div class="l">of the close matches pass diligence${R.shortlist.some((x) => gateLabel(x.gate).cls === 'unknown') ? ', some by the small-ask waiver' : ''}</div></div>
-    <div><div class="k">In pipeline</div><div class="v">${R.shortlist.length}</div><div class="l">${R.fallback_used ? 'closest fits, flagged' : `the ${R.shortlist.length} best fits of those passing${state.config?.shortlist?.max_options ? ` (at most ${state.config.shortlist.max_options})` : ''}`}</div></div>
+    <div><div class="k">In pipeline</div><div class="v">${R.shortlist.length}</div><div class="l">${R.fallback_used ? 'closest fits, flagged' : `the ${R.shortlist.length} best fits of those passing${state.config?.shortlist?.max_options === R.shortlist.length ? ', the pipeline\'s limit' : ''}`}</div></div>
     <div><div class="k">Decided</div><div class="v">${decidedIds.size}</div><div class="l">${decidedIds.size ? 'recorded in the minutes' : 'decisions are taken on each paper'}</div></div>
   </div>
   ${R.fallback_used ? '<div class="banner fail"><b>No option that fits passed diligence.</b> These are the closest fits, flagged: possibly low quality, but the only close matches. Read each diligence checklist before relying on any of them.</div>' : ''}
@@ -109,7 +109,7 @@ function paint() {
     <button type="button" data-tab="map" aria-pressed="${tab === 'map'}">Mandate map</button>
   </div>
   ${filter ? `<div class="banner info" style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><span>Showing opportunities connected to ${esc(filter.label)}.</span><button class="btn sm" type="button" id="fclear">Show the whole pipeline</button></div>` : ''}
-  ${tab === 'map' ? `<p class="plain" style="margin-bottom:10px">From the funder's own words, through the threat models and their steps, to the opportunities. The top ${state.results.map.nodes.filter((n) => n.kind === 'option').length} of the pipeline are drawn. Point at a box to trace its paths; select it to filter the pipeline. <b>Dashed steps</b> are where the mandate departs from the consensus view${R.map.nodes.some((n) => n.kind === 'option' && (n.fallback || !n.passed)) ? '; <b>dashed red options</b> failed diligence' : ''}.</p><div class="map-box" id="map" tabindex="0" role="region" aria-label="Mandate map; scrolls sideways on small screens"></div><div style="height:24px"></div>` : ''}
+  ${tab === 'map' ? `<p class="plain" style="margin-bottom:10px">From the funder's own words, through the threat models and their steps, to the opportunities. The top ${state.results.map.nodes.filter((n) => n.kind === 'option').length} of the pipeline are drawn. Each opportunity is drawn on its strongest path; point at a box to trace all its paths, select it to filter the pipeline. <b>Dashed steps</b> are where the mandate departs from the consensus view${R.map.nodes.some((n) => n.kind === 'option' && (n.fallback || !n.passed)) ? '; <b>dashed red options</b> failed diligence' : ''}.</p><div class="map-box" id="map" tabindex="0" role="region" aria-label="Mandate map; scrolls sideways on small screens"></div><div style="height:24px"></div>` : ''}
   <div class="stages" role="group" aria-label="Committee stage">${STAGES.map(([k, t]) => `<button type="button" data-stage="${k}" aria-pressed="${stage === k}"><span>${esc(t)}</span><b class="num">${stageCount[k]}</b></button>`).join('')}</div>
   <div class="sec-head" style="margin-top:${tab === 'map' ? 8 : 0}px"><span class="no">1</span><h2>In the pipeline</h2><span class="aside">${plural(list.length, 'opportunity', 'opportunities')}${filter ? ' (filtered)' : ''} · sorted by ${esc({ rank: 'rank', title: 'name', ask: 'ask', dili: 'diligence', fit: 'mandate fit', reps: 'representations', closes: 'closing date' }[sort.key])}</span></div>
   ${tableHtml(list)}
@@ -240,11 +240,15 @@ function drawMap(map) {
   const H = Math.max(...ys) + 10, W = 1008;
   let svg = `<svg width="100%" style="min-width:${W}px" viewBox="0 0 ${W} ${H}" role="group" aria-label="Map from the funder's words to opportunities">`;
   COLS.forEach((c) => { svg += `<text class="colhead" x="${c.x}" y="18">${esc(c.title.toUpperCase())}</text>`; });
+  // Each opportunity's strongest path is drawn; its other paths appear when a box is traced or selected.
+  const best = {};
+  map.edges.forEach((e, i) => { if (e.to.startsWith('o:') && (best[e.to] == null || (e.weight || 0) > (map.edges[best[e.to]].weight || 0))) best[e.to] = i; });
   map.edges.forEach((e, i) => {
     const a = pos[e.from], b = pos[e.to];
     if (!a || !b) return;
+    const secondary = e.to.startsWith('o:') && best[e.to] !== i;
     const x1 = a.x + a.w, y1 = a.y + a.h / 2, x2 = b.x, y2 = b.y + b.h / 2, mx = (x1 + x2) / 2;
-    svg += `<path class="edge" data-i="${i}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"><title>${esc(e.intervention ? `via ${e.intervention}` : e.phrases ? `matched on: ${e.phrases.join(', ')}` : e.kind)}</title></path>`;
+    svg += `<path class="edge${secondary ? ' minor' : ''}" data-i="${i}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"><title>${esc(e.intervention ? `via ${e.intervention}` : e.phrases ? `matched on: ${e.phrases.join(', ')}` : e.kind)}</title></path>`;
   });
   for (const p of Object.values(pos)) {
     const n = p.n;
