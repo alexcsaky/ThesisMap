@@ -270,7 +270,7 @@ async function send(input) {
   live?.classList.add('is-sending');
   live?.insertAdjacentHTML('beforeend', `<p class="iv-reading" role="status"><span class="rw-dot" aria-hidden="true"></span>${input.statuses ? 'Recording your choices' : state.status?.llm?.enabled ? 'Reading your answer' : 'Recording your answer'}…</p>`);
   try {
-    state.session = await api(`/api/sessions/${state.session.id}/reply`, { method: 'POST', body: input });
+    state.session = await api(`/api/sessions/${encodeURIComponent(state.session.id)}/reply`, { method: 'POST', body: input });
     draw();
   } catch (e) {
     $$('#iv-current button, #iv-current textarea', root).forEach((b) => { b.disabled = false; });
@@ -301,7 +301,7 @@ export async function playDemo() {
   while (state.demo && state.session.stage !== 'results' && guard++ < 40) {
     await sleep((state.session.stage === 'crux' ? 3400 : 1900) * pace);
     if (!state.demo) break;
-    const inp = await api(`/api/sessions/${state.session.id}/persona-next`);
+    const inp = await api(`/api/sessions/${encodeURIComponent(state.session.id)}/persona-next`);
     if (inp.done) break;
     if (state.session.stage === 'confirm') {
       for (const [id, v] of Object.entries(inp.statuses || {})) {

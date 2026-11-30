@@ -91,7 +91,7 @@ function profileHtml(x, i, s, opts = {}) {
     ${x.fallback ? '<div class="warn-box"><strong>Possibly low quality, but the only close match.</strong>This option failed the quality gate. It is included because nothing that fits passed.</div>' : ''}
     <div class="pr-block gate ${g.passed ? 'is-pass' : 'is-fail'}">
       <h4 class="pr-h"><span class="pr-hn">I</span> Quality gate <span class="verdict ${g.passed ? 'pass' : 'fail'}">${g.passed ? '✓ passed' : '✗ failed'}</span></h4>
-      <ul class="checks">${g.checks.map((c) => `<li class="ck ck-${c.result === 'n/a' ? 'na' : c.result}"><span class="ck-ic" aria-hidden="true">${CHECK[c.result]}</span><span class="sr-only">${CHECK_LABEL[c.result]}:</span><span class="ck-t"><b>${esc(c.label)}.</b>${c.id === 'track' && c.result === 'pass' && /^little public record/i.test(c.reason) ? ' <span class="ck-waived">waived for a small ask</span>' : ''} ${esc(c.reason)}</span></li>`).join('')}</ul>
+      <ul class="checks">${g.checks.map((c) => `<li class="ck ck-${c.result === 'n/a' ? 'na' : esc(c.result)}"><span class="ck-ic" aria-hidden="true">${CHECK[c.result]}</span><span class="sr-only">${CHECK_LABEL[c.result]}:</span><span class="ck-t"><b>${esc(c.label)}.</b>${c.id === 'track' && c.result === 'pass' && /^little public record/i.test(c.reason) ? ' <span class="ck-waived">waived for a small ask</span>' : ''} ${esc(c.reason)}</span></li>`).join('')}</ul>
       ${g.little_public_record ? '<p class="faint small sans">Little public record: there is not much outside the listing to check this team against.</p>' : ''}
     </div>
     <div class="pr-block fit">
@@ -338,7 +338,7 @@ async function decide(btn) {
   const note = $('.dec-why', box).value;
   $$('button', box).forEach((b) => { b.disabled = true; });
   try {
-    state.session = await api(`/api/sessions/${state.session.id}/decision`, { method: 'POST', body: { opportunity_id: id, decision: btn.dataset.decide, amount, note } });
+    state.session = await api(`/api/sessions/${encodeURIComponent(state.session.id)}/decision`, { method: 'POST', body: { opportunity_id: id, decision: btn.dataset.decide, amount, note } });
     const x = findItem(id);
     box.innerHTML = decideHtml(x, state.session);
     $('.dec-now', box)?.focus({ preventScroll: true });

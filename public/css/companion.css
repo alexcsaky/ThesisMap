@@ -66,3 +66,12 @@ table.conn td:first-child { min-width: 11rem; }
 .shelf-empty { margin: 0 0 2rem; }
 @media (max-width: 640px) { .rates td.rate-cell::before { content: 'Rate and interval'; } .rates .rate-cell { width: auto; } .rate-track { margin-top: .5rem; } }
 .doc-head .btn + .btn { margin-left: .5rem; }
+
+.tryit { border-top: 2px solid var(--ink); margin-top: 1.4rem; padding-top: .7rem; }
+.tryit form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem; align-items: end; margin: .5rem 0; }
+.tryit textarea { font-family: var(--serif); font-size: var(--fs-m); resize: vertical; }
+.try-list { padding-left: 1.2rem; margin: .6rem 0; }
+.try-list li { margin-bottom: .4rem; }
+pre.json { font-family: var(--mono); font-size: .72rem; line-height: 1.45; background: var(--paper-2); padding: .8rem; border-radius: var(--radius); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 22rem; }
+mark.phrase { background: var(--sel); color: var(--ink); padding: 0 .15em; border-radius: 2px; font-style: italic; }
+@media (max-width: 640px) { .tryit form { grid-template-columns: 1fr; } }

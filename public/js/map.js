@@ -87,13 +87,13 @@ export function renderMap(el, map, session) {
     const x1 = a.x + a.w + 6, y1 = a.y + Math.min(a.h / 2, 22), x2 = b.x - 6, y2 = b.y + Math.min(b.h / 2, 18);
     const mx = (x1 + x2) / 2;
     const sw = e.weight ? (0.6 + e.weight * 1.6).toFixed(2) : e.kind === 'matched' ? 1.6 : 1;
-    svg += `<path class="edge ${e.kind}" data-i="${i}" stroke-width="${sw}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`;
+    svg += `<path class="edge ${esc(e.kind)}" data-i="${i}" stroke-width="${sw}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`;
   }
   svg += '</g><g class="nodes">';
   for (const p of Object.values(pos)) {
     const n = p.n;
     const failed = n.kind === 'option' && (!n.passed || n.fallback);
-    const cls = ['node', n.kind, n.state ? `st-${n.state}` : '', failed ? 'failed' : '', n.private ? 'priv' : '', n.status ? `tm-${n.status}` : ''].join(' ');
+    const cls = esc(['node', n.kind, n.state ? `st-${n.state}` : '', failed ? 'failed' : '', n.private ? 'priv' : '', n.status ? `tm-${n.status}` : ''].join(' '));
     const aria = n.kind === 'belief' ? `Your words: ${n.text}` : n.kind === 'template' ? `Threat model: ${n.text} (${n.status})` : n.kind === 'step' ? `Step: ${n.text}. Your position: ${n.state}` : `Option ${n.rank}: ${n.text}. ${failed ? 'Failed the quality gate.' : 'Passed the quality gate.'} Fit ${Math.round((n.fit || 0) * 100)}.`;
     svg += `<g class="${cls}" data-id="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(aria)}">`;
     svg += `<rect class="hit" x="${p.x - 6}" y="${p.y - 4}" width="${p.w + 12}" height="${p.h + 4}" rx="3"/>`;

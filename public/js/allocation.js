@@ -26,7 +26,7 @@ export function allocationHtml(pf, s, r) {
   const remW = pf.remaining / max;
   void rowH; void labelW;
   const fig2 = `<figure class="figure fig-bars" id="fig-2">
-    <div class="bars" role="img" aria-label="Allocation of ${money(pf.budget)}: ${pf.items.map((it) => `${it.title} ${money(it.amount)}`).join('; ')}; unallocated ${money(pf.remaining)}">${bars}
+    <div class="bars" role="img" aria-label="${esc(`Allocation of ${money(pf.budget)}: ${pf.items.map((it) => `${it.title} ${money(it.amount)}`).join('; ')}; unallocated ${money(pf.remaining)}`)}">${bars}
       <div class="bar-row remainder"><span class="bar-label"><span></span><span class="bl-t">Not allocated</span></span><span class="bar-track"><span class="bar" style="--p:${remW.toFixed(4)}"></span><span class="bar-val num">${money(pf.remaining)}</span></span></div>
     </div>
     <p class="bar-total sans"><b>${pf.items.length} grants · ${money(pf.allocated)}</b> of ${money(pf.budget)} · ${money(pf.remaining)} not allocated, left for what the shortlist does not cover (<a href="#s8">section 8</a>). Listed in the order they were chosen.</p>
@@ -49,7 +49,7 @@ export function allocationHtml(pf, s, r) {
   const steady = sc.filter((x) => x.holds === x.of);
   const fig3 = exposed.length ? `<figure class="figure fig-stress" id="fig-3">
     <div class="stress" role="table" aria-label="Stress test: grants that still hold if each view is wrong">
-      ${exposed.map((x) => `<div class="st-row" role="row"><span class="st-label" role="rowheader">${ty(x.label)}</span><span class="st-track" role="cell" aria-label="${x.holds} of ${x.of} hold"><span class="st-area"><span class="st-bar" style="width:${((100 * x.holds) / Math.max(1, x.of)).toFixed(1)}%"></span></span><span class="st-val num">${x.holds} of ${x.of} hold</span></span>${x.drops.length ? `<span class="st-drops small sans faint">Weaker: ${x.drops.slice(0, 3).map((d) => esc(d.title)).join('; ')}${x.drops.length > 3 ? `; and ${x.drops.length - 3} more` : ''}</span>` : ''}</div>`).join('')}
+      ${exposed.map((x) => `<div class="st-row" role="row"><span class="st-label" role="rowheader">${ty(x.label)}</span><span class="st-track" role="cell" aria-label="${esc(`${x.holds} of ${x.of} hold`)}"><span class="st-area"><span class="st-bar" style="width:${((100 * x.holds) / Math.max(1, x.of)).toFixed(1)}%"></span></span><span class="st-val num">${x.holds} of ${x.of} hold</span></span>${x.drops.length ? `<span class="st-drops small sans faint">Weaker: ${x.drops.slice(0, 3).map((d) => esc(d.title)).join('; ')}${x.drops.length > 3 ? `; and ${x.drops.length - 3} more` : ''}</span>` : ''}</div>`).join('')}
     </div>
     <figcaption><span class="fig-n">Figure 3.</span> If you are wrong. The views on which this allocation depends: for each, how many of the ${pf.items.length} grants keep their fit if that view turns out to be mistaken.${steady.length ? ` Every grant keeps its fit if you are wrong about any of the other ${words(steady.length)}: ${steady.map((x) => ty(x.label.replace(/^If (you are wrong about )?/, '').replace(/ is not a real risk$/, ' being a real risk'))).join('; ')}.` : ''}</figcaption>
   </figure>` : sc.length ? `<p>Every grant keeps its fit whichever single view turns out to be wrong.</p>` : '<p class="muted">You took no positions on cruxes, so there is nothing to stress-test.</p>';

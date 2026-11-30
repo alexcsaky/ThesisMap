@@ -47,7 +47,7 @@ export function wireGaps(root, ctx) {
     const i = Number(b.dataset.i);
     b.disabled = true; b.textContent = 'Drafting…';
     try {
-      const r = await api(`/api/sessions/${ctx.s.id}/rfp`, { method: 'POST', body: { index: i } });
+      const r = await api(`/api/sessions/${encodeURIComponent(ctx.s.id)}/rfp`, { method: 'POST', body: { index: i } });
       const out = document.getElementById(`rfp-${i}`);
       out.innerHTML = `<div class="rfp-draft"><p class="label">Draft request for proposals <span class="faint">(${esc(r.method || 'tool draft')}; a starting point to edit)</span></p><h4>${esc(r.title)}</h4><div class="rfp-body">${esc(r.body).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').split(/\n{2,}/).map((p) => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('')}</div></div>`;
       b.textContent = 'Draft again';

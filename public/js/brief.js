@@ -150,7 +150,7 @@ function titlePage(s) {
 }
 function setRunningHead(s) {
   const name = ctx.persona ? ctx.persona.name : 'one funder';
-  const txt = `Your giving thesis · prepared for ${name} · ${fmtDate(new Date())}`.replace(/["\\]/g, '');
+  const txt = `Your giving thesis · prepared for ${name} · ${fmtDate(new Date())}`.replace(/[\u0000-\u001f\u007f"\\]/g, '');
   let el = $('#print-head-style');
   if (!el) { el = document.createElement('style'); el.id = 'print-head-style'; document.head.appendChild(el); }
   el.textContent = `@media print { @page :left { @top-left { content: "${txt}"; } } @page :right { @top-right { content: "${txt}"; } } @page :first { @top-left { content: none; } @top-right { content: none; } } }`;
@@ -178,6 +178,7 @@ function twoMinutes(s, r) {
       ${r.gaps?.length ? `<li>${cap(words(r.gaps.length))} step${r.gaps.length > 1 ? 's' : ''} in your threat models have little or no open work that passes the gate (<a href="#s8">section 8</a>).</li>` : ''}
     </ul>`;
 }
+export const stepAnchor = (t, st) => `step-${String(t)}-${String(st)}`.replace(/[^a-zA-Z0-9-]+/g, '-');
 export const profileAnchor = (x) => `p-${x.id.replace(/[^a-zA-Z0-9]+/g, '-')}`;
 
 // ---------- 1. What you told us ----------
@@ -218,7 +219,7 @@ function s2(s) {
   const intro = passage(`<p class="lede">Your account matches ${words(kept.length)} of the ${words(lib.templates.length)} threat models in the ThesisMap library. Each is set out below as its standard argument, step by step, with your position on each step you were asked about. The steps are what the options in this brief are matched against.</p>`,
     rejected.length ? `<div class="inference"><span class="label">Set aside</span>You said ${rejected.map((t) => `<b>${esc(tname(t.id))}</b>`).join(', ')} does not fit, so it carries no weight.</div>` : '');
   state.stepRefs = {};
-  kept.forEach((ft, ti) => (lib.templateById[ft.id]?.steps || []).forEach((st, si) => { state.stepRefs[`${ft.id}:${st.id}`] = { id: `step-${ft.id}-${st.id}`, label: `§2.${ti + 1}, step ${si + 1}` }; }));
+  kept.forEach((ft, ti) => (lib.templateById[ft.id]?.steps || []).forEach((st, si) => { state.stepRefs[`${ft.id}:${st.id}`] = { id: stepAnchor(ft.id, st.id), label: `§2.${ti + 1}, step ${si + 1}` }; }));
   const body = kept.map((ft, ti) => {
     const t = lib.templateById[ft.id];
     if (!t) return passage(`<h3 class="sub">${esc(tname(ft.id))}</h3><p>Your own chain of reasoning.</p>`);
@@ -226,11 +227,11 @@ function s2(s) {
     const primary = (t.sources || []).filter((x) => x.role === 'primary');
     const steps = t.steps.map((st) => {
       const pos = ft.steps[st.id] || 'unanswered';
-      return `<li class="arg-step st-${esc(pos)}" id="step-${esc(ft.id)}-${esc(st.id)}"><div class="arg-h"><span class="arg-label">${esc(st.label)}</span>${pos !== 'unanswered' ? `<span class="arg-pos"><span aria-hidden="true">${STATE_MARK[pos] || '·'}</span> ${esc(STATE_WORD[pos] || pos)}</span>` : ''}</div><p>${ty(st.description)}</p></li>`;
+      return `<li class="arg-step st-${esc(pos)}" id="${stepAnchor(ft.id, st.id)}"><div class="arg-h"><span class="arg-label">${esc(st.label)}</span>${pos !== 'unanswered' ? `<span class="arg-pos"><span aria-hidden="true">${STATE_MARK[pos] || '·'}</span> ${esc(STATE_WORD[pos] || pos)}</span>` : ''}</div><p>${ty(st.description)}</p></li>`;
     }).join('');
     const margin = `${inf ? `<div class="inference"><span class="label">Tool inference</span>${esc(inf.text)}${inf.phrases?.length ? ` It rests on your words ${inf.phrases.map((p) => q(p)).join(', ')}.` : ''}</div>` : ''}
       <div class="m-note"><span class="label">You said</span>${ft.status === 'confirmed' ? 'This fits.' : ft.status === 'partly' ? 'This partly fits. It carries less weight in the ranking.' : esc(ft.status)}</div>
-      ${(t.sources || []).length ? `<div class="m-note"><span class="label">Sources</span>${t.sources.map((x) => `${refs.cite(x)} ${esc(x.author ? x.author.split(',')[0] : x.publisher || '')}${x.year ? `, ${x.year}` : ''}${x.role && x.role !== 'primary' ? ` <span class="faint">(${esc(x.role)})</span>` : ''}`).join('<br>')}</div>` : ''}`;
+      ${(t.sources || []).length ? `<div class="m-note"><span class="label">Sources</span>${t.sources.map((x) => `${refs.cite(x)} ${esc(x.author ? x.author.split(',')[0] : x.publisher || '')}${x.year ? `, ${esc(x.year)}` : ''}${x.role && x.role !== 'primary' ? ` <span class="faint">(${esc(x.role)})</span>` : ''}`).join('<br>')}</div>` : ''}`;
     return passage(`<h3 class="sub"><span class="subn">2.${ti + 1}</span> ${esc(t.name)}</h3>
       <p class="standfirst">${ty(t.one_line)}</p>
       <p>${ty(t.summary)} ${primary.map((x) => refs.cite(x)).join('')}</p>
@@ -261,7 +262,7 @@ function s3(s) {
     for (const [stepId, pos] of Object.entries(ft.steps)) {
       const step = t.steps.find((x) => x.id === stepId);
       const crux = (t.cruxes || []).find((c) => c.step === stepId);
-      if (pos === 'agree') { agreed.push(`${step?.label || stepId} <span class="faint">(${esc(t.name)})</span>`); continue; }
+      if (pos === 'agree') { agreed.push(`${esc(step?.label || stepId)} <span class="faint">(${esc(t.name)})</span>`); continue; }
       const sts = s.statements.filter((x) => x.ref?.template === ft.id && x.ref?.step === stepId);
       items.push({ t, step, crux, pos, sts, dep: deps[`${ft.id}:${stepId}`] });
     }

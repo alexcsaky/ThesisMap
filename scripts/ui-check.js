@@ -186,6 +186,30 @@ async function main() {
       if (vids[0]) { renameSync(join(vidDir, vids[0]), join(ROOT, 'docs', 'overnight', 'walkthrough.webm')); log('video saved'); }
     }
 
+    // ---------- 1b. Hostile data: every untrusted string in the results becomes an injection attempt ----------
+    {
+      const hc = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const hp = await hc.newPage();
+      const PAY = '"><img src=x onerror="window.__xss=1">\'<svg onload=window.__xss=1>';
+      const poison = (v, k) => {
+        if (typeof v === 'string') return /url$|^url$/i.test(k || '') ? 'javascript:window.__xss=1' : /^(id|kind|state|status|result|template|step|intervention|verdict|level|decision|role|field|method)$/.test(k || '') ? v : v + PAY;
+        if (Array.isArray(v)) return v.map((x) => poison(x, k));
+        if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([kk, vv]) => [kk, poison(vv, kk)]));
+        return v;
+      };
+      await hp.route('**/results', async (route) => { const res = await route.fetch(); route.fulfill({ response: res, json: poison(await res.json()) }); });
+      hp.on('pageerror', (e) => problems.push(`hostile data: page error ${e.message.slice(0, 200)}`));
+      await hp.goto(`${BASE}/brief/${briefId}`);
+      await hp.waitForSelector('body[data-brief-ready="true"]', { timeout: 30000 });
+      await hp.click('.profile .fn-ref').catch(() => {});
+      await hp.click('.map-svg .node.step').catch(() => {});
+      await hp.waitForTimeout(800);
+      const bad = await hp.evaluate(() => ({ xss: !!window.__xss, img: document.querySelectorAll('img[src="x"]').length, svg: document.querySelectorAll('svg[onload]').length, js: [...document.querySelectorAll('a[href]')].filter((a) => /^javascript:/i.test(a.getAttribute('href'))).length }));
+      if (bad.xss || bad.img || bad.svg || bad.js) problems.push(`hostile data was rendered as markup: ${JSON.stringify(bad)}`);
+      else log('hostile-data check passed: nothing injected');
+      await hc.close();
+    }
+
     // ---------- 2. Screens in demo order, every size and theme ----------
     const confirm = await personaTo('confirm');
     const crux = await personaTo('crux');
@@ -233,6 +257,13 @@ async function main() {
       for (const [path, name, wait] of [['/shelf', '19-shelf', '.shelf-list'], ['/data', '20-data-and-connections', '.endpoints'], ['/evaluation', '21-evaluation', '.doc-sec']]) {
         await go(path); await p.waitForSelector(wait); await p.waitForTimeout(200);
         await shot(p, `${name}-${tag}`); await noSideways(p, `${name} ${tag}`);
+        if (path === '/data') {
+          await p.fill('#try-text', 'Labs will deploy models that only pretend to be aligned, and nobody can check them.');
+          await p.click('#try-form button');
+          await p.waitForSelector('#try-out .try-list, #try-out p');
+          await scrollTo(p, '.tryit', -90);
+          await shot(p, `20b-data-try-the-api-${tag}`); await noSideways(p, `try-it ${tag}`);
+        }
       }
       await c.close();
       log('screens done', tag);

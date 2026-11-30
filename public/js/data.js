@@ -48,12 +48,37 @@ export async function renderData(main) {
         <div><dt><span class="verb">POST</span> <code>${esc(origin)}/api/v1/rank</code></dt><dd>Quality gate, then fit, over public listings and your own records. Body: <code>{"funder": {…}, "opportunities": [your records], "include_public": true}</code></dd></div>
         <div><dt><span class="verb">GET</span> <code>${esc(origin)}/api/log/export?format=csv</code></dt><dd>Every decision recorded on this machine.</dd></div>
       </dl>
+      <div class="tryit">
+        <p class="label">Try the match endpoint</p>
+        <p class="small">Type how someone thinks AI goes wrong. The request goes to <code>POST /api/v1/match</code> on this server, the same call another tool would make.</p>
+        <form id="try-form" autocomplete="off">
+          <label class="sr-only" for="try-text">A statement to match</label>
+          <textarea id="try-text" rows="2" placeholder="For example: labs will deploy models that only pretend to be aligned"></textarea>
+          <button type="submit" class="btn">Match these words</button>
+        </form>
+        <div id="try-out" aria-live="polite"></div>
+      </div>
       <details class="tech-note"><summary class="sans small">Technical note for whoever runs this server</summary>
         <p class="small">Claude is switched on with <code>THESISMAP_ANTHROPIC_API_KEY</code>; the reliability service with <code>RELIABILITY_API_URL</code> and <code>RELIABILITY_API_KEY</code>. Private uploads and decision logs are stored in <code>data/local/</code>, which is never committed. Gate and fit settings are in <code>config/ranking.json</code>.</p>
       </details>
     </section>
   </div>`;
   labelTables(main);
+  $('#try-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = $('#try-text').value.trim();
+    if (!text) return;
+    const out = $('#try-out');
+    out.innerHTML = '<p class="small faint">Matching…</p>';
+    const body = { statements: [text] };
+    try {
+      const r = await api('/api/v1/match', { method: 'POST', body });
+      const hits = (r.matches || []).filter((m) => m.score > 0).sort((a, b) => b.score - a.score);
+      out.innerHTML = `${hits.length ? `<ol class="try-list">${hits.map((m) => `<li><b>${esc(m.name)}</b> <span class="faint num">score ${Math.round(m.score * 100)}</span>${m.evidence?.[0]?.phrases?.length ? `<br><span class="small">on the words ${m.evidence[0].phrases.map((ph) => `<mark class="phrase">“${esc(ph)}”</mark>`).join(' ')}</span>` : ''}${m.why ? `<br><span class="small muted">${esc(m.why)}</span>` : ''}</li>`).join('')}</ol>` : '<p class="small">No threat model in the library matches those words.</p>'}
+        <p class="small faint">Method: ${esc([...new Set((r.matches || []).map((m) => m.method))].join(', ') || 'keywords')}.</p>
+        <details class="tech-note"><summary class="sans small">The request and response</summary><pre class="json">POST /api/v1/match\n${esc(JSON.stringify(body, null, 2))}\n\n${esc(JSON.stringify(r, null, 2).slice(0, 2400))}${JSON.stringify(r).length > 2400 ? '\n…' : ''}</pre></details>`;
+    } catch (err) { out.innerHTML = `<p class="small">The call failed: ${esc(err.message)}</p>`; }
+  });
   const up = async (inputSel, url, msgSel) => {
     const f = $(inputSel).files[0];
     if (!f) return;
