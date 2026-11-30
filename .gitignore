@@ -8,3 +8,5 @@ data/cache/
 __pycache__/
 docs/overnight/ui-check-failure.png
 docs/overnight/shots/*.png
+docs/overnight/walkthrough.webm
+docs/overnight/.video-tmp/
