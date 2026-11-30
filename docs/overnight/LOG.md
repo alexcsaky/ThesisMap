@@ -51,7 +51,7 @@
 - Cycle 32 (03:14 PST): the exploratory tester found that a request for `//` crashed the server (Invalid URL thrown before the try). Fixed with a guarded parse against a fixed base; new test/server-robust.test.js fails on the old code and passes now. npm test 34/34, quick ui-check passed.
 - Cycle 33 (03:17 PST): a stray comma before a citation whenever an earlier citation sat in the same paragraph or margin note (`a.cite + a.cite::before` ignores text between the links), e.g. "grantmaking.ai ,14" in section 9 and every line after the first in the margin's Sources list. The separator is now in the markup, only between citations that are really adjacent ("1,2,3"). Checked by screenshot and DOM count; npm test 34/34, ui-check passed.
 - Cycle 34 (03:19 PST): applicant excerpts with a markdown autolink (`<https://…>`) showed a stray "<" before the shortened link. qLinked now takes the brackets with the URL and drops them; bare URLs unchanged, escaping unchanged (checked on hostile samples and by the hostile-data test). npm test 34/34, quick ui-check passed.
-- Cycle 35 (03:28 PST): second exploratory test (subagent) reported six bugs; all fixed and each reproduced against the fix with a Playwright script:
+- Cycle 35 (03:27 PST): second exploratory test (subagent) reported six bugs; all fixed and each reproduced against the fix with a Playwright script:
   - the interview could show a stale question after Back (or in a second tab) and file the next answer under the wrong question: the session is now always fetched afresh, and a reply that lands after the reader left is kept;
   - during the demo the reader's typing and Enter went into the persona's answers: the box is read-only and the reader's clicks on its buttons do nothing while the demo plays;
   - "None fit: use my own chain" kept any model already marked "fits": it now records every model shown as not fitting;
@@ -59,7 +59,7 @@
   - a "Nothing to add"/"Skip"/"Looks right" click dropped text in the box: it now refuses and says so; skips and button choices are recorded plainly ("Nothing to add", "Chose …"), not as quotations;
   - a demo left part-way can be carried on ("Let them carry on").
   Three of these are now regressions in ui-check 1c (the old code fails them). npm test 34/34, ui-check passed.
-- Cycle 36 (03:33 PST): the minor items from the second exploratory test:
+- Cycle 36 (03:31 PST): the minor items from the second exploratory test:
   - amounts: £ and € refused (the listings are in dollars), anything that rounds below $1 refused, more than $1bn refused, and Pass ignores the amount box;
   - Escape with two evidence cards open closed both: the page-level handler now defers to the card's;
   - the funder's line breaks are kept on screen (pull quotes, epigraph, sealed note);
@@ -67,5 +67,5 @@
   - the server answers 400, not 500, to an undecodable path (`/%E0%A4%A`), added to test/server-robust.test.js.
   Left as known: every visit to `/` with no stored session creates an empty session (the shelf hides them).
   npm test 34/34, ui-check passed.
-- Cycle 37 (03:37 PST): consecutive quotes in the interview read-back ran into each other; spaced. Demo-script rehearsal subagent started (follows REVIEW.md's script step by step against the screen). Quick ui-check passed.
-- Cycle 38 (03:42 PST): "Looks right." (the engine's text for the read-back button) was still shown as a quotation of the funder, because it carries a full stop the button label lacks. Button labels are now compared ignoring case and trailing stops; it reads "Chose Looks right.". Quick ui-check passed.
+- Cycle 37 (03:33 PST): consecutive quotes in the interview read-back ran into each other; spaced. Demo-script rehearsal subagent started (follows REVIEW.md's script step by step against the screen). Quick ui-check passed.
+- Cycle 38 (03:36 PST): "Looks right." (the engine's text for the read-back button) was still shown as a quotation of the funder, because it carries a full stop the button label lacks. Button labels are now compared ignoring case and trailing stops; it reads "Chose Looks right.". Quick ui-check passed.
