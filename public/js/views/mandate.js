@@ -193,7 +193,7 @@ function paintComposer() {
   $('#compose-note').innerHTML = fr
     ? '<b>This will be sealed.</b> Your answer is time-stamped before any recommendation is shown, and cannot be edited afterwards.'
     : s.stage === 'grant_size' ? '<b>This one is needed:</b> diligence and the allocation are sized from it. A rough figure is fine.'
-      : 'Any question but the ticket size can be skipped. Your words are stored exactly as you write them.';
+      : 'Any question but the ticket size can be skipped. Your words are stored exactly as you write them. Enter sends; Shift+Enter starts a new line.';
   $('#send').textContent = fr ? 'Seal and record' : 'Send';
   $('#send').disabled = state.busy;
   if (!firstPaint && !state.demo && !hideRow && window.matchMedia('(min-width: 1181px)').matches) $('#input').focus({ preventScroll: true });
