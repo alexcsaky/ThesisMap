@@ -13,7 +13,7 @@ export function render(el) {
     const rows = [
       ...c.agree.map((x) => ({ name: x.name, fr: 'Named', tool: x.tool_options, attr: ['concur', 'In both'], why: 'Kinds of work in the first read that the pipeline also holds.' })),
       ...c.tool_only.map((x) => ({ name: x.name, fr: '—', tool: x.tool_options, attr: ['dissent', 'Tool only'], why: x.why })),
-      ...c.funder_only.map((x) => ({ name: x.name, fr: 'Named', tool: 0, attr: ['skip', 'First read only'], why: x.why })),
+      ...c.funder_only.map((x) => ({ name: x.name, fr: 'Named', tool: 0, attr: ['neutral', 'First read only'], why: x.why })),
     ];
     if (!rows.length) return '<p class="empty-line">The first read named no kind of work the tool could match.</p>';
     return `<div class="table-wrap"><table class="ledger stack"><thead><tr><th>Kind of work</th><th>First read</th><th class="r">In the pipeline</th><th>Attribution</th><th>Note</th></tr></thead>

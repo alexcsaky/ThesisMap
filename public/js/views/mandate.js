@@ -200,8 +200,8 @@ function paintComposer() {
 }
 
 // ---------- the mandate document ----------
-const VERDICT = { same: ['concur', 'Concurs with consensus'], partly: ['dissent', 'Noted dissent, in part'], differs: ['dissent', 'Noted dissent'], reject: ['reject', 'Rejects the framing'], skip: ['skip', 'Not answered'], emphasise: ['concur', 'Concurs, with emphasis'] };
-const TSTATUS = { confirmed: ['concur', 'Adopted'], partly: ['dissent', 'Adopted in part'], rejected: ['reject', 'Not adopted'], inferred_unconfirmed: ['skip', 'Inferred, not confirmed'] };
+const VERDICT = { same: ['concur', 'Concurs with consensus'], partly: ['dissent', 'Noted dissent, in part'], differs: ['dissent', 'Noted dissent'], reject: ['reject', 'Rejects the framing'], skip: ['neutral', 'Not answered'], emphasise: ['concur', 'Concurs, with emphasis'] };
+const TSTATUS = { confirmed: ['concur', 'Adopted'], partly: ['dissent', 'Adopted in part'], rejected: ['reject', 'Not adopted'], inferred_unconfirmed: ['neutral', 'Inferred, not confirmed'] };
 
 function words(kind, empty = 'To be stated in the interview.') {
   const list = state.session.statements.filter((x) => x.kind === kind);
@@ -226,7 +226,7 @@ function positionsHtml() {
     const stance = s.statements.find((x) => x.kind === 'crux' && ref(x));
     const reason = s.statements.find((x) => x.kind === 'crux_reason' && ref(x));
     const challenge = s.turns.find((x) => x.sub === 'challenge' && x.ref?.template === c.template && x.ref?.step === c.step);
-    const v = stance ? VERDICT[stance.ref?.choice] || ['dissent', stance.ref?.choice ? `Recorded: ${stance.ref.choice}` : 'Recorded in own words'] : ['skip', 'Under challenge now'];
+    const v = stance ? VERDICT[stance.ref?.choice] || ['dissent', stance.ref?.choice ? `Recorded: ${stance.ref.choice}` : 'Recorded in own words'] : ['neutral', 'Under challenge now'];
     return `<div class="position ${stance ? fresh(stance.id) : ''}">
       <div class="ph"><span class="step">${esc(c.step_label)}</span><span class="verdict ${v[0]}">${esc(v[1])}</span></div>
       <div class="tm">${esc(c.template_name)} · challenge ${c.n} of ${c.of}</div>
@@ -253,7 +253,7 @@ function templatesHtml() {
   const s = state.session;
   if (s.funder.templates.length) {
     return `<div class="infer"><span class="infer-label">Tool inference, marked by the funder</span>${s.funder.templates.map((t) => {
-      const v = TSTATUS[t.status] || ['skip', t.status];
+      const v = TSTATUS[t.status] || ['neutral', t.status];
       const lib = state.library?.templateById?.[t.id];
       return `<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--rule)"><span><b>${esc(templateName(t.id))}</b>${lib?.one_line ? `<br><span class="small">${esc(lib.one_line)}</span>` : ''}${t.status !== 'rejected' ? scenarioLink(`If ${templateName(t.id)} is not a real risk`) : ''}</span><span class="verdict ${v[0]}" style="align-self:start">${esc(v[1])}</span></div>`;
     }).join('')}</div>`;

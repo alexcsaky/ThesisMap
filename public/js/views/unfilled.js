@@ -37,7 +37,7 @@ function peopleHtml(people) {
   }).join('');
 }
 
-const LEVEL = { 'likely gap': 'dissent', 'partly covered': 'skip', 'active elsewhere': 'concur' };
+const LEVEL = { 'likely gap': 'dissent', 'partly covered': 'neutral', 'active elsewhere': 'concur' };
 
 function paint() {
   const gaps = state.results.gaps || [];
@@ -60,7 +60,7 @@ function paint() {
     </div>
     <div>
       <div class="kicker" style="margin-bottom:6px">Is it really a gap?</div>
-      <p><span class="verdict ${LEVEL[g.gap_level] || 'skip'}">${esc(g.gap_level || 'not checked')}</span></p>
+      <p><span class="verdict ${LEVEL[g.gap_level] || 'neutral'}">${esc(g.gap_level || 'not checked')}</span></p>
       <p class="small">${esc(g.evidence_note || '')}</p>
       ${g.literature ? `${(g.literature.top_papers || []).length ? `<details class="small"><summary>${g.literature.top_papers.length} ${g.literature.top_papers.length === 1 ? 'paper matches' : 'papers match'} the literature search (keyword match: check relevance)</summary>${g.literature.top_papers.map((p) => `<div style="padding:4px 0">${link(p.url, `${p.title} (${p.year})`)}</div>`).join('')}</details>` : ''}
         ${g.literature.recent_grants?.n ? (() => { const ex = (g.literature.recent_grants.examples || []).filter((x) => (x.amount || 0) >= 1000 && !/^manifund user [0-9a-f]+$/i.test(String(x.funder || '').trim())); return `<p class="small" style="margin-top:8px">${g.literature.recent_grants.n} recent public grants matched the same search, ${money(g.literature.recent_grants.total_usd)} in total${ex.length ? `, for example: ${ex.slice(0, 3).map((x) => `${link(x.url, x.name)} (${esc(x.funder)}, ${money(x.amount)})`).join('; ')}` : ''}.${ex.length < (g.literature.recent_grants.examples || []).length ? ' <span class="muted">Grants under $1k and from anonymous accounts are not listed.</span>' : ''}</p>`; })() : ''}
