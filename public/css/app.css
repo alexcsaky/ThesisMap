@@ -644,3 +644,6 @@ kbd { font: 600 11px/1 var(--mono); border: 1px solid var(--rule-2); border-bott
 .pack-actions { flex-direction: column; align-items: flex-end; gap: 8px; }
 @media (max-width: 900px) { .pack-actions { align-items: flex-start; } }
 .brief-only { display: none; }
+
+/* Jumps and anchors land below the sticky header on narrow screens. */
+@media (max-width: 900px) { [id], h2 { scroll-margin-top: 64px; } }
