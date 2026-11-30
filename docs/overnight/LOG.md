@@ -67,3 +67,4 @@
   - the server answers 400, not 500, to an undecodable path (`/%E0%A4%A`), added to test/server-robust.test.js.
   Left as known: every visit to `/` with no stored session creates an empty session (the shelf hides them).
   npm test 34/34, ui-check passed.
+- Cycle 37 (03:37 PST): consecutive quotes in the interview read-back ran into each other; spaced. Demo-script rehearsal subagent started (follows REVIEW.md's script step by step against the screen). Quick ui-check passed.

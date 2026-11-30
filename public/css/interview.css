@@ -82,6 +82,7 @@ mark.phrase { background: var(--sel); color: var(--ink); padding: 0 .15em; borde
 .readback .label { display: block; margin: 1rem 0 .35rem; }
 .readback .inference { margin-top: 1.2rem; }
 .readback .inference ul { margin: .3rem 0 0; padding-left: 1.1rem; }
+.readback .pull + .pull { margin-top: .7rem; }
 
 /* The sealed note */
 .sealed { position: relative; background: var(--paper-2); border: 1px solid var(--rule-2); border-radius: 4px; padding: 1.6rem 1.8rem 1.5rem; margin: .4rem 0 1rem; box-shadow: var(--shadow); }
