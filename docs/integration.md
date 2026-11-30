@@ -47,6 +47,15 @@ Returns each template with a score and the funder's phrases it rests on.
 - `GET /api/sessions/{id}/export`: one session (beliefs verbatim, inferences, first read, what was shown with the config used, decisions).
 - `GET /api/log/export?format=json|csv`: all sessions.
 
+## Session views (read-only; used by the console front end)
+
+Each needs a session whose first read is recorded (409 otherwise). They summarise the same ranking; nothing here changes how options are ranked.
+
+- `GET /api/sessions/{id}/pipeline`: every close match as a compact row (gate result and checks, fit, best path, ask, shortlist rank, research tally, latest decision).
+- `GET /api/sessions/{id}/overview`: counts from open to shortlisted, asks against the budget, the split by threat model and step, freshness, decisions.
+- `GET /api/sessions/{id}/opportunities/{oid}`: one option in full, with `shortlist_rank`, `close_match` and `others_likely`.
+- `GET /api/research/{id}` now also carries `progress` (`stage`, `stages_done`) while a run is queued or running.
+
 ## Reliability API (outbound)
 
 `src/reliability.js` calls an external reliability service in the background (`POST /v1/reports`, then polls `GET /v1/reports/{id}`), following the public contract at etaklabs.com/developers. Set `RELIABILITY_API_URL` and `RELIABILITY_API_KEY` to enable it. Until then it is a stub and the UI says "not connected".
