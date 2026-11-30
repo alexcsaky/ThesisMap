@@ -797,6 +797,8 @@ body[data-panel="open"] .toasts { left: calc((100% - min(470px, 100%) + var(--ra
   .rp-bar { padding: 14px 12px 10px 16px; }
   .tbl { display: block; overflow-x: auto; }
   .tbl th { white-space: nowrap; }
+  .tbl td:nth-child(2) { min-width: 170px; }
+  body:not([data-rail="map"]) .lenses { opacity: .4; pointer-events: none; }
   .barcell { min-width: 140px; }
   .whatif { position: fixed; top: calc(var(--top) + 8px); bottom: auto; grid-template-columns: 1fr; }
   .whatif button { grid-column: 1; grid-row: auto; justify-self: start; }
