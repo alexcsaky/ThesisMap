@@ -77,7 +77,10 @@ function draw({ initial = false } = {}) {
     ${p ? `<p class="iv-progress label">Question ${p.step} of ${p.of}${lt.card?.type === 'crux' ? ` · crux ${lt.card.n} of ${lt.card.of}` : ''} · any question can be skipped</p>` : ''}`;
   $('#iv-pages', root).innerHTML = pagesHtml(s);
   $('#iv-current', root).innerHTML = currentHtml(s);
-  $('#iv-inferences', root).innerHTML = inferencesHtml(s);
+  const narrow = matchMedia('(max-width: 1100px)').matches;
+  const nInf = s.inferences.filter((i) => i.kind !== 'reasoning_check').length;
+  const wasOpen = $('#iv-inferences details', root)?.open;
+  $('#iv-inferences', root).innerHTML = narrow && nInf ? `<details class="inf-fold"${wasOpen ? ' open' : ''}><summary class="sans small">Show the ${nInf} tool inference${nInf > 1 ? 's' : ''} so far</summary>${inferencesHtml(s)}</details>` : inferencesHtml(s);
   wireCurrent();
   if (!initial || started) {
     const cur = $('#iv-current', root);
