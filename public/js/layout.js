@@ -157,7 +157,7 @@ export function layout(p) {
     const items = [];
     const shortlist = results.shortlist || [];
     shortlist.forEach((r, i) => items.push({ r, rank: i + 1, failedList: false }));
-    if (p.showFailed !== false && !results.fallback_used) (results.gate_failed_close || []).slice(0, 6).forEach((r, i) => items.push({ r, rank: null, failedIndex: i + 1, failedList: true }));
+    if (p.showFailed !== false && !results.fallback_used) (results.gate_failed_close || []).filter((r, i) => i < 6 || r.opportunity.private).forEach((r, i) => items.push({ r, rank: null, failedIndex: i + 1, failedList: true }));
     // Everything that will sit in the options band, with its height and the steps it hangs from.
     const entries = [];
     for (const it of items) {

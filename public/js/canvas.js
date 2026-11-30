@@ -163,6 +163,7 @@ function nodeClass(n, ctx) {
     const d = ctx.decisions?.[n.r.id];
     if (d) c.push(`dec-${d.decision}`);
     if (ctx.alloc?.[n.r.id]) c.push('alloc');
+    if (['queued', 'running'].includes(n.r.research?.state)) c.push('researching');
     if (ctx.firstReadIvs?.has(n.r.fit.paths[0]?.intervention) || ctx.namedIds?.has(n.r.id)) c.push('in-first-read');
   }
   if (ctx.selected === n.id) c.push('sel');
@@ -260,12 +261,13 @@ function nodeHtml(n, ctx) {
         ${(() => { const dv = ctx.delta?.[r.id]; if (dv == null || dv === 0) return ''; const t = dv === 'new' ? 'NEW IN PREVIEW' : dv > 0 ? `↑ ${dv} PLACE${dv > 1 ? 'S' : ''}` : `↓ ${-dv} PLACE${dv < -1 ? 'S' : ''}`; const tw = t.length * 6.2 + 14; return `<g class="delta-pill ${dv === 'new' || dv > 0 ? 'up' : 'down'}" transform="translate(40,-9)"><rect width="${tw}" height="18" rx="9"/><text x="${tw / 2}" y="12.5" text-anchor="middle">${esc(t)}</text></g>`; })()}
         ${d ? (() => { const t = `${({ fund: 'FUND', maybe: 'MAYBE', pass: 'PASSED' })[d.decision] || d.decision.toUpperCase()}${d.amount && d.decision !== 'pass' ? ` ${money(d.amount).toUpperCase()}` : ''}`; const tw = t.length * 6.4 + 14; return `<g class="dec-pill ${esc(d.decision)}" transform="translate(${w - tw - 8},-9)"><rect width="${tw}" height="18" rx="9"/><text x="${tw / 2}" y="12.5" text-anchor="middle">${esc(t)}</text></g>`; })() : ''}
         <text class="o-title" x="44" y="${ty}">${tspans(n.lines, 44, 18)}</text>
-        <text class="o-k" x="44" y="${rowY}">FIT</text>
+        <g class="row-fit"><text class="o-k" x="44" y="${rowY}">FIT</text>
         <rect class="fit-bg" x="66" y="${rowY - 7}" width="56" height="7" rx="1.5"/>
         <rect class="fit-v" x="66" y="${rowY - 7}" width="${(56 * fit).toFixed(1)}" height="7" rx="1.5" style="fill:${tmColour(r.fit.paths[0]?.template)}"/>
         <text class="o-num" x="128" y="${rowY}">${pct(fit)}</text>
         <text class="o-k" x="160" y="${rowY}">EVIDENCE</text>
-        <g class="evm">${seg(sm.verified, 'v', 224)}${seg(sm.supported, 's', 224 + w1)}${seg(sm.claimed, 'c', 224 + w1 + w2)}</g>
+        <g class="evm">${seg(sm.verified, 'v', 224)}${seg(sm.supported, 's', 224 + w1)}${seg(sm.claimed, 'c', 224 + w1 + w2)}</g></g>
+        <g class="row-ev"><text class="o-ev" x="44" y="${rowY}"><tspan class="v">${sm.verified} VERIFIED</tspan><tspan> · </tspan><tspan class="s">${sm.supported} SUPPORTED</tspan><tspan> · </tspan><tspan class="c">${sm.claimed} ONLY CLAIMED</tspan>${sm.contradicted ? `<tspan> · </tspan><tspan class="x">${sm.contradicted} CONTRADICTED</tspan>` : ''}</text></g>
         ${alloc && !d ? (() => { const t = `${money(alloc).toUpperCase()} PROPOSED`; const tw = t.length * 6.2 + 14; return `<g class="alloc-pill" transform="translate(${w - tw - 8},-9)"><rect width="${tw}" height="18" rx="9"/><text x="${tw / 2}" y="12.5" text-anchor="middle">${esc(t)}</text></g>`; })() : ''}
         <text class="o-sub" x="44" y="${rowY + 22}"><tspan class="gate-word ${n.passed ? 'pass' : 'fail'}">${gateWord}</tspan><tspan class="o-ask"> · asks ${esc(sm.ask)}</tspan>${tags.map((t) => `<tspan> · </tspan>${t}`).join('')}</text>${flagRow}`;
     }

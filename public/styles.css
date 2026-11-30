@@ -260,6 +260,12 @@ body[data-demo="running"] #btn-demo { color: var(--pass); }
 .dec-pill.maybe rect { fill: var(--unknown-bg); stroke: var(--unknown); stroke-width: 1; } .dec-pill.maybe text { fill: var(--unknown) !important; }
 .dec-pill.pass rect { fill: var(--surface-2); stroke: var(--line-2); stroke-width: 1; } .dec-pill.pass text { fill: var(--ink-2) !important; }
 .fit-bg { fill: var(--band); }
+.row-ev { display: none; }
+.lens-evidence .row-ev { display: inline; }
+.lens-evidence .row-fit { display: none; }
+.o-ev { font: 750 10px var(--sans) !important; letter-spacing: .06em; fill: var(--ink-3) !important; }
+.o-ev .v { fill: var(--verified); } .o-ev .s { fill: var(--research); } .o-ev .c { fill: var(--claimed); } .o-ev .x { fill: var(--fail); }
+.lens-evidence .node.option .card { stroke-width: 1.2; }
 .ev { stroke: none; }
 .ev.v { fill: var(--verified); }
 .ev.s { fill: var(--research); }
@@ -273,6 +279,8 @@ body[data-demo="running"] #btn-demo { color: var(--pass); }
 .node.option.fail .card { fill: var(--surface); stroke-dasharray: 5 4; stroke: var(--line-2); }
 .node.option.fallback .card { stroke: var(--fail); stroke-width: 1.6; stroke-dasharray: none; }
 .node.option.private .card { stroke: var(--priv); }
+.node.option.researching .card { stroke: var(--research); stroke-width: 2; stroke-dasharray: 8 6; animation: researching 1.2s linear infinite; }
+@keyframes researching { to { stroke-dashoffset: -28; } }
 .node.option.in-first-read .card { stroke: color-mix(in srgb, var(--research) 55%, var(--line)); }
 .node.option.enter { animation: opt-in .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--enter-delay, 0ms); }
 @keyframes opt-in { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
@@ -314,7 +322,8 @@ body[data-demo="running"] #btn-demo { color: var(--pass); }
 .l-bundle.fail .main { stroke: var(--ink-3); stroke-dasharray: 5 6; opacity: .5; stroke-width: 2; }
 .l-bundle.hl .main { opacity: .9; }
 .l-bundle.to-gap .main { stroke: var(--unknown); stroke-dasharray: 2 5; stroke-width: 2; opacity: .7; }
-.l-addresses.fail .main { stroke: var(--ink-3); stroke-dasharray: 5 5; opacity: .6; stroke-width: calc(var(--w, 2) * .7); }
+.l-addresses.fail .main { stroke: var(--ink-3); stroke-dasharray: 5 5; stroke-width: calc(var(--w, 2) * .7); }
+.l-addresses.fail.hl .main { opacity: .75; }
 .l-gap .main { stroke: var(--unknown); stroke-width: 1.4; stroke-dasharray: 2 4; opacity: 0; transition: opacity .25s; }
 .l-gap.hl .main { opacity: .8; }
 .node.option .o-flags { font: 650 11.5px var(--sans) !important; fill: var(--ink-3) !important; }
@@ -517,7 +526,7 @@ a.src::after { content: ' ↗'; }
 .decide { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 8px; }
 .fld { display: grid; gap: 3px; font-size: 11.5px; color: var(--ink-3); font-weight: 600; width: 110px; }
 .fld.grow { flex: 1; min-width: 160px; }
-.fld input { border: 1px solid var(--line-2); border-radius: 7px; padding: 7px 9px; background: var(--surface); font-size: 13.5px; font-weight: 400; color: var(--ink); }
+.fld input { width: 100%; min-width: 0; border: 1px solid var(--line-2); border-radius: 7px; padding: 7px 9px; background: var(--surface); font-size: 13.5px; font-weight: 400; color: var(--ink); }
 .decide-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 .decide-btns button { border: 1px solid var(--line-2); background: var(--surface); border-radius: 7px; padding: 7px 13px; font-weight: 600; font-size: 13px; }
 .decide-btns button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }

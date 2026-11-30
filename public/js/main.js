@@ -103,7 +103,7 @@ function renderTop() {
 const LEGENDS = {
   routes: 'Link weight shows fit. Solid routes reach options that pass the quality gate; dashed routes reach options that fail it.',
   money: 'Node labels show the proposed portfolio; the thick routes carry the money. The top bar compares it with your budget.',
-  evidence: 'Each option’s meter: verified platform records, claims supported by tool research, and claims only the applicant makes.',
+  evidence: 'Each option counts its verified platform records, claims the tool’s research found support for (never called verified), and claims only the applicant makes. Open one for every claim with its source.',
   gaps: 'Hatched places are empty ground: steps in your argument where no open option passes the gate. Open one for a plan and people to check.',
   decisions: 'Options you have decided on are marked fund, maybe or pass. The rest are faded.',
 };
@@ -376,6 +376,7 @@ async function loadResults({ reveal = false, quiet = false } = {}) {
   draw({ frame: { all: true } });
   if (reveal) {
     toast(`${state.results.shortlist.length} open options shortlisted from ${state.results.counts.total}. ${state.results.counts.passing_close} of ${state.results.counts.close_matches} close matches pass the quality gate.`, 'ok', 6000);
+    if (isPhone()) setTimeout(() => document.getElementById('mv-h3')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }), 300);
     $('#btn-shortlist').classList.add('pulse');
     setTimeout(() => $('#btn-shortlist').classList.remove('pulse'), 4000);
   }
