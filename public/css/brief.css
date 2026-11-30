@@ -596,3 +596,7 @@ a.cite + a.cite::before { content: ','; color: var(--accent); margin: 0 .12em 0 
 .cmp-col > .label { min-height: 0; white-space: nowrap; margin-bottom: .3rem; }
 .cmp-list .faint { font-family: var(--sans); font-size: var(--fs-xs); white-space: nowrap; }
 .cmp-list { margin-top: .5rem; }
+
+.gl-jump { font-weight: 600; color: var(--accent); text-decoration: none; }
+.m-decide { scroll-margin-top: 5rem; }
+@media (max-width: 760px) { .glance .narrow-only { display: inline; } }

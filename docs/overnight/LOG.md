@@ -44,3 +44,4 @@
 - 02:42 — Cycle 26: map gains a one-line key to its line and node styles; evaluation chart labels its base-rate line in its own row; funnel captions start just after their bars.
 - 02:43 — Cycle 27: print: profiles flow on from one another (each header kept with its gate), notes in two columns at 7.5 pt; no near-empty pages; 49 pages.
 - 02:46 — Cycle 28: the interview's tool-inference column grouped by kind (threat models, your stance on each step, money, limits), without the repeated 'Read as:'.
+- 02:54 — Cycle 29: on phones each profile's at-a-glance line has 'Decide on this option ↓' (the decision control sits 3,400 px below the title there); comparison columns tightened; walkthrough re-recorded (13.6 MB, follows the demo script).

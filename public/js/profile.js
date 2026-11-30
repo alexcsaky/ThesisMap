@@ -84,6 +84,7 @@ function profileHtml(x, i, s, opts = {}) {
         <span class="gl"><span class="gl-k">Fit</span> <span class="num">${Math.round(f.score * 100)}</span>/100 <span class="faint">${f.paths.some((p) => p.structure) ? 'read from the application' : 'by keyword rules'}</span></span>
         <span class="gl"><span class="gl-k">Asks</span> <span class="num">${amount}</span> <span class="faint">(platform field)</span></span>
         <span class="gl"><span class="gl-k">Beyond the applicant’s word</span> ${verifiedCount ? `${verifiedCount} verified record${verifiedCount > 1 ? 's' : ''}` : 'no verified record'}${supportedCount ? `, ${supportedCount} claim${supportedCount > 1 ? 's' : ''} supported by tool research` : ''}</span>
+        <a class="gl gl-jump narrow-only" href="#decide-${anchor}">Decide on this option ↓</a>
       </p>
       <p class="pr-what">${mark('claimed', { short: true })} ${esc(o.what || '')}</p>
       <dl class="pr-meta">
@@ -117,7 +118,7 @@ function profileHtml(x, i, s, opts = {}) {
 
   const margin = opts.noMargin ? '' : `<div class="m-sticky">
     <div class="m-evidence" aria-live="polite"></div>
-    <div class="m-decide" data-id="${esc(x.id)}">${decideHtml(x, s)}</div>
+    <div class="m-decide" id="decide-${anchor}" data-id="${esc(x.id)}">${decideHtml(x, s)}</div>
     <div class="m-research">${researchMargin(x)}</div>
     ${relHtml(x)}
   </div>`;
