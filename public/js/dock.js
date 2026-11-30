@@ -50,6 +50,11 @@ export function renderDock(state) {
     <p class="working" id="working" role="status" hidden></p>
     ${showTranscript ? '' : composer}`;
   $('#dock-tx').addEventListener('click', () => { showTranscript = !showTranscript; renderDock(state); });
+  // fade the bottom edge while there is more of the question to scroll to
+  const bodyEl = $('#dock-body');
+  const fade = () => bodyEl.classList.toggle('more', bodyEl.scrollHeight - bodyEl.scrollTop - bodyEl.clientHeight > 4);
+  bodyEl.addEventListener('scroll', fade, { passive: true });
+  requestAnimationFrame(fade);
   const lead = $('#dock-body .q-lead');
   if (lead) { lead.id = 'q-lead'; lead.tabIndex = -1; }
   const inp = $('#input');

@@ -59,3 +59,4 @@
 - **Mon 30 Nov 05:02 PST** · Hosted-style check: behind HTTP Basic auth (as on Modal) every module and both fonts load, no failed requests. Shortlist rows say what a gate pass rests on.
 - **Mon 30 Nov 05:11 PST** · Laptop size (1366×768) checked: on short screens the crux card clamps the standard view behind 'Read the whole argument' so its source stays in view; results map fits. Keyboard flows re-checked. Stray list bullets stripped from quoted applicant text.
 - **Mon 30 Nov 05:15 PST** · The camera follows answers only while they shape the argument (aims, story, cruxes); for money, limits and corrections it keeps the threat models and steps in view.
+- **Mon 30 Nov 05:19 PST** · The question dock fades its lower edge while there is more to scroll to (pushback sources on small screens).
