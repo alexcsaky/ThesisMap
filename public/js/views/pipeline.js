@@ -234,7 +234,7 @@ function exportCsv(rows, viewId) {
     const t = r.research?.tally || {};
     lines.push([
       r.shortlist_rank ?? '', r.title, r.who, r.private ? 'your data (local)' : r.source_label, r.source_url, r.private ? 'yes' : 'no',
-      r.gate.passed ? 'pass' : 'fail', r.gate.checks.map((c) => `${c.label}: ${c.result}`).join('; '), r.gate.little_public_record ? 'yes' : 'no', r.fallback ? 'yes' : 'no',
+      r.gate.passed ? (isGateException(r.gate) ? 'pass by exception' : 'pass') : 'fail', r.gate.checks.map((c) => `${c.label}: ${c.result}`).join('; '), r.gate.little_public_record ? 'yes' : 'no', r.fallback ? 'yes' : 'no',
       Math.round(r.fit.score * 100), Math.round((r.fit.threat_fit ?? 0) * 100), Math.round((r.fit.size_fit ?? 0) * 100),
       r.best?.template_name, r.best?.step_label, r.best?.intervention_name, r.best?.step_state,
       r.ask_min, r.ask_ideal, r.claims, r.verified_signals,
