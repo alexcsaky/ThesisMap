@@ -678,6 +678,7 @@ export async function render(host, { id, query = {} } = {}) {
   $('#op-copy', host)?.addEventListener('click', async () => { toast((await copyText(id)) ? 'ID copied' : 'Could not copy the ID', { kind: 'info' }); });
 
   // j / k between options
+  let lastG = 0;
   const onKey = (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const a = document.activeElement;
@@ -685,7 +686,9 @@ export async function render(host, { id, query = {} } = {}) {
     const to = e.key === 'j' ? nav.next : e.key === 'k' ? nav.prev : null;
     if (to) { e.preventDefault(); navigate('pipeline', to, nav.from ? { from: nav.from } : null); return; }
     // f, m, p choose Fund, Maybe or Pass in the decision form; then Enter on the focused button records it.
-    const d = { f: 'fund', m: 'maybe', p: 'pass' }[e.key];
+    const afterG = lastG && Date.now() - lastG < 1200;
+    lastG = e.key === 'g' ? Date.now() : 0;
+    const d = !afterG && { f: 'fund', m: 'maybe', p: 'pass' }[e.key];
     const seg = d && host.querySelector(`#op-decform [data-d="${d}"]`);
     if (seg) { e.preventDefault(); seg.click(); host.querySelector('#op-decform .op-save')?.focus(); }
   };
