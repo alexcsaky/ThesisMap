@@ -123,7 +123,7 @@ export function mountShell() {
   <a class="sr-only" href="#view">Skip to content</a>
   <div class="app" id="app">
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-      <a class="brand" href="#/overview">${brandMark}<span class="brand-name">ThesisMap</span><span class="brand-env">Console</span></a>
+      <div class="brand-row"><a class="brand" href="#/overview">${brandMark}<span class="brand-name">ThesisMap</span><span class="brand-env">Console</span></a><button class="btn ghost sm icon collapse-btn" id="collapse-btn" aria-label="Collapse the sidebar" title="Collapse the sidebar">${icon('chevronLeft')}</button></div>
       <div class="thesis-wrap" style="position:relative">
         <button class="thesis-switch" id="thesis-switch" aria-haspopup="true" aria-expanded="false"><span class="thesis-avatar" id="thesis-avatar">–</span><span><span class="t1" id="thesis-t1">No thesis yet</span><br><span class="t2" id="thesis-t2">Start one to begin</span></span>${icon('selector')}</button>
         <div class="popover hidden" id="thesis-menu" role="menu"></div>
@@ -155,12 +155,26 @@ export function mountShell() {
   $('#sys-refresh').addEventListener('click', async () => { await loadStatus(); toast('Status refreshed'); });
   $('#thesis-switch').addEventListener('click', toggleThesisMenu);
   $('#help-btn').addEventListener('click', () => openHelp());
+  $('#collapse-btn').addEventListener('click', () => setCollapsed(!$('#app').classList.contains('is-collapsed')));
+  setCollapsed(store.get('thesismap.sidebar') === 'collapsed', false);
   document.addEventListener('keydown', globalKeys);
   window.addEventListener('hashchange', route);
   onChange(() => { renderSidebar(); renderTopbar(); });
   applyTheme();
   renderSidebar();
   renderTopbar();
+}
+
+function setCollapsed(on, remember = true) {
+  const app = $('#app');
+  app.classList.toggle('is-collapsed', on);
+  const b = $('#collapse-btn');
+  b.innerHTML = icon(on ? 'chevronRight' : 'chevronLeft');
+  b.setAttribute('aria-label', on ? 'Expand the sidebar' : 'Collapse the sidebar');
+  b.title = b.getAttribute('aria-label');
+  $$('.nav a').forEach((a) => { a.title = on ? a.textContent.trim() : ''; });
+  if (remember) store.set('thesismap.sidebar', on ? 'collapsed' : 'open');
+  window.dispatchEvent(new Event('resize'));
 }
 
 function openNav() {
