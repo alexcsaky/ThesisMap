@@ -177,6 +177,7 @@ async function runViews(page, cur, ctxName, first, sessionId) {
     await page.fill('#dec-amount', '40k');
     await page.fill('#dec-note', 'Strong team; fits the evaluations step.');
     await page.click('[data-decide="fund"]');
+    if (await page.locator('#dec-confirm').count()) await page.click('#dec-confirm'); // above the small-ask waiver ceiling
     await page.waitForFunction(() => window.thesismap.state.session.decisions.length >= 1, null, { timeout: 10_000 });
     await page.idle();
     await page.waitForTimeout(3400); // let the confirmation toast clear

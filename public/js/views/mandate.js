@@ -53,7 +53,10 @@ export function update(what) {
   if (what === 'busy') { $('#send') && ($('#send').disabled = state.busy); $$('#chips button').forEach((b) => { b.disabled = state.busy; }); return true; }
   if (what === 'statuses') { paintThread(); return true; }
   if (what === 'decision' || what === 'demo') return true;
+  const wasDone = $('#composer')?.classList.contains('hidden');
   paint();
+  // When the interview completes, show the signed mandate from its title rather than mid-scroll.
+  if ((!wasDone || (what === 'results' && state.demo)) && state.session?.stage === 'results') window.scrollTo({ top: 0, behavior: 'auto' });
   return true;
 }
 
@@ -92,7 +95,7 @@ function paintThread() {
   s.turns.forEach((t) => shownTurns.add(`${s.id}:${t.id}`));
   wireConfirm();
   $('#intro-demo')?.addEventListener('click', () => $('#btn-demo').click());
-  thread.style.scrollBehavior = firstPaint ? 'auto' : '';
+  thread.style.scrollBehavior = firstPaint || state.session?.stage === 'results' ? 'auto' : '';
   thread.scrollTop = thread.scrollHeight;
 }
 
@@ -317,10 +320,10 @@ function docHtml(pack) {
     ${corr.length ? sec('7a', 'Corrections', 'Made by the funder on review', words('correction')) : ''}
     ${sec('8', 'Pre-commitment record', 'The first read, sealed', sealHtml())}
     </div>
-    ${signed ? `<div class="signoff"><div>Funder · first read sealed electronically ${esc(dateOnly(s.first_read.at))} at ${esc(timeOnly(s.first_read.at))}</div><div>Countersigned for the committee</div></div>` : ''}`;
+    ${signed ? `<p class="plain" style="margin-top:28px;padding-top:8px;border-top:1px solid var(--rule-strong)">Adopted by the funder when the first read was sealed, ${esc(dateOnly(s.first_read.at))} at ${esc(timeOnly(s.first_read.at))}. Every quotation above is verbatim; every inference is labelled.</p>` : ''}`;
 }
 function paintDocScroll() {
-  if (state.demo && !firstPaint) {
+  if (state.demo && !firstPaint && state.session?.stage !== 'results') {
     const n = $$('#mdoc .m-entry').pop();
     if (n && window.matchMedia('(min-width: 1181px)').matches) {
       const r = n.getBoundingClientRect();

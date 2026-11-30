@@ -83,7 +83,12 @@ function repsHtml(x, fn) {
   for (const c of (o.claims || []).filter((c) => hasText(c.text))) rows.push(row(`<b>${esc(c.label)}.</b> ${esc(unmd(c.text))}`, claimedMark(), `Application${fn.ref(c.source_url, `Application on ${o.source_label}`)}`));
   const R = x.research;
   for (const c of R?.claims?.claims || []) {
-    rows.push(row(`<span class="quote">“${esc(unmd(c.span))}”</span><span class="sub">${esc(c.reason)} <span class="muted">Checked by ${esc(method(c.method))}.</span></span>`, `${claimedMark()}<div style="margin-top:4px">${verdictMark(c.verdict)}</div>`, `Tool research${[...new Set((c.evidence || []).map((e) => fn.ref(e.url, `${e.tool}: ${e.detail}`)))].join('')}`));
+    // A lookup that failed (for example GitHub refusing an unauthenticated request) is not a source: it is named
+    // as a gap in the checking, and only lookups that answered are footnoted.
+    const ok = (c.evidence || []).filter((e) => e.ok !== false);
+    const failed = [...new Set((c.evidence || []).filter((e) => e.ok === false).map((e) => e.tool))];
+    const isLink = /^https?:\/\/\S+$/.test(String(c.span).trim());
+    rows.push(row(`${isLink ? `<span class="muted">Link cited:</span> ${link(c.span.trim(), c.span.trim().replace(/^https?:\/\//, ''))}` : `<span class="quote">“${esc(unmd(c.span))}”</span>`}<span class="sub">${esc(c.reason)} <span class="muted">Checked by ${esc(method(c.method))}.</span>${failed.length ? ` <span class="muted">Not checked: ${esc(failed.join(', '))} could not be reached from this server.</span>` : ''}</span>`, `${claimedMark()}<div style="margin-top:4px">${verdictMark(c.verdict)}</div>`, `Tool research${[...new Set(ok.map((e) => fn.ref(e.url, `${e.tool}: ${e.detail}`)))].join('') || ' <span class="muted">(no source answered)</span>'}`));
   }
   if (!rows.length) return '<p class="empty-line">No representations recorded.</p>';
   return `<p class="plain">Platform records are <b>verified</b>. Everything the applicant wrote is <b>claimed by applicant</b>. Tool research reports what public evidence it found; it is never called verified.</p>
@@ -131,7 +136,7 @@ function changeHtml(x) {
   const table = scen?.changes?.length ? `<div class="table-wrap"><table class="ledger stack"><thead><tr><th>If this belief in the mandate is wrong</th><th class="r">Fit</th><th class="r">Change</th><th>Result</th></tr></thead><tbody>${scen.labels.map((label, k) => {
     const c = scen.changes[k];
     const a = Math.round(c.from * 100), b = Math.round(c.to * 100);
-    return `<tr${c.weakens ? ' class="weak"' : ''}><td data-l="Scenario">${esc(label.replace(/^If /, '').replace(/^you are wrong about /, 'Wrong about '))}</td><td data-l="Fit" class="r num nowrap">${a} → ${b}</td><td data-l="Change" class="r num">${b === a ? '0' : `${b > a ? '+' : '−'}${Math.abs(b - a)}`}</td><td data-l="Result">${c.weakens ? '<b style="color:var(--fail)">weakens</b>' : '<span style="color:var(--pass)">holds</span>'}</td></tr>`;
+    return `<tr${c.weakens ? ' class="weak"' : ''}><td data-l="Scenario">${esc(label.replace(/^If /, '').replace(/^you are wrong about /, 'Wrong about '))}</td><td data-l="Fit" class="r num nowrap">${a} → ${b}</td><td data-l="Change" class="r num">${b === a ? '0' : `${b > a ? '+' : '−'}${Math.abs(b - a)}`}</td><td data-l="Result">${c.weakens ? '<b style="color:var(--fail)">weakens</b>' : 'holds'}</td></tr>`;
   }).join('')}</tbody></table></div>
     <p class="plain" style="margin-top:6px">Each belief reversed in turn and the fit re-scored; it weakens if fit falls by ${Math.round(drop * 100)}% or more. A rise means a step the mandate discounted counts for more once that belief is reversed.${inAlloc ? ' This opportunity is in the proposed allocation, so these are the same results as the stress-test grid in section 05.' : ''}</p>` : '<p class="empty-line">The mandate took no positions on the challenges, so there is nothing to reverse.</p>';
   const tmpl = new Set(x.fit.paths.map((p) => p.template));
@@ -192,7 +197,7 @@ function decisionHtml(x, pack = false) {
       <button class="btn" type="button" data-decide="pass" aria-pressed="${last?.decision === 'pass'}">Decline</button>
     </div>
     <div class="fields no-print"><label class="sr" for="dec-amount">Amount</label><input id="dec-amount" inputmode="numeric" placeholder="Amount, e.g. 40k" value="${last?.amount ? esc(Math.round(last.amount).toLocaleString('en-GB')) : ''}">
-      <label class="sr" for="dec-note">Reason</label><input id="dec-note" placeholder="Reason, in your words (recorded verbatim)"></div>`}
+      <label class="sr" for="dec-note">Reason</label><input id="dec-note" placeholder="Reason, in your words (recorded verbatim)"></div><div id="dec-confirm-box"></div>`}
     <div class="record">${all.length ? all.map((d) => `<div>Minuted ${esc(dateTime(d.at))}: <span class="decided-tag ${esc(d.decision)}">${esc(decisionName(d.decision))}</span>${d.amount ? ` <b class="num">${money(d.amount)}</b>` : ''}${d.note ? ` · <span class="quote">“${esc(d.note)}”</span>` : ''}</div>`).join('') : 'No decision minuted yet. Each decision is minuted with the state of the evidence at that moment.'}</div>
   </div>`;
 }
@@ -218,7 +223,7 @@ function paint() {
     <aside class="paper-side no-print" aria-label="Paper tools">
       <div class="box"><h4>This paper</h4><div style="display:grid;gap:6px"><button class="btn sm" type="button" id="print-paper">Print or save as PDF (A4)</button><a class="btn sm" href="#/pack">Board pack with all papers</a><a class="btn sm" href="#/pipeline">Back to the pipeline</a></div></div>
       <div class="box"><h4>Contents</h4><div style="display:grid;gap:3px">${[['p-summary', '1 Summary'], ['p-diligence', '2 Due diligence'], ['p-alignment', '3 Fit to the mandate'], ['p-reps', '4 Representations'], ['p-risks', '5 Risks'], ['p-change', '6 What would change the view'], ['p-research', '7 Research record'], ['p-decision', '8 Decision']].map(([id, t]) => `<a href="#${id}" data-jump="${id}">${esc(t)}</a>`).join('')}</div></div>
-      <div class="box"><h4>Pipeline</h4>${prev ? `<a href="#/paper/${encodeURIComponent(prev.id)}">← ${esc(prev.opportunity.title)}</a><br>` : ''}${next ? `<a href="#/paper/${encodeURIComponent(next.id)}">${esc(next.opportunity.title)} →</a>` : ''}${!prev && !next ? `<span class="muted">${idx >= 0 ? 'Only paper.' : x.place?.list === 'other' ? 'Outside the pipeline.' : 'Declined at diligence: listed in section B of the pipeline.'}</span>` : ''}</div>
+      <div class="box"><h4>Pipeline</h4>${prev ? `<a href="#/paper/${encodeURIComponent(prev.id)}">← ${esc(prev.opportunity.title)}</a><br>` : ''}${next ? `<a href="#/paper/${encodeURIComponent(next.id)}">${esc(next.opportunity.title)} →</a>` : ''}${!prev && !next ? `<span class="muted">${idx >= 0 ? 'Only paper.' : x.place?.list === 'other' ? 'Outside the pipeline.' : 'Declined at diligence: listed in section 2 of the pipeline.'}</span>` : ''}</div>
     </aside></div>`;
   wire(x);
 }
@@ -274,8 +279,22 @@ function wire(x) {
   $$('[data-decide]', el).forEach((b) => b.addEventListener('click', async () => {
     const amount = parseAmount($('#dec-amount').value);
     const note = $('#dec-note').value.trim();
-    b.disabled = true;
     const which = b.dataset.decide;
+    // A pass by the small-ask waiver verified nothing about the team. Funding above the waiver ceiling needs a
+    // deliberate second step, and the minutes record that diligence tested a smaller ask.
+    const limit = state.config?.gate?.small_ask_without_record_usd;
+    const waived = x.gate.checks.some((c) => checkState(c, x.gate) === 'waived');
+    if (which === 'fund' && waived && limit && amount > limit && !b.dataset.confirmed) {
+      const box = $('#dec-confirm-box');
+      box.innerHTML = `<div class="banner" role="alert" style="margin:10px 0 0"><b>Above the waiver ceiling.</b> This opportunity passed diligence only because its minimum ask is ${money(x.opportunity.amount?.min)}, under the ${money(limit)} small-ask waiver; nothing about the team has been verified. You are minuting ${money(amount)}.
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" type="button" id="dec-confirm">Minute ${money(amount)} anyway</button><button class="btn sm" type="button" id="dec-limit">Fund ${money(limit)} instead</button></div></div>`;
+      $('#dec-confirm').addEventListener('click', () => { b.dataset.confirmed = '1'; box.innerHTML = ''; b.click(); });
+      $('#dec-limit').addEventListener('click', () => { $('#dec-amount').value = String(limit); box.innerHTML = ''; b.click(); });
+      $('#dec-confirm').focus();
+      return;
+    }
+    delete b.dataset.confirmed;
+    b.disabled = true;
     try { await decide(x.id, which, amount, note); toast(`Minuted: ${decisionName(which)}${amount ? ` ${money(amount)}` : ''}.`); $(`[data-decide="${which}"]`)?.focus({ preventScroll: true }); }
     catch (e) { toast(errText(e)); b.disabled = false; }
   }));

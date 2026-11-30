@@ -26,7 +26,7 @@ export function update(what) {
   return false;
 }
 
-const kmoney = (n) => (n >= 1e3 && n < 1e6 ? `$${(n / 1e3).toFixed(1).replace(/\.0$/, '')}k` : money(n));
+const kmoney = money;
 const stepKeyLabel = (key) => { const [t, s] = key.split(':'); return { template: templateName(t), step: stepLabel(t, s) }; };
 
 function paint() {
@@ -107,6 +107,12 @@ function paint() {
   </div>
   ${bar}
   ${(() => {
+    const limit = state.config?.gate?.small_ask_without_record_usd;
+    const over = items.filter((i) => { const it = state.results.shortlist.find((y) => y.id === i.id); return it && gateLabel(it.gate).cls === 'unknown' && limit && i.amount > limit; });
+    const sum = over.reduce((a, i) => a + i.amount, 0);
+    return over.length ? `<div class="banner" style="margin-top:14px"><b>${money(sum)} of the proposal (${plural(over.length, 'grant')}) sits above the ${money(limit)} small-ask waiver.</b> These grants passed diligence only because their minimum ask is small; nothing about the teams has been verified, and at the proposed size the waiver would not apply. Marked <span style="color:var(--caution)">“diligence waived”</span> below. Treat them as the committee's call, not the tool's.</div>` : '';
+  })()}
+  ${(() => {
     const latest = new Map();
     for (const d of state.session.decisions || []) latest.set(d.opportunity_id, d);
     const funded = [...latest.values()].filter((d) => d.decision === 'fund');
@@ -127,7 +133,7 @@ function paint() {
       <div>${sc ? `<div class="banner ${sc.drops.length ? 'fail' : 'info'}" style="margin-top:0"><b>${esc(sc.label)}:</b> ${sc.holds} of ${sc.of} grants hold. ${sc.drops.length ? `${money(exposed)} (${pct(exposed / Math.max(1, pf.allocated))} of the proposed allocation) sits in grants whose fit falls by ${pct(cfg.robustness_drop ?? 0.3)} or more.` : 'Nothing in the allocation depends on this belief.'}</div>` : ''}
         <div class="kicker" style="margin-bottom:8px">Stress-test grid</div>${matrix}<p class="plain" style="margin-top:6px">Change in mandate fit (out of 100) with that belief reversed. <b style="color:var(--fail)">Red</b>: falls by ${pct(cfg.robustness_drop ?? 0.3)} or more, so the grant weakens; anything smaller holds. A grant that also serves another threat model in the mandate barely moves when one is dropped; a reversed dissent can raise fit.</p></div>
     </div></section>
-  <section class="sec"><div class="sec-head"><span class="no">2</span><h2>Positions</h2><span class="aside">${money(pf.allocated)} across ${plural(items.length, 'grant')}${sc ? ` · scenario S${pick + 1} applied` : ''}</span></div>
+  <section class="sec"><div class="sec-head"><span class="no">2</span><h2>Positions</h2><span class="aside" style="margin-left:0">in the order the allocator chose them, highest value first</span><span class="aside">${money(pf.allocated)} across ${plural(items.length, 'grant')}${sc ? ` · scenario S${pick + 1} applied` : ''}</span></div>
     <div class="table-wrap"><table class="ledger stack"><thead><tr><th>#</th><th>Grant</th><th class="r">Amount</th><th class="r">Of budget</th><th class="r">Mandate fit</th><th>Others likely to fund</th>${sc ? '<th>In this scenario</th>' : ''}<th>Decision</th></tr></thead>
     <tbody>${rows}</tbody><tfoot><tr><td></td><td>Total proposed</td><td class="r num">${money(pf.allocated)}</td><td class="r num">${pct(pf.allocated / pf.budget)}</td><td colspan="${sc ? 4 : 3}"></td></tr></tfoot></table></div></section>
   <div class="two-col sec">
