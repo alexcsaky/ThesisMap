@@ -77,3 +77,4 @@
   - "41th percentile" (stored engine sentence): set out from the fields with a correct ordinal and the intervention's name;
   - Data page: 226 + 118 listed vs 311 in the brief now explained (33 cross-listed asks merged).
   npm test 34/34, quick ui-check passed.
+- Cycle 41 (03:46 PST): REVIEW's demo script corrected against the rehearsal (persona takes about 75 s; the sealed note is shown in section 5 because the brief opens on sealing; scroll to option 12; reach 6.3 from In two minutes; "transferred"; notes one after another; type the amount before Fund; turn off Headers and footers; PDF name). A known challenge with no source in the library now says so instead of showing nothing (pushback shows its source). Waiting on Alex: the engine's "verified signal" sentence and "41th". npm test 34/34, full ui-check passed.

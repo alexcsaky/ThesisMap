@@ -321,7 +321,7 @@ function s3(s) {
       ${it.dep ? `<p class="dep-follow"><span class="label">If that challenge is right</span> ${ty(it.dep.implication || '')}</p>` : ''}
       ${optionsForStep(it.t.id, it.step?.id)}`,
       `<div class="m-note"><span class="label">Your position</span><span aria-hidden="true">${STATE_MARK[it.pos] || ''}</span> ${esc(cap(STATE_WORD[it.pos] || it.pos))}.</div>
-       ${it.dep ? `<div class="m-note"><span class="label">A known challenge</span>${ty(it.dep.view)} ${depSrc ? refs.cite(depSrc) : ''}</div>` : ''}
+       ${it.dep ? `<div class="m-note"><span class="label">A known challenge</span>${ty(it.dep.view)} ${depSrc ? refs.cite(depSrc) : '<span class="faint">(no source recorded in the library)</span>'}</div>` : ''}
        <div class="inference"><span class="label">How the tool uses this</span>Options addressing this step are weighted ${weight != null ? `×${weight}` : 'down'} rather than ×1 when ranked for fit.</div>`);
   }).join('');
 }
