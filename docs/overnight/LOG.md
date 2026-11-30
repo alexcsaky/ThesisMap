@@ -116,3 +116,4 @@
 - 05:25 An option's "How it connects" lists the path its fit rests on first, marked "Fit rests on this" (option 3: the Scheming path at 87, ahead of a Power-seeking path at 97 that counts at the "partly" weight).
 - 05:27 The decision memo and the Compare drawer name the path the fit rests on too, so every place the Console says what an option addresses agrees with its fit arithmetic (only the engine's Portfolio spread differs; STATUS A10).
 - 05:28 Portfolio: "Spread across steps" says what it counts (each grant at its strongest single match, before the threat-model weights), since it is the engine's and differs from where other screens place an option.
+- 05:32 Bug fix (engine): a crux reply with no words and an unrecognised choice (an API caller's typo, e.g. "agree" instead of "same") counts as a skip instead of recording an undefined stance ("Read as: undefined on …"). Tested; 39 tests pass.

@@ -278,8 +278,9 @@ export async function advance(s, input = {}) {
         s.crux_pos++;
         return nextCrux(s);
       }
-      // First reply to the crux question.
-      if (choice === 'skip') {
+      // First reply to the crux question. No words and no recognised answer (an API caller's typo) counts as a skip,
+      // rather than recording an undefined stance.
+      if (choice === 'skip' || (!text && !['same', 'partly', 'differs', 'reject'].includes(choice))) {
         s.turns.push({ id: `t${s.turns.length + 1}`, role: 'funder', at: now(), text: '(skipped)', stage: s.stage });
         s.crux_pos++;
         return nextCrux(s);

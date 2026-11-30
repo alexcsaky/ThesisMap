@@ -174,3 +174,17 @@ test('a pass by exception is marked as such in the gate record, and the check is
   assert.equal(track.label, 'Track record');
   assert.ok(!g.checks.some((c) => /verified track record/i.test(c.label)));
 });
+
+test('a crux reply with no words and an unrecognised choice is a skip, not an undefined stance', async () => {
+  const { newSession, advance } = await import('../src/elicitation.js');
+  const s = newSession({});
+  for (let i = 0; i < 30 && s.stage !== 'crux'; i++) {
+    const st = s.stage;
+    await advance(s, st === 'goal' ? { text: 'Tell when models deceive their evaluators.' } : st === 'worry' ? { text: 'Models look aligned in testing and pursue other goals once deployed.' } : st === 'confirm' ? { statuses: Object.fromEntries((s.matches || []).slice(0, 1).map((m) => [m.template, 'fits'])) } : { choice: 'skip' });
+  }
+  assert.equal(s.stage, 'crux');
+  const before = s.crux_pos;
+  await advance(s, { choice: 'agree' });
+  assert.ok(!s.inferences.some((x) => /undefined/.test(x.text)), 'no undefined stance');
+  assert.ok(s.crux_pos > before || s.stage !== 'crux', 'moves on as a skip');
+});
