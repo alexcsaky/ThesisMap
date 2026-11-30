@@ -54,7 +54,7 @@ function paint() {
       <ol>${g.first_steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
       <dl class="facts"><dt>Indicative cost</dt><dd>${esc(g.cost)}</dd><dt>Who could do it</dt><dd>${esc(g.profile)}</dd><dt>Supply now</dt><dd class="num">${g.supply_passing} open ${g.supply_passing === 1 ? 'option passes' : 'options pass'} diligence; ${g.supply_any} in all, counting those that fail</dd></dl>
       <div style="margin-top:14px" class="no-print"><button class="btn sm" type="button" data-rfp="${i}" aria-describedby="gap-${i}">${drafts[i] ? 'Redraft the request for proposals' : 'Draft a request for proposals'}</button></div>
-      ${drafts[i] ? `<pre class="rfp"><b>${esc(drafts[i].title)}</b>\n\n${esc(drafts[i].body).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}</pre><p class="plain" style="margin-top:4px">${esc(drafts[i].method)}. A draft for the committee to edit.</p>` : ''}
+      ${drafts[i] ? `<pre class="rfp"><b>${esc(drafts[i].title)}</b>\n\n${esc(drafts[i].body).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}</pre><p class="plain" style="margin-top:4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span>${esc(String(drafts[i].method || '').replace(/^./, (c) => c.toUpperCase()))}. A draft for the committee to edit.</span><button class="btn sm no-print" type="button" data-copy="${i}">Copy text</button></p>` : ''}
     </div>
     <div>
       <div class="kicker" style="margin-bottom:6px">Is it really a gap?</div>
@@ -70,6 +70,11 @@ function paint() {
       <p class="small">${g.private_talent?.connected ? (g.private_talent.matches.length ? g.private_talent.matches.map((m) => `<b>${esc(m.name)}</b>${m.role ? ` (${esc(m.role)})` : ''} <span class="muted">matched on ${esc(m.evidence.join(', '))}</span>`).join('; ') : 'No matches in your list.') : `Not connected${talent ? '' : ''}. <a href="#/custody">Add your talent list</a> to see matches from it here; it stays on this machine.`}</p>
     </div>
   </article>`).join('') : '<div class="empty"><h3>No unfilled mandates</h3><p>Every step the mandate weights has open work that passes diligence.</p></div>'}`;
+  $$('[data-copy]', el).forEach((b) => b.addEventListener('click', async () => {
+    const d = drafts[Number(b.dataset.copy)];
+    try { await navigator.clipboard.writeText(`${d.title}\n\n${d.body}`); toast('Request for proposals copied.'); }
+    catch { toast('Copying is blocked in this browser; select the text instead.'); }
+  }));
   $$('[data-rfp]', el).forEach((b) => b.addEventListener('click', async () => {
     const i = Number(b.dataset.rfp);
     b.disabled = true; b.textContent = 'Drafting…';
