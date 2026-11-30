@@ -5,13 +5,14 @@ import { icon } from '../icons.js';
 import { api, sid, getResults, getOverview } from '../api.js';
 import { href, toast } from '../shell.js';
 
+// Each level says what the literature and grant search outside the open listings found (see "Is it really a gap?").
 const LEVEL = {
-  'likely gap': { label: 'Likely gap', cls: 'warn', ic: 'flag' },
-  'partly covered': { label: 'Partly covered elsewhere', cls: 'neutral', ic: 'layers' },
-  'active elsewhere': { label: 'Active elsewhere', cls: 'neutral', ic: 'layers' },
-  unchecked: { label: 'Not yet checked', cls: 'neutral', ic: 'question' },
+  'likely gap': { label: 'Likely gap', cls: 'warn', ic: 'flag', tip: 'Little recent work or funding of this kind found outside the open listings either.' },
+  'partly covered': { label: 'Partly covered elsewhere', cls: 'neutral', ic: 'layers', tip: 'Some recent papers or public grants of this kind exist outside the open listings; check whether they address this step.' },
+  'active elsewhere': { label: 'Active elsewhere', cls: 'neutral', ic: 'layers', tip: 'Plenty of recent work or funding of this kind exists outside the open listings; the gap is only among open asks.' },
+  unchecked: { label: 'Not yet checked', cls: 'neutral', ic: 'question', tip: 'The literature and grant search has not been run for this gap.' },
 };
-const levelBadge = (l) => { const x = LEVEL[l] || { label: l || 'Unclear', cls: 'neutral', ic: 'question' }; return `<span class="badge ${x.cls}">${icon(x.ic)}${esc(x.label)}</span>`; };
+const levelBadge = (l) => { const x = LEVEL[l] || { label: l || 'Unclear', cls: 'neutral', ic: 'question' }; return `<span class="badge ${x.cls}"${x.tip ? ` title="${esc(x.tip)}"` : ''}>${icon(x.ic)}${esc(x.label)}</span>`; };
 const drafts = new Map(); // `${session}:${index}` -> rfp, kept while the app is open
 
 /** Escape first, then allow **bold**, numbered lists and paragraphs. */
