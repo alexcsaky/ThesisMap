@@ -131,3 +131,7 @@
 - 06:06 Option page: for an option the map does not draw (shortlist #13 to #15, or not shortlisted), "Show on the map" becomes a quiet "Not on the map" with the reason, rather than a link to a map without it.
 - 06:08 Portfolio rows name the step each grant's fit rests on, like every other screen (option 3: "Training instils unintended, beyond-episode goals"); only the engine's "Spread across steps" groups by the unweighted path, as its subtitle says.
 - 06:12 Final regression of the demo persona: desktop pushback 21 s, lock 63 s, Overview 65 s; phone Overview 65 s with the reply box on screen throughout; no console errors on either. Code held stable from here for the hand-over screenshots and walkthrough.
+
+## Hand-over
+
+- 06:17 Final screenshots regenerated with the full ui-check (axe-core clean; 51 shots, every screen desktop and phone, light and dark, named in demo order) and the walkthrough re-recorded (11.5 MB); both committed. ui-check gained SHOTS_DIR so the checklist re-run leaves the committed shots alone.
