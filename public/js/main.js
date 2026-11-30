@@ -124,12 +124,13 @@ onChange((what) => {
 // ---------- boot ----------
 $('#btn-demo').addEventListener('click', () => { if (state.demo) stopDemo(); else { go('#/mandate'); playDemo(); } });
 $('#btn-new').addEventListener('click', async () => { stopDemo(); await startSession(); go('#/mandate'); toast('New mandate opened.'); });
-$('#rail-toggle').addEventListener('click', () => { const r = $('#rail'); const open = !r.classList.contains('open'); r.classList.toggle('open', open); $('#rail-toggle').setAttribute('aria-expanded', String(open)); });
-$('#nav').addEventListener('click', (e) => { if (e.target.closest('a')) { $('#rail').classList.remove('open'); $('#rail-toggle').setAttribute('aria-expanded', 'false'); } });
+$('#rail-toggle').addEventListener('click', () => { const r = $('#rail'); const open = !r.classList.contains('open'); r.classList.toggle('open', open); $('#rail-toggle').setAttribute('aria-expanded', String(open)); $('#rail-toggle').textContent = open ? 'Close' : 'Sections'; });
+$('#nav').addEventListener('click', (e) => { if (e.target.closest('a')) closeRail(); });
 function closeRail(focusToggle = false) {
   if (!$('#rail').classList.contains('open')) return;
   $('#rail').classList.remove('open');
   $('#rail-toggle').setAttribute('aria-expanded', 'false');
+  $('#rail-toggle').textContent = 'Sections';
   if (focusToggle) $('#rail-toggle').focus();
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeRail(true); });
