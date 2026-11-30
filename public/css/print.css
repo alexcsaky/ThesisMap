@@ -69,3 +69,4 @@ a { color: inherit; text-decoration: none; }
 table.pipe tbody tr { cursor: auto; }
 /* Sources in the printed mandate keep their address. */
 .position a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 7pt; color: #555; word-break: break-all; }
+.cmp { min-width: 0 !important; font-size: 8.5pt; } .cmp th, .cmp td { padding: 5pt 6pt; }
