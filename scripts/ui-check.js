@@ -198,6 +198,8 @@ async function main() {
         return v;
       };
       await hp.route('**/results', async (route) => { const res = await route.fetch(); route.fulfill({ response: res, json: poison(await res.json()) }); });
+      await hp.route(/\/api\/sessions\/[^/?#]+$/, async (route) => { if (route.request().method() !== 'GET') return route.continue(); const res = await route.fetch(); route.fulfill({ response: res, json: poison(await res.json()) }); });
+      await hp.route('**/api/persona', async (route) => { const res = await route.fetch(); route.fulfill({ response: res, json: poison(await res.json()) }); });
       hp.on('pageerror', (e) => problems.push(`hostile data: page error ${e.message.slice(0, 200)}`));
       await hp.goto(`${BASE}/brief/${briefId}`);
       await hp.waitForSelector('body[data-brief-ready="true"]', { timeout: 30000 });
