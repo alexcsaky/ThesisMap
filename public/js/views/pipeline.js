@@ -241,7 +241,7 @@ function drawMap(map) {
   const box = $('#map');
   if (!map.nodes.length) { box.innerHTML = '<p class="empty-line" style="padding:16px">No map yet.</p>'; return; }
   const COLS = [{ x: 8, w: 236, title: "The funder's words" }, { x: 290, w: 170, title: 'Threat models' }, { x: 506, w: 196, title: 'Steps' }, { x: 748, w: 252, title: 'Opportunities' }];
-  const maxLines = [16, 3, 3, 3], chars = [38, 25, 29, 38];
+  const maxLines = [Infinity, 3, 3, 3], chars = [38, 25, 29, 38];
   const ys = [36, 36, 36, 36], pos = {};
   // Words with no path to a threat model (for example a bare "It doesn't differ.") add nothing to the map.
   const linked = new Set(map.edges.flatMap((e) => [e.from, e.to]));
