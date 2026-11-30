@@ -9,11 +9,11 @@ const APP_COLS = ['title', 'applicant', 'organisation', 'website', 'summary', 'a
 const TALENT_COLS = ['name', 'role', 'skills', 'notes'];
 
 // ---------- connections ----------
-function statusPill(kind, text) { return `<span class="dc-pill ${kind}"><span class="dc-pd" aria-hidden="true"></span>${esc(text)}</span>`; }
-function connCard({ mono, cls = '', name, kind, pill, body, rows = [], foot = '' }) {
-  return `<article class="dc-conn ${cls}">
+// Status by shape and colour: connected is a filled check, anything else a hollow dashed ring with a word.
+function statusPill(kind, text) { return `<span class="dc-pill ${kind}">${icon(kind === 'on' ? 'check' : kind === 'none' ? 'minus' : 'x')}${esc(text)}</span>`; }
+function connCard({ mono, cls = '', name, kind, pill, tip = '', rows = [], foot = '' }) {
+  return `<article class="dc-conn ${cls}"${tip ? ` title="${esc(tip)}"` : ''}>
     <div class="dc-conn-top"><span class="dc-logo" aria-hidden="true">${mono}</span><div class="dc-conn-t"><h3>${esc(name)}</h3><span class="dc-kind">${kind}</span></div>${pill}</div>
-    <p class="dc-conn-body">${body}</p>
     ${rows.length ? `<dl class="dc-conn-rows">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
     ${foot ? `<div class="dc-conn-foot">${foot}</div>` : ''}
   </article>`;
@@ -21,51 +21,46 @@ function connCard({ mono, cls = '', name, kind, pill, body, rows = [], foot = ''
 function connectionsHtml(st) {
   const src = st.data.sources || {};
   const fAt = st.data.listings_fetched_at || st.data.generated_at;
-  const fetched = fAt ? `<span title="${esc(st.data.generated_at && st.data.generated_at !== fAt ? `Data file built ${fmtDateTime(st.data.generated_at)}` : fmtDateTime(fAt))}">${esc(fmtDateTime(fAt))}</span>` : 'Not fetched yet';
+  const fetched = fAt ? `<span title="${esc(st.data.generated_at && st.data.generated_at !== fAt ? `Data file built ${fmtDateTime(st.data.generated_at)}` : fmtDateTime(fAt))}">${esc(relTime(fAt))}</span>` : '—';
   const mf = src.manifund || {}, gm = src.grantmaking_ai || {};
-  const apiRow = (u) => (u ? `<code class="dc-url">${esc(u)}</code>` : '—');
+  const apiRow = (u) => (u ? `<code class="dc-url" title="${esc(u)}">${esc(u.replace(/^https?:\/\//, ''))}</code>` : '—');
+  const refresh = '<code title="Refresh the listings">npm run ingest</code>';
   const cards = [
-    connCard({ mono: 'M', name: 'Manifund', kind: 'Public API · read only', pill: statusPill(mf.count ? 'on' : 'off', mf.count ? 'Connected' : 'No data'),
-      body: 'Open AI safety proposals and their platform records: money already moved, earlier projects, reports.',
+    connCard({ mono: 'M', name: 'Manifund', kind: 'Public API', pill: statusPill(mf.count ? 'on' : 'off', mf.count ? 'Connected' : 'Not connected'),
+      tip: 'Open AI safety proposals and their platform records: money already moved, earlier projects, reports. Read only.',
       rows: [['Open asks', `<b class="tnum">${num(mf.count ?? 0)}</b>`], ['Fetched', fetched], ['Endpoint', apiRow(mf.api)]],
-      foot: `${mf.docs ? link(mf.docs, 'API docs') : ''}<span class="faint">Refresh with <code>npm run ingest</code></span>` }),
-    connCard({ mono: 'g', name: 'grantmaking.ai', kind: 'Public API · read only', pill: statusPill(gm.count ? 'on' : 'off', gm.count ? 'Connected' : 'No data'),
-      body: 'Open funding asks, with public grant records used as verified prior funding.',
+      foot: `${mf.docs ? link(mf.docs, 'API docs') : ''}${refresh}` }),
+    connCard({ mono: 'g', name: 'grantmaking.ai', kind: 'Public API', pill: statusPill(gm.count ? 'on' : 'off', gm.count ? 'Connected' : 'Not connected'),
+      tip: 'Open funding asks, with public grant records used as verified prior funding. Read only.',
       rows: [['Open asks', `<b class="tnum">${num(gm.count ?? 0)}</b>`], ['Fetched', fetched], ['Endpoint', apiRow(gm.api)]],
-      foot: `${gm.docs ? link(gm.docs, 'API docs') : ''}<span class="faint">Refresh with <code>npm run ingest</code></span>` }),
-    connCard({ mono: icon('shieldCheck'), name: 'Reliability API', kind: 'External service · background checks', pill: statusPill(st.reliability.configured ? 'on' : 'off', st.reliability.configured ? 'Connected' : 'Not connected'),
-      body: `${st.reliability.configured ? 'Connected: checks run in the background and are cached for 14 days.' : 'Not connected.'} When connected, each option gets background checks on the organisations and bodies behind it, shown beside the gate.`,
-      rows: [['Settings', '<code>RELIABILITY_API_URL</code> <code>RELIABILITY_API_KEY</code>']] }),
-    connCard({ mono: icon('sparkle'), name: 'Claude', kind: 'Optional model layer', pill: statusPill(st.llm.enabled ? 'on' : 'off', st.llm.enabled ? 'On' : 'Off'),
-      body: st.llm.enabled ? `Research agents gather evidence with public APIs first, then Claude judges it.${st.llm.model ? ` Model <code>${esc(st.llm.model)}</code>.` : ''}` : 'Off: no key is set on this server. Every step has a deterministic fallback, so the whole flow works without it.',
-      rows: [['Setting', '<code>THESISMAP_ANTHROPIC_API_KEY</code>']] }),
-    connCard({ mono: icon('file'), cls: 'private', name: 'Your application stack', kind: privateBadge(), pill: statusPill(st.private.applications ? 'on' : 'off', st.private.applications ? `${num(st.private.applications)} loaded` : 'Empty'),
-      body: 'Applications you hold privately, ranked alongside the public ones with the same gate and fit. Upload below or send them with <code>POST /api/v1/rank</code>.',
-      rows: [['Stored in', '<code>data/local/private/</code>, never committed or sent anywhere']], foot: `<a href="#dc-uploads" data-jump>${icon('upload')}Upload applications</a>` }),
-    connCard({ mono: icon('users'), cls: 'private', name: 'Your talent pool', kind: privateBadge(), pill: statusPill(st.private.talent ? 'on' : 'off', st.private.talent ? `${plural(st.private.talent, 'person', 'people')}` : 'Empty'),
-      body: 'People you know, matched to gaps on this machine when nothing fundable covers a step.',
-      rows: [['Stored in', '<code>data/local/private/</code>, never committed or sent anywhere']], foot: `<a href="#dc-uploads" data-jump>${icon('upload')}Upload a talent list</a>` }),
+      foot: `${gm.docs ? link(gm.docs, 'API docs') : ''}${refresh}` }),
+    connCard({ mono: icon('shieldCheck'), name: 'Reliability API', kind: 'Background checks', pill: statusPill(st.reliability.configured ? 'on' : 'off', st.reliability.configured ? 'Connected' : 'Not connected'),
+      tip: 'Background checks on the organisations and bodies behind each option, shown beside the gate and cached for 14 days.',
+      rows: [['Set', '<code>RELIABILITY_API_URL</code> <code>RELIABILITY_API_KEY</code>']] }),
+    connCard({ mono: icon('sparkle'), name: 'Claude', kind: 'Optional model', pill: statusPill(st.llm.enabled ? 'on' : 'off', st.llm.enabled ? 'Connected' : 'Not connected'),
+      tip: st.llm.enabled ? 'Research agents gather evidence with public APIs first, then Claude judges it.' : 'No key on this server. Every step has a deterministic fallback.',
+      rows: st.llm.enabled && st.llm.model ? [['Model', `<code>${esc(st.llm.model)}</code>`]] : [['Set', '<code>THESISMAP_ANTHROPIC_API_KEY</code>']] }),
+    null, null,
     connCard({ mono: icon('link'), cls: 'future', name: "Other funders' stacks", kind: 'Next integration point', pill: statusPill('none', 'Not built'),
-      body: 'Each funder connects their own application stack and talent pool through the same endpoints, so an option found in one stack can be surfaced, with permission, to another. Not built yet: the endpoints below are the shape that layer would call.' }),
+      tip: 'Each funder connects their own application stack and talent pool through the same endpoints, so an option found in one stack can be surfaced, with permission, to another. The endpoints below are the shape that layer would call.' }),
   ];
-  // Grouped: what the pipeline is built from now, the funder's own (private) stacks, then optional services and the next integration point.
-  const group = (title, sub, list, cls = '') => `<div class="dc-group ${cls}"><div class="dc-group-h"><h3>${esc(title)}</h3><span>${esc(sub)}</span></div><div class="dc-conns-row">${list.join('')}</div></div>`;
-  return group('Sources in use', 'Public listings the pipeline is built from', cards.slice(0, 2))
-    + group('Services and next integrations', 'Optional layers; each step works without them', [cards[3], cards[2], cards[6]], 'is-optional');
+  const group = (title, list, cls = '') => `<div class="dc-group ${cls}"><div class="dc-group-h"><h3>${esc(title)}</h3></div><div class="dc-conns-row">${list.join('')}</div></div>`;
+  return group('Sources', cards.slice(0, 2)) + group('Services', [cards[3], cards[2], cards[6]], 'is-optional');
 }
 
 // ---------- private uploads ----------
-function slotHtml({ id, title, ic, count, unit, cols, sample, note }) {
+function slotHtml({ id, title, ic, count, unit, cols, sample, what }) {
   return `<article class="card dc-slot" id="slot-${id}" data-slot="${id}">
-    <div class="card-head"><span class="dc-slot-ic">${icon(ic)}</span><h2>${esc(title)}</h2>${privateBadge()}<span class="spacer"></span><span class="dc-count" data-count>${count ? `<b class="tnum">${num(count)}</b> ${esc(unit)} loaded` : 'Nothing loaded'}</span></div>
+    <div class="card-head"><span class="dc-slot-ic">${icon(ic)}</span><h2>${esc(title)}</h2>${privateBadge()}<span class="spacer"></span><span class="dc-count" data-count>${count ? `<b class="tnum">${num(count)}</b> ${esc(unit)}` : 'Empty'}</span></div>
     <div class="card-body">
+      <p class="dc-what">${what}</p>
       <div class="dc-drop" data-drop tabindex="-1"><input type="file" accept=".csv,.json,text/csv,application/json" class="sr-only" id="file-${id}" data-file>
         <span class="dc-drop-ic">${icon('upload')}</span>
-        <div class="dc-drop-t"><b>Drag a CSV or JSON file here</b><span>or <label for="file-${id}" class="dc-pick" tabindex="0" role="button">choose a file</label>. It replaces what is loaded.</span></div>
+        <div class="dc-drop-t"><b>Drop CSV or JSON</b><span>or <label for="file-${id}" class="dc-pick" tabindex="0" role="button" title="Replaces what is loaded">choose file</label></span></div>
       </div>
-      <div class="dc-spec"><div class="dc-spec-h">Columns</div><div class="dc-cols">${cols.map((c) => `<code>${esc(c)}</code>`).join('')}</div><p class="dc-spec-n">${note}</p></div>
+      <details class="disclose dc-spec"><summary>Columns <span class="faint">${num(cols.length)}</span></summary><div class="dc-cols">${cols.map((c) => `<code>${esc(c)}</code>`).join('')}</div></details>
     </div>
-    <div class="card-foot dc-slot-foot"><a href="${esc(sample)}" download>${icon('download')}Example CSV <span class="faint">(made-up rows)</span></a><span class="spacer"></span><button class="btn sm ghost danger" data-clear ${count ? '' : 'disabled'}>${icon('x')}Remove all</button></div>
+    <div class="card-foot dc-slot-foot"><a href="${esc(sample)}" download title="Made-up rows">${icon('download')}Example CSV</a><span class="spacer"></span><button class="btn sm ghost danger" data-clear ${count ? '' : 'disabled'}>${icon('x')}Remove all</button></div>
   </article>`;
 }
 
@@ -91,18 +86,18 @@ function endpoints() {
   const st = exampleStatements();
   const fu = exampleFunder();
   return [
-    { id: 'templates', method: 'GET', path: '/api/v1/templates', title: 'Threat-model library', ic: 'book',
+    { id: 'templates', method: 'GET', path: '/api/v1/templates', title: 'Threat models', ic: 'book',
       desc: 'The threat-model templates (causal steps, cruxes with the standard argument and common departures, interventions per step, sources) and the intervention taxonomy. Use it to label applications in your own system with the same vocabulary.',
       returns: '<code>templates[]</code>, <code>interventions[]</code>' },
-    { id: 'match', method: 'POST', path: '/api/v1/match', title: "Match a funder's words to threat models", ic: 'quote',
+    { id: 'match', method: 'POST', path: '/api/v1/match', title: 'Match words', ic: 'quote',
       desc: 'Send what a funder says about how AI goes wrong; get back every template with a score and the funder\'s phrases it rests on. Stateless: nothing is stored.',
       body: { statements: st.list },
-      bodyNote: st.from === 'thesis' ? `The example statements are your current thesis's goal and worry statements, verbatim (the ones the thesis was matched on):<span class="dc-words">${st.list.map((t) => `<span class="words quote">${esc(t)}</span>`).join('')}</span>` : 'A neutral example sentence. Start a thesis and this example uses your own worry statements, verbatim.',
+      bodyNote: st.from === 'thesis' ? ['Your words', 'The example statements are your thesis’s goal and worry statements, verbatim'] : ['Example', 'A neutral example sentence. Start a thesis and this uses your own words, verbatim'],
       returns: '<code>matches[]</code>: template, name, score, evidence (statement and phrases), method' },
-    { id: 'rank', method: 'POST', path: '/api/v1/rank', title: 'Rank options for a funder', ic: 'shieldCheck',
+    { id: 'rank', method: 'POST', path: '/api/v1/rank', title: 'Rank options', ic: 'shieldCheck',
       desc: 'Send a funder (threat models, money, constraints) and, if you like, your own applications in <code>opportunities</code>; get the shortlist with gate checks first and fit reasons second, and whether the fallback was used. Your records are ranked in memory and not stored.',
       body: { funder: fu.funder, include_public: true },
-      bodyNote: fu.from === 'thesis' ? 'The example funder is built from your current thesis: its threat models and stances, money and constraints.' : 'A minimal example funder: the first threat model in the library, confirmed. Start a thesis and this example uses yours.',
+      bodyNote: fu.from === 'thesis' ? ['Your thesis', 'The example funder is built from your current thesis: its threat models and stances, money and constraints'] : ['Example', 'A minimal example funder: the first threat model in the library, confirmed. Start a thesis and this uses yours'],
       returns: '<code>counts</code>, <code>fallback_used</code>, <code>shortlist[]</code> with <code>gate.checks[]</code> and <code>fit.paths[]</code>' },
     { id: 'log', method: 'GET', path: '/api/log/export?format=json', title: 'Decision log', ic: 'decisions', formats: true,
       desc: "Every thesis on this machine: the funder's beliefs verbatim, the tool's inferences, the first read, what was shown with the settings used, and each decision. CSV gives one row per decision for a spreadsheet or another system.",
@@ -146,25 +141,19 @@ const kb = (n) => (n < 1024 ? `${n} B` : `${(n / 1024).toFixed(n < 10240 ? 1 : 0
 function endpointHtml(ep) {
   return `<article class="card dc-ep" id="ep-${ep.id}" data-ep="${ep.id}">
     <div class="dc-ep-head"><span class="dc-method ${ep.method.toLowerCase()}">${ep.method}</span><code class="dc-path" data-path>${esc(ep.path)}</code>
-      <button class="btn ghost sm icon" data-copy-path aria-label="Copy the path" title="Copy the path">${icon('copy')}</button><span class="spacer"></span>
+      <button class="btn ghost sm icon" data-copy-path aria-label="Copy URL" title="Copy URL">${icon('copy')}</button>
+      <h3 class="dc-ep-name" title="${esc(ep.desc.replace(/<[^>]+>/g, ''))}">${icon(ep.ic)}${esc(ep.title)}</h3><span class="spacer"></span>
+      ${ep.bodyNote ? `<span class="dc-ep-tag" title="${esc(ep.bodyNote[1])}">${icon(ep.bodyNote[0] === 'Example' ? 'info' : 'quote')}${esc(ep.bodyNote[0])}</span>` : ''}
       ${ep.formats ? '<div class="seg" role="group" aria-label="Format"><button type="button" data-fmt="json" aria-pressed="true">JSON</button><button type="button" data-fmt="csv" aria-pressed="false">CSV</button></div>' : ''}</div>
-    <div class="dc-ep-grid">
-      <div class="dc-ep-doc">
-        <h3>${icon(ep.ic)}${esc(ep.title)}</h3>
-        <p>${ep.desc}</p>
-        <dl class="dc-ep-meta"><div><dt>Returns</dt><dd>${ep.returns}</dd></div>${ep.body ? '<div><dt>Body</dt><dd>JSON, <code>Content-Type: application/json</code></dd></div>' : ''}</dl>
-        ${ep.bodyNote ? `<div class="dc-ep-note">${icon('info')}<div>${ep.bodyNote}</div></div>` : ''}
+    <div class="dc-ep-code">
+      <div class="dc-term">
+        <div class="dc-term-bar"><div class="dc-term-tabs" role="tablist" aria-label="Example request"><button role="tab" aria-selected="true" data-lang="curl">cURL</button><button role="tab" aria-selected="false" data-lang="js">JavaScript</button></div>
+          <button class="dc-term-btn" data-copy aria-label="Copy request" title="Copy request">${icon('copy')}<span>Copy request</span></button></div>
+        <pre class="dc-pre" data-req tabindex="0"></pre>
+        ${ep.body ? `<details class="dc-edit"><summary>${icon('terminal')}Edit body</summary><label class="sr-only" for="body-${ep.id}">Request body (JSON)</label><textarea class="dc-body" id="body-${ep.id}" data-body spellcheck="false" rows="8"></textarea><div class="dc-body-err" data-body-err role="alert"></div></details>` : ''}
+        <div class="dc-term-run"><span class="dc-hint" title="Returns">${icon('arrowRight')}${ep.returns}</span><button class="btn sm dc-send" data-send>${icon('play')}Send request</button></div>
       </div>
-      <div class="dc-ep-code">
-        <div class="dc-term">
-          <div class="dc-term-bar"><div class="dc-term-tabs" role="tablist" aria-label="Example request"><button role="tab" aria-selected="true" data-lang="curl">cURL</button><button role="tab" aria-selected="false" data-lang="js">JavaScript</button></div>
-            <button class="dc-term-btn" data-copy aria-label="Copy the example request">${icon('copy')}<span>Copy</span></button></div>
-          <pre class="dc-pre" data-req tabindex="0"></pre>
-          ${ep.body ? `<details class="dc-edit"><summary>${icon('terminal')}Edit the request body</summary><label class="sr-only" for="body-${ep.id}">Request body (JSON)</label><textarea class="dc-body" id="body-${ep.id}" data-body spellcheck="false" rows="8"></textarea><div class="dc-body-err" data-body-err role="alert"></div></details>` : ''}
-          <div class="dc-term-run"><span class="dc-hint">Runs against this server</span><button class="btn primary sm" data-send>${icon('play')}Send request</button></div>
-        </div>
-        <div class="dc-resp hidden" data-resp aria-live="polite"></div>
-      </div>
+      <div class="dc-resp hidden" data-resp aria-live="polite"></div>
     </div>
   </article>`;
 }
@@ -182,13 +171,13 @@ function wireEndpoint(card, ep, origin) {
     bodyEl.addEventListener('input', () => {
       const err = $('[data-body-err]', card);
       try { ep.body = JSON.parse(bodyEl.value); err.textContent = ''; bodyEl.removeAttribute('aria-invalid'); drawReq(); $('[data-send]', card).disabled = false; }
-      catch (e2) { err.textContent = `Not valid JSON yet: ${e2.message}`; bodyEl.setAttribute('aria-invalid', 'true'); $('[data-send]', card).disabled = true; }
+      catch (e2) { err.textContent = `Fix the JSON: ${e2.message}`; bodyEl.setAttribute('aria-invalid', 'true'); $('[data-send]', card).disabled = true; }
     });
   }
   $$('[data-lang]', card).forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; $$('[data-lang]', card).forEach((x) => x.setAttribute('aria-selected', String(x === b))); drawReq(); }));
   $$('[data-lang]', card).forEach((b) => b.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const o = $$('[data-lang]', card).find((x) => x !== b); o.focus(); o.click(); } }));
   $$('[data-fmt]', card).forEach((b) => b.addEventListener('click', () => { path = `/api/log/export?format=${b.dataset.fmt}`; $$('[data-fmt]', card).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); drawReq(); }));
-  $('[data-copy]', card).addEventListener('click', async () => { toast((await copyText(code())) ? 'Example request copied' : 'Could not copy', { kind: 'info', ms: 1800 }); });
+  $('[data-copy]', card).addEventListener('click', async () => { toast((await copyText(code())) ? 'Request copied' : 'Could not copy', { kind: 'info', ms: 1800 }); });
   $('[data-copy-path]', card).addEventListener('click', async () => { toast((await copyText(origin + path)) ? 'URL copied' : 'Could not copy', { kind: 'info', ms: 1800 }); });
 
   const drawResp = (meta) => {
@@ -197,7 +186,7 @@ function wireEndpoint(card, ep, origin) {
     const shown = cut ? lines.slice(0, PREVIEW_LINES).join('\n') : lastText;
     resp.innerHTML = `<div class="dc-resp-bar"><span class="dc-code ${meta.ok ? 'ok' : 'err'}">${esc(meta.status)} ${esc(meta.statusText)}</span><span>${esc(meta.ms)} ms</span><span>${esc(kb(meta.bytes))}</span><span>${num(lines.length)} lines</span><span class="spacer"></span><button class="dc-term-btn" data-copy-resp>${icon('copy')}<span>Copy</span></button></div>
       <pre class="dc-pre resp${cut ? ' cut' : ''}" tabindex="0">${highlight(shown, lastLang)}</pre>
-      ${lines.length > PREVIEW_LINES ? `<div class="dc-resp-more"><button class="link-btn" data-more>${full ? `Show the first ${PREVIEW_LINES} lines` : `Show all ${num(lines.length)} lines`}</button></div>` : ''}`;
+      ${lines.length > PREVIEW_LINES ? `<div class="dc-resp-more"><button class="link-btn" data-more>${full ? `Show ${PREVIEW_LINES} lines` : `Show all ${num(lines.length)}`}</button></div>` : ''}`;
     $('[data-more]', resp)?.addEventListener('click', () => { full = !full; drawResp(meta); });
     $('[data-copy-resp]', resp).addEventListener('click', async () => { toast((await copyText(lastText)) ? 'Response copied' : 'Could not copy', { kind: 'info', ms: 1800 }); });
   };
@@ -215,10 +204,10 @@ function wireEndpoint(card, ep, origin) {
       full = false;
       drawResp({ ok: res.ok, status: res.status, statusText: res.statusText || (res.ok ? 'OK' : 'Error'), ms, bytes: new Blob([raw]).size });
     } catch (err) {
-      resp.innerHTML = `<div class="callout fail">${icon('warn')}<div><b>Request failed.</b> ${esc(err.message)}</div></div>`;
+      resp.innerHTML = `<div class="dc-fail">${icon('warn')}<span>Request failed: ${esc(err.message)}. Try again.</span></div>`;
     }
     resp.classList.remove('loading');
-    btn.disabled = false; btn.innerHTML = `${icon('play')}Send again`;
+    btn.disabled = false; btn.innerHTML = `${icon('play')}Send request`;
   });
 }
 
@@ -228,25 +217,25 @@ function settingsHtml(cfg) {
   if (!cfg?.gate || !cfg?.fit) return '';
   const g = cfg.gate, f = cfg.fit;
   const usd = (n) => (n == null ? '—' : `$${Number(n).toLocaleString('en-GB')}`);
-  const row = (k, v, note = '') => `<div class="dc-set-row"><dt>${esc(k)}</dt><dd><b class="tnum">${v}</b>${note ? `<span>${esc(note)}</span>` : ''}</dd></div>`;
+  const row = (k, v, note = '') => `<div class="dc-set-row"${note ? ` title="${esc(note)}"` : ''}><dt>${esc(k)}</dt><dd><b class="tnum">${v}</b></dd></div>`;
   const SIG = { verified_prior_grant: 'Verified prior grant', platform_donations: 'Money moved on the platform', public_endorsement: 'Public named endorsement', reliability_score: 'Reliability score', hackathon_origin: 'Hackathon origin', research_supported_claim: 'Claim supported by tool research', delivered_past_project: 'Delivered a past grant' };
   const STANCE = { agree: 'Agrees', partly: 'Partly differs', depart: 'Differs', reject_framing: 'Rejects the framing', unanswered: 'Not asked', emphasised: 'Stressed' };
   return `<section class="dc-sec" id="dc-settings" aria-labelledby="dc-set-h">
-    <div class="section-head"><h2 id="dc-set-h">Ranking settings</h2><span class="sub">Read from <code>config/ranking.json</code> on every request; edit the file to tune. Each value is explained in <code>docs/ranking.md</code>.</span></div>
+    <div class="section-head"><h2 id="dc-set-h">Ranking settings</h2><span class="sub" title="Read on every request; edit the file to tune. Each value is explained in docs/ranking.md"><code>config/ranking.json</code></span></div>
     <div class="dc-sets">
-      <div class="card dc-set"><div class="card-head"><h2>${icon('shieldCheck')}Quality gate</h2><span class="sub">Pass or fail; never a weight</span></div><dl class="card-body">
-        ${row('Largest ask without a verified record', esc(usd(g.max_ask_without_verified_record_usd)), 'above this, unproven teams fail')}
-        ${row('Ask against largest verified funding', `${esc(g.max_ask_to_largest_verified_funding_ratio)}×`, 'at most')}
-        ${row('Track-record signals needed', esc(g.min_verified_track_record_signals), `an unknown result counts as ${g.unknown_is}`)}
-        ${row('Small first asks let through', esc(usd(g.small_ask_without_record_usd)), 'shown as passed by exception')}
-        <div class="dc-set-row"><dt>Counts as track record</dt><dd class="dc-set-tags">${Object.entries(g.track_record_signals || {}).map(([k, on]) => `<span class="badge ${on ? 'outline' : 'neutral'}">${on ? icon('check') : icon('minus')}${esc(SIG[k] || k)}</span>`).join('')}</dd></div>
+      <div class="card dc-set"><div class="card-head"><h2>${icon('shieldCheck')}Gate</h2></div><dl class="card-body">
+        ${row('Max ask, no record', esc(usd(g.max_ask_without_verified_record_usd)), 'Largest ask without a verified record; above this, unproven teams fail')}
+        ${row('Ask / verified funding', `${esc(g.max_ask_to_largest_verified_funding_ratio)}×`, 'Ask against the largest verified funding, at most')}
+        ${row('Signals needed', esc(g.min_verified_track_record_signals), `Track-record signals needed; an unknown result counts as ${g.unknown_is}`)}
+        ${row('Exception up to', esc(usd(g.small_ask_without_record_usd)), 'Small first asks let through without a record, shown as passed by exception')}
+        <div class="dc-set-row"><dt>Track record</dt><dd class="dc-set-tags">${Object.entries(g.track_record_signals || {}).map(([k, on]) => `<span class="badge ${on ? 'outline' : 'neutral'}">${on ? icon('check') : icon('minus')}${esc(SIG[k] || k)}</span>`).join('')}</dd></div>
       </dl></div>
-      <div class="card dc-set"><div class="card-head"><h2>${icon('target')}Fit</h2><span class="sub">Ranks what passes the gate</span></div><dl class="card-body">
-        <div class="dc-set-row"><dt>Weight of a step by your stance</dt><dd class="dc-set-tags">${Object.entries(f.step_weight || {}).map(([k, v]) => `<span class="badge outline">${esc(STANCE[k] || k)} <b class="tnum">${esc(v)}</b></span>`).join('')}</dd></div>
-        ${row('Close-match threshold', esc(Math.round((f.close_match_threshold || 0) * 100)), 'fit out of 100')}
-        ${row('Weight of grant size in fit', esc(f.size_weight))}
-        ${row('Shortlist length', esc(cfg.shortlist?.max_options ?? '—'))}
-        ${row('Fallback when nothing passes', cfg.fallback?.enabled ? `up to ${esc(cfg.fallback.max_options)}` : 'off', 'closest fits, flagged')}
+      <div class="card dc-set"><div class="card-head"><h2>${icon('target')}Fit</h2></div><dl class="card-body">
+        <div class="dc-set-row" title="Weight of a step by your stance"><dt>Step weight</dt><dd class="dc-set-tags">${Object.entries(f.step_weight || {}).map(([k, v]) => `<span class="badge outline">${esc(STANCE[k] || k)} <b class="tnum">${esc(v)}</b></span>`).join('')}</dd></div>
+        ${row('Close match', esc(Math.round((f.close_match_threshold || 0) * 100)), 'Close-match threshold, fit out of 100')}
+        ${row('Size weight', esc(f.size_weight), 'Weight of grant size in fit')}
+        ${row('Shortlist', esc(cfg.shortlist?.max_options ?? '—'), 'Shortlist length')}
+        ${row('Fallback', cfg.fallback?.enabled ? `up to ${esc(cfg.fallback.max_options)}` : 'off', 'When nothing passes the gate: closest fits, flagged')}
       </dl></div>
     </div>
   </section>`;
@@ -257,25 +246,24 @@ export async function render(host) {
   const origin = location.origin;
   const eps = endpoints();
   host.innerHTML = `
-  <div class="page-head"><div class="titles"><h1>Data and connections</h1>
-    <p class="desc">Integration points other grantmaking software can call, not a replacement for it. Public sources are connected through their official APIs; your private data stays on this machine. The full reference is in <code>docs/integration.md</code>.</p></div>
-    <div class="actions"><a class="btn" href="#dc-endpoints" data-jump>${icon('terminal')}Endpoints</a><a class="btn" href="#dc-uploads" data-jump>${icon('upload')}Upload your data</a></div></div>
+  <div class="page-head"><div class="titles"><h1>Data and connections</h1></div>
+    <div class="actions"><a class="btn" href="#dc-endpoints" data-jump>${icon('terminal')}Endpoints</a><a class="btn" href="#dc-uploads" data-jump>${icon('upload')}Upload data</a></div></div>
 
   <section class="dc-sec" id="dc-connections" aria-labelledby="dc-con-h">
-    <div class="section-head"><h2 id="dc-con-h">Connections</h2><span class="sub">${num(st.data.count)} open opportunities${(st.data.listings_fetched_at || st.data.generated_at) ? ` · fetched ${esc(relTime(st.data.listings_fetched_at || st.data.generated_at))}` : ''} · ${num(st.library.templates)} threat models, ${num(st.library.interventions)} intervention types</span></div>
+    <div class="section-head"><h2 id="dc-con-h">Connections</h2><span class="sub">${num(st.data.count)} open · ${num(st.library.templates)} threat models · ${num(st.library.interventions)} kinds of work</span></div>
     <div class="dc-conns" id="dc-conns">${connectionsHtml(st)}</div>
   </section>
 
   <section class="dc-sec" id="dc-uploads" aria-labelledby="dc-up-h">
-    <div class="section-head"><h2 id="dc-up-h">Your private data</h2><span class="sub">Stored in <code>data/local/private/</code> on this machine, git-ignored, never sent anywhere</span></div>
+    <div class="section-head"><h2 id="dc-up-h">Your data</h2><span class="sub" title="Stored on this machine, git-ignored, never sent anywhere">${icon('lock')}<code>data/local/private/</code></span></div>
     <div class="dc-slots">
-      ${slotHtml({ id: 'applications', title: 'Your application stack', ic: 'file', count: st.private.applications, unit: st.private.applications === 1 ? 'application' : 'applications', cols: APP_COLS, sample: '/sample-applications.csv', note: 'Everything is treated as <b>claimed by applicant</b>, except columns ending in <code>_verified</code>, which you vouch for. Ranked with the same gate and fit as public options.' })}
-      ${slotHtml({ id: 'talent', title: 'Your talent pool', ic: 'users', count: st.private.talent, unit: st.private.talent === 1 ? 'person' : 'people', cols: TALENT_COLS, sample: '/sample-talent.csv', note: 'Used only to suggest people for gaps, on this machine. Never shown with contact details.' })}
+      ${slotHtml({ id: 'applications', title: 'Your application stack', ic: 'file', count: st.private.applications, unit: st.private.applications === 1 ? 'application' : 'applications', cols: APP_COLS, sample: '/sample-applications.csv', what: '<span title="Ranked with the same gate and fit as public options. Columns ending in _verified are ones you vouch for.">Applications you hold. Treated as <b>claimed by applicant</b>.</span>' })}
+      ${slotHtml({ id: 'talent', title: 'Your talent pool', ic: 'users', count: st.private.talent, unit: st.private.talent === 1 ? 'person' : 'people', cols: TALENT_COLS, sample: '/sample-talent.csv', what: '<span title="Used only to suggest people for gaps, on this machine. Never shown with contact details.">People you know, matched to gaps.</span>' })}
     </div>
   </section>
 
   <section class="dc-sec" id="dc-endpoints" aria-labelledby="dc-ep-h">
-    <div class="section-head"><h2 id="dc-ep-h">Integration endpoints</h2><span class="sub">JSON over HTTP on this server · <code>${esc(origin)}</code></span></div>
+    <div class="section-head"><h2 id="dc-ep-h">Integration points</h2><span class="sub" title="JSON over HTTP on this server. Full reference in docs/integration.md"><code>${esc(origin)}</code></span></div>
     <div class="dc-eps">${eps.map(endpointHtml).join('')}</div>
   </section>
   ${settingsHtml(cfg)}`;
@@ -293,7 +281,7 @@ function wireSlots(host) {
     $$('#dc-conns [data-jump]', host).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jumpTo($('#dc-uploads', host)); }));
     for (const [id, n, one, many] of [['applications', st.private.applications, 'application', 'applications'], ['talent', st.private.talent, 'person', 'people']]) {
       const slot = $(`[data-slot="${id}"]`, host);
-      $('[data-count]', slot).innerHTML = n ? `<b class="tnum">${num(n)}</b> ${n === 1 ? one : many} loaded` : 'Nothing loaded';
+      $('[data-count]', slot).innerHTML = n ? `<b class="tnum">${num(n)}</b> ${n === 1 ? one : many}` : 'Empty';
       $('[data-clear]', slot).disabled = !n;
     }
   };
@@ -310,7 +298,7 @@ function wireSlots(host) {
       try {
         const r = await api(url, { method: 'POST', body: { format, content: await f.text() } });
         await refresh();
-        toast(`Loaded ${plural(r.count, noun[0], noun[1])} from ${f.name}. Your results will include them next time.`, { ms: 4200 });
+        toast(`Loaded ${plural(r.count, noun[0], noun[1])}`);
       } catch (err) { toast(`Could not load ${f.name}: ${err.message}`, { kind: 'error', ms: 5000 }); }
       slot.classList.remove('busy'); file.value = '';
     };
@@ -321,7 +309,7 @@ function wireSlots(host) {
     drop.addEventListener('drop', (e) => upload(e.dataTransfer?.files?.[0]));
     $('[data-clear]', slot).addEventListener('click', async (e) => {
       const btn = e.currentTarget; btn.disabled = true;
-      try { await api(url, { method: 'DELETE' }); await refresh(); toast(`Removed all ${noun[1]} from this machine`); } catch (err) { btn.disabled = false; toast(`Could not remove: ${err.message}`, { kind: 'error' }); }
+      try { await api(url, { method: 'DELETE' }); await refresh(); toast(`Removed all ${noun[1]}`); } catch (err) { btn.disabled = false; toast(`Could not remove: ${err.message}`, { kind: 'error' }); }
     });
   });
 }

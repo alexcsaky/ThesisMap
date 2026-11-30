@@ -111,6 +111,7 @@ export async function render(host) {
   sc.addEventListener('keydown', (e) => { if (/^(Arrow|Page|Home|End| )/.test(e.key)) userScrolled = true; });
   const keep = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { if (!userScrolled) placeAt(keepAt, true); }) : null;
   keep?.observe(sc);
+  keep?.observe($('#th-turns', host));
   draw(true);
   // Remove a filter the tool inferred (the panel's "Remove" buttons). Logged on the server; the funder's words stay as they are.
   host.addEventListener('click', async (e) => {
@@ -245,7 +246,7 @@ function turnHtml(t, i, live, animate = false) {
   else if (c?.type === 'crux') body = '';
   else if (c?.type === 'template_confirm') body = '<p class="tool-text">Which of these fit your account?</p>';
   else body = `<p class="tool-text">${esc(t.text)}</p>`;
-  if (c?.type === 'crux') body += cruxHtml(c, t);
+  if (c?.type === 'crux') body += cruxHtml(c, t, live);
   if (c?.type === 'template_confirm') body += confirmHtml(c, live);
   if (c?.type === 'summary') body += `<div class="th-card summary-card">${summaryHtml(state.session)}</div>`;
   if (t.stage === 'first_read' && !t.card) body += firstReadPrompt(live);
@@ -253,14 +254,19 @@ function turnHtml(t, i, live, animate = false) {
   return `<div class="turn tool${anim}" data-i="${i}" data-live="${live ? 1 : 0}"><span class="ava">${brandMark}</span><div class="tool-body">${body}</div></div>`;
 }
 
-function cruxHtml(c, t) {
+// The standard view, who argues it (linked) and the crux question. The view and question are library text quoted
+// from sources (content, not interface). Once answered, the card folds to its step name; the detail is one click away.
+function cruxHtml(c, t, live = true) {
   const src = c.source;
+  const where = `<span class="faint">${esc(c.template_name)} ›</span> ${esc(c.step_label)}`;
+  const body = `<div class="crux-lbl">Standard view</div>
+    <p class="crux-view" data-content>${esc(c.standard_view)}</p>
+    <div class="crux-src" title="Who argues this">${icon('book')}<span><span class="sr-only">Who argues this: </span>${src ? `<span data-content>${link(src.url, String(src.title || '').replace(/^New report:\s*/i, ''))}</span>${src.author ? ` <span class="muted">· ${esc(src.author)}</span>` : ''}` : '<span class="muted">ThesisMap library</span>'}</span></div>
+    <div class="crux-q"><div class="crux-lbl">Crux</div><p data-content>${esc(c.question)}</p></div>`;
+  if (!live) return `<details class="th-card crux-card is-past"><summary class="crux-where">${where}</summary>${body}</details>`;
   return `<div class="th-card crux-card">
-    <div class="crux-where"><span class="faint">${esc(c.template_name)} ›</span> ${esc(c.step_label)}</div>
-    <div class="crux-lbl">Standard view</div>
-    <p class="crux-view">${esc(c.standard_view)}</p>
-    <div class="crux-src" title="Who argues this">${icon('book')}<span><span class="sr-only">Who argues this: </span>${src ? `${link(src.url, String(src.title || '').replace(/^New report:\s*/i, ''))}${src.author ? ` <span class="muted">· ${esc(src.author)}</span>` : ''}` : '<span class="muted">ThesisMap library</span>'}</span></div>
-    <div class="crux-q"><div class="crux-lbl">Crux</div><p>${esc(c.question)}</p></div>
+    <div class="crux-where">${where}</div>
+    ${body}
   </div>${t.followup ? `<p class="tool-text follow">${esc(t.followup)}</p>` : ''}`;
 }
 

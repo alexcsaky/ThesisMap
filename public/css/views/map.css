@@ -180,3 +180,4 @@
 .mp-hitnote { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; cursor: help; }
 .mp-meta > span { display: inline-flex; align-items: center; gap: 5px; }
 .mp-sec h3 svg { width: 13px; height: 13px; color: var(--muted); }
+.map-card:has(.map-canvas[data-mode="stack"]) .lg-edge { display: none; }

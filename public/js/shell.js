@@ -200,7 +200,8 @@ function closeNav() { $('#app')?.classList.remove('nav-open'); $('#nav-scrim')?.
 function renderCrumbs(r) {
   const navId = r.name === 'opportunity' ? 'pipeline' : r.name;
   const meta = ALL.find((x) => x.id === navId);
-  let html = `<b>${esc(meta?.label || '')}</b>`;
+  // The page's own H1 names a top-level screen, so the bar carries a trail only below the top level.
+  let html = '';
   if (r.name === 'opportunity') html = `<a href="#/pipeline">Pipeline</a><span class="sep">/</span><b class="truncate" id="crumb-leaf" style="max-width:40ch">Opportunity</b>`;
   $('#crumbs').innerHTML = html;
 }

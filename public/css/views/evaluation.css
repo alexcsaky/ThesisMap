@@ -79,7 +79,7 @@
 .ev-n.two .lg-dot { width: 8px; height: 8px; }
 .ev-axis { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr) var(--nw); gap: 16px; border-top: 1px solid var(--line); padding-top: 6px; }
 .ev-ticks { position: relative; height: 16px; }
-.ev-ticks span { position: absolute; transform: translateX(-50%); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ev-ticks span { position: absolute; transform: translateX(-50%); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ev-ticks span:first-child { transform: none; }
 .ev-ticks span:last-child { transform: translateX(-100%); }
 .ev-chart.paired .ev-row { min-height: 44px; }
@@ -92,7 +92,7 @@
 .ev-tip .tt-r span { color: var(--muted); }
 
 .ev-counts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 24px 0 0; padding: 14px 16px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-1); }
-.ev-counts dt { font-size: 11.5px; color: var(--muted); line-height: 15px; }
+.ev-counts dt { font-size: 12px; color: var(--muted); line-height: 15px; }
 .ev-counts dd { margin: 4px 0 0; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ev-discs { margin-top: 16px; border-top: 1px solid var(--line); }
 .ev-disc { border-bottom: 1px solid var(--line); }
@@ -114,7 +114,7 @@
 .ev-ex > li, .ev-sugg > li { padding: 10px 0; border-top: 1px solid var(--line); }
 .ev-ex-top { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; }
 .ev-ex-t { font-size: 13px; font-weight: 550; min-width: 0; }
-.ev-outcome { flex: none; font-size: 11.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.ev-outcome { flex: none; font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .ev-outcome::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-2); }
 .ev-outcome.no::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--faint); }
 .ev-ex-meta { font-size: 12px; color: var(--muted); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
@@ -128,7 +128,7 @@
 .ev-mini .k { font-size: 12px; color: var(--muted); line-height: 16px; }
 .ev-mini b { font-size: 20px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ev-mini b small { font-size: 12px; color: var(--muted); font-weight: 500; }
-.ev-mini .s { font-size: 11.5px; color: var(--muted); }
+.ev-mini .s { font-size: 12px; color: var(--muted); }
 .ev-notes { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 14px; }
 .ev-note-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
 .ev-note-t { font-weight: 550; font-size: 13px; }
@@ -161,7 +161,7 @@
 .ev-rater-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .ev-rater-who b { display: block; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
 .ev-rater-who span { display: block; font-size: 12px; color: var(--muted); }
-.ev-rater-fig span { display: block; font-size: 11.5px; color: var(--muted); line-height: 15px; }
+.ev-rater-fig span { display: block; font-size: 12px; color: var(--muted); line-height: 15px; }
 .ev-rater-fig b { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
 @media (max-width: 520px) { .ev-raters li { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ev-rater-who { grid-column: 1 / -1; } }
 
@@ -219,3 +219,28 @@
 .ev-notyet { display: flex; gap: 12px; padding: 14px 16px; border: 1px dashed var(--line-strong); border-radius: var(--r-1); font-size: 13px; line-height: 20px; color: var(--ink-2); }
 .ev-notyet > svg { width: 18px; height: 18px; flex: none; color: var(--muted); margin-top: 1px; }
 .ev-cmp-r span svg { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; color: var(--muted); }
+
+/* compact figures, one-line notes and the chat-model table */
+.ev-ci { margin-left: 6px; padding-left: 6px; border-left: 1px solid var(--line-strong); color: var(--muted); font-variant-numeric: tabular-nums; cursor: help; }
+.ev-stat .s { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.ev-sig { display: inline-flex; align-items: center; gap: 3px; height: 18px; padding: 0 6px 0 4px; border-radius: 5px; font-size: 12px; font-weight: 550; cursor: help; }
+.ev-sig svg { width: 11px; height: 11px; stroke-width: 2.4; }
+.ev-sig.yes { color: var(--pass); background: var(--pass-bg); border: 1px solid var(--pass-line); }
+.ev-sig.no { color: var(--muted); background: none; border: 1px dashed var(--line-strong); }
+.ev-line { display: flex; align-items: flex-start; gap: 8px; margin-top: 14px; font-size: 13px; line-height: 19px; color: var(--ink-2); cursor: help; }
+.ev-line svg { width: 15px; height: 15px; flex: none; margin-top: 2px; color: var(--warn); }
+.ev-counts .ex dt, .ev-counts .ex dd { color: var(--muted); }
+.ev-counts .ex { cursor: help; }
+.ev-counts .ex dd { font-weight: 500; text-decoration: line-through; text-decoration-color: var(--line-strong); }
+.ev-sumn { margin-left: 4px; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.ev-h3[title], .ev-ghead h4[title] { cursor: help; }
+.ev-cols { display: flex; flex-wrap: wrap; gap: 6px; }
+.ev-cols code { font-size: 12px; }
+.ev-abt th[scope="row"] { font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.ev-abt thead th svg { width: 13px; height: 13px; vertical-align: -2px; margin-right: 4px; color: var(--muted); }
+.ev-abt td small { color: var(--muted); font-size: 12px; }
+.ev-abt td b { font-variant-numeric: tabular-nums; }
+.ev-abt { max-width: 560px; }
+.ev-abt th { background: none; position: static; }
+.ev-abt thead th { white-space: nowrap; }
+.ev-abt thead th svg { display: inline-block; }

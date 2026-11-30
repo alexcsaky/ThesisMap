@@ -208,3 +208,10 @@
 .tp-filters .link-btn svg { width: 12px; height: 12px; }
 .tp-none { padding: 4px 0; }
 .cx-inf .inference-label, .tp-filters .inference-label { height: 18px; padding: 0 6px; }
+/* an answered crux folds to its step name */
+.crux-card.is-past { padding: 10px 16px; }
+.crux-card.is-past > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+.crux-card.is-past > summary::-webkit-details-marker { display: none; }
+.crux-card.is-past > summary::before { content: ""; flex: none; width: 6px; height: 6px; border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint); transform: rotate(-45deg); transition: transform var(--t-in) var(--ease); }
+.crux-card.is-past[open] > summary::before { transform: rotate(45deg); }
+.crux-card.is-past[open] { padding-bottom: 14px; }

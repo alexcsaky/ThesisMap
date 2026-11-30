@@ -203,7 +203,7 @@ function glanceHtml(x, run) {
   const claimed = (o.claims || []).filter((c) => c.text).length;
   const R = x.research || {};
   const t = R.claims?.tally || {};
-  const cnt = (badge, n, attrs) => `<button type="button" class="op-cnt${n ? '' : ' zero'}" ${attrs}>${badge}<b>${num(n)}</b></button>`;
+  const cnt = (badge, n, attrs) => `<button type="button" class="op-cnt${n ? '' : ' zero'}" ${attrs}>${badge.replace(/<\/span>$/, `<b>${num(n)}</b></span>`)}</button>`;
   const tools = R.ran_at ? TALLY.filter((k) => t[k]).map((k) => cnt(verdictBadge(k), t[k], `data-vfilter="${esc(k)}" aria-pressed="false" title="Show these claims"`)).join('') : '';
   return `<div class="op-glance">
       ${cnt(verifiedBadge(), verified, 'data-open="op-det-claims" title="Platform records"')}

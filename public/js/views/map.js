@@ -60,8 +60,8 @@ export async function render(host, { query }) {
           <div class="map-legend" aria-label="Key">
             <span class="lg-item" title="Your stance: agrees with the standard argument">${stanceGlyph('agree')}Agrees</span>
             <span class="lg-item" title="You were not asked about this step">${stanceGlyph('unanswered')}Not asked</span>
-            <span class="lg-item" title="The path an option's fit rests on"><svg class="lg-path" viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4h20" stroke="var(--accent)" stroke-width="2.4"/></svg>Fit rests on</span>
-            <span class="lg-item" title="An option's other paths"><svg class="lg-path" viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4h20" stroke="var(--accent-line)" stroke-width="1.2"/></svg>Other path</span>
+            <span class="lg-item lg-edge" title="The path an option's fit rests on"><svg class="lg-path" viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4h20" stroke="var(--accent)" stroke-width="2.4"/></svg>Fit rests on</span>
+            <span class="lg-item lg-edge" title="An option&apos;s other paths"><svg class="lg-path" viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4h20" stroke="var(--accent-line)" stroke-width="1.2"/></svg>Other path</span>
           </div>
           <button class="btn sm ghost" type="button" data-words aria-pressed="false" title="Show the full text of your words">${icon('quote')}<span>Full words</span></button>
         </div>
