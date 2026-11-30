@@ -310,10 +310,11 @@ const actions = {
   closePanel, openShortlist,
   openOption(id, opts = {}) {
     const nid = `o:${id}`;
-    state.selected = state.lastL?.byId[nid] ? nid : null;
     state.filter = null;
     openSheet('option', id, { fromList: !!opts.fromList });
-    draw();
+    draw(); // an option behind "+N more" is brought onto the map while its sheet is open
+    state.selected = state.lastL?.byId[nid] ? nid : null;
+    if (state.selected) draw();
     if (state.selected && !isPhone()) setTimeout(() => ensureVisible(nid), 60);
   },
   clearFilter() { state.filter = null; state.selected = null; draw(); refreshPanel(); },
