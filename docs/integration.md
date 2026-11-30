@@ -38,7 +38,7 @@ A caller's mistake is a 400 with `{ "error": "..." }` in plain words (for exampl
 }
 ```
 
-`opportunities` accepts the simple upload shape above (or full ThesisMap records). Returns the shortlist with gate checks and fit reasons per option, and whether the fallback was used.
+`opportunities` accepts the simple upload shape above (or full ThesisMap records). Returns the shortlist with gate checks and fit reasons per option, and whether the fallback was used. A gate pass by exception (a small first ask with little public record) has `little_public_record: true` on the gate and `by_exception: true` on its `track` check; treat it as a chance, not a track record. Each option's `fit.per_template` gives each threat model's weight and best path; the path the fit rests on is the best path of the threat model with the highest `weight × tfit`.
 
 ## Private stack uploads (UI and API)
 
@@ -49,7 +49,7 @@ A caller's mistake is a 400 with `{ "error": "..." }` in plain words (for exampl
 ## Decision log
 
 - `GET /api/sessions/{id}/export`: one session (beliefs verbatim, inferences, first read, what was shown with the config used, decisions).
-- `GET /api/log/export?format=json|csv`: all sessions.
+- `GET /api/log/export?format=json|csv`: all sessions. The CSV has one row per decision, with `tool_rank`, `gate_passed` (as the shortlist showed it) and `gate_by_exception`.
 
 ## Session views (read-only; used by the console front end)
 
