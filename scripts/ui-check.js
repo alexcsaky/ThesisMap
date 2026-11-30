@@ -169,13 +169,19 @@ async function runViews(page, cur, ctxName, first, sessionId) {
   await step('pipeline', async () => { ph.pipeline = await visit(page, cur, ctxName, '03', 'pipeline', '#/pipeline'); });
   await step('pipeline-map', () => optionalClick(page, cur, ctxName, '03b', 'pipeline-map', '[data-tab="map"]', ph.pipeline));
   await step('paper', async () => {
-    const id = await page.evaluate(() => window.thesismap.state.results?.shortlist?.[0]?.id);
+    // The demo script's paper: the best-evidenced opportunity (most verified records, no small-ask waiver).
+    const id = await page.evaluate(() => {
+      const v = (o) => ['prior_grants', 'platform_funding', 'endorsements'].flatMap((k) => o.signals?.[k] || []).filter((x) => x.status === 'verified').length;
+      const waived = (g) => g.checks.some((c) => c.id === 'track' && c.result === 'pass' && !(g.verified_signals || []).length);
+      const list = window.thesismap.state.results?.shortlist || [];
+      return ([...list].filter((x) => x.gate.passed && !waived(x.gate)).sort((a, b) => v(b.opportunity) - v(a.opportunity))[0] || list[0])?.id;
+    });
     if (!id) throw new Error('no shortlist item to open');
     ph.paper = await visit(page, cur, ctxName, '04', 'paper', `#/paper/${encodeURIComponent(id)}`);
     if (!first || ph.paper) return;
     for (const s of ['#dec-amount', '#dec-note', '[data-decide="fund"]']) if (!(await page.locator(s).count())) throw new Error(`decision form: ${s} missing`);
-    await page.fill('#dec-amount', '40k');
-    await page.fill('#dec-note', 'Strong team; fits the evaluations step.');
+    await page.fill('#dec-amount', '18k');
+    await page.fill('#dec-note', 'Verified record and two named endorsements; fits the interpretability step.');
     await page.click('[data-decide="fund"]');
     if (await page.locator('#dec-confirm').count()) await page.click('#dec-confirm'); // above the small-ask waiver ceiling
     await page.waitForFunction(() => window.thesismap.state.session.decisions.length >= 1, null, { timeout: 10_000 });
