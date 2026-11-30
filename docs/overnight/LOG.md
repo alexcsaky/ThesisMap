@@ -46,3 +46,4 @@
 - **Mon 30 Nov 03:50 PST** · Step sheet: 'What if you are wrong?' with the flip button now sits right after the funder's position, above the fold.
 - **Mon 30 Nov 03:55 PST** · Phone results keep the funder's core sentences (what they want to change, how it goes wrong) in view; only the other answers fold away.
 - **Mon 30 Nov 03:59 PST** · Keyboard and mouse controls card (press ? or the ? button in the zoom stack).
+- **Mon 30 Nov 04:04 PST** · Reveal choreography: each bundled route draws itself from its station to its group, one after another, before the options settle at the ends (skipped under reduced motion).

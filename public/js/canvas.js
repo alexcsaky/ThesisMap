@@ -129,6 +129,13 @@ export function render(L, ctx) {
       const tgt = S.nodeEls.get(l.to)?.el.style.getPropertyValue('--enter-delay');
       if (tgt) el.style.setProperty('--enter-delay', tgt);
       setTimeout(() => { el.classList.remove('enter'); el.style.removeProperty('--enter-delay'); }, 900 + (parseInt(tgt, 10) || 0));
+      // the reveal: each bundled route draws itself from its station to its group of options
+      if ((l.kind === 'bundle' || l.kind === 'line') && !reducedMotion() && S.L && document.body.dataset.stage) {
+        el.dataset.draw = '1';
+        const d = l.kind === 'line' ? 0 : 200 + 60 * [...S.linkEls.keys()].filter((k) => k.includes('>x:')).length;
+        el.style.setProperty('--draw-delay', `${d}ms`);
+        setTimeout(() => { delete el.dataset.draw; el.querySelector('.main')?.removeAttribute('pathLength'); }, 1400 + d);
+      }
     }
     el.setAttribute('class', linkClass(l, ctx) + (el.classList.contains('enter') ? ' enter' : ''));
     el.style.setProperty('--tm', tmColour(l.template));
@@ -408,6 +415,7 @@ function drawLinks(P) {
       if (t && t.textContent !== title) t.textContent = title;
     }
     el.querySelectorAll('.main,.halo').forEach((p) => p.setAttribute('d', d));
+    if (el.dataset.draw) el.querySelector('.main')?.setAttribute('pathLength', '1');
     if (l.kind === 'line') el.querySelector('.std').setAttribute('d', std || '');
   }
 }
