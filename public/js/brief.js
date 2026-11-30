@@ -311,7 +311,8 @@ function s3(s) {
   const intro = passage(`<p class="lede">You were asked about the cruxes of your threat models: the steps on which informed people disagree. On ${words(items.length)} of them you depart from the standard argument. Each is set out with the standard view and its source, your stance in your own words, and what follows for funding.</p>${agreed.length ? `<p class="muted small sans">You accepted the standard argument on: ${agreed.join('; ')}.</p>` : ''}`);
   return intro + items.map((it, i) => {
     const stdSrc = it.crux?.standard_source ? (it.t.sources || []).find((x) => x.url === it.crux.standard_source) || { url: it.crux.standard_source, title: it.crux.standard_source } : null;
-    const depSrc = it.dep?.source ? { url: it.dep.source, title: it.dep.source_title || it.dep.source } : null;
+    // The challenge's source: the library's full record (author, year) where there is one, so the reader sees who argues it.
+    const depSrc = it.dep?.source ? (it.t.sources || []).find((x) => x.url === it.dep.source) || { url: it.dep.source, title: it.dep.source_title || it.dep.source } : null;
     const weight = ctx?.config?.fit?.step_weight?.[it.pos];
     return passage(`<h3 class="sub"><span class="subn">3.${i + 1}</span> ${esc(it.step?.label || '')}</h3>
       <p class="faint small sans">${esc(it.t.name)}${it.crux ? ` · the crux: ${ty(it.crux.question)}` : ''}</p>
@@ -322,7 +323,7 @@ function s3(s) {
       ${it.dep ? `<p class="dep-follow"><span class="label">If that challenge is right</span> ${ty(it.dep.implication || '')}</p>` : ''}
       ${optionsForStep(it.t.id, it.step?.id)}`,
       `<div class="m-note"><span class="label">Your position</span><span aria-hidden="true">${STATE_MARK[it.pos] || ''}</span> ${esc(cap(STATE_WORD[it.pos] || it.pos))}.</div>
-       ${it.dep ? `<div class="m-note"><span class="label">A known challenge</span>${ty(it.dep.view)} ${depSrc ? refs.cite(depSrc) : '<span class="faint">(no source recorded in the library)</span>'}</div>` : ''}
+       ${it.dep ? `<div class="m-note"><span class="label">A known challenge</span>${ty(it.dep.view)}${depSrc?.author ? ` <span class="faint">— ${esc(depSrc.author.split(',')[0])}${depSrc.year ? `, ${esc(depSrc.year)}` : ''}</span>` : ''} ${depSrc ? refs.cite(depSrc) : '<span class="faint">(no source recorded in the library)</span>'}</div>` : ''}
        <div class="inference"><span class="label">How the tool uses this</span>Options addressing this step are weighted ${weight != null ? `×${esc(weight)}` : 'down'} rather than ×1 when ranked for fit.</div>`);
   }).join('');
 }

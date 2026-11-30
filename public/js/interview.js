@@ -163,7 +163,7 @@ function departureAside(t) {
   return `<aside class="crux depart" aria-label="A considered reply">
     <p class="kicker">A known challenge to the standard view</p>
     <p class="crux-view">${ty(d.view)}</p>
-    <p class="crux-src"><span class="label">Who argues it</span> ${d.source ? link(d.source, d.source_title ? curly(d.source_title) : d.source) : '<span class="faint">No source is recorded for this challenge in the ThesisMap library.</span>'}</p>
+    <p class="crux-src"><span class="label">Who argues it</span> ${d.source ? `${link(d.source, d.source_title ? curly(d.source_title) : d.source)}${(() => { const r = state.library?.templateById?.[t.ref?.template]?.sources?.find((x) => x.url === d.source); return r?.author ? ` — ${esc(r.author)}` : ''; })()}` : '<span class="faint">No source is recorded for this challenge in the ThesisMap library.</span>'}</p>
     ${d.implication ? `<p class="crux-q"><span class="label">If that challenge is right</span> ${ty(d.implication)}</p>` : ''}
     ${!m ? `<p class="iv-q">${esc(t.text)}</p>` : ''}
   </aside>`;
