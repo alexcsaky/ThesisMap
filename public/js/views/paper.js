@@ -222,13 +222,15 @@ function decisionHtml(x, pack = false) {
   const last = all.at(-1);
   return `<div class="decision-block">
     <div class="kicker">Committee decision</div>
-    ${pack ? '' : `<div class="opts no-print" role="group" aria-label="Decision">
+    ${pack ? '' : `<p class="small no-print" style="margin:4px 0 8px">Enter the amount and the reason first; choosing a decision minutes it at once, with the evidence as it stands.</p>
+    <div class="fields no-print"><label class="sr" for="dec-amount">Amount</label><input id="dec-amount" inputmode="numeric" placeholder="Amount, e.g. 40k" value="${last?.amount ? esc(Math.round(last.amount).toLocaleString('en-GB')) : ''}">
+      <label class="sr" for="dec-note">Reason</label><input id="dec-note" placeholder="Reason, in your words (recorded verbatim)"></div>
+    <div class="opts no-print" role="group" aria-label="Decision">
       <button class="btn" type="button" data-decide="fund" aria-pressed="${last?.decision === 'fund'}">Fund</button>
       <button class="btn" type="button" data-decide="maybe" aria-pressed="${last?.decision === 'maybe'}">Hold for discussion</button>
       <button class="btn" type="button" data-decide="pass" aria-pressed="${last?.decision === 'pass'}">Decline</button>
     </div>
-    <div class="fields no-print"><label class="sr" for="dec-amount">Amount</label><input id="dec-amount" inputmode="numeric" placeholder="Amount, e.g. 40k" value="${last?.amount ? esc(Math.round(last.amount).toLocaleString('en-GB')) : ''}">
-      <label class="sr" for="dec-note">Reason</label><input id="dec-note" placeholder="Reason, in your words (recorded verbatim)"></div><div id="dec-confirm-box"></div>`}
+    <div id="dec-confirm-box"></div>`}
     <div class="record">${all.length ? all.map((d) => `<div>Minuted ${esc(dateTime(d.at))}: <span class="decided-tag ${esc(d.decision)}">${esc(decisionName(d.decision))}</span>${d.amount ? ` <b class="num">${money(d.amount)}</b>` : ''}${d.note ? ` · <span class="quote">“${esc(d.note)}”</span>` : ''}</div>`).join('') : 'No decision minuted yet. Each decision is minuted with the state of the evidence at that moment.'}</div>
   </div>`;
 }
