@@ -1,0 +1,83 @@
+// Shared helpers. All applicant and funder text is untrusted: interpolate it only through esc(), links only through link()/safeUrl().
+import { icon } from './icons.js';
+
+export const $ = (s, el = document) => el.querySelector(s);
+export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const safeUrl = (u) => (/^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : null);
+export const link = (u, text, cls = '') => (safeUrl(u) ? `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer"${cls ? ` class="${cls}"` : ''}>${esc(text)}</a>` : esc(text));
+/** A small "source ↗" link; renders nothing when the URL is unsafe or missing. */
+export const srcLink = (u, text = 'Source') => (safeUrl(u) ? `<a class="src-link" href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${esc(text)}${icon('external')}</a>` : '');
+
+export const money = (n) => (n == null || isNaN(n) ? '—' : n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '')}m` : n >= 1e3 ? `$${Math.round(n / 1e3)}k` : `$${Math.round(n)}`);
+export const moneyFull = (n) => (n == null || isNaN(n) ? '—' : `$${Math.round(n).toLocaleString('en-GB')}`);
+export const num = (n) => (n == null || isNaN(n) ? '—' : Number(n).toLocaleString('en-GB'));
+export const pct = (x, digits = 0) => (x == null || isNaN(x) ? '—' : `${(x * 100).toFixed(digits)}%`);
+export const fit100 = (x) => (x == null ? '—' : Math.round(x * 100));
+
+const D = (v) => (v instanceof Date ? v : new Date(v));
+export const fmtDate = (v) => (v ? D(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
+export const fmtShortDate = (v) => (v ? D(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '—');
+export const fmtDateTime = (v) => (v ? D(v).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—');
+export const fmtTime = (v) => (v ? D(v).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '—');
+export function relTime(v, now = Date.now()) {
+  if (!v) return '—';
+  const s = Math.round((D(v).getTime() - now) / 1000);
+  const a = Math.abs(s);
+  const rtf = new Intl.RelativeTimeFormat('en-GB', { numeric: 'auto' });
+  if (a < 60) return rtf.format(s, 'second');
+  if (a < 3600) return rtf.format(Math.round(s / 60), 'minute');
+  if (a < 86400) return rtf.format(Math.round(s / 3600), 'hour');
+  if (a < 86400 * 45) return rtf.format(Math.round(s / 86400), 'day');
+  return rtf.format(Math.round(s / (86400 * 30)), 'month');
+}
+export const plural = (n, one, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`;
+export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+export const debounce = (fn, ms = 150) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+
+export const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } },
+  del(k) { try { localStorage.removeItem(k); } catch { /* storage unavailable */ } },
+};
+
+// ---------- status vocabulary (kept exactly as the product defines it) ----------
+export const VERDICT = {
+  supported: { label: 'supported by tool research', cls: 'research' },
+  'partly supported': { label: 'partly supported', cls: 'partly' },
+  contradicted: { label: 'contradicted', cls: 'contradicted' },
+  'not found': { label: 'not found', cls: 'notfound' },
+  'could not check': { label: 'could not check', cls: 'unchecked' },
+};
+export const verdictBadge = (v) => { const x = VERDICT[v] || { label: v, cls: 'neutral' }; return `<span class="badge ${x.cls}">${esc(x.label)}</span>`; };
+export const claimedBadge = () => '<span class="badge claimed">claimed by applicant</span>';
+export const verifiedBadge = (label = 'verified') => `<span class="badge verified">${icon('check')}${esc(label)}</span>`;
+export const privateBadge = () => `<span class="badge private">${icon('lock')}your data · local</span>`;
+export const gateBadge = (passed) => (passed ? `<span class="badge pass">${icon('check')}Passes gate</span>` : `<span class="badge fail">${icon('x')}Fails gate</span>`);
+export const CHECK_ICON = { pass: 'check', fail: 'x', unknown: 'question', 'n/a': 'minus' };
+export const checkCls = (r) => (r === 'n/a' ? 'na' : r);
+export const gateDots = (checks) => `<span class="gate-dots" aria-hidden="true">${checks.map((c) => `<i class="${checkCls(c.result)}"></i>`).join('')}</span>`;
+export const fitMeter = (score) => `<span class="fit-meter" title="Fit to your threat models (0 to 100)"><span class="bar"><span style="width:${Math.max(0, Math.min(100, Math.round((score || 0) * 100)))}%"></span></span><span class="val">${fit100(score)}</span></span>`;
+export const STANCE = { agree: 'Agrees with the usual argument', partly: 'Partly differs', depart: 'Differs', reject_framing: 'Rejects the framing', emphasised: 'Agrees, and stresses it', unanswered: 'Not asked', skipped: 'Skipped' };
+export const stanceLabel = (s) => STANCE[s] || String(s || '').replace(/_/g, ' ');
+export const DECISION = { fund: { label: 'Fund', cls: 'pass' }, maybe: { label: 'Maybe', cls: 'warn' }, pass: { label: 'Pass', cls: 'neutral' } };
+
+export function emptyState({ ic = 'info', title, body = '', actions = '' }) {
+  return `<div class="empty"><div class="ill">${icon(ic)}</div><h3>${esc(title)}</h3>${body ? `<p>${body}</p>` : ''}${actions ? `<div class="actions">${actions}</div>` : ''}</div>`;
+}
+export const skeletonRows = (n = 6) => Array.from({ length: n }, (_, i) => `<div class="skel line" style="width:${60 + ((i * 37) % 40)}%"></div>`).join('');
+
+export async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {
+    const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; } ta.remove(); return ok;
+  }
+}
+/** Parse "40k", "$1.2m", "12,000" into a number, or null. */
+export function parseAmount(raw) {
+  const m = String(raw || '').match(/([\d.,]+)\s*(k|m)?/i);
+  if (!m) return null;
+  const v = parseFloat(m[1].replace(/,/g, ''));
+  if (isNaN(v)) return null;
+  return v * (m[2]?.toLowerCase() === 'k' ? 1e3 : m[2]?.toLowerCase() === 'm' ? 1e6 : 1);
+}

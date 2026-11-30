@@ -1,0 +1,94 @@
+// JSON API client and the shared client-side state. Same-origin, relative URLs only.
+import { store } from './util.js';
+
+export async function api(path, opts = {}) {
+  const res = await fetch(path, { headers: { 'content-type': 'application/json' }, ...opts, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(data.error || `HTTP ${res.status}`); e.status = res.status; throw e; }
+  return data;
+}
+
+const listeners = new Set();
+export const state = {
+  session: null,     // current session (thesis)
+  library: null,     // { templates, interventions, templateById }
+  status: null,      // /api/status
+  results: null,     // /results payload for the current session
+  pipeline: null,    // /pipeline payload
+  overview: null,    // /overview payload
+  demo: false,       // demo persona running
+  statuses: {},      // template confirm selections in progress
+};
+export const onChange = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
+export const emit = (what) => listeners.forEach((fn) => { try { fn(what); } catch (e) { console.error(e); } });
+
+export const hasFirstRead = () => !!state.session?.first_read;
+export const sid = () => state.session?.id;
+
+export async function loadStatus() { state.status = await api('/api/status'); emit('status'); return state.status; }
+export async function loadLibrary() {
+  if (state.library) return state.library;
+  const lib = await api('/api/library');
+  state.library = { ...lib, templateById: Object.fromEntries(lib.templates.map((t) => [t.id, t])), interventionById: Object.fromEntries(lib.interventions.map((i) => [i.id, i])) };
+  return state.library;
+}
+export const templateName = (id) => (id === 'own-chain' ? 'Your own chain' : state.library?.templateById?.[id]?.name || id);
+
+function clearDerived() { state.results = null; state.pipeline = null; state.overview = null; }
+
+export function setSession(s) {
+  const changedId = state.session?.id !== s?.id;
+  const gotFirstRead = !state.session?.first_read && s?.first_read;
+  state.session = s;
+  if (changedId || gotFirstRead) clearDerived();
+  if (s?.id) store.set('thesismap.session', s.id);
+  emit('session');
+}
+export async function newSession(persona = null) {
+  state.statuses = {};
+  const s = await api('/api/sessions', { method: 'POST', body: { persona } });
+  setSession(s);
+  return s;
+}
+export async function openSession(id) {
+  const s = await api(`/api/sessions/${encodeURIComponent(id)}`);
+  setSession(s);
+  return s;
+}
+export async function reply(input) {
+  const s = await api(`/api/sessions/${sid()}/reply`, { method: 'POST', body: input });
+  setSession(s);
+  return s;
+}
+
+export async function getResults(force = false) {
+  if (!hasFirstRead()) return null;
+  if (!state.results || force) {
+    state.results = await api(`/api/sessions/${sid()}/results`);
+    // The server records what was shown; refresh the session so decisions and "shown" stay in step.
+    state.session = await api(`/api/sessions/${sid()}`);
+  }
+  return state.results;
+}
+export async function getPipeline(force = false) {
+  if (!hasFirstRead()) return null;
+  if (!state.pipeline || force) state.pipeline = await api(`/api/sessions/${sid()}/pipeline`);
+  return state.pipeline;
+}
+export async function getOverview(force = false) {
+  if (!hasFirstRead()) return null;
+  if (!state.overview || force) state.overview = await api(`/api/sessions/${sid()}/overview`);
+  return state.overview;
+}
+export const getOpportunity = (oid) => api(`/api/sessions/${sid()}/opportunities/${encodeURIComponent(oid)}`);
+
+/** Record a decision. Makes sure the results were shown first, so the log keeps the tool's rank. */
+export async function decide(opportunityId, decision, amount = null, note = '') {
+  if (!state.results) await getResults();
+  const s = await api(`/api/sessions/${sid()}/decision`, { method: 'POST', body: { opportunity_id: opportunityId, decision, amount, note } });
+  state.session = s;
+  state.pipeline = null; state.overview = null;
+  emit('decision');
+  return s;
+}
+export const latestDecision = (oid) => [...(state.session?.decisions || [])].reverse().find((d) => d.opportunity_id === oid) || null;

@@ -20,6 +20,7 @@ import { loadAllResearch, enqueueResearch, researchState } from './research/runn
 import { draftRfp } from './research/gaps.js';
 import { buildPortfolio } from './portfolio.js';
 import { evaluationSummary, blindSetCsv, importRatings } from './evaluation.js';
+import { pipelineRows, overviewFigures } from './console.js';
 
 const PORT = Number(process.env.PORT || 3000);
 const PUB = join(ROOT, 'public');
@@ -97,7 +98,7 @@ function results(s) {
 }
 
 // ---------- HTTP plumbing ----------
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.csv': 'text/csv' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.csv': 'text/csv', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.webm': 'video/webm', '.png': 'image/png' };
 function send(res, code, body, type = 'application/json') {
   res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' });
   res.end(type === 'application/json' ? JSON.stringify(body) : body);
@@ -202,6 +203,28 @@ route('POST', '/api/sessions/:id/rfp', async (req, p) => {
   const gap = r.gaps[Number(b.index) || 0];
   return gap ? draftRfp(gap, s.funder) : { error: 'no such gap', _code: 404 };
 });
+// ---------- console views (additive; read-only summaries of the same ranking) ----------
+function rankFor(s) { return rank(allOpportunities(), funderFor(s), reliabilityAdapter); }
+function withFirstRead(p, fn) {
+  const s = loadSession(p.id);
+  if (!s) return { error: 'not found', _code: 404 };
+  if (!s.first_read) return { error: 'Record your first read before seeing recommendations.', _code: 409 };
+  return fn(s);
+}
+route('GET', '/api/sessions/:id/pipeline', (req, p) => withFirstRead(p, (s) => {
+  const ranked = rankFor(s);
+  return { counts: ranked.counts, fallback_used: ranked.fallback_used, data_as_of: publicOpportunities().generated_at, budget: s.funder.money?.total_budget || null, typical_grant: s.funder.money?.typical_grant?.best || null, rows: pipelineRows(ranked, s) };
+}));
+route('GET', '/api/sessions/:id/overview', (req, p) => withFirstRead(p, (s) => overviewFigures(rankFor(s), s, { dataAsOf: publicOpportunities().generated_at, templates: sessionTemplates(s) })));
+route('GET', '/api/sessions/:id/opportunities/:oid', (req, p) => withFirstRead(p, (s) => {
+  const ranked = rankFor(s);
+  const oid = decodeURIComponent(p.oid);
+  const r = ranked.all.find((x) => x.id === oid);
+  if (!r) return { error: 'not found', _code: 404 };
+  const i = ranked.shortlist.findIndex((x) => x.id === oid);
+  const close = !r.excluded && r.fit.score >= ranked.config_snapshot.fit.close_match_threshold;
+  return { ...slim(i >= 0 ? ranked.shortlist[i] : r), shortlist_rank: i >= 0 ? i + 1 : null, close_match: close, fit_threshold: ranked.config_snapshot.fit.close_match_threshold };
+}));
 route('GET', '/api/eval', () => evaluationSummary());
 route('GET', '/api/eval/blind-set', (req, p, url) => {
   const s = [...listSessions()].filter((x) => x.first_read).sort((a, b) => b.created_at.localeCompare(a.created_at))[0];

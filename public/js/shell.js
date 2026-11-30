@@ -1,0 +1,331 @@
+// App shell: router, sidebar, top bar, status foot, command palette, toasts, theme.
+import { $, $$, esc, store, money, num, fmtDate, fmtDateTime, relTime, emptyState, debounce } from './util.js';
+import { icon, brandMark } from './icons.js';
+import { api, state, onChange, hasFirstRead, getPipeline, newSession, openSession, loadStatus } from './api.js';
+
+export const NAV = [
+  { group: 'Workspace', items: [
+    { id: 'overview', label: 'Overview', ic: 'overview' },
+    { id: 'thesis', label: 'Thesis', ic: 'thesis' },
+    { id: 'pipeline', label: 'Pipeline', ic: 'pipeline', locked: true },
+    { id: 'map', label: 'Map', ic: 'map', locked: true },
+    { id: 'portfolio', label: 'Portfolio', ic: 'portfolio', locked: true },
+    { id: 'gaps', label: 'Gaps', ic: 'gaps', locked: true },
+  ] },
+  { group: 'Records', items: [
+    { id: 'decisions', label: 'Decisions', ic: 'decisions' },
+    { id: 'evaluation', label: 'Evaluation', ic: 'evaluation' },
+  ] },
+  { group: 'Platform', items: [
+    { id: 'data', label: 'Data and connections', ic: 'data' },
+  ] },
+];
+const ALL = NAV.flatMap((g) => g.items);
+export const STAGE_LABEL = { goal: 'Goal', worry: 'How it goes wrong', worry_more: 'How it goes wrong', confirm: 'Threat models', crux: 'Cruxes', past: 'Past grants', grant_size: 'Grant size', budget: 'Budget', constraints: 'Constraints', summary: 'Summary', first_read: 'First read', results: 'First read locked' };
+
+const VIEWS = {
+  overview: () => import('./views/overview.js'),
+  thesis: () => import('./views/thesis.js'),
+  pipeline: () => import('./views/pipeline.js'),
+  opportunity: () => import('./views/opportunity.js'),
+  map: () => import('./views/map.js'),
+  portfolio: () => import('./views/portfolio.js'),
+  gaps: () => import('./views/gaps.js'),
+  decisions: () => import('./views/decisions.js'),
+  evaluation: () => import('./views/evaluation.js'),
+  data: () => import('./views/data.js'),
+};
+
+// ---------- routing ----------
+export function parseHash(h = location.hash) {
+  const raw = h.replace(/^#\/?/, '');
+  const [path, qs = ''] = raw.split('?');
+  const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
+  const query = Object.fromEntries(new URLSearchParams(qs));
+  let name = parts[0] || '';
+  let id = parts[1] || null;
+  if (name === 'pipeline' && id) name = 'opportunity';
+  if (!VIEWS[name]) name = '';
+  return { name, id, query, parts };
+}
+export function href(name, id = null, query = null) {
+  let h = `#/${name}`;
+  if (id) h += `/${encodeURIComponent(id)}`;
+  if (query) { const q = new URLSearchParams(Object.entries(query).filter(([, v]) => v != null && v !== '')).toString(); if (q) h += `?${q}`; }
+  return h;
+}
+export function navigate(name, id = null, query = null, { replace = false } = {}) {
+  const h = href(name, id, query);
+  if (replace) history.replaceState(null, '', h); else if (location.hash !== h) location.hash = h; else route();
+  if (replace) route();
+}
+
+let cleanup = null;
+let routeSeq = 0;
+export async function route() {
+  const seq = ++routeSeq;
+  let r = parseHash();
+  if (!r.name) { history.replaceState(null, '', hasFirstRead() || !state.session ? '#/overview' : '#/thesis'); r = parseHash(); }
+  closeNav();
+  const navId = r.name === 'opportunity' ? 'pipeline' : r.name;
+  $$('.nav a').forEach((a) => a.setAttribute('aria-current', a.dataset.id === navId ? 'page' : 'false'));
+  renderCrumbs(r);
+  if (typeof cleanup === 'function') { try { cleanup(); } catch (e) { console.error(e); } }
+  cleanup = null;
+  const el = $('#view');
+  const meta = ALL.find((x) => x.id === navId);
+  $('#content').classList.toggle('wide', ['thesis', 'map'].includes(r.name));
+  if (meta?.locked && !hasFirstRead()) { el.innerHTML = `<div class="view">${lockedState(meta)}</div>`; wireLocked(el); return; }
+  el.innerHTML = '<div class="view" aria-busy="true"><div class="skel" style="height:30px;width:260px;margin-bottom:24px"></div><div class="grid cols-4">' + '<div class="skel block"></div>'.repeat(4) + '</div><div class="skel" style="height:320px;margin-top:16px"></div></div>';
+  try {
+    const mod = await VIEWS[r.name]();
+    if (seq !== routeSeq) return;
+    const host = document.createElement('div');
+    host.className = 'view';
+    el.replaceChildren(host);
+    cleanup = await mod.render(host, { id: r.id, query: r.query, route: r });
+    if (seq !== routeSeq && typeof cleanup === 'function') cleanup();
+  } catch (e) {
+    console.error(e);
+    if (seq !== routeSeq) return;
+    el.innerHTML = `<div class="view">${emptyState({ ic: 'warn', title: 'This screen could not load', body: esc(e.message || String(e)), actions: `<button class="btn" data-retry>${icon('refresh')}Try again</button>` })}</div>`;
+    $('[data-retry]', el)?.addEventListener('click', route);
+  }
+  document.title = `${meta?.label || 'ThesisMap'} · ThesisMap`;
+}
+
+function lockedState(meta) {
+  const s = state.session;
+  const stage = s ? STAGE_LABEL[s.stage] || s.stage : null;
+  return `<div class="page-head"><div class="titles"><h1>${esc(meta.label)}</h1><p class="desc">Recommendations stay hidden until you have recorded your first read, so your own judgement is on the record before the tool's.</p></div></div>
+  <div class="card">${emptyState({ ic: 'lock', title: `${meta.label} unlocks after your first read`,
+    body: s ? `Your thesis is at <b>${esc(stage)}</b>. Finish the conversation and say what you would fund today; it is locked once recorded, then this screen fills in.` : 'Start a thesis: a short conversation about what you want to change, how you think AI goes wrong and what you give per grant.',
+    actions: `<a class="btn primary" href="#/thesis">${icon('thesis')}${s ? 'Continue the thesis' : 'Start a thesis'}</a><button class="btn" data-demo>${icon('play')}Play the demo persona</button>` })}</div>`;
+}
+function wireLocked(el) { $('[data-demo]', el)?.addEventListener('click', () => startDemo()); }
+
+export async function startDemo() {
+  const { playDemo } = await import('./demo.js');
+  playDemo();
+}
+
+// ---------- shell markup ----------
+export function mountShell() {
+  document.body.innerHTML = `
+  <a class="sr-only" href="#view">Skip to content</a>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#/overview">${brandMark}<span class="brand-name">ThesisMap</span><span class="brand-env">Console</span></a>
+      <div class="thesis-wrap" style="position:relative">
+        <button class="thesis-switch" id="thesis-switch" aria-haspopup="true" aria-expanded="false"><span class="thesis-avatar" id="thesis-avatar">–</span><span><span class="t1" id="thesis-t1">No thesis yet</span><br><span class="t2" id="thesis-t2">Start one to begin</span></span>${icon('selector')}</button>
+        <div class="popover hidden" id="thesis-menu" role="menu"></div>
+      </div>
+      <nav class="nav">${NAV.map((g) => `<div class="nav-group"><div class="nav-label">${esc(g.group)}</div>${g.items.map((it) => `<a href="#/${it.id}" data-id="${it.id}">${icon(it.ic)}<span>${esc(it.label)}</span><span class="count" data-count="${it.id}"></span></a>`).join('')}</div>`).join('')}</nav>
+      <section class="sys" aria-label="System status">
+        <div class="sys-title"><span class="overline">System</span><button class="btn ghost sm icon" id="sys-refresh" title="Refresh status" aria-label="Refresh status">${icon('refresh')}</button></div>
+        <ul class="sys-list" id="sys-list"><li><span class="dot"></span><span>Checking…</span></li></ul>
+      </section>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <button class="btn ghost icon menu-btn" id="menu-btn" aria-label="Open navigation">${icon('menu')}</button>
+        <div class="crumbs" id="crumbs"></div>
+        <button class="search-btn" id="search-btn" aria-label="Search and jump (Ctrl K)">${icon('search')}<span class="label">Jump to a screen or opportunity</span><span class="kbds"><kbd>${navigator.platform?.includes('Mac') ? '⌘' : 'Ctrl'}</kbd><kbd>K</kbd></span></button>
+        <span class="thesis-chip" id="thesis-chip"></span>
+        <button class="btn" id="demo-btn" title="Plays a fictional funder through the real flow">${icon('play')}<span>Demo persona</span></button>
+        <button class="btn ghost icon" id="theme-btn" aria-label="Switch colour theme">${icon('moon')}</button>
+      </header>
+      <main class="content" id="content"><div id="view" tabindex="-1"></div></main>
+    </div>
+  </div>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>`;
+
+  $('#menu-btn').addEventListener('click', openNav);
+  $('#search-btn').addEventListener('click', () => openPalette());
+  $('#theme-btn').addEventListener('click', toggleTheme);
+  $('#demo-btn').addEventListener('click', async () => { if (state.demo) { const { stopDemo } = await import('./demo.js'); stopDemo(); } else startDemo(); });
+  $('#sys-refresh').addEventListener('click', async () => { await loadStatus(); toast('Status refreshed'); });
+  $('#thesis-switch').addEventListener('click', toggleThesisMenu);
+  document.addEventListener('keydown', globalKeys);
+  window.addEventListener('hashchange', route);
+  onChange(() => { renderSidebar(); renderTopbar(); });
+  applyTheme();
+  renderSidebar();
+  renderTopbar();
+}
+
+function openNav() {
+  $('#app').classList.add('nav-open');
+  if (!$('#nav-scrim')) { const s = document.createElement('div'); s.className = 'scrim'; s.id = 'nav-scrim'; s.addEventListener('click', closeNav); document.body.appendChild(s); }
+  $('#sidebar a')?.focus();
+}
+function closeNav() { $('#app')?.classList.remove('nav-open'); $('#nav-scrim')?.remove(); }
+
+function renderCrumbs(r) {
+  const navId = r.name === 'opportunity' ? 'pipeline' : r.name;
+  const meta = ALL.find((x) => x.id === navId);
+  let html = `<span class="faint">ThesisMap</span><span class="sep">/</span><b>${esc(meta?.label || '')}</b>`;
+  if (r.name === 'opportunity') html = `<span class="faint">ThesisMap</span><span class="sep">/</span><a href="#/pipeline">Pipeline</a><span class="sep">/</span><b class="truncate" id="crumb-leaf" style="max-width:40ch">Opportunity</b>`;
+  $('#crumbs').innerHTML = html;
+}
+export function setCrumbLeaf(text) { const el = $('#crumb-leaf'); if (el) el.textContent = text; }
+
+export function renderSidebar() {
+  const s = state.session;
+  const st = state.status;
+  const unlocked = hasFirstRead();
+  $$('.nav a').forEach((a) => {
+    const meta = ALL.find((x) => x.id === a.dataset.id);
+    const c = a.querySelector('.count');
+    if (meta.locked && !unlocked) c.innerHTML = `<span title="Unlocks after your first read">${icon('lock', 'lock')}</span>`;
+    else c.textContent = '';
+  });
+  if (unlocked && state.pipeline) $('[data-count="pipeline"]').textContent = num(state.pipeline.rows.length);
+  if (s?.decisions?.length) $('[data-count="decisions"]').textContent = num(s.decisions.length);
+  if (s && !unlocked) $('[data-count="thesis"]').textContent = STAGE_LABEL[s.stage] || '';
+  // thesis switcher
+  if (s) {
+    $('#thesis-avatar').textContent = s.persona ? 'D' : 'T';
+    $('#thesis-t1').textContent = s.persona ? 'Demo persona' : 'Your thesis';
+    $('#thesis-t2').textContent = `${unlocked ? 'First read locked' : STAGE_LABEL[s.stage] || s.stage} · ${fmtDate(s.created_at)}`;
+  }
+  // system status
+  if (st) {
+    const asOf = st.data.generated_at;
+    const items = [
+      { on: st.data.count > 0, t: `${num(st.data.count)} open opportunities`, sub: asOf ? `Fetched ${relTime(asOf)} · Manifund ${num(st.data.sources?.manifund?.count ?? 0)}, grantmaking.ai ${num(st.data.sources?.grantmaking_ai?.count ?? 0)}` : 'Not fetched yet', title: asOf ? fmtDateTime(asOf) : '' },
+      { on: st.llm.enabled, t: `Claude ${st.llm.enabled ? 'on' : 'off'}`, sub: st.llm.enabled ? (st.llm.model || 'Model calls enabled') : 'Deterministic rules', title: st.llm.reason || st.llm.model || '' },
+      { on: st.reliability.configured, t: `Reliability API ${st.reliability.configured ? 'connected' : 'not connected'}`, sub: st.reliability.configured ? 'Background checks' : 'Stub until configured', title: st.reliability.note },
+      { on: st.private.applications + st.private.talent > 0, t: 'Private stack', sub: `${num(st.private.applications)} applications, ${num(st.private.talent)} people · local`, title: 'Stored only on this machine' },
+    ];
+    $('#sys-list').innerHTML = items.map((x) => `<li title="${esc(x.title)}"><span class="dot ${x.on ? 'on' : 'off'}"></span><span>${esc(x.t)}<span class="sub">${esc(x.sub)}</span></span></li>`).join('');
+  }
+}
+
+function renderTopbar() {
+  const s = state.session;
+  const chip = $('#thesis-chip');
+  if (!s) { chip.innerHTML = '<span class="dot off"></span>No thesis'; }
+  else if (hasFirstRead()) chip.innerHTML = `${icon('lock')}<span>First read locked ${esc(fmtDate(s.first_read.at))}</span>`;
+  else chip.innerHTML = `<span class="dot warn"></span><span>Thesis in progress · ${esc(STAGE_LABEL[s.stage] || s.stage)}</span>`;
+  chip.querySelector('svg')?.setAttribute('style', 'width:13px;height:13px;color:var(--pass)');
+  const db = $('#demo-btn');
+  db.innerHTML = state.demo ? `${icon('stop')}<span>Stop demo</span>` : `${icon('play')}<span>Demo persona</span>`;
+  db.classList.toggle('is-selected', state.demo);
+}
+
+// ---------- thesis switcher menu ----------
+async function toggleThesisMenu(ev) {
+  ev.stopPropagation();
+  const menu = $('#thesis-menu');
+  const btn = $('#thesis-switch');
+  if (!menu.classList.contains('hidden')) { closeThesisMenu(); return; }
+  menu.classList.remove('hidden'); btn.setAttribute('aria-expanded', 'true');
+  menu.innerHTML = '<div class="skel line"></div><div class="skel line"></div>';
+  let sessions = [];
+  try { sessions = await api('/api/sessions'); } catch { sessions = []; }
+  menu.innerHTML = `<div class="pop-label">Recent theses</div>${sessions.slice(0, 6).map((x) => `<button role="menuitem" class="pop-item${x.id === state.session?.id ? ' current' : ''}" data-open="${esc(x.id)}"><span class="thesis-avatar sm">${x.persona ? 'D' : 'T'}</span><span><span class="t1">${x.persona ? 'Demo persona' : 'Thesis'} <span class="faint">${esc(x.id.slice(0, 6))}</span></span><span class="t2">${esc(STAGE_LABEL[x.stage] || x.stage)} · ${esc(fmtDateTime(x.created_at))}${x.decisions ? ` · ${x.decisions} decisions` : ''}</span></span></button>`).join('') || '<div class="pop-label">None yet</div>'}
+    <div class="pop-sep"></div><button role="menuitem" class="pop-item" data-new>${icon('plus')}<span class="t1">New thesis</span></button><a role="menuitem" class="pop-item" href="#/decisions">${icon('decisions')}<span class="t1">All theses and decisions</span></a>`;
+  $$('[data-open]', menu).forEach((b) => b.addEventListener('click', async () => { closeThesisMenu(); await openSession(b.dataset.open); navigate(hasFirstRead() ? 'overview' : 'thesis'); }));
+  $('[data-new]', menu).addEventListener('click', async () => { closeThesisMenu(); await newThesis(); });
+  setTimeout(() => document.addEventListener('click', closeThesisMenu, { once: true }), 0);
+  menu.querySelector('.pop-item')?.focus();
+}
+function closeThesisMenu() { $('#thesis-menu')?.classList.add('hidden'); $('#thesis-switch')?.setAttribute('aria-expanded', 'false'); }
+
+export async function newThesis() {
+  if (state.demo) { const { stopDemo } = await import('./demo.js'); stopDemo(); }
+  await newSession();
+  navigate('thesis');
+  toast('New thesis started');
+}
+
+// ---------- theme ----------
+function applyTheme() {
+  const t = store.get('thesismap.theme');
+  if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  const dark = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const b = $('#theme-btn');
+  if (b) { b.innerHTML = icon(dark ? 'sun' : 'moon'); b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme'); b.title = b.getAttribute('aria-label'); }
+}
+function toggleTheme() {
+  const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  store.set('thesismap.theme', cur === 'dark' ? 'light' : 'dark');
+  applyTheme();
+  window.dispatchEvent(new Event('themechange'));
+}
+
+// ---------- toasts ----------
+export function toast(msg, { kind = 'ok', html = false, ms = 3200 } = {}) {
+  const el = document.createElement('div');
+  el.className = `toast ${kind}`;
+  el.innerHTML = `${icon(kind === 'error' ? 'warn' : kind === 'info' ? 'info' : 'check')}<div>${html ? msg : esc(msg)}</div>`;
+  $('#toasts').appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 200); }, ms);
+}
+
+// ---------- command palette ----------
+let pal = null;
+function globalKeys(e) {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal ? closePalette() : openPalette(); return; }
+  if (e.key === 'Escape') { if (pal) closePalette(); closeNav(); closeThesisMenu(); }
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
+  if (!typing && !pal && e.key === '/' ) { e.preventDefault(); openPalette(); }
+}
+async function paletteItems() {
+  const items = [];
+  for (const it of ALL) items.push({ group: 'Screens', label: it.label, ic: it.ic, hint: it.locked && !hasFirstRead() ? 'After first read' : '', run: () => navigate(it.id) });
+  items.push({ group: 'Actions', label: 'New thesis', ic: 'plus', run: newThesis });
+  items.push({ group: 'Actions', label: state.demo ? 'Stop the demo persona' : 'Play the demo persona', ic: 'play', run: async () => { if (state.demo) (await import('./demo.js')).stopDemo(); else startDemo(); } });
+  items.push({ group: 'Actions', label: 'Switch colour theme', ic: 'moon', run: toggleTheme });
+  items.push({ group: 'Actions', label: 'Export the decision log (CSV)', ic: 'download', run: () => { location.href = '/api/log/export?format=csv'; } });
+  if (hasFirstRead()) {
+    try {
+      const p = await getPipeline();
+      for (const r of p.rows) items.push({ group: 'Opportunities', label: r.title, ic: r.gate.passed ? 'shieldCheck' : 'shield', hint: `${r.gate.passed ? 'Passes gate' : 'Fails gate'} · fit ${Math.round(r.fit.score * 100)} · ${money(r.ask_min)}`, run: () => navigate('pipeline', r.id) });
+    } catch { /* pipeline unavailable */ }
+  }
+  return items;
+}
+export async function openPalette(initial = '') {
+  if (pal) return;
+  const scrim = document.createElement('div'); scrim.className = 'scrim'; scrim.addEventListener('click', closePalette);
+  const box = document.createElement('div'); box.className = 'palette'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Jump to');
+  box.innerHTML = `<div class="pal-input">${icon('search')}<input type="text" placeholder="Jump to a screen, opportunity or action…" aria-label="Search" role="combobox" aria-expanded="true" aria-controls="pal-list" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="pal-list" id="pal-list" role="listbox"><div class="skel line"></div></div><div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span></div>`;
+  document.body.append(scrim, box);
+  const prevFocus = document.activeElement;
+  pal = { scrim, box, prevFocus, sel: 0, items: [], shown: [] };
+  const input = $('input', box);
+  input.value = initial;
+  input.focus();
+  pal.items = await paletteItems();
+  if (!pal) return;
+  const draw = () => {
+    const q = input.value.trim().toLowerCase();
+    const words = q.split(/\s+/).filter(Boolean);
+    let shown = pal.items.filter((it) => words.every((w) => it.label.toLowerCase().includes(w) || (it.hint || '').toLowerCase().includes(w)));
+    if (!q) shown = shown.filter((it) => it.group !== 'Opportunities').concat(shown.filter((it) => it.group === 'Opportunities').slice(0, 6));
+    shown = shown.slice(0, 60);
+    pal.shown = shown; pal.sel = Math.min(pal.sel, Math.max(0, shown.length - 1));
+    let g = '';
+    $('.pal-list', box).innerHTML = shown.length ? shown.map((it, i) => `${it.group !== g ? `<div class="pal-group">${esc((g = it.group))}</div>` : ''}<div class="pal-item" role="option" id="pal-${i}" data-i="${i}" aria-selected="${i === pal.sel}">${icon(it.ic)}<span class="truncate">${esc(it.label)}</span>${it.hint ? `<span class="hint">${esc(it.hint)}</span>` : ''}</div>`).join('') : '<div class="pal-group">No matches</div>';
+    input.setAttribute('aria-activedescendant', shown.length ? `pal-${pal.sel}` : '');
+    $$('.pal-item', box).forEach((el) => { el.addEventListener('click', () => run(Number(el.dataset.i))); el.addEventListener('mousemove', () => { if (pal.sel !== Number(el.dataset.i)) { pal.sel = Number(el.dataset.i); mark(); } }); });
+  };
+  const mark = () => { $$('.pal-item', box).forEach((el) => el.setAttribute('aria-selected', String(Number(el.dataset.i) === pal.sel))); $(`#pal-${pal.sel}`, box)?.scrollIntoView({ block: 'nearest' }); input.setAttribute('aria-activedescendant', `pal-${pal.sel}`); };
+  const run = (i) => { const it = pal.shown[i]; if (!it) return; closePalette(); it.run(); };
+  input.addEventListener('input', debounce(() => { pal.sel = 0; draw(); }, 60));
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); pal.sel = Math.min(pal.shown.length - 1, pal.sel + 1); mark(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); pal.sel = Math.max(0, pal.sel - 1); mark(); }
+    else if (e.key === 'Enter') { e.preventDefault(); run(pal.sel); }
+    else if (e.key === 'Tab') e.preventDefault();
+  });
+  draw();
+}
+export function closePalette() {
+  if (!pal) return;
+  pal.scrim.remove(); pal.box.remove();
+  const f = pal.prevFocus; pal = null;
+  f?.focus?.();
+}
