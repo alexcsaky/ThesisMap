@@ -1,6 +1,6 @@
 // The brief: "Your giving thesis", a typeset document assembled from the funder’s own words and the real data.
 // Sections render as their data arrives; a section waiting for data shows a placeholder, never a half-built page.
-import { $, $$, esc, ty, link, money, moneyFull, api, store, fmtDate, fmtShort, fmtDateTime, fmtTime, q, words, plural, cap, pct, labelTables, MARKS, glyph, choiceParts } from './util.js';
+import { $, $$, esc, ty, link, money, moneyFull, api, store, fmtDate, fmtShort, fmtDateTime, fmtTime, q, words, plural, cap, pct, labelTables, MARKS, glyph, choiceParts, curly } from './util.js';
 import { state, tname } from './state.js';
 import { renderMap } from './map.js';
 import { profilesHtml, failedHtml, wireProfiles, decisionsFor } from './profile.js';
@@ -444,7 +444,7 @@ function s9(s, r, config, ev) {
   const backtest = b ? passage(`<h3 class="sub">Does the gate predict delivery? A back-test</h3>
       <p>${esc(Number(b.counts.delivered) + Number(b.counts.no_report))} historical Manifund AI safety grants with a known outcome. Of those the gate would have passed, ${rate(b.by_gate?.pass)} delivered a report (${esc(b.by_gate?.pass?.delivered)} of ${esc(b.by_gate?.pass?.n)}); of those it would have failed, ${rate(b.by_gate?.fail)} (${esc(b.by_gate?.fail?.delivered)} of ${esc(b.by_gate?.fail?.n)}). The base rate is ${Math.round((100 * b.counts.delivered) / Math.max(1, b.counts.delivered + b.counts.no_report))}%. ${pv?.by_gate != null ? (Number(pv.by_gate) < 0.05 ? `The difference is statistically significant (Fisher p = ${esc(pv.by_gate)}), on a small sample.` : `The difference is not statistically significant (Fisher p = ${esc(pv.by_gate)}); read it as indicative.`) : ''} Delivery here means posting a report, a proxy, not proof of quality.</p>`,
     `<div class="m-note"><span class="label">More</span><a href="/evaluation" data-nav>The evaluation pages</a> give the back-test in full, overrides, and a blind comparison with grantmakers.</div>`) : '';
-  const list = `<div class="passage"><div class="text"><h3 class="sub">References</h3><ol class="references">${refs.list.map((x, i) => `<li id="ref-${i + 1}"><span class="ref-n">${i + 1}.</span><span class="ref-body">${x.author ? `${esc(x.author)}${x.year ? ` (${esc(x.year)})` : ''}. ` : x.year ? `(${esc(x.year)}). ` : ''}<cite>${link(x.url, x.title || x.url)}</cite>.${x.publisher ? ` ${esc(x.publisher)}.` : ''}${x.note ? ` ${esc(x.note)}.` : ''}</span></li>`).join('')}</ol></div><div class="margin"></div></div>`;
+  const list = `<div class="passage"><div class="text"><h3 class="sub">References</h3><ol class="references">${refs.list.map((x, i) => `<li id="ref-${i + 1}"><span class="ref-n">${i + 1}.</span><span class="ref-body">${x.author ? `${esc(x.author)}${x.year ? ` (${esc(x.year)})` : ''}. ` : x.year ? `(${esc(x.year)}). ` : ''}<cite>${link(x.url, x.title ? curly(x.title) : x.url)}</cite>.${x.publisher ? ` ${esc(x.publisher)}.` : ''}${x.note ? ` ${esc(x.note)}.` : ''}</span></li>`).join('')}</ol></div><div class="margin"></div></div>`;
   return method + backtest + list;
 }
 

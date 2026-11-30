@@ -1,7 +1,7 @@
 // The interview: one question in focus, set large; the funder’s earlier answers build up above it as the
 // opening pages of their brief. The server owns the conversation (src/elicitation.js); we post replies and
 // re-render what comes back.
-import { $, $$, esc, ty, link, money, api, store, sleep, fmtTime, fmtDate, fmtDateTime, q, toast, cap, choiceParts } from './util.js';
+import { $, $$, esc, ty, link, money, api, store, sleep, fmtTime, fmtDate, fmtDateTime, q, toast, cap, choiceParts, curly } from './util.js';
 import { state, tname } from './state.js';
 
 const SECTION = {
@@ -152,7 +152,7 @@ function cruxAside(t, live) {
     <p class="kicker">The standard argument · ${esc(c.template_name)}</p>
     <h3 class="crux-step">${esc(c.step_label)}</h3>
     <p class="crux-view">${ty(c.standard_view)}</p>
-    <p class="crux-src"><span class="label">Who argues it</span> ${c.source ? `${link(c.source.url, c.source.title)}${c.source.author ? ` — ${esc(c.source.author)}` : ''}` : 'ThesisMap library'}</p>
+    <p class="crux-src"><span class="label">Who argues it</span> ${c.source ? `${link(c.source.url, curly(c.source.title))}${c.source.author ? ` — ${esc(c.source.author)}` : ''}` : 'ThesisMap library'}</p>
     <p class="crux-q"><span class="label">The crux</span> ${ty(c.question)}</p>
   </aside>${live && t.followup ? `<p class="iv-ask">${esc(t.followup)}</p>` : ''}`;
 }
@@ -163,7 +163,7 @@ function departureAside(t) {
   return `<aside class="crux depart" aria-label="A considered reply">
     <p class="kicker">A known challenge to the standard view</p>
     <p class="crux-view">${ty(d.view)}</p>
-    <p class="crux-src"><span class="label">Who argues it</span> ${d.source ? link(d.source, d.source_title || d.source) : '<span class="faint">No source is recorded for this challenge in the ThesisMap library.</span>'}</p>
+    <p class="crux-src"><span class="label">Who argues it</span> ${d.source ? link(d.source, d.source_title ? curly(d.source_title) : d.source) : '<span class="faint">No source is recorded for this challenge in the ThesisMap library.</span>'}</p>
     ${d.implication ? `<p class="crux-q"><span class="label">If that challenge is right</span> ${ty(d.implication)}</p>` : ''}
     ${!m ? `<p class="iv-q">${esc(t.text)}</p>` : ''}
   </aside>`;
