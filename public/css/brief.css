@@ -494,3 +494,6 @@ a.xref:hover { text-decoration: underline; }
 
 .gap-kicker { font-size: var(--fs-s); margin: -.3rem 0 .8rem; }
 .gap-kicker .label { margin-right: .4rem; color: var(--accent); }
+
+.bar-label { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); padding-left: 0; text-indent: 0; -webkit-line-clamp: unset; overflow: visible; white-space: normal; }
+.bl-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

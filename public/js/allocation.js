@@ -19,7 +19,7 @@ export function allocationHtml(pf, s, r) {
     const w = Math.max(0.006, it.amount / max);
     const d = dec.get(it.id);
     return `<div class="bar-row${d ? ` has-dec dec-${esc(d.decision)}` : ''}" title="${esc(it.title)}: ${money(it.amount)}">
-      <span class="bar-label"><span class="num faint">${i + 1}</span> ${esc(it.title)}</span>
+      <span class="bar-label"><span class="num faint">${i + 1}</span><span class="bl-t">${esc(it.title)}</span></span>
       <span class="bar-track"><span class="bar" style="--p:${w.toFixed(4)}"></span><span class="bar-val num">${money(it.amount)}${it.co_funding_needed ? ' · co-funding needed' : ''}${d ? ` · <b>${esc(d.decision)}</b>` : ''}</span></span>
     </div>`;
   }).join('');
@@ -27,7 +27,7 @@ export function allocationHtml(pf, s, r) {
   void rowH; void labelW;
   const fig2 = `<figure class="figure fig-bars" id="fig-2">
     <div class="bars" role="img" aria-label="Allocation of ${money(pf.budget)}: ${pf.items.map((it) => `${it.title} ${money(it.amount)}`).join('; ')}; unallocated ${money(pf.remaining)}">${bars}
-      <div class="bar-row remainder"><span class="bar-label">Not allocated</span><span class="bar-track"><span class="bar" style="--p:${remW.toFixed(4)}"></span><span class="bar-val num">${money(pf.remaining)}</span></span></div>
+      <div class="bar-row remainder"><span class="bar-label"><span></span><span class="bl-t">Not allocated</span></span><span class="bar-track"><span class="bar" style="--p:${remW.toFixed(4)}"></span><span class="bar-val num">${money(pf.remaining)}</span></span></div>
     </div>
     <figcaption><span class="fig-n">Figure 2.</span> One way to spend ${money(pf.budget)} (${esc(pf.budget_source)}): ${pf.items.length} grants from options that pass the gate, drawn to one scale: the longest bar is the largest amount. Decisions you record in the margin are marked on the bars.</figcaption>
   </figure>`;

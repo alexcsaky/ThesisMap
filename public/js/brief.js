@@ -420,6 +420,8 @@ function wireRail() {
       if (!e.isIntersecting) continue;
       links.forEach((a) => a.removeAttribute('aria-current'));
       links.get(e.target.id)?.setAttribute('aria-current', 'true');
+      const rh = $('#running-head'); const lk = links.get(e.target.id);
+      if (rh && lk) rh.innerHTML = `<span class="rh-t">Your giving thesis</span><span class="rh-s">${esc(lk.querySelector('.n')?.textContent || '')} · ${esc([...lk.childNodes].filter((n) => !n.classList?.contains('n')).map((n) => n.textContent).join('').trim())}</span>`;
     }
   }, { rootMargin: '-20% 0px -70% 0px' });
   $$('.sec').forEach((sec) => io.observe(sec));
