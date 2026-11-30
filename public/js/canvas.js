@@ -580,7 +580,7 @@ function nodeKey(e, id) {
 
 function insets() {
   const r = rect();
-  const ins = { top: 52, left: 16, right: 16, bottom: 16 };
+  const ins = { top: 52, left: 64, right: 16, bottom: 16 }; // left gutter keeps the zoom stack and key off the funder's words
   const dock = document.querySelector('#dock:not([hidden])');
   if (dock && getComputedStyle(dock).position === 'absolute' && !dock.classList.contains('mini')) {
     const d = dock.getBoundingClientRect();
@@ -635,7 +635,7 @@ export function autoFrame({ all = false, focus = null, bandsTo = null, minK = 0.
     const visH = ah / k;
     cy = f ? Math.min(Math.max(f.y + f.h / 2, y0 + visH / 2), y1 - visH / 2) : y0 + visH / 2;
   }
-  if (all && k < 0.5 && !overview) { k = Math.min(kW, 0.78); cy = y0 + ah / k / 2; }
+  if (all && k < 0.5 && !overview) { k = Math.min(kW, 0.95); cy = y0 + ah / k / 2; } // too tall to fit: fit the width, read from the top
   if (overview && k < floor) { k = Math.min(kW, floor + 0.12); cy = y0 + ah / k / 2; }
   const cx = (x0 + x1) / 2;
   S.userMoved = false;
