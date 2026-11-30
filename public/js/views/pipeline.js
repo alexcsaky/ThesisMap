@@ -174,7 +174,7 @@ function tallyPills(t, citedOnly = 0) {
   const bar = TALLY.filter(([k]) => t[k]).map(([k, cls]) => `<i class="pl-seg ${cls}" style="flex-grow:${t[k]}"></i>`).join('');
   const lead = [['supported', 'supported'], ['partly supported', 'partly'], ['contradicted', 'contradicted']].filter(([k]) => t[k]).map(([k, w]) => `${num(t[k])} ${w}`);
   const words = lead.length ? `${lead.join(' · ')} of ${total}` : `0 supported of ${total}`;
-  return `<span class="pl-twrap2" title="${esc(`Tool research on ${total} claims: ${full}`)}" aria-label="${esc(`Tool research on ${total} claims: ${full}`)}"><span class="pl-segbar" aria-hidden="true">${bar}</span><span class="pl-tw2">${esc(words)}</span></span>`;
+  return `<span class="pl-twrap2" title="${esc(`Tool research on ${plural(total, 'claim')}: ${full}`)}" aria-label="${esc(`Tool research on ${plural(total, 'claim')}: ${full}`)}"><span class="pl-segbar" aria-hidden="true">${bar}</span><span class="pl-tw2">${esc(words)}</span></span>`;
 }
 function decisionBadge(d) {
   if (!d) return '<span class="faint">—</span>';

@@ -79,9 +79,9 @@ function page(ov, res, pl, cfg) {
       <div class="card-body">
         ${budget ? `
         <div class="ov-money-rows">
-          ${moneyRow('Shortlist, minimum asks', m.shortlist_min_ask, bar(m.shortlist_min_ask), m.shortlist_min_ask > budget ? `${money(m.shortlist_min_ask - budget)} over budget · ${c.shortlist} options` : `${c.shortlist} options`, href('pipeline', null, { view: 'shortlist' }), false, false, budget)}
+          ${moneyRow('Shortlist, minimum asks', m.shortlist_min_ask, bar(m.shortlist_min_ask), m.shortlist_min_ask > budget ? `${money(m.shortlist_min_ask - budget)} over budget · ${plural(c.shortlist, 'option')}` : plural(c.shortlist, 'option'), href('pipeline', null, { view: 'shortlist' }), false, false, budget)}
           ${moneyRow('Shortlist, ideal asks', m.shortlist_ideal_ask, bar(m.shortlist_ideal_ask), m.shortlist_ideal_ask > budget ? `${money(m.shortlist_ideal_ask - budget)} over budget` : `${money(budget - m.shortlist_ideal_ask)} under budget`, href('pipeline', null, { view: 'shortlist' }), true, false, budget)}
-          ${moneyRow('All gate-passing close matches, minimum', m.passing_min_ask, bar(m.passing_min_ask), m.passing_min_ask > budget ? `${money(m.passing_min_ask - budget)} more than your budget · ${c.passing_close} options` : `${c.passing_close} options`, href('pipeline', null, { view: 'passing' }), true, false, budget)}
+          ${moneyRow('All gate-passing close matches, minimum', m.passing_min_ask, bar(m.passing_min_ask), m.passing_min_ask > budget ? `${money(m.passing_min_ask - budget)} more than your budget · ${plural(c.passing_close, 'option')}` : plural(c.passing_close, 'option'), href('pipeline', null, { view: 'passing' }), true, false, budget)}
           ${moneyRow('Committed (your fund decisions)', m.committed, bar(m.committed), d.fund ? plural(d.fund, 'grant') : 'Nothing yet', href('decisions'), false, true)}
         </div>
         <p class="xs muted ov-note">Bars are a share of your stated budget; where asks exceed it, the part above the budget is amber. Typical grant ${money(m.typical_grant)}. <a href="#/portfolio">See a starting-point portfolio ${icon('arrowRight')}</a></p>` : emptyState({ ic: 'portfolio', title: 'No budget recorded', body: 'You preferred not to give a total budget, so asks are not compared with one.' })}
