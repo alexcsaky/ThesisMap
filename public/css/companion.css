@@ -75,3 +75,6 @@ table.conn td:first-child { min-width: 11rem; }
 pre.json { font-family: var(--mono); font-size: .72rem; line-height: 1.45; background: var(--paper-2); padding: .8rem; border-radius: var(--radius); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 22rem; }
 mark.phrase { background: var(--sel); color: var(--ink); padding: 0 .15em; border-radius: 2px; font-style: italic; }
 @media (max-width: 640px) { .tryit form { grid-template-columns: 1fr; } }
+
+.abl-rows { padding-left: 1.3rem; }
+.abl-rows li { margin-bottom: .6rem; }

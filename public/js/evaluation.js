@@ -1,6 +1,6 @@
 // Companion document: evaluation. Back-test of the gate, where funders override the tool, a blind set for
 // grantmakers, and the comparison with a plain chat model. Every figure comes from GET /api/eval.
-import { $, esc, api, fmtDateTime, q, labelTables } from './util.js';
+import { $, esc, link, api, fmtDateTime, q, labelTables } from './util.js';
 
 const pctOf = (g) => (g?.rate != null ? `${Math.round(g.rate * 100)}%` : '—');
 const ci = (g) => (g?.ci ? `${Math.round(g.ci[0] * 100)}–${Math.round(g.ci[1] * 100)}%` : '—');
@@ -53,8 +53,9 @@ export async function renderEvaluation(main) {
 
     <section class="doc-sec"><h2 class="doc-h2"><span class="sec-n">4</span> Against a plain chat model</h2>
       ${a ? `<p>${esc(a.note)}</p>
-      ${a.results.map((r) => `<div class="ablation"><div class="ab-col"><p class="label">A chat model, given the same words</p><p class="ab-num num">${r.matched_open_listing}<span class="of"> of ${r.suggestions}</span></p><p class="small">suggestions are open funding asks on these platforms; ${r.matched_and_pass_gate} pass the gate; none is sized to the grant.</p></div><div class="ab-col"><p class="label">ThesisMap</p><p class="ab-num num">${r.thesismap_shortlist_pass_gate}<span class="of"> of ${r.thesismap_shortlist}</span></p><p class="small">shortlisted options pass the gate; every one is an open ask with sourced claims.</p></div></div>
-      <p class="small muted">${esc(r.persona ? 'Demo persona' : r.session)}. ${r.source_link_resolves} of ${r.with_source_link} chat-model links resolve. Run with ${esc(a.model || 'Claude')}, ${esc(fmtDateTime(a.generated_at))}.</p>`).join('')}` : '<p class="muted">Not run: needs a Claude key (<code>THESISMAP_ANTHROPIC_API_KEY</code>), then <code>node scripts/ablation.js</code>.</p>'}
+      ${a.results.map((r) => `<div class="ablation"><div class="ab-col"><p class="label">A chat model, given the same words</p><p class="ab-num num">${r.matched_open_listing}<span class="of"> of ${r.suggestions}</span></p><p class="small">suggestions are open funding asks on these platforms; ${r.matched_and_pass_gate} of them pass the gate.</p></div><div class="ab-col"><p class="label">ThesisMap</p><p class="ab-num num">${r.thesismap_shortlist_pass_gate}<span class="of"> of ${r.thesismap_shortlist}</span></p><p class="small">shortlisted options pass the gate; every one is an open ask with sourced claims.</p></div></div>
+      <p class="small muted">${esc(r.persona ? 'Demo persona' : r.session)}. ${r.source_link_resolves} of ${r.with_source_link} chat-model links resolve. Run with ${esc(a.model || 'Claude')}, ${esc(fmtDateTime(a.generated_at))}.</p>
+      ${(r.rows || []).length ? `<details class="limits"><summary>What the chat model suggested (${r.rows.length})</summary><ol class="small abl-rows">${r.rows.map((x) => `<li><b>${link(x.source_url, x.name)}</b>${x.matched_listing ? ' <span class="tag">open listing</span>' : ' <span class="faint">· not an open funding ask on these platforms</span>'}${x.in_thesismap_shortlist ? ' <span class="tag accent">also on ThesisMap’s shortlist</span>' : ''}<br><span class="muted">${esc(x.why || '')}</span></li>`).join('')}</ol></details>` : ''}`).join('')}` : '<p class="muted">Not run: needs a Claude key (<code>THESISMAP_ANTHROPIC_API_KEY</code>), then <code>node scripts/ablation.js</code>.</p>'}
     </section>
   </div>`;
   labelTables(main);
