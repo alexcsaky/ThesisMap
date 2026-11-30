@@ -112,6 +112,7 @@ blockquote.applicant p { -webkit-line-clamp: 3; font-size: 9pt; }
 .profile { font-size: 9.5pt; }
 .profile .pr-title { font-size: 15pt; }
 .profile .checks, .profile .paths { font-size: 8.5pt; }
+.profile .path-sub { font-size: inherit; }
 .profile .ck { padding: 2pt 0; }
 .profile .pr-h { font-size: 11pt; padding-bottom: 2pt; margin-bottom: 3pt; }
 .profile .pr-meta { margin: 3pt 0 6pt; }
