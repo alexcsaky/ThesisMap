@@ -48,7 +48,7 @@ function lockedPage(meta) {
     <h2 style="font-size:22px;margin-bottom:8px">Sealed until the pre-commitment record is made</h2>
     <p>Before the committee sees any recommendation, the funder records what they would fund today. That record is sealed and time-stamped so the tool's suggestions can be judged against it, not absorbed into it.</p>
     <p class="muted small">Complete the mandate interview, including the last question, to open this section.</p>
-    <a class="btn primary" href="#/mandate">Continue the mandate</a></div>`;
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn primary" href="#/mandate">Continue the mandate</a><button class="btn" type="button" id="lock-demo">Watch the demo funder instead</button></div></div>`;
 }
 
 export function route() {
@@ -60,7 +60,7 @@ export function route() {
   el.className = 'view';
   renderRail();
   if (!same) { window.scrollTo(0, 0); $('#toast').classList.remove('show'); }
-  if (meta.sealed && !hasFirstRead()) { el.innerHTML = lockedPage(meta); document.title = `${meta.t} · ThesisMap`; return; }
+  if (meta.sealed && !hasFirstRead()) { el.innerHTML = lockedPage(meta); document.title = `${meta.t} · ThesisMap`; $('#lock-demo')?.addEventListener('click', () => { go('#/mandate'); playDemo(); }); return; }
   document.title = `${meta.t} · ThesisMap`;
   VIEWS[id].render(el, params);
   if (!same) {
