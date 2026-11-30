@@ -334,7 +334,7 @@ function s5(s, r) {
     <figcaption>Written and sealed before the tool showed you any recommendation. It is locked; it cannot be edited.</figcaption></figure>`;
   if (!r) return passage(sealed) + placeholder('Setting your note against what the tool found');
   const c = r.comparison;
-  const li = (arr, why) => (arr.length ? `<ul class="cmp-list">${arr.map((x) => `<li><b>${esc(x.name)}</b>${x.tool_options ? ` <span class="faint">· ${x.tool_options} on the shortlist</span>` : ''}${why && x.why ? `<br><span class="muted small">${esc(x.why)}</span>` : ''}</li>`).join('')}</ul>` : '<p class="faint small sans">None.</p>');
+  const li = (arr, why) => (arr.length ? `<ul class="cmp-list">${arr.map((x) => `<li><b>${esc(x.name)}</b>${x.tool_options ? ` <br><span class="faint">${x.tool_options} on the shortlist</span>` : ''}${why && x.why ? `<br><span class="muted small">${esc(x.why)}</span>` : ''}</li>`).join('')}</ul>` : '<p class="faint small sans">None.</p>');
   return passage(sealed, `<div class="m-note"><span class="label">Why it is sealed</span>A first read written before seeing any ranking is the only honest baseline for judging what the tool adds. The evaluation pages use it to measure where funders and the tool part ways.</div>`) +
     passage(`<h3 class="sub">Set against what the tool found</h3>
       <div class="cmp">
