@@ -9,7 +9,10 @@ export function allocationHtml(pf, s, r) {
   if (!pf || pf.status !== 'ok') return passage(`<p class="lede">${esc(pf?.note || 'No allocation could be drawn up from the options that pass the gate.')}</p>`);
   const dec = decisionsFor(s);
   const inShort = new Set(r.shortlist.map((x) => x.id));
-  const max = Math.max(pf.remaining || 0, ...pf.items.map((i) => i.amount));
+  // The scale ends on a round figure (a round step times a power of ten), not on whichever bar is longest.
+  const raw = Math.max(1, pf.remaining || 0, ...pf.items.map((i) => i.amount));
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const max = [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map((m) => m * mag).find((v) => v >= raw);
   const decMark = (id) => { const d = dec.get(id); return d ? `<span class="dec dec-${esc(d.decision)}">${esc(d.decision)}${d.amount ? ` ${money(d.amount)}` : ''}</span>` : '<span class="faint">—</span>'; };
   const stepName = (key) => { const [t, st] = String(key || '').split(':'); const tm = r.templates.find((x) => x.id === t); return tm?.steps.find((x) => x.id === st)?.label || key; };
 

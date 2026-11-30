@@ -549,7 +549,7 @@ b.over, .over { color: var(--fail); }
 .fg-t { min-width: 0; line-height: 1.4; color: var(--ink); }
 .fg-t a { text-decoration-color: var(--rule-2); }
 .fg-t .dec { margin-left: .3rem; }
-.fg-bar { align-self: center; height: 12px; background: linear-gradient(var(--rule), var(--rule)) left center / 100% 1px no-repeat; }
+.fg-bar { align-self: start; margin-top: .45em; height: 12px; background: linear-gradient(var(--rule), var(--rule)) left center / 100% 1px no-repeat; }
 .fg-bar .bar { display: block; height: 12px; width: calc(100% * var(--p)); min-width: 2px; background: var(--ink); border-radius: 0 2px 2px 0; }
 .fg-v { font-variant-numeric: tabular-nums lining-nums; font-weight: 600; color: var(--ink); }
 .fg-row.dec-fund .bar { background: var(--accent); }

@@ -96,7 +96,7 @@ export function renderColophon() {
   const src = s.data.sources || {};
   $('#colophon').innerHTML = `
     <span><b>ThesisMap</b> · a decision tool for AI safety funders</span>
-    <span class="on">${esc(s.data.count)} open funding asks: Manifund ${esc(src.manifund?.count ?? 0)}, grantmaking.ai ${esc(src.grantmaking_ai?.count ?? 0)}; fetched ${esc(fmtDateTime(s.data.generated_at))}</span>
+    <span class="on">${esc(s.data.count)} open funding asks: Manifund ${esc(src.manifund?.count ?? 0)}, grantmaking.ai ${esc(src.grantmaking_ai?.count ?? 0)}${(() => { const dup = (Number(src.manifund?.count) || 0) + (Number(src.grantmaking_ai?.count) || 0) - (Number(s.data.count) || 0); return dup > 0 ? `, less ${esc(dup)} listed on both` : ''; })()}; fetched ${esc(fmtDateTime(s.data.generated_at))}</span>
     <span class="on">${esc(s.library.templates)} threat models, ${esc(s.library.interventions)} kinds of work</span>
     <span class="${s.llm.enabled ? 'on' : 'off'}" title="${esc(s.llm.reason || s.llm.model || '')}">Claude ${s.llm.enabled ? 'on' : 'off: rules and public records only'}</span>
     <span class="${s.reliability.configured ? 'on' : 'off'}" title="${esc(s.reliability.note)}">Reliability API ${s.reliability.configured ? 'connected' : 'not connected'}</span>
