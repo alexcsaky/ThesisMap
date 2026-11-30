@@ -38,7 +38,7 @@ function notes(prefix = '') {
 }
 
 // id: 'p-reps' and so on on the paper; '@p-reps' in the board pack (class only, since many papers share the page).
-const sec = (no, id, title, plain, body) => `<section class="doc-sec${id ? ` sec-${id.replace('@', '')}` : ''}"${id && id[0] !== '@' ? ` id="${id}"` : ''}><h3><span class="no">${no}</span>${esc(title)}${plain ? `<span class="plain">${esc(plain)}</span>` : ''}</h3>${body}</section>`;
+const sec = (no, id, title, plain, body) => `<section class="doc-sec${id ? ` sec-${id.replace('@', '')}` : ''}"${id && id[0] !== '@' ? ` id="${id}"` : ''}><h3${id && id[0] !== '@' ? ' aria-level="2"' : ''}><span class="no">${no}</span>${esc(title)}${plain ? `<span class="plain">${esc(plain)}</span>` : ''}</h3>${body}</section>`;
 
 function beliefsFor(template) {
   const R = state.results;
@@ -308,7 +308,7 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
     ${sec('6', id('p-change'), 'What would change the view', 'Scenario results and the funder\'s own tests', changeHtml(x))}
     ${sec('7', id('p-research'), 'Research record', 'Tool research: evidence found, never called verified', researchHtml(x, pack))}
     ${sec('8', id('p-decision'), 'Decision', 'Minuted with the evidence as it stands', `${decisionHtml(x, pack)}<div class="signoff ${pack ? '' : 'print-only'}"><div>Committee chair</div><div>Date</div></div>`)}
-    <section class="doc-sec sec-p-notes"${pack ? '' : ' id="p-notes"'}><h3><span class="no">§</span>Notes and sources</h3>${fn.html() || '<p class="empty-line">No sources.</p>'}
+    <section class="doc-sec sec-p-notes"${pack ? '' : ' id="p-notes"'}><h3${pack ? '' : ' aria-level="2"'}><span class="no">§</span>Notes and sources</h3>${fn.html() || '<p class="empty-line">No sources.</p>'}
       <p class="plain" style="margin-top:8px">This listing was first fetched ${esc(dateTime(o.fetched_at))} from ${o.source_url ? link(o.source_url, o.source_label) : esc(o.source_label)}; the data set it belongs to (every open listing) was last refreshed ${esc(dateTime(state.results?.data_as_of))}, the “data as of” date at the head of this paper.</p></section>`;
   return head + body;
 }
