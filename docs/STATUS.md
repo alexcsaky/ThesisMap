@@ -115,6 +115,7 @@ Defaults were chosen so work could carry on.
   - "£25k to £100k, typically about £40k" was read as dollars, and the typical figure was missed; a typed correction then changed the range unexpectedly (`parseGrantSize` in `src/elicitation.js`).
   - "Nothing over £150k" and "no lab-funded orgs" were recorded but not applied as filters.
   - Size fit gives full marks to asks far below the typical grant (a $5k ask against a $40k typical grant scores 100), which helps tiny asks reach the top of the shortlist.
+  - Together with the small-ask rule, this shapes the demo persona's shortlist: 8 of its 15 options pass the gate by exception (small first asks with little public record), including #1. The Console labels every one in amber and says what the exception covers, but you may want the shortlist to cap or interleave exception passes, or size fit to stop rewarding asks far below the typical grant.
   - The goal statement does not feed into fit, so a goal about audits and compute governance did not pull those options forward.
 - **A7. Engine findings from the overnight rehearsal** (a reviewer playing someone who builds automated grantmaking software). Not changed here, for the same reason:
   - Keyword matches decide "Addresses" (an animal-welfare purchase study sits on a scheming step). The Console now shows the keywords under each Pipeline row; Claude tagging would fix the cause.
