@@ -1,3 +1,278 @@
-// data view (placeholder until built).
-import { emptyState } from '../util.js';
-export async function render(host) { host.innerHTML = '<div class="page-head"><div class="titles"><h1>data</h1></div></div><div class="card">' + emptyState({ title: 'Being rebuilt' }) + '</div>'; }
+// Data and connections: what is connected, private uploads that stay on this machine, and the integration endpoints.
+import { $, $$, esc, link, num, fmtDateTime, relTime, plural, privateBadge, copyText } from '../util.js';
+import { icon } from '../icons.js';
+import { api, state, loadStatus, loadLibrary } from '../api.js';
+import { toast } from '../shell.js';
+
+const PREVIEW_LINES = 40;
+const APP_COLS = ['title', 'applicant', 'organisation', 'website', 'summary', 'amount_min', 'amount_ideal', 'track_record', 'prior_funding', 'prior_funding_verified', 'tags'];
+const TALENT_COLS = ['name', 'role', 'skills', 'notes'];
+
+// ---------- connections ----------
+function statusPill(kind, text) { return `<span class="dc-pill ${kind}"><span class="dc-pd" aria-hidden="true"></span>${esc(text)}</span>`; }
+function connCard({ mono, cls = '', name, kind, pill, body, rows = [], foot = '' }) {
+  return `<article class="dc-conn ${cls}">
+    <div class="dc-conn-top"><span class="dc-logo" aria-hidden="true">${mono}</span><div class="dc-conn-t"><h3>${esc(name)}</h3><span class="dc-kind">${kind}</span></div>${pill}</div>
+    <p class="dc-conn-body">${body}</p>
+    ${rows.length ? `<dl class="dc-conn-rows">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+    ${foot ? `<div class="dc-conn-foot">${foot}</div>` : ''}
+  </article>`;
+}
+function connectionsHtml(st) {
+  const src = st.data.sources || {};
+  const fetched = st.data.generated_at ? `<span title="${esc(fmtDateTime(st.data.generated_at))}">${esc(fmtDateTime(st.data.generated_at))}</span>` : 'Not fetched yet';
+  const mf = src.manifund || {}, gm = src.grantmaking_ai || {};
+  const apiRow = (u) => (u ? `<code class="dc-url">${esc(u)}</code>` : '—');
+  return [
+    connCard({ mono: 'M', name: 'Manifund', kind: 'Public API · read only', pill: statusPill(mf.count ? 'on' : 'off', mf.count ? 'Connected' : 'No data'),
+      body: 'Open AI safety proposals and their platform records: money already moved, earlier projects, reports.',
+      rows: [['Open proposals', `<b class="tnum">${num(mf.count ?? 0)}</b>`], ['Fetched', fetched], ['Endpoint', apiRow(mf.api)]],
+      foot: `${mf.docs ? link(mf.docs, 'API docs') : ''}<span class="faint">Refresh with <code>npm run ingest</code></span>` }),
+    connCard({ mono: 'g', name: 'grantmaking.ai', kind: 'Public API · read only', pill: statusPill(gm.count ? 'on' : 'off', gm.count ? 'Connected' : 'No data'),
+      body: 'Open funding asks, with public grant records used as verified prior funding.',
+      rows: [['Open asks', `<b class="tnum">${num(gm.count ?? 0)}</b>`], ['Fetched', fetched], ['Endpoint', apiRow(gm.api)]],
+      foot: `${gm.docs ? link(gm.docs, 'API docs') : ''}<span class="faint">Refresh with <code>npm run ingest</code></span>` }),
+    connCard({ mono: icon('shieldCheck'), name: 'Reliability API', kind: 'External service · background checks', pill: statusPill(st.reliability.configured ? 'on' : 'off', st.reliability.configured ? 'Connected' : 'Not connected (stub)'),
+      body: `${esc(st.reliability.note)} When connected, each option gets background checks on the people and organisations behind it, shown beside the gate.`,
+      rows: [['Settings', '<code>RELIABILITY_API_URL</code> <code>RELIABILITY_API_KEY</code>']] }),
+    connCard({ mono: icon('sparkle'), name: 'Claude', kind: 'Optional model layer', pill: statusPill(st.llm.enabled ? 'on' : 'off', st.llm.enabled ? 'On' : 'Off'),
+      body: st.llm.enabled ? `Research agents gather evidence with public APIs first, then Claude judges it.${st.llm.model ? ` Model <code>${esc(st.llm.model)}</code>.` : ''}` : `${esc((st.llm.reason || 'No key set').replace(/[.\s]*$/, '.'))} Every step has a deterministic fallback, so the whole flow works without it.`,
+      rows: [['Setting', '<code>THESISMAP_ANTHROPIC_API_KEY</code>']] }),
+    connCard({ mono: icon('file'), cls: 'private', name: 'Your application stack', kind: privateBadge(), pill: statusPill(st.private.applications ? 'on' : 'off', st.private.applications ? `${num(st.private.applications)} loaded` : 'Empty'),
+      body: 'Applications you hold privately, ranked alongside the public ones with the same gate and fit. Upload below or send them with <code>POST /api/v1/rank</code>.',
+      rows: [['Stored in', '<code>data/local/private/</code>, never committed or sent anywhere']], foot: `<a href="#dc-uploads" data-jump>${icon('upload')}Upload applications</a>` }),
+    connCard({ mono: icon('users'), cls: 'private', name: 'Your talent pool', kind: privateBadge(), pill: statusPill(st.private.talent ? 'on' : 'off', st.private.talent ? `${plural(st.private.talent, 'person', 'people')}` : 'Empty'),
+      body: 'People you know, matched to gaps on this machine when nothing fundable covers a step.',
+      rows: [['Stored in', '<code>data/local/private/</code>, never committed or sent anywhere']], foot: `<a href="#dc-uploads" data-jump>${icon('upload')}Upload a talent list</a>` }),
+    connCard({ mono: icon('link'), cls: 'future', name: "Other funders' stacks", kind: 'Next integration point', pill: statusPill('none', 'Not built'),
+      body: 'Each funder connects their own application stack and talent pool through the same endpoints, so an option found in one stack can be surfaced, with permission, to another. Not built yet: the endpoints below are the shape that layer would call.' }),
+  ].join('');
+}
+
+// ---------- private uploads ----------
+function slotHtml({ id, title, ic, count, unit, cols, sample, note }) {
+  return `<article class="card dc-slot" id="slot-${id}" data-slot="${id}">
+    <div class="card-head"><span class="dc-slot-ic">${icon(ic)}</span><h2>${esc(title)}</h2>${privateBadge()}<span class="spacer"></span><span class="dc-count" data-count>${count ? `<b class="tnum">${num(count)}</b> ${esc(unit)} loaded` : 'Nothing loaded'}</span></div>
+    <div class="card-body">
+      <div class="dc-drop" data-drop tabindex="-1"><input type="file" accept=".csv,.json,text/csv,application/json" class="sr-only" id="file-${id}" data-file>
+        <span class="dc-drop-ic">${icon('upload')}</span>
+        <div class="dc-drop-t"><b>Drag a CSV or JSON file here</b><span>or <label for="file-${id}" class="dc-pick" tabindex="0" role="button">choose a file</label>. It replaces what is loaded.</span></div>
+      </div>
+      <div class="dc-spec"><div class="dc-spec-h">Columns</div><div class="dc-cols">${cols.map((c) => `<code>${esc(c)}</code>`).join('')}</div><p class="dc-spec-n">${note}</p></div>
+    </div>
+    <div class="card-foot dc-slot-foot"><a href="${esc(sample)}" download>${icon('download')}Example CSV <span class="faint">(made-up rows)</span></a><span class="spacer"></span><button class="btn sm ghost danger" data-clear ${count ? '' : 'disabled'}>${icon('x')}Remove all</button></div>
+  </article>`;
+}
+
+// ---------- endpoints ----------
+function exampleStatements() {
+  const worries = (state.session?.statements || []).filter((x) => x.kind === 'worry').map((x) => x.text);
+  return worries.length ? { from: 'thesis', list: worries } : { from: 'neutral', list: ['I worry that AI systems trained to look safe in testing will behave differently once they are deployed widely and nobody checks them.'] };
+}
+function exampleFunder() {
+  const f = state.session?.funder;
+  if (f?.templates?.length) {
+    const c = f.constraints || {};
+    const constraints = Object.fromEntries(Object.entries({ exclude_interventions: c.exclude_interventions, exclude_keywords: c.exclude_keywords, organisations_only: c.organisations_only, max_ask_usd: c.max_ask_usd }).filter(([, v]) => v != null && !(Array.isArray(v) && !v.length)));
+    return { from: 'thesis', funder: { templates: f.templates.filter((t) => t.status !== 'rejected').map((t) => ({ id: t.id, status: t.status, steps: t.steps || {} })), ...(f.money ? { money: f.money } : {}), ...(Object.keys(constraints).length ? { constraints } : {}) } };
+  }
+  const t = state.library?.templates?.[0];
+  return { from: 'library', funder: { templates: t ? [{ id: t.id, status: 'confirmed', steps: {} }] : [] } };
+}
+function endpoints() {
+  const st = exampleStatements();
+  const fu = exampleFunder();
+  return [
+    { id: 'templates', method: 'GET', path: '/api/v1/templates', title: 'Threat-model library', ic: 'book',
+      desc: 'The threat-model templates (causal steps, cruxes with the standard argument and common departures, interventions per step, sources) and the intervention taxonomy. Use it to label applications in your own system with the same vocabulary.',
+      returns: '<code>templates[]</code>, <code>interventions[]</code>' },
+    { id: 'match', method: 'POST', path: '/api/v1/match', title: "Match a funder's words to threat models", ic: 'quote',
+      desc: 'Send what a funder says about how AI goes wrong; get back every template with a score and the funder\'s phrases it rests on. Stateless: nothing is stored.',
+      body: { statements: st.list },
+      bodyNote: st.from === 'thesis' ? `The example statements are the worry statements from your current thesis, verbatim:<span class="dc-words">${st.list.map((t) => `<span class="words quote">${esc(t)}</span>`).join('')}</span>` : 'A neutral example sentence. Start a thesis and this example uses your own worry statements, verbatim.',
+      returns: '<code>matches[]</code>: template, name, score, evidence (statement and phrases), method' },
+    { id: 'rank', method: 'POST', path: '/api/v1/rank', title: 'Rank options for a funder', ic: 'shieldCheck',
+      desc: 'Send a funder (threat models, money, constraints) and, if you like, your own applications in <code>opportunities</code>; get the shortlist with gate checks first and fit reasons second, and whether the fallback was used. Your records are ranked in memory and not stored.',
+      body: { funder: fu.funder, include_public: true },
+      bodyNote: fu.from === 'thesis' ? 'The example funder is built from your current thesis: its threat models and stances, money and constraints.' : 'A minimal example funder: the first threat model in the library, confirmed. Start a thesis and this example uses yours.',
+      returns: '<code>counts</code>, <code>fallback_used</code>, <code>shortlist[]</code> with <code>gate.checks[]</code> and <code>fit.paths[]</code>' },
+    { id: 'log', method: 'GET', path: '/api/log/export?format=json', title: 'Decision log', ic: 'decisions', formats: true,
+      desc: "Every thesis on this machine: the funder's beliefs verbatim, the tool's inferences, the first read, what was shown with the settings used, and each decision. CSV gives one row per decision for a spreadsheet or another system.",
+      returns: 'JSON: <code>format</code>, <code>sessions[]</code> · CSV: one row per decision' },
+  ];
+}
+
+const shq = (s) => `'${String(s).replace(/'/g, "'\\''")}'`;
+function curlFor(ep, path, origin) {
+  if (ep.method === 'GET') return `curl ${shq(origin + path)}`;
+  return `curl -X POST ${shq(origin + path)} \\\n  -H 'Content-Type: application/json' \\\n  -d ${shq(JSON.stringify(ep.body, null, 2))}`;
+}
+function jsFor(ep, path, origin) {
+  if (ep.method === 'GET') return `const res = await fetch(${JSON.stringify(origin + path)});\nconst data = await res.${path.includes('format=csv') ? 'text' : 'json'}();`;
+  const body = JSON.stringify(ep.body, null, 2).replace(/\n/g, '\n  ');
+  return `const res = await fetch(${JSON.stringify(origin + path)}, {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify(${body}),\n});\nconst data = await res.json();`;
+}
+
+/** Light syntax colouring of JSON or shell text; every piece is escaped. */
+function highlight(text, lang) {
+  if (lang === 'csv' || lang === 'text') return esc(text);
+  const re = lang === 'json'
+    ? /("(?:\\.|[^"\\])*")(\s*:)?|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|\b(true|false|null)\b/g
+    : /("(?:\\.|[^"\\])*"|'(?:[^'\\]|\\.|'\\'')*')|\b(curl|const|await|fetch|method|headers|body|JSON|stringify)\b|(-X|-H|-d)\b/g;
+  let out = ''; let last = 0; let m;
+  while ((m = re.exec(text))) {
+    out += esc(text.slice(last, m.index));
+    if (lang === 'json') {
+      if (m[1]) out += m[2] ? `<span class="tk-k">${esc(m[1])}</span>${esc(m[2])}` : `<span class="tk-s">${esc(m[1])}</span>`;
+      else if (m[3]) out += `<span class="tk-n">${esc(m[3])}</span>`;
+      else out += `<span class="tk-l">${esc(m[4])}</span>`;
+    } else if (m[1]) out += `<span class="tk-s">${esc(m[1])}</span>`;
+    else if (m[2]) out += `<span class="tk-k">${esc(m[2])}</span>`;
+    else out += `<span class="tk-l">${esc(m[3])}</span>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(text.slice(last));
+}
+const kb = (n) => (n < 1024 ? `${n} B` : `${(n / 1024).toFixed(n < 10240 ? 1 : 0)} kB`);
+
+function endpointHtml(ep) {
+  return `<article class="card dc-ep" id="ep-${ep.id}" data-ep="${ep.id}">
+    <div class="dc-ep-head"><span class="dc-method ${ep.method.toLowerCase()}">${ep.method}</span><code class="dc-path" data-path>${esc(ep.path)}</code>
+      <button class="btn ghost sm icon" data-copy-path aria-label="Copy the path" title="Copy the path">${icon('copy')}</button><span class="spacer"></span>
+      ${ep.formats ? '<div class="seg" role="group" aria-label="Format"><button type="button" data-fmt="json" aria-pressed="true">JSON</button><button type="button" data-fmt="csv" aria-pressed="false">CSV</button></div>' : ''}</div>
+    <div class="dc-ep-grid">
+      <div class="dc-ep-doc">
+        <h3>${icon(ep.ic)}${esc(ep.title)}</h3>
+        <p>${ep.desc}</p>
+        <dl class="dc-ep-meta"><div><dt>Returns</dt><dd>${ep.returns}</dd></div>${ep.body ? '<div><dt>Body</dt><dd>JSON, <code>Content-Type: application/json</code></dd></div>' : ''}</dl>
+        ${ep.bodyNote ? `<div class="dc-ep-note">${icon('info')}<div>${ep.bodyNote}</div></div>` : ''}
+      </div>
+      <div class="dc-ep-code">
+        <div class="dc-term">
+          <div class="dc-term-bar"><div class="dc-term-tabs" role="tablist" aria-label="Example request"><button role="tab" aria-selected="true" data-lang="curl">cURL</button><button role="tab" aria-selected="false" data-lang="js">JavaScript</button></div>
+            <button class="dc-term-btn" data-copy aria-label="Copy the example request">${icon('copy')}<span>Copy</span></button></div>
+          <pre class="dc-pre" data-req tabindex="0"></pre>
+          <div class="dc-term-run"><span class="dc-hint">Runs against this server</span><button class="btn primary sm" data-send>${icon('play')}Send request</button></div>
+        </div>
+        <div class="dc-resp hidden" data-resp aria-live="polite"></div>
+      </div>
+    </div>
+  </article>`;
+}
+
+function wireEndpoint(card, ep, origin) {
+  let lang = 'curl', path = ep.path, full = false, lastText = null, lastLang = 'json';
+  const req = $('[data-req]', card), resp = $('[data-resp]', card);
+  const code = () => (lang === 'curl' ? curlFor(ep, path, origin) : jsFor(ep, path, origin));
+  const drawReq = () => { req.innerHTML = highlight(code(), 'shell'); $('[data-path]', card).textContent = path; };
+  drawReq();
+  $$('[data-lang]', card).forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; $$('[data-lang]', card).forEach((x) => x.setAttribute('aria-selected', String(x === b))); drawReq(); }));
+  $$('[data-lang]', card).forEach((b) => b.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const o = $$('[data-lang]', card).find((x) => x !== b); o.focus(); o.click(); } }));
+  $$('[data-fmt]', card).forEach((b) => b.addEventListener('click', () => { path = `/api/log/export?format=${b.dataset.fmt}`; $$('[data-fmt]', card).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); drawReq(); }));
+  $('[data-copy]', card).addEventListener('click', async () => { toast((await copyText(code())) ? 'Example request copied' : 'Could not copy', { kind: 'info', ms: 1800 }); });
+  $('[data-copy-path]', card).addEventListener('click', async () => { toast((await copyText(origin + path)) ? 'URL copied' : 'Could not copy', { kind: 'info', ms: 1800 }); });
+
+  const drawResp = (meta) => {
+    const lines = lastText.split('\n');
+    const cut = !full && lines.length > PREVIEW_LINES;
+    const shown = cut ? lines.slice(0, PREVIEW_LINES).join('\n') : lastText;
+    resp.innerHTML = `<div class="dc-resp-bar"><span class="dc-code ${meta.ok ? 'ok' : 'err'}">${esc(meta.status)} ${esc(meta.statusText)}</span><span>${esc(meta.ms)} ms</span><span>${esc(kb(meta.bytes))}</span><span>${num(lines.length)} lines</span><span class="spacer"></span><button class="dc-term-btn" data-copy-resp>${icon('copy')}<span>Copy</span></button></div>
+      <pre class="dc-pre resp${cut ? ' cut' : ''}" tabindex="0">${highlight(shown, lastLang)}</pre>
+      ${lines.length > PREVIEW_LINES ? `<div class="dc-resp-more"><button class="link-btn" data-more>${full ? `Show the first ${PREVIEW_LINES} lines` : `Show all ${num(lines.length)} lines`}</button></div>` : ''}`;
+    $('[data-more]', resp)?.addEventListener('click', () => { full = !full; drawResp(meta); });
+    $('[data-copy-resp]', resp).addEventListener('click', async () => { toast((await copyText(lastText)) ? 'Response copied' : 'Could not copy', { kind: 'info', ms: 1800 }); });
+  };
+  $('[data-send]', card).addEventListener('click', async (e) => {
+    const btn = e.currentTarget; btn.disabled = true; btn.innerHTML = `${icon('refresh')}Sending…`;
+    resp.classList.remove('hidden'); resp.classList.add('loading');
+    const t0 = performance.now();
+    try {
+      const res = await fetch(path, ep.method === 'GET' ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(ep.body) });
+      const raw = await res.text();
+      const ms = Math.round(performance.now() - t0);
+      const isJson = (res.headers.get('content-type') || '').includes('json');
+      try { lastText = isJson ? JSON.stringify(JSON.parse(raw), null, 2) : raw; } catch { lastText = raw; }
+      lastLang = isJson ? 'json' : 'csv';
+      full = false;
+      drawResp({ ok: res.ok, status: res.status, statusText: res.statusText || (res.ok ? 'OK' : 'Error'), ms, bytes: new Blob([raw]).size });
+    } catch (err) {
+      resp.innerHTML = `<div class="callout fail">${icon('warn')}<div><b>Request failed.</b> ${esc(err.message)}</div></div>`;
+    }
+    resp.classList.remove('loading');
+    btn.disabled = false; btn.innerHTML = `${icon('play')}Send again`;
+  });
+}
+
+// ---------- render ----------
+export async function render(host) {
+  const [st] = await Promise.all([loadStatus(), loadLibrary().catch(() => null)]);
+  const origin = location.origin;
+  const eps = endpoints();
+  host.innerHTML = `
+  <div class="page-head"><div class="titles"><h1>Data and connections</h1>
+    <p class="desc">Integration points other grantmaking software can call, not a replacement for it. Public sources are connected through their official APIs; your private data stays on this machine. The full reference is in <code>docs/integration.md</code>.</p></div>
+    <div class="actions"><a class="btn" href="#dc-endpoints" data-jump>${icon('terminal')}Endpoints</a><a class="btn" href="#dc-uploads" data-jump>${icon('upload')}Upload your data</a></div></div>
+
+  <section class="dc-sec" id="dc-connections" aria-labelledby="dc-con-h">
+    <div class="section-head"><h2 id="dc-con-h">Connections</h2><span class="sub">${num(st.data.count)} open opportunities${st.data.generated_at ? ` · fetched ${esc(relTime(st.data.generated_at))}` : ''} · ${num(st.library.templates)} threat models, ${num(st.library.interventions)} intervention types</span></div>
+    <div class="dc-conns" id="dc-conns">${connectionsHtml(st)}</div>
+  </section>
+
+  <section class="dc-sec" id="dc-uploads" aria-labelledby="dc-up-h">
+    <div class="section-head"><h2 id="dc-up-h">Your private data</h2><span class="sub">Stored in <code>data/local/private/</code> on this machine, git-ignored, never sent anywhere</span></div>
+    <div class="dc-slots">
+      ${slotHtml({ id: 'applications', title: 'Your application stack', ic: 'file', count: st.private.applications, unit: st.private.applications === 1 ? 'application' : 'applications', cols: APP_COLS, sample: '/sample-applications.csv', note: 'Everything is treated as <b>claimed by applicant</b>, except columns ending in <code>_verified</code>, which you vouch for. Ranked with the same gate and fit as public options.' })}
+      ${slotHtml({ id: 'talent', title: 'Your talent pool', ic: 'users', count: st.private.talent, unit: st.private.talent === 1 ? 'person' : 'people', cols: TALENT_COLS, sample: '/sample-talent.csv', note: 'Used only to suggest people for gaps, on this machine. Never shown with contact details.' })}
+    </div>
+  </section>
+
+  <section class="dc-sec" id="dc-endpoints" aria-labelledby="dc-ep-h">
+    <div class="section-head"><h2 id="dc-ep-h">Integration endpoints</h2><span class="sub">JSON over HTTP on this server · <code>${esc(origin)}</code></span></div>
+    <div class="dc-eps">${eps.map(endpointHtml).join('')}</div>
+  </section>`;
+
+  $$('[data-jump]', host).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); $(a.getAttribute('href'), host)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }));
+  eps.forEach((ep) => wireEndpoint($(`[data-ep="${ep.id}"]`, host), ep, origin));
+  wireSlots(host);
+}
+
+function wireSlots(host) {
+  const refresh = async () => {
+    const st = await loadStatus();
+    state.results = null; state.pipeline = null; state.overview = null; // re-rank with the private stack next time
+    $('#dc-conns', host).innerHTML = connectionsHtml(st);
+    $$('#dc-conns [data-jump]', host).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); $('#dc-uploads', host)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    for (const [id, n, one, many] of [['applications', st.private.applications, 'application', 'applications'], ['talent', st.private.talent, 'person', 'people']]) {
+      const slot = $(`[data-slot="${id}"]`, host);
+      $('[data-count]', slot).innerHTML = n ? `<b class="tnum">${num(n)}</b> ${n === 1 ? one : many} loaded` : 'Nothing loaded';
+      $('[data-clear]', slot).disabled = !n;
+    }
+  };
+  $$('[data-slot]', host).forEach((slot) => {
+    const id = slot.dataset.slot;
+    const url = `/api/private/${id}`;
+    const drop = $('[data-drop]', slot), file = $('[data-file]', slot);
+    const noun = id === 'talent' ? ['person', 'people'] : ['application', 'applications'];
+    const upload = async (f) => {
+      if (!f) return;
+      const format = /\.json$/i.test(f.name) || f.type === 'application/json' ? 'json' : 'csv';
+      if (!/\.(csv|json)$/i.test(f.name) && !/csv|json/.test(f.type)) { toast('Choose a CSV or JSON file', { kind: 'error' }); return; }
+      slot.classList.add('busy');
+      try {
+        const r = await api(url, { method: 'POST', body: { format, content: await f.text() } });
+        await refresh();
+        toast(`Loaded ${plural(r.count, noun[0], noun[1])} from ${f.name}. Your results will include them next time.`, { ms: 4200 });
+      } catch (err) { toast(`Could not load ${f.name}: ${err.message}`, { kind: 'error', ms: 5000 }); }
+      slot.classList.remove('busy'); file.value = '';
+    };
+    file.addEventListener('change', () => upload(file.files[0]));
+    $('.dc-pick', slot).addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } });
+    ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); if (t === 'drop' || !drop.contains(e.relatedTarget)) drop.classList.remove('over'); }));
+    drop.addEventListener('drop', (e) => upload(e.dataTransfer?.files?.[0]));
+    $('[data-clear]', slot).addEventListener('click', async (e) => {
+      const btn = e.currentTarget; btn.disabled = true;
+      try { await api(url, { method: 'DELETE' }); await refresh(); toast(`Removed all ${noun[1]} from this machine`); } catch (err) { btn.disabled = false; toast(`Could not remove: ${err.message}`, { kind: 'error' }); }
+    });
+  });
+}
