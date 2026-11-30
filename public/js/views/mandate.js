@@ -106,11 +106,11 @@ function turnHtml(t, live) {
 }
 
 function confirmHtml(t, live) {
-  return `<div class="tm-card"><div class="infer" style="border:0;border-bottom:1px dashed var(--rule-2);border-radius:0"><span class="infer-label">Tool inference</span>Matched against the threat-model library. Mark each one; the words of yours each rests on are shown.</div>
+  return `<div class="tm-card"><div class="infer" style="border:0;border-bottom:1px dashed var(--rule-2);border-radius:0"><span class="infer-label">Tool inference</span>Matched against the threat-model library. Mark each one; the phrases each match rests on are shown, and your own words are in the mandate.</div>
     ${t.card.options.map((o) => `<div class="tm-opt" data-id="${esc(o.id)}">
       <div class="nm"><span>${esc(o.name)}</span><span class="plain num">match ${Math.round(o.score * 100)}%</span></div>
       <div class="ol">${esc(o.one_line || '')}</div>
-      <div class="ph">${o.phrases.length ? `Your words: ${o.phrases.map((p) => `<span class="quote">“${esc(p)}”</span>`).join(', ')}` : '<span class="muted">No direct overlap with your words.</span>'}</div>
+      <div class="ph">${o.phrases.length ? `<span class="muted">Matched phrases, found in your words:</span> ${o.phrases.map((p) => `<span class="quote">“${esc(p)}”</span>`).join(', ')}` : '<span class="muted">No direct overlap with your words.</span>'}</div>
       ${o.why ? `<div class="ol">Why (model): ${esc(o.why)}</div>` : ''}
       ${live ? `<div class="seg" role="group" aria-label="Does ${esc(o.name)} fit?">${['fits', 'partly', 'no'].map((v) => `<button type="button" data-v="${v}" aria-pressed="${state.statuses[o.id] === v}">${{ fits: 'Fits', partly: 'Partly', no: 'Does not fit' }[v]}</button>`).join('')}</div>` : ''}
     </div>`).join('')}

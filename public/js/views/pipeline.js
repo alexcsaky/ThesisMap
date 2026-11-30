@@ -68,7 +68,7 @@ function tableHtml(list, failed = false) {
         <td data-l="Diligence"><span class="dili">${pips(g.checks, g)} <span class="st ${g.passed ? 'pass' : 'fail'}">${g.passed ? 'passed' : 'failed'}</span></span><span class="sub">${esc(checkSummary(g))}${g.little_public_record ? ' · little public record' : ''}</span></td>
         <td data-l="Mandate fit" class="r"><span class="score">${Math.round(x.fit.score * 100)}</span><span class="meter" aria-hidden="true"><i style="width:${Math.min(100, Math.round(x.fit.score * 100))}%"></i></span>${top ? `<span class="sub">${esc(top.step_label)}</span>` : ''}</td>
         <td data-l="Representations"><span class="num">${verifiedCount(o)} verified · ${statedCount(o)} stated</span><span class="sub">${!t ? 'not researched' : [t.supported ? `${t.supported} supported by research` : '', t['partly supported'] ? `${t['partly supported']} partly` : '', t.contradicted ? `<b style="color:var(--fail)">${t.contradicted} contradicted</b>` : ''].filter(Boolean).join(', ') || 'research could not confirm any claim'}</span></td>
-        <td data-l="Closes" class="num nowrap">${o.closes_at ? esc(dateOnly(o.closes_at)) : '<span class="muted">open</span>'}</td>
+        <td data-l="Closes" class="num nowrap">${o.closes_at ? esc(dateOnly(o.closes_at)) : '<span class="muted">no deadline</span>'}</td>
         <td data-l="Decision">${d ? `<span class="decided-tag ${esc(d.decision)}">${esc(d.decision)}</span>${d.amount ? `<span class="sub num">${money(d.amount)}</span>` : ''}` : '<span class="muted">—</span>'}</td>
       </tr>`;
     }).join('')}</tbody></table></div>`;
@@ -92,7 +92,7 @@ function paint() {
     <div class="actions"><a class="btn" href="#/allocation">Allocation</a><a class="btn primary" href="#/paper/${encodeURIComponent(R.shortlist[0]?.id || '')}">Read the first paper</a></div></div>
   <div class="funnel six">
     <div><div class="k">Screened</div><div class="v">${c.total}</div><div class="l">open opportunities considered</div></div>
-    <div><div class="k">Within constraints</div><div class="v">${c.total - c.excluded}</div><div class="l">${c.excluded ? `${c.excluded} excluded by your constraints` : (state.session.funder.constraints?.applied || []).length ? `none matched: ${esc(state.session.funder.constraints.applied.join('; ').toLowerCase())}` : 'no constraints set'}</div></div>
+    <div><div class="k">Within constraints</div><div class="v">${c.total - c.excluded}</div><div class="l">${c.excluded ? `${c.excluded} excluded by your constraints` : (state.session.funder.constraints?.applied || []).length ? `<span title="${esc(state.session.funder.constraints.applied.join('; '))}">none excluded by your ${state.session.funder.constraints.applied.length === 1 ? 'constraint' : `${state.session.funder.constraints.applied.length} constraints`}</span>` : 'no constraints set'}</div></div>
     <div><div class="k">Close to mandate</div><div class="v">${c.close_matches}</div><div class="l">mandate fit ${thr != null ? `${Math.round(thr * 100)} or more` : 'above the threshold'}</div></div>
     <div><div class="k">Pass diligence</div><div class="v">${c.passing_close}</div><div class="l">of the close matches pass every check</div></div>
     <div><div class="k">In pipeline</div><div class="v">${R.shortlist.length}</div><div class="l">${R.fallback_used ? 'closest fits, flagged' : 'best aligned of those passing'}</div></div>
