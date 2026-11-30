@@ -12,7 +12,7 @@ let sid = null; // session the view state belongs to
 let fullOnly = false;
 export const picked = new Set(); // opportunities ticked for side-by-side comparison (at most 4) // hide passes that rest only on the small-ask waiver
 const beyond = { q: '', researched: null, rows: null, timer: null, seq: 0 }; // search across every open opportunity
-const STAGES = [['all', 'All'], ['open', 'Under diligence'], ['maybe', 'Held for discussion'], ['fund', 'Approved'], ['pass', 'Declined']];
+const STAGES = [['all', 'All'], ['open', 'Under diligence'], ['maybe', 'Held for discussion'], ['fund', 'Funded'], ['pass', 'Declined']];
 const stageOf = (id) => decisionFor(id)?.decision || 'open';
 
 export function render(root, params) {
@@ -76,7 +76,7 @@ function tableHtml(list, failed = false) {
         <td data-l="Ask" class="r num nowrap">${money(o.amount?.min)}${o.amount?.ideal && o.amount.ideal !== o.amount.min ? `<span class="sub">to ${money(o.amount.ideal)}</span>` : ''}</td>
         <td data-l="Diligence"><span class="dili">${pips(g.checks, g)} <span class="st ${gateLabel(g).cls}">${gateLabel(g).short}</span></span><span class="sub">${esc(checkSummary(g))}${g.little_public_record ? ' · little public record' : ''}</span></td>
         <td data-l="Mandate fit" class="r"><span class="score">${Math.round(x.fit.score * 100)}</span><span class="meter" aria-hidden="true"><i style="width:${Math.min(100, Math.round(x.fit.score * 100))}%"></i></span>${top ? `<span class="sub">Step: ${esc(top.step_label)}</span>` : ''}</td>
-        <td data-l="Representations"><span class="num">${verifiedCount(o)} verified · ${statedCount(o)} stated</span><span class="sub">${!t ? 'not researched' : [t.supported ? `${t.supported} supported by research` : '', t['partly supported'] ? `${t['partly supported']} partly` : '', t.contradicted ? `<b style="color:var(--fail)">${t.contradicted} contradicted</b>` : ''].filter(Boolean).join(', ') || 'no claim confirmed by research'}</span></td>
+        <td data-l="Representations"><span class="num">${verifiedCount(o)} verified · ${statedCount(o)} claimed</span><span class="sub">${!t ? 'not researched' : [t.supported ? `${t.supported} supported by research` : '', t['partly supported'] ? `${t['partly supported']} partly` : '', t.contradicted ? `<b style="color:var(--fail)">${t.contradicted} contradicted</b>` : ''].filter(Boolean).join(', ') || 'no claim confirmed by research'}</span></td>
         <td data-l="Closes" class="num nowrap">${o.closes_at ? esc(dateOnly(o.closes_at)) : '<span class="muted">no deadline</span>'}</td>
         <td data-l="Decision">${d ? `<span class="decided-tag ${esc(d.decision)}">${esc(decisionName(d.decision))}</span>${d.amount ? `<span class="sub num">${money(d.amount)}</span>` : ''}` : '<span class="muted">—</span>'}</td>
       </tr>`;
@@ -121,7 +121,7 @@ function paint() {
     ${waivedN || fullOnly ? `<button type="button" class="btn sm" id="full-only" aria-pressed="${fullOnly}">Full diligence only${fullOnly ? '' : ` · hide ${waivedN} waived`}</button>` : ''}</div>
   <div class="sec-head" style="margin-top:${tab === 'map' ? 8 : 0}px"><span class="no">1</span><h2>In the pipeline</h2><span class="aside">${plural(list.length, 'opportunity', 'opportunities')}${filter ? ' (filtered)' : ''}${fullOnly ? ', full diligence only' : ''} · sorted by ${esc({ rank: 'rank', title: 'name', ask: 'ask', dili: 'diligence', fit: 'mandate fit', reps: 'representations', closes: 'closing date' }[sort.key])}</span></div>
   ${tableHtml(list)}
-  <section class="sec"><div class="sec-head"><span class="no">2</span><h2>Declined at diligence</h2><span class="aside">Close to the mandate, but at least one check failed</span></div>
+  <section class="sec"><div class="sec-head"><span class="no">2</span><h2>Failed diligence</h2><span class="aside">Close to the mandate, but at least one check failed</span></div>
     <p class="plain">Shown so the gate can be second-guessed. Open a paper to see which check failed and why.</p>
     ${R.gate_failed_close.length ? tableHtml(R.gate_failed_close, true) : '<p class="empty-line">None: every close match passed diligence.</p>'}</section>
   ${policyHtml()}
@@ -161,7 +161,7 @@ function exportCsv() {
   // Applicant text is untrusted: a leading = + - @ would run as a formula in a spreadsheet, so it is quoted.
   const cell = (v) => { let s = v == null ? '' : String(v); if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`; return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   const head = ['list', 'rank', 'title', 'applicant', 'source', 'url', 'ask_min_usd', 'ask_ideal_usd', 'diligence', 'checks', 'mandate_fit', 'top_step', 'verified_records', 'applicant_claims', 'research_supported', 'research_partly', 'research_contradicted', 'closes', 'decision', 'decision_amount_usd', 'decision_reason'];
-  const rows = [...R.shortlist.map((x, i) => ['pipeline', i + 1, x]), ...R.gate_failed_close.map((x) => ['declined at diligence', '', x])].map(([list, rank, x]) => {
+  const rows = [...R.shortlist.map((x, i) => ['pipeline', i + 1, x]), ...R.gate_failed_close.map((x) => ['failed diligence', '', x])].map(([list, rank, x]) => {
     const o = x.opportunity; const t = x.research?.claims?.tally || {}; const d = decisionFor(x.id);
     return [list, rank, o.title, o.who?.org?.name || o.who?.name || '', o.source_label, o.source_url, o.amount?.min ?? '', o.amount?.ideal ?? '', gateLabel(x.gate).short, checkSummary(x.gate), Math.round(x.fit.score * 100), x.fit.paths[0]?.step_label || '', verifiedCount(o), statedCount(o), t.supported ?? '', t['partly supported'] ?? '', t.contradicted ?? '', o.closes_at ? o.closes_at.slice(0, 10) : '', d?.decision || '', d?.amount ?? '', d?.note || ''];
   });
@@ -225,7 +225,7 @@ function beyondHtml() {
     return `<tr><td data-l="Opportunity"><a class="t-title" href="#/paper/${encodeURIComponent(o.id)}">${esc(o.title)}</a><span class="sub">${esc(o.org || 'Applicant not named')} · ${esc(o.source_label)}</span></td>
       <td data-l="Ask" class="r num nowrap">${money(o.amount?.min)}${o.amount?.ideal && o.amount.ideal !== o.amount.min ? `<span class="sub">to ${money(o.amount.ideal)}</span>` : ''}</td>
       <td data-l="Research">${o.researched === 'claude' ? '<span class="st researched">with Claude</span>' : o.researched === 'rules' ? '<span class="muted">rules only</span>' : '<span class="muted">not run</span>'}</td>
-      <td data-l="Place">${i >= 0 ? `in the pipeline, ${i + 1} of ${R.shortlist.length}` : failed ? 'declined at diligence' : '<span class="muted">outside the pipeline</span>'}</td></tr>`;
+      <td data-l="Place">${i >= 0 ? `in the pipeline, ${i + 1} of ${R.shortlist.length}` : failed ? 'failed diligence' : '<span class="muted">outside the pipeline</span>'}</td></tr>`;
   }).join('')}</tbody></table></div>`;
 }
 

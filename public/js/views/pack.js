@@ -1,7 +1,7 @@
 // 10 Board pack: the mandate, the pre-commitment, the pipeline, the proposed allocation with its scenario test,
 // a committee paper for every opportunity decided or allocated, and the minutes, as one document that prints on
 // A4 with a page break between parts. Everything is drawn from the same session and results as the other screens.
-import { $, esc, money, pct, dateTime, dateOnly, timeOnly, skeleton, checkSummary, jumpTo , decisionName , scenarioLabel } from '../util.js';
+import { $, esc, money, pct, dateTime, dateOnly, timeOnly, skeleton, checkSummary, jumpTo , decisionName , scenarioLabel , gateLabel } from '../util.js';
 import { state, loadResults, decisionFor, rankOf, templateName, stepLabel, fetchItem } from '../state.js';
 import { mandateDoc } from './mandate.js';
 import { paperDoc } from './paper.js';
@@ -72,9 +72,9 @@ export function render(el) {
   const cnt = R.counts;
   const pipe = `<article class="sheet pack-sheet" id="pk-pipe"><div class="doc-kicker"><span>Part 3</span><span>Diligence</span></div>
     <h2 class="doc-title">Pipeline under diligence</h2>
-    <p class="small">${cnt.total} open opportunities screened; ${cnt.close_matches} close to the mandate; ${cnt.passing_close} of those pass every diligence check; the ${R.shortlist.length} best fits form the pipeline.${R.fallback_used ? ' <b>No option that fits passed diligence: these are the closest fits, flagged as possibly low quality, but the only close matches.</b>' : ''}</p>
+    <p class="small">${cnt.total} open opportunities screened; ${cnt.close_matches} close to the mandate; ${cnt.passing_close} of those pass diligence${R.shortlist.some((x) => gateLabel(x.gate).cls === 'unknown') ? ' (some only by the small-ask waiver)' : ''}; the ${R.shortlist.length} best fits form the pipeline.${R.fallback_used ? ' <b>No option that fits passed diligence: these are the closest fits, flagged as possibly low quality, but the only close matches.</b>' : ''}</p>
     <div class="table-wrap"><table class="ledger"><thead><tr><th>#</th><th>Opportunity</th><th class="r">Ask</th><th>Diligence</th><th class="r">Mandate fit</th><th>Decision</th></tr></thead><tbody>
-      ${R.shortlist.map((x, i) => { const d = decisionFor(x.id); return `<tr><td class="num">${i + 1}</td><td>${esc(x.opportunity.title)}<span class="sub">${esc(x.opportunity.source_label)}</span></td><td class="r num nowrap">${money(x.opportunity.amount?.min)}</td><td>${x.gate.passed ? 'Passed' : '<b>Failed</b>'}<span class="sub">${esc(checkSummary(x.gate))}</span></td><td class="r num">${Math.round(x.fit.score * 100)}</td><td>${d ? `<span class="decided-tag ${esc(d.decision)}">${esc(decisionName(d.decision))}</span>${d.amount ? ` ${money(d.amount)}` : ''}` : '—'}</td></tr>`; }).join('')}
+      ${R.shortlist.map((x, i) => { const d = decisionFor(x.id); return `<tr><td class="num">${i + 1}</td><td>${esc(x.opportunity.title)}<span class="sub">${esc(x.opportunity.source_label)}</span></td><td class="r num nowrap">${money(x.opportunity.amount?.min)}</td><td>${x.gate.passed ? esc(gateLabel(x.gate).text) : '<b>Failed</b>'}<span class="sub">${esc(checkSummary(x.gate))}</span></td><td class="r num">${Math.round(x.fit.score * 100)}</td><td>${d ? `<span class="decided-tag ${esc(d.decision)}">${esc(decisionName(d.decision))}</span>${d.amount ? ` ${money(d.amount)}` : ''}` : '—'}</td></tr>`; }).join('')}
     </tbody></table></div></article>`;
 
   const alloc = pf ? `<article class="sheet pack-sheet" id="pk-alloc"><div class="doc-kicker"><span>Part 4</span><span>Allocation · a starting point, not a recommendation to fund</span></div>

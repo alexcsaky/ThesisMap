@@ -1,6 +1,6 @@
 // 04 Committee paper: one page per opportunity, designed to print on A4. Diligence (the gate) and alignment
 // (fit) are separate sections and never combined. Every representation carries its status and a footnoted source.
-import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo, unmd, hasText, gateLabel, method , decisionName , errText , scenarioLabel , reasonText } from '../util.js';
+import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo, unmd, hasText, gateLabel, method , decisionName , errText , scenarioLabel , reasonText , plural } from '../util.js';
 import { state, findItem, fetchItem, decisionFor, decide, parseAmount, rankOf, loadResults, emit } from '../state.js';
 import { verifiedCount, statedCount, picked } from './pipeline.js';
 
@@ -120,7 +120,7 @@ function risksOf(x) {
   if (b?.percentile != null && b.percentile >= 75) out.push(`Ask sits at the ${b.percentile}th percentile of comparable public grants.`);
   if (x.fit.size_fit != null && x.fit.size_fit < 1) out.push(`Ticket size: ${esc(x.fit.size_reason)}`);
   const pf = state.results.portfolio?.items?.find((i) => i.id === x.id);
-  if (pf?.others_likely?.level && pf.others_likely.level !== 'low') out.push(`Additionality: others are ${esc(pf.others_likely.level)}ly likely to fund this (${esc(pf.others_likely.reasons.join('; '))}).`);
+  if (pf?.others_likely?.level && pf.others_likely.level !== 'low') out.push(`Additionality: the chance that others fund this anyway is ${esc(pf.others_likely.level)} (${esc(pf.others_likely.reasons.join('; '))}).`);
   if (!x.research?.ran_at) out.push('No tool research has been run on this application yet.');
   return out;
 }
@@ -168,9 +168,9 @@ function researchHtml(x, pack = false) {
       ${d ? `<dt>Past delivery</dt><dd>${esc(d.summary)} ${d.profile_url ? link(d.profile_url, 'Manifund profile') : ''}${(d.past || []).map((p) => `<div class="small">${link(p.url, p.title)} · ${esc(p.created)} · <b>${esc(p.label)}</b>${p.comparison ? ` · promises against report: ${esc(p.comparison.verdict)}` : ''}</div>`).join('')}</dd>` : ''}
       ${rv?.budget ? `<dt>Ask against comparable grants</dt><dd>${esc(rv.budget.note || '')}</dd>` : ''}
       ${rv?.prior_art ? `<dt>Prior work</dt><dd>${esc(rv.prior_art.note || '')}${(rv.prior_art.similar_listings || []).slice(0, 3).map((l) => `<div class="small">Similar listing: ${link(l.url, l.title)}</div>`).join('')}${(rv.prior_art.similar_papers || []).slice(0, 3).map((pp) => `<div class="small">Similar paper: ${link(pp.url, `${pp.title} (${pp.year})`)}</div>`).join('')}</dd>` : ''}
-      ${rv?.specificity ? `<dt>Plan specificity</dt><dd>${rv.specificity.score} of 5 on a rule-based count · ${rv.specificity.milestones} milestone mentions, ${rv.specificity.numbers} quantities, ${rv.specificity.success_criteria ? 'states success criteria' : 'no success criteria'}</dd>` : ''}
+      ${rv?.specificity ? `<dt>Plan specificity</dt><dd>${rv.specificity.score} of 5 on a rule-based count · ${plural(rv.specificity.milestones, 'milestone mention')}, ${plural(rv.specificity.numbers, 'quantity', 'quantities')}, ${rv.specificity.success_criteria ? 'states success criteria' : 'no success criteria'}</dd>` : ''}
       ${rv?.overall_median != null ? `<dt>Reviewer panel</dt><dd>median ${rv.overall_median}/5</dd>` : ''}
-      ${st?.steps?.length ? `<dt>Theory of change</dt><dd>${[...new Map(st.steps.map((x2) => [x2.span, x2])).values()].slice(0, 3).map((x2) => `<div class="small" style="margin-bottom:4px"><span class="quote">“${esc(unmd(x2.span))}”</span>${x2.maps_to.slice(0, 1).map((m) => ` <span class="muted">reads as</span> ${esc(m.label)} <span class="muted">(confidence ${Math.round(m.confidence * 100)}%)</span>`).join('')}</div>`).join('')}<div class="muted small">Method: ${esc(st.method)}</div></dd>` : ''}
+      ${st?.steps?.length ? `<dt>Theory of change</dt><dd>${st.steps.every((x2) => (x2.maps_to[0]?.confidence ?? 0) < 0.5) ? '<div class="small muted">No sentence reads onto a threat-model step with 50% confidence or more.</div>' : ''}${[...new Map(st.steps.filter((x2) => (x2.maps_to[0]?.confidence ?? 0) >= 0.5).map((x2) => [x2.span, x2])).values()].slice(0, 3).map((x2) => `<div class="small" style="margin-bottom:4px"><span class="quote">“${esc(unmd(x2.span))}”</span>${x2.maps_to.slice(0, 1).map((m) => ` <span class="muted">reads as</span> ${esc(m.label)} <span class="muted">(confidence ${Math.round(m.confidence * 100)}%)</span>`).join('')}</div>`).join('')}<div class="muted small">Method: ${esc(st.method)}</div></dd>` : ''}
     </dl>`;
 }
 
@@ -223,7 +223,7 @@ function paint() {
     <aside class="paper-side no-print" aria-label="Paper tools">
       <div class="box"><h4>This paper</h4><div style="display:grid;gap:6px"><button class="btn sm" type="button" id="print-paper">Print or save as PDF (A4)</button><a class="btn sm" href="#/pack">Board pack with all papers</a><button class="btn sm" type="button" id="cmp-add" aria-pressed="${picked.has(x.id)}">${picked.has(x.id) ? 'In the comparison' : 'Add to comparison'}</button>${picked.size >= 2 ? `<a class="btn sm" href="#/compare/${[...picked].map(encodeURIComponent).join(',')}">Compare ${picked.size}</a>` : ''}<a class="btn sm" href="#/pipeline">Back to the pipeline</a></div></div>
       <div class="box"><h4>Contents</h4><div style="display:grid;gap:3px">${[['p-summary', '1 Summary'], ['p-diligence', '2 Due diligence'], ['p-alignment', '3 Fit to the mandate'], ['p-reps', '4 Representations'], ['p-risks', '5 Risks'], ['p-change', '6 What would change the view'], ['p-research', '7 Research record'], ['p-decision', '8 Decision']].map(([id, t]) => `<a href="#${id}" data-jump="${id}">${esc(t)}</a>`).join('')}</div></div>
-      <div class="box"><h4>Pipeline</h4>${prev ? `<a href="#/paper/${encodeURIComponent(prev.id)}">← ${esc(prev.opportunity.title)}</a><br>` : ''}${next ? `<a href="#/paper/${encodeURIComponent(next.id)}">${esc(next.opportunity.title)} →</a>` : ''}${!prev && !next ? `<span class="muted">${idx >= 0 ? 'Only paper.' : x.place?.list === 'other' ? 'Outside the pipeline.' : 'Declined at diligence: listed in section 2 of the pipeline.'}</span>` : ''}</div>
+      <div class="box"><h4>Pipeline</h4>${prev ? `<a href="#/paper/${encodeURIComponent(prev.id)}">← ${esc(prev.opportunity.title)}</a><br>` : ''}${next ? `<a href="#/paper/${encodeURIComponent(next.id)}">${esc(next.opportunity.title)} →</a>` : ''}${!prev && !next ? `<span class="muted">${idx >= 0 ? 'Only paper.' : x.place?.list === 'other' ? 'Outside the pipeline.' : 'Failed diligence: listed in section 2 of the pipeline.'}</span>` : ''}</div>
     </aside></div>`;
   wire(x);
 }
@@ -242,13 +242,13 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
   const risks = risksOf(x);
   const reps = repsHtml(x, fn);
   const head = `
-    <div class="doc-kicker"><span>Committee paper${rank ? ` · ${rank} of ${list.length} in the pipeline` : x.place?.list === 'other' ? ' · outside the pipeline' : ' · declined at diligence'}</span><span>Prepared ${esc(dateOnly(new Date().toISOString()))} · data as of ${esc(dateOnly(R.data_as_of))}</span></div>
+    <div class="doc-kicker"><span>Committee paper${rank ? ` · ${rank} of ${list.length} in the pipeline` : x.place?.list === 'other' ? ' · outside the pipeline' : ' · failed diligence'}</span><span>Prepared ${esc(dateOnly(new Date().toISOString()))} · data as of ${esc(dateOnly(R.data_as_of))}</span></div>
     <${pack ? 'h2' : 'h1'} class="doc-title" tabindex="-1">${esc(o.title)}</${pack ? 'h2' : 'h1'}>
     <div class="doc-meta"><span>${esc(o.who?.org?.name || o.who?.name || 'Applicant not named')}${o.who?.org ? '' : o.who?.kind && o.who.kind !== 'unknown' ? ` (${esc(o.who.kind)})` : ''}</span><span>Listed on ${o.private ? privMark() : link(o.source_url, o.source_label)}${(o.also_listed || []).map((a) => `, also ${link(a.url, a.source)}`).join('')}</span><span class="num">Ask ${money(o.amount?.min)}${o.amount?.ideal && o.amount.ideal !== o.amount.min ? ` to ${money(o.amount.ideal)}` : ''}</span>${o.closes_at ? `<span>Closes ${esc(dateOnly(o.closes_at))}</span>` : ''}</div>
     <div class="status-strip">
       <div><div class="k">Diligence</div><div class="v ${gateLabel(g).cls}">${gateLabel(g).text}</div><div class="s">${esc(checkSummary(g))}</div></div>
       <div><div class="k">Mandate fit</div><div class="v">${Math.round(x.fit.score * 100)}<span class="muted" style="font-weight:400;font-size:12px"> / 100</span></div><div class="s">Scored separately from diligence</div></div>
-      <div><div class="k">Representations</div><div class="v">${verifiedCount(o)} verified</div><div class="s">against ${statedCount(o)} stated by the applicant</div></div>
+      <div><div class="k">Representations</div><div class="v">${verifiedCount(o)} verified</div><div class="s">against ${statedCount(o)} claimed by the applicant</div></div>
       <div><div class="k">Decision</div><div class="v">${last ? `<span class="decided-tag ${esc(last.decision)}" style="font-size:13px">${esc(decisionName(last.decision))}</span>${last.amount ? ` ${money(last.amount)}` : ''}` : '<span class="muted" style="font-weight:500">Open</span>'}</div><div class="s">${last ? `Minuted ${esc(timeOnly(last.at))}` : 'Not yet decided'}</div></div>
     </div>
     ${x.fallback ? '<div class="banner fail"><b>Possibly low quality, but the only close match.</b> This opportunity failed diligence; it is shown because nothing that fits the mandate passed.</div>' : ''}`;
@@ -261,7 +261,7 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
       <p class="plain" style="margin-top:8px">An opportunity passes only if no applicable check fails. A good idea from a team that cannot use the money well is not fundable, so diligence is a gate, not a weight. <a href="#/pipeline/policy">The diligence policy</a> sets out every rule and threshold.</p>
       ${(x.reliability || []).length ? `<p class="small">External reliability: ${x.reliability.map((r) => `${esc(r.name)} (${esc(r.role)}): ${esc(r.status === 'complete' ? r.label : r.status === 'little_public_record' ? 'little public record' : r.label)}`).join('; ')}</p>` : ''}`)}
     ${sec('3', id('p-alignment'), 'Fit to the mandate', 'From the funder\'s words to this opportunity', alignmentHtml(x))}
-    ${sec('4', id('p-reps'), 'Representations', 'What is stated, against what is verified or supported', reps)}
+    ${sec('4', id('p-reps'), 'Representations', 'What is claimed, against what is verified or supported', reps)}
     ${sec('5', id('p-risks'), 'Risks', 'Drawn from diligence and the research record', risks.length ? `<ul class="risk-list">${risks.map((r) => `<li>${r}</li>`).join('')}</ul>` : '<p class="empty-line">No risk flags from diligence or research.</p>')}
     ${sec('6', id('p-change'), 'What would change the view', 'Scenario results and the funder\'s own tests', changeHtml(x))}
     ${sec('7', id('p-research'), 'Research record', 'Tool research: evidence found, never called verified', researchHtml(x, pack))}
