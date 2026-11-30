@@ -482,7 +482,7 @@ async function loadResults({ reveal = false, quiet = false } = {}) {
   renderDock(state);
   draw({ frame: { all: true } });
   if (reveal) {
-    toast(`${state.results.shortlist.length} open options shortlisted from ${state.results.counts.total}. ${state.results.counts.passing_close} of ${state.results.counts.close_matches} close matches pass the quality gate.`, 'ok', 6000);
+    toast(`${state.results.shortlist.length} open options shortlisted from ${state.results.counts.total}. ${state.results.counts.passing_close} of ${state.results.counts.close_matches} close matches pass the quality gate.`, 'ok', 4500);
     if (isPhone()) setTimeout(() => document.getElementById('mv-h3')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }), 300);
     $('#btn-shortlist').classList.add('pulse');
     setTimeout(() => $('#btn-shortlist').classList.remove('pulse'), 4000);

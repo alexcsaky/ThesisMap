@@ -248,7 +248,7 @@ function nodeHtml(n, ctx) {
         <circle class="station" cx="${sx}" cy="22" r="7" style="stroke:${tmColour(n.template)}"/>
         ${n.disputed ? `<circle class="station-std" cx="16" cy="22" r="3.2"/>` : ''}
         <text class="s-label${n.own ? ' own' : ''}" x="44" y="${ly}">${tspans(n.lines, 44, 17)}</text>
-        ${state || gapHere ? `<text class="s-state" x="44" y="${ly + n.lines.length * 17 + 4}">${state ? esc(state.toUpperCase()) : ''}${gapHere ? `<tspan class="s-gap">${state ? ' · ' : ''}GAP HERE</tspan>` : ''}</text>` : ''}
+        ${state || gapHere ? `<text class="s-state${n.disputed && !n.focus ? ' dispute' : ''}" x="44" y="${ly + n.lines.length * 17 + 5}">${state ? esc(state.toUpperCase()) : ''}${gapHere ? `<tspan class="s-gap">${state ? '  ·  ' : ''}▨ GAP HERE</tspan>` : ''}</text>` : ''}
         ${fork}`;
     }
     case 'option': {

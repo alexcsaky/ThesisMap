@@ -74,7 +74,7 @@ export function optionHtml(state, x) {
   return `<article class="sheet opt-sheet" data-oid="${esc(x.id)}">
     <div class="sh-k">${rank ? `Option ${rank} of ${R.shortlist.length}` : 'Close fit outside the shortlist'} · ${o.private ? '<span class="badge priv">your data · local</span>' : esc(o.source_label)}</div>
     <h2 class="sh-title">${link(o.source_url, o.title)}</h2>
-    <p class="sh-sub">${o.who?.org ? `Organisation: ${esc(o.who.org.name)}` : `Listed by ${esc(o.who?.name || 'unknown')}`} · asks ${money(o.amount?.min)}${o.amount?.ideal && o.amount.ideal !== o.amount.min ? ` to ${money(o.amount.ideal)}` : ''} <span class="badge verified" title="Platform field">${esc(o.amount?.status || 'platform field')}</span>${o.closes_at ? ` · closes ${esc(when(o.closes_at, { dateStyle: 'medium' }))}` : ''}${(o.also_listed || []).map((a) => ` · also on ${link(a.url, a.source)}`).join('')}</p>
+    <p class="sh-sub">${o.who?.org ? `Organisation: ${esc(o.who.org.name)}` : `Listed by ${esc(o.who?.name || 'unknown')}`} · asks ${money(o.amount?.min)}${o.amount?.ideal && o.amount.ideal !== o.amount.min ? ` to ${money(o.amount.ideal)}` : ''} <span class="badge quiet" title="${esc(o.amount?.status || '')}">ask from the platform listing</span>${o.closes_at ? ` · closes ${esc(when(o.closes_at, { dateStyle: 'medium' }))}` : ''}${(o.also_listed || []).map((a) => ` · also on ${link(a.url, a.source)}`).join('')}</p>
     ${x.fallback ? '<div class="banner warn" role="alert"><b>Possibly low quality, but the only close match.</b> This option failed the quality gate; it is shown because nothing that fits passed.</div>' : ''}
     ${named ? `<p class="fr-note">You named this in your first read (${esc(named.matched_on)}).</p>` : inFR ? '<p class="fr-note">This kind of work was in your first read.</p>' : ''}
     ${routeLine(state, x)}
@@ -82,7 +82,17 @@ export function optionHtml(state, x) {
 
     <section class="sec gate-sec"><h3><span class="sec-n">1</span> Quality gate <span class="gate-chip lg ${g.passed ? 'pass' : 'fail'}">${g.passed ? 'Passed' : 'Failed'}</span></h3>
       <p class="sec-note">A gate, not a weight: a team that cannot use the money well is not fundable, however good the idea.</p>
-      <ul class="checks">${g.checks.map((c) => `<li class="ck ${c.result === 'n/a' ? 'na' : esc(c.result)}"><span class="ck-i" aria-hidden="true">${CHECK_ICON[c.result] || '?'}</span><span><b>${esc(c.label)}</b> <span class="sr">${esc(c.result)}</span><br>${esc(c.reason)}</span></li>`).join('')}</ul>
+      <ul class="checks">${g.checks.map((c) => {
+        // The engine passes the track-record check for small first asks with no verified record. Say so: it is waived, not verified.
+        const sig = c.id === 'track' ? (g.verified_signals || []) : [];
+        const researchOnly = sig.length && sig.every((v) => /tool research/i.test(v.kind || ''));
+        const waived = c.id === 'track' && c.result === 'pass' && g.little_public_record && !sig.length;
+        const cls = waived ? 'waived' : researchOnly && c.result === 'pass' ? 'researched' : c.result === 'n/a' ? 'na' : esc(c.result);
+        const label = waived ? 'Track record: waived for a small first ask' : researchOnly ? 'Track record: supported by tool research, not verified' : c.label;
+        // list what the check counted, each with its kind and source, so tool research is never read as verification
+        const reason = sig.length ? `Counted: ${sig.map((v) => `${esc(/tool research/i.test(v.kind || '') ? 'claim supported by tool research' : `${v.kind} (verified platform record)`)} ${v.source_url ? link(v.source_url, 'source', 'src') : ''}`).join('; ')}.` : esc(c.reason);
+        return `<li class="ck ${cls}"><span class="ck-i" aria-hidden="true">${waived ? '~' : researchOnly ? 'R' : CHECK_ICON[c.result] || '?'}</span><span><b>${esc(label)}</b> <span class="sr">${waived ? 'passed, waived' : esc(c.result)}</span><br>${reason}</span></li>`;
+      }).join('')}</ul>
       ${g.little_public_record ? '<p class="sec-note">Little public record: the tool could not find much that is verified about this team.</p>' : ''}
     </section>
 
@@ -100,7 +110,7 @@ export function optionHtml(state, x) {
       <p class="sec-note">Fetched ${esc(when(o.fetched_at))} from ${o.source_url ? link(o.source_url, o.source_label) : esc(o.source_label)}.</p>
     </section>
 
-    <section class="sec" id="research-sec">${researchHtml(x)}</section>
+    <section class="sec" id="research-sec">${researchHtml(x, state)}</section>
 
     <section class="sec"><h3><span class="sec-n">5</span> Reliability</h3>
       ${(x.reliability || []).length ? `<ul class="claims">${x.reliability.map((r) => `<li>${esc(r.name)} <span class="muted">(${esc(r.role)})</span>: ${r.status === 'complete' ? `${esc(r.label)} ${r.report_url ? link(r.report_url, 'report', 'src') : ''}` : esc(r.status === 'little_public_record' ? 'little public record' : r.label)}</li>`).join('')}</ul>` : '<p class="empty">Little public record: no organisation or cited bodies to check.</p>'}
@@ -132,7 +142,7 @@ function routeLine(state, x) {
 }
 
 const RS_STEPS = ['Claims: extract checkable claims and look for public evidence', 'Past delivery: earlier funded projects and their reports', 'Structured reading: map the theory of change to your steps', 'Review evidence: budget against comparable grants, prior work'];
-export function researchHtml(x) {
+export function researchHtml(x, state = {}) {
   const R = x.research;
   const running = R && ['queued', 'running'].includes(R.state);
   const head = `<h3><span class="sec-n">4</span> Tool research ${R?.ran_at ? `<span class="muted sm">ran ${esc(when(R.ran_at))}${R.llm ? ` with ${esc(R.llm)}` : ' without Claude'}</span>` : ''}</h3>`;
@@ -151,8 +161,8 @@ export function researchHtml(x) {
     <div class="tally">${['supported', 'partly supported', 'contradicted', 'not found', 'could not check'].map((k) => `<span class="badge ${VERDICT[k].cls}">${t[k] || 0} ${esc(VERDICT[k].label)}</span>`).join('')}</div>
     ${claims.length ? `<ul class="claims">${claims.map((c) => `<li><span class="badge ${VERDICT[c.verdict]?.cls || 'quiet'}">${esc(VERDICT[c.verdict]?.label || c.verdict)}</span> <span class="badge claimed">claimed by applicant</span> <q>${esc(c.span)}</q><br><span class="muted">${esc(c.reason)} (${esc(c.method)})</span>${c.evidence?.length ? `<ul class="ev-list">${c.evidence.map((e) => `<li>${esc(e.tool)}: ${esc(e.detail)} ${link(e.url, 'source', 'src')}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>` : '<p class="empty">No checkable claims found.</p>'}
     ${d ? `<h4>Past delivery <span class="muted">(${esc(d.method || '')}${d.matched_by ? `; linked by ${esc(d.matched_by)}` : ''})</span></h4><p>${esc(d.summary)} ${d.profile_url ? link(d.profile_url, 'Manifund profile', 'src') : ''}</p>${(d.past || []).length ? `<ul class="claims">${d.past.map((p) => `<li>${link(p.url, p.title)} · ${esc(p.created)} · <b>${esc(p.label)}</b>${p.final_report ? `<br><span class="muted">Final report (${esc(p.final_report.date)}, self-reported): ${esc(p.final_report.excerpt)}</span>` : ''}${p.comparison ? `<br>Promises against report: <b>${esc(p.comparison.verdict)}</b>. ${esc(p.comparison.reason)}` : ''}</li>`).join('')}</ul>` : ''}` : ''}
-    ${st?.steps?.length ? `<h4>Theory of change, read into steps <span class="muted">(${esc(st.method)})</span></h4><ol class="claims">${st.steps.map((s2) => `<li><q>${esc(s2.span)}</q>${s2.maps_to.map((m) => `<br><span class="muted">→ ${esc(m.label)} (${esc(m.template)}), ${pct(m.confidence)}%</span>`).join('')}</li>`).join('')}</ol>` : ''}
-    ${rv ? `<h4>Review evidence <span class="muted">(${esc(rv.method)})</span></h4><ul class="claims"><li>Budget: ${esc(rv.budget?.note || 'n/a')}</li><li>Prior work: ${esc(rv.prior_art?.note || 'n/a')}${(rv.prior_art?.similar_listings || []).map((l) => `<br><span class="muted">Similar listing:</span> ${link(l.url, l.title)}`).join('')}${(rv.prior_art?.similar_papers || []).map((pp) => `<br><span class="muted">Similar paper:</span> ${link(pp.url, `${pp.title} (${pp.year})`)}`).join('')}</li><li>Plan specificity (rule-based): ${esc(rv.specificity?.score)}/5 · ${esc(rv.specificity?.milestones)} milestone mentions, ${esc(rv.specificity?.numbers)} quantities, ${rv.specificity?.success_criteria ? 'states success criteria' : 'no success criteria'}</li>${rv.criteria ? Object.entries(rv.criteria).map(([k, v]) => `<li>${esc(k.replace(/_/g, ' '))}: median ${esc(v.median)}/5 (range ${esc(v.min)} to ${esc(v.max)})</li>`).join('') : ''}</ul>` : ''}
+    ${st?.steps?.length ? `<h4>Theory of change, read into steps <span class="muted">(${esc(st.method)})</span></h4><ol class="claims">${st.steps.map((s2) => `<li><q>${esc(s2.span)}</q>${s2.maps_to.map((m) => `<br><span class="muted">→ ${esc(m.label)} (${esc(state.library?.templateById?.[m.template]?.name || m.template)}): ${pct(m.confidence)}% match to this step</span>`).join('')}</li>`).join('')}</ol>` : ''}
+    ${rv ? `<h4>Review evidence <span class="muted">(${esc(/no Claude/i.test(rv.method || '') ? 'evidence only; no Claude reviewers in this run' : rv.method)})</span></h4><ul class="claims"><li>Budget: ${esc(rv.budget?.note || 'n/a')}</li><li>Prior work: ${esc(rv.prior_art?.note || 'n/a')}${(rv.prior_art?.similar_listings || []).map((l) => `<br><span class="muted">Similar listing:</span> ${link(l.url, l.title)}`).join('')}${(rv.prior_art?.similar_papers || []).map((pp) => `<br><span class="muted">Similar paper:</span> ${link(pp.url, `${pp.title} (${pp.year})`)}`).join('')}</li><li>How specific the plan is (counted by rule): ${esc(rv.specificity?.score)} out of 5; ${esc(rv.specificity?.milestones)} milestones, ${esc(rv.specificity?.numbers)} quantities, ${rv.specificity?.success_criteria ? 'states success criteria' : 'no success criteria'}</li>${rv.criteria ? Object.entries(rv.criteria).map(([k, v]) => `<li>${esc(k.replace(/_/g, ' '))}: median ${esc(v.median)}/5 (range ${esc(v.min)} to ${esc(v.max)})</li>`).join('') : ''}</ul>` : ''}
     ${btn}`;
 }
 

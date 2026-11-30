@@ -96,8 +96,10 @@ async function demoRun(browser) {
   if (nOpt < 3) problems.push(`[demo] only ${nOpt} options on the map`);
   if (!(await page.locator('.node.firstread').count())) problems.push('[demo] first read not on the map');
   // open the top option from the map
-  await clickVisible(page, '.node.option.pass');
+  // fund an option with a verified record, as a careful funder would
+  await clickVisible(page, '.node.option.pass:not(:has(.tag-lpr))');
   await page.waitForSelector('.opt-sheet');
+  await page.waitForTimeout(500);
   const order = await page.$$eval('.opt-sheet .sec h3', (hs) => hs.map((h) => h.textContent));
   if (!/Quality gate/.test(order[0] || '') || !/Fit/.test(order[1] || '')) problems.push(`[demo] gate must come before fit: ${order.slice(0, 2)}`);
   await shot(page, 'demo-f-option-sheet');
@@ -137,6 +139,7 @@ async function demoRun(browser) {
   // rail panels
   await page.click('#btn-log');
   await page.waitForSelector('#export-session');
+  await page.waitForTimeout(500);
   await shot(page, 'demo-k-log');
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#export-session')]);
   const file = await dl.path();

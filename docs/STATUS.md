@@ -95,6 +95,7 @@ Nothing half-done. Next steps, in priority order:
 - A. **Which front end to ship.** This branch replaces `public/` entirely. Default: leave `main` untouched. Merging the branch would change the hosted demo on the next deploy.
 - B. **Stale local sessions.** The UI check creates demo and empty sessions in `data/local/sessions/`. Default: left in place (git-ignored); the log hides empty ones. Clear the folder before a demo on this machine if you prefer a clean log.
 - C. **Build step.** Not needed: the canvas is plain SVG and ES modules. No framework was added.
+- E. **Gate wording in the engine.** When claims "supported by tool research" count towards the track-record check, `src/ranking.js` calls them "verified signals" in the check's reason. The Atlas front end does not show that wording. It lists what was counted ("claim supported by tool research" or "verified platform record"), labels a research-only pass "supported by tool research, not verified", and labels a small-ask pass "waived for a small first ask". Default: engine unchanged. Consider rewording the engine's reason so every front end is safe.
 - D. **Decisions made during a what-if preview** now carry a `what_if` field. The evaluation module does not use it yet. Decide whether overrides made under a preview should count in the override analysis (default: counted as before).
 
 

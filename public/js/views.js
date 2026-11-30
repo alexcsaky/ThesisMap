@@ -27,7 +27,7 @@ export async function openLog(state) {
   const decisions = cur?.decisions || [];
   const shown = cur?.shown?.at(-1);
   const curHtml = cur ? `<section class="rp-sec"><h3>This session</h3>
-    <div class="stat-row"><div class="stat"><span class="stat-n">${cur.statements.length}</span><span class="stat-l">statements in your words</span></div>
+    <div class="stat-row"><div class="stat"><span class="stat-n">${cur.statements.filter((x) => x.kind !== 'first_read').length}</span><span class="stat-l">statements in your words${cur.first_read ? ', plus your first read' : ''}</span></div>
       <div class="stat"><span class="stat-n">${shown?.items?.length ?? 0}</span><span class="stat-l">options shown</span></div>
       <div class="stat"><span class="stat-n">${decisions.length}</span><span class="stat-l">decisions</span></div>
       <div class="stat"><span class="stat-n">${money(decisions.filter((d) => d.decision === 'fund').reduce((a, d) => a + (d.amount || 0), 0))}</span><span class="stat-l">recorded as fund</span></div></div>
@@ -62,14 +62,15 @@ export async function openData(state) {
   await A.refreshStatus();
   const s = state.status;
   const origin = location.origin;
+  const setup = (t) => (t ? `<details class="setup"><summary>Set-up</summary>${esc(t)}</details>` : '');
   const conn = (name, on, line, note, priv = false) => `<div class="conn${priv ? ' priv' : ''}"><div class="conn-h"><span class="dot ${on ? 'on' : 'off'}" aria-hidden="true"></span><b>${esc(name)}</b>${priv ? '<span class="badge priv">your data · local</span>' : ''}</div><p>${line}</p>${note ? `<p class="muted sm">${note}</p>` : ''}</div>`;
   const html = shell('data', 'Your data & connections', 'Where the map draws from, and where it can connect',
     'ThesisMap is a layer that other grantmaking software can call, not a replacement for it. Public sources are connected through their official APIs; anything private stays on this machine.',
     `<section class="rp-sec"><h3>Connections</h3><div class="conns">
       ${conn('Manifund', true, `Connected · public API · ${s.data.sources?.manifund?.count ?? 0} open AI safety proposals`, link('https://manifund.org/docs', 'API docs'))}
       ${conn('grantmaking.ai', true, `Connected · public API · ${s.data.sources?.grantmaking_ai?.count ?? 0} open funding asks, with public grant records`, link('https://app.grantmaking.ai/resources/api', 'API docs'))}
-      ${conn('Claude assist', s.llm.enabled, s.llm.enabled ? 'On: reads free text and runs research agents' : 'Off: every step uses the deterministic matcher and rules', esc(s.llm.reason || s.llm.model || ''))}
-      ${conn('Reliability API', s.reliability.configured, s.reliability.configured ? 'Connected' : 'Not connected (stub)', esc(s.reliability.note))}
+      ${conn('Claude assist', s.llm.enabled, s.llm.enabled ? 'On: reads free text and runs research agents' : 'Off: every step uses the deterministic matcher and rules', setup(s.llm.reason || s.llm.model || ''))}
+      ${conn('Reliability API', s.reliability.configured, s.reliability.configured ? 'Connected' : 'Not connected yet', setup(s.reliability.note))}
       ${conn('Your application stack', s.private.applications > 0, `${s.private.applications} applications loaded · evaluated with the same gate and fit · shown on the map with the “your data · local” badge`, 'Upload below, or push from your own system via <code>POST /api/v1/rank</code>.', true)}
       ${s.private.applications ? `<div class="conn priv"><p>Your uploads are ranked with the same gate and fit as public listings.</p><button type="button" class="ghost sm" id="show-private">Show them on the map</button></div>` : ''}
       ${conn('Your talent pool', s.private.talent > 0, `${s.private.talent} people loaded · matched to gaps on this machine only`, '', true)}

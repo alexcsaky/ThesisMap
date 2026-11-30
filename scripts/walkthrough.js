@@ -37,7 +37,7 @@ await page.waitForSelector('body[data-demo="done"]', { timeout: 180000 });
 await page.waitForSelector('.node.option');
 await pause(4000);
 // open the top option, decide
-if (await clickVisible('.node.option.pass')) {
+if (await clickVisible('.node.option.pass:not(:has(.tag-lpr))')) {
   await page.waitForSelector('.opt-sheet');
   await pause(3000);
   await page.locator('#pn-scroll').evaluate((el) => el.scrollBy({ top: 520, behavior: 'smooth' }));

@@ -32,6 +32,7 @@ export const emit = (ev, ...a) => { for (const fn of handlers[ev] || []) fn(...a
 export function toast(msg, kind = 'info', ms = 4200) {
   const host = $('#toasts');
   if (!host) return;
+  for (const old of [...host.children]) old.remove(); // one message at a time
   const el = document.createElement('div');
   el.className = `toast ${kind}`;
   el.setAttribute('role', kind === 'error' ? 'alert' : 'status');
