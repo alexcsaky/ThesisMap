@@ -81,12 +81,22 @@ function researchLine(r) {
   return `<li>Tool research ${esc(dateOnly(r.ran_at))}${r.with_claude ? ' (with Claude)' : ' (rules and public APIs)'}: ${parts.length ? esc(parts.join(', ')) : 'no claims checked'}</li>`;
 }
 
+// Where the committee went against the tool: the same definitions the track record uses for overrides.
+function overrideOf(d) {
+  if (d.decision === 'fund' && d.gate_passed === false) return 'Funded although diligence failed';
+  if (d.decision === 'fund' && d.in_shortlist === false) return 'Funded from outside the pipeline';
+  if (d.decision === 'pass' && d.tool_rank != null && d.tool_rank <= 3) return `Declined the tool's number ${d.tool_rank}`;
+  return null;
+}
+
 function evidenceHtml(d) {
+  const ov = overrideOf(d);
+  const ovLi = ov ? `<li><span class="st partly">override</span> ${esc(ov)}</li>` : '';
   const ev = d.evidence;
   const rank = d.tool_rank != null ? `tool rank ${d.tool_rank}` : 'not ranked in the shortlist shown';
   if (!ev) {
     const gate = d.gate_passed == null ? '<span class="st unknown">diligence unknown</span>' : d.gate_passed ? '<span class="st pass">diligence passed</span>' : '<span class="st fail">diligence failed</span>';
-    return `<ul class="min-ev-list">
+    return `<ul class="min-ev-list">${ovLi}
       <li>${gate} <span class="muted">· ${esc(rank)}</span></li>
       ${d.fallback ? '<li><span class="st fail">fallback</span> possibly low quality, but the only close match</li>' : ''}
       <li class="muted">Full evidence snapshot not recorded for this decision (taken before snapshots were kept).</li></ul>`;
@@ -94,7 +104,7 @@ function evidenceHtml(d) {
   const g = ev.gate_checks || {};
   const w = (ev.waived_checks || []).length;
   const counts = [`${(g.pass ?? 0) - w} pass`].concat(w ? [`${w} waived (small ask)`] : [], g.fail ? [`${g.fail} fail`] : [], g.unknown ? [`${g.unknown} unknown`] : []).join(' · ');
-  return `<ul class="min-ev-list">
+  return `<ul class="min-ev-list">${ovLi}
     <li>${ev.gate_passed ? (w ? '<span class="st unknown">diligence passed with waiver</span>' : '<span class="st pass">diligence passed</span>') : '<span class="st fail">diligence failed</span>'} <span class="muted tnum">${esc(counts)}</span></li>
     ${w && ev.min_ask && d.amount && d.amount > ev.min_ask ? `<li style="color:var(--caution)">Diligence tested the minimum ask, ${esc(moneyFull(ev.min_ask))}; the decision is for ${esc(moneyFull(d.amount))}.</li>` : ''}
     ${ev.failed_checks?.length ? `<li><span class="muted">Not passed:</span> ${esc(ev.failed_checks.join('; '))}</li>` : ''}
