@@ -36,12 +36,11 @@ function rebuildDecisions() {
   for (const d of state.session?.decisions || []) state.decisions[d.opportunity_id] = d;
 }
 const WORKING = {
-  goal: 'Keeping your words exactly as written…',
-  worry: 'Keeping your words exactly as written…',
-  worry_more: 'Matching your story against the threat-model library…',
-  confirm: 'Laying out the steps of the arguments you kept…',
-  crux: 'Reading your position on this step…',
-  first_read: 'Sealing your first read, then ranking every open ask…',
+  worry: 'Matching threat models…',
+  worry_more: 'Matching threat models…',
+  confirm: 'Laying out the steps…',
+  crux: 'Reading your answer…',
+  first_read: 'Sealing, then ranking…',
 };
 function setBusy(b) {
   state.busy = b;
@@ -87,19 +86,13 @@ function draw({ frame = null } = {}) {
     focusAuthor: focus?.author, focusDep: focus ? { sub: focus.sub, author: focus.depAuthor } : null, openCount: state.status?.data?.count, flips: state.flips, whatIf: !!state.whatIf,
     filterIds: state.filter?.ids || null, landing: state.landing,
     gapSteps: new Set((V?.gaps || []).map((g) => `s:${g.template}:${g.step}`)),
-    bandCounts: {
-      words: words ? `${words} statement${words > 1 ? 's' : ''}, verbatim` : 'verbatim, as you write them',
-      tm: L.nodes.some((n) => n.kind === 'template' && n.data.status === 'candidate') ? 'tool inference: mark each one' : undefined,
-      steps: disputed ? `${disputed} departure${disputed > 1 ? "s" : ""} from the standard view` : undefined,
-      options: V ? `${V.shortlist.length} shortlisted · gate first, then fit` : 'sealed until your first read',
-    },
+    bandCounts: { words, steps: disputed, options: V ? V.shortlist.length : 0 },
   };
   renderCanvas(L, ctx);
   state.landing = null;
   renderTop();
   renderLegend();
-  $('#intro').hidden = !(s.stage === 'goal' && !s.statements.length) || isPhone();
-  $('#legend').hidden = !$('#intro').hidden;
+  $('#legend').hidden = s.stage === 'goal' && !s.statements.length;
   renderWhatIf();
   renderRouteStrip();
   if (isPhone()) renderMobile(state, L, actions);
@@ -113,7 +106,7 @@ function renderTop() {
     const enabled = !!V;
     b.setAttribute('aria-disabled', String(!enabled));
     b.setAttribute('aria-pressed', String(state.lens === b.dataset.lens));
-    b.title = enabled ? b.dataset.tip : 'Lenses open once your first read is sealed';
+    b.title = enabled ? b.dataset.tip : 'Opens after your first read';
   });
   const sl = $('#btn-shortlist');
   sl.hidden = !V;
@@ -123,44 +116,36 @@ function renderTop() {
   if (pf?.status === 'ok') {
     const funded = Object.values(state.decisions).filter((d) => d.decision === 'fund').reduce((a, d) => a + (d.amount || 0), 0);
     meter.hidden = false;
-    meter.innerHTML = `<span class="bm-l">Budget ${money(pf.budget)}</span><span class="bm-bar" role="img" aria-label="${esc(`Proposed allocation ${money(pf.allocated)}; recorded as fund ${money(funded)}; budget ${money(pf.budget)}`)}"><span class="m-a" style="width:${pct(Math.min(1, pf.allocated / pf.budget))}%"></span><span class="m-d" style="width:${pct(Math.min(1, funded / pf.budget))}%"></span></span><span class="bm-v">${state.lens === 'decisions' ? `${money(funded)} of ${money(pf.budget)} decided` : `${money(pf.allocated)} of ${money(pf.budget)} proposed${state.whatIf ? ' (preview)' : ''}`}</span>`;
+    meter.innerHTML = `<span class="bm-l">Budget ${money(pf.budget)}</span><span class="bm-bar" role="img" aria-label="${esc(`Proposed allocation ${money(pf.allocated)}; recorded as fund ${money(funded)}; budget ${money(pf.budget)}`)}"><span class="m-a" style="width:${pct(Math.min(1, pf.allocated / pf.budget))}%"></span><span class="m-d" style="width:${pct(Math.min(1, funded / pf.budget))}%"></span></span><span class="bm-v">${state.lens === 'decisions' ? `${money(funded)} / ${money(pf.budget)}` : `${money(pf.allocated)} / ${money(pf.budget)}`}</span>`;
+    meter.title = state.lens === 'decisions' ? `Funded ${money(funded)} of your ${money(pf.budget)} budget` : `Starting-point portfolio: ${money(pf.allocated)} of your ${money(pf.budget)} budget${state.whatIf ? ' (what-if preview)' : ''}`;
   } else meter.hidden = true;
   const st = state.status;
   if (st) {
-    $('#topstat').innerHTML = `<span class="dot ${st.llm.enabled ? 'on' : 'off'}" aria-hidden="true"></span><span>${st.data.count} open asks · ${esc(new Date(st.data.generated_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))} · Claude ${st.llm.enabled ? 'on' : 'off'}</span>`;
+    $('#topstat').innerHTML = `<span class="dot ${st.llm.enabled ? 'on' : 'off'}" aria-hidden="true"></span><span>${st.data.count} asks · Claude ${st.llm.enabled ? 'on' : 'off'}</span>`;
     $('#topstat').setAttribute('aria-label', `${st.data.count} open asks, data from ${new Date(st.data.generated_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}, Claude ${st.llm.enabled ? 'on' : 'off'}. Open data and connections`);
     $('#topstat').title = `Data fetched ${new Date(st.data.generated_at).toLocaleString('en-GB')}. Claude assist ${st.llm.enabled ? 'on' : 'off (deterministic matcher)'}. Reliability API ${st.reliability.configured ? 'connected' : 'not connected'}. Private stack: ${st.private.applications} applications, ${st.private.talent} people (local only).`;
   }
-  $('#session-label').textContent = s ? (s.persona ? 'Fictional demo funder' : 'Your session') : '';
+  $('#session-label').textContent = s?.persona ? 'Demo funder' : '';
   $('#session-label').title = s?.persona ? 'A fictional funder whose answers are scripted; everything else is real data' : '';
 }
 
-const LEGENDS = {
-  routes: 'Link weight shows fit. Solid routes reach options that pass the quality gate; dashed routes reach options that fail it.',
-  money: 'The bar under each option is its ask on one scale (dark: minimum, light: up to the ideal); the green outline is what the proposed portfolio would give. Thick routes carry the money. The top bar compares it with your budget.',
-  evidence: 'Each option counts its verified platform records, claims the tool’s research found support for (never called verified), and claims only the applicant makes. Open one for every claim with its source.',
-  gaps: 'Hatched places are empty ground: steps in your argument where no open option passes the gate. Open one for a plan and people to check.',
-  decisions: 'Options you have decided on are marked fund, maybe or pass. The rest are faded.',
-};
+// The key: one mark, one or two words each. Closed by default; a person's choice is remembered.
 function renderLegend() {
   const el = $('#legend');
   const pre = !state.view;
-  const pref = store.get(`thesismap.legend.${pre ? 'pre' : 'post'}`);
-  // open by default only while the map is small enough that the key does not sit on the funder's words
-  const roomy = pre && (state.session?.statements.length || 0) < 3;
-  el.innerHTML = `<details ${pref === 'open' || (pref == null && roomy) ? 'open' : ''}><summary>Key</summary>
+  const open = store.get('thesismap.legend') === 'open';
+  el.innerHTML = `<details ${open ? 'open' : ''}><summary>Key</summary>
     <ul class="lg-list">
-      <li><span class="lg-word" aria-hidden="true">“</span>Your words, verbatim</li>
-      <li><span class="lg-inf" aria-hidden="true"></span>Tool inference (dashed)</li>
-      <li><span class="lg-fork" aria-hidden="true"><svg viewBox="0 0 26 26" width="18" height="18"><path d="M8 1v24" stroke="currentColor" stroke-dasharray="2 3" fill="none"/><path d="M8 1v6c0 3 7 3 7 6s-7 3-7 6v6" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></span>You depart: the route forks</li>
-      ${pre ? '' : `<li><span class="lg-gate pass" aria-hidden="true">✓</span>Passes the quality gate</li>
-      <li><span class="lg-gate fail" aria-hidden="true">✕</span>Fails the quality gate</li>
-      <li><span class="lg-gap" aria-hidden="true"></span>Empty or thin ground (a gap)</li>
-      <li><span class="lg-n" aria-hidden="true">4</span>Numbers are each option’s overall rank</li>
-      <li><span class="lg-ev" aria-hidden="true"><i class="v"></i><i class="s"></i><i class="c"></i></span>Evidence: verified, supported by tool research, only claimed</li>`}
-    </ul>${pre ? '' : `<p class="lg-lens">${esc(LEGENDS[state.lens])}</p>`}</details>`;
-  // remember only a person's choice (a details element also fires 'toggle' when it is created open)
-  $('summary', el).addEventListener('click', () => { const d = $('details', el); store.set(`thesismap.legend.${pre ? 'pre' : 'post'}`, d.open ? 'closed' : 'open'); });
+      <li><span class="lg-word" aria-hidden="true">“</span>Your words</li>
+      <li><span class="lg-inf" aria-hidden="true"></span>Tool inference</li>
+      <li><span class="lg-fork" aria-hidden="true"><svg viewBox="0 0 26 26" width="18" height="18"><path d="M8 1v24" stroke="currentColor" stroke-dasharray="2 3" fill="none"/><path d="M8 1v6c0 3 7 3 7 6s-7 3-7 6v6" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></span>You differ</li>
+      ${pre ? '' : `<li><span class="lg-gate pass" aria-hidden="true">✓</span>Passes gate</li>
+      <li><span class="lg-gate waived" aria-hidden="true">✓</span>Passes on an exception</li>
+      <li><span class="lg-gate fail" aria-hidden="true">✕</span>Fails gate</li>
+      <li><span class="lg-gap" aria-hidden="true"></span>Gap</li>
+      <li><span class="lg-ev" aria-hidden="true"><i class="v"></i><i class="s"></i><i class="c"></i></span>Verified · researched · claimed</li>`}
+    </ul></details>`;
+  $('summary', el).addEventListener('click', () => { const d = $('details', el); store.set('thesismap.legend', d.open ? 'closed' : 'open'); });
 }
 
 function renderWhatIf() {
@@ -174,9 +159,10 @@ function renderWhatIf() {
   const lbl = (a) => state.lastL?.byId[`s:${a.template}:${a.step}`]?.data.text || a.step;
   el.hidden = false;
   const moved = Object.values(rankDelta() || {}).filter((d) => typeof d === 'number' && d !== 0).length;
-  el.innerHTML = `<div class="wi-k">What if you are wrong?</div>
-    <p>As if you ${ap.map((a) => `${DISPUTED.has(a.from) ? 'agreed with the standard view' : 'differed from the standard view'} on <b>“${esc(lbl(a))}”</b>`).join(' and ')}: re-ranked by the engine, ${enter} enter the shortlist, ${leave} leave, ${moved} change rank. Nothing is saved.</p>
-    <button type="button" class="primary sm" id="wi-off">Return to your view</button>`;
+  el.innerHTML = `<div class="wi-k">What if</div>
+    <p>${ap.map((a) => `${DISPUTED.has(a.from) ? 'Agree' : 'Differ'} on <b>“${esc(lbl(a))}”</b>`).join(' · ')}<span class="wi-n"><span title="Enter the shortlist">+${enter}</span><span title="Leave the shortlist">−${leave}</span><span title="Change rank">↕${moved}</span></span></p>
+    <button type="button" class="primary sm" id="wi-off">Back to your view</button>`;
+  el.title = 'Preview only: the engine re-ranks as if you held the other view. Nothing is saved.';
   $('#wi-off').addEventListener('click', () => { state.flips = []; applyWhatIf(); });
 }
 
@@ -193,13 +179,12 @@ function renderRouteStrip() {
   const tname = state.view.templates?.find((t) => t.id === p.template)?.name || p.template_name;
   el.hidden = false;
   el.style.setProperty('--tm', tmColour(p.template));
-  el.innerHTML = `<span class="rs-k">Route</span>
-    ${phrases.length ? `<span class="rs-words" title="Your exact words">${phrases.map((ph) => `<q>${esc(ph)}</q>`).join(' ')}</span><span class="rs-arr" aria-hidden="true">→</span>` : ''}
+  el.innerHTML = `${phrases.length ? `<span class="rs-words" title="Your exact words">${phrases.map((ph) => `<q>${esc(ph)}</q>`).join(' ')}</span><span class="rs-arr" aria-hidden="true">→</span>` : ''}
     <span class="rs-tm">${esc(tname)}</span><span class="rs-arr" aria-hidden="true">→</span>
-    <span class="rs-step">${esc(p.step_label)}${stance && STANCE_SHORT[stance] ? ` <i>(${esc(STANCE_SHORT[stance].toLowerCase())})</i>` : ''}</span><span class="rs-arr" aria-hidden="true">→</span>
-    <span class="rs-via">via ${esc(String(p.intervention_name || '').toLowerCase())}${p.evidence?.length ? ` <i>(listing says: ${esc(p.evidence.filter((e) => !/^platform tag/.test(e)).slice(0, 2).join(', ') || p.evidence[0])})</i>` : ''}</span><span class="rs-arr" aria-hidden="true">→</span>
-    <span class="gate-chip ${x.gate.passed ? 'pass' : 'fail'}">${x.gate.passed ? 'Passes gate' : 'Fails gate'}</span>
-    <span class="rs-opt">${esc(x.opportunity.title)}</span><span class="rs-fit">fit ${pct(x.fit.score)}</span>`;
+    <span class="rs-step"${stance && STANCE_SHORT[stance] ? ` title="${esc(STANCE_SHORT[stance])}"` : ''}>${esc(p.step_label)}${stance && DISPUTED.has(stance) ? ' <i class="rs-dif">≠</i>' : ''}</span><span class="rs-arr" aria-hidden="true">→</span>
+    <span class="rs-via"${p.evidence?.length ? ` title="${esc(`The listing says: ${p.evidence.join(', ')}`)}"` : ''}>${esc(String(p.intervention_name || '').toLowerCase())}</span><span class="rs-arr" aria-hidden="true">→</span>
+    <span class="gate-chip ${x.gate.passed ? 'pass' : 'fail'}">${x.gate.passed ? '✓ Gate' : '✕ Gate'}</span>
+    <span class="rs-fit">Fit ${pct(x.fit.score)}</span>`;
 }
 
 // ------------------------------------------------------------------ panel
@@ -332,7 +317,7 @@ const actions = {
       state.session = await api(`/api/sessions/${state.session.id}/decision`, { method: 'POST', body: { opportunity_id: id, decision, amount, note, ...(state.flips.length ? { what_if: state.flips } : {}) } });
       rebuildDecisions();
       const d = state.decisions[id];
-      toast(`Recorded: ${decision}${d?.amount ? ` ${money(d.amount)}` : ''}. It is in your decision log.`, 'ok');
+      toast(`${({ fund: 'Fund', maybe: 'Maybe', pass: 'Pass' })[decision] || decision}${d?.amount && decision !== 'pass' ? ` ${money(d.amount)}` : ''} · saved to the log`, 'ok');
       if (state.panel) state.panel.keepScroll = true;
       draw(); refreshPanel();
     } catch (e) { toast(e.message, 'error'); }
@@ -353,7 +338,7 @@ const actions = {
   },
   showPrivate() {
     const n = state.lastL?.nodes.find((x) => x.kind === 'option' && x.r.opportunity.private);
-    if (!n) { toast(state.view ? 'None of your uploads is a close fit for this funder’s threat models.' : 'Your uploads appear on the map once the first read is sealed.', 'info'); return; }
+    if (!n) { toast(state.view ? 'None of your uploads is a close fit.' : 'Seal your first read to see your uploads on the map.', 'info'); return; }
     actions.openOption(n.r.id);
   },
   async refreshStatus() { state.status = await api('/api/status'); renderTop(); },
@@ -403,7 +388,7 @@ async function sealMoment() {
 function onNode(id) {
   const n = state.lastL?.byId[id];
   if (!n) return;
-  if (n.kind === 'sealed') { toast(state.session.stage === 'first_read' ? 'Write your first read in the question dock and seal it to open this ground.' : 'Funding options stay sealed until you record your first read.', 'info'); return; }
+  if (n.kind === 'sealed') { toast(state.session.stage === 'first_read' ? 'Write your first read, then press Seal.' : 'Answer the questions to reach your first read.', 'info'); $('#input')?.focus({ preventScroll: true }); return; }
   if (n.kind === 'option') { actions.openOption(n.r.id); return; }
   if (n.kind === 'more') { const g = n.group; state.expanded.has(g) ? state.expanded.delete(g) : state.expanded.add(g); draw(); return; }
   if (n.kind === 'terminal') { if (n.sid && state.lastL.byId[n.sid]) onNode(n.sid); return; }
@@ -436,14 +421,14 @@ async function runResearch(id) {
   const poll = setInterval(async () => {
     let r;
     try { r = await api(`/api/research/${encodeURIComponent(id)}`); fails = 0; } catch {
-      if (++fails >= 5) { stop(); toast('Lost touch with the research run. It may still finish: reopen the option later.', 'error'); }
+      if (++fails >= 5) { stop(); toast('Lost touch with research. Reopen the option later.', 'error'); }
       return;
     }
     if (Date.now() - t0 > 15 * 60e3) { stop(); return; }
     if (r.state === 'done' || r.state === 'error') {
       stop();
       setState(r);
-      toast(r.state === 'done' ? 'Research finished. The option’s evidence is updated on the map.' : `Research stopped: ${r.error || 'error'}`, r.state === 'done' ? 'ok' : 'error');
+      toast(r.state === 'done' ? 'Research done' : `Research stopped: ${r.error || 'error'}`, r.state === 'done' ? 'ok' : 'error');
       draw();
       if (state.panel?.id === id) { state.panel.keepScroll = true; refreshPanel(); }
     }
@@ -504,7 +489,6 @@ async function loadResults({ reveal = false, quiet = false } = {}) {
   renderDock(state);
   draw({ frame: { all: true } });
   if (reveal) {
-    toast(`${state.results.shortlist.length} open options shortlisted from ${state.results.counts.total}. ${state.results.counts.passing_close} of ${state.results.counts.close_matches} close matches pass the quality gate.`, 'ok', 4500);
     if (isPhone()) setTimeout(() => document.getElementById('mv-h3')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }), 300);
     $('#btn-shortlist').classList.add('pulse');
     setTimeout(() => $('#btn-shortlist').classList.remove('pulse'), 4000);
@@ -546,11 +530,11 @@ async function typeInto(text) {
 function demoButton(running) {
   const b = $('#btn-demo');
   b.querySelector('span').textContent = running ? 'Stop' : 'Demo';
-  b.setAttribute('aria-label', running ? 'Stop the demo persona' : 'Play the demo persona: a fictional funder answers through the real flow');
+  b.setAttribute('aria-label', running ? 'Stop the demo' : 'Play the demo: a fictional funder answers');
   b.querySelector('svg').innerHTML = running ? '<rect x="7" y="7" width="10" height="10" rx="1.5"/>' : '<path d="M8 5v14l11-7z"/>';
 }
 async function playDemo() {
-  if (state.demo) { state.demo = false; document.body.dataset.demo = 'done'; demoButton(false); toast('Demo stopped. You can carry on answering in the dock.', 'info'); return; }
+  if (state.demo) { state.demo = false; document.body.dataset.demo = 'done'; demoButton(false); return; }
   state.demo = true;
   document.body.dataset.demo = 'running';
   demoButton(true);
@@ -611,7 +595,6 @@ function wire() {
   on('background', () => { if (state.selected) { state.selected = null; state.filter = null; draw(); if (state.panel?.mode === 'sheet') closePanel(); else refreshPanel(); } });
   $('#btn-new').addEventListener('click', () => { state.demo = false; startSession(); });
   $('#btn-demo').addEventListener('click', playDemo);
-  $('#intro-demo').addEventListener('click', playDemo);
   $$('.rail-btn').forEach((b) => b.addEventListener('click', () => (b.dataset.rail === 'map' ? closeRail() : openRail(b.dataset.rail))));
   $('#topstat').addEventListener('click', () => openRail('data'));
   $('#btn-shortlist').addEventListener('click', () => (state.panel?.mode === 'shortlist' ? closePanel() : openShortlist()));
@@ -622,7 +605,7 @@ function wire() {
     applyTheme(next);
   });
   $$('.lens-btn').forEach((b) => b.addEventListener('click', () => {
-    if (!state.view) { toast('Lenses open once your first read is sealed.', 'info'); return; }
+    if (!state.view) { toast('Opens after your first read', 'info'); return; }
     state.lens = b.dataset.lens;
     if (state.lens === 'money') openSheet('portfolio', 'portfolio', { noFocus: true });
     else if (state.lens === 'decisions') openSheet('decisions', 'decisions', { noFocus: true });
@@ -660,7 +643,7 @@ function wire() {
   initViews(actions);
   wire();
   try { state.status = await api('/api/status'); } catch (e) {
-    $('#booting').textContent = 'The server cannot be reached. Check the connection, then reload the page.';
+    $('#booting').textContent = 'Cannot reach the server. Reload the page.';
     $('#booting').classList.add('err');
     return;
   }

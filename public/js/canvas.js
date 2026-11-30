@@ -67,7 +67,7 @@ export function render(L, ctx) {
       g.dataset.id = n.id;
       if (n.kind === 'heading') { g.setAttribute('role', 'heading'); g.setAttribute('aria-level', '3'); } else {
         g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
-        g.addEventListener('click', (e) => { e.stopPropagation(); emit('node', n.id, e); });
+        g.addEventListener('click', (e) => { e.stopPropagation(); if (S.dragged) { S.dragged = false; return; } emit('node', n.id, e); });
         g.addEventListener('keydown', (e) => nodeKey(e, n.id));
         g.addEventListener('pointerenter', () => hover(n.id));
         g.addEventListener('pointerleave', () => hover(null));
@@ -157,18 +157,19 @@ export function render(L, ctx) {
   drawMini();
 }
 
-const EMPTY_HINT = {
-  words: '',
-  tm: 'Threat models appear here once you have told the story of how it goes wrong, each resting on your own phrases.',
-  steps: 'The steps of each argument unfold here once you mark the threat models. Where you depart from the standard view, the route forks.',
-};
+// An empty band shows the shape of what will arrive there, not a sentence about it.
+function ghost(b) {
+  const cx = b.x + b.w / 2;
+  if (b.id === 'words') return `<g class="ghost"><rect x="${b.x + 16}" y="40" width="${b.w - 32}" height="112" rx="10"/><text class="ghost-q" x="${b.x + 30}" y="96">“</text><line x1="${b.x + 52}" x2="${b.x + b.w - 60}" y1="80" y2="80"/><line x1="${b.x + 52}" x2="${b.x + b.w - 100}" y1="102" y2="102"/><line x1="${b.x + 52}" x2="${b.x + b.w - 140}" y1="124" y2="124"/></g>`;
+  if (b.id === 'tm') return `<g class="ghost">${[60, 190].map((y) => `<rect x="${b.x + 10}" y="${y}" width="${b.w - 20}" height="62" rx="10"/><rect class="gb" x="${b.x + 10}" y="${y}" width="5" height="62" rx="2"/>`).join('')}</g>`;
+  if (b.id === 'steps') return `<g class="ghost"><line class="gl" x1="${b.x + 22}" x2="${b.x + 22}" y1="50" y2="330"/>${[50, 120, 190, 260, 330].map((y) => `<circle cx="${b.x + 22}" cy="${y}" r="7"/><line x1="${b.x + 48}" x2="${b.x + 48 + (y % 3 ? 150 : 110)}" y1="${y}" y2="${y}"/>`).join('')}</g>`;
+  return '';
+}
 function drawBands(L) {
   const h = Math.max(L.extent.h + 40, 560);
   S.gBands.innerHTML = BANDS.map((b, i) => {
     const empty = !L.nodes.some((n) => n.band === b.id && n.kind !== 'heading');
-    const started = L.nodes.some((n) => n.kind === 'word');
-    const hint = empty && EMPTY_HINT[b.id] && (started || b.id === 'steps') ? wrapText(EMPTY_HINT[b.id], '400 13px "Inter Variable", sans-serif', b.w - 30) : null;
-    return `<rect class="band b${i}" x="${b.x - 22}" y="-48" width="${b.w + 44}" height="${h}" rx="18"/>${hint ? `<text class="band-hint" x="${b.x + b.w / 2}" y="40" text-anchor="middle">${hint.map((t, j) => `<tspan x="${b.x + b.w / 2}" dy="${j ? 19 : 0}">${esc(t)}</tspan>`).join('')}</text>` : ''}`;
+    return `<rect class="band b${i}" x="${b.x - 22}" y="-48" width="${b.w + 44}" height="${h}" rx="18"/>${empty ? ghost(b) : ''}`;
   }).join('');
 }
 
@@ -206,31 +207,26 @@ function nodeHtml(n, ctx) {
   const w = n.w, h = n.h;
   switch (n.kind) {
     case 'heading':
-      return `<text class="h-label" x="0" y="15">${esc(n.text.toUpperCase())}</text>`;
+      return `<text class="h-label" x="0" y="15">${esc(n.text)}</text>`;
     case 'word': {
       const st = n.st;
-      let k = clock(st.at);
-      if (st.kind === 'crux' && st.ref?.step) {
-        const lbl = ctx.stepLabel?.(st.ref.template, st.ref.step);
-        k = lbl ? `On “${clampLines(wrapText(lbl, '600 10.5px "Inter Variable", sans-serif', w - 110), 1)[0]}” · ${clock(st.at)}` : k;
-      } else if (st.kind === 'crux_reason') k = `Your reasoning · ${clock(st.at)}`;
-      else if (st.kind !== 'goal' && st.kind !== 'worry') k = `${KIND_LABEL[st.kind] || st.kind} · ${clock(st.at)}`;
+      const k = '';
       const marks = (n.marks || []).map((m) => `<rect class="ph" x="${(26 + m.x - 1).toFixed(1)}" y="${50 + m.li * 23 - 15}" width="${(m.w + 2).toFixed(1)}" height="20" rx="3" style="--tm:${tmColour(m.template)}"/><rect class="ph-u" x="${(26 + m.x).toFixed(1)}" y="${50 + m.li * 23 + 4}" width="${m.w.toFixed(1)}" height="1.6" style="--tm:${tmColour(m.template)}"/>`).join('');
       return `<rect class="card" width="${w}" height="${h}" rx="10"/>${marks}
         <text class="qmark" x="9" y="66" aria-hidden="true">“</text>
-        <text class="w-k" x="26" y="24">${esc(k.toUpperCase())}</text>
+        <title>${esc(`${KIND_LABEL[st.kind] || st.kind} · ${clock(st.at)}`)}</title>
         <text class="w-t" x="26" y="50">${tspans(n.lines, 26, 23)}</text>`;
     }
     case 'template': {
       const t = n.data;
       const sub = {
-        candidate: t.score > 0 ? `Tool inference · match ${pct(t.score)}%` : 'Tool inference · no overlap with your words', confirmed: 'You said it fits', partly: 'You said it partly fits',
-        inferred_unconfirmed: 'Tool inference · unmarked', rejected: 'You said it does not fit',
+        candidate: `Tool inference · ${pct(t.score)}%`, confirmed: '✓ Fits', partly: '◐ Partly',
+        inferred_unconfirmed: 'Tool inference', rejected: '✕ No fit',
       }[t.status] || t.status;
-      const label = t.template === 'own-chain' ? 'Built from your sentences' : sub;
+      const label = t.template === 'own-chain' ? 'Yours' : sub;
       return `<rect class="card" width="${w}" height="${h}" rx="10"/>
         <rect class="bar" width="5" height="${h}" rx="2" style="fill:${tmColour(t.template)}"/>
-        <text class="t-k" x="18" y="24">${esc(label.toUpperCase())}</text>
+        <text class="t-k${t.status === 'candidate' || t.status === 'inferred_unconfirmed' ? ' inf' : ''}" x="18" y="24">${esc(label)}</text>
         <text class="t-name" x="18" y="46">${tspans(n.lines, 18, 18)}</text>
         <circle class="port" cx="${w}" cy="${h / 2}" r="5" style="stroke:${tmColour(t.template)}"/>`;
     }
@@ -238,27 +234,27 @@ function nodeHtml(n, ctx) {
       const s = n.data;
       const sx = n.disputed ? 30 : 16;
       let state = '';
-      if (n.focus) state = 'On the table now';
-      else if (s.state && s.state !== 'unanswered') state = `${STANCE_SHORT[s.state] || s.state}${s.reasoning === 'explained' ? ' · reason given' : s.reasoning === 'brief' ? ' · reason brief' : ''}`;
-      if (ctx.flips?.includes(`${n.template}:${s.step}`)) state = 'What if: flipped for this preview';
+      if (n.focus) state = 'Now';
+      else if (n.disputed) state = s.state === 'partly' ? '≠ Partly' : s.state === 'reject_framing' ? '≠ Framing' : '≠ You differ';
+      if (ctx.flips?.includes(`${n.template}:${s.step}`)) state = '⇄ What if';
       const ly = 14 + 13;
       let fork = '';
       if (n.focus) {
         const fy = ly + n.lines.length * 17 + 14;
-        const author = ctx.focusAuthor ? `Standard · ${ctx.focusAuthor}` : 'Standard view';
+        const author = ctx.focusAuthor ? `Standard · ${ctx.focusAuthor.split(/\s+/).at(-1)}` : 'Standard';
         fork = `<g class="fork-live${ctx.focusDep?.sub === 'challenge' ? ' taken' : ''}" aria-hidden="true">
           <path class="fl-std" d="M${sx},30 L${sx},${fy - 2} C${sx},${fy + 8} ${sx + 8},${fy + 10} 50,${fy + 10}"/>
           <path class="fl-you" d="M${sx},30 L${sx},${fy - 2} C${sx},${fy + 34} ${sx + 10},${fy + 42} 50,${fy + 42}"/>
           <circle class="fl-end std" cx="50" cy="${fy + 10}" r="3.5"/><circle class="fl-end you" cx="50" cy="${fy + 42}" r="4.5"/>
           <text class="fl-t std" x="60" y="${fy + 15}">${esc(clampLines(wrapText(author, '600 13px "Inter Variable", sans-serif', w - 70), 1)[0])}</text>
-          <text class="fl-t you" x="60" y="${fy + 47}">${esc(clampLines(wrapText(ctx.focusDep?.sub === 'challenge' ? 'Yours · differs (see the pushback)' : 'Yours · still to say', '600 13px "Inter Variable", sans-serif', w - 70), 1)[0])}</text></g>`;
+          <text class="fl-t you" x="60" y="${fy + 47}">${esc(clampLines(wrapText(ctx.focusDep?.sub === 'challenge' ? 'Yours ≠' : 'Yours ?', '600 13px "Inter Variable", sans-serif', w - 70), 1)[0])}</text></g>`;
       }
       const gapHere = ctx.gapSteps?.has(n.id) && !n.focus;
       return `<rect class="hit" x="0" y="0" width="${w}" height="${h}" rx="8"/>
         <circle class="station" cx="${sx}" cy="22" r="7" style="stroke:${tmColour(n.template)}"/>
         ${n.disputed ? `<circle class="station-std" cx="16" cy="22" r="3.2"/>` : ''}
         <text class="s-label${n.own ? ' own' : ''}" x="44" y="${ly}">${tspans(n.lines, 44, 17)}</text>
-        ${state || gapHere ? `<text class="s-state${n.disputed && !n.focus ? ' dispute' : ''}" x="44" y="${ly + n.lines.length * 17 + 5}">${state ? esc(state.toUpperCase()) : ''}${gapHere ? `<tspan class="s-gap">${state ? '  ·  ' : ''}▨ GAP HERE</tspan>` : ''}</text>` : ''}
+        ${state || gapHere ? `<text class="s-state${n.disputed && !n.focus ? ' dispute' : ''}" x="44" y="${ly + n.lines.length * 17 + 5}">${state ? esc(state) : ''}${gapHere ? `<tspan class="s-gap">${state ? '  ' : ''}▨ GAP</tspan>` : ''}</text>` : ''}
         ${fork}`;
     }
     case 'option': {
@@ -279,72 +275,69 @@ function nodeHtml(n, ctx) {
         const W = w - 58, sc = (v) => Math.max(1.5, (W * Math.sqrt(v)) / Math.sqrt(ctx.askMax));
         return `<g class="ask-bar" transform="translate(44,${h - 9})"><rect class="ab-bg" width="${W}" height="4" rx="2"/><rect class="ab-range" width="${sc(hi).toFixed(1)}" height="4" rx="2"/><rect class="ab-min" width="${sc(lo).toFixed(1)}" height="4" rx="2"/>${alloc ? `<rect class="ab-alloc" y="-2" width="${sc(alloc).toFixed(1)}" height="8" rx="2"/>` : ''}</g>`;
       })() : '';
-      const flagRow = (n.flags || []).map((row, ri) => `<text class="o-flags" x="44" y="${rowY + 40 + ri * 17}">${row.map(([c, t], i) => `${i ? '<tspan> · </tspan>' : ''}<tspan class="tag-${c}">${esc(t)}</tspan>`).join('')}</text>`).join('');
-
-      const gateWord = n.passed ? 'Passes gate' : 'Fails gate';
+      const flagRow = (n.flags || []).map((row, ri) => `<text class="o-flags" x="44" y="${rowY + 22 + ri * 17}">${row.map(([c, t, tip], i) => `${i ? '<tspan class="o-sep"> · </tspan>' : ''}<tspan class="tag-${c}">${esc(t)}<title>${esc(tip || t)}</title></tspan>`).join('')}</text>`).join('');
+      const gateTip = n.passed ? (n.gateBasis === 'lpr' ? 'Passes the quality gate on an exception: track record waived for a small first ask' : n.gateBasis === 'res' ? 'Passes the quality gate on tool research, not a verified record' : 'Passes the quality gate') : 'Fails the quality gate';
       return `<rect class="card" width="${w}" height="${h}" rx="10"/>
-        <g class="gate-mark ${n.passed ? 'pass' : 'fail'}" transform="translate(22,${ty - 4})">
+        <g class="gate-mark ${n.passed ? 'pass' : 'fail'}${n.gateBasis ? ` basis-${n.gateBasis}` : ''}" transform="translate(22,${ty - 4})"><title>${esc(gateTip)}</title>
           ${n.passed ? '<circle r="9.5"/><path d="M-4.2,0.2 L-1.2,3.2 L4.4,-3"/>' : '<circle r="9.5"/><path d="M-3.4,-3.4 L3.4,3.4 M3.4,-3.4 L-3.4,3.4"/>'}
         </g>
         <text class="o-rank" x="22" y="${ty + 22}" text-anchor="middle">${n.rank ? n.rank : '·'}</text>
-        ${(() => { const dv = ctx.delta?.[r.id]; if (dv == null || dv === 0) return ''; const t = dv === 'new' ? 'NEW IN PREVIEW' : dv > 0 ? `↑ ${dv} PLACE${dv > 1 ? 'S' : ''}` : `↓ ${-dv} PLACE${dv < -1 ? 'S' : ''}`; const tw = t.length * 6.2 + 14; return `<g class="delta-pill ${dv === 'new' || dv > 0 ? 'up' : 'down'}" transform="translate(40,-9)"><rect width="${tw}" height="18" rx="9"/><text x="${tw / 2}" y="12.5" text-anchor="middle">${esc(t)}</text></g>`; })()}
-        ${d ? (() => { const t = `${({ fund: 'FUND', maybe: 'MAYBE', pass: 'PASSED' })[d.decision] || d.decision.toUpperCase()}${d.amount && d.decision !== 'pass' ? ` ${money(d.amount).toUpperCase()}` : ''}`; const tw = t.length * 6.4 + 14; return `<g class="dec-pill ${esc(d.decision)}" transform="translate(${w - tw - 8},-9)"><rect width="${tw}" height="18" rx="9"/><text x="${tw / 2}" y="12.5" text-anchor="middle">${esc(t)}</text></g>`; })() : ''}
+        ${(() => { const dv = ctx.delta?.[r.id]; if (dv == null || dv === 0) return ''; const t = dv === 'new' ? 'New' : dv > 0 ? `↑ ${dv}` : `↓ ${-dv}`; const tw = t.length * 6.2 + 14; return `<g class="delta-pill ${dv === 'new' || dv > 0 ? 'up' : 'down'}" transform="translate(40,-9)"><rect width="${tw}" height="18" rx="9"/><text x="${tw / 2}" y="12.5" text-anchor="middle">${esc(t)}</text></g>`; })()}
+        ${d ? (() => { const t = `${({ fund: 'Fund', maybe: 'Maybe', pass: 'Pass' })[d.decision] || d.decision}${d.amount && d.decision !== 'pass' ? ` ${money(d.amount)}` : ''}`; const tw = t.length * 6.4 + 14; return `<g class="dec-pill ${esc(d.decision)}" transform="translate(${w - tw - 8},-9)"><rect width="${tw}" height="18" rx="9"/><text x="${tw / 2}" y="12.5" text-anchor="middle">${esc(t)}</text></g>`; })() : ''}
         <text class="o-title" x="44" y="${ty}">${tspans(n.lines, 44, 18)}</text>
-        <g class="row-fit"><text class="o-k" x="44" y="${rowY}">FIT</text>
+        <g class="row-fit"><text class="o-k" x="44" y="${rowY}">Fit</text>
         <rect class="fit-bg" x="66" y="${rowY - 7}" width="56" height="7" rx="1.5"/>
         <rect class="fit-v" x="66" y="${rowY - 7}" width="${(56 * fit).toFixed(1)}" height="7" rx="1.5" style="fill:${tmColour(r.fit.paths[0]?.template)}"/>
         <text class="o-num" x="128" y="${rowY}">${pct(fit)}</text>
-        <text class="o-k" x="160" y="${rowY}">EVIDENCE</text>
+        <text class="o-k" x="160" y="${rowY}">Evidence<title>${esc(`${sm.verified} verified · ${sm.supported} supported by tool research · ${sm.claimed} claimed by applicant`)}</title></text>
         <g class="evm">${seg(sm.verified, 'v', 224)}${seg(sm.supported, 's', 224 + w1)}${seg(sm.claimed, 'c', 224 + w1 + w2)}</g></g>
-        <g class="row-ev"><text class="o-ev" x="44" y="${rowY}"><tspan class="v">${sm.verified} VERIFIED</tspan><tspan> · </tspan><tspan class="s">${sm.supported} SUPPORTED</tspan><tspan> · </tspan><tspan class="c">${sm.claimed} ONLY CLAIMED</tspan>${sm.contradicted ? `<tspan> · </tspan><tspan class="x">${sm.contradicted} CONTRADICTED</tspan>` : ''}</text></g>
-        ${alloc && !d ? (() => { const t = `${money(alloc).toUpperCase()} PROPOSED`; const tw = t.length * 6.2 + 14; return `<g class="alloc-pill" transform="translate(${w - tw - 8},-9)"><rect width="${tw}" height="18" rx="9"/><text x="${tw / 2}" y="12.5" text-anchor="middle">${esc(t)}</text></g>`; })() : ''}
-        <text class="o-sub" x="44" y="${rowY + 22}"><tspan class="gate-word ${n.passed ? 'pass' : 'fail'}">${gateWord}</tspan><tspan class="o-ask"> · asks ${esc(sm.ask)}</tspan>${tags.map((t) => `<tspan> · </tspan>${t}`).join('')}</text>${flagRow}${askBar}`;
+        <g class="row-ev"><text class="o-ev" x="44" y="${rowY}"><tspan class="v">${sm.verified} verified</tspan><tspan> · </tspan><tspan class="s">${sm.supported} researched</tspan><tspan> · </tspan><tspan class="c">${sm.claimed} claimed</tspan>${sm.contradicted ? `<tspan> · </tspan><tspan class="x">${sm.contradicted} contradicted</tspan>` : ''}</text></g>
+        ${alloc && !d ? (() => { const t = `${money(alloc)}`; const tw = t.length * 6.2 + 14; return `<g class="alloc-pill" transform="translate(${w - tw - 8},-9)"><rect width="${tw}" height="18" rx="9"/><text x="${tw / 2}" y="12.5" text-anchor="middle">${esc(t)}</text></g>`; })() : ''}
+        ${flagRow}${askBar}`;
     }
     case 'more':
-      return `<rect class="mr-hit" width="${w}" height="${h}" rx="8"/><text class="mr-t" x="14" y="19">${n.open ? 'Show fewer on this route' : `+ ${n.hidden} more on this route`}</text><text class="mr-s" x="${w - 12}" y="19" text-anchor="end">${n.open ? '' : 'all are in the shortlist'}</text>`;
+      return `<rect class="mr-hit" width="${w}" height="${h}" rx="8"/><text class="mr-t" x="14" y="19">${n.open ? '− Fewer' : `+ ${n.hidden} more`}</text>`;
     case 'warn':
       return `<rect class="card" width="${w}" height="${h}" rx="10"/><rect class="bar" width="5" height="${h}" rx="2"/>
-        <text class="wn-k" x="20" y="24">QUALITY GATE · FALLBACK</text>
+        <text class="wn-k" x="20" y="24">⚠ Fallback</text>
         <text class="wn-t" x="20" y="46">${tspans(n.lines, 20, 17)}</text>`;
     case 'terminal': {
-      const bits = [`${n.count} option${n.count === 1 ? '' : 's'}`];
-      if (n.failedGroup) bits.push('shown for contrast; routes on hover');
-      else if (n.count) bits.push(`${n.passing} pass${n.passing === 1 ? 'es' : ''} the gate`);
-      if (n.gapHere) bits.push(n.gapCount > 1 ? `and ${n.gapCount} gaps` : 'and a gap');
+      const bits = [n.failedGroup ? `✕ ${n.count}` : `${n.count}`];
+      if (!n.failedGroup && n.count) bits.push(`✓ ${n.passing}`);
+      if (n.gapHere) bits.push(`▨ ${n.gapCount || 1}`);
       return `<rect class="x-hit" width="${w}" height="${h}" rx="8"/>
         ${n.failedGroup ? '<circle class="x-dot fail" cx="0" cy="17" r="5.5"/>' : `<circle class="x-dot" cx="0" cy="17" r="5.5" style="stroke:${tmColour(n.template)}"/>`}
         <text class="x-label" x="14" y="21">${tspans(n.lines, 14, 16)}</text>
-        <text class="x-sub" x="14" y="${21 + n.lines.length * 16 + 1}">${esc(bits.join(' · ').toUpperCase())}</text>`;
+        <text class="x-sub" x="14" y="${21 + n.lines.length * 16 + 1}">${esc(bits.join('  '))}<title>${esc(`${nOf(n.count, 'option')}${n.failedGroup ? ' that fail the gate' : `, ${passes(n.passing)} the gate`}${n.gapHere ? `, ${nOf(n.gapCount || 1, 'gap')}` : ''}`)}</title></text>`;
     }
     case 'gap': {
       const g = n.g;
       return `<rect class="ground-fill" width="${w}" height="${h}" rx="10"/>
         <rect class="card" width="${w}" height="${h}" rx="10"/>
-        <text class="g-k" x="16" y="24">${g.gap_level === 'likely gap' || !g.supply_passing ? 'EMPTY GROUND' : 'THIN GROUND'}${g.gap_level ? ` · ${esc(g.gap_level === 'likely gap' ? 'LIKELY A REAL GAP' : g.gap_level === 'partly covered' ? 'SOME WORK ELSEWHERE' : g.gap_level.toUpperCase())}` : ''}</text>
+        <title>${esc(`${g.supply_passing ? `${nOf(g.supply_passing, 'open option')} of this kind ${passes(g.supply_passing)} the gate` : 'Nothing open of this kind passes the gate'}${g.gap_level ? ` · ${g.gap_level}` : ''}`)}</title>
+        <text class="g-k" x="16" y="24">▨ ${g.gap_level === 'likely gap' || !g.supply_passing ? 'Gap' : 'Thin'} · ✓ ${g.supply_passing || 0}</text>
         <text class="g-name" x="16" y="46">${tspans(n.lines, 16, 17)}</text>
-        <text class="g-sub" x="16" y="${46 + n.lines.length * 17 + 8}">${g.supply_passing ? `Only ${g.supply_passing} open option${g.supply_passing === 1 ? '' : 's'} of this kind pass${g.supply_passing === 1 ? 'es' : ''} the gate` : 'Nothing open of this kind passes the gate'}</text>
-        <text class="g-go" x="16" y="${46 + n.lines.length * 17 + 25}">Open for a plan and people to check →</text>`;
+        <text class="g-go" x="16" y="${46 + n.lines.length * 17 + 16}">Plan →</text>`;
     }
     case 'firstread': {
       const c = n.cmp;
       return `<rect class="card" width="${w}" height="${h}" rx="10"/>
         <g class="seal" transform="translate(22,24)" aria-hidden="true"><rect x="-7" y="-3" width="14" height="11" rx="2"/><path d="M-4,-3 v-3 a4,4 0 0 1 8,0 v3"/></g>
-        <text class="fr-k" x="38" y="28">YOUR FIRST READ · SEALED ${esc(clock(c.first_read.at))}</text>
+        <text class="fr-k" x="38" y="28">First read<title>${esc(`Sealed ${clock(c.first_read.at)}; it cannot be edited`)}</title></text>
         <text class="fr-t" x="20" y="56">${tspans(n.lines, 20, 21)}</text>
         <line class="fr-rule" x1="20" x2="${w - 20}" y1="${58 + n.lines.length * 21 - 6}" y2="${58 + n.lines.length * 21 - 6}"/>
-        ${(() => { let yy = 58 + n.lines.length * 21 + 12; return n.rows.map((r) => { const out = `<text class="fr-rk ${r.cls}" x="20" y="${yy}">${esc(r.k.toUpperCase())}</text><text class="fr-rv ${r.cls}" x="92" y="${yy}">${tspans(r.lines, 92, 16)}</text>`; yy += r.lines.length * 16 + 6; return out; }).join(''); })()}`;
+        ${(() => { let yy = 58 + n.lines.length * 21 + 12; return n.rows.map((r) => { const out = `<text class="fr-rk ${r.cls}" x="20" y="${yy}">${esc(r.k)}</text><text class="fr-rv ${r.cls}" x="92" y="${yy}">${tspans(r.lines, 92, 16)}</text>`; yy += r.lines.length * 16 + 6; return out; }).join(''); })()}`;
     }
     case 'sealed': {
       const count = ctx.openCount;
       const cy = Math.min(150, h / 2 - 30);
-      const msg = n.stage === 'first_read' ? 'Seal your first read to open this ground' : 'Funding options arrive here';
-      const sub = n.stage === 'first_read' ? 'Write what you would fund today. Once sealed, it cannot be edited.' : 'once you have sealed your first read.';
+      const msg = n.stage === 'first_read' ? 'Seal your first read to open' : 'Sealed';
+      const sub = '';
       return `<rect class="ground-fill" width="${w}" height="${h}" rx="14"/>
         <rect class="card" width="${w}" height="${h}" rx="14"/>
         <g class="seal big" transform="translate(${w / 2},${cy})" aria-hidden="true"><rect x="-11" y="-4" width="22" height="17" rx="3"/><path d="M-6.5,-4 v-5 a6.5,6.5 0 0 1 13,0 v5"/></g>
         <text class="sd-t" x="${w / 2}" y="${cy + 46}" text-anchor="middle">${esc(msg)}</text>
-        <text class="sd-s" x="${w / 2}" y="${cy + 68}" text-anchor="middle">${tspans(wrapText(sub, '400 12.5px "Inter Variable", sans-serif', w - 60), w / 2, 17)}</text>
-        ${count ? `<text class="sd-c" x="${w / 2}" y="${cy + 116}" text-anchor="middle">${tspans(wrapText(`${count} open asks from Manifund and grantmaking.ai wait behind it`, '600 11.5px "Inter Variable", sans-serif', w - 60), w / 2, 16)}</text>` : ''}`;
+        ${count ? `<text class="sd-c" x="${w / 2}" y="${cy + 70}" text-anchor="middle">${count} open asks<title>Open asks from Manifund and grantmaking.ai</title></text>` : ''}`;
     }
     default: return '';
   }
@@ -485,8 +478,9 @@ function applyView() {
   if (heads) {
     heads.innerHTML = BANDS.map((b) => {
       const left = x + b.x * k, width = b.w * k;
-      const sub = S.ctx.bandCounts?.[b.id] || b.sub;
-      return `<h2 class="bh${width < 70 ? ' sr' : ''}" style="left:${left.toFixed(1)}px;width:${width.toFixed(1)}px"><span class="bh-t"><span class="bh-n" aria-hidden="true">${b.n}</span>${esc(b.title)}</span>${width > 150 ? `<span class="bh-s">${esc(sub)}</span>` : ''}</h2>`;
+      const c = S.ctx.bandCounts?.[b.id];
+      const tip = { words: `${c} statements, verbatim`, steps: `${c} where you differ`, options: `${c} shortlisted` }[b.id];
+      return `<h2 class="bh${width < 70 ? ' sr' : ''}" style="left:${left.toFixed(1)}px;width:${width.toFixed(1)}px"><span class="bh-t"><span class="bh-n" aria-hidden="true">${b.n}</span>${esc(b.title)}${c ? `<span class="bh-c${b.id === 'steps' ? ' dif' : ''}" title="${esc(tip)}">${b.id === 'steps' ? '≠ ' : ''}${c}<span class="sr"> ${esc(tip.replace(/^\d+ /, ''))}</span></span>` : ''}</span></h2>`;
     }).join('');
   }
   drawMini();
@@ -497,16 +491,26 @@ export function zoomAt(f, cx, cy) {
   cx ??= r.width / 2; cy ??= r.height / 2;
   const k = Math.max(0.18, Math.min(2.6, S.view.k * f));
   const ratio = k / S.view.k;
-  S.view = { k, x: cx - (cx - S.view.x) * ratio, y: cy - (cy - S.view.y) * ratio };
+  S.view = clampView({ k, x: cx - (cx - S.view.x) * ratio, y: cy - (cy - S.view.y) * ratio });
   S.userMoved = true;
   applyView();
 }
-function panBy(dx, dy) { S.view = { ...S.view, x: S.view.x + dx, y: S.view.y + dy }; S.userMoved = true; applyView(); }
+function panBy(dx, dy) { S.view = clampView({ ...S.view, x: S.view.x + dx, y: S.view.y + dy }); S.userMoved = true; applyView(); }
+// The map can never be pushed off the screen: at least a strip of it always stays in view, so there is always a way back.
+function clampView(v) {
+  if (!S.L) return v;
+  const r = rect(), E = S.L.extent, m = Math.min(160, r.width / 3, r.height / 3);
+  const left = v.x + E.x * v.k, right = v.x + (E.x + E.w) * v.k, top = v.y + E.y * v.k, bottom = v.y + (E.y + E.h) * v.k;
+  let { x, y } = v;
+  if (right < m) x += m - right; else if (left > r.width - m) x -= left - (r.width - m);
+  if (bottom < m) y += m - bottom; else if (top > r.height - m) y -= top - (r.height - m);
+  return { ...v, x, y };
+}
 
 function wirePanZoom() {
   const el = S.host;
   const pts = new Map();
-  let last = null, pinch = null, moved = 0, downOnBg = false;
+  let last = null, pinch = null, moved = 0, downOnBg = false, onNode = false, captured = false;
   el.addEventListener('wheel', (e) => {
     if (e.target.closest('.minimap,.zoom')) return;
     e.preventDefault();
@@ -514,11 +518,15 @@ function wirePanZoom() {
     if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-e.deltaY * 0.0045), e.clientX - r.left, e.clientY - r.top);
     else panBy(-e.deltaX, -e.deltaY);
   }, { passive: false });
+  // a drag pans from anywhere on the map, nodes included; a click without a drag still opens the node
   el.addEventListener('pointerdown', (e) => {
     downOnBg = false;
-    if (e.target.closest('.node,.minimap,.zoom,button,a')) return;
-    downOnBg = true;
-    el.setPointerCapture(e.pointerId);
+    if (e.button > 0 || e.target.closest('.minimap,.zoom,button,a')) return;
+    onNode = !!e.target.closest('.node');
+    downOnBg = !onNode;
+    S.dragged = false;
+    captured = !onNode;
+    if (captured) el.setPointerCapture(e.pointerId);
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     last = { x: e.clientX, y: e.clientY }; moved = 0;
     if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) }; }
@@ -537,6 +545,8 @@ function wirePanZoom() {
     }
     const dx = e.clientX - last.x, dy = e.clientY - last.y;
     moved += Math.abs(dx) + Math.abs(dy);
+    if (moved > 6) { S.dragged = true; if (!captured) { captured = true; try { el.setPointerCapture(e.pointerId); } catch { /* pointer gone */ } } }
+    if (onNode && moved <= 6) return;
     last = { x: e.clientX, y: e.clientY };
     panBy(dx, dy);
   });
@@ -547,6 +557,7 @@ function wirePanZoom() {
     if (pts.size === 1) last = [...pts.values()][0];
   };
   el.addEventListener('pointerup', up);
+  el.addEventListener('dblclick', (e) => { if (!e.target.closest('.node,.minimap,.zoom,button,a')) autoFrame({ all: true }); });
   el.addEventListener('pointercancel', up);
   document.addEventListener('keydown', (e) => {
     if (e.target.closest?.('input,textarea,select,[contenteditable],#panel,#railpanel,#dock') || e.metaKey || e.ctrlKey || e.altKey) return;

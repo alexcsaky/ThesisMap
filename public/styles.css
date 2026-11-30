@@ -867,3 +867,49 @@ body[data-panel="open"] .toasts { left: calc((100% - min(470px, 100%) + var(--ra
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* ---------------------------------------------------------------- polish: show, not tell (30 Nov 2026)
+   Sentence-case labels instead of tracked capitals; marks instead of sentences; ghosts in empty bands. */
+.bh-t, .h-label, .legend summary, .rs-k, .whatif .wi-k, .seal-head, .fc-k, .push-k, .infer-k, .sum-k, .said-k, .tx-k, .rl-k, .fm-k { text-transform: none !important; letter-spacing: .005em !important; }
+.bh-t { font: 650 13px/1.2 var(--sans); color: var(--ink); display: inline-flex; align-items: center; }
+.bh-n { width: 18px; height: 18px; font-size: 10px; margin-right: 8px; }
+.bh-c { margin-left: 8px; font: 600 11.5px/1 var(--sans); color: var(--ink-3); background: color-mix(in srgb, var(--ink) 7%, transparent); border-radius: 999px; padding: 3px 7px; font-variant-numeric: tabular-nums; pointer-events: auto; }
+.bh-c.dif { color: var(--fail); background: var(--fail-bg); }
+.band-heads { height: 44px; }
+.h-label { font: 650 11.5px var(--sans) !important; letter-spacing: .01em !important; }
+.node.template .t-k, .node.step .s-state, .node.option .o-k, .node.terminal .x-sub, .node.gap .g-k, .node.firstread .fr-k, .node.firstread .fr-rk, .node.warn .wn-k { letter-spacing: .01em !important; }
+.node.template .t-k { font: 650 11px var(--sans) !important; fill: var(--ink-2) !important; }
+.node.template.st-confirmed .t-k { fill: var(--pass) !important; }
+.node.template.st-rejected .t-k { fill: var(--fail) !important; }
+.node.template .t-k.inf { font-style: italic; fill: var(--ink-3) !important; }
+.node.step .s-state { font: 650 11.5px var(--sans) !important; }
+.node.option .o-k { font: 600 11px var(--sans) !important; }
+.node.option .o-flags { font: 600 11.5px var(--sans) !important; }
+.node.option .o-flags .tag-ask { fill: var(--ink-2); font-weight: 600; }
+.node.option .o-flags .o-sep { fill: var(--ink-3); }
+.node.terminal .x-sub { font: 650 11px var(--sans) !important; word-spacing: 2px; }
+.node.gap .g-k { font: 650 11.5px var(--sans) !important; }
+.node.gap .g-go { font: 650 12px var(--sans) !important; fill: var(--ink) !important; }
+.node.firstread .fr-k { font: 650 12px var(--sans) !important; }
+.node.firstread .fr-rk { font: 600 11px var(--sans) !important; }
+.node.warn .wn-k { font: 700 12px var(--sans) !important; }
+.node.sealed .sd-c { font: 600 12.5px var(--sans) !important; }
+/* a pass that rests on an exception or on tool research alone: hollow tick, not a filled disc */
+.gate-mark.pass.basis-lpr circle { fill: var(--raise); stroke: var(--unknown); stroke-dasharray: 3.2 2.4; }
+.gate-mark.pass.basis-lpr path { stroke: var(--unknown); }
+.gate-mark.pass.basis-res circle { fill: var(--raise); stroke: var(--research); }
+.gate-mark.pass.basis-res path { stroke: var(--research); }
+.lg-gate.waived { border: 1.6px dashed var(--unknown); color: var(--unknown); }
+/* empty bands show the shape of what will land there */
+.ghost rect, .ghost circle { fill: none; stroke: var(--line-2); stroke-width: 1.4; stroke-dasharray: 5 5; opacity: .7; }
+.ghost line { stroke: var(--line); stroke-width: 6; stroke-linecap: round; opacity: .8; }
+.ghost line.gl { stroke-width: 3; stroke-dasharray: 2 7; }
+.ghost .gb { fill: var(--line); stroke: none; }
+.ghost-q { font: 400 54px var(--serif) !important; fill: var(--line-2) !important; }
+/* what-if bar: the counts are marks */
+.wi-n { display: inline-flex; gap: 10px; margin-left: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.rs-dif { font-style: normal; color: var(--fail); font-weight: 700; }
+.mk-q { font: 400 22px/0 var(--serif); color: var(--ink-3); vertical-align: -6px; margin-right: 4px; }
+.mk-ph.none { font-style: italic; }
+details.mk-why summary { cursor: pointer; color: var(--ink-3); font-size: 12px; }
+.push-imp b { font-weight: 650; }

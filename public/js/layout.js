@@ -4,10 +4,10 @@
 import { wrapText, clampLines, DISPUTED, money, textWidth } from './util.js';
 
 export const BANDS = [
-  { id: 'words', x: 0, w: 316, n: 1, title: 'Your words', sub: 'verbatim' },
-  { id: 'tm', x: 412, w: 214, n: 2, title: 'Threat models', sub: 'matched to your words' },
-  { id: 'steps', x: 712, w: 280, n: 3, title: 'Steps in each argument', sub: 'where you depart, the route forks' },
-  { id: 'options', x: 1176, w: 320, n: 4, title: 'Funding options', sub: 'open asks, gate first, then fit' },
+  { id: 'words', x: 0, w: 316, n: 1, title: 'Your words', sub: '' },
+  { id: 'tm', x: 412, w: 214, n: 2, title: 'Threat models', sub: '' },
+  { id: 'steps', x: 712, w: 280, n: 3, title: 'Steps', sub: '' },
+  { id: 'options', x: 1176, w: 320, n: 4, title: 'Funding options', sub: '' },
 ];
 const B = Object.fromEntries(BANDS.map((b) => [b.id, b]));
 export const WORLD_W = B.options.x + B.options.w;
@@ -23,7 +23,7 @@ export const FONT = {
 };
 const WORD_KINDS = ['goal', 'worry', 'crux', 'crux_reason', 'past_grants', 'grant_size', 'budget', 'constraints', 'correction'];
 const GROUP = { goal: 'goal', worry: 'worry', crux: 'crux', crux_reason: 'crux', past_grants: 'past', grant_size: 'money', budget: 'money', constraints: 'money', correction: 'money' };
-export const GROUP_LABEL = { goal: 'What you want to change', worry: 'How it goes wrong', crux: 'Your view on the steps', past: 'Grants you would make, or regret', money: 'Money and limits' };
+export const GROUP_LABEL = { goal: 'Aim', worry: 'Story', crux: 'On the steps', past: 'Past grants', money: 'Money' };
 
 const STATUS_ORDER = { confirmed: 0, partly: 1, candidate: 2, inferred_unconfirmed: 3 };
 
@@ -159,7 +159,7 @@ export function layout(p) {
       oy = h + 28;
     }
     if (results.fallback_used) {
-      const lines = wrapText('No option that fits passed the quality gate. The places below are the closest fits: possibly low quality, but the only close matches. Read each gate result before relying on any of them.', '500 12.5px "Inter Variable", sans-serif', B.options.w - 40);
+      const lines = wrapText('Nothing that fits passed the quality gate. Below: possibly low quality, but the only close matches.', '500 12.5px "Inter Variable", sans-serif', B.options.w - 40);
       const h = 40 + lines.length * 17 + 14;
       put({ id: 'fallback', kind: 'warn', band: 'options', x: B.options.x, y: oy, w: B.options.w, h, lines });
       oy += h + 20;
@@ -184,24 +184,25 @@ export function layout(p) {
       const sm = optionSummary(it.r);
       const named = (results.comparison?.named || []).some((x) => x.id === it.r.id);
       const flags = [];
-      if (it.r.fallback) flags.push(['fb', 'possibly low quality · only close match']);
+      // short marks on the card; the full reason is one hover away (and in the option sheet)
+      if (it.r.fallback) flags.push(['fb', 'possibly low quality', 'Failed the quality gate: possibly low quality, but the only close match']);
       else if (it.r.gate.passed) {
-        // say why a pass is a pass when it is not on a verified record
         const sig = it.r.gate.verified_signals || [];
-        if (!sig.length && it.r.gate.little_public_record) flags.push(['lpr', 'track record waived: small first ask']);
-        else if (sig.length && sig.every((v) => /tool research/i.test(v.kind || ''))) flags.push(['res', 'track record from tool research, not verified']);
+        if (!sig.length && it.r.gate.little_public_record) flags.push(['lpr', 'waived', 'Passes on an exception: track record waived for a small first ask (little public record)']);
+        else if (sig.length && sig.every((v) => /tool research/i.test(v.kind || ''))) flags.push(['res', 'tool research', 'Track record from tool research only, not verified']);
       }
-      if (it.r.fit.score < 0.6) flags.push(['loose', 'loose match: fit below 60']);
-      if (it.r.opportunity.private) flags.push(['priv', 'your data · local']);
-      if (named) flags.push(['fr', 'you named this']);
+      if (it.r.fit.score < 0.6) flags.push(['loose', 'loose fit', 'Fit below 60']);
+      if (it.r.opportunity.private) flags.push(['priv', 'your data · local', 'From your own uploads; stays on this machine']);
+      if (named) flags.push(['fr', 'in first read', 'You named this in your first read']);
       // flags share a line while they fit the card, otherwise each takes its own line
-      const flagRows = [];
+      // the first row starts with the ask; flags join it while they fit
+      const flagRows = [[['ask', sm.ask, 'Ask from the platform listing']]];
       for (const f of flags) {
         const last = flagRows.at(-1);
-        const tryW = last ? textWidth(`${last.map((x) => x[1]).join(' · ')} · ${f[1]}`, '650 11.5px "Inter Variable", sans-serif') : 0;
-        if (last && tryW <= B.options.w - 14 - 56) last.push(f); else flagRows.push([f]);
+        const tryW = textWidth(`${last.map((x) => x[1]).join(' · ')} · ${f[1]}`, '650 11.5px "Inter Variable", sans-serif');
+        if (tryW <= B.options.w - 14 - 56) last.push(f); else flagRows.push([f]);
       }
-      entries.push({ kind: 'option', it, paths, best, lines, flags: flagRows, h: 16 + lines.length * 18 + 54 + flagRows.length * 17 });
+      entries.push({ kind: 'option', it, paths, best, lines, flags: flagRows, gateBasis: flags.find((f) => f[0] === 'lpr' || f[0] === 'res')?.[0] || null, h: 16 + lines.length * 18 + 54 + (flagRows.length - 1) * 17 });
     }
     for (const g of results.gaps || []) {
       const sid = `s:${g.template}:${g.step}`;
@@ -245,7 +246,7 @@ export function layout(p) {
       for (const e of list) {
         if (e.kind === 'option') {
           const r = e.it.r;
-          const n = put({ id: `o:${r.id}`, kind: 'option', band: 'options', x: B.options.x + 14, y, w: B.options.w - 14, h: e.h, lines: e.lines, flags: e.flags, r, rank: e.it.rank, failedList: e.it.failedList, passed: r.gate.passed, fallback: !!r.fallback, group: tn.id });
+          const n = put({ id: `o:${r.id}`, kind: 'option', band: 'options', x: B.options.x + 14, y, w: B.options.w - 14, h: e.h, lines: e.lines, flags: e.flags, gateBasis: e.gateBasis, r, rank: e.it.rank, failedList: e.it.failedList, passed: r.gate.passed, fallback: !!r.fallback, group: tn.id });
           // the sealed first read is linked to the options it agrees with (same kind of work, or named)
           const cmpR = results.comparison;
           if (cmpR && byId.firstread && (cmpR.agree.some((a) => a.id === r.fit.paths[0]?.intervention) || cmpR.named.some((x) => x.id === r.id))) links.push({ id: `firstread>${n.id}`, kind: 'fr', from: 'firstread', to: n.id, template: byId[e.best?.sid]?.template });
