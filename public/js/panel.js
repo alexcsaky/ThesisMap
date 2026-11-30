@@ -32,7 +32,7 @@ export function shortlistHtml(state) {
     return `<li><button type="button" class="sl-row${state.selected === `o:${x.id}` ? ' sel' : ''}${failed ? ' failed' : ''}" data-oid="${esc(x.id)}" aria-label="${esc(`${rank ? `${rank}. ` : ''}${o.title}. Gate ${x.gate.passed ? 'passed' : 'failed'}. Fit ${pct(x.fit.score)}.`)}">
       <span class="sl-rank">${rank || '·'}</span>
       <span class="sl-main"><span class="sl-title">${esc(o.title)}</span>
-        <span class="sl-meta"><span class="gate-chip ${x.gate.passed ? 'pass' : 'fail'}">${x.gate.passed ? 'Passes gate' : 'Fails gate'}</span>
+        <span class="sl-meta"><span class="gate-chip ${x.gate.passed ? 'pass' : 'fail'}">${x.gate.passed ? 'Passes gate' : 'Fails gate'}</span>${gateBasis(x)}
         <span class="fit-mini" title="Fit ${pct(x.fit.score)}"><span class="fm-k">Fit</span><span class="fm-bar"><span style="width:${pct(Math.min(1, x.fit.score))}%;background:${tmColour(x.fit.paths[0]?.template)}"></span></span><span class="fm-n">${pct(x.fit.score)}</span></span>
         <span class="sl-ev">${sm.verified} verified · ${sm.supported} supported · ${sm.claimed} claimed</span>
         <span class="sl-ask">${esc(sm.ask)}</span>${o.private ? '<span class="badge priv">your data · local</span>' : ''}${x.fallback ? '<span class="badge fb">only close match</span>' : ''}${d ? `<span class="badge dec-${esc(d.decision)}">${esc(d.decision)}</span>` : ''}</span></span></button></li>`;
@@ -46,6 +46,13 @@ export function shortlistHtml(state) {
     <ol class="sl">${list.map((x) => row(x, R.shortlist.indexOf(x) + 1)).join('') || '<li class="empty">No shortlisted option connects to this. Look for empty ground on the map: it marks a gap.</li>'}</ol>
     ${R.gate_failed_close?.length && !R.fallback_used ? `<details class="sl-failed"${f ? ' open' : ''}><summary>Close fits that failed the quality gate (${R.gate_failed_close.length})</summary><ol class="sl">${(f ? R.gate_failed_close.filter((x) => f.ids.has(`o:${x.id}`)) : R.gate_failed_close).map((x) => row(x, null, true)).join('')}</ol></details>` : ''}
   </div>`;
+}
+function gateBasis(x) {
+  if (!x.gate.passed) return '';
+  const sig = x.gate.verified_signals || [];
+  if (!sig.length && x.gate.little_public_record) return '<span class="badge partly">track record waived: small first ask</span>';
+  if (sig.length && sig.every((v) => /tool research/i.test(v.kind || ''))) return '<span class="badge researched">track record from tool research</span>';
+  return '';
 }
 export function wireShortlist(state) {
   $$('.sl-row').forEach((b) => {
