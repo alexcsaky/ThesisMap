@@ -144,3 +144,10 @@ a.ov-fresh-item:hover { background: var(--surface-2); text-decoration: none; }
 .ov-cmp-a { color: var(--ink); }
 .ov-cmp-a:hover b { color: var(--accent-ink); }
 .ov-exc { color: var(--warn); font-weight: 600; }
+
+.ov-api { margin: 14px 0 0; }
+.ov-api a { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--accent-ink); text-decoration: none; }
+.ov-api a span { text-decoration: none; }
+.ov-api a:hover span { text-decoration: underline; }
+.ov-api svg { width: 15px; height: 15px; flex: none; }
+.ov-api code { font-size: 12px; }

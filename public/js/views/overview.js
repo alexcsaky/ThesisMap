@@ -215,6 +215,7 @@ async function renderWelcome(host) {
         <button class="btn lg" data-demo>${icon('play')}Play the demo persona</button>
       </div>
       ${inProgress ? `<p class="xs muted" style="margin-top:10px">In progress: ${esc(STAGE_LABEL[s.stage] || s.stage)}. Pipeline, map and portfolio unlock after your first read.</p>` : '<p class="xs muted" style="margin-top:10px">About five minutes. The demo persona is a fictional funder answering through the same flow.</p>'}
+      <div class="ov-api"><a href="#/data">${icon('plug')}<span>For grantmaking software: the same engine as <code>/api/v1</code> endpoints</span>${icon('arrowRight')}</a></div>
     </div>
     <div class="ov-hero-figs" aria-label="What is behind the conversation">
       <div class="ov-hf"><span class="n num">${num(st.data.count)}</span><span class="l">open funding asks</span><span class="xs muted">${dupNote(st)} · fetched ${esc(relTime(st.data.generated_at))}</span></div>

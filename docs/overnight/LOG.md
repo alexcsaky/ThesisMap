@@ -39,3 +39,4 @@
 - 02:15 Map side panel: the gate badge sits under each option's title, so titles no longer break mid-word ("Benchmar k…").
 - 02:15 Gaps: suggested people in one column, so a lone card no longer sits at half width after grouped co-authors. Decisions and Gaps reviewed fresh: no other changes needed.
 - 02:18 Keyboard pass: focus rings visible in both themes; focus starts in the page content on every screen change. Fixed the skip link, which navigated to the Overview (the router owns the hash): it now moves focus to the page heading, and ui-check tests it. The Data screen's jump links move focus as well as scrolling.
+- 02:20 Welcome: a quiet link for grantmaking software ("the same engine as /api/v1 endpoints") to Data and connections, so the integration story is visible from the first screen.
