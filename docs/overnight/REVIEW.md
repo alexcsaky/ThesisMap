@@ -1,6 +1,10 @@
 # C1 Atlas: review notes for Alex
 
-Branch `claude/overnight-c1-atlas`. Final, 30 Nov 2026, 06:28 PST.
+Branch `claude/overnight-c1-atlas`. Final, 30 Nov 2026, 07:00 PST.
+
+**Live preview:** https://alexcsaky--thesismap-c1-web.modal.run (password-protected; it answered HTTP 401 without the password at 07:00 PST, so it is up). It was deployed by the coordinating session from its own branch, not by pushes to this one, so it may not include this branch's last commits; `npm start` on this branch is the reference.
+
+Screen sizes checked: 1440×900 and 390×844 on every run of `npm run ui-check`; laptop 1366×768 and tablet 1024 px by hand earlier in the night. 1280×720 was not checked separately (the coordinating session's request for it reached this session only after 07:00).
 
 ## What this version is
 
