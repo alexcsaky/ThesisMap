@@ -593,3 +593,6 @@ a.cite + a.cite::before { content: ','; color: var(--accent); margin: 0 .12em 0 
 .fn-body { display: flex; align-items: center; gap: .7rem; }
 .fn-bar { flex: none; width: max(3px, calc(17rem * var(--p))); }
 @media (max-width: 640px) { .fn-body { flex-direction: column; align-items: flex-start; gap: .2rem; } .fn-bar { width: max(3px, calc(100% * var(--p))); } }
+.cmp-col > .label { min-height: 0; white-space: nowrap; margin-bottom: .3rem; }
+.cmp-list .faint { font-family: var(--sans); font-size: var(--fs-xs); white-space: nowrap; }
+.cmp-list { margin-top: .5rem; }
