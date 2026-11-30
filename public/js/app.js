@@ -79,7 +79,12 @@ export function renderColophon() {
 }
 
 (async () => {
-  await Promise.all([loadStatus(), loadLibrary()]);
+  try {
+    await Promise.all([loadStatus(), loadLibrary()]);
+  } catch (e) {
+    main.innerHTML = `<div class="companion view-in"><p class="kicker">Not connected</p><h1 class="doc-title">ThesisMap cannot reach its server</h1><p>The page loaded, but the data behind it did not (${esc(e.message)}). Check that the server is running, then <a href="">reload</a>.</p></div>`;
+    return;
+  }
   renderColophon();
   await route();
 })();
