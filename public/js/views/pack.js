@@ -1,5 +1,5 @@
 // 10 Board pack: the mandate, the pre-commitment, the pipeline, the proposed allocation with its scenario test,
-// a committee paper for every opportunity decided or allocated, and the minutes, as one document that prints on
+// a committee paper for every opportunity decided or allocated, the unfilled mandates and the minutes, as one document that prints on
 // A4 with a page break between parts. Everything is drawn from the same session and results as the other screens.
 import { $, esc, money, pct, dateTime, dateOnly, timeOnly, skeleton, checkSummary, jumpTo , decisionName , scenarioLabel , gateLabel } from '../util.js';
 import { state, portfolio, loadResults, decisionFor, rankOf, templateName, stepLabel, fetchItem } from '../state.js';
@@ -106,7 +106,7 @@ export function render(el) {
     <div class="signoff"><div>Committee chair</div><div>Date</div></div></article>`;
 
   el.innerHTML = `<div class="page-head no-print"><div><div class="kicker">Section 10 · Record</div><h1>Board pack</h1>
-      <p class="lede">The whole record as one document for the committee: the signed mandate, the sealed first read, the pipeline, the proposed allocation with its scenario test, a committee paper for every opportunity decided or allocated, and the minutes. Prints on A4, one part per page.</p>
+      <p class="lede">The whole record as one document for the committee: the signed mandate, the sealed first read, the pipeline, the proposed allocation with its scenario test, a committee paper for every opportunity decided or allocated, the unfilled mandates and the minutes. Prints on A4, one part per page.</p>
       <div class="meta"><span>${papers.length} committee papers: every opportunity with a minuted decision or in the proposed allocation</span></div></div>
     <div class="actions"><button class="btn primary" type="button" id="print-pack">Print or save as PDF</button></div></div>
   <div class="pack">
