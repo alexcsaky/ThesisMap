@@ -58,3 +58,4 @@
 - 02:55 Option details: "Open this record as JSON" links to the exact API record the page is drawn from, for the integration-minded.
 - 02:57 Keyboard-only thesis (typed answers and chips, no persona): after a chip, focus no longer drops to the page; it goes to the text box, or to the first control of the new card where there is no text box (the threat-model step).
 - 03:04 Keyboard-only run of a whole thesis (no persona, no mouse) from Start to the lock: focus now stays in the conversation at every step, including the threat-model card and the lock card ("See your overview"); the summary step's hint says typing adds a correction and "Looks right" moves on.
+- 03:05 Measured layout shift on every screen at desktop and phone width: cumulative layout shift at most 0.003 (good is under 0.1). Reduced motion: CSS cuts animations and transitions, every scripted smooth scroll checks the preference, and the Overview's count-up is skipped.
