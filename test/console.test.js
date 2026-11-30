@@ -51,3 +51,12 @@ test('research progress is null for an idle option (additive field)', async () =
   assert.equal(researchProgress('no-such-id'), null);
   assert.equal(researchState('no-such-id'), 'not run');
 });
+
+test('others-likely-to-fund is a bounded probability with reasons', async () => {
+  const { othersLikely } = await import('../src/portfolio.js');
+  const x = othersLikely({ amount: { min: 10000 }, signals: { platform_funding: [{ amount: 12000 }], endorsements: [{}, {}] } });
+  assert.ok(x.p > 0 && x.p <= 0.9);
+  assert.equal(x.level, 'high');
+  assert.equal(x.reasons.length, 2);
+  assert.equal(othersLikely({}).level, 'low');
+});

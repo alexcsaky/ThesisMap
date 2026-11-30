@@ -190,6 +190,14 @@ function gateHtml(x) {
 }
 
 // Ties the option to the funder's locked first read: the kinds of work they named before seeing anything.
+// Counterfactual: would others fund this anyway? Public signals only, the same rule the portfolio uses.
+function othersHtml(x) {
+  const o = x.others_likely;
+  if (!o) return '';
+  const L = { high: 'High', medium: 'Medium', low: 'Low' }[o.level] || o.level;
+  return `<div class="op-fr op-others">${icon('users')}<span>Others likely to fund it anyway: <b>${esc(L)}</b>. <span class="muted">${o.reasons.length ? esc(o.reasons.join('; ')) : 'No public sign of other funders (pending offers, money raised, endorsements).'} Your grant counts for more where this is low.</span></span></div>`;
+}
+
 function firstReadLink(x) {
   const fr = state.session?.first_read;
   if (!fr?.interventions) return '';
@@ -228,6 +236,7 @@ function fitHtml(x) {
       </div>
       <p class="op-note">Fit is the threat fit, scaled down when the ask does not suit your grant size.</p>
       ${firstReadLink(x)}
+      ${othersHtml(x)}
       ${paths.length ? `<h3 class="op-h3">How it connects <span class="pill-count">${num(paths.length)}</span></h3><ol class="op-paths">${first}</ol>${rest ? `<details class="disclose op-morepaths"><summary>${plural(paths.length - 3, 'more path')}</summary><ol class="op-paths">${rest}</ol></details>` : ''}` : '<p class="muted op-none">No step in your threat models matched this listing.</p>'}
     </div>
   </section>`;

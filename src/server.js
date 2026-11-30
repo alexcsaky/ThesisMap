@@ -19,7 +19,7 @@ import { llmStatus } from './llm.js';
 import { runPersona, personaInput, PERSONA } from './persona.js';
 import { loadAllResearch, enqueueResearch, researchState, researchProgress } from './research/runner.js';
 import { draftRfp } from './research/gaps.js';
-import { buildPortfolio } from './portfolio.js';
+import { buildPortfolio, othersLikely } from './portfolio.js';
 import { evaluationSummary, blindSetCsv, importRatings } from './evaluation.js';
 import { pipelineRows, overviewFigures } from './console.js';
 
@@ -233,7 +233,7 @@ route('GET', '/api/sessions/:id/opportunities/:oid', (req, p) => withFirstRead(p
   if (!r) return { error: 'not found', _code: 404 };
   const i = ranked.shortlist.findIndex((x) => x.id === oid);
   const close = !r.excluded && r.fit.score >= ranked.config_snapshot.fit.close_match_threshold;
-  return { ...slim(i >= 0 ? ranked.shortlist[i] : r), shortlist_rank: i >= 0 ? i + 1 : null, close_match: close, fit_threshold: ranked.config_snapshot.fit.close_match_threshold };
+  return { ...slim(i >= 0 ? ranked.shortlist[i] : r), shortlist_rank: i >= 0 ? i + 1 : null, close_match: close, fit_threshold: ranked.config_snapshot.fit.close_match_threshold, others_likely: othersLikely(r.opportunity) };
 }));
 route('GET', '/api/eval', () => evaluationSummary());
 route('GET', '/api/eval/blind-set', (req, p, url) => {
