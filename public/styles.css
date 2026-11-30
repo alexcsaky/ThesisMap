@@ -675,6 +675,7 @@ a.src::after { content: ' ↗'; }
 .tbl th { text-align: left; font: 650 10.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--line-2); padding: 6px 8px; }
 .tbl td { border-bottom: 1px solid var(--line); padding: 8px; vertical-align: top; }
 .tbl tr.cur td { background: var(--surface-2); }
+.tbl .linkish { text-align: left; }
 .tbl .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .row-act { white-space: nowrap; text-align: right; }
 .barcell { width: 38%; }
