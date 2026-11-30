@@ -45,13 +45,15 @@ const askText = (a) => (a?.min == null ? (a?.ideal != null ? money(a.ideal) : 'â
 /** Applicant text that may be long: clamp it, with a real button to show all. */
 function longText(text, lines = 3, min = 240) {
   // Mirrored listings start with a link line ("grantmaking.ai link: <https://...> ---"); the source link is beside it already.
-  const t = unescapeMd(String(text || '').replace(/^\s*[a-z.]+ link:\s*<?https?:\/\/\S+?>?\s*-{3,}\s*/i, ''));
+  const t = plainText(text);
   if (t.length <= min) return `<span class="op-text">${esc(t)}</span>`;
   return `<span class="op-text op-clamp" style="--lines:${lines}">${esc(t)}</span><button type="button" class="link-btn op-more" aria-expanded="false">Show all</button>`;
 }
 // Platforms escape Markdown ("2026\\."); show the applicant's text without those escape characters.
 // Listing and research text can carry Markdown: show links as their text, drop bold markers, then unescape.
 const unescapeMd = (t) => String(t ?? '').replace(/(?<!\\)\[([^\]\n]+)\]\((?:https?:\/\/|www\.)[^)\s]*\)/g, '$1').replace(/(?<!\\)\[([^\]\n]+)\]\s*$/, '$1').replace(/(?<!\\)\*\*(?=\S)([^*\n]+?)\*\*/g, '$1').replace(/(?<!\\)__(?=\S)([^_\n]+?)__/g, '$1').replace(/\\([\\`*_{}\[\]()#+\-.!|>~])/g, '$1');
+// Listing text as plain text: drop a mirrored listing's leading link line, then the Markdown (used on the page and in the memo).
+const plainText = (text) => unescapeMd(String(text || '').replace(/^\s*[a-z.]+ link:\s*<?https?:\/\/\S+?>?\s*-{3,}\s*/i, ''));
 function aquote(text) { return `<blockquote class="op-aquote">${esc(unescapeMd(text))}</blockquote>`; }
 function meter(v, label) {
   const w = Math.max(0, Math.min(100, Math.round((v || 0) * 100)));
@@ -145,15 +147,15 @@ function memoMarkdown(x) {
   L.push(`Decision memo from ThesisMap, ${fmtDateTime(new Date())}. Listing: ${o.source_url || o.source_label} (fetched ${fmtDate(o.fetched_at)}).`, '');
   L.push(`- Applicant: ${o.who?.org?.name || o.who?.name || 'not named'}`, `- Ask: ${askLine}`, `- Closes: ${o.closes_at ? fmtDate(o.closes_at) : 'no deadline'}`, `- Shortlist rank: ${x.shortlist_rank ? `#${x.shortlist_rank}` : 'not shortlisted'}`, '');
   L.push('## Quality gate (checked first)', '', `Verdict: **${isException(x) ? 'passes by exception' : g.passed ? 'passes' : 'fails'}**${x.fallback ? ' (shown only as the closest fit: possibly low quality, but the only close match)' : ''}${isException(x) ? '. The exception lets a small first ask through without a verified record; in the back-test such grants delivered at about the base rate, so read it as a chance, not a track record.' : ''}`, '');
-  for (const c of g.checks) L.push(`- ${checkName(c)}: **${c.result === 'n/a' ? 'not applicable' : c.result}**. ${c.reason}`);
+  for (const c of g.checks) L.push(`- ${checkName(c)}: **${c.result === 'n/a' ? 'not applicable' : c.result}**. ${c.reason}${/[.!?)]$/.test(String(c.reason || '').trim()) ? '' : '.'}`);
   L.push('', '## Fit to the thesis (scored separately)', '', `Fit ${fit100(f.score)} of 100 (threat fit ${fit100(f.threat_fit)}, size fit ${fit100(f.size_fit)}). ${f.size_reason}`, '');
   for (const p of (f.paths || []).slice(0, 4)) L.push(`- Addresses "${p.step_label}" in ${p.template_name} via ${String(p.intervention_name || '').toLowerCase()}; the funder's stance on this step: ${stanceLabel(p.step_state)}.`);
   L.push('', '## Claims and records', '', 'Listings are self-reported. Only platform records are verified; tool research is never called verified.', '');
-  for (const c of (o.claims || []).filter((c) => c.text)) L.push(`- [claimed by applicant] ${c.label}: ${c.text}${c.source_url ? ` (source: ${c.source_url})` : ''}`);
-  for (const v of verified) L.push(`- [${v.status}] ${v.text}${v.source_url ? ` (source: ${v.source_url})` : ''}`);
+  for (const c of (o.claims || []).filter((c) => c.text)) L.push(`- [claimed by applicant] ${c.label}: ${plainText(c.text)}${c.source_url ? ` (source: ${c.source_url})` : ''}`);
+  for (const v of verified) L.push(`- [${v.status}] ${plainText(v.text)}${v.source_url ? ` (source: ${v.source_url})` : ''}`);
   if (R?.claims?.claims?.length) {
     L.push('', `Tool research, ${fmtDate(R.ran_at)}${R.llm ? `, with ${R.llm}` : ', without Claude (public APIs and rules)'}:`, '');
-    for (const c of R.claims.claims) L.push(`- [${VERDICT_WORD[c.verdict] || c.verdict}${citedWorkOnly(c) ? ', about cited work' : ''}] "${c.span}". ${c.reason}${(c.evidence || []).filter((e) => e.url).slice(0, 2).map((e) => ` (${e.tool}: ${e.url})`).join('')}`);
+    for (const c of R.claims.claims) L.push(`- [${VERDICT_WORD[c.verdict] || c.verdict}${citedWorkOnly(c) ? ', about cited work' : ''}] "${plainText(c.span)}". ${c.reason}${(c.evidence || []).filter((e) => e.url).slice(0, 2).map((e) => ` (${e.tool}: ${e.url})`).join('')}`);
   }
   L.push('', '## The funder\'s thesis, in their words', '');
   if (words('goal')) L.push('What they want to change:', '', words('goal'), '');

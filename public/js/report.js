@@ -15,9 +15,11 @@ export async function thesisReport() {
   L.push(`Prepared with ThesisMap on ${fmtDateTime(new Date())}. Listings fetched ${fmtDateTime(listingsFetchedAt(r.data_as_of))} from Manifund and grantmaking.ai. Listings are self-reported: only platform records are called verified, and tool research is never called verified.`, '');
 
   L.push('## In the funder\'s words', '');
-  for (const st of words('goal')) L.push('What they want to change:', '', q(st.text), '');
-  for (const st of words('worry')) L.push('How it goes wrong:', '', q(st.text), '');
-  for (const st of words('past_grants')) L.push('Glad and regretted grants:', '', q(st.text), '');
+  // One heading per kind of statement, then each statement verbatim.
+  for (const [k, head] of [['goal', 'What they want to change:'], ['worry', 'How it goes wrong:'], ['past_grants', 'Glad and regretted grants:']]) {
+    const list = words(k);
+    if (list.length) L.push(head, '', ...list.flatMap((st) => [q(st.text), '']));
+  }
 
   L.push('## Threat models (tool inference, confirmed by the funder)', '');
   const STATUS = { confirmed: 'fits', partly: 'partly fits', rejected: 'does not fit', own: 'their own chain' };
