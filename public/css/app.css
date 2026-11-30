@@ -459,7 +459,10 @@ pre.rfp { white-space: pre-wrap; font: 400 14px/1.6 var(--serif); background: va
   .mandate-grid { grid-template-columns: 1fr; }
   .interview { position: static; max-height: none; min-height: 0; }
   .thread { max-height: 62vh; }
-  .paper-wrap { grid-template-columns: 1fr; }
+  .paper-wrap { grid-template-columns: minmax(0, 1fr); }
+  .funnel.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .funnel.six > div:nth-child(4) { border-left: 0; padding-left: 0; }
+  .funnel.six > div:nth-child(n+4) { border-top: 1px solid var(--rule); }
   .paper-side { position: static; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
   .two-col, .two-col.even { grid-template-columns: minmax(0, 1fr); }
 }

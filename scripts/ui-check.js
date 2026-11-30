@@ -35,6 +35,7 @@ const ALL_CTX = [
   { name: 'desktop-dark', viewport: { width: 1440, height: 900 }, colorScheme: 'dark' },
   { name: 'phone-light', viewport: { width: 390, height: 844 }, colorScheme: 'light', isMobile: true, hasTouch: true },
   { name: 'phone-dark', viewport: { width: 390, height: 844 }, colorScheme: 'dark', isMobile: true, hasTouch: true },
+  { name: 'laptop-light', viewport: { width: 1024, height: 768 }, colorScheme: 'light' },
 ];
 const CTX = opt('--only') ? ALL_CTX.filter((c) => c.name === opt('--only')) : ALL_CTX;
 if (!CTX.length) { console.error(`--only must be one of ${ALL_CTX.map((c) => c.name).join(', ')}`); process.exit(2); }
@@ -113,7 +114,7 @@ async function shoot(page, ctxName, n, view) {
 }
 
 async function checkOverflow(page, ctxName, view) {
-  if (!ctxName.startsWith('phone')) return;
+  if (!ctxName.startsWith('phone') && !ctxName.startsWith('laptop')) return;
   // Compare against the configured viewport: with mobile emulation the layout viewport (innerWidth) grows to fit
   // overflowing content, so it cannot be the yardstick.
   const r = await page.evaluate((W) => {
