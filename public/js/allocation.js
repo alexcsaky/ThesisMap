@@ -23,7 +23,7 @@ export function allocationHtml(pf, s, r) {
     const d = dec.get(it.id);
     return `<div class="fg-row${d ? ` has-dec dec-${esc(d.decision)}` : ''}" role="row">
       <span class="fg-n num" role="cell">${i + 1}</span>
-      <span class="fg-t" role="rowheader">${inShort.has(it.id) ? `<a href="#${anchorOf(it.id)}">${esc(it.title)}</a>` : esc(it.title)}${d ? ` <span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span>` : ''}${it.co_funding_needed ? ' <span class="faint small">co-funding needed</span>' : ''}</span>
+      <span class="fg-t" role="rowheader">${inShort.has(it.id) ? `<a href="#${anchorOf(it.id)}">${esc(it.title)}</a>` : esc(it.title)}${d ? ` <span class="dec dec-${esc(d.decision)}">${esc(d.decision)}${d.amount && d.amount !== it.amount ? ` ${esc(money(d.amount))}` : ''}</span>` : ''}${it.co_funding_needed ? ' <span class="faint small">co-funding needed</span>' : ''}</span>
       <span class="fg-bar" role="cell" aria-hidden="true"><span class="bar" style="--p:${w.toFixed(4)}"></span></span>
       <span class="fg-v num" role="cell">${money(it.amount)}</span>
     </div>`;

@@ -321,10 +321,12 @@ function wireCurrent() {
   $('#confirm-own', root)?.addEventListener('click', () => send({ choice: 'own_chain', statuses: Object.fromEntries($$('.tm-opt', root).map((el) => [el.dataset.id, 'no'])) }));
 }
 
-let sending = false;
+let sending = null; // the id of the session whose reply is in flight
+// Returns true when the reply was recorded, so the demo can stop on a failure instead of retrying.
 async function send(input) {
-  if (!state.session || sending) return;
-  sending = true;
+  if (!state.session || sending === state.session.id) return false;
+  const mine = state.session.id;
+  sending = mine;
   // The persona's script follows its own answers; once the reader has answered by hand it can no longer resume safely.
   if (!state.demo) store.set(`thesismap.manual.${state.session.id}`, '1');
   $$('#iv-current button, #iv-current textarea', root).forEach((b) => { b.disabled = true; });
@@ -335,8 +337,9 @@ async function send(input) {
     const sid = state.session.id;
     const next = await api(`/api/sessions/${encodeURIComponent(sid)}/reply`, { method: 'POST', body: input });
     if (state.session?.id === sid) state.session = next; // keep the newest copy even if the reader has moved on
-    if (location.pathname !== `/interview/${sid}`) return;
+    if (location.pathname !== `/interview/${sid}`) return true;
     draw();
+    return true;
   } catch (e) {
     $$('#iv-current button, #iv-current textarea', root).forEach((b) => { b.disabled = false; });
     root?.querySelector('.iv-reading')?.remove();
@@ -344,7 +347,8 @@ async function send(input) {
     const err = $('#iv-err', root);
     if (err) err.textContent = `That did not go through: ${e.message}. Your answer is still in the box; try again.`;
     else toast(e.message);
-  } finally { sending = false; }
+    return false;
+  } finally { if (sending === mine) sending = null; }
 }
 
 // ---------- demo persona: scripted answers typed through the same reply endpoint ----------
@@ -368,6 +372,7 @@ export async function playDemo({ resume = false } = {}) {
   // Whatever happens (a failed request included), the run ends by stopping the demo and redrawing, so the reader's
   // own box and buttons never stay locked.
   try {
+  if (resume && store.get(`thesismap.manual.${state.session?.id}`)) { toast('Someone has answered this interview by hand, so the fictional funder cannot carry on.'); return; }
   if (resume && state.session?.persona && location.pathname === `/interview/${state.session.id}`) draw();
   else await newInterview('demo');
   if (run !== demoRun) return;
@@ -389,7 +394,7 @@ export async function playDemo({ resume = false } = {}) {
       }
       await sleep(1600 * pace);
       if (!alive()) break;
-      await send({ statuses: inp.statuses });
+      if (!(await send({ statuses: inp.statuses }))) break;
       continue;
     }
     if (inp.choice) {
@@ -400,7 +405,7 @@ export async function playDemo({ resume = false } = {}) {
     if (!alive()) break;
     await sleep(800 * pace);
     if (!alive()) break;
-    await send(inp);
+    if (!(await send(inp))) break;
   }
   done = alive() && state.session.stage === 'results';
   } catch (e) {

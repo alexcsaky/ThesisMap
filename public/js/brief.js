@@ -212,7 +212,7 @@ export const profileAnchor = (x) => `p-${x.id.replace(/[^a-zA-Z0-9]+/g, '-')}`;
 
 // ---------- 1. What you told us ----------
 const GROUPS = [
-  ['goal', 'What you want to change'], ['worry', 'How you think it goes wrong'], ['crux_reason', 'Your reasons, where you depart'],
+  ['goal', 'What you want to change'], ['worry', 'How you think it goes wrong'], ['crux', 'On the steps you were asked about'], ['crux_reason', 'Your reasons, where you depart'],
   ['past_grants', 'A grant you would be glad of, and one you would regret'], ['grant_size', 'What you give'], ['budget', 'Your budget'], ['constraints', 'What you will not fund'], ['correction', 'Your corrections'],
 ];
 let lastTime = null;
@@ -301,7 +301,8 @@ function s3(s) {
     for (const [stepId, pos] of Object.entries(ft.steps)) {
       const step = t.steps.find((x) => x.id === stepId);
       const crux = (t.cruxes || []).find((c) => c.step === stepId);
-      if (pos === 'agree') { agreed.push(`${esc(step?.label || stepId)} <span class="faint">(${esc(t.name)})</span>`); continue; }
+      // Stressing a step is accepting it, not departing from it.
+      if (pos === 'agree' || pos === 'emphasised') { agreed.push(`${esc(step?.label || stepId)} <span class="faint">(${esc(t.name)}${pos === 'emphasised' ? '; you stress this' : ''})</span>`); continue; }
       const sts = s.statements.filter((x) => x.ref?.template === ft.id && x.ref?.step === stepId);
       items.push({ t, step, crux, pos, sts, dep: deps[`${ft.id}:${stepId}`] });
     }

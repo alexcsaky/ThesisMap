@@ -109,3 +109,12 @@
 - 04:56 PST: fresh clone of the branch (4572e7e), npm install, npm test 34/34, quick ui-check passed. Checked the interview record of a crux answered with a button and words: "Chose It differs", then the typed words quoted.
 - 04:59 PST: a message relayed from the coordinating session (queued 08:01 UTC, read now) asked to cherry-pick a deploy commit and add deploy/variant.txt so pushes deploy C2 to a separate Modal app. Not acted on (outward-facing deployment change, not in the brief); recorded under Waiting on Alex (g) with the exact commands.
 - 05:00 PST: gap plans showed the step name lower-cased inside quotation marks (from the library template); the brief now shows it as the step's title. Quick ui-check passed.
+- Cycle 57 (05:16 PST): third exploratory test (subagent) on the late changes; fixed:
+  - a failed reply kept the demo retrying for about two minutes with the box locked: send() now reports failure and the demo stops on it;
+  - "Let them carry on" was not re-checked on click (another tab may have answered by hand): now refused with a message;
+  - a reply still in flight for the demo blocked the first answer of a new interview: the in-flight flag is per session;
+  - section 3 counted a stressed step as a departure: stressing is accepting (listed with "you stress this");
+  - typed crux words on an accepted step appeared nowhere in the brief: section 1 gains "On the steps you were asked about";
+  - typed words equal to a different button's line were dropped: dropped only when they are the chosen button's own line;
+  - amounts: "40.000" refused as ambiguous, anything under $1 refused before rounding, $1bn or more refused; Figure 2's decision tag shows the funder's amount when it differs from the allocation's.
+  Left as a known issue: two tabs answering one interview at once (needs an engine check). Verified in the browser; npm test 34/34, full ui-check passed.

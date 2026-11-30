@@ -353,11 +353,13 @@ export function parseAmount(raw) {
   if (/^[£€]/.test(t0)) return { error: 'The listings are in US dollars, so the allocation is too. Write the amount in dollars, for example 40k.' };
   const t = t0.replace(/^\$\s*/, '').replace(/\s+/g, '');
   if (!t) return { amount: null };
+  // "40.000" may be forty thousand written the European way; ask rather than read it as $40.
+  if (/^\d{1,3}(\.\d{3})+$/.test(t)) return { error: `“${raw}” is ambiguous: write it as ${t.replace(/\./g, ',')}, or with k or m.` };
   const m = t.match(/^(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(k|m)?$/i);
   if (!m) return { error: `“${raw}” is not an amount the tool can read. Write it as 40k, 40,000 or 1.5m.` };
   const n = parseFloat(`${m[1].replace(/,/g, '')}${m[2] ? `.${m[2]}` : ''}`) * (m[3]?.toLowerCase() === 'k' ? 1e3 : m[3]?.toLowerCase() === 'm' ? 1e6 : 1);
-  if (!Number.isFinite(n) || Math.round(n) < 1) return { error: 'The amount must be at least $1.' };
-  if (n > 1e9) return { error: `“${raw}” is more than a billion dollars; check the amount.` };
+  if (!Number.isFinite(n) || n < 1) return { error: 'The amount must be at least $1.' };
+  if (n >= 1e9) return { error: `“${raw}” is a billion dollars or more; check the amount.` };
   return { amount: Math.round(n) };
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented) document.querySelector('.evidence-card .ev-close')?.click(); });
