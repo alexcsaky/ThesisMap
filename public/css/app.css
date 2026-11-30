@@ -657,3 +657,6 @@ kbd { font: 600 11px/1 var(--mono); border: 1px solid var(--rule-2); border-bott
   .kpis.five > div:nth-child(4) { border-left: 0; padding-left: 0; }
   .kpis.five > div:nth-child(n+4) { border-top: 1px solid var(--rule); }
 }
+
+/* Phones: a shorter thread, so the reply box is on screen at a challenge (the page scrolls for the rest). */
+@media (max-width: 600px) { .thread { max-height: 42vh; max-height: 42dvh; } }
