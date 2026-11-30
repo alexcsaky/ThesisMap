@@ -1,6 +1,6 @@
 # Version B: Committee — review
 
-**Live preview:** https://alexcsaky--thesismap-b-web.modal.run (password-protected, the same password as the live demo). It is deployed by the coordinating session from this branch's latest push and refreshed hourly; this branch itself does not change `deploy/` or `.github/`. Checked at 01:43 PST: answers HTTP 401 without the password, so it is up.
+**Live preview:** https://alexcsaky--thesismap-b-web.modal.run (password-protected, the same password as the live demo). It is deployed by the coordinating session from this branch's latest push and refreshed hourly; this branch itself does not change `deploy/` or `.github/`. Checked at 01:43 and 05:16 PST: answers HTTP 401 without the password, so it is up.
 
 ## What this version is
 
