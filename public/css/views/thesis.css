@@ -162,7 +162,7 @@
 /* review fixes: phone step label, scroll edges */
 .th-steplabel { display: none; }
 .th-scroll { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18px); mask-image: linear-gradient(to bottom, transparent 0, #000 18px); padding-bottom: 24px; }
-.tp-head::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; background: linear-gradient(var(--surface), transparent); pointer-events: none; }
+.tp-head::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 30px; background: linear-gradient(var(--surface) 20%, transparent); pointer-events: none; }
 @media (max-width: 700px) {
   .th-steps { margin-bottom: 16px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-2); box-shadow: var(--shadow-1); }
   .th-steps .th-stepper { margin: 8px 0 0; padding: 0; border: 0; box-shadow: none; background: none; }
@@ -193,3 +193,5 @@
 .tp-filters .link-btn { font-size: 12px; flex: none; }
 .sum-money { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 14px; padding: 10px 12px; border-radius: var(--r-1); background: var(--accent-soft); color: var(--ink); font-size: 13px; line-height: 19px; }
 .sum-money svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--accent-ink); }
+.done-row .done-go { margin-left: auto; flex: none; }
+@media (max-width: 760px) { .done-row { flex-wrap: wrap; } .done-row .done-go { margin-left: 26px; } }

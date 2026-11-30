@@ -325,7 +325,7 @@ function drawComposer(s) {
   $('#th-hint').textContent = hint;
   const busy = !!state.sending;
   $('#th-send').disabled = busy; $$('button', chips).forEach((b) => { b.disabled = busy; });
-  if (stage === 'results') { chips.innerHTML = `<div class="done-row">${icon('lock')}<span>Thesis complete. Your first read is locked, and the pipeline, map and portfolio are open.</span></div>`; }
+  if (stage === 'results') { chips.innerHTML = `<div class="done-row">${icon('lock')}<span>Thesis complete. Your first read is locked, and the pipeline, map and portfolio are open.</span><a class="btn sm primary done-go" href="#/overview">${icon('overview')}See your overview</a></div>`; }
 }
 
 // ---------- the live thesis panel ----------
@@ -415,7 +415,10 @@ function drawPanel(s) {
     // Scroll to the section the new item belongs to, so its heading shows; if the item is far down a long section, to the item.
     const sec = fresh.closest('.tp-sec');
     const secTop = sec ? sec.offsetTop - head : fresh.offsetTop - head;
-    const top = fresh.offsetTop - secTop > panel.clientHeight * 0.6 ? fresh.offsetTop - head - 12 : secTop;
+    // Keep the heading in view while the whole new item still fits below it; otherwise show the whole item, ending just above the bottom.
+    const itemBottom = fresh.offsetTop + fresh.offsetHeight;
+    const fits = itemBottom - (secTop + head) <= panel.clientHeight - head - 16;
+    const top = fits ? secTop : Math.min(fresh.offsetTop - head - 12, itemBottom - panel.clientHeight + 24);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     panel.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
   }
