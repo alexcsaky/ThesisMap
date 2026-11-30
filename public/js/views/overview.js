@@ -10,6 +10,7 @@ export async function render(host) {
   host.innerHTML = skeleton();
   const [ov, res, pl] = await Promise.all([getOverview(), getResults().catch(() => null), getPipeline().catch(() => null)]);
   host.innerHTML = page(ov, res, pl);
+  arrival(host);
   host.querySelectorAll('tr[data-href]').forEach((tr) => tr.addEventListener('click', (e) => { if (!e.target.closest('a')) location.hash = tr.dataset.href; }));
 }
 
@@ -104,6 +105,31 @@ function page(ov, res, pl) {
       ${fresh('Researched by the tool', f.researched, `of ${num(c.close_matches)} close matches${f.researched_with_claude ? ` · ${f.researched_with_claude} with Claude` : ' · rule-based, without Claude'}`, 'sparkle')}
     </div>
   </section>`;
+}
+
+// Just after the first read locks: count the funnel up from zero and say what happened, once.
+function arrival(host) {
+  let just = null;
+  try { just = sessionStorage.getItem('thesismap.justLocked'); if (just) sessionStorage.removeItem('thesismap.justLocked'); } catch { just = null; }
+  if (!just || just !== state.session?.id) return;
+  const c = state.overview?.counts;
+  const note = document.createElement('div');
+  note.className = 'callout info ov-arrival';
+  note.setAttribute('role', 'status');
+  note.innerHTML = `${icon('lock')}<div><b>Your first read is locked.</b> ${c ? `All ${num(c.total)} open asks have now been ranked against your thesis: the quality gate first, then fit. ${num(c.close_matches)} are close to it, ${num(c.passing_close)} of those pass the gate.` : ''}</div>`;
+  host.querySelector('.ov-funnel')?.before(note);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  host.querySelectorAll('.ov-step .figure').forEach((el, i) => {
+    const target = Number(el.textContent.replace(/[^0-9]/g, ''));
+    if (!target) return;
+    const t0 = performance.now() + i * 160;
+    const dur = 900;
+    el.textContent = '0';
+    const tick = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / dur)); const e = 1 - (1 - k) ** 3; el.textContent = num(Math.round(target * e)); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    el.closest('.ov-step').classList.add('is-arriving');
+    el.closest('.ov-step').style.animationDelay = `${i * 160}ms`;
+  });
 }
 
 // What needs attention: undecided shortlist options, the ones closing soonest first.

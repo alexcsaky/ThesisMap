@@ -7,6 +7,7 @@
 //   BASE=http://localhost:3000 node scripts/ui-check.js   # use a running server instead
 //   node scripts/ui-check.js --quick    # desktop light only
 //   node scripts/ui-check.js --video    # also record docs/overnight/walkthrough.webm of the desktop run
+//   AXE=/path/to/axe.min.js node scripts/ui-check.js   # also run axe-core (WCAG 2.1 AA) on every screen; not a dependency
 import { spawn } from 'node:child_process';
 import { mkdirSync, readdirSync, unlinkSync, renameSync, existsSync, statSync, mkdtempSync, symlinkSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -72,6 +73,13 @@ async function settle(page, ms = 350) {
   await page.waitForTimeout(ms);
 }
 async function go(page, hash) { await page.evaluate((h) => { location.hash = h; }, hash); await settle(page); }
+const AXE = process.env.AXE && existsSync(process.env.AXE) ? process.env.AXE : null;
+async function axeCheck(page, label) {
+  if (!AXE) return;
+  await page.addScriptTag({ path: AXE });
+  const v = await page.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })).violations.map((x) => ({ id: x.id, n: x.nodes.length, t: x.nodes[0]?.target?.join(' ') })));
+  if (v.length) fail(`[${label}] axe: ${v.map((x) => `${x.id} ×${x.n} (${x.t})`).join('; ')}`);
+}
 async function noHorizontalScroll(page, label) {
   const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   if (over > 1) fail(`[${label}] page scrolls sideways by ${over}px`);
@@ -148,6 +156,7 @@ async function demoRun(browser, base) {
     }
     await go(page, hash);
     await noHorizontalScroll(page, `desktop ${name}`);
+    await axeCheck(page, `desktop-light ${name}`);
     await shot(page, name, 'desktop', 'light');
     if (name === 'thesis') {
       const verbatim = await page.evaluate(async () => {
@@ -206,6 +215,7 @@ async function sweep(browser, base, sid, device, theme) {
     if (name === 'pipeline') oppHash = await page.evaluate(() => document.querySelector('#view a[href^="#/pipeline/"]')?.getAttribute('href'));
     if (name === 'thesis') await page.waitForTimeout(300);
     await noHorizontalScroll(page, `${label} ${name}`);
+    if (device === 'desktop') await axeCheck(page, `${label} ${name}`);
     await shot(page, name, device, theme, { full: name !== 'thesis' });
   }
   if (device === 'phone') {

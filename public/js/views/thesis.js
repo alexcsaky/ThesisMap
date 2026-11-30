@@ -46,7 +46,7 @@ export async function render(host) {
         <div class="th-hint" id="th-hint"></div>
       </form>
     </section>
-    <aside class="th-panel" id="th-panel" aria-label="Your thesis so far"></aside>
+    <aside class="th-panel" id="th-panel" aria-label="Your thesis so far" tabindex="0"></aside>
   </div>`;
   $('[data-new]', host).addEventListener('click', async () => { if (state.demo) (await import('../demo.js')).stopDemo(); seen = new Set(); await newSession(); toast('New thesis started'); });
   $('#th-composer', host).addEventListener('submit', (e) => { e.preventDefault(); const t = $('#th-input').value.trim(); if (t) send({ text: t }); });
@@ -78,9 +78,13 @@ export async function send(input) {
 // ---------- drawing ----------
 function lastTool(s) { return [...s.turns].reverse().find((t) => t.role === 'tool'); }
 
+let lastStage = null;
 function draw(sessionChanged) {
   const s = state.session;
   if (!s || !$('#th-turns')) return;
+  // The moment the first read locks, let the Overview know it should play its arrival.
+  if (lastStage && lastStage !== 'results' && s.stage === 'results') { try { sessionStorage.setItem('thesismap.justLocked', s.id); } catch { /* storage unavailable */ } }
+  lastStage = s.stage;
   if (renderedFor !== s.id) { rendered = 0; renderedFor = s.id; $('#th-turns').innerHTML = ''; }
   if (seenFor !== s.id) { seen = new Set(); seenFor = s.id; }
   drawStepper(s);

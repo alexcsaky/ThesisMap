@@ -71,8 +71,8 @@ function headerHtml(x, nav, row) {
     <a class="btn sm op-mapbtn" href="${esc(href('map', null, { option: x.id }))}" title="Trace this option back to your words on the map">${icon('map')}Show on the map</a>
     <div class="op-stepper" role="group" aria-label="Move between options">
       ${nav.pos ? `<span class="op-pos"><b>${num(nav.pos)}</b> of ${num(nav.ids.length)}</span>` : ''}
-      <a class="btn sm icon" ${nav.prev ? `href="${esc(href('pipeline', nav.prev, nav.from ? { from: nav.from } : null))}"` : 'aria-disabled="true"'} aria-label="Previous option (k)" title="Previous option (k)" data-nav="prev">${icon('chevronUp')}</a>
-      <a class="btn sm icon" ${nav.next ? `href="${esc(href('pipeline', nav.next, nav.from ? { from: nav.from } : null))}"` : 'aria-disabled="true"'} aria-label="Next option (j)" title="Next option (j)" data-nav="next">${icon('chevronDown')}</a>
+      ${nav.prev ? `<a class="btn sm icon" href="${esc(href('pipeline', nav.prev, nav.from ? { from: nav.from } : null))}" aria-label="Previous option (k)" title="Previous option (k)" data-nav="prev">${icon('chevronUp')}</a>` : `<button type="button" class="btn sm icon" disabled aria-label="Previous option (k)" data-nav="prev">${icon('chevronUp')}</button>`}
+      ${nav.next ? `<a class="btn sm icon" href="${esc(href('pipeline', nav.next, nav.from ? { from: nav.from } : null))}" aria-label="Next option (j)" title="Next option (j)" data-nav="next">${icon('chevronDown')}</a>` : `<button type="button" class="btn sm icon" disabled aria-label="Next option (j)" data-nav="next">${icon('chevronDown')}</button>`}
       <span class="op-kbd" aria-hidden="true"><kbd>j</kbd><kbd>k</kbd></span>
     </div>
   </div>
@@ -352,7 +352,7 @@ function decideHtml(x) {
       <div class="op-seg" role="radiogroup" aria-label="Decision">
         ${['fund', 'maybe', 'pass'].map((k) => `<button type="button" role="radio" aria-checked="${d?.decision === k}" data-d="${k}" class="op-segbtn ${k}">${icon(k === 'fund' ? 'check' : k === 'maybe' ? 'question' : 'x')}${DEC_LABEL[k]}</button>`).join('')}
       </div>
-      <label class="field"><span>Amount <span class="faint">(optional)</span></span><span class="op-amt"><span class="cur">$</span><input class="input" name="amount" inputmode="decimal" autocomplete="off" placeholder="${typical ? esc(String(Math.round(typical / 1000)) + 'k') : 'e.g. 40k'}" value="${d?.amount ? esc(String(d.amount)) : ''}"></span></label>
+      <label class="field"><span>Amount <span class="faint">(optional)</span></span><span class="op-amt"><span class="cur">$</span><input class="input" name="amount" inputmode="decimal" autocomplete="off" placeholder="${typical ? esc(String(Math.round(typical / 1000)) + 'k') : 'e.g. 40k'}" value="${d?.amount ? esc(Number(d.amount).toLocaleString('en-GB')) : ''}"></span></label>
       <label class="field"><span>Why <span class="faint">(optional, kept in the log)</span></span><textarea class="textarea" name="note" rows="2" placeholder="What tipped it"></textarea></label>
       <button type="submit" class="btn primary op-save" disabled>Record decision</button>
       <p class="op-small muted">Each decision is logged with the tool’s rank at the time. Ask ${esc(askText(x.opportunity.amount))}${typical ? ` · your typical grant ${esc(money(typical))}` : ''}.</p>

@@ -174,7 +174,7 @@
 .op-tallies { display: flex; flex-wrap: wrap; gap: 6px; }
 .op-tally .badge { height: 24px; padding: 0 10px; font-size: 12px; gap: 6px; }
 .op-tally .badge b { font-variant-numeric: tabular-nums; font-weight: 700; }
-.op-tally.zero .badge { opacity: .55; }
+.op-tally.zero .badge { opacity: 1; border-style: dashed; background: transparent; color: var(--muted); border-color: var(--line-strong); }
 .op-res-bits { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--ink-2); }
 .op-res-bits b { color: var(--ink); font-weight: 600; }
 .op-res-bits .sep { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }

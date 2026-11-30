@@ -114,3 +114,5 @@
   #demo-btn { width: 32px; padding: 0; }
 }
 #view:focus { outline: none; }
+
+.palette .pal-input:focus-within { box-shadow: inset 0 -2px 0 var(--accent); }

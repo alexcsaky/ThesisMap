@@ -90,8 +90,7 @@ export async function render(host, { query }) {
     return list.map((n) => { const head = n.template !== last ? `<div class="map-group-label">${esc(templateName(n.template))}</div>` : ''; last = n.template; return head + nodeHtml(n); }).join('');
   }
   function nodeHtml(n) {
-    const full = n.kind === 'belief' ? `${BELIEF_KIND[n.statement_kind] || 'Your words'}: “${n.text}”` : n.kind === 'option' ? `Option ${n.rank}: ${n.text}` : n.kind === 'step' ? `Step: ${n.text}. ${stanceLabel(n.state)}` : `Threat model (tool inference): ${n.text}`;
-    const base = `class="map-node k-${n.kind}${n.kind === 'option' && (!n.passed || n.fallback) ? ' flagged' : ''}" type="button" data-id="${esc(n.id)}" aria-pressed="false" aria-label="${esc(full)}"`;
+    const base = `class="map-node k-${n.kind}${n.kind === 'option' && (!n.passed || n.fallback) ? ' flagged' : ''}" type="button" data-id="${esc(n.id)}" aria-pressed="false" aria-describedby="map-node-help"`;
     if (n.kind === 'belief') {
       return `<button ${base} title="${esc(n.text)}"><span class="mn-k">${esc(BELIEF_KIND[n.statement_kind] || 'Your words')}</span><span class="words mn-w">${esc(n.text)}</span></button>`;
     }
@@ -423,5 +422,6 @@ export async function render(host, { query }) {
   select(start && byId.has(start) ? start : null);
   if (start && byId.has(start)) requestAnimationFrame(() => focusNode(start, true));
 
+  host.insertAdjacentHTML("beforeend", "<p id=\"map-node-help\" class=\"sr-only\">Enter traces this node’s paths and shows them beside the map. Arrow keys move between nodes; Escape clears.</p>");
   return () => { ro.disconnect(); cancelAnimationFrame(raf); document.removeEventListener('keydown', onKey); };
 }

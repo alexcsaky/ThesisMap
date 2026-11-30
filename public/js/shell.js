@@ -137,7 +137,7 @@ export function mountShell() {
       <header class="topbar">
         <button class="btn ghost icon menu-btn" id="menu-btn" aria-label="Open navigation">${icon('menu')}</button>
         <div class="crumbs" id="crumbs"></div>
-        <button class="search-btn" id="search-btn" aria-label="Search and jump (Ctrl K)">${icon('search')}<span class="label">Jump to a screen or opportunity</span><span class="kbds"><kbd>${navigator.platform?.includes('Mac') ? '⌘' : 'Ctrl'}</kbd><kbd>K</kbd></span></button>
+        <button class="search-btn" id="search-btn" aria-keyshortcuts="Control+K Meta+K">${icon('search')}<span class="label">Jump to a screen or opportunity</span><span class="kbds"><kbd>${navigator.platform?.includes('Mac') ? '⌘' : 'Ctrl'}</kbd><kbd>K</kbd></span></button>
         <span class="thesis-chip" id="thesis-chip"></span>
         <button class="btn" id="demo-btn" title="Plays a fictional funder through the real flow">${icon('play')}<span>Demo persona</span></button>
         <button class="btn ghost icon" id="theme-btn" aria-label="Switch colour theme">${icon('moon')}</button>
