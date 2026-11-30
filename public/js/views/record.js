@@ -156,7 +156,7 @@ function overridesHtml(o) {
     ['Mean tool rank of passed options', o.mean_rank_passed ?? '—'],
   ];
   if (!o.decisions) return `<section class="sec" aria-labelledby="rec-ov">${head}
-    <div class="empty"><h3>No real decisions yet</h3><p>${o.sessions} real ${o.sessions === 1 ? 'session has' : 'sessions have'} been opened on this machine (the demo funder is excluded), but none has minuted a decision. Once funders decide, this section shows where they followed the tool and where they overrode it, with their reasons in their own words.</p></div></section>`;
+    <div class="empty"><h3>No real decisions yet</h3><p>${o.sessions_with_first_read ?? 0} ${o.sessions_with_first_read === 1 ? 'funder has' : 'funders have'} signed a mandate on this machine (the demo funder and unfinished drafts are not counted), and none has minuted a decision yet. Once funders decide, this section shows where they followed the tool and where they overrode it, with their reasons in their own words.</p></div></section>`;
   return `<section class="sec" aria-labelledby="rec-ov">${head}
     ${o.caveat ? `<div class="banner">${esc(o.caveat)}</div>` : ''}
     <div class="rec-ov">
