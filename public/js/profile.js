@@ -293,7 +293,7 @@ function evidenceHtml(nt) {
     ${nt.kind === 'claim' ? independentHtml(nt.optId) : ''}
     <p class="ev-text"><span class="label">${nt.kind === 'record' ? 'The record' : 'The applicant’s words'}</span>${qLinked(quote)}</p>
     <p class="small sans ev-src">${nt.source_url ? `${link(nt.source_url, sourceName(nt.source_url) + (nt.label ? `, ${nt.label.replace(/ \(excerpt\)/, '').toLowerCase()}` : ''))}` : ''}${nt.fetched_at ? `${nt.source_url ? ' · ' : ''}<span class="faint">${nt.kind === 'research' ? 'researched' : 'fetched'} ${esc(fmtDate(nt.fetched_at))}</span>` : ''}</p>
-    <button type="button" class="btn quiet small ev-close">Close <span class="faint">(Esc)</span></button>
+    <button type="button" class="btn quiet small ev-close">Close <span class="faint kbd-only">(Esc)</span></button>
   </div>`;
 }
 function openEvidence(n) {

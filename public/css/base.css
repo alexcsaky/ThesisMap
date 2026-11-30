@@ -184,3 +184,4 @@ input[type="file"] { font-family: var(--sans); font-size: var(--fs-s); max-width
 .running-head .rh-s { color: var(--ink); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
 body:not([data-view="brief"]) .running-head { display: none; }
 @media (max-width: 1100px) { .running-head { display: none; } }
+@media (pointer: coarse) { .kbd-only { display: none; } }
