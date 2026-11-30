@@ -231,7 +231,7 @@ function s2(s) {
       const pos = ft.steps[st.id] || 'unanswered';
       return `<li class="arg-step st-${esc(pos)}" id="${stepAnchor(ft.id, st.id)}"><div class="arg-h"><span class="arg-label">${esc(st.label)}</span>${pos !== 'unanswered' ? `<span class="arg-pos"><span aria-hidden="true">${STATE_MARK[pos] || '·'}</span> ${esc(STATE_WORD[pos] || pos)}</span>` : ''}</div><p>${ty(st.description)}</p></li>`;
     }).join('');
-    const margin = `${inf ? `<div class="inference"><span class="label">Tool inference</span>${esc(inf.text)}${inf.phrases?.length ? ` It rests on your words ${inf.phrases.map((p) => q(p)).join(', ')}.` : ''}</div>` : ''}
+    const margin = `${inf ? `<div class="inference"><span class="label">Tool inference</span>${ty(inf.text)}${inf.phrases?.length ? ` It rests on your words ${inf.phrases.map((p) => q(p)).join(', ')}.` : ''}</div>` : ''}
       <div class="m-note"><span class="label">You said</span>${ft.status === 'confirmed' ? 'This fits.' : ft.status === 'partly' ? 'This partly fits. It carries less weight in the ranking.' : esc(ft.status)}</div>
       ${(t.sources || []).length ? `<div class="m-note"><span class="label">Sources</span>${t.sources.map((x) => `${refs.cite(x)} ${esc(x.author ? x.author.split(',')[0] : x.publisher || '')}${x.year ? `, ${esc(x.year)}` : ''}${x.role && x.role !== 'primary' ? ` <span class="faint">(${esc(x.role)})</span>` : ''}`).join('<br>')}</div>` : ''}`;
     return passage(`<h3 class="sub"><span class="subn">2.${ti + 1}</span> ${esc(t.name)}</h3>
