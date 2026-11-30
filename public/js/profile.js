@@ -63,7 +63,9 @@ function profileHtml(x, i, s, opts = {}) {
   const lastNote = notes.length;
   const verifiedCount = verified.filter((v) => v.status === 'verified').length;
   const waived = g.checks.some((c) => c.id === 'track' && c.result === 'pass' && /^little public record/i.test(c.reason || ''));
-  const supportedCount = (R?.claims?.claims || []).filter((c) => c.verdict === 'supported' || c.verdict === 'partly supported').length;
+  const supportedCount = (R?.claims?.claims || []).filter((c) => c.verdict === 'supported').length;
+  const partlyCount = (R?.claims?.claims || []).filter((c) => c.verdict === 'partly supported').length;
+  const researchSay = [supportedCount ? `${supportedCount} claim${supportedCount > 1 ? 's' : ''} supported by tool research` : '', partlyCount ? `${partlyCount} partly supported` : ''].filter(Boolean).join(', ');
 
   // Fit: the paths to the funder’s threat models, and the applicant’s own sentence the match rests on.
   const paths = f.paths.slice(0, 3).map((p) => `<li><span class="path-head">Addresses <b>${esc(p.step_label)}</b> (${esc(p.template_name)}) through ${esc(p.intervention_name.toLowerCase())}.${state.stepRefs[`${p.template}:${p.step}`] ? ` <a class="xref" href="#${state.stepRefs[`${p.template}:${p.step}`].id}">${esc(state.stepRefs[`${p.template}:${p.step}`].label)}</a>` : ''}</span>
@@ -83,7 +85,7 @@ function profileHtml(x, i, s, opts = {}) {
         <span class="gl gl-gate ${g.passed ? (waived ? 'waived' : 'ok') : 'no'}"><span class="gl-k">Gate</span> ${g.passed ? (waived ? '✓ passed, track record waived for a small ask' : '✓ passed') : '✗ failed'}</span>
         <span class="gl"><span class="gl-k">Fit</span> <span class="num">${Math.round(f.score * 100)}</span>/100 <span class="faint">${f.paths.some((p) => p.structure) ? 'read from the application' : 'by keyword rules'}</span></span>
         <span class="gl"><span class="gl-k">Asks</span> <span class="num">${amount}</span> <span class="faint">(platform field)</span></span>
-        <span class="gl"><span class="gl-k">Beyond the applicant’s word</span> ${verifiedCount ? `${verifiedCount} verified record${verifiedCount > 1 ? 's' : ''}` : 'no verified record'}${supportedCount ? `, ${supportedCount} claim${supportedCount > 1 ? 's' : ''} supported by tool research` : ''}</span>
+        <span class="gl"><span class="gl-k">Beyond the applicant’s word</span> ${verifiedCount ? `${verifiedCount} verified record${verifiedCount > 1 ? 's' : ''}` : 'no verified record'}${researchSay ? `, ${researchSay}${supportedCount ? '' : ' by tool research'}` : ''}</span>
         <a class="gl gl-jump narrow-only" href="#decide-${anchor}">Decide on this option ↓</a>
       </p>
       <p class="pr-what">${mark('claimed', { short: true })} ${esc(o.what || '')}</p>
@@ -96,7 +98,7 @@ function profileHtml(x, i, s, opts = {}) {
     ${x.fallback ? '<div class="warn-box"><strong>Possibly low quality, but the only close match.</strong>This option failed the quality gate. It is included because nothing that fits passed.</div>' : ''}
     <div class="pr-block gate ${g.passed ? 'is-pass' : 'is-fail'}">
       <h4 class="pr-h"><span class="pr-hn">I</span> Quality gate <span class="verdict ${g.passed ? 'pass' : 'fail'}">${g.passed ? '✓ passed' : '✗ failed'}</span></h4>
-      <ul class="checks">${g.checks.map((c) => `<li class="ck ck-${c.result === 'n/a' ? 'na' : esc(c.result)}"><span class="ck-ic" aria-hidden="true">${CHECK[c.result]}</span><span class="sr-only">${CHECK_LABEL[c.result]}:</span><span class="ck-t"><b>${esc(c.label)}.</b>${c.id === 'track' && c.result === 'pass' && /^little public record/i.test(c.reason) ? ' <span class="ck-waived">waived for a small ask</span>' : ''} ${esc(c.reason)}</span></li>`).join('')}</ul>
+      <ul class="checks">${g.checks.map((c) => `<li class="ck ck-${c.result === 'n/a' ? 'na' : esc(c.result)}"><span class="ck-ic" aria-hidden="true">${CHECK[c.result]}</span><span class="sr-only">${CHECK_LABEL[c.result]}:</span><span class="ck-t">${checkText(c)}</span></li>`).join('')}</ul>
       ${g.little_public_record ? '<p class="faint small sans">Little public record: there is not much outside the listing to check this team against.</p>' : ''}
     </div>
     <div class="pr-block fit">
@@ -157,7 +159,12 @@ function researchExtras(R) {
   const rv = R.review;
   const bits = [];
   if (d && d.status !== 'no record found') bits.push(`<li><b>Past delivery:</b> ${esc(d.summary)} ${d.profile_url ? link(d.profile_url, 'Manifund profile') : ''}</li>`);
-  if (rv?.budget?.percentile != null) bits.push(`<li><b>Budget:</b> ${esc(rv.budget.note || `${rv.budget.percentile}th percentile of comparable grants`)}</li>`);
+  if (rv?.budget?.percentile != null) {
+    // Set out from the fields rather than the stored sentence, which writes "41th" (src/research/review.js).
+    const B = rv.budget;
+    const say = B.ask != null && B.n ? `Minimum ask ${money(B.ask)} sits at the ${ordinal(B.percentile)} percentile of ${B.n} public ${(state.library?.interventionById?.[B.intervention]?.name || B.intervention || 'comparable').toLowerCase()} grants${B.median != null ? ` (median ${money(B.median)}${B.p90 != null ? `, 90th percentile ${money(B.p90)}` : ''})` : ''}.` : `${ordinal(B.percentile)} percentile of comparable grants.`;
+    bits.push(`<li><b>Budget:</b> ${esc(say)}</li>`);
+  }
   if (rv?.overall_median != null) bits.push(`<li><b>Reviewer panel (tool):</b> median ${rv.overall_median} of 5</li>`);
   if (rv?.specificity) bits.push(`<li><b>Plan specificity (rules):</b> ${rv.specificity.score} of 5; ${rv.specificity.milestones} milestone mentions, ${rv.specificity.success_criteria ? 'states success criteria' : 'no success criteria'}</li>`);
   return bits.length ? `<p class="label">Other evidence from tool research</p><ul class="extras small sans">${bits.join('')}</ul>` : '';
@@ -174,13 +181,13 @@ function decideHtml(x, s) {
   const d = decisionsFor(s).get(x.id);
   return `<p class="label">Your decision</p>
     ${d ? `<p class="dec-now" tabindex="-1"><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span> <span class="dec-say">${{ fund: 'You decided to fund', maybe: 'You marked this maybe', pass: 'You passed on this' }[d.decision] || esc(d.decision)}${d.amount ? `${d.decision === 'fund' ? '' : ', at'} <b class="num">${money(d.amount)}</b>` : ''}.</span><span class="faint small sans"> · ${esc(fmtShort(d.at))}, ${esc(fmtTime(d.at))}</span>${d.note ? `<br><span class="small">${q(d.note)}</span>` : ''}</p>` : ''}
-    <div class="dec-btns" role="group" aria-label="Decide on this option">
-      ${['fund', 'maybe', 'pass'].map((v) => `<button type="button" class="btn small" data-decide="${v}" aria-pressed="${d?.decision === v}">${{ fund: 'Fund', maybe: 'Maybe', pass: 'Pass' }[v]}</button>`).join('')}
-    </div>
     <label class="sr-only" for="amt-${esc(anchorOf(x.id))}">Amount</label>
     <input type="text" inputmode="numeric" class="dec-amt" id="amt-${esc(anchorOf(x.id))}" placeholder="Amount, e.g. 40k">
     <label class="sr-only" for="why-${esc(anchorOf(x.id))}">Your reason</label>
-    <input type="text" class="dec-why" id="why-${esc(anchorOf(x.id))}" placeholder="Your reason (kept verbatim)">`;
+    <input type="text" class="dec-why" id="why-${esc(anchorOf(x.id))}" placeholder="Your reason (kept verbatim)">
+    <div class="dec-btns" role="group" aria-label="Decide on this option">
+      ${['fund', 'maybe', 'pass'].map((v) => `<button type="button" class="btn small" data-decide="${v}" aria-pressed="${d?.decision === v}">${{ fund: 'Fund', maybe: 'Maybe', pass: 'Pass' }[v]}</button>`).join('')}
+    </div>`;
 }
 
 // ---------- margin: research ----------
@@ -319,6 +326,25 @@ function openEvidence(n) {
 
 // ---------- wiring ----------
 // '40k', '$40,000', '1.5m', '40000' are understood; anything else (ranges, negatives, words) is refused.
+// A gate check as text. The track-record check may count signals that are not verified records (claims supported by
+// tool research, self-reported delivery); the engine's sentence calls them all "verified", so set it out from the
+// evidence instead, each signal with its real status. Tool research is never called verified.
+const signalStatus = (e) => (/^tool research/i.test(e.verified_by || '') ? 'not verified' : /self-reported/i.test(e.verified_by || '') ? 'self-reported delivery, recorded on the platform' : 'verified');
+const SIGNAL_PLURAL = { 'claim supported by tool research': 'claims supported by tool research', 'prior grant': 'prior grants', endorsement: 'endorsements', 'delivered a past grant': 'delivered past grants' };
+function checkText(c) {
+  const waived = c.id === 'track' && c.result === 'pass' && /^little public record/i.test(c.reason || '');
+  const ev = c.id === 'track' && !waived ? (c.evidence || []) : [];
+  if (ev.length && ev.some((e) => signalStatus(e) !== 'verified')) {
+    const groups = new Map();
+    for (const e of ev) { const k = `${e.kind}|${signalStatus(e)}`; groups.set(k, { kind: e.kind, status: signalStatus(e), n: (groups.get(k)?.n || 0) + 1 }); }
+    const parts = [...groups.values()].map((g) => `${esc(g.n > 1 ? `${g.n} ${SIGNAL_PLURAL[g.kind] || g.kind}` : g.kind)} (${esc(g.status)})`);
+    return `<b>Track record.</b> ${ev.length} signal${ev.length > 1 ? 's' : ''}: ${parts.join('; ')}.`;
+  }
+  return `<b>${esc(c.label)}.</b>${waived ? ' <span class="ck-waived">waived for a small ask</span>' : ''} ${esc(c.reason)}`;
+}
+
+const ordinal = (n) => { const v = Math.abs(n) % 100; return `${n}${v >= 11 && v <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[v % 10] || 'th')}`; };
+
 export function parseAmount(raw) {
   const t0 = String(raw || '').trim();
   if (/^[£€]/.test(t0)) return { error: 'The listings are in US dollars, so the allocation is too. Write the amount in dollars, for example 40k.' };

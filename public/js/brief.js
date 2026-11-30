@@ -7,6 +7,22 @@ import { profilesHtml, failedHtml, wireProfiles, decisionsFor } from './profile.
 import { allocationHtml, wireAllocation } from './allocation.js';
 import { gapsHtml, wireGaps } from './gaps.js';
 
+// The track-record signals switched on in config/ranking.json, each named with its real status.
+function trackSignals(g) {
+  const on = g.track_record_signals || {};
+  const say = {
+    verified_prior_grant: 'a verified prior grant',
+    platform_donations: `platform donations of at least ${money(g.min_platform_donations_usd)}`,
+    public_endorsement: 'a named public endorsement',
+    reliability_score: 'a passing external reliability score',
+    hackathon_origin: 'a hackathon origin',
+    delivered_past_project: 'a past grant with reports posted on the platform',
+    research_supported_claim: 'a claim of published work, code, funding or an award that tool research supports, which counts here but is not called verified',
+  };
+  const list = Object.keys(say).filter((k) => on[k]).map((k) => say[k]);
+  return list.length > 1 ? `${list.slice(0, -1).join('; ')}; or ${list[list.length - 1]}` : list[0] || 'none configured';
+}
+
 // ---------- references: every library source cited gets a number in section 9 ----------
 export const refs = {
   list: [], byUrl: new Map(),
@@ -186,7 +202,7 @@ function twoMinutes(s, r) {
       <li>${r.fallback_used ? 'The closest fits, none of which passed the gate' : 'The strongest fits that pass the gate'}: ${top.map((x, i) => `<a href="#${profileAnchor(x)}">${esc(x.opportunity.title)}</a>${i < top.length - 2 ? ', ' : i === top.length - 2 ? ' and ' : ''}`).join('')} (<a href="#s6">section 6</a>).</li>
       ${pf?.status === 'ok' ? `<li>One way to spend ${money(pf.budget)}: ${pf.items.length} grants totalling ${money(pf.allocated)}, leaving ${money(pf.remaining)} for what the shortlist does not cover. A starting point, not a recommendation (<a href="#s7">section 7</a>).</li>` : ''}
       ${r.comparison ? `<li>Your sealed note and the tool agree on ${r.comparison.agree.length ? r.comparison.agree.map((x) => esc(lowerFirst(x.name))).join(' and ') : 'no kind of work'}${r.comparison.tool_only.length ? `; the tool also suggests ${r.comparison.tool_only.map((x) => esc(lowerFirst(x.name))).join(' and ')}, which you did not name` : ''}${r.comparison.funder_only.length ? `; it ranks ${r.comparison.funder_only.map((x) => esc(lowerFirst(x.name))).join(' and ')} lower than you might expect` : ''} (<a href="#s5">section 5</a>).</li>` : ''}
-      ${r.gaps?.length ? `<li>${cap(words(r.gaps.length))} step${r.gaps.length > 1 ? 's' : ''} in your threat models have little or no open work that passes the gate (<a href="#s8">section 8</a>).</li>` : ''}
+      ${r.gaps?.length ? `<li>${cap(words(r.gaps.length))} kind${r.gaps.length > 1 ? 's' : ''} of work that steps in your threat models call for ${r.gaps.length > 1 ? 'have' : 'has'} little or no open funding ask that passes the gate (<a href="#s8">section 8</a>).</li>` : ''}
     </ul>`;
 }
 export const stepAnchor = (t, st) => `step-${String(t)}-${String(st)}`.replace(/[^a-zA-Z0-9-]+/g, '-');
@@ -417,7 +433,7 @@ function s9(s, r, config, ev) {
   ];
   const dataCites = dataSrc.map((x) => refs.cite(x));
   const method = passage(`<h3 class="sub">The quality gate</h3>
-      <p>An option passes only if no applicable check fails. The checks: the ask is specified; an unproven team asks for no more than ${money(g.max_ask_without_verified_record_usd)}; an ask is at most ${g.max_ask_to_largest_verified_funding_ratio ?? '—'} times the largest verified funding; at least ${g.min_verified_track_record_signals ?? 1} verified track-record signal (a prior grant, platform donations of at least ${money(g.min_platform_donations_usd)}, a public endorsement, a past project delivered). Asks of ${money(g.small_ask_without_record_usd)} or less pass the track-record check without a record, still labelled “little public record”. Unknown results count as ${esc(g.unknown_is || 'fail')}.</p>
+      <p>An option passes only if no applicable check fails. The checks: the ask is specified; an unproven team asks for no more than ${money(g.max_ask_without_verified_record_usd)}; an ask is at most ${g.max_ask_to_largest_verified_funding_ratio ?? '—'} times the largest verified funding; at least ${g.min_verified_track_record_signals ?? 1} track-record signal${(g.min_verified_track_record_signals ?? 1) > 1 ? 's' : ''} (${trackSignals(g)}). Asks of ${money(g.small_ask_without_record_usd)} or less pass the track-record check without a record, still labelled “little public record”. Unknown results count as ${esc(g.unknown_is || 'fail')}.</p>
       <h3 class="sub">Fit</h3>
       <p>Among options that pass, fit measures how directly an option addresses the steps of your threat models, weighted by your stance on each step (accept ×${f.step_weight?.agree ?? 1}, partly ×${f.step_weight?.partly ?? '—'}, depart ×${f.step_weight?.depart ?? '—'}) and by how well each model fits you (confirmed ×${f.template_weight?.confirmed ?? 1}, partly ×${f.template_weight?.partly ?? '—'}). It is then adjusted for size: how well your typical grant matches the ask (weight ${f.size_weight ?? '—'}). Gate and fit are never combined into one number.</p>
       ${r.portfolio?.method ? `<h3 class="sub">The allocation</h3><p>${formula(r.portfolio.method)}</p>` : ''}

@@ -28,6 +28,7 @@ export async function renderData(main) {
         <tr><td><b>Your talent pool</b> <span class="tag local">your data · local</span></td><td><span class="st ${s.private.talent ? 'on' : 'off'}">${s.private.talent} loaded</span></td><td>People matched to gaps in your brief</td><td>—</td></tr>
         <tr><td><b>Other funders' stacks</b></td><td><span class="st off">Not built</span></td><td>Each funder connects their own stack through the same endpoints, so the network can surface more options</td><td>—</td></tr>
       </tbody></table></div>
+      ${(() => { const m = src.manifund?.count ?? 0; const g = src.grantmaking_ai?.count ?? 0; const n = s.data.count ?? 0; const dup = m + g - n; return m + g ? `<p class="small sans">The two platforms list ${m + g} asks between them${dup > 0 ? `; ${dup} appear on both and are merged` : ''}, leaving ${n} open asks that every brief draws on.</p>` : ''; })()}
     </section>
 
     <section class="doc-sec"><h2 class="doc-h2"><span class="sec-n">2</span> Your applications <span class="tag local">your data · local</span></h2>

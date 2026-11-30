@@ -1,4 +1,4 @@
-// Section 8: what is missing. Steps in the funder’s threat models with little or no open work that passes the
+// Section 8: what is missing. Kinds of work a step in the funder’s threat models calls for, with little or no open work that passes the
 // gate, each with a plan written by the tool (a starting point) and people from public sources (suggestions to
 // check, professional information only, never contact details).
 import { $$, esc, ty, link, api, cap, toast, glyph } from './util.js';
@@ -23,11 +23,11 @@ const basisText = (b) => String(b || '').split(/ Found by searching /)[0].replac
 export function gapsHtml(gaps, s, status) {
   if (!gaps?.length) return passage('<p class="lede">No clear gaps: every step you weighted has open work that passes the gate.</p>');
   const talent = status?.private?.talent > 0;
-  const intro = passage(`<p class="lede">These are steps in your threat models where little or no open work passes the gate. For each, the tool sketches what a project could look like and names people whose public work touches it. The plans are starting points written by the tool; the people are suggestions for you to check, drawn from public sources, with no contact details.</p>`);
+  const intro = passage(`<p class="lede">Each of these is a kind of work that a step in your threat models calls for, where little or no open funding ask that passes the gate does that kind of work on that step. Other kinds of work on the same step may well be on the shortlist: the gap is the kind of work, not the step. For each, the tool sketches what a project could look like and names people whose public work touches it. The plans are starting points written by the tool; the people are suggestions for you to check, drawn from public sources, with no contact details.</p>`);
   return intro + gaps.map((g, i) => {
     const people = g.people.slice(0, 6);
     return passage(`<h3 class="sub"><span class="subn">8.${i + 1}</span> ${esc(g.step_label)}</h3>
-      <p class="gap-kicker sans"><span class="label">Missing</span> ${esc(g.intervention_name)} <span class="faint">· ${esc(g.template_name)}${g.step_state && g.step_state !== 'unanswered' ? ` · ${esc(STANCE[g.step_state] || g.step_state)}` : ''}</span></p>
+      <p class="gap-kicker sans"><span class="label">Missing</span> ${esc(g.intervention_name)} <span class="faint">on this step · ${esc(g.template_name)}${g.step_state && g.step_state !== 'unanswered' ? ` · ${esc(STANCE[g.step_state] || g.step_state)}` : ''}</span></p>
       <p>${ty(g.what)}</p>
       <p class="muted">${whyGap(g)}</p>
       <div class="gap-plan">

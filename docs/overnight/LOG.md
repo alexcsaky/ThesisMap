@@ -70,3 +70,10 @@
 - Cycle 37 (03:33 PST): consecutive quotes in the interview read-back ran into each other; spaced. Demo-script rehearsal subagent started (follows REVIEW.md's script step by step against the screen). Quick ui-check passed.
 - Cycle 38 (03:36 PST): "Looks right." (the engine's text for the read-back button) was still shown as a quotation of the funder, because it carries a full stop the button label lacks. Button labels are now compared ignoring case and trailing stops; it reads "Chose Looks right.". Quick ui-check passed.
 - Cycle 39 (03:39 PST): the "Let them carry on" offer for a part-played demo sat in the cover, scrolled out of view on return; moved beside the current question. axe: no violations on the finished interview or the resume offer (after the fade-in). Quick ui-check passed.
+- Cycle 40 (03:44 PST): demo-script rehearsal (subagent) found product problems; fixed:
+  - tool research overstated: the at-a-glance line counted "partly supported" claims as "supported" (now counted apart), and the gate's track-record check called a claim supported by tool research a "verified signal" (the engine's sentence, src/ranking.js). The brief now sets that check out from its evidence, each signal with its real status ("2 claims supported by tool research (not verified)", label "Track record"), and section 9 lists the signals switched on in config, saying that a tool-research claim counts but is not called verified;
+  - Fund could be clicked before the amount was typed, recording an empty decision: the amount and reason now come before the buttons;
+  - section 8 said whole steps lacked work while the map showed options on them: it now says the gap is a kind of work on a step, not the step (and the two-minute summary likewise);
+  - "41th percentile" (stored engine sentence): set out from the fields with a correct ordinal and the intervention's name;
+  - Data page: 226 + 118 listed vs 311 in the brief now explained (33 cross-listed asks merged).
+  npm test 34/34, quick ui-check passed.
