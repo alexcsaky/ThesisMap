@@ -250,7 +250,7 @@ function nodeHtml(n, ctx) {
           <path class="fl-you" d="M${sx},30 L${sx},${fy - 2} C${sx},${fy + 34} ${sx + 10},${fy + 42} 50,${fy + 42}"/>
           <circle class="fl-end std" cx="50" cy="${fy + 10}" r="3.5"/><circle class="fl-end you" cx="50" cy="${fy + 42}" r="4.5"/>
           <text class="fl-t std" x="60" y="${fy + 15}">${esc(clampLines(wrapText(author, '600 13px "Inter Variable", sans-serif', w - 70), 1)[0])}</text>
-          <text class="fl-t you" x="60" y="${fy + 47}">${esc(clampLines(wrapText(ctx.focusDep?.sub === 'challenge' ? `Yours · differs${ctx.focusDep.author ? `, like ${ctx.focusDep.author}` : ''}` : 'Yours · still to say', '600 13px "Inter Variable", sans-serif', w - 70), 1)[0])}</text></g>`;
+          <text class="fl-t you" x="60" y="${fy + 47}">${esc(clampLines(wrapText(ctx.focusDep?.sub === 'challenge' ? 'Yours · differs (see the pushback)' : 'Yours · still to say', '600 13px "Inter Variable", sans-serif', w - 70), 1)[0])}</text></g>`;
       }
       const gapHere = ctx.gapSteps?.has(n.id) && !n.focus;
       return `<rect class="hit" x="0" y="0" width="${w}" height="${h}" rx="8"/>
@@ -319,7 +319,7 @@ function nodeHtml(n, ctx) {
       const g = n.g;
       return `<rect class="ground-fill" width="${w}" height="${h}" rx="10"/>
         <rect class="card" width="${w}" height="${h}" rx="10"/>
-        <text class="g-k" x="16" y="24">EMPTY GROUND · ${esc((g.gap_level || 'no gate-passing option').toUpperCase())}</text>
+        <text class="g-k" x="16" y="24">${g.gap_level === 'likely gap' || !g.supply_passing ? 'EMPTY GROUND' : 'THIN GROUND'}${g.gap_level ? ` · ${esc(g.gap_level === 'likely gap' ? 'LIKELY A REAL GAP' : g.gap_level.toUpperCase())}` : ''}</text>
         <text class="g-name" x="16" y="46">${tspans(n.lines, 16, 17)}</text>
         <text class="g-sub" x="16" y="${46 + n.lines.length * 17 + 8}">${g.supply_passing ? `Only ${g.supply_passing} open option${g.supply_passing === 1 ? '' : 's'} of this kind pass${g.supply_passing === 1 ? 'es' : ''} the gate` : 'Nothing open of this kind passes the gate'}</text>
         <text class="g-go" x="16" y="${46 + n.lines.length * 17 + 25}">Open for a plan and people to check →</text>`;

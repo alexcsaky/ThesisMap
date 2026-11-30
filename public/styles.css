@@ -427,6 +427,7 @@ body[data-stage="results"] .l-position.hl .main { stroke: var(--ink); opacity: .
 .node.warn .bar { fill: var(--fail); }
 .node.warn .wn-k { font: 750 9.5px var(--sans) !important; letter-spacing: .12em; fill: var(--fail) !important; }
 .node.warn .wn-t { font: 500 12.5px var(--sans) !important; fill: var(--ink) !important; }
+.lg-n { width: 18px; text-align: center; font: 650 10px var(--sans); color: var(--ink-3); }
 .lg-lens { margin: 6px 0 2px; font-size: 12px; color: var(--ink-2); line-height: 1.45; border-top: 1px solid var(--line); padding-top: 6px; }
 
 /* the title block on the first screen */
@@ -781,7 +782,8 @@ body[data-panel="open"] .toasts { left: calc((100% - min(470px, 100%) + var(--ra
   .rp-scroll { padding: 6px 16px 40px; }
   .rp-bar { padding: 14px 12px 10px 16px; }
   .tbl { display: block; overflow-x: auto; }
-  .whatif { position: fixed; top: calc(var(--top) + 8px); }
+  .whatif { position: fixed; top: calc(var(--top) + 8px); bottom: auto; grid-template-columns: 1fr; }
+  .whatif button { grid-column: 1; grid-row: auto; justify-self: start; }
   .toasts, body[data-panel="open"] .toasts { top: auto; bottom: 130px; left: 50%; width: calc(100% - 32px); }
   .fork-card { grid-template-columns: 1fr; }
   .fc-route.std { border-right: 0; border-bottom: 1px solid var(--line); }

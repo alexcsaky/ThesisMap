@@ -153,7 +153,8 @@ function renderLegend() {
       <li><span class="lg-fork" aria-hidden="true"><svg viewBox="0 0 26 26" width="18" height="18"><path d="M8 1v24" stroke="currentColor" stroke-dasharray="2 3" fill="none"/><path d="M8 1v6c0 3 7 3 7 6s-7 3-7 6v6" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></span>You depart: the route forks</li>
       ${pre ? '' : `<li><span class="lg-gate pass" aria-hidden="true">✓</span>Passes the quality gate</li>
       <li><span class="lg-gate fail" aria-hidden="true">✕</span>Fails the quality gate</li>
-      <li><span class="lg-gap" aria-hidden="true"></span>Empty ground (a gap)</li>
+      <li><span class="lg-gap" aria-hidden="true"></span>Empty or thin ground (a gap)</li>
+      <li><span class="lg-n" aria-hidden="true">4</span>Numbers are each option’s overall rank</li>
       <li><span class="lg-ev" aria-hidden="true"><i class="v"></i><i class="s"></i><i class="c"></i></span>Evidence: verified, supported by tool research, only claimed</li>`}
     </ul>${pre ? '' : `<p class="lg-lens">${esc(LEGENDS[state.lens])}</p>`}</details>`;
   // remember only a person's choice (a details element also fires 'toggle' when it is created open)
@@ -445,6 +446,7 @@ async function runResearch(id) {
 async function toggleFlip(key) {
   state.flips = state.flips.includes(key) ? state.flips.filter((k) => k !== key) : [...state.flips, key];
   await applyWhatIf();
+  if (isPhone()) { closePanel(); setTimeout(() => document.getElementById('mv-h3')?.scrollIntoView({ block: 'start' }), 120); }
 }
 async function applyWhatIf() {
   if (!state.flips.length) state.whatIf = null;
