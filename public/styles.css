@@ -694,6 +694,7 @@ body[data-ready="true"] .booting { display: none; }
 
 /* ------------------------------------------------------------------ toasts */
 .toasts { position: fixed; top: calc(var(--top) + 52px); left: calc(50% + var(--rail) / 2); transform: translateX(-50%); z-index: 60; display: grid; gap: 8px; width: min(520px, calc(100% - 32px)); pointer-events: none; }
+body[data-panel="open"] .toasts { left: calc((100% - min(470px, 100%) + var(--rail)) / 2); width: min(460px, calc(100% - min(470px, 100%) - var(--rail) - 32px)); }
 .toast { background: var(--ink); color: var(--accent-ink); border-radius: 10px; padding: 9px 14px; font-size: 13px; box-shadow: var(--shadow); animation: toast-in .25s ease both; pointer-events: auto; }
 .toast.error { background: var(--fail); color: #fff; }
 .toast.out { opacity: 0; transform: translateY(-6px); transition: all .3s; }
@@ -729,7 +730,9 @@ body[data-ready="true"] .booting { display: none; }
   .canvas, .legend, .zoom, .minimap, .band-heads { display: none; }
   .mobile { display: block; padding: 12px 14px 260px; }
   .dock { position: fixed; left: 8px; right: 8px; bottom: 64px; width: auto; max-height: 58vh; border-radius: 16px; }
-  .dock[data-stage="crux"], .dock[data-stage="confirm"], .dock[data-stage="summary"] { max-height: calc(100dvh - 130px); top: 60px; }
+  .dock[data-stage="confirm"], .dock[data-stage="summary"] { max-height: calc(100dvh - 130px); top: 60px; }
+  .dock[data-stage="crux"] { max-height: 64dvh; }
+  .mv-stations li.focus { scroll-margin-top: 64px; }
   .fc-text { font-size: 12.5px; }
   body[data-panel="open"] .dock:not(.mini) { transform: none; opacity: 0; pointer-events: none; }
   .dock.mini { left: 8px; right: 8px; }
@@ -745,7 +748,7 @@ body[data-ready="true"] .booting { display: none; }
   .rp-bar { padding: 14px 12px 10px 16px; }
   .tbl { display: block; overflow-x: auto; }
   .whatif { position: fixed; top: calc(var(--top) + 8px); }
-  .toasts { top: auto; bottom: 130px; }
+  .toasts, body[data-panel="open"] .toasts { top: auto; bottom: 130px; left: 50%; width: calc(100% - 32px); }
   .fork-card { grid-template-columns: 1fr; }
   .fc-route.std { border-right: 0; border-bottom: 1px solid var(--line); }
   .pn-scroll { padding: 0 16px 32px; }
