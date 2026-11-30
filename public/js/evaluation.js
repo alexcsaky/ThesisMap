@@ -28,8 +28,8 @@ export async function renderEvaluation(main) {
 
     <section class="doc-sec"><h2 class="doc-h2"><span class="sec-n">1</span> A back-test of the quality gate</h2>
       ${b ? `<p>Historical Manifund AI safety grants, with the gate rebuilt from the signals available when each project started. Of ${b.counts.delivered + b.counts.no_report} grants with a known outcome, ${b.counts.delivered} delivered a report: a base rate of <b>${base}%</b>.</p>
-      <figure class="figure"><div class="table-wrap"><table class="data rates"><thead><tr><th>Group</th><th class="r">Grants</th><th class="r">Delivered</th><th class="r">Rate</th><th class="r">95% interval</th><th class="rate-h"><span class="rate-axis"><span>0%</span><span>50%</span><span>100%</span></span></th></tr></thead><tbody>
-        ${rateRow('The gate would have passed', b.by_gate?.pass, base)}
+      <figure class="figure"><div class="table-wrap"><table class="data rates"><thead><tr><th>Group</th><th class="r">Grants</th><th class="r">Delivered</th><th class="r">Rate</th><th class="r">95% interval</th><th class="rate-h"><span class="rate-axis"><span>0%</span><span>50%</span><span>100%</span></span><span class="sr-only">Chart</span></th></tr></thead><tbody>
+        ${`<tr class="base-row"><td colspan="5" class="faint">Base rate: every funded grant with a known outcome</td><td class="rate-cell"><span class="rate-track"><span class="rate-base" style="left:${base}%"></span><span class="rate-base-l" style="left:${base}%">base rate ${base}%</span></span></td></tr>` + rateRow('The gate would have passed', b.by_gate?.pass, base)}
         ${rateRow('The gate would have failed', b.by_gate?.fail, base)}
         ${rateRow('Any verified prior signal', b.by_prior_signal?.yes, base)}
         ${rateRow('No verified prior signal', b.by_prior_signal?.no, base)}

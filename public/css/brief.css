@@ -585,3 +585,11 @@ a.cite { padding: 0; }
 a.cite + a.cite { margin-left: .05em; }
 a.cite + a.cite::before { content: ','; color: var(--accent); margin: 0 .12em 0 0; }
 .m-note a.cite { top: 0; font-size: .75rem; margin-right: .3rem; display: inline-block; min-width: 1ch; }
+
+.map-key { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; font-size: var(--fs-xs); color: var(--ink-2); margin: 0 0 1rem; }
+.map-key span { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
+@media (max-width: 760px) { .map-key { display: none; } }
+/* Funnel: each caption starts just after its own bar */
+.fn-body { display: flex; align-items: center; gap: .7rem; }
+.fn-bar { flex: none; width: max(3px, calc(17rem * var(--p))); }
+@media (max-width: 640px) { .fn-body { flex-direction: column; align-items: flex-start; gap: .2rem; } .fn-bar { width: max(3px, calc(100% * var(--p))); } }

@@ -78,3 +78,10 @@ mark.phrase { background: var(--sel); color: var(--ink); padding: 0 .15em; borde
 
 .abl-rows { padding-left: 1.3rem; }
 .abl-rows li { margin-bottom: .6rem; }
+
+.rates .rate-axis { margin-top: .2rem; }
+.rate-base-l { position: absolute; top: -.2rem; transform: translateX(-50%); font-size: .68rem; color: var(--accent); white-space: nowrap; font-weight: 600; }
+.base-row td { border-bottom: 0; padding-top: .6rem; }
+.base-row .rate-track { background: none; }
+.base-row .rate-base-l { transform: translateX(.4rem); }
+@media (max-width: 640px) { .base-row td.faint { display: none; } }
