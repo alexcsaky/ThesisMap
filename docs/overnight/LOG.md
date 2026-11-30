@@ -135,3 +135,4 @@
 ## Hand-over
 
 - 06:17 Final screenshots regenerated with the full ui-check (axe-core clean; 51 shots, every screen desktop and phone, light and dark, named in demo order) and the walkthrough re-recorded (11.5 MB); both committed. ui-check gained SHOTS_DIR so the checklist re-run leaves the committed shots alone.
+- 06:21 The Map panel lists the path an option's fit rests on first, marked "Fit rests on this", as the option page does. Screenshots and walkthrough regenerated (ui-check with axe-core clean) and recommitted.

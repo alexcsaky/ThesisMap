@@ -351,7 +351,7 @@ export async function render(host, { query }) {
     // option
     const oid = n.id.slice(2);
     const it = items.get(oid);
-    const paths = incoming.filter((e) => e.kind === 'addresses').map((e) => ({ e, s: byId.get(e.from) })).filter((x) => x.s).sort((a, b) => (b.e.weight || 0) - (a.e.weight || 0));
+    const paths = incoming.filter((e) => e.kind === 'addresses').map((e) => ({ e, s: byId.get(e.from) })).filter((x) => x.s).sort((a, b) => Number(bestStep.get(n.id) === b.s.id) - Number(bestStep.get(n.id) === a.s.id) || (b.e.weight || 0) - (a.e.weight || 0));
     const checks = it?.gate?.checks || [];
     const passing = checks.filter((x) => x.result === 'pass').length;
     const passed = it ? it.gate.passed : n.passed;
@@ -361,7 +361,7 @@ export async function render(host, { query }) {
       <div class="mp-sec"><h3>Quality gate</h3><div class="mp-gate">${it ? gateBadgeFor(it.gate) : gateBadge(passed)}${checks.length ? `${gateDots(checks)}<span class="mp-sub">${esc((() => { const exc = it && isGateException(it.gate) ? 1 : 0; const n = (r) => checks.filter((x) => x.result === r).length; return [n('pass') - exc && `${n('pass') - exc} passed`, exc && `${exc} by exception`, n('fail') && `${n('fail')} failed`, n('unknown') && `${n('unknown')} unknown`, n('n/a') && `${n('n/a')} not applicable`].filter(Boolean).join(' · '); })())}</span>` : ''}</div>
         ${checks.filter((x) => x.result !== 'pass').slice(0, 3).map((x) => `<div class="mp-check">${icon(x.result === 'fail' ? 'x' : 'question')}<span><b>${esc(x.label)}</b> ${esc(x.reason || '')}</span></div>`).join('')}</div>
       <div class="mp-sec"><h3>Fit to your threat models</h3><div class="mp-fit">${fitMeter(fit)}<span class="mp-sub">0 to 100, scored separately from the gate</span></div></div>
-      ${paths.length ? `<div class="mp-sec"><h3>Paths to this option</h3><ul class="mp-list">${paths.map(({ e, s }) => `<li class="mp-step">${stanceGlyph(s.state)}<span><button class="link-btn" type="button" data-go="${esc(s.id)}">${esc(s.text)}</button><span class="mp-sub">${esc(templateName(s.template))}${e.intervention ? ` · via ${esc(e.intervention)}` : ''}</span></span></li>`).join('')}</ul></div>` : ''}
+      ${paths.length ? `<div class="mp-sec"><h3>Paths to this option</h3><ul class="mp-list">${paths.map(({ e, s }) => `<li class="mp-step">${stanceGlyph(s.state)}<span><button class="link-btn" type="button" data-go="${esc(s.id)}">${esc(s.text)}</button><span class="mp-sub">${esc(templateName(s.template))}${e.intervention ? ` · via ${esc(e.intervention)}` : ''}</span>${bestStep.get(n.id) === s.id ? '<span class="badge outline op-path-top">Fit rests on this</span>' : ''}</span></li>`).join('')}</ul></div>` : ''}
       ${it?.opportunity?.source_url ? `<div class="mp-meta">${srcLink(it.opportunity.source_url, `Listing on ${it.opportunity.source_label || it.opportunity.source || 'source'}`)}</div>` : ''}`;
     foot = `<div class="mp-foot">${backBtn}<a class="btn primary" href="${href('pipeline', oid)}">${icon('arrowRight')}Open in Pipeline</a><a class="btn" href="${href('pipeline', null, { q: n.text })}">${icon('filter')}Find in Pipeline</a></div>`;
     panel.innerHTML = `${panelHead(`Option · rank ${esc(n.rank)}`, esc(n.text))}<div class="mp-body">${body}</div>${foot}`;
