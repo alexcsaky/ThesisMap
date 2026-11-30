@@ -45,3 +45,4 @@
 - 02:22 Compare drawer: a closing date and "No deadline" share one style, with the time left under the date.
 - 02:25 Full ui-check caught a phone regression from tonight's verified-record wording (an option page scrolled sideways by 71 px); the claims header now wraps on phones. Full run with axe passes.
 - 02:31 ui-check waits for the conversation's smooth scroll to settle before the first-read shot, so the hand-over screenshot shows the whole first-read card (the app itself was fine; the shot was mid-scroll).
+- 02:34 Pipeline: the Gate filter separates "Passes on a record" (53) from "Passes by exception" (64), matching the Overview's split; the "Passes gate" view says it includes exception passes. Walkthrough recording dry-run: 1 min 40 s to record, 11.4 MB.

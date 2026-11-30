@@ -1,6 +1,6 @@
 // Pipeline: every close match as a resource list. Saved views, filters in the URL, sortable table, stacked cards on phones.
 // Gate and fit are always separate columns; the gate comes first.
-import { $, $$, esc, money, num, fmtDate, fmtShortDate, relTime, plural, emptyState, fitMeter, gateDots } from '../util.js';
+import { $, $$, esc, money, num, fmtDate, fmtShortDate, relTime, plural, emptyState, fitMeter, gateDots, isGateException } from '../util.js';
 import { icon } from '../icons.js';
 import { getPipeline, onChange, decide, getOpportunity, state } from '../api.js';
 import { href, navigate, toast } from '../shell.js';
@@ -11,7 +11,7 @@ const SOON_DAYS = 14;
 // ---------- saved views ----------
 const VIEWS = [
   { id: 'shortlist', label: 'Shortlist', sort: ['rank', 'asc'], desc: 'The options the tool ranks highest for your thesis: they pass the quality gate, then fit best.' },
-  { id: 'passing', label: 'Passes gate', sort: ['fit', 'desc'], desc: 'Close matches that pass every quality-gate check, ordered by fit.' },
+  { id: 'passing', label: 'Passes gate', sort: ['fit', 'desc'], desc: 'Close matches that pass the quality gate, on a record or by exception (a small first ask with little public record), ordered by fit.' },
   { id: 'failed', label: 'Failed gate but close', sort: ['fit', 'desc'], desc: 'Close fits that failed at least one quality-gate check. Not fundable as they stand; worth knowing about.' },
   { id: 'look', label: 'Needs a look', sort: ['fit', 'desc'], desc: `Undecided close matches where something deserves a human check: tool research marked a claim contradicted or only partly supported, the past-delivery record is poor, it closes within ${SOON_DAYS} days, or it is on your shortlist with little public record.` },
   { id: 'decided', label: 'Decided', sort: ['decision', 'desc'], desc: 'Options you have marked Fund, Maybe or Pass. Your latest decision on each is shown.' },
@@ -79,7 +79,7 @@ function filterDefs(p) {
     if (r.private) sources.set('private', 'Your data · local'); else sources.set(r.source, r.source_label || r.source);
   }
   return [
-    { key: 'gate', label: 'Gate', options: [{ id: 'pass', label: 'Passes gate' }, { id: 'fail', label: 'Fails gate' }] },
+    { key: 'gate', label: 'Gate', options: [{ id: 'pass', label: 'Passes gate' }, { id: 'record', label: 'Passes on a record' }, { id: 'exception', label: 'Passes by exception' }, { id: 'fail', label: 'Fails gate' }] },
     { key: 'template', label: 'Threat model', options: [...templates].map(([id, label]) => ({ id, label })) },
     { key: 'step', label: 'Step', options: [...steps].map(([id, s]) => ({ id, label: s.label, group: s.tname, template: s.template })) },
     { key: 'iv', label: 'Kind of work', options: ivOptions(rows) },
@@ -95,6 +95,8 @@ function applyFilters(rows, f, p) {
   return rows.filter((r) => {
     if (f.gate === 'pass' && !r.gate.passed) return false;
     if (f.gate === 'fail' && r.gate.passed) return false;
+    if (f.gate === 'record' && (!r.gate.passed || isGateException(r.gate))) return false;
+    if (f.gate === 'exception' && !isGateException(r.gate)) return false;
     if (f.template && r.best?.template !== f.template) return false;
     if (f.step && `${r.best?.template}:${r.best?.step}` !== f.step) return false;
     if (f.iv && !(r.interventions || []).includes(f.iv)) return false;
