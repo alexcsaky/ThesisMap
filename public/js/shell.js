@@ -93,7 +93,8 @@ export async function route() {
   } catch (e) {
     console.error(e);
     if (seq !== routeSeq) return;
-    el.innerHTML = `<div class="view">${emptyState({ ic: 'warn', title: 'This screen could not load', body: esc(e.message || String(e)), actions: `<button class="btn" data-retry>${icon('refresh')}Try again</button>` })}</div>`;
+    const offline = e instanceof TypeError || /fetch|network/i.test(e.message || '');
+    el.innerHTML = `<div class="view"><div class="page-head"><div class="titles"><h1>${esc(meta?.label || 'ThesisMap')}</h1></div></div><div class="card">${emptyState({ ic: 'warn', title: offline ? 'The server could not be reached' : 'This screen could not load', body: offline ? 'Check the connection, or that <code>npm start</code> is still running, then try again. Nothing you recorded is lost: it is saved on the server.' : `The server said: ${esc(e.message || String(e))}`, actions: `<button class="btn primary" data-retry>${icon('refresh')}Try again</button>` })}</div></div>`;
     $('[data-retry]', el)?.addEventListener('click', route);
   }
   document.title = `${meta?.label || 'ThesisMap'} · ThesisMap`;
