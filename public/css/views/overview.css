@@ -157,3 +157,6 @@ a.ov-fresh-item:hover { background: var(--surface-2); text-decoration: none; }
 .ov-gsplit .rec { background: var(--pass); }
 .ov-gsplit .exc { background: var(--warn); }
 .ov-gsplit .fail { background: var(--fail); opacity: .55; }
+.ov-impact { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 -8px; padding: 10px 12px; border-radius: var(--r-1); background: var(--surface-2); font-size: 13px; line-height: 19px; color: var(--ink-2); grid-column: 1 / -1; }
+.ov-impact svg { flex: none; width: 15px; height: 15px; margin-top: 2px; color: var(--muted); }
+.ov-impact b { color: var(--ink); font-weight: 600; }

@@ -2,14 +2,14 @@
 // Every figure comes from /api/sessions/:id/overview, /results or /api/status; each tile links to the list behind it.
 import { esc, money, num, plural, fmtDateTime, fmtDate, relTime, gateBadge, fitMeter, stanceLabel, DECISION, emptyState, coverageNote } from '../util.js';
 import { icon } from '../icons.js';
-import { state, hasFirstRead, getOverview, getResults, getPipeline, loadStatus, listingsFetchedAt } from '../api.js';
+import { api, state, hasFirstRead, getOverview, getResults, getPipeline, loadStatus, listingsFetchedAt } from '../api.js';
 import { href, startDemo, newThesis, STAGE_LABEL, toast } from '../shell.js';
 
 export async function render(host) {
   if (!hasFirstRead()) return renderWelcome(host);
   host.innerHTML = skeleton();
-  const [ov, res, pl] = await Promise.all([getOverview(), getResults().catch(() => null), getPipeline().catch(() => null)]);
-  host.innerHTML = page(ov, res, pl);
+  const [ov, res, pl, cfg] = await Promise.all([getOverview(), getResults().catch(() => null), getPipeline().catch(() => null), api('/api/config').catch(() => null)]);
+  host.innerHTML = page(ov, res, pl, cfg);
   arrival(host);
   host.querySelector('[data-report]')?.addEventListener('click', async () => { const { downloadThesisReport } = await import('../report.js'); await downloadThesisReport(); toast('Thesis report downloaded (Markdown)'); });
   host.querySelectorAll('tr[data-href]').forEach((tr) => tr.addEventListener('click', (e) => { if (!e.target.closest('a')) location.hash = tr.dataset.href; }));
@@ -17,7 +17,26 @@ export async function render(host) {
 
 const skeleton = () => `<div class="skel" style="height:30px;width:220px;margin-bottom:24px"></div><div class="ov-funnel">${'<div class="skel" style="height:112px"></div>'.repeat(4)}</div><div class="grid cols-2" style="margin-top:16px"><div class="skel" style="height:240px"></div><div class="skel" style="height:240px"></div></div>`;
 
-function page(ov, res, pl) {
+// How the funder's own positions reshape the ranking: each step they differ on counts for less, a stressed one for more.
+function cruxImpact(s, cfg) {
+  const w = cfg?.fit?.step_weight || {};
+  const lib = state.library?.templateById || {};
+  const WORD = { depart: 'differ on', partly: 'partly differ on', reject_framing: 'reject the framing of', emphasised: 'stress' };
+  const items = [];
+  for (const t of s?.funder?.templates || []) {
+    for (const [step, stance] of Object.entries(t.steps || {})) {
+      if (!WORD[stance] || w[stance] == null) continue;
+      const label = lib[t.id]?.steps?.find((x) => x.id === step)?.label || step;
+      items.push({ stance, label, w: w[stance] });
+    }
+  }
+  if (!items.length) return '';
+  const parts = items.slice(0, 3).map((x) => `you ${WORD[x.stance]} “${esc(x.label)}” (counts ${x.w}×)`);
+  const down = items.some((x) => x.w < 1), up = items.some((x) => x.w > 1);
+  return `<p class="ov-impact">${icon('scale')}<span><b>Your positions reshape the ranking:</b> ${parts.join('; ')}${items.length > 3 ? `; and ${items.length - 3} more` : ''}. ${down ? 'Options resting on steps you doubt rank lower' : ''}${down && up ? ', and ' : ''}${up ? `${down ? 'those' : 'Options'} on steps you stress rank higher` : ''}.</span></p>`;
+}
+
+function page(ov, res, pl, cfg) {
   const c = ov.counts;
   const s = state.session;
   const m = ov.money;
@@ -86,7 +105,7 @@ function page(ov, res, pl) {
   <section class="card ov-split">
     <div class="card-head"><h2>Where the close matches sit in your threat models</h2><span class="sub">Each option counted once, at the step its fit rests on</span>
       <span class="ov-legend"><span><i class="lg pass"></i>Passes gate</span><span><i class="lg fail"></i>Fails gate</span></span></div>
-    <div class="card-body ov-split-body">${splitHtml(ov.split)}</div>
+    <div class="card-body ov-split-body">${cruxImpact(state.session, cfg)}${splitHtml(ov.split)}</div>
   </section>
 
   <div class="ov-grid">
