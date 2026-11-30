@@ -144,3 +144,10 @@ export const tidy = (t) => String(t ?? '')
 // count it apart (display only; the stored verdict is unchanged).
 export const refOnly = (c) => c?.verdict === 'partly supported' && /does not clearly name the applicant|its content was not checked/.test(c.reason || '');
 export const refOnlyCount = (R) => (R?.claims?.claims || []).filter(refOnly).length;
+
+// A fit path that rests only on generic words ("benchmark", "evals") or the applicant's own platform tags, with no
+// structured reading of the application behind it: the match is weak, whatever its score (display only; the engine's
+// ranking is unchanged).
+const GENERIC = new Set(['benchmark', 'benchmarks', 'eval', 'evals', 'evaluation', 'evaluations']);
+export const weakMatch = (p) => !!p && p.intervention !== 'structure' && !p.structure && (p.evidence || []).length > 0
+  && (p.evidence || []).every((w) => GENERIC.has(String(w).toLowerCase()) || /^platform tag:/i.test(String(w)));

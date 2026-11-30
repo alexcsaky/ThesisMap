@@ -1,6 +1,6 @@
 // 04 Committee paper: one page per opportunity, designed to print on A4. Diligence (the gate) and alignment
 // (fit) are separate sections and never combined. Every representation carries its status and a footnoted source.
-import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo, unmd, hasText, gateLabel, method , decisionName , errText , scenarioLabel , reasonText , plural , tidy , refOnly, refOnlyCount } from '../util.js';
+import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo, unmd, hasText, gateLabel, method , decisionName , errText , scenarioLabel , reasonText , plural , tidy , refOnly, refOnlyCount , weakMatch } from '../util.js';
 import { state, portfolio, findItem, fetchItem, decisionFor, decide, parseAmount, rankOf, loadResults, emit } from '../state.js';
 import { verifiedCount, claimedCount, picked } from './pipeline.js';
 
@@ -52,7 +52,10 @@ function alignmentHtml(x) {
   const s = state.session;
   if (!f.paths.length) return '<p class="empty-line">No step in the mandate\'s threat models matched this opportunity.</p>';
   const seenT = new Set(), seenB = new Set();
-  const paths = f.paths.slice(0, 3).map((p) => {
+  // Paths in the order they count towards the fit: strength × the weight of the threat model (adopted in part counts less).
+  const tw = (p) => state.config?.fit?.template_weight?.[s.funder?.templates?.find((t) => t.id === p.template)?.status] ?? 1;
+  let toldWeak = 0;
+  const paths = [...f.paths].sort((a, b) => b.contrib * tw(b) - a.contrib * tw(a)).slice(0, 3).map((p) => {
     const reason = s.statements.find((st) => st.kind === 'crux_reason' && st.ref?.template === p.template && st.ref?.step === p.step);
     const stance = s.statements.find((st) => st.kind === 'crux' && st.ref?.template === p.template && st.ref?.step === p.step);
     let belief = '';
@@ -64,8 +67,8 @@ function alignmentHtml(x) {
     }
     return `<div class="align-path">
       ${belief}
-      <div class="chain"><span class="tmn">${esc(p.template_name)}</span><span class="arr">→</span><span class="stp">${esc(p.step_label)}</span><span class="arr">→</span><span class="ivn">${esc(p.intervention_name)}</span><span class="muted num" style="margin-left:auto" title="How strongly this path counts towards the fit: the weight of the step in the mandate times how well the work matches it">strength ${Math.round(p.contrib * 100)}</span></div>
-      <div class="small" style="margin-top:4px">On this step the funder ${esc(POS[p.step_state] || p.step_state)}.${p.evidence.length ? ` Words in the listing: ${p.evidence.map((w) => `<span class="quote">“${esc(w)}”</span>`).join(', ')}.` : ''}</div>
+      <div class="chain"><span class="tmn">${esc(p.template_name)}</span><span class="arr">→</span><span class="stp">${esc(p.step_label)}</span><span class="arr">→</span><span class="ivn">${esc(p.intervention_name)}</span><span class="muted num" style="margin-left:auto" title="How strongly this path counts towards the fit: how well the work matches the step, times the step's weight in the mandate and the threat model's weight">counts ${Math.round(p.contrib * tw(p) * 100)}${tw(p) < 1 ? ` <span class="muted">(×${tw(p)}: threat model adopted in part)</span>` : ''}</span></div>
+      <div class="small" style="margin-top:4px">On this step the funder ${esc(POS[p.step_state] || p.step_state)}.${p.evidence.length ? ` Words in the listing: ${p.evidence.map((w) => `<span class="quote">“${esc(w)}”</span>`).join(', ')}.` : ''}${weakMatch(p) ? (toldWeak++ ? ' <span class="waived-tag">weak match</span>' : ' <b>Weak match:</b> only generic words or the applicant\'s own platform tags tie this listing to the step; read the summary before relying on it.') : ''}</div>
       ${p.structure ? `<div class="small muted" style="margin-top:4px">Structured reading of the application (${Math.round(p.structure.mean * 100)}%${p.structure.spread != null ? ` ± ${Math.round(p.structure.spread * 50)}` : ''}): <span class="quote">“${esc(p.structure.span || '')}”</span> ${claimedMark()}</div>` : ''}
       ${stance && stance.ref?.choice !== 'same' ? `<blockquote class="words sm" style="margin-top:8px">${esc(stance.text)}<cite>The funder's position on this step · verbatim</cite></blockquote>` : ''}
       ${reason ? `<blockquote class="words sm">${esc(reason.text)}<cite>The funder's reasoning · verbatim</cite></blockquote>` : ''}
