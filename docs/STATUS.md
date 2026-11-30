@@ -99,3 +99,13 @@ Defaults were chosen for each of these so work could carry on.
 11. **Small-ask rule.** Decided 29 Nov: keep (asks of $10k or less pass the track-record check without a record, still labelled "little public record").
 12. **Optional keys**: `S2_API_KEY` (Semantic Scholar instead of OpenAlex) and `GITHUB_TOKEN`.
 13. **Applicants as delivery subjects.** The delivery agent links applicants to Manifund accounts by exact full-name match when the listing gives none (recorded on the card). Confirm this is acceptable.
+
+### Version A (Console), added overnight 30 Nov
+
+Defaults were chosen so work could carry on.
+
+- **A1. Pick a version.** This branch is one of several overnight versions; nothing here is on `main`. To ship it, merge `claude/overnight-a-console` (front end in `public/`, additive engine changes listed in `docs/overnight/REVIEW.md`).
+- **A2. The `src/ranking.js` wording fix** (track-record reason no longer says "verified" when a signal comes from tool research) is the only change to existing engine output. It is a string change; keep it whichever front end you choose.
+- **A3. Build step.** Default: none. Fourteen ES modules load without bundling; on a slow connection a bundle would save a few round trips. Not worth it for the demo.
+- **A4. Saved pipeline views** are stored in the browser. Default: fine for one grantmaker per machine; a shared team would want them on the server.
+- **A5. Fonts.** Inter, Source Serif 4 (italic, for the funder's words) and JetBrains Mono are vendored under the SIL Open Font License; about 340 KB.
