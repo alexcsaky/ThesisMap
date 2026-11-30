@@ -30,9 +30,12 @@ npm run ui-check     # optional: plays the demo persona through the UI, saves sc
 - `src/atlas.js` (new) with two read-only endpoints in `src/server.js`:
   - `GET /api/sessions/:id/live-map` returns the map during the conversation. Before the funder marks threat models, it includes the candidate matches, flagged `inference: true`.
   - `GET /api/sessions/:id/what-if?flip=templateId:stepId[,…]` re-ranks a copy of the session with those crux positions flipped. It returns the usual results payload plus `what_if`, and saves nothing. Internally, `results()` gained an option to skip recording what was shown; the existing route behaves as before.
+  - The what-if endpoint ignores steps that do not exist and repeated flips; with nothing valid to flip it answers 400.
+- `POST /api/sessions/:id/decision` accepts an optional `what_if` array (the flips shown when the decision was made) and stores it on the decision. Decisions without it are recorded exactly as before.
+- `POST /api/sessions/:id/rfp` also accepts `{ template, step }` to name the gap. `{ index }` still works as before.
 - `src/portfolio.js`: `flipState` is now exported (no behaviour change).
 - `src/server.js`: MIME types for `.woff2`, `.txt`, `.png`, `.md`; files under `/vendor/` get a one-day cache header.
-- `test/atlas.test.js`: 3 new tests. `npm test`: 32 pass.
+- `test/atlas.test.js`: 4 new tests. `npm test`: 33 pass.
 - No changes to `config/`, `data/` or any existing response shape.
 
 ## Known issues
