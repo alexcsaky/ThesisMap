@@ -306,6 +306,8 @@ createServer(async (req, res) => {
     if (path === '/' || !extname(path)) path = '/index.html';
     const file = join(PUB, path);
     if (!file.startsWith(PUB) || !existsSync(file)) return send(res, 404, 'Not found', 'text/plain');
+    // Vendored fonts never change between edits, so the browser may keep them; everything else stays no-store.
+    if (path.startsWith('/vendor/')) { res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream', 'cache-control': 'public, max-age=86400' }); return res.end(readFileSync(file)); }
     send(res, 200, readFileSync(file), MIME[extname(file)] || 'application/octet-stream');
   } catch (e) {
     console.error(e);
