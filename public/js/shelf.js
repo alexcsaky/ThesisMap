@@ -20,7 +20,7 @@ export async function renderShelf(main) {
         <span class="sd-top"><span class="kicker">${esc(fmtShort(s.created_at))} · ${esc(fmtTime(s.created_at))}</span>${s.persona ? '<span class="tag demo">demo persona</span>' : ''}</span>
         <span class="sd-title">Your giving thesis</span>
         <span class="sd-open">${s.opening ? q(s.opening) : '<span class="faint">No opening statement yet.</span>'}</span>
-        <span class="sd-meta sans">${esc(STAGE[s.stage] || 'In interview')}${s.templates?.length ? ` · ${s.templates.map((t) => esc(tname(t))).join(', ')}` : ''}${s.decisions ? ` · ${plural(s.decisions, 'decision')}` : ''}</span>
+        <span class="sd-meta sans">${esc(STAGE[s.stage] || 'In interview')}${s.templates?.length ? ` · ${s.templates.map((t) => esc(tname(t))).join(', ')}` : ''}${s.decisions ? ` · ${esc(plural(s.decisions, 'decision'))}` : ''}</span>
       </a>
       <span class="sd-actions sans small">${s.stage === 'results' ? `<a href="/api/sessions/${esc(s.id)}/export" download="thesismap-${esc(s.id)}.json">Export log</a>` : ''}</span>
     </li>`;

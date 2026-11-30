@@ -96,11 +96,11 @@ export function renderColophon() {
   const src = s.data.sources || {};
   $('#colophon').innerHTML = `
     <span><b>ThesisMap</b> · a decision tool for AI safety funders</span>
-    <span class="on">${s.data.count} open funding asks: Manifund ${src.manifund?.count ?? 0}, grantmaking.ai ${src.grantmaking_ai?.count ?? 0}; fetched ${esc(fmtDateTime(s.data.generated_at))}</span>
-    <span class="on">${s.library.templates} threat models, ${s.library.interventions} kinds of work</span>
+    <span class="on">${esc(s.data.count)} open funding asks: Manifund ${esc(src.manifund?.count ?? 0)}, grantmaking.ai ${esc(src.grantmaking_ai?.count ?? 0)}; fetched ${esc(fmtDateTime(s.data.generated_at))}</span>
+    <span class="on">${esc(s.library.templates)} threat models, ${esc(s.library.interventions)} kinds of work</span>
     <span class="${s.llm.enabled ? 'on' : 'off'}" title="${esc(s.llm.reason || s.llm.model || '')}">Claude ${s.llm.enabled ? 'on' : 'off: rules and public records only'}</span>
     <span class="${s.reliability.configured ? 'on' : 'off'}" title="${esc(s.reliability.note)}">Reliability API ${s.reliability.configured ? 'connected' : 'not connected'}</span>
-    <span class="${s.private.applications || s.private.talent ? 'on' : 'off'}">Your data: ${s.private.applications} applications, ${s.private.talent} people · kept on this machine</span>`;
+    <span class="${s.private.applications || s.private.talent ? 'on' : 'off'}">Your data: ${esc(s.private.applications)} applications, ${esc(s.private.talent)} people · kept on this machine</span>`;
 }
 
 (async () => {

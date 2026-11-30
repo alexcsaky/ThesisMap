@@ -215,15 +215,25 @@ async function main() {
       await hp.route('**/results', async (route) => { const res = await route.fetch(); route.fulfill({ response: res, json: poison(await res.json()) }); });
       await hp.route(/\/api\/sessions\/[^/?#]+$/, async (route) => { if (route.request().method() !== 'GET') return route.continue(); const res = await route.fetch(); route.fulfill({ response: res, json: poison(await res.json()) }); });
       await hp.route('**/api/persona', async (route) => { const res = await route.fetch(); route.fulfill({ response: res, json: poison(await res.json()) }); });
+      // The status and the shelf list: counts are interpolated too, so poison numbers as well as strings there.
+      const poisonAll = (v, k) => (typeof v === 'number' && !/^(score|mean|step|of|n)$/.test(k || '') ? `${v}${PAY}` : Array.isArray(v) ? v.map((x) => poisonAll(x, k)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, vv]) => [kk, poisonAll(vv, kk)])) : poison(v, k));
+      await hp.route(/\/api\/(status|sessions|eval(\/[a-z-]+)?)(\?.*)?$/, async (route) => { if (route.request().method() !== 'GET') return route.continue(); const res = await route.fetch(); route.fulfill({ response: res, json: poisonAll(await res.json()) }); });
       hp.on('pageerror', (e) => problems.push(`hostile data: page error ${e.message.slice(0, 200)}`));
       await hp.goto(`${BASE}/brief/${briefId}`);
       await hp.waitForSelector('body[data-brief-ready="true"]', { timeout: 30000 });
       await hp.click('.profile .fn-ref').catch(() => {});
       await hp.click('.map-svg .node.step').catch(() => {});
       await hp.waitForTimeout(800);
-      const bad = await hp.evaluate(() => ({ xss: !!window.__xss, img: document.querySelectorAll('img[src="x"]').length, svg: document.querySelectorAll('svg[onload]').length, js: [...document.querySelectorAll('a[href]')].filter((a) => /^javascript:/i.test(a.getAttribute('href'))).length }));
-      if (bad.xss || bad.img || bad.svg || bad.js) problems.push(`hostile data was rendered as markup: ${JSON.stringify(bad)}`);
-      else log('hostile-data check passed: nothing injected');
+      const injected = () => hp.evaluate(() => ({ xss: !!window.__xss, img: document.querySelectorAll('img[src="x"]').length, svg: document.querySelectorAll('svg[onload]').length, js: [...document.querySelectorAll('a[href]')].filter((a) => /^javascript:/i.test(a.getAttribute('href'))).length }));
+      const isBad = (b) => b.xss || b.img || b.svg || b.js;
+      const bad = await injected();
+      if (isBad(bad)) problems.push(`hostile data was rendered as markup on the brief: ${JSON.stringify(bad)}`);
+      for (const path of ['/shelf', '/data', '/evaluation']) {
+        await hp.goto(`${BASE}${path}`); await hp.waitForSelector('main h1', { timeout: 30000 }); await hp.waitForTimeout(500);
+        const b = await injected();
+        if (isBad(b)) problems.push(`hostile data was rendered as markup on ${path}: ${JSON.stringify(b)}`);
+      }
+      if (!problems.some((x) => x.startsWith('hostile data'))) log('hostile-data check passed: nothing injected');
       await hc.close();
     }
 
