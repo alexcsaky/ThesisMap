@@ -57,3 +57,4 @@
 - 02:54 The Overview's freshness tiles and the Pipeline's "data fetched" (both tonight's endpoints) now count from the listing fetch time too.
 - 02:55 Option details: "Open this record as JSON" links to the exact API record the page is drawn from, for the integration-minded.
 - 02:57 Keyboard-only thesis (typed answers and chips, no persona): after a chip, focus no longer drops to the page; it goes to the text box, or to the first control of the new card where there is no text box (the threat-model step).
+- 03:04 Keyboard-only run of a whole thesis (no persona, no mouse) from Start to the lock: focus now stays in the conversation at every step, including the threat-model card and the lock card ("See your overview"); the summary step's hint says typing adds a correction and "Looks right" moves on.

@@ -106,8 +106,8 @@ function restoreFocus() {
   if (a && a !== document.body && a.isConnected && a.offsetParent !== null) return;
   const ta = $('#th-input');
   if (ta && ta.offsetParent && !ta.disabled) { ta.focus({ preventScroll: true }); return; }
-  const live = [...document.querySelectorAll('#th-turns .turn[data-live="1"]')].at(-1);
-  live?.querySelector('button:not([disabled]), input, select, textarea, [tabindex="0"]')?.focus({ preventScroll: true });
+  const live = [...document.querySelectorAll('#th-turns .turn[data-live="1"]')].at(-1) || [...document.querySelectorAll('#th-turns .turn.tool')].at(-1);
+  live?.querySelector('button:not([disabled]), a[href], input, select, textarea, [tabindex="0"]')?.focus({ preventScroll: true });
 }
 
 // ---------- drawing ----------
@@ -276,7 +276,7 @@ function drawComposer(s) {
   $('#th-send span').textContent = fr ? 'Record and lock' : 'Send';
   $('#th-send').innerHTML = `${icon(fr ? 'lock' : 'arrowRight')}<span>${fr ? 'Record and lock' : 'Send'}</span>`;
   $('#th-input').placeholder = fr ? 'What would you fund today, and roughly how much?' : 'Answer in your own words…';
-  const hint = fr ? 'Locked once recorded. Enter adds a new line; press the button (or Ctrl+Enter) when ready.' : stage === 'crux' && !lt?.departure ? 'Choose an answer, or explain in your own words. Any question can be skipped.' : stage === 'results' ? '' : lt?.hint && lt?.stage !== 'first_read' ? '' : 'Enter to send · Shift+Enter for a new line';
+  const hint = fr ? 'Locked once recorded. Enter adds a new line; press the button (or Ctrl+Enter) when ready.' : stage === 'crux' && !lt?.departure ? 'Choose an answer, or explain in your own words. Any question can be skipped.' : stage === 'summary' ? 'Type a correction and it is added in your words, or choose “Looks right now” to go on.' : stage === 'results' ? '' : lt?.hint && lt?.stage !== 'first_read' ? '' : 'Enter to send · Shift+Enter for a new line';
   $('#th-hint').textContent = hint;
   const busy = !!state.sending;
   $('#th-send').disabled = busy; $$('button', chips).forEach((b) => { b.disabled = busy; });
