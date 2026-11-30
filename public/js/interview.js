@@ -76,11 +76,13 @@ function draw({ initial = false } = {}) {
     <h1 class="iv-title">Your giving thesis</h1>
     <p class="iv-dek">${started ? 'Notes towards your brief. Each answer is kept in your own words and becomes the opening pages of the document.' : 'A short interview of about eleven questions. Your answers, in your own words, become the opening pages of a brief: how you think AI goes wrong, where you depart from the standard argument, and the open funding asks most likely to produce the change you want.'}</p>
     ${!started && !state.demo ? '<p class="iv-or sans">Or <button type="button" class="linkish" id="iv-watch">watch a fictional funder answer</button> through the same interview, about seventy seconds.</p>' : ''}
-    ${started && s.persona && s.stage !== 'results' && !state.demo ? '<p class="iv-or sans">The fictional funder stopped here. <button type="button" class="linkish" id="iv-resume">Let them carry on</button>, or answer the rest yourself.</p>' : ''}
     <ol class="iv-steps" aria-label="Progress">${STAGE_ORDER.map((k) => `<li class="${doneKeys.has(k) ? 'done' : ''}${stageKey(s.stage) === k ? ' now' : ''}"><span>${esc({ goal: 'Aim', worry: 'Story', confirm: 'Models', crux: 'Cruxes', past: 'Lessons', money: 'Money', summary: 'Read-back', first_read: 'Sealed note' }[k])}</span></li>`).join('')}</ol>
     ${p && p.step > p.of ? '<p class="iv-progress label">Interview complete</p>' : p ? `<p class="iv-progress label">Question ${p.step} of ${p.of}${lt.card?.type === 'crux' ? ` · crux ${lt.card.n} of ${lt.card.of}` : ''} · any question can be skipped</p>` : ''}`;
   $('#iv-pages', root).innerHTML = pagesHtml(s);
-  $('#iv-current', root).innerHTML = currentHtml(s);
+  // A demo left part-way: offer to let the fictional funder carry on, beside the question where the reader is looking.
+  const resume = started && s.persona && s.stage !== 'results' && !state.demo
+    ? '<p class="iv-or iv-resume-note sans">The fictional funder stopped here. <button type="button" class="linkish" id="iv-resume">Let them carry on</button>, or answer the rest yourself.</p>' : '';
+  $('#iv-current', root).innerHTML = resume + currentHtml(s);
   const narrow = matchMedia('(max-width: 1100px)').matches;
   const nInf = s.inferences.filter((i) => i.kind !== 'reasoning_check').length;
   const wasOpen = $('#iv-inferences details', root)?.open;

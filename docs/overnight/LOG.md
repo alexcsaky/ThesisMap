@@ -69,3 +69,4 @@
   npm test 34/34, ui-check passed.
 - Cycle 37 (03:33 PST): consecutive quotes in the interview read-back ran into each other; spaced. Demo-script rehearsal subagent started (follows REVIEW.md's script step by step against the screen). Quick ui-check passed.
 - Cycle 38 (03:36 PST): "Looks right." (the engine's text for the read-back button) was still shown as a quotation of the funder, because it carries a full stop the button label lacks. Button labels are now compared ignoring case and trailing stops; it reads "Chose Looks right.". Quick ui-check passed.
+- Cycle 39 (03:39 PST): the "Let them carry on" offer for a part-played demo sat in the cover, scrolled out of view on return; moved beside the current question. axe: no violations on the finished interview or the resume offer (after the fade-in). Quick ui-check passed.
