@@ -49,10 +49,35 @@ export async function render(host) {
     <aside class="th-panel" id="th-panel" aria-label="Your thesis so far" tabindex="0"></aside>
   </div>`;
   $('[data-new]', host).addEventListener('click', async () => { if (state.demo) (await import('../demo.js')).stopDemo(); seen = new Set(); await newSession(); toast('New thesis started'); });
-  $('#th-composer', host).addEventListener('submit', (e) => { e.preventDefault(); const t = $('#th-input').value.trim(); if (t) send({ text: t }); });
+  // The first read is irreversible: it needs a second, deliberate click (or Ctrl/Cmd+Enter) to lock.
+  let armed = false;
+  const disarm = () => { if (!armed) return; armed = false; const b = $('#th-send'); if (b) { b.classList.remove('is-armed'); b.innerHTML = `${icon('lock')}<span>Record and lock</span>`; } };
+  $('#th-composer', host).addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = $('#th-input').value.trim();
+    if (!t) return;
+    if (state.session?.stage === 'first_read' && !state.demo && !armed && !e.submitter?.dataset?.confirmed) {
+      armed = true;
+      const b = $('#th-send');
+      b.classList.add('is-armed');
+      b.innerHTML = `${icon('lock')}<span>Confirm: lock it</span>`;
+      $('#th-hint').textContent = 'Press again to record and lock your first read. It cannot be edited afterwards.';
+      b.focus();
+      return;
+    }
+    armed = false;
+    send({ text: t });
+  });
+  $('#th-input', host).addEventListener('input', disarm);
   const grow = () => { const ta = $('#th-input'); if (!ta) return; ta.style.height = 'auto'; ta.style.height = `${Math.min(160, ta.scrollHeight + 2)}px`; };
   $('#th-input', host).addEventListener('input', grow);
-  $('#th-input', host).addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#th-composer').requestSubmit(); } });
+  $('#th-input', host).addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+    // At the first read, a bare Enter is a new line; Ctrl/Cmd+Enter submits (and still asks to confirm).
+    if (state.session?.stage === 'first_read' && !(e.ctrlKey || e.metaKey)) return;
+    e.preventDefault();
+    $('#th-composer').requestSubmit();
+  });
   // Phones and narrow windows: the conversation and the thesis panel are two panes with a switch.
   host.querySelectorAll('.th-switch button').forEach((b) => b.addEventListener('click', () => {
     host.querySelector('.th-grid').dataset.pane = b.dataset.pane;
@@ -227,7 +252,7 @@ function drawComposer(s) {
   $('#th-send span').textContent = fr ? 'Record and lock' : 'Send';
   $('#th-send').innerHTML = `${icon(fr ? 'lock' : 'arrowRight')}<span>${fr ? 'Record and lock' : 'Send'}</span>`;
   $('#th-input').placeholder = fr ? 'What would you fund today, and roughly how much?' : 'Answer in your own words…';
-  const hint = fr ? (lt?.hint || '') : stage === 'crux' && !lt?.departure ? 'Choose an answer, or explain in your own words. Any question can be skipped.' : stage === 'results' ? '' : lt?.hint && lt?.stage !== 'first_read' ? '' : 'Enter to send · Shift+Enter for a new line';
+  const hint = fr ? `${lt?.hint || ''} Enter adds a new line; press the button (or Ctrl+Enter) when you are ready.` : stage === 'crux' && !lt?.departure ? 'Choose an answer, or explain in your own words. Any question can be skipped.' : stage === 'results' ? '' : lt?.hint && lt?.stage !== 'first_read' ? '' : 'Enter to send · Shift+Enter for a new line';
   $('#th-hint').textContent = hint;
   const busy = !!state.sending;
   $('#th-send').disabled = busy; $$('button', chips).forEach((b) => { b.disabled = busy; });
