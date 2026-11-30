@@ -23,13 +23,13 @@ export function renderDock(state) {
   const results = s.stage === 'results';
   dock.classList.toggle('mini', results && !showTranscript);
   dock.dataset.stage = s.stage;
-  if (results && !showTranscript) {
-    const answers = s.turns.filter((t) => t.role === 'funder').length;
-    dock.innerHTML = `<button type="button" class="dock-pill" id="dock-open" aria-expanded="false">
-      <span class="dp-dot" aria-hidden="true"></span><span><b>Conversation</b> · ${answers} answers, first read sealed ${esc(clock(s.first_read?.at))}</span><span class="dp-go">Transcript</span></button>`;
-    $('#dock-open').addEventListener('click', () => { showTranscript = true; renderDock(state); });
-    return;
+  const tb = $('#btn-transcript');
+  if (tb) {
+    tb.hidden = !results;
+    tb.setAttribute('aria-expanded', String(results && showTranscript));
+    tb.onclick = () => { showTranscript = !showTranscript; renderDock(state); };
   }
+  if (results && !showTranscript) { dock.hidden = true; dock.innerHTML = ''; return; }
   const lt = lastTool(s);
   const q = lastQuestion(s);
   const stageIdx = ROUTE.findIndex(([k]) => k === s.stage);
@@ -74,8 +74,9 @@ function questionHtml(s, q, lt, state) {
       <div class="fork-card" role="group" aria-label="The standard view against yours">
         <div class="fc-route std"><div class="fc-k"><span class="fc-line" aria-hidden="true"></span>The standard route</div>
           <p class="fc-text">${esc(c.standard_view)}</p>
+          <button type="button" class="fc-more" aria-expanded="false">Read the whole argument</button>
           <p class="fc-src">Argued by ${src ? link(src.url, `${src.author ? `${src.author}, ` : ''}${src.title}`) : 'the threat-model library'}</p></div>
-        <div class="fc-route you"><div class="fc-k"><span class="fc-line you" aria-hidden="true"></span>Your route</div>
+        <div class="fc-route you"><div class="fc-k"><span class="fc-line you" aria-hidden="true"></span>The question for you</div>
           <p class="fc-ask">${esc(c.question)}</p>
           <p class="fc-hint">${esc(q.followup || 'How does your view differ, if at all?')} Choose below, or say it in your own words.</p></div>
       </div>`;
@@ -141,6 +142,7 @@ function wire(state, q) {
     $('#input').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
     $$('.chip', form).forEach((b) => b.addEventListener('click', () => actions.send({ choice: b.dataset.choice, text: $('#input').value.trim() })));
   }
+  $('.fc-more')?.addEventListener('click', (e) => { const card = e.currentTarget.closest('.fork-card'); const open = card.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(open)); e.currentTarget.textContent = open ? 'Show less' : 'Read the whole argument'; });
   if (q?.card?.type === 'template_confirm') {
     $$('.mark').forEach((li) => $$('.seg button', li).forEach((b) => b.addEventListener('click', () => {
       state.statuses[li.dataset.id] = b.dataset.v;

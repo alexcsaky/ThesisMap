@@ -19,8 +19,8 @@ One screen. Nothing replaces the canvas; everything else docks to it or slides o
 
 ## Type
 
-- **Newsreader** (variable, with italics) for the funder's words and the few display moments: it reads like a quoted passage in an atlas. Word cards 15/22, display 28/34.
-- **Inter** (variable) for every label, number and control: precise and neutral. Tabular figures for money and scores.
+- **Newsreader** (variable, with italics) only for the funder's own words (and the wordmark): it reads like a quoted passage in an atlas, and because nothing else uses it, serif always means "you said this". Word cards 16.5/23.
+- **Inter** (variable) for everything the tool or an applicant says: labels, questions, headings, numbers and controls. Tabular figures for money and scores.
 - Scale: 11 (letter-spaced small capitals for band and section labels), 12.5, 14, 16, 20, 28.
 
 ## Colour

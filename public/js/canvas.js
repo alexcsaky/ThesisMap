@@ -205,11 +205,11 @@ function nodeHtml(n, ctx) {
         k = lbl ? `On “${clampLines(wrapText(lbl, '600 10.5px "Inter Variable", sans-serif', w - 110), 1)[0]}” · ${clock(st.at)}` : k;
       } else if (st.kind === 'crux_reason') k = `Your reasoning · ${clock(st.at)}`;
       else if (st.kind !== 'goal' && st.kind !== 'worry') k = `${KIND_LABEL[st.kind] || st.kind} · ${clock(st.at)}`;
-      const marks = (n.marks || []).map((m) => `<rect class="ph" x="${(26 + m.x - 1).toFixed(1)}" y="${50 + m.li * 21 - 14}" width="${(m.w + 2).toFixed(1)}" height="19" rx="3" style="--tm:${tmColour(m.template)}"/><rect class="ph-u" x="${(26 + m.x).toFixed(1)}" y="${50 + m.li * 21 + 4}" width="${m.w.toFixed(1)}" height="1.6" style="--tm:${tmColour(m.template)}"/>`).join('');
+      const marks = (n.marks || []).map((m) => `<rect class="ph" x="${(26 + m.x - 1).toFixed(1)}" y="${50 + m.li * 23 - 15}" width="${(m.w + 2).toFixed(1)}" height="20" rx="3" style="--tm:${tmColour(m.template)}"/><rect class="ph-u" x="${(26 + m.x).toFixed(1)}" y="${50 + m.li * 23 + 4}" width="${m.w.toFixed(1)}" height="1.6" style="--tm:${tmColour(m.template)}"/>`).join('');
       return `<rect class="card" width="${w}" height="${h}" rx="10"/>${marks}
         <text class="qmark" x="9" y="66" aria-hidden="true">“</text>
         <text class="w-k" x="26" y="24">${esc(k.toUpperCase())}</text>
-        <text class="w-t" x="26" y="50">${tspans(n.lines, 26, 21)}</text>`;
+        <text class="w-t" x="26" y="50">${tspans(n.lines, 26, 23)}</text>`;
     }
     case 'template': {
       const t = n.data;
@@ -242,11 +242,12 @@ function nodeHtml(n, ctx) {
           <text class="fl-t std" x="52" y="${fy + 10}">${esc(clampLines(wrapText(author, '500 11px "Inter Variable", sans-serif', w - 70), 1)[0])}</text>
           <text class="fl-t you" x="52" y="${fy + 32}">${esc(clampLines(wrapText(ctx.focusDep?.sub === 'challenge' ? `Yours · differs${ctx.focusDep.author ? `, like ${ctx.focusDep.author}` : ''}` : 'Yours · still to say', '500 11px "Inter Variable", sans-serif', w - 70), 1)[0])}</text></g>`;
       }
+      const gapHere = ctx.gapSteps?.has(n.id) && !n.focus;
       return `<rect class="hit" x="0" y="0" width="${w}" height="${h}" rx="8"/>
         <circle class="station" cx="${sx}" cy="22" r="7" style="stroke:${tmColour(n.template)}"/>
         ${n.disputed ? `<circle class="station-std" cx="16" cy="22" r="3.2"/>` : ''}
         <text class="s-label" x="44" y="${ly}">${tspans(n.lines, 44, 17)}</text>
-        ${state ? `<text class="s-state" x="44" y="${ly + n.lines.length * 17 + 4}">${esc(state.toUpperCase())}</text>` : ''}
+        ${state || gapHere ? `<text class="s-state" x="44" y="${ly + n.lines.length * 17 + 4}">${state ? esc(state.toUpperCase()) : ''}${gapHere ? `<tspan class="s-gap">${state ? ' · ' : ''}GAP HERE</tspan>` : ''}</text>` : ''}
         ${fork}`;
     }
     case 'option': {
@@ -283,6 +284,8 @@ function nodeHtml(n, ctx) {
         ${alloc && !d ? (() => { const t = `${money(alloc).toUpperCase()} PROPOSED`; const tw = t.length * 6.2 + 14; return `<g class="alloc-pill" transform="translate(${w - tw - 8},-9)"><rect width="${tw}" height="18" rx="9"/><text x="${tw / 2}" y="12.5" text-anchor="middle">${esc(t)}</text></g>`; })() : ''}
         <text class="o-sub" x="44" y="${rowY + 22}"><tspan class="gate-word ${n.passed ? 'pass' : 'fail'}">${gateWord}</tspan><tspan class="o-ask"> · asks ${esc(sm.ask)}</tspan>${tags.map((t) => `<tspan> · </tspan>${t}`).join('')}</text>${flagRow}`;
     }
+    case 'more':
+      return `<rect class="mr-hit" width="${w}" height="${h}" rx="8"/><text class="mr-t" x="14" y="19">${n.open ? 'Show fewer on this route' : `+ ${n.hidden} more on this route`}</text><text class="mr-s" x="${w - 12}" y="19" text-anchor="end">${n.open ? '' : 'all are in the shortlist'}</text>`;
     case 'warn':
       return `<rect class="card" width="${w}" height="${h}" rx="10"/><rect class="bar" width="5" height="${h}" rx="2"/>
         <text class="wn-k" x="20" y="24">QUALITY GATE · FALLBACK</text>
@@ -291,7 +294,7 @@ function nodeHtml(n, ctx) {
       const bits = [`${n.count} option${n.count === 1 ? '' : 's'}`];
       if (n.failedGroup) bits.push('shown for contrast; routes on hover');
       else if (n.count) bits.push(`${n.passing} pass${n.passing === 1 ? 'es' : ''} the gate`);
-      if (n.gapHere) bits.push('empty ground here');
+      if (n.gapHere) bits.push('and a gap');
       return `<rect class="x-hit" width="${w}" height="${h}" rx="8"/>
         ${n.failedGroup ? '<circle class="x-dot fail" cx="0" cy="17" r="5.5"/>' : `<circle class="x-dot" cx="0" cy="17" r="5.5" style="stroke:${tmColour(n.template)}"/>`}
         <text class="x-label" x="14" y="21">${tspans(n.lines, 14, 16)}</text>
@@ -342,6 +345,7 @@ function ariaFor(n, ctx) {
     }
     case 'gap': return `Gap: ${n.g.title}. ${n.g.step_label}. Open the plan.`;
     case 'warn': return n.lines.join(' ');
+    case 'more': return n.open ? 'Show fewer options on this route' : `Show ${n.hidden} more options on this route`;
     case 'terminal': return `Options via the step ${n.lines.join(' ')}: ${n.count} options, ${n.passing} pass the gate${n.gapHere ? ', and empty ground' : ''}. Select to light their routes.`;
     case 'firstread': return `Your first read, sealed: ${n.cmp.first_read.text}. Open the comparison.`;
     case 'sealed': return `Funding options are sealed until you record your first read. ${ctx.openCount || ''} open asks considered.`;

@@ -10,7 +10,7 @@ import { renderMobile, isPhone } from './mobile.js';
 const state = {
   session: null, live: null, results: null, whatIf: null, flips: [], library: null, status: null,
   lens: 'routes', selected: null, filter: null, statuses: {}, decisions: {}, demo: false,
-  panel: null, showFailed: true, landing: null, busy: false, lastL: null,
+  panel: null, showFailed: true, landing: null, busy: false, lastL: null, expanded: new Set(),
   get view() { return this.whatIf || this.results; },
 };
 window.__thesismap = state; // handy for debugging in the console; holds nothing secret
@@ -70,7 +70,7 @@ function draw({ frame = null } = {}) {
   document.body.dataset.lens = state.lens;
   const base = state.view ? state.view.map : (state.live || { nodes: [], edges: [] });
   const focus = cruxFocus();
-  const L = layout({ session: s, base, results: state.view, statuses: s.stage === 'confirm' ? state.statuses : null, focus, showFailed: state.showFailed });
+  const L = layout({ session: s, base, results: state.view, statuses: s.stage === 'confirm' ? state.statuses : null, focus, showFailed: state.showFailed, expanded: state.expanded });
   state.lastL = L;
   const V = state.view;
   const cmp = V?.comparison;
@@ -83,6 +83,7 @@ function draw({ frame = null } = {}) {
     stepLabel: (tid, sid) => L.byId[`s:${tid}:${sid}`]?.data.text || null,
     focusAuthor: focus?.author, focusDep: focus ? { sub: focus.sub, author: focus.depAuthor } : null, openCount: state.status?.data?.count, flips: state.flips, whatIf: !!state.whatIf,
     filterIds: state.filter?.ids || null, landing: state.landing,
+    gapSteps: new Set((V?.gaps || []).map((g) => `s:${g.template}:${g.step}`)),
     bandCounts: {
       words: words ? `${words} statement${words > 1 ? 's' : ''}, verbatim` : 'verbatim, as you write them',
       tm: L.nodes.some((n) => n.kind === 'template' && n.data.status === 'candidate') ? 'tool inference: mark each one' : undefined,
@@ -118,7 +119,7 @@ function renderTop() {
   if (pf?.status === 'ok') {
     const funded = Object.values(state.decisions).filter((d) => d.decision === 'fund').reduce((a, d) => a + (d.amount || 0), 0);
     meter.hidden = false;
-    meter.innerHTML = `<span class="bm-l">Budget ${money(pf.budget)}</span><span class="bm-bar" role="img" aria-label="${esc(`Proposed allocation ${money(pf.allocated)}; recorded as fund ${money(funded)}; budget ${money(pf.budget)}`)}"><span class="m-a" style="width:${pct(Math.min(1, pf.allocated / pf.budget))}%"></span><span class="m-d" style="width:${pct(Math.min(1, funded / pf.budget))}%"></span></span><span class="bm-v">${state.lens === 'decisions' ? `${money(funded)} decided` : `${money(pf.allocated)} proposed`}</span>`;
+    meter.innerHTML = `<span class="bm-l">Budget ${money(pf.budget)}</span><span class="bm-bar" role="img" aria-label="${esc(`Proposed allocation ${money(pf.allocated)}; recorded as fund ${money(funded)}; budget ${money(pf.budget)}`)}"><span class="m-a" style="width:${pct(Math.min(1, pf.allocated / pf.budget))}%"></span><span class="m-d" style="width:${pct(Math.min(1, funded / pf.budget))}%"></span></span><span class="bm-v">${state.lens === 'decisions' ? `${money(funded)} of ${money(pf.budget)} decided` : `${money(pf.allocated)} of ${money(pf.budget)} proposed`}</span>`;
   } else meter.hidden = true;
   const st = state.status;
   if (st) {
@@ -204,6 +205,8 @@ function refreshPanelInner(p) {
     firstread: () => state.view?.comparison && [P.firstReadHtml(state)],
     portfolio: () => state.view && [P.portfolioHtml(state), () => P.wirePortfolio()],
     decisions: () => state.view && [P.decisionsHtml(state), () => P.wirePortfolio()],
+    evidence: () => state.view && [P.evidenceHtml(state), () => P.wirePortfolio()],
+    gaps: () => state.view && [P.gapsHtml(state), () => P.wirePortfolio()],
   };
   const r = kinds[p.kind]?.();
   if (!r) { closePanel(); return; }
@@ -352,6 +355,7 @@ function onNode(id) {
   if (!n) return;
   if (n.kind === 'sealed') { toast(state.session.stage === 'first_read' ? 'Write your first read in the question dock and seal it to open this ground.' : 'Funding options stay sealed until you record your first read.', 'info'); return; }
   if (n.kind === 'option') { actions.openOption(n.r.id); return; }
+  if (n.kind === 'more') { const g = n.group; state.expanded.has(g) ? state.expanded.delete(g) : state.expanded.add(g); draw(); return; }
   if (n.kind === 'terminal') { if (n.sid && state.lastL.byId[n.sid]) onNode(n.sid); return; }
   state.selected = state.selected === id && state.panel ? null : id;
   if (!state.selected) { closePanel(); return; }
@@ -411,7 +415,8 @@ function openRail(which) {
   const p = which === 'log' ? openLog(state) : which === 'data' ? openData(state) : which === 'eval' ? openEval(state) : null;
   if (!p) { closeRail(); return; }
   // keep the map in view beside the panel
-  Promise.resolve(p).then(() => setTimeout(() => autoFrame({ all: true, overview: true }), 340));
+  // keep the map at its scale; just slide it so it sits beside the panel
+  Promise.resolve(p).then(() => setTimeout(() => nudgeBeside(), 340));
 }
 function closeRail() {
   const el = $('#railpanel');
@@ -420,7 +425,7 @@ function closeRail() {
   const was = document.body.dataset.rail;
   document.body.dataset.rail = 'map';
   $$('.rail-btn').forEach((b) => b.setAttribute('aria-current', String(b.dataset.rail === 'map')));
-  if (was && was !== 'map' && state.lastL) autoFrame({ all: !!state.view, bandsTo: state.view ? null : 'steps' });
+  if (was && was !== 'map' && state.lastL) nudgeBeside();
   if (was && was !== 'map') restoreFocus();
 }
 
@@ -508,6 +513,13 @@ function rankDelta() {
   state.whatIf.shortlist.forEach((x, i) => { const w = was.get(x.id); out[x.id] = w == null ? 'new' : w - (i + 1); });
   return out;
 }
+function nudgeBeside() {
+  // slide the map so the band nearest the centre stays visible beside whatever panel is open
+  const L = state.lastL;
+  if (!L || isPhone()) return;
+  const target = L.nodes.find((n) => n.kind === 'firstread') || L.nodes.find((n) => n.kind === 'template') || L.nodes.find((n) => n.kind === 'word');
+  if (target) ensureVisible(target.id);
+}
 function V_alloc(n) { return state.view?.portfolio?.items?.some((i) => i.id === n.r.id); }
 
 // ------------------------------------------------------------------ boot
@@ -537,7 +549,9 @@ function wire() {
     state.lens = b.dataset.lens;
     if (state.lens === 'money') openSheet('portfolio', 'portfolio', { noFocus: true });
     else if (state.lens === 'decisions') openSheet('decisions', 'decisions', { noFocus: true });
-    else if (['portfolio', 'decisions'].includes(state.panel?.kind)) openShortlist();
+    else if (state.lens === 'evidence') openSheet('evidence', 'evidence', { noFocus: true });
+    else if (state.lens === 'gaps') openSheet('gaps', 'gaps', { noFocus: true });
+    else if (['portfolio', 'decisions', 'evidence', 'gaps'].includes(state.panel?.kind)) openShortlist({ focus: false });
     draw();
     // point the camera at what the lens is about
     const L = state.lastL;

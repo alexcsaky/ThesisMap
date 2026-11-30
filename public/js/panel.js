@@ -291,6 +291,28 @@ export function portfolioHtml(state) {
     <section class="sec"><h3>Spread across steps</h3><ul class="claims">${Object.entries(pf.spread).map(([k, v]) => `<li>${esc(k)}: ${money(v)}</li>`).join('')}</ul><p class="sec-note">${esc(pf.method)}</p></section>
   </article>`;
 }
+export function evidenceHtml(state) {
+  const V = state.view;
+  const rows = V.shortlist.map((x, i) => ({ x, i, sm: optionSummary(x) }));
+  const tot = rows.reduce((a, r) => ({ v: a.v + r.sm.verified, s: a.s + r.sm.supported, c: a.c + r.sm.claimed }), { v: 0, s: 0, c: 0 });
+  const claimsOnly = rows.filter((r) => !r.sm.verified && !r.sm.supported).length;
+  return `<article class="sheet ev-sheet">
+    <div class="sh-k">Evidence lens · what is verified, what is only claimed</div>
+    <h2 class="sh-title">${tot.v} verified records, ${tot.s} claims supported by tool research, ${tot.c} only claimed</h2>
+    <p class="sh-sub">Across the ${V.shortlist.length} shortlisted options. ${claimsOnly ? `${claimsOnly} rest${claimsOnly === 1 ? 's' : ''} on the applicant's claims alone.` : ''} Listings are self-reported: only platform records count as verified, and tool research is never called verified.</p>
+    <p class="sec-note"><span class="lg-ev" aria-hidden="true"><i class="v"></i><i class="s"></i><i class="c"></i></span> verified · supported by tool research · only claimed</p>
+    <ol class="sl">${rows.map(({ x, i, sm }) => { const t = Math.max(1, sm.verified + sm.supported + sm.claimed); return `<li class="ev-row"><button type="button" class="linkish" data-oid="${esc(x.id)}">${i + 1}. ${esc(x.opportunity.title)}</button><span class="ev-n">${sm.verified} · ${sm.supported} · ${sm.claimed}${sm.contradicted ? ` · ${sm.contradicted} contradicted` : ''}</span><span class="ev-bar" role="img" aria-label="${esc(`${sm.verified} verified, ${sm.supported} supported, ${sm.claimed} only claimed`)}"><i class="v" style="width:${(100 * sm.verified) / t}%"></i><i class="s" style="width:${(100 * sm.supported) / t}%"></i><i class="c" style="width:${(100 * sm.claimed) / t}%"></i></span></li>`; }).join('')}</ol>
+  </article>`;
+}
+export function gapsHtml(state) {
+  const gaps = state.view.gaps || [];
+  return `<article class="sheet gaps-sheet">
+    <div class="sh-k">Gaps lens · empty ground in your argument</div>
+    <h2 class="sh-title">${gaps.length ? `${gaps.length} step${gaps.length === 1 ? '' : 's'} where little or nothing open passes the gate` : 'No clear gaps'}</h2>
+    <p class="sh-sub">${gaps.length ? 'Each is marked “gap here” on its station and as hatched ground among the options. Plans are starting points written by the tool; people are suggestions from public sources for you to check.' : 'Every step you weighted has open work that passes the gate.'}</p>
+    <ol class="pf-items">${gaps.map((g) => `<li style="--tm:${tmColour(g.template)}"><button type="button" class="linkish" data-gap="g:${esc(g.template)}:${esc(g.step)}">${esc(g.title)}</button><br><span class="muted">${esc(g.template_name)} · ${esc(g.step_label)} · ${esc(g.gap_level || '')}${g.supply_passing ? ` · ${g.supply_passing} open option${g.supply_passing === 1 ? '' : 's'} of this kind pass` : ' · nothing of this kind passes'}</span></li>`).join('')}</ol>
+  </article>`;
+}
 export function decisionsHtml(state) {
   const ds = Object.values(state.decisions);
   const pf = state.view.portfolio;
@@ -319,6 +341,8 @@ function scenarioKey(state, label) {
   return t && s ? `${t.id}:${s.id}` : null;
 }
 export function wirePortfolio() {
+  $$('#panel [data-gap]').forEach((b) => b.addEventListener('click', () => A.node(b.dataset.gap)));
+  $$('#panel .ev-row [data-oid]').forEach((b) => b.addEventListener('click', () => A.openOption(b.dataset.oid)));
   $$('.pf-items [data-oid]').forEach((b) => b.addEventListener('click', () => A.openOption(b.dataset.oid)));
   $$('[data-flip]').forEach((b) => b.addEventListener('click', () => A.toggleFlip(b.dataset.flip)));
 }

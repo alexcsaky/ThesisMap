@@ -13,7 +13,7 @@ const B = Object.fromEntries(BANDS.map((b) => [b.id, b]));
 export const WORLD_W = B.options.x + B.options.w;
 
 export const FONT = {
-  word: '400 15px "Newsreader Variable", Georgia, serif',
+  word: '400 16.5px "Newsreader Variable", Georgia, serif',
   label: '600 14px "Inter Variable", system-ui, sans-serif',
   step: '500 13px "Inter Variable", system-ui, sans-serif',
   opt: '600 13.5px "Inter Variable", system-ui, sans-serif',
@@ -49,7 +49,7 @@ export function layout(p) {
       lastGroup = g;
     }
     const lines = wrapText(st.text, FONT.word, B.words.w - 40);
-    const h = 40 + lines.length * 21 + 12;
+    const h = 40 + lines.length * 23 + 12;
     put({ id: `b:${st.id}`, kind: 'word', band: 'words', x: B.words.x, y, w: B.words.w, h, lines, st });
     y += h + 12;
   }
@@ -83,7 +83,7 @@ export function layout(p) {
       const isFocus = p.focus && p.focus.template === s.template && p.focus.step === s.step;
       const lines = wrapText(s.text, FONT.step, B.steps.w - 48);
       const disputed = DISPUTED.has(s.state);
-      const hasState = s.state && s.state !== 'unanswered';
+      const hasState = (s.state && s.state !== 'unanswered') || (results?.gaps || []).some((g) => `s:${g.template}:${g.step}` === s.id);
       let h = 14 + lines.length * 17 + (hasState || isFocus ? 18 : 0) + 12;
       if (isFocus) h += 38; // room for the two routes of the fork
       h = Math.max(h, 44);
@@ -206,10 +206,16 @@ export function layout(p) {
     const order = [...bySid.keys()].sort((x, y) => rankKey(x) - rankKey(y));
     let cursor = oy;
     for (const sid of order) {
-      const list = bySid.get(sid).sort((x, y) => (x.kind === 'gap' ? -1 : y.kind === 'gap' ? 1 : 0) || (x.it?.rank ?? 999) - (y.it?.rank ?? 999) || (x.it?.failedIndex ?? 0) - (y.it?.failedIndex ?? 0));
-      const opts = list.filter((e) => e.kind === 'option');
+      const all = bySid.get(sid).sort((x, y) => (x.kind === 'gap' ? 1 : y.kind === 'gap' ? -1 : 0) || (x.it?.rank ?? 999) - (y.it?.rank ?? 999) || (x.it?.failedIndex ?? 0) - (y.it?.failedIndex ?? 0));
+      const opts = all.filter((e) => e.kind === 'option');
+      // keep every route in view: show the first three options of each, the rest one click away (the shortlist has all)
+      const CAP = 3;
+      const open = p.expanded?.has(`x:${sid}`) || opts.length <= CAP + 1;
+      const shown = open ? opts : opts.slice(0, CAP);
+      const hidden = opts.length - shown.length;
+      const list = [...shown, ...all.filter((e) => e.kind === 'gap')];
       const passing = opts.filter((e) => e.it.r.gate.passed).length;
-      const gapHere = list.some((e) => e.kind === 'gap');
+      const gapHere = all.find((e) => e.kind === 'gap')?.g || null;
       const step = byId[sid];
       // the group starts level with its station if there is room, otherwise right after the previous group
       const top = Math.max(cursor, step ? centre(sid) - 17 : cursor);
@@ -230,6 +236,11 @@ export function layout(p) {
           links.push({ id: `${e.sid}>${n.id}`, kind: 'gap', from: e.sid, to: n.id, template: byId[e.sid].template });
         }
         y += e.h + 8;
+        if (e.kind === 'option' && e === shown[shown.length - 1] && (hidden || (open && opts.length > CAP + 1))) {
+          const mn = put({ id: `m:${sid}`, kind: 'more', band: 'options', x: B.options.x + 14, y, w: B.options.w - 14, h: 30, group: tn.id, hidden, open, total: opts.length });
+          void mn;
+          y += 30 + 8;
+        }
       }
       cursor = y + 22;
     }
