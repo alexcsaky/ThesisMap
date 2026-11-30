@@ -13,7 +13,12 @@
 :root[data-theme="dark"] .dc-term, :root[data-theme="dark"] .dc-resp { --dc-bg: #0a0d12; --dc-bar: #10141b; --dc-line: #242a35; }
 
 /* connections */
-.dc-conns { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.dc-conns { display: grid; gap: 22px; }
+.dc-group-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.dc-group-h h3 { font-size: 13px; font-weight: 600; }
+.dc-group-h span { font-size: 12.5px; color: var(--muted); }
+.dc-conns-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.dc-group.is-optional .dc-conn { background: var(--surface-2); box-shadow: none; }
 .dc-conn { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-2); box-shadow: var(--shadow-1); padding: 16px 18px; min-width: 0; }
 .dc-conn.private { border-color: var(--private-line); }
 .dc-conn.future { background: transparent; border-style: dashed; border-color: var(--line-strong); box-shadow: none; }

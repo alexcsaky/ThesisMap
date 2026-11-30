@@ -23,7 +23,7 @@ function connectionsHtml(st) {
   const fetched = st.data.generated_at ? `<span title="${esc(fmtDateTime(st.data.generated_at))}">${esc(fmtDateTime(st.data.generated_at))}</span>` : 'Not fetched yet';
   const mf = src.manifund || {}, gm = src.grantmaking_ai || {};
   const apiRow = (u) => (u ? `<code class="dc-url">${esc(u)}</code>` : '—');
-  return [
+  const cards = [
     connCard({ mono: 'M', name: 'Manifund', kind: 'Public API · read only', pill: statusPill(mf.count ? 'on' : 'off', mf.count ? 'Connected' : 'No data'),
       body: 'Open AI safety proposals and their platform records: money already moved, earlier projects, reports.',
       rows: [['Open proposals', `<b class="tnum">${num(mf.count ?? 0)}</b>`], ['Fetched', fetched], ['Endpoint', apiRow(mf.api)]],
@@ -46,7 +46,12 @@ function connectionsHtml(st) {
       rows: [['Stored in', '<code>data/local/private/</code>, never committed or sent anywhere']], foot: `<a href="#dc-uploads" data-jump>${icon('upload')}Upload a talent list</a>` }),
     connCard({ mono: icon('link'), cls: 'future', name: "Other funders' stacks", kind: 'Next integration point', pill: statusPill('none', 'Not built'),
       body: 'Each funder connects their own application stack and talent pool through the same endpoints, so an option found in one stack can be surfaced, with permission, to another. Not built yet: the endpoints below are the shape that layer would call.' }),
-  ].join('');
+  ];
+  // Grouped: what the pipeline is built from now, the funder's own (private) stacks, then optional services and the next integration point.
+  const group = (title, sub, list, cls = '') => `<div class="dc-group ${cls}"><div class="dc-group-h"><h3>${esc(title)}</h3><span>${esc(sub)}</span></div><div class="dc-conns-row">${list.join('')}</div></div>`;
+  return group('Sources in use', 'Public listings the pipeline is built from', cards.slice(0, 2))
+    + group('Your stacks', 'Private, on this machine only', cards.slice(4, 6), 'is-private')
+    + group('Services and next integrations', 'Optional layers; each step works without them', [cards[3], cards[2], cards[6]], 'is-optional');
 }
 
 // ---------- private uploads ----------
