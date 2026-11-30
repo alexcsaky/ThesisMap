@@ -105,7 +105,7 @@ export const gapTitle = (g) => `${g.intervention_name} for the step “${g.step_
 
 // The gaps at a glance, in the engine's order (most demand and least open supply first), so the eye goes to the one
 // to commission first: no open option that passes diligence, and the least activity elsewhere.
-function summaryHtml(gaps) {
+export function summaryHtml(gaps, { links = true } = {}) {
   const elsewhere = (g) => {
     const rg = g.literature?.recent_grants;
     const papers = g.literature?.papers_total;
@@ -117,7 +117,7 @@ function summaryHtml(gaps) {
     ${gaps.map((g, i) => `<tr><td class="num">${i + 1}</td><td data-l="Kind of work"><b>${esc(g.intervention_name)}</b><span class="sub">${esc(g.step_label)} · ${esc(g.template_name)}</span></td>
       <td data-l="Open pipeline"><span class="verdict ${g.supply_passing ? 'neutral' : 'dissent'}">${g.supply_passing ? 'thin' : 'unfilled'}</span><span class="sub">${g.supply_passing ? `${plural(g.supply_passing, 'option passes', 'options pass')} diligence` : 'nothing passes diligence'}</span></td>
       <td data-l="Elsewhere">${esc(g.gap_level || 'not checked')}<span class="sub">${esc(elsewhere(g))}</span></td>
-      <td>${i === first ? '<b>Commission first</b><br>' : ''}<a class="nowrap" href="#/unfilled" data-gap="${i}">Terms of reference</a></td></tr>`).join('')}
+      <td>${i === first ? '<b>Commission first</b>' : ''}${links ? `${i === first ? '<br>' : ''}<a class="nowrap" href="#/unfilled" data-gap="${i}">Terms of reference</a>` : ''}</td></tr>`).join('')}
     </tbody></table></div>
     <p class="plain" style="margin-top:6px">“Unfilled” means no open application that passes diligence does this kind of work on this step; “elsewhere” is what public grants and papers show others doing nearby. Terms of reference are starting points, not recommendations to fund.</p></section>`;
 }

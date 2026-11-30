@@ -2,7 +2,7 @@
 // a committee paper for every opportunity decided or allocated, the unfilled mandates and the minutes, as one document that prints on
 // A4 with a page break between parts. Everything is drawn from the same session and results as the other screens.
 import { $, esc, money, pct, dateTime, dateOnly, timeOnly, skeleton, checkSummary, jumpTo , decisionName , scenarioLabel , gateLabel } from '../util.js';
-import { gapTitle } from './unfilled.js';
+import { gapTitle, summaryHtml } from './unfilled.js';
 import { state, portfolio, loadResults, decisionFor, rankOf, templateName, stepLabel, fetchItem } from '../state.js';
 import { mandateDoc } from './mandate.js';
 import { paperDoc } from './paper.js';
@@ -95,6 +95,7 @@ export function render(el) {
   const decs = s.decisions || [];
   const gaps = `<article class="sheet pack-sheet" id="pk-gaps"><div class="doc-kicker"><span>Part 6</span><span>Unfilled mandates · terms of reference are starting points, not recommendations to fund</span></div>
     <h2 class="doc-title">Unfilled mandates</h2>
+    ${(R.gaps || []).length ? summaryHtml(R.gaps, { links: false }).replace('<span class="no">1</span><h2>At a glance</h2>', '<h2>At a glance</h2>') : ''}
     ${(R.gaps || []).length ? R.gaps.map((g, i) => `<section class="doc-sec"><h3><span class="no">6.${i + 1}</span>${esc(gapTitle(g))}<span class="plain">${esc(g.template_name)} · ${esc(g.step_label)}</span></h3>
       <p class="doc-body" style="font-size:14px">${esc(g.what)}</p>
       <p class="small"><b>Why it is unfilled.</b> ${esc(String(g.why_gap || '').replace(/\b1 open options that pass\b/, '1 open option that passes').replace(/\b1 open option that pass\b/, '1 open option that passes'))}</p>
