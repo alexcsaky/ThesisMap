@@ -26,7 +26,7 @@ Global: command palette (Ctrl/Cmd K) for screens, opportunities and actions; sys
 ## Type
 
 - Interface: **Inter Variable**, base 14px/20px, tabular figures (`tnum`) on every number and table.
-- Funder's words: **Source Serif 4 Variable, italic**. Used for nothing else, so it reads as "this is what you said".
+- Funder's words: **Source Serif 4 Variable, italic**. Used for nothing else, so it reads as "this is what you said". A phrase a threat-model match rests on is set this way only if the funder actually wrote it; a library keyword matched loosely is plain text in a dashed outline (`.tool-kw`), with screen-reader text saying it is not their exact words.
 - Code and API: **JetBrains Mono Variable**, 12.5px.
 - Scale: 11 (overline, caps +0.06em) · 12 (meta) · 13 (table, secondary) · 14 (body) · 16 (section title) · 20 (page title) · 28 (KPI figure) · 32 (hero).
 - Weights: 400 body, 500 labels and table heads, 600 titles and figures.
@@ -58,7 +58,7 @@ One accent (cobalt). Status colours are reserved for gate and claim statuses.
 
 ## Components
 
-App shell (sidebar, top bar, status foot) · page header (title, description, actions) · KPI tile (figure, label, delta line, link) · card · data table (sticky head, sortable, tabular numerals, row hover, keyboard row focus) · saved-view tabs · filter chips and selects · badge (status colours only) · gate check list · fit meter (separate from gate, never merged) · claims table · quote (funder's words) · inference block (dashed, labelled "Tool inference") · stepper · crux card (standard view, source, crux question) · lock card (first read) · timeline · code block with copy · endpoint card with "Send request" · upload slot · command palette · toast · skeleton · empty state · drawer for the research wait.
+App shell (sidebar, top bar, status foot) · page header (title, description, actions) · KPI tile (figure, label, delta line, link) · card · data table (sticky head, sortable, tabular numerals, row hover, keyboard row focus) · saved-view tabs · filter chips and selects · badge (status colours only) · gate check list · fit meter (separate from gate, never merged) · claims table · quote (funder's words) · inference block (dashed, labelled "Tool inference") · stepper · crux card (standard view, source, crux question) · lock card (first read) · timeline · code block with copy · endpoint card with "Send request" · upload slot · command palette · toast · skeleton · empty state · drawer for the research wait · library keyword chip (dashed, muted; not the funder's words) · "Not marked by you" badge (a threat model the funder left unmarked, which still counts) · "Fit rests on this" marker on the path the fit score uses · "No verified record" note under a gate pass with no platform record.
 
 ## Three moments that should make the viewer sit up
 
