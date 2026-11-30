@@ -9,7 +9,7 @@ export function evidenceOf(r, dataAsOf = null) {
   const checks = r.gate?.checks || [];
   const count = (res) => checks.filter((c) => c.result === res).length;
   const s = o.signals || {};
-  const verified = [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].filter((v) => v.status === 'verified').length;
+  const verified = [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].filter((v) => v.status === 'verified' && v.kind !== 'origin').length; // import records are provenance
   const R = o._research || null;
   return {
     gate_passed: !!r.gate?.passed,

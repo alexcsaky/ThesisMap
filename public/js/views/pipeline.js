@@ -37,7 +37,8 @@ export function update(what) {
 
 export function verifiedCount(o) {
   const s = o.signals || {};
-  return [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].filter((v) => v.status === 'verified').length;
+  // An import record (kind 'origin': where the listing came from) is verified provenance, not a track-record item.
+  return [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].filter((v) => v.status === 'verified' && v.kind !== 'origin').length;
 }
 export const statedCount = (o) => (o.claims || []).filter((c) => c.text).length;
 // Everything the applicant asserts that the papers mark "claimed by applicant": the application's own fields plus the

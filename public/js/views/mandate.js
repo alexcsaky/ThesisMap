@@ -101,6 +101,9 @@ function paintThread() {
 }
 
 function turnHtml(t, live) {
+  // Marks on the threat models are buttons the funder pressed; the engine writes them out as a line. Shown as a
+  // recorded choice, not as a quotation, since the funder did not type those words.
+  if (t.role === 'funder' && t.stage === 'confirm') return `<div class="turn funder choice"><div class="who">${state.session.persona ? 'Demo funder' : 'You'} · ${esc(timeOnly(t.at))} · recorded choice</div><div class="txt">${esc(t.text)}</div></div>`;
   if (t.role === 'funder') return `<div class="turn funder"><div class="who">${state.session.persona ? 'Demo funder' : 'You'} · ${esc(timeOnly(t.at))}</div><div class="txt">${esc(t.text)}</div></div>`;
   let h = `<div class="turn tool"><div class="who">ThesisMap</div><div class="txt">${esc(t.text)}</div>`;
   if (t.card?.type === 'crux') {

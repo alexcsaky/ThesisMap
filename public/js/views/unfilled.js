@@ -52,8 +52,8 @@ function paint() {
   ${gaps.length ? gaps.map((g, i) => `
   <article class="tor" aria-labelledby="gap-${i}">
     <div>
-      <div class="ref">Unfilled mandate ${i + 1} · missing kind of work: ${esc(g.intervention_name.toLowerCase())} · on the step “${esc(g.step_label)}” (${esc(g.template_name)})</div>
-      <h2 id="gap-${i}">${esc(g.title)}</h2>
+      <div class="ref">Unfilled mandate ${i + 1} · ${esc(g.template_name)}</div>
+      <h2 id="gap-${i}">${esc(gapTitle(g))}</h2>
       <p class="doc-body" style="font-size:15px">${esc(g.what)}</p>
       <p class="small"><b>Why it is unfilled.</b> ${esc(String(g.why_gap || '').replace(/\b1 open options? that pass\b/, '1 open option that passes').replace(/\(1 including those that fail it\)/, '(1 including any that fail it)').replace(/^0 open options that pass the quality gate address\b/, 'No open option that passes the quality gate addresses').replace(/\(0 including those that fail it\)/, '(none, even counting those that fail it)'))}${(() => { const n = state.results.shortlist.filter((x) => x.fit.paths.some((p) => p.template === g.template && p.step === g.step)).length; return n ? ` The pipeline does hold ${n} ${n === 1 ? 'opportunity' : 'opportunities'} on this step through other kinds of work; what is missing is ${esc(g.intervention_name.toLowerCase())}.` : ''; })()}</p>
       <div class="kicker" style="margin:14px 0 4px">Draft terms of reference</div>
@@ -96,3 +96,7 @@ export function update(what) {
   if (what === 'results') { render(el); return true; }
   return false;
 }
+
+// The engine's gap titles are templated ("Oversight methods that still work at “…”"); the committee names the kind of
+// work and the step plainly instead.
+export const gapTitle = (g) => `${g.intervention_name} for the step “${g.step_label}”`;

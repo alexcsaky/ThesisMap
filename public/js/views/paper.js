@@ -83,7 +83,7 @@ function repsHtml(x, fn) {
   // most telling research verdict), so the summary is a fair sample, not only the verified rows.
   const row = (a, b, c, keep = false) => `<tr${keep ? ' class="brief-keep"' : ''}><td data-l="Representation"><span class="rep-t">${a}</span></td><td data-l="Status">${b}</td><td data-l="Source">${c}</td></tr>`;
   let nRec = 0, nClaim = 0;
-  for (const v of rec) rows.push(row(`${esc(v.text)}${v.verified_by ? `<span class="sub">${esc(v.verified_by)}</span>` : ''}`, statusMark(v.status), o.private ? `Your records${fn.ref(v.source_url, 'Your records')}` : `Platform record${fn.ref(v.source_url, 'Platform record')}`, nRec++ < 2));
+  for (const v of rec) rows.push(row(`${esc(v.text)}${v.verified_by ? `<span class="sub">${esc(v.verified_by)}${v.kind === 'origin' ? ' · provenance, not counted as a track record' : ''}</span>` : ''}`, statusMark(v.status), o.private ? `Your records${fn.ref(v.source_url, 'Your records')}` : `Platform record${fn.ref(v.source_url, 'Platform record')}`, v.kind !== 'origin' && nRec++ < 2));
   for (const c of (o.claims || []).filter((c) => hasText(c.text))) rows.push(row(`<b>${esc(c.label)}.</b> ${esc(unmd(c.text))}`, claimedMark(), `Application${fn.ref(c.source_url, `Application on ${o.source_label}`)}`, nClaim++ < 1));
   const R = x.research;
   const RANK = { contradicted: 0, supported: 1, 'partly supported': 2, 'not found': 3, 'could not check': 4 };
@@ -287,7 +287,14 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
       ${(o.platform_tags || []).length ? `<p class="plain">Platform tags: ${o.platform_tags.map(esc).join(', ')}</p>` : ''}`)}
     ${sec('2', id('p-diligence'), 'Due diligence', 'The quality gate: pass or fail, check by check', `<ul class="checklist">${g.checks.map((c) => { const st = checkState(c, g); return `<li>${CHECK_MARK[st] || ''}<div><span class="lab">${esc(c.id === 'track' ? 'Track record' : c.label)}.</span>${st === 'waived' ? '<span class="waived-tag">waived: small ask</span>' : ''} <span class="why">${esc(reasonText(c))}</span></div></li>`; }).join('')}</ul>
       <p class="plain" style="margin-top:8px">An opportunity passes only if no applicable check fails. A good idea from a team that cannot use the money well is not fundable, so diligence is a gate, not a weight. <a href="#/pipeline/policy">The diligence policy</a> sets out every rule and threshold.</p>
-      ${(x.reliability || []).length ? `<p class="small">External reliability: ${x.reliability.map((r) => `${esc(r.name)} (${esc(r.role)}): ${esc(r.status === 'complete' ? r.label : r.status === 'little_public_record' ? 'little public record' : r.label)}`).join('; ')}</p>` : ''}`)}
+      ${(() => {
+        const rel = x.reliability || [];
+        if (!rel.length) return '';
+        const lab = (r) => (r.status === 'complete' ? r.label : r.status === 'little_public_record' ? 'little public record' : r.label);
+        // When the service is not connected every body reads the same: say it once and name the bodies.
+        if (rel.every((r) => r.status !== 'complete' && lab(r) === lab(rel[0]))) return `<p class="small">External reliability: ${esc(lab(rel[0]))} for ${rel.map((r) => `${esc(r.name)} (${esc(r.role)})`).join(', ')}.</p>`;
+        return `<p class="small">External reliability: ${rel.map((r) => `${esc(r.name)} (${esc(r.role)}): ${esc(lab(r))}`).join('; ')}</p>`;
+      })()}`)}
     ${sec('3', id('p-alignment'), 'Fit to the mandate', 'From the funder\'s words to this opportunity', alignmentHtml(x) + briefScenarios(x))}
     ${sec('4', id('p-reps'), 'Representations', 'What is claimed, against what is verified or supported', `${reps}<p class="brief-note">One-page summary: a sample of the representations. Risks, what would change the view, the research record and the numbered sources are in the full paper.</p>`)}
     ${sec('5', id('p-risks'), 'Risks', 'Drawn from diligence and the research record', risks.length ? `<ul class="risk-list">${risks.map((r) => `<li>${r}</li>`).join('')}</ul>` : '<p class="empty-line">No risk flags from diligence or research.</p>')}
