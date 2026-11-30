@@ -39,4 +39,10 @@ No key is needed. Press **Play demo** in the left rail to watch the fictional fu
 
 ## Waiting on Alex
 
-(Completed at hand-over.)
+Defaults were chosen so the work could carry on; each is reversible.
+
+1. **Allocator sizing for small-ask waivers (engine, not changed).** The shared allocator (`src/portfolio.js`) sizes a grant at about the typical ticket even when the opportunity passed diligence only by the small-ask waiver: in the demo, 7 of 12 positions ($137k of $277k) are waived passes sized above the $10k ceiling, AgentDojo at $40k on a $5k minimum. Default: engine unchanged, because the engine is shared across versions. This version flags it in the allocation, adds a risk line to the paper, records the tested ask in the minutes, and asks for confirmation before a fund decision above the ceiling is minuted. Decide whether the allocator should cap waived positions at the ceiling, or leave them out.
+2. **CSV exports neutralise formulas (small behaviour change).** The decision-log and blind-set CSVs now prefix text cells that start with = + - @ with an apostrophe (`src/csv.js`), so a funder's note or an applicant's title cannot run as a spreadsheet formula. Shapes are unchanged; only such cells differ.
+3. **Clear the session store before demoing on a machine used for testing.** `data/local/sessions/` is git-ignored, so a fresh clone starts empty; the Minutes list hides unfinished drafts by default either way.
+4. **GitHub token for research.** Repository claims show "could not check" because GitHub answers HTTP 401 to unauthenticated requests from the server; set `GITHUB_TOKEN` to check them. Papers now say which lookups failed instead of footnoting them as sources.
+5. **Build step.** None added (plain ES modules, no framework); none needed for this version.
