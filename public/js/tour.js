@@ -57,6 +57,8 @@ export function startTour({ beats: n, exit }) {
   on(window, 'scroll', place, true);
   drawDots(); drawPlay();
   loop();
+  // Keyboard users start on the controls, not on the top bar's Stop button (Space there would end the demo).
+  requestAnimationFrame(() => $('[data-t="play"]', root)?.focus({ preventScroll: true }));
 }
 
 export function endTour() {
@@ -65,6 +67,7 @@ export function endTour() {
   root?.remove(); root = null; current = null;
   document.documentElement.classList.remove('touring');
   delete document.documentElement.dataset.tourBeat;
+  delete document.documentElement.dataset.tourId;
   if (release) { const r = release; release = null; r(); }
 }
 
@@ -75,6 +78,8 @@ function setMode(m) {
   root?.querySelectorAll('[data-m]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
   if (m === 'step') paused = false;
   drawPlay();
+  // Switching to Auto at the live beat starts its dwell.
+  if (m === 'auto' && release && view === beats.length - 1) autoDwell(view);
 }
 function togglePause() {
   if (mode === 'step') { next(); return; }
@@ -111,7 +116,8 @@ export async function beat(def) {
   let el = await waitFor(def);
   if (!root) return;
   if (def.settle) { await sleep(def.settle); el = await waitFor(def); if (!root) return; }
-  beats.push({ ...def }); view = beats.length - 1;
+  // Remember where the beat was shown, so Back can return to it from another screen.
+  beats.push({ ...def, route: def.route || location.hash }); view = beats.length - 1;
   await show(beats[view], el);
   await new Promise((resolve) => {
     release = resolve;
@@ -162,9 +168,11 @@ function find(def) {
 async function show(b, el = null) {
   current = b;
   document.documentElement.dataset.tourBeat = String(beats.indexOf(b) + 1);
+  document.documentElement.dataset.tourId = b.id || '';
   el = el || await waitFor(b);
   if (!root || current !== b) return;
-  el.scrollIntoView({ block: b.block || 'center', behavior: reduced() ? 'auto' : 'smooth' });
+  // On a phone the caption is a sheet at the foot, so the region goes to the top of the screen.
+  el.scrollIntoView({ block: innerWidth < 700 ? 'start' : (b.block || 'center'), behavior: reduced() ? 'auto' : 'smooth' });
   if (!$('.tour-cap-t', cap)) { cap.innerHTML = '<p class="tour-cap-t"></p><span class="tour-cap-n"></span>'; cap.classList.remove('is-end'); root.classList.remove('is-end'); }
   $('.tour-cap-t', cap).textContent = b.caption;
   $('.tour-cap-n', cap).textContent = `${beats.indexOf(b) + 1} / ${total}`;
@@ -190,24 +198,40 @@ function place() {
   const el = find(current);
   if (!el) return;
   const pad = 8, vw = innerWidth, vh = innerHeight, barH = bar.offsetHeight + 24;
-  let r = el.getBoundingClientRect();
-  const top = Math.max(r.top - pad, 8), bottom = Math.min(r.bottom + pad, vh - barH);
+  const r = el.getBoundingClientRect();
+  // Never light the sticky top bar: the hole starts below it.
+  const head = document.querySelector('.topbar')?.getBoundingClientRect().bottom || 0;
+  const phone = vw < 700;
+  if (phone) cap.style.width = `${vw - 32}px`;
+  const floor = phone ? vh - barH - (cap.offsetHeight || 80) - 12 : vh - barH;
+  const top = Math.max(r.top - pad, head + 4), bottom = Math.min(r.bottom + pad, floor);
   const left = Math.max(r.left - pad, 8), right = Math.min(r.right + pad, vw - 8);
-  const h = Math.max(0, bottom - top), w = Math.max(0, right - left);
-  Object.assign(hole.style, { top: `${top}px`, left: `${left}px`, width: `${w}px`, height: `${h}px` });
-  // Caption beside the region, never over it: right, then left, then below, then above; on a phone, a sheet above the bar.
-  const cw = Math.min(360, vw - 32), ch = cap.offsetHeight || 80, gap = 16;
+  let holeBottom = bottom;
+  // Caption beside the region, never over it: right, left, below, above, then docked in the free strip left of the
+  // region (the sidebar column); failing all, docked above the control bar with the hole cut short above it.
+  // On a phone it is always a sheet above the bar.
+  const gap = 16, minY = head + 8, maxY = vh - barH;
+  const fits = (x, y, cw, ch) => x >= 8 && x + cw <= vw - 8 && y >= minY && y + ch <= maxY && (x + cw <= left || x >= right || y + ch <= top || y >= bottom);
+  const measure = (cw) => { cap.style.width = `${cw}px`; return cap.offsetHeight || 80; };
   let cx, cy;
-  if (vw < 700) { cx = 16; cy = vh - barH - ch - 8; cap.style.width = `${vw - 32}px`; }
+  if (phone) { const ch = measure(vw - 32); cx = 16; cy = vh - barH - ch - 8; }
   else {
-    cap.style.width = `${cw}px`;
-    const midY = Math.min(Math.max(top, 16), vh - barH - ch - 8);
-    if (vw - right - gap >= cw + 16) { cx = right + gap; cy = midY; }
-    else if (left - gap >= cw + 16) { cx = left - gap - cw; cy = midY; }
-    else if (vh - barH - bottom - gap >= ch + 8) { cx = Math.min(Math.max(left, 16), vw - cw - 16); cy = bottom + gap; }
-    else if (top - gap >= ch + 8) { cx = Math.min(Math.max(left, 16), vw - cw - 16); cy = top - gap - ch; }
-    else { cx = vw - cw - 16; cy = vh - barH - ch - 8; }
+    let cw = Math.min(360, vw - 32), ch = measure(cw);
+    const yBeside = Math.min(Math.max(top, minY), maxY - ch - 8);
+    const xUnder = Math.min(Math.max(left, 16), vw - cw - 16);
+    const tries = [[right + gap, yBeside], [left - gap - cw, yBeside], [xUnder, bottom + gap], [xUnder, top - gap - ch]];
+    const hit = tries.find(([x, y]) => fits(x, y, cw, ch));
+    if (hit) [cx, cy] = hit;
+    else if (left - gap - 16 >= 200) {
+      cw = Math.min(360, left - gap - 16); ch = measure(cw);
+      cx = 16; cy = Math.min(Math.max(top, minY), maxY - ch - 8);
+    } else {
+      cx = vw - cw - 16; cy = maxY - ch - 8;
+      holeBottom = Math.min(bottom, cy - 8);
+    }
   }
+  const h = Math.max(0, holeBottom - top), w = Math.max(0, right - left);
+  Object.assign(hole.style, { top: `${top}px`, left: `${left}px`, width: `${w}px`, height: `${h}px` });
   cap.style.transform = `translate(${Math.round(cx)}px, ${Math.round(cy)}px)`;
 }
 export const tourBeatCount = () => beats.length;

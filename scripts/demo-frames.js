@@ -42,9 +42,50 @@ async function startServer() {
   child.kill(); throw new Error('server did not start');
 }
 
+// What each beat names: these must be inside the viewport and not covered (by the caption, the top bar or the bar).
+const MUST = {
+  goal: ['#th-scroll .turn.funder .bubble'],
+  words: ['#th-panel [data-sec="change"] h3', '#th-panel [data-sec="change"] .words'],
+  models: ['.confirm-card .tm-opt'],
+  crux: ['.crux-card:not(.is-past) a[href^="http"]'],
+  pushback: ['.pushback-card .pb-label', '.pushback-card a[href^="http"]'],
+  lock: ['.locked-card .lk-title'],
+  funnel: ['.ov-funnel .kpi .label'],
+  compare: ['.ov-cmp h2'],
+  gate: ['#op-det-gate summary', '#op-det-gate .gate-list > li'],
+  fit: ['.op-blk-fit'],
+  claims: ['#op-det-claims summary', '#op-det-claims .badge'],
+};
+/** Geometry of the lit beat: the caption never overlaps the hole, the hole never takes in the top bar or the control
+ *  bar, and what the beat names is on screen and uncovered. Returns a list of problems (empty when right). */
+export async function beatGeometry(page) {
+  return page.evaluate((MUST) => {
+    const out = [];
+    const R = (el) => el?.getBoundingClientRect();
+    const hit = (a, b) => a && b && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+    const hole = R(document.querySelector('.tour-hole')), cap = R(document.querySelector('.tour-cap')), bar = R(document.querySelector('.tour-bar')), top = R(document.querySelector('.topbar'));
+    const id = document.documentElement.dataset.tourId;
+    if (hit(cap, hole)) out.push(`caption overlaps the lit region (${id})`);
+    if (top && top.height && hit(top, hole)) out.push(`the lit region takes in the top bar (${id})`);
+    if (hit(bar, hole)) out.push(`the lit region runs under the control bar (${id})`);
+    for (const sel of MUST[id] || []) {
+      const el = [...document.querySelectorAll(sel)].filter((x) => x.getClientRects().length).at(sel.includes('turn.funder') ? -1 : 0);
+      if (!el) { out.push(`${id}: ${sel} not on the page`); continue; }
+      const r = el.getBoundingClientRect();
+      const cx = Math.min(Math.max(r.left + 6, 0), innerWidth - 1), cy = Math.min(Math.max(r.top + Math.min(r.height / 2, 10), 0), innerHeight - 1);
+      if (r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) { out.push(`${id}: ${sel} is off screen`); continue; }
+      const at = document.elementFromPoint(cx, cy);
+      if (!at || !(el.contains(at) || at.contains(el))) out.push(`${id}: ${sel} is covered by ${at ? at.className || at.tagName : 'nothing'}`);
+      if (hole && !(cx >= hole.left && cx <= hole.right && cy >= hole.top && cy <= hole.bottom)) out.push(`${id}: ${sel} is outside the lit region`);
+    }
+    return out;
+  }, MUST);
+}
+
 export async function playGuided(page, { label, out = null, step = false, timeout = 240000 } = {}) {
   const t0 = Date.now();
-  await page.click('#demo-btn');
+  // Step mode is driven by the keyboard only: Enter on the demo button, then → and Space.
+  if (step) { await page.focus('#demo-btn'); await page.keyboard.press('Enter'); } else await page.click('#demo-btn');
   let last = 0, shots = 0;
   const seen = [];
   while (Date.now() - t0 < timeout) {
@@ -52,8 +93,11 @@ export async function playGuided(page, { label, out = null, step = false, timeou
     if (!st.active && last) { fail(`[${label}] the demo ended early after beat ${last}`); break; }
     if (st.beat !== last && (st.lit || st.end)) {
       last = st.beat;
-      await page.waitForTimeout(450); // let the scroll and the spotlight settle
+      // Let the scroll and the spotlight settle: the hole has the same box twice in a row.
+      let prev = '';
+      for (let i = 0; i < 30; i++) { await page.waitForTimeout(120); const box = await page.evaluate(() => { const r = document.querySelector('.tour-hole')?.getBoundingClientRect(); const c = document.querySelector('.tour-cap')?.getBoundingClientRect(); return r ? [r.top, r.left, r.width, r.height, c?.top, c?.left].map(Math.round).join() : ''; }); if (box === prev) break; prev = box; }
       seen.push(`${st.beat}: ${st.cap}`);
+      if (st.lit) for (const g of await beatGeometry(page)) fail(`[${label}] beat ${st.beat}: ${g}`);
       if (out) { await page.screenshot({ path: join(out, `${label}-${String(st.beat).padStart(2, '0')}.png`) }); shots++; }
       if (st.end) break;
       if (step) { await page.waitForTimeout(300); await page.keyboard.press(st.beat % 2 ? 'ArrowRight' : 'Space'); }

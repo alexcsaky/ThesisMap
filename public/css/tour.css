@@ -6,7 +6,8 @@
   border-radius: var(--r-2);
   box-shadow: 0 0 0 2px var(--accent), 0 0 0 200vmax rgba(10, 12, 18, .58);
   opacity: 0;
-  transition: opacity 200ms cubic-bezier(.2, .8, .2, 1), top 240ms cubic-bezier(.2, .8, .2, 1), left 240ms cubic-bezier(.2, .8, .2, 1), width 240ms cubic-bezier(.2, .8, .2, 1), height 240ms cubic-bezier(.2, .8, .2, 1);
+  /* Only the light fades; its edges track the region every frame (a lagging edge reads as a jump while scrolling). */
+  transition: opacity 200ms cubic-bezier(.2, .8, .2, 1);
 }
 .tour.is-lit .tour-hole { opacity: 1; }
 :root[data-theme="dark"] .tour-hole { box-shadow: 0 0 0 2px var(--accent), 0 0 0 200vmax rgba(0, 0, 0, .66); }
@@ -68,3 +69,5 @@
   .tour-hole, .tour-cap, .tour-btn, .tour-dots li { transition: none; }
   .tour-wait svg { animation: none; }
 }
+/* While touring, scrolled regions clear the sticky top bar and the control bar. */
+html.touring * { scroll-margin-top: 76px; scroll-margin-bottom: 96px; }
