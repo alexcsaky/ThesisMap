@@ -191,12 +191,24 @@ function gateHtml(x) {
 }
 
 // Ties the option to the funder's locked first read: the kinds of work they named before seeing anything.
+// The arithmetic behind the fit score, from the figures on this card (config/ranking.json holds the weights).
+function fitMath(f) {
+  const per = f.per_template || [];
+  const parts = per.filter((t) => t.weight > 0).map((t) => ({ w: t.weight, v: t.weight * (t.tfit || 0) }));
+  const maxPart = Math.max(0, ...parts.map((p) => p.v));
+  const sumW = per.reduce((a, t) => a + (t.weight || 0), 0) || 1;
+  const avg = parts.reduce((a, p) => a + p.v, 0) / sumW;
+  const factor = f.threat_fit ? f.score / f.threat_fit : null;
+  const r = (v) => Math.round(v * 100);
+  return `<b>How the ${r(f.score)} is made.</b> Threat fit ${r(f.threat_fit)} = 0.8 × the strongest threat model (${r(maxPart)}, its score × its weight) + 0.2 × the weighted average across your threat models (${r(avg)}). Fit ${r(f.score)} = threat fit ${r(f.threat_fit)} × size factor ${factor != null ? factor.toFixed(2) : '—'}, where the size factor falls when the ask does not suit your grant size.`;
+}
+
 // Counterfactual: would others fund this anyway? Public signals only, the same rule the portfolio uses.
 function othersHtml(x) {
   const o = x.others_likely;
   if (!o) return '';
   const L = { high: 'High', medium: 'Medium', low: 'Low' }[o.level] || o.level;
-  return `<div class="op-fr op-others">${icon('users')}<span>Others likely to fund it anyway: <b>${esc(L)}</b>. <span class="muted">${o.reasons.length ? esc(o.reasons.join('; ')) : 'No public sign of other funders (pending offers, money raised, endorsements).'} Your grant counts for more where this is low.</span></span></div>`;
+  return `<div class="op-fr op-others">${icon('users')}<span>Others likely to fund it anyway: <b>${esc(L)}</b>. <span class="muted">${o.reasons.length ? esc(`${o.reasons.join('; ').replace(/^./, (c) => c.toUpperCase())}.`) : 'No public sign of other funders (pending offers, money raised, endorsements).'} Your grant counts for more where this is low.</span></span></div>`;
 }
 
 function firstReadLink(x) {
@@ -235,7 +247,7 @@ function fitHtml(x) {
         <div class="op-part"><div class="k">Size fit</div><div class="v"><b>${fit100(f.size_fit)}</b>${meter(f.size_fit, 'Size fit')}</div><div class="d">${esc(f.size_reason || '')}</div></div>
         ${per ? `<div class="op-part"><div class="k">By threat model</div><ul class="op-per">${per}</ul></div>` : ''}
       </div>
-      <p class="op-note">Fit is the threat fit, scaled down when the ask does not suit your grant size.</p>
+      <p class="op-note op-math">${fitMath(x.fit)}</p>
       ${firstReadLink(x)}
       ${othersHtml(x)}
       ${paths.length ? `<h3 class="op-h3">How it connects <span class="pill-count">${num(paths.length)}</span></h3><ol class="op-paths">${first}</ol>${rest ? `<details class="disclose op-morepaths"><summary>${plural(paths.length - 3, 'more path')}</summary><ol class="op-paths">${rest}</ol></details>` : ''}` : '<p class="muted op-none">No step in your threat models matched this listing.</p>'}
