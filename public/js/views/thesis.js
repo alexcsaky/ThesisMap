@@ -28,7 +28,7 @@ export async function render(host) {
     <div class="titles"><h1>Thesis</h1><p class="desc">A short conversation about what you want to change, how you think AI goes wrong and what you give. Your words are kept verbatim in the thesis panel; anything the tool infers is labelled.</p></div>
     <div class="actions"><button class="btn" data-new>${icon('plus')}New thesis</button></div>
   </div>
-  <ol class="stepper th-stepper" id="th-stepper" aria-label="Progress"></ol>
+  <div class="th-steps"><div class="th-steplabel" id="th-steplabel" aria-hidden="true"></div><ol class="stepper th-stepper" id="th-stepper" aria-label="Progress"></ol></div>
   <div class="th-grid">
     <section class="card th-convo" aria-label="Conversation">
       <div class="th-scroll" id="th-scroll"><div class="th-turns" id="th-turns" aria-live="polite" aria-relevant="additions"></div><div class="th-typing hidden" id="th-typing" aria-hidden="true"><span class="ava">${brandMark}</span><span class="dots"><i></i><i></i><i></i></span></div></div>
@@ -85,6 +85,8 @@ function phaseIndex(stage) { return Math.max(0, PHASES.findIndex((p) => p.stages
 function drawStepper(s) {
   const cur = phaseIndex(s.stage);
   const done = s.stage === 'results';
+  const lbl = $('#th-steplabel');
+  if (lbl) lbl.textContent = done ? 'All 7 steps done · first read locked' : `Step ${cur + 1} of ${PHASES.length} · ${PHASES[cur].label}`;
   $('#th-stepper').innerHTML = PHASES.map((p, i) => {
     const cls = done || i < cur ? 'done' : i === cur ? 'current' : '';
     const n = cls === 'done' ? icon(i === PHASES.length - 1 ? 'lock' : 'check') : i + 1;

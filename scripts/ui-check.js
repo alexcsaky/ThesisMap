@@ -8,7 +8,8 @@
 //   node scripts/ui-check.js --quick    # desktop light only
 //   node scripts/ui-check.js --video    # also record docs/overnight/walkthrough.webm of the desktop run
 import { spawn } from 'node:child_process';
-import { mkdirSync, readdirSync, unlinkSync, renameSync, existsSync, statSync } from 'node:fs';
+import { mkdirSync, readdirSync, unlinkSync, renameSync, existsSync, statSync, mkdtempSync, symlinkSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -31,14 +32,18 @@ const ok = (msg) => log(`  ✓ ${msg}`);
 async function startServer() {
   if (process.env.BASE) return { base: process.env.BASE.replace(/\/$/, ''), stop: () => {} };
   const port = 3300 + Math.floor(Math.random() * 500);
-  const env = { ...process.env, PORT: String(port) };
+  // A fresh state directory, so screenshots show one clean demo thesis rather than every earlier test run.
+  // The fetch cache is linked in, so nothing extra is fetched from outside.
+  const state = mkdtempSync(join(tmpdir(), 'thesismap-uicheck-'));
+  if (existsSync(join(ROOT, 'data', 'cache'))) symlinkSync(join(ROOT, 'data', 'cache'), join(state, 'cache'));
+  const env = { ...process.env, PORT: String(port), THESISMAP_STATE_DIR: state };
   delete env.THESISMAP_ANTHROPIC_API_KEY; delete env.ANTHROPIC_API_KEY;
   const child = spawn(process.execPath, [join(ROOT, 'src', 'server.js')], { env, stdio: ['ignore', 'pipe', 'pipe'] });
   let errBuf = '';
   child.stderr.on('data', (d) => { errBuf += d; });
   const base = `http://localhost:${port}`;
   for (let i = 0; i < 60; i++) {
-    try { const r = await fetch(`${base}/api/status`); if (r.ok) return { base, stop: () => child.kill() }; } catch { /* not up yet */ }
+    try { const r = await fetch(`${base}/api/status`); if (r.ok) return { base, stop: () => { child.kill(); try { rmSync(state, { recursive: true, force: true }); } catch { /* temp dir */ } } }; } catch { /* not up yet */ }
     await new Promise((r) => setTimeout(r, 150));
   }
   child.kill();
@@ -57,6 +62,7 @@ const ORDER = {};
 async function shot(page, name, device, theme, { full = true } = {}) {
   if (!(name in ORDER)) ORDER[name] = String(++shotN).padStart(2, '0');
   const file = `${ORDER[name]}-${name}-${device}-${theme}.png`;
+  await page.mouse.move(1, 1).catch(() => {});
   await page.screenshot({ path: join(OUT, file), fullPage: full, animations: 'disabled' });
   return file;
 }

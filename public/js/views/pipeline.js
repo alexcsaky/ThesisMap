@@ -179,9 +179,9 @@ function rowHtml(r, view, from, now) {
     <td class="c-gate" data-label="Quality gate">
       <div class="pl-gate" title="${esc(gateTitle)}">
         <span class="pl-verdict ${g.passed ? 'pass' : 'fail'}">${icon(g.passed ? 'check' : 'x')}${g.passed ? 'Pass' : 'Fail'}</span>
-        ${gateDots(g.checks)}
+        ${gateDots(g.checks.map((c) => (c.id === 'track' && c.result === 'pass' && g.little_public_record ? { ...c, result: 'unknown' } : c)))}
       </div>
-      ${r.fallback ? '<span class="badge warn sm pl-fb" title="Possibly low quality, but the only close match">Fallback</span>' : g.little_public_record ? '<span class="pl-sub">Little public record</span>' : ''}
+      ${r.fallback ? '<span class="badge warn sm pl-fb" title="Possibly low quality, but the only close match">Fallback</span>' : g.little_public_record ? '<span class="pl-sub pl-lpr" title="No verified prior grants, platform funding or endorsements found">Little public record</span>' : ''}
     </td>
     <td class="c-fit" data-label="Fit">${fitMeter(r.fit.score)}</td>
     <td class="c-addr" data-label="Addresses">${r.best ? `<div class="pl-step clamp-2">${esc(r.best.step_label)}</div><div class="pl-sub truncate">${esc(r.best.template_name)}</div>` : '<span class="faint">No step matched</span>'}</td>
@@ -310,7 +310,7 @@ export async function render(host, { query = {} } = {}) {
       </div>
       <div id="pl-empty"></div>
       <div class="pl-legend" aria-label="Legend">
-        <span class="lg"><span class="gate-dots"><i class="pass"></i><i class="fail"></i><i class="unknown"></i><i class="na"></i></span>Gate checks: pass, fail, unknown, not applicable</span>
+        <span class="lg"><span class="gate-dots"><i class="pass"></i><i class="fail"></i><i class="unknown"></i><i class="na"></i></span>Gate checks: pass, fail, unknown or passed by exception, not applicable</span>
         <span class="lg"><span class="pl-pill research"></span>supported by tool research</span>
         <span class="lg"><span class="pl-pill partly"></span>partly supported</span>
         <span class="lg"><span class="pl-pill contradicted"></span>contradicted</span>

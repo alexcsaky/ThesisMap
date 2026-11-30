@@ -42,7 +42,10 @@
 .sys { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
 .sys-title { display: flex; align-items: center; justify-content: space-between; padding: 0 10px 6px; }
 .sys-list { list-style: none; margin: 0; padding: 0; }
-.sys-list li { display: grid; grid-template-columns: 8px 1fr; gap: 8px; align-items: baseline; padding: 4px 10px; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+.sys-list li a { display: grid; grid-template-columns: 8px auto 1fr; gap: 8px; align-items: center; padding: 4px 10px; border-radius: var(--r-1); font-size: 12px; line-height: 16px; color: var(--ink-2); text-decoration: none; }
+.sys-list li a:hover { background: var(--surface-3); }
+.sys-list .v { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sys-list .dot { transform: none; }
 .sys-list .sub { display: block; color: var(--muted); font-size: 11.5px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); transform: translateY(1px); }
 .dot.on { background: var(--pass); }

@@ -199,13 +199,15 @@ export function renderSidebar() {
   // system status
   if (st) {
     const asOf = st.data.generated_at;
+    const ago = (v) => { const h = Math.round((Date.now() - Date.parse(v)) / 3600000); return h < 1 ? 'just now' : h < 48 ? `${h}h ago` : `${Math.round(h / 24)}d ago`; };
+    const priv = st.private.applications + st.private.talent;
     const items = [
-      { on: st.data.count > 0, t: `${num(st.data.count)} open opportunities`, sub: asOf ? `Fetched ${relTime(asOf)} · Manifund ${num(st.data.sources?.manifund?.count ?? 0)}, grantmaking.ai ${num(st.data.sources?.grantmaking_ai?.count ?? 0)}` : 'Not fetched yet', title: asOf ? fmtDateTime(asOf) : '' },
-      { on: st.llm.enabled, t: `Claude ${st.llm.enabled ? 'on' : 'off'}`, sub: st.llm.enabled ? (st.llm.model || 'Model calls enabled') : 'Deterministic rules', title: st.llm.reason || st.llm.model || '' },
-      { on: st.reliability.configured, t: `Reliability API ${st.reliability.configured ? 'connected' : 'not connected'}`, sub: st.reliability.configured ? 'Background checks' : 'Stub until configured', title: st.reliability.note },
-      { on: st.private.applications + st.private.talent > 0, t: 'Private stack', sub: `${num(st.private.applications)} applications, ${num(st.private.talent)} people · local`, title: 'Stored only on this machine' },
+      { on: st.data.count > 0, k: 'Listings', v: asOf ? `${num(st.data.count)} · ${ago(asOf)}` : 'Not fetched', title: asOf ? `${num(st.data.count)} open opportunities from Manifund (${num(st.data.sources?.manifund?.count ?? 0)}) and grantmaking.ai (${num(st.data.sources?.grantmaking_ai?.count ?? 0)}), fetched ${fmtDateTime(asOf)}` : '' },
+      { on: st.llm.enabled, k: 'Claude', v: st.llm.enabled ? 'On' : 'Off', title: st.llm.enabled ? (st.llm.model || 'Model calls enabled') : 'Off: every step uses its deterministic path' },
+      { on: st.reliability.configured, k: 'Reliability API', v: st.reliability.configured ? 'Connected' : 'Not connected', title: st.reliability.note },
+      { on: priv > 0, k: 'Private stack', v: priv ? `${num(priv)} local` : 'Empty', title: `${num(st.private.applications)} applications, ${num(st.private.talent)} people, stored only on this machine` },
     ];
-    $('#sys-list').innerHTML = items.map((x) => `<li title="${esc(x.title)}"><span class="dot ${x.on ? 'on' : 'off'}"></span><span>${esc(x.t)}<span class="sub">${esc(x.sub)}</span></span></li>`).join('');
+    $('#sys-list').innerHTML = items.map((x) => `<li title="${esc(x.title)}"><a href="#/data"><span class="dot ${x.on ? 'on' : 'off'}"></span><span class="k">${esc(x.k)}</span><span class="v">${esc(x.v)}</span></a></li>`).join('');
   }
 }
 

@@ -185,16 +185,16 @@ function ablationHtml(a) {
   if (!a?.results?.length) return `<section class="card ev-sec" id="ev-ablation">${secHead('terminal', 'Against a plain chat model', 'Not run on this machine')}
     <div class="card-body">${emptyState({ ic: 'terminal', title: 'Not run yet', body: 'Needs a Claude key in <code>THESISMAP_ANTHROPIC_API_KEY</code>, then <code>node scripts/ablation.js</code>. It gives a chat model only the funder\'s own words and checks its suggestions against the same open listings and the same quality gate.' })}</div></section>`;
     return `<section class="card ev-sec" id="ev-ablation">
-    ${secHead('terminal', 'Against a plain chat model', `${esc(a.model || 'Chat model')} · run ${esc(fmtDateTime(a.generated_at))}`)}
+    ${secHead('terminal', 'Against a plain chat model', `Claude as a chat model, given only the funder's words · run ${esc(fmtDateTime(a.generated_at))}`)}
     <div class="card-body">
       <p class="ev-cap">${esc(a.note)}</p>
       ${a.results.map((r) => `<div class="ev-ab">
         <div class="ev-ab-h"><h4>${r.persona ? 'Demo persona' : 'Thesis'} <span class="ev-mono">${esc(r.session)}</span></h4></div>
         <div class="ev-cmp">
-          <div class="ev-cmp-col"><div class="ev-cmp-t">${icon('shieldCheck')}Options that pass the quality gate</div>
+          <div class="ev-cmp-col"><div class="ev-cmp-t">${icon('shieldCheck')}Open funding asks you could act on now, checked by the gate</div>
             <div class="ev-bar-row"><div class="ev-bar-l"><span>${icon('target')}ThesisMap shortlist</span><b>${num(r.thesismap_shortlist_pass_gate)}<small> of ${num(r.thesismap_shortlist)}</small></b></div><span class="ev-bar tm"><span style="width:${r.thesismap_shortlist ? (r.thesismap_shortlist_pass_gate / r.thesismap_shortlist) * 100 : 0}%"></span></span></div>
             <div class="ev-bar-row"><div class="ev-bar-l"><span>${icon('terminal')}Plain chat model</span><b>${num(r.matched_and_pass_gate)}<small> of ${num(r.suggestions)}</small></b></div><span class="ev-bar"><span style="width:${r.suggestions ? (r.matched_and_pass_gate / r.suggestions) * 100 : 0}%"></span></span></div>
-            <p class="ev-fine">The shortlist is drawn from the open listings and ranked gate first, fit second, with a status and a source on every claim. A chat suggestion can only pass the gate if it matches an open listing.</p>
+            <p class="ev-fine"><b>Read this as a test of fundability, not of quality.</b> By construction a suggestion can only be gate-checked if it is an open ask on Manifund or grantmaking.ai, so the chat model's zero says that its ideas (mostly well-known organisations) are not asking for money there now, not that they are poor. Its links are fair: ${num(r.source_link_resolves)} of ${num(r.with_source_link)} resolve. The shortlist is drawn from open asks, ranked gate first and fit second, with a status and a source on every claim.</p>
           </div>
           <div class="ev-cmp-col"><div class="ev-cmp-t">${icon('terminal')}The chat model's suggestions</div>
             <div class="ev-cmp-r"><span>Suggestions</span><b>${num(r.suggestions)}</b></div>

@@ -32,7 +32,7 @@ function connectionsHtml(st) {
       body: 'Open funding asks, with public grant records used as verified prior funding.',
       rows: [['Open asks', `<b class="tnum">${num(gm.count ?? 0)}</b>`], ['Fetched', fetched], ['Endpoint', apiRow(gm.api)]],
       foot: `${gm.docs ? link(gm.docs, 'API docs') : ''}<span class="faint">Refresh with <code>npm run ingest</code></span>` }),
-    connCard({ mono: icon('shieldCheck'), name: 'Reliability API', kind: 'External service · background checks', pill: statusPill(st.reliability.configured ? 'on' : 'off', st.reliability.configured ? 'Connected' : 'Not connected (stub)'),
+    connCard({ mono: icon('shieldCheck'), name: 'Reliability API', kind: 'External service · background checks', pill: statusPill(st.reliability.configured ? 'on' : 'off', st.reliability.configured ? 'Connected' : 'Not connected'),
       body: `${esc(st.reliability.note)} When connected, each option gets background checks on the people and organisations behind it, shown beside the gate.`,
       rows: [['Settings', '<code>RELIABILITY_API_URL</code> <code>RELIABILITY_API_KEY</code>']] }),
     connCard({ mono: icon('sparkle'), name: 'Claude', kind: 'Optional model layer', pill: statusPill(st.llm.enabled ? 'on' : 'off', st.llm.enabled ? 'On' : 'Off'),

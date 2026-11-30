@@ -2,7 +2,7 @@
 // evidence on whether it really is a gap, suggested people (public sources only), an RFP draft and the private talent slot.
 import { $, $$, esc, money, moneyFull, num, plural, emptyState, link, srcLink, privateBadge, copyText, stanceLabel } from '../util.js';
 import { icon } from '../icons.js';
-import { api, sid, getResults } from '../api.js';
+import { api, sid, getResults, getOverview } from '../api.js';
 import { href, toast } from '../shell.js';
 
 const LEVEL = {
@@ -30,6 +30,8 @@ function rfpBody(text) {
 
 export async function render(host, { query }) {
   const r = await getResults();
+  const ov = await getOverview().catch(() => null);
+  const onStep = (g) => ov?.split?.find((t) => t.id === g.template)?.steps?.find((st) => st.id === g.step) || null;
   const gaps = r?.gaps || [];
   const templates = [...new Set(gaps.map((g) => g.template_name))];
   host.innerHTML = `<div class="page-head">
@@ -64,6 +66,7 @@ export async function render(host, { query }) {
     }
   }
 
+  const lc = (t) => { const x = String(t || ''); return /^[A-Z]{2}/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1); };
   function detailHtml(g, i) {
     const lit = g.literature;
     const rg = lit?.recent_grants;
@@ -79,9 +82,10 @@ export async function render(host, { query }) {
       <section class="gp-sec gp-why" aria-labelledby="gp-why-h">
         <h3 id="gp-why-h">Why it is a gap</h3>
         <div class="gp-figs">
-          <div class="gp-fig"><div class="gp-fig-v">${num(g.supply_passing)}</div><div class="gp-fig-l">open options that pass the gate</div></div>
-          <div class="gp-fig"><div class="gp-fig-v">${num(g.supply_any)}</div><div class="gp-fig-l">open options of any quality</div></div>
-          <div class="gp-fig" title="Threat-model weight × step weight, from your answers"><div class="gp-fig-v">${esc(Number(g.demand).toFixed(2).replace(/\.?0+$/, '') || '0')}</div><div class="gp-fig-l">weight of this step in your thesis</div></div>
+          <div class="gp-fig"><div class="gp-fig-v">${num(g.supply_passing)}</div><div class="gp-fig-l">open ${esc(lc(g.intervention_name))} options that pass the gate</div></div>
+          <div class="gp-fig"><div class="gp-fig-v">${num(g.supply_any)}</div><div class="gp-fig-l">open ${esc(lc(g.intervention_name))} options of any quality</div></div>
+          ${onStep(g) ? `<div class="gp-fig"><div class="gp-fig-v">${num(onStep(g).passing)}</div><div class="gp-fig-l">gate-passing options on this step through other kinds of work</div></div>` : ''}
+          <div class="gp-fig" title="Threat-model weight × step weight, from your answers"><div class="gp-fig-v">${esc(Number(g.demand).toFixed(2).replace(/\.?0+$/, '') || '0')}</div><div class="gp-fig-l">how much this step weighs in your thesis (0 to 1)</div></div>
         </div>
         <p class="gp-p">${esc(g.why_gap)}</p>
       </section>

@@ -124,3 +124,5 @@ a.ov-fresh-item:hover { background: var(--surface-2); text-decoration: none; }
   .ov-recent li { grid-template-columns: auto minmax(0, 1fr) auto; }
   .ov-recent li .faint { display: none; }
 }
+.meter.is-over > span.over { background: var(--warn); }
+.ov-over { color: var(--warn); font-weight: 550; }

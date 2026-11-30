@@ -55,17 +55,17 @@ function page(ov, res) {
       <div class="card-body">
         ${budget ? `
         <div class="ov-money-rows">
-          ${moneyRow('Shortlist, minimum asks', m.shortlist_min_ask, bar(m.shortlist_min_ask), `${c.shortlist} options`, href('pipeline', null, { view: 'shortlist' }))}
-          ${moneyRow('Shortlist, ideal asks', m.shortlist_ideal_ask, bar(m.shortlist_ideal_ask), m.shortlist_ideal_ask > budget ? `${money(m.shortlist_ideal_ask - budget)} over budget` : `${money(budget - m.shortlist_ideal_ask)} under budget`, href('pipeline', null, { view: 'shortlist' }), true)}
-          ${moneyRow('All gate-passing close matches, minimum', m.passing_min_ask, bar(m.passing_min_ask), `${c.passing_close} options`, href('pipeline', null, { view: 'passing' }), true)}
+          ${moneyRow('Shortlist, minimum asks', m.shortlist_min_ask, bar(m.shortlist_min_ask), m.shortlist_min_ask > budget ? `${money(m.shortlist_min_ask - budget)} over budget · ${c.shortlist} options` : `${c.shortlist} options`, href('pipeline', null, { view: 'shortlist' }), false, false, budget)}
+          ${moneyRow('Shortlist, ideal asks', m.shortlist_ideal_ask, bar(m.shortlist_ideal_ask), m.shortlist_ideal_ask > budget ? `${money(m.shortlist_ideal_ask - budget)} over budget` : `${money(budget - m.shortlist_ideal_ask)} under budget`, href('pipeline', null, { view: 'shortlist' }), true, false, budget)}
+          ${moneyRow('All gate-passing close matches, minimum', m.passing_min_ask, bar(m.passing_min_ask), m.passing_min_ask > budget ? `${money(m.passing_min_ask - budget)} more than your budget · ${c.passing_close} options` : `${c.passing_close} options`, href('pipeline', null, { view: 'passing' }), true, false, budget)}
           ${moneyRow('Committed (your fund decisions)', m.committed, bar(m.committed), d.fund ? plural(d.fund, 'grant') : 'Nothing yet', href('decisions'), false, true)}
         </div>
-        <p class="xs muted ov-note">Bars are a share of your stated budget, capped at 100%. Typical grant ${money(m.typical_grant)}. <a href="#/portfolio">See a starting-point portfolio ${icon('arrowRight')}</a></p>` : emptyState({ ic: 'portfolio', title: 'No budget recorded', body: 'You preferred not to give a total budget, so asks are not compared with one.' })}
+        <p class="xs muted ov-note">Bars are a share of your stated budget; where asks exceed it, the part above the budget is amber. Typical grant ${money(m.typical_grant)}. <a href="#/portfolio">See a starting-point portfolio ${icon('arrowRight')}</a></p>` : emptyState({ ic: 'portfolio', title: 'No budget recorded', body: 'You preferred not to give a total budget, so asks are not compared with one.' })}
       </div>
     </section>
 
     <section class="card ov-decisions">
-      <div class="card-head"><h2>Decisions</h2><span class="sub">${d.options_decided ? `${d.options_decided} options decided` : 'None yet'}</span><a class="btn ghost sm" style="margin-left:auto" href="#/decisions">View log ${icon('arrowRight')}</a></div>
+      <div class="card-head"><h2>Decisions</h2><span class="sub">${d.options_decided ? plural(d.options_decided, 'option') + ' decided' : 'None yet'}</span><a class="btn ghost sm" style="margin-left:auto" href="#/decisions">View log ${icon('arrowRight')}</a></div>
       <div class="card-body">
         <div class="ov-dec-figs">
           ${['fund', 'maybe', 'pass'].map((k) => `<div class="ov-dec-fig"><span class="badge ${DECISION[k].cls}">${DECISION[k].label}</span><span class="n">${num(d[k])}</span></div>`).join('')}
@@ -105,8 +105,13 @@ function page(ov, res) {
   </section>`;
 }
 
-function moneyRow(label, value, w, sub, to, soft = false, committed = false) {
-  return `<a class="ov-mrow" href="${to}"><div class="ov-mrow-top"><span class="k">${esc(label)}</span><span class="v num">${money(value)}</span></div><div class="meter"><span class="${soft ? 'soft' : ''}${committed ? ' committed' : ''}" style="width:${w.toFixed(1)}%"></span></div><div class="xs muted">${esc(sub)}</div></a>`;
+function moneyRow(label, value, w, sub, to, soft = false, committed = false, budget = null) {
+  const over = budget && value > budget;
+  // Over budget: the bar is drawn against the ask, with the share above the budget in amber.
+  const meter = over
+    ? `<div class="meter is-over" title="${esc(`${money(value - budget)} above your ${money(budget)} budget`)}"><span class="${soft ? 'soft' : ''}" style="width:${((100 * budget) / value).toFixed(1)}%"></span><span class="over" style="width:${(100 - (100 * budget) / value).toFixed(1)}%"></span></div>`
+    : `<div class="meter"><span class="${soft ? 'soft' : ''}${committed ? ' committed' : ''}" style="width:${w.toFixed(1)}%"></span></div>`;
+  return `<a class="ov-mrow" href="${to}"><div class="ov-mrow-top"><span class="k">${esc(label)}</span><span class="v num">${money(value)}</span></div>${meter}<div class="xs ${over ? 'ov-over' : 'muted'}">${esc(sub)}</div></a>`;
 }
 
 const SHORT_STANCE = { agree: 'Agree', partly: 'Partly', depart: 'Differ', reject_framing: 'Reject', emphasised: 'Stress' };

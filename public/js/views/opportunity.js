@@ -105,6 +105,15 @@ function decisionFact(d) {
 function gateHtml(x) {
   const g = x.gate;
   const checks = g.checks.map((c) => {
+    // A pass granted by the small-ask rule (no record, small first ask) is shown as an exception, in amber.
+    const exception = c.id === 'track' && c.result === 'pass' && !(c.evidence || []).length && /little public record/i.test(c.reason || '');
+    if (exception) {
+      return `<li class="unknown op-exception"><span class="ic" aria-hidden="true">${icon('check')}</span><div>
+      <div class="op-checkhead"><span class="lbl">${esc(c.label)}</span><span class="op-checkres unknown">Passed by exception</span></div>
+      <div class="why">${esc(c.reason)}</div>
+      <div class="op-exc-note">${icon('info')}<span>No record was found. A rule in the gate settings lets small first asks through, so treat this pass as a chance given, not a record checked.</span></div>
+    </div></li>`;
+    }
     const ev = (c.evidence || []).map((e) => `<li><span class="op-evkind">${esc(e.kind)}</span><span class="op-evtext">${esc(e.text)}</span><span class="op-evsrc">${e.verified_by ? `<span class="faint">${esc(e.verified_by)}</span>` : ''}${srcLink(e.source_url)}</span></li>`).join('');
     return `<li class="${checkCls(c.result)}"><span class="ic" aria-hidden="true">${icon(CHECK_ICON[c.result] || 'minus')}</span><div>
       <div class="op-checkhead"><span class="lbl">${esc(c.label)}</span><span class="op-checkres ${checkCls(c.result)}">${esc(STATUS_WORD[c.result] || c.result)}</span></div>
@@ -116,7 +125,7 @@ function gateHtml(x) {
     <div class="card-head"><span class="op-secic">${icon(g.passed ? 'shieldCheck' : 'shield')}</span><div class="op-sechead"><h2 id="op-gate-h">Quality gate</h2><span class="sub">Checked before fit. A good idea from a team that cannot use the money well is not fundable.</span></div><span class="op-right">${gateBadge(g.passed)}</span></div>
     <div class="card-body">
       ${x.fallback ? `<div class="callout warn op-callout">${icon('warn')}<div><b>Possibly low quality, but the only close match:</b> this option failed the quality gate. It is shown because nothing that fits passed.</div></div>` : ''}
-      ${g.little_public_record ? `<div class="callout op-callout">${icon('info')}<div><b>Little public record.</b> No verified prior grants, platform funding or endorsements were found, so everything below is the applicant’s own account. Read the claims and their sources yourself.</div></div>` : ''}
+      ${g.little_public_record ? `<div class="callout warn op-callout">${icon('warn')}<div><b>Little public record.</b> No verified prior grants, platform funding or endorsements were found, so everything below is the applicant’s own account. Read the claims and their sources yourself.</div></div>` : ''}
       <ul class="gate-list op-gatelist">${checks}</ul>
     </div>
   </section>`;

@@ -389,3 +389,7 @@
 .op-stages li .n svg { width: 12px; height: 12px; }
 .op-stages li.is-current .n { animation: op-pulse 1.6s ease-in-out infinite; }
 @keyframes op-pulse { 50% { box-shadow: 0 0 0 4px var(--accent-soft); } }
+.op-exc-note { display: flex; gap: 6px; margin-top: 6px; font-size: 12px; line-height: 17px; color: var(--muted); }
+.op-exc-note svg { width: 13px; height: 13px; flex: none; margin-top: 2px; }
+.op-exc-note code { font-size: 11px; overflow-wrap: anywhere; word-break: break-word; }
+.op-exc-note > div, .op-exc-note { min-width: 0; overflow-wrap: anywhere; }

@@ -207,3 +207,4 @@
   .pl-msort { padding: 10px 20px; }
   .pl-msort .select { flex: 0 1 280px; }
 }
+.pl-lpr { color: var(--warn); font-weight: 550; }
