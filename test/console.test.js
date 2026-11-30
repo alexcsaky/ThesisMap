@@ -194,3 +194,19 @@ test('a crux reply with no words and an unrecognised choice is a skip, not an un
   assert.ok(!s.inferences.some((x) => /undefined/.test(x.text)), 'no undefined stance');
   assert.ok(s.crux_pos > before || s.stage !== 'crux', 'moves on as a skip');
 });
+
+test('/api/v1/rank answers a funder with no known threat model with a 400, not an empty shortlist', async () => {
+  const { spawn } = await import('node:child_process');
+  const port = 3500 + Math.floor(Math.random() * 300);
+  const child = spawn(process.execPath, ['src/server.js'], { env: { ...process.env, PORT: String(port), THESISMAP_ANTHROPIC_API_KEY: '', ANTHROPIC_API_KEY: '' }, stdio: 'ignore' });
+  const base = `http://localhost:${port}`;
+  try {
+    for (let i = 0; i < 50; i++) { try { await fetch(`${base}/api/status`); break; } catch { await new Promise((r) => setTimeout(r, 100)); } }
+    const post = (b) => fetch(`${base}/api/v1/rank`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
+    assert.equal((await post({})).status, 400);
+    assert.equal((await post({ funder: { templates: [{ id: 'nope', status: 'confirmed' }] } })).status, 400);
+    const ok = await post({ funder: { templates: [{ id: 'scheming', status: 'confirmed', steps: {} }] } });
+    assert.equal(ok.status, 200);
+    assert.ok((await ok.json()).shortlist.length > 0);
+  } finally { child.kill(); }
+});

@@ -314,6 +314,11 @@ route('POST', '/api/v1/match', async (req) => {
 route('POST', '/api/v1/rank', async (req) => {
   // Body: { funder: { templates:[{id,status,steps}], money:{typical_grant:{best}}, constraints:{} }, opportunities?: [records], include_public?: true }
   const b = await body(req);
+  // A funder with no known threat model would rank nothing and look like an empty pipeline; say what is expected instead.
+  const known = new Set(loadLibrary().templates.map((t) => t.id));
+  const tpls = b.funder && typeof b.funder === 'object' && Array.isArray(b.funder.templates) ? b.funder.templates : null;
+  if (!tpls || !tpls.some((t) => t && known.has(t.id))) return { error: `Expected "funder.templates": an array of { id, status, steps } using template ids from GET /api/v1/templates (${[...known].join(', ')}).`, _code: 400 };
+  if (b.opportunities != null && !Array.isArray(b.opportunities)) return { error: '"opportunities", if given, must be an array of records.', _code: 400 };
   const extra = (b.opportunities || []).map((r, i) => { const o = r.id && r.amount ? r : toOpportunity(r, i); return { ...o, _ivs: classifyOpportunity(o) }; });
   const pool = [...(b.include_public === false ? [] : publicOpportunities().opportunities), ...extra];
   const ranked = rank(pool, b.funder || {}, reliabilityAdapter);

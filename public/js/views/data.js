@@ -77,10 +77,12 @@ function exampleStatements() {
 }
 function exampleFunder() {
   const f = state.session?.funder;
-  if (f?.templates?.length) {
+  const known = new Set((state.library?.templates || []).map((t) => t.id));
+  // The API ranks against library threat models; a thesis on the funder's own chain alone falls back to the library example.
+  if (f?.templates?.some((t) => known.has(t.id) && t.status !== 'rejected')) {
     const c = f.constraints || {};
     const constraints = Object.fromEntries(Object.entries({ exclude_interventions: c.exclude_interventions, exclude_keywords: c.exclude_keywords, organisations_only: c.organisations_only, max_ask_usd: c.max_ask_usd }).filter(([, v]) => v != null && !(Array.isArray(v) && !v.length)));
-    return { from: 'thesis', funder: { templates: f.templates.filter((t) => t.status !== 'rejected').map((t) => ({ id: t.id, status: t.status, steps: t.steps || {} })), ...(f.money ? { money: f.money } : {}), ...(Object.keys(constraints).length ? { constraints } : {}) } };
+    return { from: 'thesis', funder: { templates: f.templates.filter((t) => t.status !== 'rejected' && known.has(t.id)).map((t) => ({ id: t.id, status: t.status, steps: t.steps || {} })), ...(f.money ? { money: f.money } : {}), ...(Object.keys(constraints).length ? { constraints } : {}) } };
   }
   const t = state.library?.templates?.[0];
   return { from: 'library', funder: { templates: t ? [{ id: t.id, status: 'confirmed', steps: {} }] : [] } };
