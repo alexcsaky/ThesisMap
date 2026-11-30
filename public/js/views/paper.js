@@ -272,7 +272,16 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
   return head + body;
 }
 
+let spy = null;
 function wire(x) {
+  // Contents follow the reader: the section in view is marked in the side panel.
+  spy?.disconnect();
+  if ('IntersectionObserver' in window) {
+    spy = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) $$('[data-jump]', el).forEach((a) => a.classList.toggle('here', a.dataset.jump === e.target.id));
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    $$('.paper .doc-sec[id]', el).forEach((sct) => spy.observe(sct));
+  }
   $('#cmp-add')?.addEventListener('click', () => {
     if (picked.has(x.id)) picked.delete(x.id);
     else { if (picked.size >= 4) { toast('A comparison holds at most four.'); return; } picked.add(x.id); }
