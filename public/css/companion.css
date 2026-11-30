@@ -65,3 +65,4 @@ table.conn td:first-child { min-width: 11rem; }
 .tech-note summary { cursor: pointer; color: var(--ink-2); }
 .shelf-empty { margin: 0 0 2rem; }
 @media (max-width: 640px) { .rates td.rate-cell::before { content: 'Rate and interval'; } .rates .rate-cell { width: auto; } .rate-track { margin-top: .5rem; } }
+.doc-head .btn + .btn { margin-left: .5rem; }
