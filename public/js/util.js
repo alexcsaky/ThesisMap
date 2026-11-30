@@ -127,6 +127,9 @@ export const scenarioLabel = (l) => {
 // Gate reasons come from the engine. When a track-record signal is a claim supported by tool research, it is a
 // research finding, not a verified record, so the reason is shown as "track-record signals" (display only).
 export const reasonText = (c) => {
+  // The small-ask waiver's engine wording points to the back-test as if it supported the waiver; the back-test finds
+  // such asks deliver at about the base rate, so the stake, not the evidence, is the reason (display only).
+  if (/where first-time teams are given a chance \(see the back-test\)/.test(c.reason || '')) return String(c.reason).replace(/, where first-time teams are given a chance \(see the back-test\)\./, ', so it passes because the stake is small; nothing about the team is verified. In the back-test, asks this small delivered at about the base rate.');
   if (!/tool research/i.test(c.reason || '')) return c.reason;
   const ev = c.evidence || [];
   if (ev.length && ev.every((x) => /tool research/i.test(x.kind || ''))) return String(c.reason).replace(/(\d+) verified signals?:.*$/, (m, n) => `${n} research finding${n === '1' ? '' : 's'}, no verified record: ${n === '1' ? 'a claim' : 'claims'} in the application supported by tool research (see Representations).`);

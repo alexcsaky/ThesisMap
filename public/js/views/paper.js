@@ -45,7 +45,7 @@ function beliefsFor(template) {
   const ids = R.map.edges.filter((e) => e.to === `t:${template}` && e.from.startsWith('b:')).map((e) => e.from.slice(2));
   return state.session.statements.filter((s) => ids.includes(s.id));
 }
-const POS = { agree: 'concurs with the consensus view', partly: 'partly dissents', depart: 'dissents from the consensus view', reject_framing: 'rejects the framing', emphasised: 'stresses this step', unanswered: 'took no position' };
+const POS = { agree: 'concurs with the consensus view', partly: 'partly dissents', depart: 'dissents from the consensus view', reject_framing: 'rejects the framing', emphasised: 'stresses this step', unanswered: 'was not challenged on this step in the interview (standard weight)' };
 
 function alignmentHtml(x) {
   const f = x.fit;
@@ -130,7 +130,7 @@ function risksOf(x) {
   if (g.little_public_record) out.push('<b>Little public record.</b> No organisation or cited bodies could be checked by an external reliability service.');
   const t = x.research?.claims?.tally;
   if (t?.contradicted) out.push(`<b>${t.contradicted} claim${t.contradicted > 1 ? 's' : ''} contradicted</b> by tool research.`);
-  if (t && (t['not found'] || t['could not check'])) out.push(`Of the applicant's statements tool research tried to check, ${[t['not found'] ? `${t['not found']} found no supporting record` : '', t['could not check'] ? `${t['could not check']} could not be checked` : ''].filter(Boolean).join(' and ')} (see section 4).`);
+  if (t && (t['not found'] || t['could not check'])) out.push(`Of the applicant's statements tool research tried to check, ${[t['not found'] ? `${t['not found']} found no supporting record` : '', t['could not check'] ? `${t['could not check']} could not be checked` : ''].filter(Boolean).join(' and ')} (see Representations).`);
   const d = x.research?.delivery;
   if (d && /poor|not delivered|no report/i.test(`${d.status} ${d.summary}`)) out.push(`<b>Past delivery:</b> ${esc(d.summary)}`);
   const b = x.research?.review?.budget;
@@ -193,7 +193,7 @@ function researchHtml(x, pack = false) {
   return `${head}
     <dl class="facts" style="margin-top:12px">
       ${R.claims ? `<dt>Claims checked</dt><dd>${Object.entries(R.claims.tally || {}).map(([k, v]) => `${v} ${esc(VERDICT_LABEL[k] || k)}${k === 'partly supported' && refOnlyCount(R) ? ` (${refOnlyCount(R) === v ? (v === 1 ? 'a cited reference found, not tied to the applicant' : 'each only a cited reference found, not tied to the applicant') : `${refOnlyCount(R)} of them only a cited reference found`})` : ''}`).join(' · ')} <span class="muted">(${esc(R.claims.method || '')})</span></dd>` : ''}
-      ${d ? `<dt>Past delivery</dt><dd>${esc(d.summary)} ${d.profile_url ? link(d.profile_url, 'Manifund profile') : ''}${(d.past || []).map((p) => `<div class="small">${link(p.url, p.title)} · ${esc(p.created)} · <b>${esc(p.label)}</b>${p.comparison ? ` · promises against report: ${esc(p.comparison.verdict)}` : ''}</div>`).join('')}</dd>` : ''}
+      ${d ? `<dt>Past delivery</dt><dd>${esc(d.summary)}${[...(x.opportunity.signals?.prior_grants || [])].some((v) => v.status === 'verified') ? ' <span class="muted">(Manifund reports only; verified grants from other records are listed under Representations.)</span>' : ''} ${d.profile_url ? link(d.profile_url, 'Manifund profile') : ''}${(d.past || []).map((p) => `<div class="small">${link(p.url, p.title)} · ${esc(p.created)} · <b>${esc(p.label)}</b>${p.comparison ? ` · promises against report: ${esc(p.comparison.verdict)}` : ''}</div>`).join('')}</dd>` : ''}
       ${rv?.budget ? `<dt>Ask against comparable grants</dt><dd>${rv.budget.status === 'ok' && rv.budget.median != null ? `Minimum ask ${money(rv.budget.ask)} is at or above ${rv.budget.percentile}% of ${rv.budget.n} public grants for ${esc((state.library?.interventionById?.[rv.budget.intervention]?.name || rv.budget.intervention).toLowerCase())}: median ${money(rv.budget.median)}, middle half ${money(rv.budget.p25)} to ${money(rv.budget.p75)}, 90th percentile ${money(rv.budget.p90)}.` : esc(tidy(rv.budget.note || ''))}</dd>` : ''}
       ${rv?.prior_art ? `<dt>Prior work</dt><dd>${esc(tidy(rv.prior_art.note || ''))}${[...new Map((rv.prior_art.similar_listings || []).filter((l) => !/^manifund funding goal$/i.test(String(l.title || '').trim())).map((l) => [l.url, l])).values()].slice(0, 3).map((l) => `<div class="small">Similar listing: ${link(l.url, l.title)}</div>`).join('')}${(rv.prior_art.similar_papers || []).slice(0, 3).map((pp) => `<div class="small">Similar paper: ${link(pp.url, `${pp.title} (${pp.year})`)}</div>`).join('')}</dd>` : ''}
       ${rv?.specificity ? `<dt>Plan specificity</dt><dd>${rv.specificity.score} of 5 on a rule-based count · ${plural(rv.specificity.milestones, 'milestone mention')}, ${plural(rv.specificity.numbers, 'quantity', 'quantities')}, ${rv.specificity.success_criteria ? 'states success criteria' : 'no success criteria'}</dd>` : ''}

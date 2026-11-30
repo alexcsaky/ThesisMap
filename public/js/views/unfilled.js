@@ -119,6 +119,7 @@ export function summaryHtml(gaps, { links = true } = {}) {
       <td data-l="Elsewhere">${esc(g.gap_level || 'not checked')}<span class="sub">${esc(elsewhere(g))}</span></td>
       <td>${i === first ? '<b>Commission first</b>' : ''}${links ? `${i === first ? '<br>' : ''}<a class="nowrap" href="#/unfilled" data-gap="${i}">Terms of reference</a>` : ''}</td></tr>`).join('')}
     </tbody></table></div>
+    ${first >= 0 ? `<p class="small" style="margin-top:8px"><b>Why gap ${first + 1} first.</b> It is the only one with nothing in the open pipeline that passes diligence, on a step the mandate weights${gaps[first].step_state === 'agree' ? ' and the funder accepted' : ''}. Activity elsewhere (${esc(gaps[first].gap_level || 'not checked')}) is a reason to check what that work already covers before commissioning, not a reason to skip it.</p>` : ''}
     <p class="plain" style="margin-top:6px">“Unfilled” means no open application that passes diligence does this kind of work on this step; “elsewhere” is what public grants and papers show others doing nearby. Terms of reference are starting points, not recommendations to fund.</p></section>`;
 }
 
