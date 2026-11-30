@@ -1,5 +1,5 @@
 /* Overview */
-.ov-kicker { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 6px; color: var(--pass); }
+.ov-kicker { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 6px; color: var(--accent-ink); }
 .ov-kicker svg { width: 12px; height: 12px; }
 .ov-fallback { margin-bottom: 16px; }
 
@@ -137,7 +137,7 @@ a.ov-fresh-item:hover { background: var(--surface-2); text-decoration: none; }
 .ov-next-c { white-space: nowrap; }
 .ov-next-c.is-soon { color: var(--ink); font-weight: 600; }
 .ov-next-done { margin-top: 14px; }
-.ov-arrival { margin-bottom: 16px; border-color: var(--pass-line); background: var(--pass-bg); animation: view-in .4s var(--ease) both; }
-.ov-arrival svg { color: var(--pass); }
+.ov-arrival { margin-bottom: 16px; border-color: var(--accent-line); background: var(--accent-soft); animation: view-in .4s var(--ease) both; }
+.ov-arrival svg { color: var(--accent-ink); }
 .ov-step.is-arriving { animation: ov-rise .55s var(--ease) both; }
 @keyframes ov-rise { from { opacity: 0; transform: translateY(8px); } }

@@ -217,7 +217,7 @@ function renderTopbar() {
   if (!s) { chip.innerHTML = '<span class="dot off"></span>No thesis'; }
   else if (hasFirstRead()) chip.innerHTML = `${icon('lock')}<span>First read locked ${esc(fmtDate(s.first_read.at))}</span>`;
   else chip.innerHTML = `<span class="dot warn"></span><span>Thesis in progress · ${esc(STAGE_LABEL[s.stage] || s.stage)}</span>`;
-  chip.querySelector('svg')?.setAttribute('style', 'width:13px;height:13px;color:var(--pass)');
+  chip.querySelector('svg')?.setAttribute('style', 'width:13px;height:13px;color:var(--accent-ink)');
   const db = $('#demo-btn');
   db.innerHTML = state.demo ? `${icon('stop')}<span>Stop demo</span>` : `${icon('play')}<span>Demo persona</span>`;
   db.classList.toggle('is-selected', state.demo);

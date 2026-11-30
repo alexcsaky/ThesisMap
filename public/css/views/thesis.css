@@ -58,9 +58,9 @@
 .firstread-card.is-live .fr-ic { animation: pulse-ring 2.4s ease-out infinite; }
 @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 35%, transparent); } 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 
-.locked-card { border-color: var(--pass-line); }
+.locked-card { border-color: var(--accent-line); }
 .lk-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.lk-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--pass-bg); color: var(--pass); border: 1px solid var(--pass-line); flex: none; animation: lock-in .5s var(--ease) both; }
+.lk-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); flex: none; animation: lock-in .5s var(--ease) both; }
 .lk-ic svg { width: 18px; height: 18px; }
 .lk-ic.sm { width: 22px; height: 22px; border-radius: 6px; }
 .lk-ic.sm svg { width: 12px; height: 12px; }
@@ -95,7 +95,7 @@
 .th-composer.is-firstread .th-hint { color: var(--accent-ink); }
 .th-composer.is-done .th-hint { display: none; }
 .done-row { display: flex; align-items: center; gap: 10px; width: 100%; font-size: 13px; color: var(--ink-2); }
-.done-row > svg { width: 16px; height: 16px; color: var(--pass); }
+.done-row > svg { width: 16px; height: 16px; color: var(--accent-ink); }
 .done-row .btn { margin-left: auto; }
 
 /* live thesis panel */
@@ -139,7 +139,7 @@
 .mo-sub { margin-top: 2px; }
 .mo-sub .quote-inline { font-size: 12.5px; }
 .fr-locked { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px; }
-.tp-item.is-locked .quote::before { background: var(--pass); }
+.tp-item.is-locked .quote::before { background: var(--accent); }
 
 @media (max-width: 1100px) {
   .th-grid { grid-template-columns: minmax(0, 1fr); }
