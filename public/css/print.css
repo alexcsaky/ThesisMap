@@ -1,0 +1,89 @@
+/* Print and PDF: a document a funder would forward to their board. No interface chrome; a title page, running
+   heads and page numbers; notes stay with their profile; figures never split. */
+@page { size: A4; margin: 22mm 20mm 24mm 22mm;
+  @bottom-center { content: counter(page); font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; color: #6B645A; }
+}
+@page :first { margin-top: 30mm; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+@page :left { @top-left { font-family: 'IBM Plex Sans', sans-serif; font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: #6B645A; } }
+@page :right { @top-right { font-family: 'IBM Plex Sans', sans-serif; font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: #6B645A; } }
+
+:root, :root[data-theme="dark"] {
+  --paper: #fff; --paper-2: #F6F3EC; --paper-3: #EEE9DE; --ink: #111; --ink-2: #3F3A33; --ink-3: #5F584E; --rule: #D6CDBD; --rule-2: #BDB19B;
+  --accent: #8E2A1B; --pass: #24502F; --fail: #8E2A1B; --unknown: #6A4E0E; --warn-bg: #F7EBD0; --warn-ink: #4A3508; --warn-rule: #C9A55A; --sel: #F1E2B8;
+  color-scheme: light;
+}
+html { font-size: 10.5pt; }
+body { background: #fff; color: var(--ink); line-height: 1.5; }
+.masthead, .colophon, .skip, #toast, .rail, .rail-actions, .iv-side, .map-trace, .btn, .run-research, .dec-btns, .m-decide input, .ev-close,
+.m-evidence, .m-research, .rfp, .export-links, .chips, .composer, .seg, .tm-actions, .legend-marks + .m-note { display: none !important; }
+.view-in, .sec-body.filled, .iv-live { animation: none !important; }
+main { min-height: 0; }
+a { color: inherit; text-decoration: none; }
+a.cite, .fn-ref { color: var(--accent); }
+
+/* Title page fills the first page */
+.brief { padding: 0; max-width: none; }
+.titlepage { min-height: 225mm; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 8mm; border-bottom: 1.5pt solid #111; break-after: page; max-width: none; }
+.tp-kicker { margin-bottom: auto; }
+.tp-title { font-size: 46pt; }
+.tp-sub { font-size: 13pt; }
+.epigraph p { font-size: 19pt; }
+.tp-meta { grid-template-columns: repeat(3, 1fr); }
+
+.brief-grid { display: block; margin: 0; }
+.contents-block { display: block !important; break-after: page; max-width: none; }
+.contents-block ol { columns: 1; }
+.contents-block a { padding: 3pt 0; font-size: 12pt; }
+.twomin { break-inside: avoid; background: #fff; max-width: none; }
+
+/* Single column; margin notes become boxed side notes beneath their passage */
+.passage { display: block; }
+.passage > .margin { border-left: 1.5pt solid var(--rule); padding: 0 0 0 8pt; margin: 4pt 0 10pt 0; font-size: 8.5pt; }
+.passage > .margin:empty, .passage > .margin:not(:has(*:not(.m-sticky))) { display: none; }
+.m-sticky { position: static; display: block; }
+.m-decide { border: 0; padding: 0; background: none; }
+.m-decide:not(:has(.dec-now)) { display: none; }
+.m-decide .label { display: inline; margin-right: 4pt; }
+.m-decide .dec-now { display: inline; }
+.inference { break-inside: avoid; }
+
+.sec { break-before: page; border-top: 0; padding-top: 0; margin-top: 0; }
+.sec-head { margin-bottom: 14pt; }
+.sec-head h2 { font-size: 24pt; }
+h2, h3, h4, .pr-h, .sec-head, .label, .kicker { break-after: avoid; page-break-after: avoid; }
+h3.sub { font-size: 14pt; margin-top: 14pt; }
+p, li, blockquote { orphans: 3; widows: 3; }
+.lede { font-size: 12pt; }
+.pull p, .text > .pull p { font-size: 11.5pt; }
+
+.figure, .sealed, .ck, .claim-list li, .arg-step, .dep-grid, .cmp, .gap-plan, .people li, table tr, .bar-row, .st-row { break-inside: avoid; }
+.figure.wide { max-width: none; }
+.map-fig { border: 0; padding: 0; }
+.map-scroll { overflow: visible; }
+.map-svg { min-width: 0; width: 100%; }
+.map-wrap.tracing .node, .map-wrap.tracing .edge { opacity: 1 !important; }
+.map-svg .edge { opacity: .45; }
+.table-wrap { overflow: visible; }
+table.data { font-size: 8.5pt; }
+thead { display: table-header-group; }
+
+/* Profiles: each starts high on a page when it can; notes stay with it */
+.profile { break-before: auto; break-inside: auto; border-top: 1pt solid #111; padding-top: 10pt; margin-top: 16pt; }
+.pr-head { break-inside: avoid; break-after: avoid; }
+.pr-block.gate, .pr-block.fit { break-inside: avoid; }
+.pr-title { font-size: 16pt; }
+.pr-what { font-size: 11pt; }
+.notes { break-inside: avoid; font-size: 7.5pt; }
+.notes li:target { background: none; }
+.verdict.fail { color: #fff; }
+.sealed { box-shadow: none; background: #fff; }
+.seal { box-shadow: none; }
+.research-wait { display: none; }
+details { display: block; }
+details > summary { list-style: none; }
+.references li { break-inside: avoid; }
+
+/* Interview pages also print cleanly */
+.interview { padding: 0; }
+.iv-grid { display: block; }
+.iv-current { display: none; }

@@ -20,6 +20,7 @@ import { loadAllResearch, enqueueResearch, researchState } from './research/runn
 import { draftRfp } from './research/gaps.js';
 import { buildPortfolio } from './portfolio.js';
 import { evaluationSummary, blindSetCsv, importRatings } from './evaluation.js';
+import { sessionSummary } from './shelf.js';
 
 const PORT = Number(process.env.PORT || 3000);
 const PUB = join(ROOT, 'public');
@@ -97,7 +98,7 @@ function results(s) {
 }
 
 // ---------- HTTP plumbing ----------
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.csv': 'text/csv' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.csv': 'text/csv', '.woff2': 'font/woff2', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8' };
 function send(res, code, body, type = 'application/json') {
   res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' });
   res.end(type === 'application/json' ? JSON.stringify(body) : body);
@@ -136,7 +137,7 @@ route('GET', '/api/status', () => {
 route('GET', '/api/library', () => loadLibrary());
 route('GET', '/api/config', () => rankingConfig());
 route('POST', '/api/sessions', async (req) => { const b = await body(req); return saveSession(newSession({ persona: b.persona || null })); });
-route('GET', '/api/sessions', () => listSessions().map((s) => ({ id: s.id, created_at: s.created_at, stage: s.stage, persona: s.persona, decisions: s.decisions.length })).sort((a, b) => b.created_at.localeCompare(a.created_at)));
+route('GET', '/api/sessions', () => listSessions().map(sessionSummary).sort((a, b) => b.created_at.localeCompare(a.created_at)));
 route('GET', '/api/sessions/:id', (req, p) => loadSession(p.id) || { error: 'not found', _code: 404 });
 route('POST', '/api/sessions/:id/reply', async (req, p) => {
   const s = loadSession(p.id);

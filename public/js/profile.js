@@ -1,0 +1,300 @@
+// Shortlist profiles (section 6) and their living margin: evidence for a note, tool research, decisions.
+// Order inside a profile is fixed: quality gate first, then fit, then the applicant's claims with status marks.
+import { $, $$, esc, link, money, api, fmtDate, fmtDateTime, q, mark, CHECK, CHECK_LABEL, toast, safeUrl } from './util.js';
+import { state, tname } from './state.js';
+
+const VERDICT_KIND = { supported: 'supported', 'partly supported': 'partly supported', contradicted: 'contradicted', 'not found': 'not found', 'could not check': 'could not check' };
+let notes = []; // document-wide numbered notes: { n, kind, text, status, source_url, evidence, reason, method, fetched_at, optId }
+let ctxRef = null;
+let onDecided = () => {};
+
+export const anchorOf = (id) => `p-${id.replace(/[^a-zA-Z0-9]+/g, '-')}`;
+
+// Latest decision per option.
+export function decisionsFor(s) {
+  const m = new Map();
+  for (const d of s?.decisions || []) m.set(d.opportunity_id, d);
+  return m;
+}
+
+export function profilesHtml(list, s) {
+  notes = [];
+  return list.map((x, i) => profileHtml(x, i, s)).join('');
+}
+
+function addNote(o) { notes.push({ ...o, n: notes.length + 1 }); return notes.length; }
+const ref = (n) => `<sup class="fn"><a href="#note-${n}" class="fn-ref" data-note="${n}" aria-label="Note ${n}: open the evidence">${n}</a></sup>`;
+
+function wordsFor(s, templateId) {
+  const inf = s.inferences.find((i) => i.kind === 'template_match' && i.template === templateId);
+  return inf?.phrases || [];
+}
+const STANCE = { agree: 'You accept this step', depart: 'You depart from the standard argument here', partly: 'You partly accept this step', emphasised: 'You stressed this step', reject_framing: 'You reject the framing', unanswered: 'A step you were not asked about' };
+
+function profileHtml(x, i, s, opts = {}) {
+  const o = x.opportunity;
+  const g = x.gate, f = x.fit;
+  const anchor = anchorOf(x.id);
+  const firstNote = notes.length + 1;
+  // Claims and records, each with a note.
+  const sig = o.signals || {};
+  const verified = [...(sig.prior_grants || []), ...(sig.platform_funding || []), ...(sig.endorsements || [])];
+  const recs = verified.map((v) => {
+    const n = addNote({ kind: 'record', text: v.text, status: v.status === 'verified' ? 'verified' : 'claimed', source_url: v.source_url, verified_by: v.verified_by, fetched_at: v.checked_at || o.fetched_at, optId: x.id, title: o.title });
+    return `<li>${mark(v.status === 'verified' ? 'verified' : 'claimed')} <span class="cl-text">${esc(v.text)}</span>${v.verified_by ? ` <span class="faint">(${esc(v.verified_by)})</span>` : ''}${ref(n)}</li>`;
+  }).join('');
+  const claims = (o.claims || []).filter((c) => c.text && c.field !== 'oneLiner').map((c) => {
+    const n = addNote({ kind: 'claim', text: c.text, label: c.label, status: 'claimed', source_url: c.source_url, fetched_at: o.fetched_at, optId: x.id, title: o.title });
+    return `<li>${mark('claimed')} <span class="cl-label">${esc(c.label)}.</span> <span class="cl-text">${esc(c.text)}</span>${ref(n)}</li>`;
+  }).join('');
+  const R = x.research;
+  const checked = (R?.claims?.claims || []).map((c) => {
+    const n = addNote({ kind: 'research', text: c.span, status: VERDICT_KIND[c.verdict] || c.verdict, reason: c.reason, method: c.method, evidence: c.evidence || [], fetched_at: R.ran_at, optId: x.id, title: o.title, llm: R.llm });
+    return `<li>${mark(VERDICT_KIND[c.verdict] || c.verdict)} <span class="faint small">on a claim by the applicant:</span> <span class="cl-quote">${q(c.span)}</span>${ref(n)}</li>`;
+  }).join('');
+  const lastNote = notes.length;
+
+  // Fit paths back to the funder's words.
+  const paths = f.paths.slice(0, 3).map((p) => {
+    const w = wordsFor(s, p.template);
+    return `<li><span class="path-head">Addresses <b>${esc(p.step_label)}</b> in ${esc(p.template_name)}, through ${esc(p.intervention_name.toLowerCase())}.</span>
+      <span class="path-sub">${p.step_state ? `${esc(STANCE[p.step_state] || p.step_state)}` : ''}${w.length ? `; this model rests on your words ${w.slice(0, 3).map((x2) => `<mark class="phrase">${q(x2)}</mark>`).join(', ')}` : ''}.</span>
+      ${p.evidence?.length ? `<span class="path-ev faint">Matched in the listing: ${esc(p.evidence.join(', '))}</span>` : ''}
+      ${p.structure ? `<span class="path-ev faint">Structured reading (${Math.round(p.structure.mean * 100)}%): ${q(p.structure.span || '')}</span>` : ''}</li>`;
+  }).join('');
+  const failedOpt = !g.passed;
+  const amount = `${money(o.amount?.min)}${o.amount?.ideal && o.amount.ideal !== o.amount.min ? ` to ${money(o.amount.ideal)}` : ''}`;
+  const who = o.who?.org ? o.who.org.name : o.who?.name || 'unknown';
+  const sourceTag = o.private ? '<span class="tag local">your data · local</span>' : `<span class="tag">${esc(o.source_label)}</span>`;
+
+  const text = `
+    <header class="pr-head">
+      <p class="pr-kicker kicker"><span class="acc">6.${i + 1}</span> · ${sourceTag} ${failedOpt ? '<span class="tag accent">failed the gate</span>' : ''}</p>
+      <h3 class="pr-title">${link(o.source_url, o.title)}</h3>
+      <p class="pr-what">${mark('claimed', { short: true })} ${esc(o.what || '')}</p>
+      <dl class="pr-meta">
+        <div><dt>${o.who?.org ? 'Organisation' : 'Listed by'}</dt><dd>${esc(who)}</dd></div>
+        <div><dt>Asks</dt><dd class="num">${amount} <span class="faint">(platform field)</span></dd></div>
+        ${o.closes_at ? `<div><dt>Closes</dt><dd>${esc(fmtDate(o.closes_at))}</dd></div>` : ''}
+        ${(o.also_listed || []).length ? `<div><dt>Also on</dt><dd>${o.also_listed.map((a) => link(a.url, a.source)).join(', ')}</dd></div>` : ''}
+      </dl>
+    </header>
+    ${x.fallback ? '<div class="warn-box"><strong>Possibly low quality, but the only close match.</strong>This option failed the quality gate. It is included because nothing that fits passed.</div>' : ''}
+    <div class="pr-block gate ${g.passed ? 'is-pass' : 'is-fail'}">
+      <h4 class="pr-h"><span class="pr-hn">I</span> Quality gate <span class="verdict ${g.passed ? 'pass' : 'fail'}">${g.passed ? '✓ passed' : '✗ failed'}</span></h4>
+      <ul class="checks">${g.checks.map((c) => `<li class="ck ck-${c.result === 'n/a' ? 'na' : c.result}"><span class="ck-ic" aria-hidden="true">${CHECK[c.result]}</span><span class="sr-only">${CHECK_LABEL[c.result]}:</span><span class="ck-t"><b>${esc(c.label)}.</b> ${esc(c.reason)}</span></li>`).join('')}</ul>
+      ${g.little_public_record ? '<p class="faint small sans">Little public record: there is not much outside the listing to check this team against.</p>' : ''}
+    </div>
+    <div class="pr-block fit">
+      <h4 class="pr-h"><span class="pr-hn">II</span> Fit to your threat models <span class="fit-score num">${Math.round(f.score * 100)}<span class="of">/100</span></span></h4>
+      <div class="fitbar" role="img" aria-label="Fit ${Math.round(f.score * 100)} out of 100"><span style="width:${Math.min(100, Math.round(f.score * 100))}%"></span></div>
+      ${paths ? `<ol class="paths">${paths}</ol>` : '<p class="faint">No step in your threat models matched.</p>'}
+      <p class="small sans muted">Size: ${esc(f.size_reason)}</p>
+    </div>
+    <div class="pr-block claims">
+      <h4 class="pr-h"><span class="pr-hn">III</span> What is verified, and what the applicant claims</h4>
+      ${recs ? `<p class="label">Platform records</p><ul class="claim-list">${recs}</ul>` : '<p class="small sans muted">No platform record of past funding, grants or endorsements.</p>'}
+      ${claims ? `<p class="label">In the applicant's words</p><ul class="claim-list">${claims}</ul>` : ''}
+      ${checked ? `<p class="label">Checked by tool research <span class="faint">(${R.llm ? `with ${esc(R.llm)}` : 'public records and rules, without Claude'}, ${esc(fmtDate(R.ran_at))})</span></p><ul class="claim-list">${checked}</ul>` : ''}
+      ${researchExtras(R)}
+    </div>
+    ${lastNote >= firstNote ? `<ol class="notes" start="${firstNote}" aria-label="Notes">${notes.slice(firstNote - 1, lastNote).map((nt) => `<li id="note-${nt.n}">${noteLine(nt)}</li>`).join('')}</ol>` : ''}`;
+
+  const margin = opts.noMargin ? '' : `<div class="m-sticky">
+    <div class="m-decide" data-id="${esc(x.id)}">${decideHtml(x, s)}</div>
+    <div class="m-evidence" aria-live="polite"><div class="m-note faint">Select a note number to see its evidence here.</div></div>
+    <div class="m-research">${researchMargin(x)}</div>
+    ${relHtml(x)}
+  </div>`;
+  return `<article class="profile${failedOpt ? ' is-failed' : ''}${x.fallback ? ' is-fallback' : ''}" id="${anchor}" data-id="${esc(x.id)}" tabindex="-1">
+    <div class="passage"><div class="text">${text}</div><aside class="margin" aria-label="Margin for ${esc(o.title)}">${margin}</aside></div>
+  </article>`;
+}
+
+function noteLine(nt) {
+  const src = nt.source_url ? link(nt.source_url, hostOf(nt.source_url)) : nt.evidence?.find((e) => safeUrl(e.url)) ? link(nt.evidence.find((e) => safeUrl(e.url)).url, hostOf(nt.evidence.find((e) => safeUrl(e.url)).url)) : 'no source link';
+  if (nt.kind === 'research') return `${esc(nt.status)}. ${esc(nt.reason || '')} ${src}. Tool research, ${esc(fmtDate(nt.fetched_at))}.`;
+  if (nt.kind === 'record') return `${nt.status === 'verified' ? 'Verified' : 'Claimed'}${nt.verified_by ? ` by ${esc(nt.verified_by)}` : ''}: ${src}, checked ${esc(fmtDate(nt.fetched_at))}.`;
+  return `Applicant's listing (${esc(nt.label || 'claim')}): ${src}, fetched ${esc(fmtDate(nt.fetched_at))}.`;
+}
+function hostOf(u) { try { const h = new URL(u); return h.hostname.replace(/^www\./, '') + (h.pathname.length > 1 ? h.pathname.replace(/\/$/, '').slice(0, 42) + (h.pathname.length > 43 ? '…' : '') : ''); } catch { return u; } }
+
+function researchExtras(R) {
+  if (!R?.ran_at) return '';
+  const d = R.delivery;
+  const rv = R.review;
+  const bits = [];
+  if (d && d.status !== 'no record found') bits.push(`<li><b>Past delivery:</b> ${esc(d.summary)} ${d.profile_url ? link(d.profile_url, 'Manifund profile') : ''}</li>`);
+  if (rv?.budget?.percentile != null) bits.push(`<li><b>Budget:</b> ${esc(rv.budget.note || `${rv.budget.percentile}th percentile of comparable grants`)}</li>`);
+  if (rv?.overall_median != null) bits.push(`<li><b>Reviewer panel (tool):</b> median ${rv.overall_median} of 5</li>`);
+  if (rv?.specificity) bits.push(`<li><b>Plan specificity (rules):</b> ${rv.specificity.score} of 5; ${rv.specificity.milestones} milestone mentions, ${rv.specificity.success_criteria ? 'states success criteria' : 'no success criteria'}</li>`);
+  return bits.length ? `<p class="label">Other evidence from tool research</p><ul class="extras small sans">${bits.join('')}</ul>` : '';
+}
+
+function relHtml(x) {
+  const rel = x.reliability || [];
+  if (!rel.length) return '';
+  return `<div class="m-note"><span class="label">Reliability checks</span>${rel.map((r) => `${esc(r.name)} <span class="faint">(${esc(r.role)})</span>: ${r.status === 'complete' ? `${esc(r.label)} ${r.report_url ? link(r.report_url, 'report') : ''}` : esc(r.status === 'little_public_record' ? 'little public record' : r.label)}`).join('<br>')}</div>`;
+}
+
+// ---------- margin: decisions ----------
+function decideHtml(x, s) {
+  const d = decisionsFor(s).get(x.id);
+  return `<p class="label">Your decision</p>
+    ${d ? `<p class="dec-now"><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span>${d.amount ? ` <b class="num">${money(d.amount)}</b>` : ''}<span class="faint small sans"> · ${esc(fmtDateTime(d.at))}</span>${d.note ? `<br><span class="small">${q(d.note)}</span>` : ''}</p>` : ''}
+    <div class="dec-btns" role="group" aria-label="Decide on this option">
+      <button type="button" class="btn small" data-decide="fund">Fund</button><button type="button" class="btn small" data-decide="maybe">Maybe</button><button type="button" class="btn small" data-decide="pass">Pass</button>
+    </div>
+    <label class="sr-only" for="amt-${esc(anchorOf(x.id))}">Amount</label>
+    <input type="text" inputmode="numeric" class="dec-amt" id="amt-${esc(anchorOf(x.id))}" placeholder="Amount, e.g. 40k">
+    <label class="sr-only" for="why-${esc(anchorOf(x.id))}">Your reason</label>
+    <input type="text" class="dec-why" id="why-${esc(anchorOf(x.id))}" placeholder="Your reason (kept verbatim)">`;
+}
+
+// ---------- margin: research ----------
+const running = new Map(); // id -> { started, timer }
+function researchMargin(x) {
+  const R = x.research;
+  if (running.has(x.id)) return waitingHtml(x.id);
+  const llm = state.status?.llm?.enabled;
+  return `<p class="label">Tool research</p>
+    <p class="small sans">${R?.ran_at ? `Last run ${esc(fmtDate(R.ran_at))}${R.llm ? ` with ${esc(R.llm)}` : ', public records and rules only'}.` : 'Not yet researched.'}</p>
+    <button type="button" class="btn small run-research" data-id="${esc(x.id)}">${R?.ran_at ? 'Run research again' : 'Run research'}</button>
+    <p class="faint small sans">${llm ? 'Checks each claim against public records and the web with Claude: about two minutes, roughly $1.80.' : 'Checks each claim against public records (Crossref, OpenAlex, DataCite, Manifund). Without Claude it takes under a minute.'}</p>`;
+}
+function waitingHtml(id) {
+  const r = running.get(id);
+  const secs = Math.max(0, Math.round((Date.now() - r.started) / 1000));
+  return `<div class="research-wait" role="status">
+    <p class="label">Tool research under way</p>
+    <p class="rw-clock num"><span class="rw-dot" aria-hidden="true"></span>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')} <span class="faint">${esc(r.phase || 'queued')}</span></p>
+    <ol class="rw-steps small sans">
+      <li>Each claim, against public records</li>
+      <li>Past delivery on earlier projects</li>
+      <li>The theory of change, read into your threat-model steps</li>
+      <li>The budget, against comparable grants</li>
+    </ol>
+    <p class="faint small sans">You can keep reading; the profile updates when it finishes.</p>
+  </div>`;
+}
+async function runResearch(x, profileEl) {
+  if (running.has(x.id)) return;
+  running.set(x.id, { started: Date.now(), phase: 'queued' });
+  const box = $('.m-research', profileEl);
+  box.innerHTML = waitingHtml(x.id);
+  const tick = setInterval(() => { if (running.has(x.id)) box.innerHTML = waitingHtml(x.id); }, 1000);
+  try {
+    await api(`/api/research/${encodeURIComponent(x.id)}`, { method: 'POST' });
+    for (let k = 0; k < 120; k++) {
+      await new Promise((r) => setTimeout(r, 3000));
+      const r = await api(`/api/research/${encodeURIComponent(x.id)}`);
+      running.get(x.id).phase = r.state === 'running' ? 'reading and checking' : r.state;
+      if (r.state === 'done' || r.state === 'error' || (r.ran_at && r.state !== 'running' && r.state !== 'queued')) {
+        x.research = r;
+        break;
+      }
+    }
+  } catch (e) { toast(`Research could not run: ${e.message}`); }
+  clearInterval(tick);
+  running.delete(x.id);
+  rerenderProfile(x);
+  toast(`Research finished: ${x.opportunity.title.slice(0, 60)}`);
+}
+
+function rerenderProfile(x) {
+  const el = document.getElementById(anchorOf(x.id));
+  if (!el) return;
+  // Notes are numbered across the document, so re-render the whole shortlist, keeping the reader's place.
+  const y = el.getBoundingClientRect().top;
+  const list = state.results.shortlist;
+  const host = el.parentElement;
+  const html = profilesHtml(list, state.session);
+  $$('.profile', host).forEach((p) => p.remove());
+  const marker = $('#failed-close', host);
+  marker.insertAdjacentHTML('beforebegin', html);
+  wireProfiles(host, ctxRef, onDecided, true);
+  const el2 = document.getElementById(anchorOf(x.id));
+  if (el2) window.scrollBy(0, el2.getBoundingClientRect().top - y);
+}
+
+// ---------- evidence in the margin ----------
+function evidenceHtml(nt) {
+  const ev = (nt.evidence || []).map((e) => `<li>${esc(e.tool)}: ${esc(e.detail)} ${link(e.url, 'source')}</li>`).join('');
+  return `<div class="evidence-card" tabindex="-1">
+    <p class="label">Note ${nt.n} · evidence</p>
+    <p class="ev-status">${mark(nt.status)}</p>
+    <p class="ev-text">${q(nt.text.length > 360 ? `${nt.text.slice(0, 357)}…` : nt.text)}</p>
+    ${nt.kind === 'claim' ? '<p class="small sans muted">The applicant wrote this in their listing. ThesisMap has not checked it; it is a claim, not a fact.</p>' : ''}
+    ${nt.kind === 'record' ? `<p class="small sans muted">${nt.status === 'verified' ? `A platform record${nt.verified_by ? ` (${esc(nt.verified_by)})` : ''}: money moved or a grant recorded by a third party, not the applicant's own statement.` : 'Reported, not verified.'}</p>` : ''}
+    ${nt.kind === 'research' ? `<p class="small sans">${esc(nt.reason || '')}</p><p class="faint small sans">Method: ${esc(nt.method || 'rules')}. Tool research is weaker than a platform record; open the source.</p>` : ''}
+    ${ev ? `<ul class="ev-list small sans">${ev}</ul>` : ''}
+    <p class="small sans">${nt.source_url ? `Source: ${link(nt.source_url, hostOf(nt.source_url))}` : ''}${nt.fetched_at ? `<br><span class="faint">${nt.kind === 'research' ? 'Researched' : 'Fetched'} ${esc(fmtDateTime(nt.fetched_at))}</span>` : ''}</p>
+    <button type="button" class="btn quiet small ev-close">Close</button>
+  </div>`;
+}
+function openEvidence(n) {
+  const nt = notes[n - 1];
+  if (!nt) return;
+  const prof = document.getElementById(anchorOf(nt.optId));
+  const slot = prof && $('.m-evidence', prof);
+  if (!slot) return;
+  slot.innerHTML = evidenceHtml(nt);
+  $$('.fn-ref.active').forEach((a) => a.classList.remove('active'));
+  $$(`.fn-ref[data-note="${n}"]`).forEach((a) => a.classList.add('active'));
+  const card = $('.evidence-card', slot);
+  card.classList.add('flash');
+  $('.ev-close', card).addEventListener('click', () => { slot.innerHTML = '<div class="m-note faint">Select a note number to see its evidence here.</div>'; $$('.fn-ref.active').forEach((a) => a.classList.remove('active')); });
+  // On a phone the margin sits beneath the profile: bring the card into view.
+  if (matchMedia('(max-width: 760px)').matches) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  card.focus({ preventScroll: true });
+}
+
+// ---------- wiring ----------
+function parseAmount(raw) {
+  const m = String(raw || '').match(/([\d.,]+)\s*(k|m)?/i);
+  return m ? parseFloat(m[1].replace(/,/g, '')) * (m[2]?.toLowerCase() === 'k' ? 1e3 : m[2]?.toLowerCase() === 'm' ? 1e6 : 1) : null;
+}
+export function wireProfiles(root, ctx, decided, again = false) {
+  ctxRef = ctx; onDecided = decided;
+  if (!again) {
+    root.addEventListener('click', (e) => {
+      const fn = e.target.closest('.fn-ref');
+      if (fn) { e.preventDefault(); openEvidence(Number(fn.dataset.note)); return; }
+      const dec = e.target.closest('[data-decide]');
+      if (dec) { decide(dec); return; }
+      const rr = e.target.closest('.run-research');
+      if (rr) { const x = findItem(rr.dataset.id); if (x) runResearch(x, rr.closest('.profile')); }
+    });
+  }
+}
+function findItem(id) { return [...(state.results?.shortlist || []), ...(state.results?.gate_failed_close || [])].find((x) => x.id === id); }
+
+async function decide(btn) {
+  const box = btn.closest('.m-decide');
+  const id = box.dataset.id;
+  const amount = parseAmount($('.dec-amt', box).value);
+  const note = $('.dec-why', box).value;
+  $$('button', box).forEach((b) => { b.disabled = true; });
+  try {
+    state.session = await api(`/api/sessions/${state.session.id}/decision`, { method: 'POST', body: { opportunity_id: id, decision: btn.dataset.decide, amount, note } });
+    const x = findItem(id);
+    box.innerHTML = decideHtml(x, state.session);
+    box.classList.add('flash');
+    onDecided();
+    toast(`Recorded: ${btn.dataset.decide}${amount ? ` ${money(amount)}` : ''}. See the allocation and the appendix.`);
+  } catch (e) { toast(`Not recorded: ${e.message}`); $$('button', box).forEach((b) => { b.disabled = false; }); }
+}
+
+// Close fits that failed the gate: listed after the shortlist, compact, with the reason.
+export function failedHtml(list) {
+  if (!list?.length) return '<div id="failed-close"></div>';
+  return `<div id="failed-close" class="passage"><div class="text">
+    <h3 class="sub">Close fits that failed the quality gate</h3>
+    <p class="small">These address your threat models but did not pass the gate. They are listed so you can see what was set aside, and why.</p>
+    <ol class="failed-list">${list.map((x) => {
+      const fails = x.gate.checks.filter((c) => c.result === 'fail' || c.result === 'unknown');
+      return `<li><span class="fl-title">${link(x.opportunity.source_url, x.opportunity.title)}</span> <span class="faint num">· fit ${Math.round(x.fit.score * 100)} · asks ${money(x.opportunity.amount?.min)}</span>${x.opportunity.private ? ' <span class="tag local">your data · local</span>' : ''}
+        <span class="fl-why">${fails.map((c) => `<span class="ck-ic" aria-hidden="true">${CHECK[c.result]}</span> ${esc(c.label)}: ${esc(c.reason)}`).join('<br>')}</span></li>`;
+    }).join('')}</ol></div><aside class="margin"><div class="m-note"><span class="label">Why not here</span>Quality is a gate, not a weight: a strong fit cannot make up for a team that may not be able to use the money well.</div></aside></div>`;
+}
+void tname;

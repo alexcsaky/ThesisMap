@@ -6,3 +6,8 @@ data/cache/
 
 # Python (Modal deploy script)
 __pycache__/
+
+# Overnight UI check output: committed once, at hand-over (git add -f)
+docs/overnight/shots/
+docs/overnight/brief.pdf
+docs/overnight/.video/

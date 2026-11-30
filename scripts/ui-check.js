@@ -1,0 +1,186 @@
+// UI check for Version C2 ("The Brief"). Plays the demo persona end to end through the real interface, visits
+// every view, fails on any console error or failed request, and saves screenshots (1440×900 and 390×844, light
+// and dark) to docs/overnight/shots/, plus a PDF of the brief (docs/overnight/brief.pdf) rendered to page images.
+//
+//   node scripts/ui-check.js            # starts its own server on port 3199 with the Claude key unset
+//   node scripts/ui-check.js --quick    # desktop light only
+//   UI_CHECK_URL=http://localhost:3000 node scripts/ui-check.js
+//   node scripts/ui-check.js --video    # also records docs/overnight/walkthrough.webm (normal pacing)
+import { spawn, execFileSync } from 'node:child_process';
+import { mkdirSync, existsSync, readdirSync, unlinkSync, renameSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SHOTS = join(ROOT, 'docs', 'overnight', 'shots');
+const args = new Set(process.argv.slice(2));
+const QUICK = args.has('--quick');
+const VIDEO = args.has('--video');
+const PORT = 3199;
+let BASE = process.env.UI_CHECK_URL || `http://localhost:${PORT}`;
+const problems = [];
+const t0 = Date.now();
+const log = (...a) => console.log(`[${((Date.now() - t0) / 1000).toFixed(1)}s]`, ...a);
+
+async function startServer() {
+  if (process.env.UI_CHECK_URL) return null;
+  const env = { ...process.env, PORT: String(PORT) };
+  delete env.THESISMAP_ANTHROPIC_API_KEY; delete env.ANTHROPIC_API_KEY;
+  const srv = spawn(process.execPath, ['src/server.js'], { cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe'] });
+  srv.stderr.on('data', (d) => { const s = String(d); if (/error/i.test(s)) problems.push(`server: ${s.trim().slice(0, 300)}`); });
+  for (let i = 0; i < 50; i++) { try { const r = await fetch(`${BASE}/api/status`); if (r.ok) return srv; } catch { /* not yet */ } await new Promise((r) => setTimeout(r, 200)); }
+  throw new Error('server did not start');
+}
+
+function watch(page, label) {
+  page.on('console', (m) => { if (m.type() === 'error') problems.push(`${label} console: ${m.text().slice(0, 300)}`); });
+  page.on('pageerror', (e) => problems.push(`${label} page error: ${e.message.slice(0, 300)}`));
+  page.on('requestfailed', (r) => { const f = r.failure()?.errorText || ''; if (!/ERR_ABORTED/.test(f)) problems.push(`${label} request failed: ${r.url()} ${f}`); });
+  page.on('response', (r) => { if (r.status() >= 400) problems.push(`${label} HTTP ${r.status()}: ${r.url()}`); });
+}
+
+async function api(path, body) {
+  const r = await fetch(`${BASE}${path}`, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
+  if (!r.ok) throw new Error(`${path} HTTP ${r.status}`);
+  return r.json();
+}
+// Drive a persona session through the API to a stage, for deterministic interview screenshots.
+async function personaTo(stage) {
+  let s = await api('/api/sessions', { persona: 'demo' });
+  for (let k = 0; k < 40 && s.stage !== stage && s.stage !== 'results'; k++) {
+    const inp = await api(`/api/sessions/${s.id}/persona-next`);
+    if (inp.done) break;
+    s = await api(`/api/sessions/${s.id}/reply`, inp);
+  }
+  return s;
+}
+
+async function shot(page, name, opts = {}) {
+  const file = join(SHOTS, `${name}.png`);
+  if (opts.el) { const el = await page.$(opts.el); if (el) { await el.scrollIntoViewIfNeeded(); await el.screenshot({ path: file }); return; } problems.push(`missing element for shot ${name}: ${opts.el}`); }
+  await page.screenshot({ path: file, fullPage: !!opts.full });
+}
+async function scrollTo(page, sel, offset = -70) {
+  await page.evaluate(([s, o]) => { const el = document.querySelector(s); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + o); }, [sel, offset]);
+  await page.waitForTimeout(250);
+}
+async function noSideways(page, label) {
+  const w = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+  if (w.sw > w.cw + 1) problems.push(`${label}: page scrolls sideways (${w.sw} > ${w.cw})`);
+}
+
+async function main() {
+  mkdirSync(SHOTS, { recursive: true });
+  for (const f of readdirSync(SHOTS)) if (f.endsWith('.png')) unlinkSync(join(SHOTS, f));
+  const srv = await startServer();
+  const browser = await chromium.launch();
+  try {
+    // ---------- 1. The full demo through the UI (desktop, light) ----------
+    const vidDir = join(ROOT, 'docs', 'overnight', '.video');
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'light', ...(VIDEO ? { recordVideo: { dir: vidDir, size: { width: 1440, height: 900 } } } : {}) });
+    const page = await ctx.newPage();
+    watch(page, 'demo');
+    await page.goto(`${BASE}/${VIDEO ? '' : '?fast=1'}`);
+    await page.waitForSelector('#iv-current .iv-qbig');
+    log('first screen up');
+    await page.click('#btn-demo');
+    await page.waitForURL(/\/brief\//, { timeout: VIDEO ? 240000 : 60000 });
+    await page.waitForSelector('body[data-brief-ready="true"]', { timeout: 30000 });
+    const briefUrl = page.url().split('#')[0];
+    const briefId = briefUrl.split('/brief/')[1];
+    log('demo persona reached the brief', briefId);
+
+    // Interact: trace the map, open evidence, record a decision, open a gap plan.
+    await scrollTo(page, '#s4');
+    await page.click('.map-svg .node.belief');
+    await page.waitForSelector('#map-trace .trace-list, #map-trace p');
+    if (VIDEO) await page.waitForTimeout(2500);
+    await scrollTo(page, '.profile');
+    await page.click('.profile .fn-ref');
+    await page.waitForSelector('.profile .evidence-card');
+    if (VIDEO) await page.waitForTimeout(2500);
+    await page.fill('.profile .dec-amt', '40k');
+    await page.fill('.profile .dec-why', 'Small, concrete and close to what I care about.');
+    await page.click('.profile [data-decide="fund"]');
+    await page.waitForSelector('.profile .dec-now');
+    const second = await page.$$('.profile');
+    if (second[1]) { await second[1].scrollIntoViewIfNeeded(); await (await second[1].$('[data-decide="maybe"]')).click(); await page.waitForSelector(`#${await second[1].getAttribute('id')} .dec-now`); }
+    await scrollTo(page, '#s7');
+    if (VIDEO) await page.waitForTimeout(2500);
+    const appendixRows = await page.$$eval('#appendix table.data tbody tr', (r) => r.length);
+    if (appendixRows < 2) problems.push(`appendix shows ${appendixRows} decision rows, expected 2`);
+    const railText = await page.textContent('#rail-decisions');
+    if (!/1<\/b>|1 fund|\b1\b/.test(railText || '')) problems.push('rail decisions note did not update');
+    // Export the decision log.
+    const exp = await page.evaluate(async (id) => (await fetch(`/api/sessions/${id}/export`)).json(), briefId);
+    if (exp.format !== 'thesismap-decision-log/v1' || exp.session.decisions.length < 2) problems.push('decision log export incomplete');
+    log('interactions done; decisions exported', exp.session.decisions.length);
+    // PDF of the brief.
+    await page.emulateMedia({ media: 'print' });
+    const pdf = join(ROOT, 'docs', 'overnight', 'brief.pdf');
+    await page.pdf({ path: pdf, format: 'A4', printBackground: true, preferCSSPageSize: true });
+    await page.emulateMedia({ media: 'screen' });
+    try {
+      const pdfDir = join(SHOTS, 'pdf');
+      mkdirSync(pdfDir, { recursive: true });
+      for (const f of readdirSync(pdfDir)) unlinkSync(join(pdfDir, f));
+      execFileSync('pdftoppm', ['-png', '-r', '60', '-l', '40', pdf, join(pdfDir, 'page')]);
+      log('PDF', `${Math.round(statSync(pdf).size / 1024)} KB`, `${readdirSync(pdfDir).length} pages rendered`);
+    } catch (e) { log('PDF rendered to file; page images skipped:', e.message); }
+    await ctx.close();
+    if (VIDEO) {
+      const vids = readdirSync(vidDir).filter((f) => f.endsWith('.webm'));
+      if (vids[0]) { renameSync(join(vidDir, vids[0]), join(ROOT, 'docs', 'overnight', 'walkthrough.webm')); log('video saved'); }
+    }
+
+    // ---------- 2. Screens in demo order, every size and theme ----------
+    const crux = await personaTo('crux');
+    const sealed = await personaTo('first_read');
+    const combos = QUICK ? [['desktop', 'light']] : [['desktop', 'light'], ['desktop', 'dark'], ['phone', 'light'], ['phone', 'dark']];
+    for (const [dev, theme] of combos) {
+      const c = await browser.newContext({ viewport: dev === 'desktop' ? { width: 1440, height: 900 } : { width: 390, height: 844 }, colorScheme: theme, deviceScaleFactor: 1, ...(dev === 'phone' ? { isMobile: true, hasTouch: true } : {}) });
+      const p = await c.newPage();
+      const tag = `${dev}-${theme}`;
+      watch(p, tag);
+      const go = async (path) => { await p.goto(`${BASE}${path}`); await p.waitForLoadState('networkidle'); };
+      const fresh = await api('/api/sessions', {});
+      await go(`/interview/${fresh.id}`); await p.waitForSelector('.iv-qbig');
+      await shot(p, `01-interview-start-${tag}`); await noSideways(p, `interview ${tag}`);
+      await go(`/interview/${crux.id}`); await p.waitForSelector('.crux.live');
+      await p.waitForTimeout(300);
+      await shot(p, `02-interview-crux-${tag}`); await noSideways(p, `crux ${tag}`);
+      await go(`/interview/${sealed.id}`); await p.waitForSelector('.sealed.is-open');
+      await p.waitForTimeout(300);
+      await shot(p, `03-interview-sealed-note-${tag}`);
+      await go(`/brief/${briefId}`); await p.waitForSelector('body[data-brief-ready="true"]');
+      await p.waitForTimeout(300);
+      await shot(p, `04-brief-title-page-${tag}`); await noSideways(p, `brief ${tag}`);
+      const secs = [['#twomin', '05-brief-two-minutes'], ['#s1', '06-brief-1-your-words'], ['#s2', '07-brief-2-threat-models'], ['#s3', '08-brief-3-departures'], ['#s4', '09-brief-4-map'], ['#s5', '10-brief-5-first-read'], ['#s6', '11-brief-6-shortlist'], ['.profile', '12-brief-6-profile'], ['#s7', '13-brief-7-allocation'], ['#fig-3', '14-brief-7-stress-test'], ['#s8', '15-brief-8-gaps'], ['#s9', '16-brief-9-method'], ['#appendix', '17-brief-appendix']];
+      for (const [sel, name] of secs) { await scrollTo(p, sel); await shot(p, `${name}-${tag}`); }
+      // The evidence moment: open a note in the margin of the first profile.
+      await scrollTo(p, '.profile', -70);
+      await p.click('.profile .fn-ref');
+      await p.waitForSelector('.profile .evidence-card');
+      if (dev === 'desktop') await scrollTo(p, '.profile .pr-block.claims', -120);
+      await p.waitForTimeout(250);
+      await shot(p, `18-brief-evidence-in-margin-${tag}`);
+      for (const [path, name, wait] of [['/shelf', '19-shelf', '.shelf-list'], ['/data', '20-data-and-connections', '.endpoints'], ['/evaluation', '21-evaluation', '.doc-sec']]) {
+        await go(path); await p.waitForSelector(wait); await p.waitForTimeout(200);
+        await shot(p, `${name}-${tag}`); await noSideways(p, `${name} ${tag}`);
+      }
+      await c.close();
+      log('screens done', tag);
+    }
+  } finally {
+    await browser.close();
+    srv?.kill();
+  }
+  const uniq = [...new Set(problems)];
+  if (uniq.length) { console.error(`\nUI CHECK FAILED (${uniq.length} problems):\n- ${uniq.join('\n- ')}`); process.exit(1); }
+  console.log(`\nUI CHECK PASSED in ${((Date.now() - t0) / 1000).toFixed(0)}s. Screenshots in docs/overnight/shots/.`);
+}
+main().catch((e) => { console.error('UI CHECK ERROR', e); process.exit(1); });
+void existsSync;

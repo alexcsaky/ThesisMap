@@ -1,0 +1,84 @@
+// ThesisMap C2, "The Brief". Plain ES modules, no build step. Entry: router, masthead, colophon.
+import { $, $$, esc, store, fmtDateTime } from './util.js';
+import { state, loadStatus, loadLibrary } from './state.js';
+import { renderInterview, newInterview, playDemo, stopDemo } from './interview.js';
+import { renderBrief } from './brief.js';
+import { renderShelf } from './shelf.js';
+import { renderData } from './data.js';
+import { renderEvaluation } from './evaluation.js';
+
+const main = $('#main');
+
+export function navigate(path, { replace = false, hash = '' } = {}) {
+  const url = path + (hash ? `#${hash}` : '');
+  if (replace) history.replaceState({}, '', url); else history.pushState({}, '', url);
+  return route();
+}
+window.__navigate = navigate;
+
+async function route() {
+  const path = location.pathname.replace(/\/+$/, '') || '/';
+  const [, a, b] = path.split('/');
+  $$('.mast-nav [data-route]').forEach((el) => { if (el.dataset.route === a) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
+  document.body.dataset.view = a || 'home';
+  window.scrollTo({ top: 0 });
+  try {
+    if (a === 'interview' && b) return await renderInterview(main, b);
+    if (a === 'brief' && b) return await renderBrief(main, b);
+    if (a === 'shelf') return await renderShelf(main);
+    if (a === 'data') return await renderData(main);
+    if (a === 'evaluation') return await renderEvaluation(main);
+    // Home: continue the last brief, or begin a new interview.
+    const id = store.get('thesismap.session');
+    if (id) {
+      try {
+        const s = await (await fetch(`/api/sessions/${encodeURIComponent(id)}`)).json();
+        if (s && s.id) return navigate(s.stage === 'results' ? `/brief/${s.id}` : `/interview/${s.id}`, { replace: true });
+      } catch { /* fall through */ }
+    }
+    return newInterview();
+  } catch (e) {
+    console.warn(e);
+    main.innerHTML = `<div class="companion view-in"><p class="kicker">Something went wrong</p><h1 class="doc-title">This page could not be opened</h1><p>${esc(e.message)}</p><p><a href="/shelf" data-nav>Back to the shelf</a></p></div>`;
+  }
+}
+
+// In-app links: <a data-nav href="/...">
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-nav]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+  const u = new URL(a.href, location.href);
+  if (u.origin !== location.origin) return;
+  e.preventDefault();
+  if (state.demo && !u.pathname.startsWith('/interview')) stopDemo();
+  navigate(u.pathname, { hash: u.hash.slice(1) });
+});
+window.addEventListener('popstate', route);
+
+$('#btn-new').addEventListener('click', () => { stopDemo(); newInterview(); });
+$('#btn-demo').addEventListener('click', () => playDemo());
+
+// Theme: follows the system unless chosen; the choice is remembered per browser.
+function currentTheme() { return document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+function syncThemeBtn() { const t = currentTheme(); $('#btn-theme').setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
+$('#btn-theme').addEventListener('click', () => { const next = currentTheme() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = next; store.set('thesismap.theme', next); syncThemeBtn(); });
+syncThemeBtn();
+
+export function renderColophon() {
+  const s = state.status;
+  if (!s) return;
+  const src = s.data.sources || {};
+  $('#colophon').innerHTML = `
+    <span><b>ThesisMap</b> · a decision tool for AI safety funders</span>
+    <span class="on">${s.data.count} open funding asks: Manifund ${src.manifund?.count ?? 0}, grantmaking.ai ${src.grantmaking_ai?.count ?? 0}; fetched ${esc(fmtDateTime(s.data.generated_at))}</span>
+    <span class="on">${s.library.templates} threat models, ${s.library.interventions} kinds of work</span>
+    <span class="${s.llm.enabled ? 'on' : 'off'}" title="${esc(s.llm.reason || s.llm.model || '')}">Claude ${s.llm.enabled ? 'on' : 'off: rules and public records only'}</span>
+    <span class="${s.reliability.configured ? 'on' : 'off'}" title="${esc(s.reliability.note)}">Reliability API ${s.reliability.configured ? 'connected' : 'not connected'}</span>
+    <span class="${s.private.applications || s.private.talent ? 'on' : 'off'}">Your data: ${s.private.applications} applications, ${s.private.talent} people · kept on this machine</span>`;
+}
+
+(async () => {
+  await Promise.all([loadStatus(), loadLibrary()]);
+  renderColophon();
+  await route();
+})();

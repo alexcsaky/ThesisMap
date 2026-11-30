@@ -1,0 +1,322 @@
+// The interview: one question in focus, set large; the funder's earlier answers build up above it as the
+// opening pages of their brief. The server owns the conversation (src/elicitation.js); we post replies and
+// re-render what comes back.
+import { $, $$, esc, ty, link, money, api, store, sleep, fmtTime, fmtDate, fmtDateTime, q, toast } from './util.js';
+import { state, tname } from './state.js';
+
+const SECTION = {
+  goal: 'What you want to change', worry: 'How you think it goes wrong', worry_more: 'How you think it goes wrong',
+  confirm: 'The threat models it resembles', crux: 'Where you stand on the argument', past: 'Grants you would be glad of, and regret',
+  grant_size: 'Money and limits', budget: 'Money and limits', constraints: 'Money and limits', summary: 'Read back to you',
+  first_read: 'Your sealed note', results: 'Your sealed note',
+};
+const STAGE_ORDER = ['goal', 'worry', 'confirm', 'crux', 'past', 'money', 'summary', 'first_read'];
+const stageKey = (st) => (['worry', 'worry_more'].includes(st) ? 'worry' : ['grant_size', 'budget', 'constraints'].includes(st) ? 'money' : st === 'results' ? 'first_read' : st);
+
+let root = null;
+
+export async function newInterview(persona = null) {
+  state.results = null; state.statuses = {};
+  const s = await api('/api/sessions', { method: 'POST', body: { persona } });
+  state.session = s;
+  store.set('thesismap.session', s.id);
+  return window.__navigate(`/interview/${s.id}`);
+}
+
+export async function renderInterview(main, id) {
+  root = main;
+  if (state.session?.id !== id) {
+    try { state.session = await api(`/api/sessions/${encodeURIComponent(id)}`); }
+    catch { main.innerHTML = notFound(); return; }
+    state.statuses = {};
+  }
+  store.set('thesismap.session', id);
+  main.innerHTML = `<div class="interview view-in">
+    <div class="iv-grid">
+      <div class="iv-main">
+        <header class="iv-cover" id="iv-cover"></header>
+        <div class="iv-pages" id="iv-pages" aria-label="Your answers so far"></div>
+        <section class="iv-current" id="iv-current" aria-live="polite"></section>
+      </div>
+      <aside class="iv-side" aria-label="Tool inferences">
+        <div class="iv-side-in">
+          <p class="kicker">Kept apart</p>
+          <h2 class="iv-side-title">Tool inferences</h2>
+          <p class="side-note">Your words are stored exactly as you wrote them. Anything the tool reads into them is set out here, labelled, so you can see and correct it.</p>
+          <div id="iv-inferences"></div>
+        </div>
+      </aside>
+    </div>
+  </div>`;
+  draw({ initial: true });
+}
+
+function notFound() {
+  return `<div class="companion view-in"><p class="kicker">Not found</p><h1 class="doc-title">That interview is not on this machine</h1><p>It may have been started on another server. <a href="/shelf" data-nav>See your shelf</a> or start a new brief.</p></div>`;
+}
+
+const lastTool = () => [...state.session.turns].reverse().find((t) => t.role === 'tool');
+
+function draw({ initial = false } = {}) {
+  const s = state.session;
+  if (!root || !$('#iv-pages', root)) return;
+  const started = s.turns.find((t) => t.role === 'funder');
+  const lt = lastTool();
+  const p = lt?.progress;
+  const doneKeys = new Set(s.turns.filter((t) => t.role === 'funder').map((t) => stageKey(t.stage)));
+  $('#iv-cover', root).innerHTML = `
+    <p class="kicker"><span class="acc">ThesisMap</span> · ${s.persona ? 'Demo persona · ' : ''}${esc(fmtDate(s.created_at))}</p>
+    <h1 class="iv-title">Your giving thesis</h1>
+    <p class="iv-dek">${started ? 'Notes towards your brief. Each answer is kept in your own words and becomes the opening pages of the document.' : 'A short interview of about eleven questions. Your answers, in your own words, become the opening pages of a brief: how you think AI goes wrong, where you depart from the standard argument, and the open funding asks most likely to produce the change you want.'}</p>
+    <ol class="iv-steps" aria-label="Progress">${STAGE_ORDER.map((k) => `<li class="${doneKeys.has(k) ? 'done' : ''}${stageKey(s.stage) === k ? ' now' : ''}"><span>${esc({ goal: 'Aim', worry: 'Story', confirm: 'Models', crux: 'Cruxes', past: 'Lessons', money: 'Money', summary: 'Read-back', first_read: 'Sealed note' }[k])}</span></li>`).join('')}</ol>
+    ${p ? `<p class="iv-progress label">Question ${p.step} of ${p.of}${lt.card?.type === 'crux' ? ` · crux ${lt.card.n} of ${lt.card.of}` : ''} · any question can be skipped</p>` : ''}`;
+  $('#iv-pages', root).innerHTML = pagesHtml(s);
+  $('#iv-current', root).innerHTML = currentHtml(s);
+  $('#iv-inferences', root).innerHTML = inferencesHtml(s);
+  wireCurrent();
+  if (!initial || started) {
+    const cur = $('#iv-current', root);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    requestAnimationFrame(() => cur.scrollIntoView({ behavior: reduce || initial ? 'auto' : 'smooth', block: 'end' }));
+  }
+  if (!state.demo) $('#iv-input', root)?.focus({ preventScroll: true });
+}
+
+// ---------- the accumulating pages ----------
+function pagesHtml(s) {
+  const out = [];
+  let lastSection = null;
+  const turns = s.turns;
+  const live = turns.length - 1;
+  for (let i = 0; i < turns.length; i++) {
+    const t = turns[i];
+    if (t.role !== 'tool') continue;
+    // The last tool turn is the live question, drawn separately.
+    const answers = [];
+    let j = i + 1;
+    while (j < turns.length && turns[j].role === 'funder') { answers.push(turns[j]); j++; }
+    if (!answers.length) continue;
+    void live;
+    const sec = SECTION[t.stage] || '';
+    if (sec && sec !== lastSection) { out.push(`<h2 class="iv-section"><span class="n">${String(STAGE_ORDER.indexOf(stageKey(t.stage)) + 1).padStart(2, '0')}</span>${esc(sec)}</h2>`); lastSection = sec; }
+    out.push(entryHtml(t, answers, s));
+  }
+  return out.join('');
+}
+
+function entryHtml(t, answers, s) {
+  const ans = answers.map((a) => {
+    if (a.stage === 'confirm') return `<p class="iv-record">${esc(a.text)}</p>`;
+    if (a.stage === 'first_read') return sealedHtml(s);
+    return `<blockquote class="pull"><p>${q(a.text)}</p><footer>You, ${esc(fmtTime(a.at || s.created_at))}</footer></blockquote>`;
+  }).join('');
+  let pre = '';
+  if (t.card?.type === 'crux') pre = cruxAside(t, false);
+  else if (t.departure && t.sub === 'challenge') pre = departureAside(t);
+  else if (t.card?.type === 'template_confirm') pre = `<div class="iv-q">${esc(t.text.replace(/^Tool inference:\s*/, ''))}</div>`;
+  else pre = `<div class="iv-q">${ty(t.text)}</div>`;
+  return `<div class="iv-entry">${pre}${ans}</div>`;
+}
+
+function cruxAside(t, live) {
+  const c = t.card;
+  return `<aside class="crux${live ? ' live' : ''}" aria-label="The standard argument">
+    <p class="kicker">The standard argument · ${esc(c.template_name)}</p>
+    <h3 class="crux-step">${esc(c.step_label)}</h3>
+    <p class="crux-view">${ty(c.standard_view)}</p>
+    <p class="crux-src"><span class="label">Who argues it</span> ${c.source ? `${link(c.source.url, c.source.title)}${c.source.author ? ` — ${esc(c.source.author)}` : ''}` : 'ThesisMap library'}</p>
+    <p class="crux-q"><span class="label">The crux</span> ${ty(c.question)}</p>
+  </aside>${live && t.followup ? `<p class="iv-ask">${esc(t.followup)}</p>` : ''}`;
+}
+
+function departureAside(t) {
+  const d = t.departure;
+  const m = t.text.match(/^(.*?)(A known version of that position is:)\s*"?(.*?)"?\s*(\.|$)(.*)$/s);
+  return `<aside class="crux depart" aria-label="A considered reply">
+    <p class="kicker">A known version of your position</p>
+    <p class="crux-view">${ty(d.view)}</p>
+    ${d.source ? `<p class="crux-src"><span class="label">Who argues it</span> ${link(d.source, d.source_title || d.source)}</p>` : ''}
+    ${d.implication ? `<p class="crux-q"><span class="label">What follows</span> ${ty(d.implication)}</p>` : ''}
+    ${!m ? `<p class="iv-q">${esc(t.text)}</p>` : ''}
+  </aside>`;
+}
+
+function sealedHtml(s) {
+  const fr = s.first_read;
+  if (!fr) return '';
+  return `<figure class="sealed is-sealed" aria-label="Your first read, sealed">
+    <div class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="5" y="10.5" width="14" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
+    <p class="kicker">Sealed note · what you would fund today</p>
+    <blockquote><p>${q(fr.text)}</p></blockquote>
+    <figcaption>Sealed ${esc(fmtDateTime(fr.at))}, before the tool showed you any recommendation. It is locked and cannot be edited; the brief sets it against what the tool found.</figcaption>
+  </figure>`;
+}
+
+// ---------- the live question ----------
+function currentHtml(s) {
+  const t = lastTool();
+  if (!t) return '';
+  if (s.stage === 'results') {
+    return `<div class="iv-ready">
+      <p class="kicker">Complete</p>
+      <h2 class="iv-qbig">Your brief is ready.</h2>
+      <p class="muted">It is assembled from your words and from ${state.status?.data?.count ?? 'the'} open funding asks, ranked by a quality gate first and fit second.</p>
+      <p><a class="btn primary" href="/brief/${esc(s.id)}" data-nav id="read-brief">Read your brief <span aria-hidden="true">→</span></a></p>
+    </div>`;
+  }
+  let body = '';
+  const kick = { goal: 'To begin', worry: 'The story', worry_more: 'The story, continued', confirm: 'Tool inference', crux: 'A crux', past: 'A lesson', grant_size: 'Money', budget: 'Money', constraints: 'Limits', summary: 'Read back', first_read: 'Before you read the brief' }[s.stage] || '';
+  if (t.card?.type === 'crux') {
+    body = `<p class="kicker acc">${esc(kick)} · ${t.card.n} of ${t.card.of}</p><p class="iv-lede">${ty(t.text.replace(/: this step is usually argued as follows\.$/, '.'))}</p>${cruxAside(t, true)}`;
+  } else if (t.departure && t.sub === 'challenge') {
+    body = `<p class="kicker acc">A considered reply</p><p class="iv-lede">That differs from the usual argument.</p>${departureAside(t)}<h2 class="iv-qbig">${ty(challengeQuestion(t.text))}</h2>`;
+  } else if (t.card?.type === 'template_confirm') {
+    body = `<p class="kicker acc">${esc(kick)}</p><h2 class="iv-qbig">Which of these fit how you think it goes wrong?</h2>${confirmHtml(t)}`;
+  } else if (t.card?.type === 'summary') {
+    body = `<p class="kicker acc">${esc(kick)}</p><h2 class="iv-qbig">${esc(t.text)}</h2>${summaryHtml(s)}`;
+  } else if (s.stage === 'first_read') {
+    return `<div class="sealed is-open">
+      <div class="seal open" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="5" y="10.5" width="14" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.6-1.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
+      <p class="kicker acc">${esc(kick)} · a sealed note</p>
+      <h2 class="iv-qbig">${esc(t.text.replace(/^Before you see anything the tool suggests: /, ''))}</h2>
+      <p class="muted iv-help">Write it before the tool shows you anything. Once sealed, the note is locked and the brief sets it beside what the tool found, so you can see where your judgement and the evidence part ways.</p>
+      ${composer({ placeholder: 'Name projects, organisations or kinds of work, and roughly how much', button: 'Seal this note', chips: false })}
+    </div>`;
+  } else {
+    body = `<p class="kicker acc">${esc(kick)}</p><h2 class="iv-qbig">${esc(t.text)}</h2>`;
+  }
+  if (t.hint) body += `<p class="iv-hint">${esc(t.hint)}</p>`;
+  const chips = (t.chips || []);
+  const showText = s.stage !== 'confirm';
+  return `<div class="iv-live">${body}
+    ${chips.length ? `<div class="chips" role="group" aria-label="Quick answers">${chips.map((c) => `<button type="button" class="chip" data-choice="${esc(c.choice)}">${esc(c.label)}</button>`).join('')}</div>` : ''}
+    ${showText ? composer({ placeholder: chips.length ? 'Or say it in your own words…' : 'In your own words…', button: 'Send' }) : ''}
+    <p class="iv-err" id="iv-err" role="alert"></p>
+  </div>`;
+}
+
+function challengeQuestion(text) {
+  const parts = text.split(/(?<=[.?!])\s+/);
+  const qs = parts.filter((x) => x.endsWith('?'));
+  return qs.length ? qs.join(' ') : parts.at(-1);
+}
+
+function composer({ placeholder, button }) {
+  return `<form class="composer" id="iv-form" autocomplete="off">
+    <label class="sr-only" for="iv-input">Your answer</label>
+    <textarea id="iv-input" rows="3" placeholder="${esc(placeholder)}"></textarea>
+    <div class="composer-row"><span class="faint small sans">Enter to send · Shift+Enter for a new line</span><button type="submit" class="btn primary" id="iv-send">${esc(button)} <span aria-hidden="true">↵</span></button></div>
+  </form>`;
+}
+
+function confirmHtml(t) {
+  return `<div class="tm-confirm">
+    <div class="inference"><span class="label">Tool inference</span>Your account sounds closest to these standard threat models. Each shows the words of yours it rests on. Mark each one; you can reject any of them.</div>
+    ${t.card.options.map((o) => `<div class="tm-opt" data-id="${esc(o.id)}">
+      <div class="tm-head"><h3>${esc(o.name)}</h3><span class="tm-score sans" title="How closely your words match this model">match ${Math.round(o.score * 100)}%</span></div>
+      <p class="tm-line">${ty(o.one_line || '')}</p>
+      <p class="tm-words">${o.phrases.length ? `<span class="label">Rests on your words</span> ${o.phrases.map((p) => `<mark class="phrase">${q(p)}</mark>`).join(' ')}` : '<span class="faint">No direct overlap with your words.</span>'}</p>
+      ${o.why ? `<p class="tm-why"><span class="label">Why (model)</span> ${esc(o.why)}</p>` : ''}
+      <div class="seg" role="radiogroup" aria-label="Does ${esc(o.name)} fit?">${['fits', 'partly', 'no'].map((v) => `<button type="button" role="radio" aria-checked="${state.statuses[o.id] === v}" data-v="${v}">${{ fits: 'Fits', partly: 'Partly', no: 'Does not fit' }[v]}</button>`).join('')}</div>
+    </div>`).join('')}
+    <div class="tm-actions"><button type="button" class="btn primary" id="confirm-go">Continue <span aria-hidden="true">→</span></button><button type="button" class="btn quiet" id="confirm-own">None fit: use my own chain</button></div>
+  </div>`;
+}
+
+const KIND = { goal: 'What you want to change', worry: 'How it goes wrong', crux: 'Your view on a step', crux_reason: 'Your reasoning', past_grants: 'Glad and regretted grants', grant_size: 'Grant size', budget: 'Budget', constraints: 'Constraints', correction: 'Your correction', first_read: 'Sealed note' };
+
+function summaryHtml(s) {
+  const qs = (k) => s.statements.filter((x) => x.kind === k).map((x) => `<blockquote class="pull small"><p>${q(x.text)}</p></blockquote>`).join('');
+  const m = s.funder.money;
+  const c = s.funder.constraints || {};
+  const tm = s.funder.templates.map((t) => `<li><b>${esc(tname(t.id))}</b>: ${esc(t.status.replace('_', ' '))}${Object.keys(t.steps).length ? `; positions on ${Object.keys(t.steps).length} step${Object.keys(t.steps).length > 1 ? 's' : ''}` : ''}</li>`).join('');
+  return `<div class="readback">
+    <p class="label">You want to change</p>${qs('goal')}
+    <p class="label">How it goes wrong, in your words</p>${qs('worry')}
+    <div class="inference"><span class="label">Tool inferences</span><ul>${tm}<li>Typical grant ${money(m.typical_grant?.best)} (range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)}); total budget ${money(m.total_budget)}</li>
+    <li>Filters applied: ${esc((c.applied || []).join('; ') || 'none')}${c.not_applied?.length ? `; noted but not machine-applied: ${c.not_applied.map((x) => q(x)).join(' ')}` : ''}</li></ul></div>
+  </div>`;
+}
+
+function inferencesHtml(s) {
+  if (!s.inferences.length) return '<p class="faint small sans">None yet. They appear here as the tool reads your answers.</p>';
+  return s.inferences.map((i) => `<div class="inference"><span class="label">${esc(i.label)}</span>${esc(i.text)}${i.phrases?.length ? `<br><span class="faint">On your words: ${i.phrases.map((p) => q(p)).join(', ')}</span>` : ''}</div>`).join('');
+}
+
+// ---------- events ----------
+function wireCurrent() {
+  const form = $('#iv-form', root);
+  const input = $('#iv-input', root);
+  form?.addEventListener('submit', (e) => { e.preventDefault(); const t = input.value.trim(); if (t) send({ text: t }); });
+  input?.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  $$('.chip', root).forEach((b) => b.addEventListener('click', () => send({ choice: b.dataset.choice, text: input?.value || '' })));
+  $$('.tm-opt', root).forEach((el) => $$('.seg button', el).forEach((b) => b.addEventListener('click', () => {
+    state.statuses[el.dataset.id] = b.dataset.v;
+    $$('.seg button', el).forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+  })));
+  $('#confirm-go', root)?.addEventListener('click', () => send({ statuses: state.statuses }));
+  $('#confirm-own', root)?.addEventListener('click', () => send({ choice: 'own_chain', statuses: state.statuses }));
+}
+
+let sending = false;
+async function send(input) {
+  if (!state.session || sending) return;
+  sending = true;
+  $$('#iv-current button, #iv-current textarea', root).forEach((b) => { b.disabled = true; });
+  root?.querySelector('.iv-live, .sealed')?.classList.add('is-sending');
+  try {
+    state.session = await api(`/api/sessions/${state.session.id}/reply`, { method: 'POST', body: input });
+    draw();
+  } catch (e) {
+    $$('#iv-current button, #iv-current textarea', root).forEach((b) => { b.disabled = false; });
+    const err = $('#iv-err', root);
+    if (err) err.textContent = `That did not go through: ${e.message}. Your answer is still in the box; try again.`;
+    else toast(e.message);
+  } finally { sending = false; }
+}
+
+// ---------- demo persona: scripted answers typed through the same reply endpoint ----------
+export function stopDemo() { state.demo = false; document.body.classList.remove('demo-running'); }
+async function typeInto(text) {
+  const el = $('#iv-input', root);
+  if (!el) return;
+  el.value = '';
+  if (state.fast) { el.value = text; return; }
+  for (let i = 0; i < text.length; i += 3) { if (!state.demo) return; el.value = text.slice(0, i + 3); el.scrollTop = el.scrollHeight; await sleep(26); }
+}
+export async function playDemo() {
+  if (state.demo) return;
+  state.demo = true;
+  document.body.classList.add('demo-running');
+  const pace = state.fast ? 0.05 : 1;
+  await newInterview('demo');
+  let guard = 0;
+  while (state.demo && state.session.stage !== 'results' && guard++ < 40) {
+    await sleep((state.session.stage === 'crux' ? 3400 : 1900) * pace);
+    if (!state.demo) break;
+    const inp = await api(`/api/sessions/${state.session.id}/persona-next`);
+    if (inp.done) break;
+    if (state.session.stage === 'confirm') {
+      for (const [id, v] of Object.entries(inp.statuses || {})) {
+        state.statuses[id] = v;
+        const el = root.querySelector(`.tm-opt[data-id="${CSS.escape(id)}"]`);
+        el?.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.v === v)));
+        await sleep(700 * pace);
+      }
+      await sleep(1600 * pace);
+      await send({ statuses: inp.statuses });
+      continue;
+    }
+    if (inp.choice) {
+      const chip = root.querySelector(`.chip[data-choice="${CSS.escape(inp.choice)}"]`);
+      chip?.classList.add('pressed');
+    }
+    if (inp.text) await typeInto(inp.text);
+    if (!state.demo) break;
+    await sleep(800 * pace);
+    await send(inp);
+  }
+  const done = state.demo && state.session.stage === 'results';
+  stopDemo();
+  if (done) { await sleep(1200 * pace); window.__navigate(`/brief/${state.session.id}`); }
+}

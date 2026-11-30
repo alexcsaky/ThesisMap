@@ -1,0 +1,55 @@
+/* Companion documents (shelf, data and connections, evaluation): plainer pages in the same typographic system. */
+.companion { max-width: 52rem; margin: 0 auto; padding: 3.5rem 1.5rem 4rem; }
+.doc-head { border-bottom: 1px solid var(--ink); padding-bottom: 1.6rem; margin-bottom: 2rem; }
+.doc-title { font-size: var(--fs-4xl); letter-spacing: -.025em; line-height: 1.02; margin: .7rem 0 .9rem; }
+.doc-dek { font-size: var(--fs-l); line-height: 1.45; color: var(--ink-2); font-style: italic; max-width: 40rem; }
+.doc-sec { margin: 0 0 2.6rem; }
+.doc-h2 { font-size: var(--fs-xl); display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; margin: 0 0 .9rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.doc-h2 .sec-n { font-size: var(--fs-m); }
+.doc-sec p { max-width: var(--measure); }
+.upload { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .8rem 0 .3rem; }
+.upload label.btn { cursor: pointer; }
+.upload input[type="file"]:focus-visible + * { outline: 2px solid var(--accent); }
+.st { font-family: var(--sans); font-size: var(--fs-xs); font-weight: 600; white-space: nowrap; }
+.st.on { color: var(--pass); }
+.st.on::before { content: '● '; }
+.st.off { color: var(--ink-3); }
+.st.off::before { content: '○ '; }
+table.conn td:first-child { min-width: 11rem; }
+.endpoints { margin: .6rem 0 0; }
+.endpoints > div { border-top: 1px solid var(--rule); padding: .7rem 0; }
+.endpoints dt { font-size: var(--fs-s); overflow-wrap: anywhere; }
+.endpoints dd { margin: .2rem 0 0; font-family: var(--sans); font-size: var(--fs-s); color: var(--ink-2); overflow-wrap: anywhere; }
+.verb { font-family: var(--sans); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; color: var(--accent); display: inline-block; min-width: 3rem; }
+.limits summary { font-family: var(--sans); font-size: var(--fs-s); cursor: pointer; }
+
+/* Evaluation: rate dots with intervals */
+.rates .rate-cell { width: 34%; min-width: 9rem; }
+.rate-axis { display: flex; justify-content: space-between; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.rate-track { position: relative; display: block; height: 14px; background: linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat; }
+.rate-ci { position: absolute; top: 4px; height: 6px; background: var(--rule-2); border-radius: 3px; }
+.rate-dot { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--paper); }
+.ablation { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin: 1rem 0 .4rem; }
+.ab-col { border-top: 2px solid var(--ink); padding-top: .5rem; }
+.ab-col:last-child { border-top-color: var(--accent); }
+.ab-num { font-size: var(--fs-3xl); font-weight: 600; line-height: 1; margin: .3rem 0; }
+.ab-num .of { font-size: var(--fs-l); color: var(--ink-3); font-weight: 500; }
+
+/* Shelf */
+.shelf-list { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.shelf-item { display: flex; flex-direction: column; }
+.shelf-doc { position: relative; display: flex; flex-direction: column; gap: .5rem; min-height: 15rem; padding: 1.1rem 1.2rem 1rem; background: var(--paper); border: 1px solid var(--rule-2); border-radius: 3px; box-shadow: 0 1px 0 var(--rule), 3px 3px 0 -1px var(--paper), 3px 3px 0 0 var(--rule-2); text-decoration: none; color: var(--ink); transition: transform .2s var(--ease), box-shadow .2s; }
+.shelf-doc::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent); border-radius: 3px 0 0 3px; }
+.shelf-item.draft .shelf-doc::before { background: var(--rule-2); }
+.shelf-doc:hover { transform: translateY(-2px); color: var(--ink); box-shadow: 0 1px 0 var(--rule), 3px 3px 0 -1px var(--paper), 3px 3px 0 0 var(--rule-2), var(--shadow); }
+.sd-top { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; }
+.sd-title { font-size: var(--fs-l); font-weight: 600; letter-spacing: -.01em; }
+.sd-open { font-style: italic; font-size: var(--fs-s); line-height: 1.5; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; flex: 1; }
+.sd-meta { font-size: var(--fs-xs); color: var(--ink-3); border-top: 1px solid var(--rule); padding-top: .5rem; }
+.sd-actions { padding: .4rem .2rem 0; }
+
+@media (max-width: 640px) {
+  .companion { padding: 2rem 1rem 3rem; }
+  .doc-title { font-size: var(--fs-3xl); }
+  .ablation { grid-template-columns: 1fr; }
+}
