@@ -35,7 +35,27 @@ function rebuildDecisions() {
   state.decisions = {};
   for (const d of state.session?.decisions || []) state.decisions[d.opportunity_id] = d;
 }
-function setBusy(b) { state.busy = b; document.body.toggleAttribute('data-busy', b); const s = $('#send'); if (s) s.disabled = b; }
+const WORKING = {
+  goal: 'Keeping your words exactly as written…',
+  worry: 'Keeping your words exactly as written…',
+  worry_more: 'Matching your story against the threat-model library…',
+  confirm: 'Laying out the steps of the arguments you kept…',
+  crux: 'Reading your position on this step…',
+  first_read: 'Sealing your first read, then ranking every open ask…',
+};
+function setBusy(b) {
+  state.busy = b;
+  document.body.toggleAttribute('data-busy', b);
+  const s = $('#send'); if (s) s.disabled = b;
+  const w = $('#working');
+  if (!w) return;
+  clearTimeout(state.busyT);
+  if (b) {
+    // only show the working line if the reply takes longer than a blink
+    const msg = WORKING[state.session?.stage] || 'Working…';
+    state.busyT = setTimeout(() => { w.textContent = msg; w.hidden = false; }, 350);
+  } else { w.hidden = true; w.textContent = ''; }
+}
 function findItem(id) {
   const V = state.view;
   if (!V) return null;
@@ -546,10 +566,15 @@ function wire() {
   P.initPanel(actions);
   initViews(actions);
   wire();
-  try { state.status = await api('/api/status'); } catch (e) { toast(`Cannot reach the server: ${e.message}`, 'error', 9000); }
+  try { state.status = await api('/api/status'); } catch (e) {
+    $('#booting').textContent = 'The server cannot be reached. Check the connection, then reload the page.';
+    $('#booting').classList.add('err');
+    return;
+  }
   const lib = await api('/api/library');
   state.library = { ...lib, templateById: Object.fromEntries(lib.templates.map((t) => [t.id, t])), interventionById: Object.fromEntries((lib.interventions || []).map((i) => [i.id, i])) };
   const id = new URLSearchParams(location.search).get('session') || store.get('thesismap.session');
   if (id) await resume(id); else await startSession();
   document.body.dataset.ready = 'true';
+  $('#booting').hidden = true;
 })();

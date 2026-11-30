@@ -47,6 +47,7 @@ export function renderDock(state) {
         <button type="button" class="linkish" id="dock-tx" aria-pressed="${showTranscript}">${showTranscript ? (results ? 'Close transcript' : 'Back to the question') : 'Transcript'}</button></div>
     </div>
     <div class="dock-body" id="dock-body">${body}</div>
+    <p class="working" id="working" role="status" hidden></p>
     ${showTranscript ? '' : composer}`;
   $('#dock-tx').addEventListener('click', () => { showTranscript = !showTranscript; renderDock(state); });
   const lead = $('#dock-body .q-lead');
