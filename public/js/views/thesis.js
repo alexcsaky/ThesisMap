@@ -104,7 +104,8 @@ function drawStepper(s) {
   $('#th-stepper').innerHTML = PHASES.map((p, i) => {
     const cls = done || i < cur ? 'done' : i === cur ? 'current' : '';
     const n = cls === 'done' ? icon(i === PHASES.length - 1 ? 'lock' : 'check') : i + 1;
-    return `<li class="${cls}"${i === cur && !done ? ' aria-current="step"' : ''}><span class="n">${n}</span><span>${esc(p.label)}</span></li>`;
+    const crux = p.id === 'cruxes' && cls === 'current' ? [...s.turns].reverse().find((t) => t.card?.type === 'crux')?.card : null;
+    return `<li class="${cls}"${i === cur && !done ? ' aria-current="step"' : ''}><span class="n">${n}</span><span>${esc(p.label)}${crux ? ` <span class="faint">${esc(crux.n)} of ${esc(crux.of)}</span>` : ''}</span></li>`;
   }).join('');
 }
 
