@@ -1,8 +1,24 @@
 # Status
 
-Last updated: 30 Nov 2026, session 4 (Claude Code cloud session): `main` created as the trunk from the fully merged working branches, and `docs/CONTEXT.md` added as the hand-over for UI, UX and front-end work by another model. Session 3 was the first test of every Claude path with a real key; session 2 added the research agents, portfolio and evaluation.
+Last updated: 30 Nov 2026 (00:05 PST), session 5 (Claude Code cloud session, coordinating): four overnight sessions launched, each building a different upgraded front end until 07:00 PST on 30 Nov; see "Overnight build" below. Session 4 created `main` as the trunk and added `docs/CONTEXT.md`. Session 3 was the first test of every Claude path with a real key; session 2 added the research agents, portfolio and evaluation.
 
 - **Branches (30 Nov)**: `main` now holds everything; `ccr-e2e99024-aueulw` and `ccr-claude-key-test` are fully contained in it and can be deleted. The deploy workflow runs on pushes to `main` (and still to `ccr-e2e99024-aueulw`).
+
+## Overnight build (launched 29 Nov 2026, 23:57 to 23:59 PST; review at 07:00 PST on 30 Nov)
+
+Four Claude Code cloud sessions (Opus 5.5, high effort), each reworking the interface, flows and features in one direction. The engine is shared: server and API changes are additive only, so any version's front end can be chosen. Shared brief: `docs/overnight/BRIEF.md`; one brief per version in `docs/overnight/briefs/`.
+
+| Version | Direction | Branch | Preview URL (same password as the live demo) |
+|---|---|---|---|
+| A, Console | SaaS product dashboard (Stripe, Shopify, Rogo) | `claude/overnight-a-console` | https://alexcsaky--thesismap-a-web.modal.run |
+| B, Committee | Institutional investor: mandate, diligence, committee papers, allocation | `claude/overnight-b-committee` | https://alexcsaky--thesismap-b-web.modal.run |
+| C1, Atlas | The map is the whole product: a canvas that grows from the funder's words | `claude/overnight-c1-atlas` | https://alexcsaky--thesismap-c1-web.modal.run |
+| C2, The Brief | A typeset report written for one funder, prints to PDF | `claude/overnight-c2-brief` | https://alexcsaky--thesismap-c2-web.modal.run |
+
+- Each branch leaves `docs/overnight/REVIEW.md` (how to run, demo script, known issues), screenshots in `docs/overnight/shots/`, a recorded walkthrough and its own `docs/STATUS.md`.
+- **Kept running by** a Stop hook (`.claude/settings.json`, `.claude/hooks/overnight-stop.sh`) that acts only on `claude/overnight-*` branches before 07:00 PST on 30 Nov and does nothing afterwards. `/goal` could not be set from the coordinating session (the session tool refuses a first message that starts with `/`); Alex can type it into a session himself.
+- **Preview deploys**: a branch that commits `deploy/variant.txt` deploys to its own Modal app and volume (`thesismap-<variant>`), and `claude/overnight-*` branches deploy on every push. Preview apps scale to zero when idle. Tested with a `thesismap-preview` app, which can be deleted in Modal. `main` and the live demo are unchanged.
+- The overnight sessions develop with the Claude key unset; each may spend up to $3 on one Claude-on check.
 
 ## Current facts
 
@@ -65,6 +81,7 @@ Last updated: 30 Nov 2026, session 4 (Claude Code cloud session): `main` created
 | Measured: this Claude Code session's usage report at 23:36 UTC on 29 Nov (sessions 1 and 2 ran in the same session) | **$40.25** |
 | Modal hosting | small continuous charge while `min_containers=1`; see `docs/deploy.md` |
 | Claude Code session 4 (branch tidy-up and context doc) | roughly $2 to $4, estimated; not measured |
+| Claude Code session 5 (coordination) and four overnight sessions (Opus 5.5, high effort, about 7 hours each) | not measured; expect this to be the largest item so far. Check the usage report on 30 Nov |
 | **Running total** | **about $62 to $74** (measured $40.25 + $9.10, plus the session 3 and 4 estimates), plus hosting |
 
 ## In progress
@@ -97,3 +114,5 @@ Defaults were chosen for each of these so work could carry on.
 11. **Small-ask rule.** Decided 29 Nov: keep (asks of $10k or less pass the track-record check without a record, still labelled "little public record").
 12. **Optional keys**: `S2_API_KEY` (Semantic Scholar instead of OpenAlex) and `GITHUB_TOKEN`.
 13. **Applicants as delivery subjects.** The delivery agent links applicants to Manifund accounts by exact full-name match when the listing gives none (recorded on the card). Confirm this is acceptable.
+14. **Which overnight version to demo (30 Nov).** Default: none merged; `main` and the live demo stay as they were. To adopt one, merge its branch into `main` and delete `deploy/variant.txt` in the merge so it deploys to the main app.
+15. **Clean-up after the choice.** Delete the unused `claude/overnight-*` branches, the Modal apps `thesismap-a`, `-b`, `-c1`, `-c2` and `-preview` with their volumes, and `.claude/hooks/overnight-stop.sh` with its entry in `.claude/settings.json` (inert after 07:00 PST on 30 Nov).
