@@ -52,6 +52,7 @@ Returns each template with a score and the funder's phrases it rests on.
 
 - `GET /api/opportunities?q=words&researched=claude|any&limit=30`: search every open opportunity by title, organisation, applicant and summary. Returns `{ results: [{ id, title, source_label, org, amount, private, researched }] }`, where `researched` is `claude`, `rules` or null.
 - `GET /api/sessions/{id}/opportunities/{opportunityId}`: one opportunity ranked against that session's mandate, in the same shape as a shortlist item (`opportunity`, `gate`, `fit`, `reliability`, `research`), plus `place`: `{ list: 'shortlist' | 'gate_failed_close' | 'other', rank }`. Returns 409 before the first read is recorded, like the results.
+- The results now also carry `sensitivity`: `{ scenarios: [{ label }], items: { [id]: [{ from, to, weakens }] }, method }`, the same belief reversals as the portfolio scenarios applied to every shortlisted item and every close fit that failed the gate. The single-opportunity endpoint above includes the same for that opportunity as `sensitivity: { scenarios, changes, method }`.
 - Each portfolio scenario in the results now also carries `changes`: the re-scored fit of every grant in the allocation (`{ id, from, to }`), alongside the existing `holds` and `drops`.
 
 ## Reliability API (outbound)
