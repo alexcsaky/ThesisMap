@@ -218,3 +218,4 @@
 }
 .ev-notyet { display: flex; gap: 12px; padding: 14px 16px; border: 1px dashed var(--line-strong); border-radius: var(--r-1); font-size: 13px; line-height: 20px; color: var(--ink-2); }
 .ev-notyet > svg { width: 18px; height: 18px; flex: none; color: var(--muted); margin-top: 1px; }
+.ev-cmp-r span svg { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; color: var(--muted); }

@@ -106,6 +106,11 @@ function backtestHtml(b) {
         ? `<b>The difference is significant at the 5% level</b> (p = ${esc(pFmt(p))}), on small samples.`
         : `<b>Not statistically significant.</b> Gate passes delivered a report more often than gate fails (${esc(rate(pg))} against ${esc(rate(fg))}), but with ${num(pg?.n)} and ${num(fg?.n)} grants the difference could be chance (p = ${esc(pFmt(p))}). Read it as indicative only.`}
         ${b.significance?._note ? `<span class="ev-fine">${esc(b.significance._note)}</span>` : ''}</div></div>` : ''}
+      ${(() => {
+        const sf = b.by_gate_within_ask?.['<10k']?.fail;
+        if (!sf?.n) return '';
+        return `<div class="callout warn ev-honest">${icon('warn')}<div><b>Scored without the small-ask exception.</b> The live gate lets first asks under $10k through without a record, labelled "passes by exception". Here those grants count as fails, and they delivered ${num(sf.delivered)} of ${num(sf.n)} (${esc(rate(sf))}), close to the ${esc(pct(base))} base rate. So read an exception pass as the base rate, not the ${esc(rate(pg))} of a pass on a record.</div></div>`;
+      })()}
       <h3 class="ev-h3">Delivery rate by group</h3>
       <p class="ev-cap">Share of funded grants that posted a final report or progress update, with 95% confidence intervals. The dashed line is the base rate.</p>
       ${rateChart(b)}
@@ -196,10 +201,12 @@ function ablationHtml(a) {
       ${a.results.map((r) => `<div class="ev-ab">
         <div class="ev-ab-h"><h4>${r.persona ? 'Demo persona' : 'Thesis'} <span class="ev-mono">${esc(r.session)}</span></h4></div>
         <div class="ev-cmp">
-          <div class="ev-cmp-col"><div class="ev-cmp-t">${icon('shieldCheck')}Open funding asks you could act on now, checked by the gate</div>
-            <div class="ev-bar-row"><div class="ev-bar-l"><span>${icon('target')}ThesisMap shortlist</span><b>${num(r.thesismap_shortlist_pass_gate)}<small> of ${num(r.thesismap_shortlist)}</small></b></div><span class="ev-bar tm"><span style="width:${r.thesismap_shortlist ? (r.thesismap_shortlist_pass_gate / r.thesismap_shortlist) * 100 : 0}%"></span></span></div>
-            <div class="ev-bar-row"><div class="ev-bar-l"><span>${icon('terminal')}Plain chat model</span><b>${num(r.matched_and_pass_gate)}<small> of ${num(r.suggestions)}</small></b></div><span class="ev-bar"><span style="width:${r.suggestions ? (r.matched_and_pass_gate / r.suggestions) * 100 : 0}%"></span></span></div>
-            <p class="ev-fine"><b>Read this as a test of fundability, not of quality.</b> By construction a suggestion can only be gate-checked if it is an open ask on Manifund or grantmaking.ai, so the chat model's zero says that its ideas (mostly well-known organisations) are not asking for money there now, not that they are poor. Its links are fair: ${num(r.source_link_resolves)} of ${num(r.with_source_link)} resolve. The shortlist is drawn from open asks, ranked gate first and fit second, with a status and a source on every claim.</p>
+          <div class="ev-cmp-col"><div class="ev-cmp-t">${icon('shieldCheck')}Two different answers to the same words</div>
+            <div class="ev-cmp-r"><span>${icon('target')}ThesisMap: open asks you could act on now</span><b>${num(r.thesismap_shortlist)}<small> listed</small></b></div>
+            <div class="ev-cmp-r"><span>Of those, pass the quality gate</span><b>${num(r.thesismap_shortlist_pass_gate)}<small> of ${num(r.thesismap_shortlist)}</small></b></div>
+            <div class="ev-cmp-r"><span>${icon('terminal')}Chat model: names it suggested</span><b>${num(r.suggestions)}<small> named</small></b></div>
+            <div class="ev-cmp-r"><span>Of those, asking for money on these platforms now</span><b>${num(r.matched_open_listing)}<small> of ${num(r.suggestions)}</small></b></div>
+            <p class="ev-fine"><b>Not a contest of quality.</b> The chat model is good at naming established groups and programmes, and its list is worth reading. It cannot say who is asking for money now, whether they can use it well, or which of their claims are verified. That is what ThesisMap adds: live asks, the gate before fit, and a status and a source on every claim. The gate figure is high by construction, since the shortlist is drawn from gate passes.</p>
           </div>
           <div class="ev-cmp-col"><div class="ev-cmp-t">${icon('terminal')}The chat model's suggestions</div>
             <div class="ev-cmp-r"><span>Suggestions</span><b>${num(r.suggestions)}</b></div>
@@ -209,7 +216,7 @@ function ablationHtml(a) {
             <div class="ev-cmp-r"><span>Overlap with ThesisMap's shortlist</span><b>${num(r.overlap_with_shortlist)}</b></div>
           </div>
         </div>
-        ${r.rows?.length ? `<details class="disclose ev-disc"><summary>The chat model's ${num(r.rows.length)} suggestions</summary><ol class="ev-sugg">${r.rows.map((x) => `<li><div class="ev-ex-top"><span class="ev-ex-t">${esc(x.name)}</span>${x.matched_listing ? '<span class="ev-outcome yes">Open listing</span>' : '<span class="ev-outcome no">No open listing</span>'}</div>
+        ${r.rows?.length ? `<details class="disclose ev-disc"><summary>Read the chat model's ${num(r.rows.length)} suggestions</summary><ol class="ev-sugg">${r.rows.map((x) => `<li><div class="ev-ex-top"><span class="ev-ex-t">${esc(x.name)}</span>${x.matched_listing ? '<span class="ev-outcome yes">Open listing</span>' : '<span class="ev-outcome no">No open listing</span>'}</div>
           <div class="ev-ex-meta">${esc(x.organisation || '')}${x.source_url ? ` · ${srcLink(x.source_url, 'Source it gave')}` : ''}${x.source_resolves === false ? ' · link did not resolve' : ''}</div>
           <p class="ev-why">${esc(x.why)}</p></li>`).join('')}</ol></details>` : ''}
       </div>`).join('')}
