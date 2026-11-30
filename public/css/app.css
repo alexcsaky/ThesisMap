@@ -246,7 +246,7 @@ dl.facts dd { margin: 0; }
 
 /* ---------- mandate (interview + document) ---------- */
 .mandate-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: start; }
-.mandate-grid.signed { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); }
+@media (min-width: 1181px) { .mandate-grid.signed { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); } }
 .interview { position: sticky; top: 24px; display: flex; flex-direction: column; max-height: calc(100vh - 48px); min-height: 520px; }
 .interview-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--rule-strong); }
 .interview-head h1 { font-size: 26px; }
@@ -593,3 +593,5 @@ table.pipe tbody tr { cursor: pointer; }
 @media print { .pick-col, .compare-bar { display: none !important; } }
 .paper-side a[data-jump].here { color: var(--ink); font-weight: 600; text-decoration: none; box-shadow: inset 2px 0 0 var(--accent); padding-left: 8px; margin-left: -10px; }
 .page-head + .tor { border-top: 0; padding-top: 0; }
+
+@media (max-width: 600px) { .interview-head { flex-direction: column; align-items: flex-start; gap: 2px; } }
