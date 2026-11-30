@@ -26,7 +26,7 @@ function page(ov, res, pl) {
   const funnel = [
     { label: 'Open opportunities', value: c.total, foot: `Manifund and grantmaking.ai, duplicates merged · fetched ${relTime(ov.data_as_of)}`, title: dupNote(state.status), to: href('pipeline', null, { view: 'all' }), ic: 'layers', note: 'considered' },
     { label: 'Close matches', value: c.close_matches, foot: `${pctOf(c.close_matches, c.total)}% fit your threat models${c.excluded ? ` · ${c.excluded} excluded by your constraints` : ''}`, to: href('pipeline', null, { view: 'all' }), ic: 'target' },
-    { label: 'Pass the quality gate', value: c.passing_close, foot: `${pctOf(c.passing_close, c.close_matches)}% of close matches · ${c.gate_failed_close} fail`, to: href('pipeline', null, { view: 'passing' }), ic: 'shieldCheck', gate: true },
+    { label: 'Pass the quality gate', value: c.passing_close, foot: `${pctOf(c.passing_close, c.close_matches)}% of close matches · ${c.gate_failed_close} fail${pl ? ` · ${num((pl.rows || []).filter(isExc).length)} by exception` : ''}`, to: href('pipeline', null, { view: 'passing' }), ic: 'shieldCheck', gate: true },
     { label: 'Shortlisted', value: c.shortlist, foot: ov.fallback_used ? 'Fallback: closest fits, flagged' : 'Highest fit among those passing', to: href('pipeline', null, { view: 'shortlist' }), ic: 'flag', hero: true },
   ];
   const budget = m.budget;
@@ -88,7 +88,7 @@ function page(ov, res, pl) {
   <div class="ov-grid">
     ${res?.comparison ? compareHtml(res.comparison) : ''}
     <section class="card ov-top">
-      <div class="card-head"><h2>Top of the shortlist</h2>${ov.fallback_used ? '' : '<span class="sub">All pass the quality gate</span>'}<a class="btn ghost sm" style="margin-left:auto" href="#/pipeline?view=shortlist">All ${num(c.shortlist)} ${icon('arrowRight')}</a></div>
+      <div class="card-head"><h2>Top of the shortlist</h2>${ov.fallback_used ? '' : `<span class="sub">${excN(pl) ? `All pass the quality gate, ${num(excN(pl))} by exception` : 'All pass the quality gate'}</span>`}<a class="btn ghost sm" style="margin-left:auto" href="#/pipeline?view=shortlist">All ${num(c.shortlist)} ${icon('arrowRight')}</a></div>
       <div class="table-wrap"><table class="table">
         <thead><tr><th class="num">#</th><th>Option</th>${ov.fallback_used ? '<th>Gate</th>' : ''}<th>Fit</th></tr></thead>
         <tbody>${ov.top.map((t) => `<tr class="clickable" data-href="${href('pipeline', t.id)}"><td class="num muted">${t.rank}</td><td><a class="title-cell clamp-2" href="${href('pipeline', t.id)}">${esc(t.title)}</a><div class="sub-cell truncate">Min ask ${money(t.ask_min)}${t.best ? ` · ${esc(t.best.intervention_name)} · ${esc(t.best.step_label)}` : ''}</div></td>${ov.fallback_used ? `<td>${gateBadge(t.gate_passed)}</td>` : ''}<td>${fitMeter(t.fit)}</td></tr>`).join('')}</tbody>
@@ -131,6 +131,10 @@ function arrival(host) {
     el.closest('.ov-step').style.animationDelay = `${i * 160}ms`;
   });
 }
+
+// Shortlisted options that pass the gate only through the small-ask rule (no record behind the track-record check).
+const isExc = (r) => r.gate.passed && r.gate.little_public_record && r.gate.checks.some((c) => c.id === 'track' && c.result === 'pass');
+const excN = (pl) => (pl?.rows || []).filter((r) => r.shortlist_rank && isExc(r)).length;
 
 // What needs attention: undecided shortlist options, the ones closing soonest first.
 function nextUp(pl) {
