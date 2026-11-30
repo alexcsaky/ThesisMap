@@ -48,6 +48,17 @@ export async function render(host) {
     </section>
     <aside class="th-panel" id="th-panel" aria-label="Your thesis so far" tabindex="0"></aside>
   </div>`;
+  // On a phone the conversation fills the screen below the header, so the reply box is visible without scrolling.
+  const fitConvo = (e) => {
+    const c = $('.th-convo', host);
+    if (!host.isConnected || !c) { removeEventListener('resize', fitConvo); ro?.disconnect(); return; }
+    if (!c.offsetParent) return; // hidden behind the "Your thesis" tab: keep the last size
+    if (e?.type === 'resize' && /^(TEXTAREA|INPUT)$/.test(document.activeElement?.tagName || '')) return; // an on-screen keyboard is open: keep the size steady while typing
+    host.style.setProperty('--th-convo-h', `${Math.max(380, Math.round(innerHeight - (c.getBoundingClientRect().top + scrollY) - 12))}px`);
+  };
+  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => fitConvo()) : null;
+  ['.th-head', '.th-steps', '.th-switch'].forEach((sel) => { const el = $(sel, host); if (el) ro?.observe(el); });
+  fitConvo(); addEventListener('resize', fitConvo);
   $('[data-new]', host).addEventListener('click', async () => { if (state.demo) (await import('../demo.js')).stopDemo(); seen = new Set(); await newSession(); toast('New thesis started'); });
   // The first read is irreversible: it needs a second, deliberate click (or Ctrl/Cmd+Enter) to lock.
   let armed = false;

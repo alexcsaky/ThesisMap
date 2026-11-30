@@ -157,6 +157,8 @@
   .th-stepper li:not(.current) span:not(.n) { display: none; }
   .th-stepper li + li::before { width: 10px; margin: 0 4px; }
   .th-convo { height: 70vh; min-height: 460px; }
+  .th-head .titles { flex: 1 1 0; }
+  .th-convo { height: var(--th-convo-h, 70vh); min-height: 0; }
 }
 
 /* review fixes: phone step label, scroll edges */
