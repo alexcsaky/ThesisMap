@@ -88,7 +88,7 @@ function draw({ frame = null } = {}) {
     bandCounts: {
       words: words ? `${words} statement${words > 1 ? 's' : ''}, verbatim` : 'verbatim, as you write them',
       tm: L.nodes.some((n) => n.kind === 'template' && n.data.status === 'candidate') ? 'tool inference: mark each one' : undefined,
-      steps: disputed ? `${disputed} where you depart from the standard` : undefined,
+      steps: disputed ? `${disputed} departure${disputed > 1 ? "s" : ""} from the standard view` : undefined,
       options: V ? `${V.shortlist.length} shortlisted · gate first, then fit` : 'sealed until your first read',
     },
   };
