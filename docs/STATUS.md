@@ -1,10 +1,18 @@
 # Status
 
-Last updated: 30 Nov 2026, session 4 (Claude Code cloud session): `main` created as the trunk from the fully merged working branches, and `docs/CONTEXT.md` added as the hand-over for UI, UX and front-end work by another model. Session 3 was the first test of every Claude path with a real key; session 2 added the research agents, portfolio and evaluation.
+Last updated: 30 Nov 2026, overnight session for **Version B (Committee)** on branch `claude/overnight-b-committee` (see "Version B: Committee" below). Before that: session 4 (Claude Code cloud session): `main` created as the trunk from the fully merged working branches, and `docs/CONTEXT.md` added as the hand-over for UI, UX and front-end work by another model. Session 3 was the first test of every Claude path with a real key; session 2 added the research agents, portfolio and evaluation.
 
 - **Branches (30 Nov)**: `main` now holds everything; `ccr-e2e99024-aueulw` and `ccr-claude-key-test` are fully contained in it and can be deleted. The deploy workflow runs on pushes to `main` (and still to `ccr-e2e99024-aueulw`).
 
 ## Current facts
+
+### Version B: Committee (overnight build, 29–30 Nov 2026, branch `claude/overnight-b-committee`)
+
+- **What it is**: the whole front end rebuilt as an institutional board pack (mandate, pre-commitment, pipeline, committee papers, allocation with scenario analysis, unfilled mandates, minutes, track record, custody, board pack). Plain ES modules in `public/js/` (no framework, no build step), `public/css/app.css` plus per-view and print stylesheets, Source Serif 4 and Inter vendored as woff2 under `public/vendor/` with their OFL licences. Hand-over in `docs/overnight/REVIEW.md`, design in `docs/overnight/DESIGN.md`, cycle log in `docs/overnight/LOG.md`, screenshots in `docs/overnight/shots/`.
+- **Engine changes, additive only** (existing response shapes unchanged; documented in `docs/integration.md`): decisions store an `evidence` snapshot (`src/minutes.js`); portfolio scenarios carry `changes`; results carry `sensitivity`; new read-only `GET /api/opportunities` and `GET /api/sessions/:id/opportunities/:oppId` (`src/lookup.js`); MIME types for fonts and media. `npm test`: 34 tests pass (29 before).
+- **Checks**: `npm run ui-check` (Playwright, about 20 s) plays the demo funder end to end, visits every screen at 1440×900 and 390×844 in light and dark, minutes a decision, fetches the exported log, and fails on any console error, failed request, phone overflow or a phone-only control showing on desktop. `node scripts/walkthrough.js` records the demo. Each run leaves a few session files in `data/local/sessions/` (git-ignored).
+- **Independent reviews**: two design reviews from screenshots, one accessibility audit, one rendering-safety audit, all by fresh subagents; fixes listed in `docs/overnight/LOG.md`.
+- **Claude**: developed with the key unset; Anthropic API spend from this session's app runs: $0 (see the Claude-on check in `docs/overnight/REVIEW.md`).
 
 ### Claude paths tested (session 3, 29–30 Nov 2026)
 
