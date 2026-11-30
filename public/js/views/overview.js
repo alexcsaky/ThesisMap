@@ -158,7 +158,7 @@ function splitHtml(split) {
   return split.map((t) => `<div class="ov-tm">
     <div class="ov-tm-head"><a href="${href('pipeline', null, { template: t.id, view: 'all' })}" class="ov-tm-name">${esc(t.name)}</a><span class="muted xs num">${num(t.close)} close · ${num(t.passing)} pass · ${num(t.shortlist)} shortlisted</span></div>
     ${t.steps.length ? t.steps.map((s) => `<a class="ov-bar" href="${href('pipeline', null, { step: `${t.id}:${s.id}`, view: 'all' })}" title="${esc(`${s.label}: ${s.passing} pass the gate, ${s.close - s.passing} fail`)}">
-      <span class="ov-bar-label"><span class="truncate">${esc(s.label)}</span>${s.state && s.state !== 'unanswered' ? `<span class="stance-tag" title="${esc(stanceLabel(s.state))}">${esc(SHORT_STANCE[s.state] || stanceLabel(s.state))}</span>` : ''}</span>
+      <span class="ov-bar-label"><span class="truncate${t.id === 'own-chain' ? ' words' : ''}">${esc(s.label)}</span>${s.state && s.state !== 'unanswered' ? `<span class="stance-tag" title="${esc(stanceLabel(s.state))}">${esc(SHORT_STANCE[s.state] || stanceLabel(s.state))}</span>` : ''}</span>
       <span class="ov-bar-track"><span class="seg-pass" style="width:${(100 * s.passing) / max}%"></span><span class="seg-fail" style="width:${(100 * (s.close - s.passing)) / max}%"></span><span class="ov-bar-val num">${num(s.close)}</span></span>
     </a>`).join('') : '<p class="xs muted">No open option addresses a step in this threat model. <a href="#/gaps">See gaps</a></p>'}
   </div>`).join('');

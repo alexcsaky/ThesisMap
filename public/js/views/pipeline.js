@@ -189,7 +189,7 @@ function rowHtml(r, view, from, now, sel = null) {
       ${r.fallback ? '<span class="badge warn sm pl-fb" title="Possibly low quality, but the only close match">Fallback</span>' : g.little_public_record ? '<span class="pl-sub pl-lpr" title="No verified prior grants, platform funding or endorsements found">Little public record</span>' : ''}
     </td>
     <td class="c-fit" data-label="Fit">${fitMeter(r.fit.score)}</td>
-    <td class="c-addr" data-label="Addresses">${r.best ? `<div class="pl-step clamp-2">${esc(r.best.step_label)}</div><div class="pl-sub truncate">${esc(r.best.template_name)}</div>` : '<span class="faint">No step matched</span>'}</td>
+    <td class="c-addr" data-label="Addresses">${r.best ? `<div class="pl-step clamp-2${r.best.template === 'own-chain' ? ' words' : ''}"${r.best.template === 'own-chain' ? ` title="${esc(r.best.step_label)}"` : ''}>${esc(r.best.step_label)}</div><div class="pl-sub truncate">${esc(r.best.template_name)}</div>` : '<span class="faint">No step matched</span>'}</td>
     <td class="c-ask num" data-label="Ask"><span class="pl-ask" title="${esc(r.ask_ideal && r.ask_ideal !== r.ask_min ? `Minimum ${money(r.ask_min)}, ideal ${money(r.ask_ideal)}` : 'Ask')}">${askText(r)}</span><span class="pl-ask-close pl-sub">${r.closes_at ? `closes ${esc(fmtShortDate(r.closes_at))}` : 'no deadline'}</span></td>
     <td class="c-claims" data-label="Claims and research">
       <div class="pl-claims"><span title="Claims the applicant makes">${num(r.claims)} claimed</span>${r.verified_signals ? `<span class="pl-ver" title="Verified platform records">${icon('check')}${num(r.verified_signals)} verified</span>` : ''}</div>
