@@ -240,7 +240,7 @@ function summaryHtml(s) {
 
 function inferencesHtml(s) {
   if (!s.inferences.length) return '<p class="faint small sans">None yet. They appear here as the tool reads your answers.</p>';
-  return s.inferences.map((i) => `<div class="inference"><span class="label">${esc(i.label)}</span>${ty(i.text)}${i.phrases?.length ? `<br><span class="faint">On your words: ${i.phrases.map((p) => q(p)).join(', ')}</span>` : ''}</div>`).join('');
+  return s.inferences.map((i) => `<div class="inference side-inf">${ty(i.text)}${i.phrases?.length ? `<br><span class="faint">On your words: ${i.phrases.map((p) => q(p)).join(', ')}</span>` : ''}</div>`).join('');
 }
 
 // ---------- events ----------

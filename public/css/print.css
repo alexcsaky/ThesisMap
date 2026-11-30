@@ -34,7 +34,7 @@ a.cite, .fn-ref { color: var(--accent); }
 .contents-block { display: block !important; break-after: page; max-width: none; }
 .contents-block ol { columns: 1; }
 .contents-block a { padding: 3pt 0; font-size: 12pt; }
-.twomin { break-inside: avoid; background: #fff; max-width: none; }
+.twomin { break-inside: avoid; background: #fff; max-width: none; border-top: 2pt solid #111; border-bottom: 1pt solid #111; }
 
 /* Single column; margin notes become boxed side notes beneath their passage */
 .passage { display: block; }
