@@ -396,3 +396,4 @@
 .op-mapbtn { margin-left: auto; }
 .op-mapbtn + .op-stepper { margin-left: 8px; }
 @media (max-width: 700px) { .op-mapbtn span, .op-mapbtn { font-size: 0; gap: 0; width: 26px; padding: 0; } .op-mapbtn svg { width: 15px; height: 15px; } }
+.op-evnote { color: var(--muted); }
