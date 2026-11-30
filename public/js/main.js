@@ -1,6 +1,6 @@
 // Shell: rail navigation, hash routing, theme, boot. Views live in ./views/*.js and export render(el, params).
 import { $, $$, esc, dateTime, store, toast } from './util.js';
-import { state, onChange, loadStatus, loadLibrary, loadConfig, startSession, resumeSession, hasFirstRead, decisionFor } from './state.js';
+import { firstPaperId, state, onChange, loadStatus, loadLibrary, loadConfig, startSession, resumeSession, hasFirstRead, decisionFor } from './state.js';
 import { playDemo, stopDemo } from './demo.js';
 import * as mandate from './views/mandate.js';
 import * as precommit from './views/precommit.js';
@@ -89,7 +89,7 @@ function renderRail() {
         return `<a href="#/paper/${encodeURIComponent(it.id)}"${c} title="${esc(it.opportunity.title)}">${i + 1}. ${esc(it.opportunity.title)}${d ? ` · ${esc({ fund: 'Fund', maybe: 'Hold', pass: 'Decline' }[d.decision] || d.decision)}` : ''}</a>`;
       }).join('')}</div>`;
     }
-    return `<a class="nav-item${locked ? ' locked' : ''}" href="#/${x.id}${x.id === 'paper' && state.results?.shortlist[0] ? `/${encodeURIComponent(state.results.shortlist[0].id)}` : ''}"${cur}>
+    return `<a class="nav-item${locked ? ' locked' : ''}" href="#/${x.id}${x.id === 'paper' && firstPaperId() ? `/${encodeURIComponent(firstPaperId())}` : ''}"${cur}>
       <span class="n">${x.n}</span><span class="t">${esc(x.t)}</span>${locked ? '<span class="lock" title="Locked until the first read is sealed" aria-label="locked">locked</span>' : '<span></span>'}
       <span class="d">${esc(x.d)}</span></a>${sub}`;
   }).join('');

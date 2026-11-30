@@ -1,7 +1,7 @@
 // 04 Committee paper: one page per opportunity, designed to print on A4. Diligence (the gate) and alignment
 // (fit) are separate sections and never combined. Every representation carries its status and a footnoted source.
 import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo, unmd, hasText, gateLabel, method , decisionName , errText , scenarioLabel , reasonText , plural , tidy , refOnly, refOnlyCount , weakMatch } from '../util.js';
-import { stanceOn, state, portfolio, findItem, fetchItem, decisionFor, decide, parseAmount, rankOf, loadResults, emit } from '../state.js';
+import { firstPaperId, stanceOn, state, portfolio, findItem, fetchItem, decisionFor, decide, parseAmount, rankOf, loadResults, emit } from '../state.js';
 import { verifiedCount, claimedCount, picked } from './pipeline.js';
 
 let el = null;
@@ -10,7 +10,7 @@ const runs = {}; // research runs in progress, by opportunity id: { started, sta
 
 export function render(root, params) {
   el = root;
-  currentId = params[0] || state.results?.shortlist[0]?.id || null;
+  currentId = params[0] || firstPaperId() || null;
   if (!state.results) {
     el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 04 · Committee paper</div><h1>Committee paper</h1></div></div>${state.resultsError ? `<div class="banner fail">${esc(state.resultsError)}</div>` : skeleton(10)}`;
     if (!state.resultsError) loadResults();
