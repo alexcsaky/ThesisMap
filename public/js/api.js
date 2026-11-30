@@ -94,3 +94,6 @@ export async function decide(opportunityId, decision, amount = null, note = '') 
   return s;
 }
 export const latestDecision = (oid) => [...(state.session?.decisions || [])].reverse().find((d) => d.opportunity_id === oid) || null;
+
+// When the listings were last fetched from the platforms (falls back to when the data file was built).
+export const listingsFetchedAt = (fallback) => state.status?.data?.listings_fetched_at || fallback || state.status?.data?.generated_at || null;

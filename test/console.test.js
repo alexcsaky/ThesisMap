@@ -85,6 +85,8 @@ test('a thesis can be named over HTTP, the name is listed, and bad JSON is a 400
     const s = await (await fetch(`${base}/api/sessions`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).json();
     const r = await (await fetch(`${base}/api/sessions/${s.id}/name`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: '  Q1   loss-of-control round ' }) })).json();
     assert.equal(r.name, 'Q1 loss-of-control round');
+    const st = await (await fetch(`${base}/api/status`)).json();
+    assert.ok(st.data.listings_fetched_at === null || !Number.isNaN(Date.parse(st.data.listings_fetched_at)), 'status says when the listings were fetched');
     const list = await (await fetch(`${base}/api/sessions`)).json();
     assert.equal(list.find((x) => x.id === s.id).name, 'Q1 loss-of-control round');
     // Malformed JSON is the caller's mistake: 400 with a reason, not a 500.

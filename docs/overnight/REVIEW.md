@@ -40,6 +40,7 @@ No build step and no framework: plain ES modules in `public/js/`, CSS in `public
 - `GET /api/sessions/:id/pipeline?scope=all` lists every open listing, not just close matches (the "All open listings" view).
 - Callers' mistakes are answered as such: a body that is not valid JSON gets 400 "The request body is not valid JSON." (was 500), and `/api/v1/match` without a non-empty `statements` array gets 400 with the expected shape (it used to return all-zero matches). Error responses no longer echo the internal `_code` field. Tested.
 - A pushback's departure carries `source_author` next to the existing `source_title` (from the template's source list), so the card names who argues the position. Tested.
+- `GET /api/status` adds `data.listings_fetched_at`, the latest time a listing was actually fetched from the platforms. `generated_at` is when `data/opportunities.json` was built, which can be later when the build reused cached responses (tonight: built 30 Nov 00:04 UTC from listings fetched 29 Nov 01:24 UTC). Every "fetched" on screen now uses the fetch time. Tested.
 - Pipeline rows carry the words their best path rests on (`best.evidence`, at most four), so the list can say a match is a keyword match.
 - `POST /api/sessions/:id/name` gives a thesis a label (trimmed, at most 80 characters, logged as a `renamed` event); `GET /api/sessions` includes it. The funder's statements are not touched.
 - `npm test`: 36 tests, all pass.

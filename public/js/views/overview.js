@@ -2,7 +2,7 @@
 // Every figure comes from /api/sessions/:id/overview, /results or /api/status; each tile links to the list behind it.
 import { esc, money, num, plural, fmtDateTime, fmtDate, relTime, gateBadge, fitMeter, stanceLabel, DECISION, emptyState } from '../util.js';
 import { icon } from '../icons.js';
-import { state, hasFirstRead, getOverview, getResults, getPipeline, loadStatus } from '../api.js';
+import { state, hasFirstRead, getOverview, getResults, getPipeline, loadStatus, listingsFetchedAt } from '../api.js';
 import { href, startDemo, newThesis, STAGE_LABEL, toast } from '../shell.js';
 
 export async function render(host) {
@@ -25,7 +25,7 @@ function page(ov, res, pl) {
   const f = ov.freshness;
   const pctOf = (a, b) => (b ? Math.round((100 * a) / b) : 0);
   const funnel = [
-    { label: 'Open opportunities', value: c.total, foot: `Manifund and grantmaking.ai, duplicates merged · fetched ${relTime(ov.data_as_of)}`, title: dupNote(state.status), to: href('pipeline', null, { view: 'all' }), ic: 'layers', note: 'considered' },
+    { label: 'Open opportunities', value: c.total, foot: `Manifund and grantmaking.ai, duplicates merged · fetched ${relTime(listingsFetchedAt(ov.data_as_of))}`, title: dupNote(state.status), to: href('pipeline', null, { view: 'all' }), ic: 'layers', note: 'considered' },
     { label: 'Close matches', value: c.close_matches, foot: `${pctOf(c.close_matches, c.total)}% fit your threat models${c.excluded ? ` · ${c.excluded} excluded by your constraints` : ''}`, to: href('pipeline', null, { view: 'all' }), ic: 'target' },
     { label: 'Pass the quality gate', value: c.passing_close, foot: (() => { const e = pl ? (pl.rows || []).filter((r) => r.close_match && isExc(r)).length : null; return e != null ? `${num(c.passing_close - e)} on a record, ${num(e)} by exception (small first asks) · ${c.gate_failed_close} fail` : `${pctOf(c.passing_close, c.close_matches)}% of close matches · ${c.gate_failed_close} fail`; })(), to: href('pipeline', null, { view: 'passing' }), ic: 'shieldCheck', gate: true },
     { label: 'Shortlisted', value: c.shortlist, foot: ov.fallback_used ? 'Fallback: closest fits, flagged' : 'Highest fit among those passing', to: href('pipeline', null, { view: 'shortlist' }), ic: 'flag', hero: true },
@@ -98,7 +98,7 @@ function page(ov, res, pl) {
   </div>
 
   <section class="card ov-fresh">
-    <div class="card-head"><h2>Data freshness</h2><span class="sub">Listings fetched ${esc(fmtDateTime(ov.data_as_of))}</span></div>
+    <div class="card-head"><h2>Data freshness</h2><span class="sub">Listings fetched ${esc(fmtDateTime(listingsFetchedAt(ov.data_as_of)))}</span></div>
     <div class="card-body ov-fresh-grid">
       ${fresh('Listed in the 14 days before the fetch', f.listed_last_14_days_before_fetch, 'of your close matches are new', 'clock', href('pipeline', null, { view: 'all', sort: 'listed', dir: 'desc' }))}
       ${fresh('Closing in the next 14 days', f.closing_next_14_days, 'close matches have a deadline soon', 'flag', href('pipeline', null, { view: 'all', sort: 'closes', dir: 'asc' }))}
@@ -218,7 +218,7 @@ async function renderWelcome(host) {
       <div class="ov-api"><a href="#/data">${icon('plug')}<span>For grantmaking software: the same engine as <code>/api/v1</code> endpoints</span>${icon('arrowRight')}</a></div>
     </div>
     <div class="ov-hero-figs" aria-label="What is behind the conversation">
-      <div class="ov-hf"><span class="n num">${num(st.data.count)}</span><span class="l">open funding asks</span><span class="xs muted">${dupNote(st)} · fetched ${esc(relTime(st.data.generated_at))}</span></div>
+      <div class="ov-hf"><span class="n num">${num(st.data.count)}</span><span class="l">open funding asks</span><span class="xs muted">${dupNote(st)} · fetched ${esc(relTime(listingsFetchedAt()))}</span></div>
       <div class="ov-hf"><span class="n num">${num(st.library.templates)}</span><span class="l">threat-model templates</span><span class="xs muted">${lib ? esc(lib.templates.map((t) => t.name).join(' · ')) : ''}</span></div>
       <div class="ov-hf"><span class="n num">${num(st.library.interventions)}</span><span class="l">intervention types</span><span class="xs muted">Each step of each threat model lists the work that addresses it</span></div>
     </div>

@@ -20,7 +20,8 @@ function connCard({ mono, cls = '', name, kind, pill, body, rows = [], foot = ''
 }
 function connectionsHtml(st) {
   const src = st.data.sources || {};
-  const fetched = st.data.generated_at ? `<span title="${esc(fmtDateTime(st.data.generated_at))}">${esc(fmtDateTime(st.data.generated_at))}</span>` : 'Not fetched yet';
+  const fAt = st.data.listings_fetched_at || st.data.generated_at;
+  const fetched = fAt ? `<span title="${esc(st.data.generated_at && st.data.generated_at !== fAt ? `Data file built ${fmtDateTime(st.data.generated_at)}` : fmtDateTime(fAt))}">${esc(fmtDateTime(fAt))}</span>` : 'Not fetched yet';
   const mf = src.manifund || {}, gm = src.grantmaking_ai || {};
   const apiRow = (u) => (u ? `<code class="dc-url">${esc(u)}</code>` : '—');
   const cards = [
@@ -258,7 +259,7 @@ export async function render(host) {
     <div class="actions"><a class="btn" href="#dc-endpoints" data-jump>${icon('terminal')}Endpoints</a><a class="btn" href="#dc-uploads" data-jump>${icon('upload')}Upload your data</a></div></div>
 
   <section class="dc-sec" id="dc-connections" aria-labelledby="dc-con-h">
-    <div class="section-head"><h2 id="dc-con-h">Connections</h2><span class="sub">${num(st.data.count)} open opportunities${st.data.generated_at ? ` · fetched ${esc(relTime(st.data.generated_at))}` : ''} · ${num(st.library.templates)} threat models, ${num(st.library.interventions)} intervention types</span></div>
+    <div class="section-head"><h2 id="dc-con-h">Connections</h2><span class="sub">${num(st.data.count)} open opportunities${(st.data.listings_fetched_at || st.data.generated_at) ? ` · fetched ${esc(relTime(st.data.listings_fetched_at || st.data.generated_at))}` : ''} · ${num(st.library.templates)} threat models, ${num(st.library.interventions)} intervention types</span></div>
     <div class="dc-conns" id="dc-conns">${connectionsHtml(st)}</div>
   </section>
 

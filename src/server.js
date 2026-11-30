@@ -144,7 +144,9 @@ route('GET', '/api/status', () => {
     llm: llmStatus(),
     reliability: { configured: reliabilityConfigured(), note: reliabilityConfigured() ? 'Checks run in the background; results cached 14 days.' : 'Not connected. Set RELIABILITY_API_URL and RELIABILITY_API_KEY to enable.' },
     library: { templates: lib.templates.length, interventions: lib.interventions.length },
-    data: { generated_at: po.generated_at, sources: po.sources, count: po.opportunities.length },
+    // generated_at is when the file was built (possibly from cached responses); listings_fetched_at is when the listings
+    // themselves were last fetched from the platforms, which is what "fetched" should mean on screen.
+    data: { generated_at: po.generated_at, listings_fetched_at: po.opportunities.reduce((m, o) => (o.fetched_at && (!m || o.fetched_at > m) ? o.fetched_at : m), null), sources: po.sources, count: po.opportunities.length },
     private: { applications: privateApps.list().length, talent: privateTalent.list().length },
   };
 });

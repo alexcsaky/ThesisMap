@@ -223,7 +223,7 @@ export function renderSidebar() {
   }
   // system status
   if (st) {
-    const asOf = st.data.generated_at;
+    const asOf = st.data.listings_fetched_at || st.data.generated_at;
     const ago = (v) => { const h = Math.round((Date.now() - Date.parse(v)) / 3600000); return h < 1 ? 'just now' : h < 48 ? `${h}h ago` : `${Math.round(h / 24)}d ago`; };
     const priv = st.private.applications + st.private.talent;
     const items = [

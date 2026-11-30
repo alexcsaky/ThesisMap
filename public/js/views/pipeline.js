@@ -2,7 +2,7 @@
 // Gate and fit are always separate columns; the gate comes first.
 import { $, $$, esc, money, num, fmtDate, fmtShortDate, relTime, plural, emptyState, fitMeter, gateDots, isGateException, edgeFade } from '../util.js';
 import { icon } from '../icons.js';
-import { getPipeline, onChange, decide, getOpportunity, state } from '../api.js';
+import { getPipeline, onChange, decide, getOpportunity, state, listingsFetchedAt } from '../api.js';
 import { href, navigate, toast } from '../shell.js';
 
 const DAY = 86400000;
@@ -357,7 +357,7 @@ export async function render(host, { query = {} } = {}) {
         <span><b>${num(c.passing_close)}</b> pass the gate</span>
         <span class="sep" aria-hidden="true"></span>
         <span><b>${num(shortlistN)}</b> shortlisted</span>
-        ${p.data_as_of ? `<span class="sep" aria-hidden="true"></span><span title="${esc(fmtDate(p.data_as_of))}">Data fetched ${esc(relTime(p.data_as_of))}</span>` : ''}
+        ${p.data_as_of ? `<span class="sep" aria-hidden="true"></span><span title="${esc(fmtDate(listingsFetchedAt(p.data_as_of)))}">Data fetched ${esc(relTime(listingsFetchedAt(p.data_as_of)))}</span>` : ''}
       </div>
     </div>
     <div class="actions">
