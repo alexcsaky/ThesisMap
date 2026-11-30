@@ -120,7 +120,7 @@ function send(res, code, body, type = 'application/json') {
 }
 async function body(req) {
   let data = '';
-  for await (const chunk of req) { data += chunk; if (data.length > 5e6) throw new Error('body too large'); }
+  for await (const chunk of req) { data += chunk; if (data.length > 5e6) throw Object.assign(new Error('The request body is over 5 MB.'), { status: 413 }); }
   if (!data) return {};
   try { return JSON.parse(data); } catch {
     // A caller's mistake, not a server fault: answer 400 with a plain reason.
@@ -370,7 +370,8 @@ createServer(async (req, res) => {
     if (!file.startsWith(PUB) || !existsSync(file)) return send(res, 404, 'Not found', 'text/plain');
     send(res, 200, readFileSync(file), MIME[extname(file)] || 'application/octet-stream');
   } catch (e) {
-    if (e.status !== 400) console.error(e);
-    send(res, e.status === 400 ? 400 : 500, { error: e.message });
+    const st = e.status >= 400 && e.status < 500 ? e.status : 500; // a caller's mistake keeps its 4xx; anything else is a server fault
+    if (st === 500) console.error(e);
+    send(res, st, { error: e.message });
   }
 }).listen(PORT, () => console.log(`ThesisMap on http://localhost:${PORT}  (LLM: ${llmStatus().enabled ? 'on' : 'off'}; reliability API: ${reliabilityConfigured() ? 'on' : 'stub'})`));

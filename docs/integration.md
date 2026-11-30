@@ -18,7 +18,7 @@ Returns each template with a score and the funder's phrases it rests on. Without
 
 ## Errors
 
-A caller's mistake is a 400 with `{ "error": "..." }` in plain words (for example, a body that is not valid JSON, or a decision other than "fund", "maybe" or "pass", for an unknown option, or with an amount that is not a number; such a decision is not logged); `/api/v1/match` without a non-empty `statements` array, and `/api/v1/rank` without `funder.templates` naming at least one library template, are 400s too, rather than empty results. A private upload (`/api/private/applications` or `/talent`) with an unknown format, no content, invalid JSON or no rows is refused with 400 and leaves what is loaded untouched; use DELETE to clear it. A missing session or option is a 404. Anything else is a 500.
+A caller's mistake is a 400 with `{ "error": "..." }` in plain words (for example, a body that is not valid JSON, or a decision other than "fund", "maybe" or "pass", for an unknown option, or with an amount that is not a number; such a decision is not logged); `/api/v1/match` without a non-empty `statements` array, and `/api/v1/rank` without `funder.templates` naming at least one library template, are 400s too, rather than empty results. A private upload (`/api/private/applications` or `/talent`) with an unknown format, no content, invalid JSON or no rows is refused with 400 and leaves what is loaded untouched; use DELETE to clear it. A missing session or option is a 404, and a body over 5 MB a 413. Anything else is a 500.
 
 ## Rank options for a funder
 
