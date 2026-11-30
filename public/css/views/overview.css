@@ -22,7 +22,7 @@
 .ov-mrow-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .ov-mrow .k { font-size: 13px; color: var(--ink-2); font-weight: 500; }
 .ov-mrow .v { font-size: 15px; font-weight: 650; }
-.ov-mrow .meter span.committed { background: var(--pass); }
+.ov-mrow .meter span.committed { background: var(--accent); }
 .ov-note { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .ov-note a svg { width: 12px; height: 12px; display: inline; vertical-align: -1px; }
 

@@ -60,7 +60,7 @@ export const gateDots = (checks) => `<span class="gate-dots" aria-hidden="true">
 export const fitMeter = (score) => `<span class="fit-meter" title="Fit to your threat models (0 to 100)"><span class="bar"><span style="width:${Math.max(0, Math.min(100, Math.round((score || 0) * 100)))}%"></span></span><span class="val">${fit100(score)}</span></span>`;
 export const STANCE = { agree: 'Agrees with the usual argument', partly: 'Partly differs', depart: 'Differs', reject_framing: 'Rejects the framing', emphasised: 'Agrees, and stresses it', unanswered: 'Not asked', skipped: 'Skipped' };
 export const stanceLabel = (s) => STANCE[s] || String(s || '').replace(/_/g, ' ');
-export const DECISION = { fund: { label: 'Fund', cls: 'pass' }, maybe: { label: 'Maybe', cls: 'warn' }, pass: { label: 'Pass', cls: 'neutral' } };
+export const DECISION = { fund: { label: 'Fund', cls: 'accent' }, maybe: { label: 'Maybe', cls: 'outline' }, pass: { label: 'Pass', cls: 'neutral' } }; // decisions use the accent, never the gate's status colours
 
 export function emptyState({ ic = 'info', title, body = '', actions = '' }) {
   return `<div class="empty"><div class="ill">${icon(ic)}</div><h3>${esc(title)}</h3>${body ? `<p>${body}</p>` : ''}${actions ? `<div class="actions">${actions}</div>` : ''}</div>`;

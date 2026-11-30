@@ -10,8 +10,8 @@
 .dl-splitbar span { display: block; height: 100%; }
 .dl-splitbar span:first-child { border-radius: 4px 0 0 4px; }
 .dl-splitbar span:last-child { border-radius: 0 4px 4px 0; }
-.dl-splitbar .f { background: var(--pass); }
-.dl-splitbar .m { background: var(--warn); }
+.dl-splitbar .f { background: var(--accent); }
+.dl-splitbar .m { background: var(--accent-line); }
 .dl-splitbar .p { background: var(--neutral-line); }
 .dl-budget { margin-top: 10px; }
 .dl-budget + .foot { margin-top: 8px; }
@@ -32,6 +32,8 @@
 .dl-node { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); position: relative; z-index: 1; }
 .dl-node svg { width: 14px; height: 14px; }
 .dl-node.first_read { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-ink); }
+.dl-node.d-accent { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-ink); }
+.dl-node.d-outline { background: var(--surface); border-color: var(--line-strong); color: var(--ink-2); }
 .dl-node.d-pass { background: var(--pass-bg); border-color: var(--pass-line); color: var(--pass); }
 .dl-node.d-warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn); }
 .dl-node.d-neutral { background: var(--neutral-bg); border-color: var(--neutral-line); color: var(--neutral); }
