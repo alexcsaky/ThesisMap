@@ -1,6 +1,8 @@
 # Status
 
-Last updated: 30 Nov 2026, session 3 (Claude Code cloud session, branch `ccr-claude-key-test`): first test of every Claude path with a real key. Session 2 (branch `ccr-e2e99024-aueulw`) added the research agents, portfolio and evaluation.
+Last updated: 30 Nov 2026, session 4 (Claude Code cloud session): `main` created as the trunk from the fully merged working branches, and `docs/CONTEXT.md` added as the hand-over for UI, UX and front-end work by another model. Session 3 was the first test of every Claude path with a real key; session 2 added the research agents, portfolio and evaluation.
+
+- **Branches (30 Nov)**: `main` now holds everything; `ccr-e2e99024-aueulw` and `ccr-claude-key-test` are fully contained in it and can be deleted. The deploy workflow runs on pushes to `main` (and still to `ccr-e2e99024-aueulw`).
 
 ## Current facts
 
@@ -62,7 +64,8 @@ Last updated: 30 Nov 2026, session 3 (Claude Code cloud session, branch `ccr-cla
 | External data | $0 (free public APIs) |
 | Measured: this Claude Code session's usage report at 23:36 UTC on 29 Nov (sessions 1 and 2 ran in the same session) | **$40.25** |
 | Modal hosting | small continuous charge while `min_containers=1`; see `docs/deploy.md` |
-| **Running total** | **about $60 to $70** (measured $40.25 + $9.10, plus the session 3 estimate), plus hosting |
+| Claude Code session 4 (branch tidy-up and context doc) | roughly $2 to $4, estimated; not measured |
+| **Running total** | **about $62 to $74** (measured $40.25 + $9.10, plus the session 3 and 4 estimates), plus hosting |
 
 ## In progress
 

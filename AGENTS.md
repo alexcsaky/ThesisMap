@@ -55,7 +55,7 @@ data/research/        per-application research results and _gap-evidence.json (p
 data/eval/            back-test and ablation results
 config/ranking.json   all gate and fit weights and thresholds
 public/               the UI (plain HTML, CSS, JS)
-docs/                 STATUS.md, data-access.md, elicitation-research.md, ranking.md, integration.md
+docs/                 CONTEXT.md (hand-over for UI work), STATUS.md, data-access.md, elicitation-research.md, ranking.md, integration.md
 test/                 node --test
 ```
 
