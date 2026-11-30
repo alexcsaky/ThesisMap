@@ -75,7 +75,9 @@ This branch replaces the front end with a document: the interview becomes the op
 | Measured: this Claude Code session's usage report at 23:36 UTC on 29 Nov (sessions 1 and 2 ran in the same session) | **$40.25** |
 | Modal hosting | small continuous charge while `min_containers=1`; see `docs/deploy.md` |
 | Claude Code session 4 (branch tidy-up and context doc) | roughly $2 to $4, estimated; not measured |
-| **Running total** | **about $62 to $74** (measured $40.25 + $9.10, plus the session 3 and 4 estimates), plus hosting |
+| Overnight build, Version C2 (this branch, 30 Nov 00:00–07:00 PST): one long Claude Code session plus about 9 review, audit and test subagents (roughly 150k–180k tokens each) | roughly $60 to $110, estimated from token volume at Opus list prices; not measured |
+| Anthropic API calls made by the app in the C2 session (one Claude-on persona run, capped at $3) | under $0.10, estimated |
+| **Running total** | **about $122 to $184** (measured $40.25 + $9.10, plus the session 3, 4 and C2 estimates), plus hosting |
 
 ## In progress
 
