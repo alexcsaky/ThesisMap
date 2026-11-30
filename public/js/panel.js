@@ -281,7 +281,7 @@ export function wireGap(state) {
     b.disabled = true; b.textContent = 'Drafting…';
     try {
       const r = await api(`/api/sessions/${state.session.id}/rfp`, { method: 'POST', body: { template: b.dataset.template, step: b.dataset.step } });
-      $('#rfp-out').innerHTML = `<div class="rfp"><h4>${esc(r.title)}</h4><pre>${esc(r.body).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}</pre><p class="sec-note">${esc(r.method)}</p></div>`;
+      $('#rfp-out').innerHTML = `<div class="rfp"><h4>${esc(r.title)}</h4><pre>${esc(r.body).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}</pre><p class="sec-note">${esc(/no Claude/i.test(r.method || '') ? 'Drafted from the gap plan by rule; Claude was not used.' : r.method)}</p></div>`;
     } catch (err) { toast(err.message, 'error'); }
     b.disabled = false; b.textContent = 'Draft again';
   });
