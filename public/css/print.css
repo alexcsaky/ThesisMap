@@ -150,3 +150,6 @@ blockquote.applicant p { font-size: 9.5pt; }
 .more-people { display: none !important; }
 
 .brief-bar, #colophon { display: none !important; }
+/* Section 8: a gap's heading travels with its "Missing" line and the paragraph that says what the work is. */
+.gap-kicker { break-after: avoid; }
+.gap-kicker + p { break-inside: avoid; }
