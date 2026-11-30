@@ -1,6 +1,6 @@
 // The right-hand panel: the ranked shortlist (synchronised with the canvas both ways) or a sheet for whatever is
 // selected on the map. Gate always comes before fit; every claim carries a status and a source.
-import { $, $$, esc, link, money, pct, when, clock, api, toast, tmColour, KIND_LABEL, STANCE_LABEL, STANCE_SHORT, DISPUTED, VERDICT } from './util.js';
+import { $, $$, esc, link, money, pct, when, clock, api, toast, tmColour, KIND_LABEL, STANCE_LABEL, STANCE_SHORT, DISPUTED, VERDICT, nOf } from './util.js';
 import { optionSummary } from './layout.js';
 
 let A = {};
@@ -334,7 +334,7 @@ export function evidenceHtml(state) {
   const claimsOnly = rows.filter((r) => !r.sm.verified && !r.sm.supported).length;
   return `<article class="sheet ev-sheet">
     <div class="sh-k">Evidence lens · what is verified, what is only claimed</div>
-    <h2 class="sh-title">${tot.v} verified records, ${tot.s} claims supported by tool research, ${tot.c} only claimed</h2>
+    <h2 class="sh-title">${nOf(tot.v, 'verified record')}, ${nOf(tot.s, 'claim')} supported by tool research, ${tot.c} only claimed</h2>
     <p class="sh-sub">Across the ${V.shortlist.length} shortlisted options. ${claimsOnly ? `${claimsOnly} rest${claimsOnly === 1 ? 's' : ''} on the applicant's claims alone.` : ''} Listings are self-reported: only platform records count as verified, and tool research is never called verified.</p>
     <p class="sec-note"><span class="lg-ev" aria-hidden="true"><i class="v"></i><i class="s"></i><i class="c"></i></span> verified · supported by tool research · only claimed</p>
     <p class="ev-head"><span>Option</span><span>verified · supported · only claimed</span></p>

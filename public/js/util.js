@@ -72,6 +72,10 @@ export function clampLines(lines, n) {
   return kept;
 }
 
+/** "1 option", "2 options"; and the verb to match ("1 passes", "2 pass"). */
+export const nOf = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+export const passes = (n) => `${n} ${n === 1 ? 'passes' : 'pass'}`;
+
 /** Mark phrases inside text. phrases: [{ text, colour? }] or strings. Matches on raw text; every piece is escaped. */
 export function markText(text, phrases) {
   const raw = String(text ?? '');

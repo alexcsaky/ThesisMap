@@ -1,6 +1,6 @@
 // Phone: the canvas becomes a guided, vertical version of the same structure. Same nodes, same order,
 // same encodings (gate marker, fit bar, evidence meter, forks, empty ground), read top to bottom.
-import { $, $$, esc, pct, clock, tmColour, KIND_LABEL, STANCE_SHORT, markText } from './util.js';
+import { $, $$, esc, pct, clock, tmColour, KIND_LABEL, STANCE_SHORT, markText, passes } from './util.js';
 import { GROUP_LABEL, optionSummary } from './layout.js';
 
 export const isPhone = () => matchMedia('(max-width: 760px)').matches;
@@ -18,7 +18,7 @@ export function renderMobile(state, L, actions) {
     const t = L.byId[`x:${sid}`];
     if (!t) return '';
     const bits = [];
-    if (t.count) bits.push(`${t.count} option${t.count === 1 ? '' : 's'}, ${t.passing} pass the gate`);
+    if (t.count) bits.push(`${t.count} option${t.count === 1 ? '' : 's'}, ${passes(t.passing)} the gate`);
     if (t.gapHere) bits.push('empty ground');
     return `<button type="button" class="mv-dest" data-go="${anchor(t.id)}" style="--tm:${tmColour(t.template)}">→ ${esc(bits.join(' · '))}</button>`;
   };
@@ -44,7 +44,7 @@ export function renderMobile(state, L, actions) {
   }).join('') : '<p class="empty">Threat models appear once you have told the story of how it goes wrong.</p>';
   const optHtml = opts.map((n) => {
     if (n.kind === 'sealed') return `<div class="mv-sealed"><b>${n.stage === 'first_read' ? 'Seal your first read to open this ground' : 'Funding options arrive here'}</b><span>${n.stage === 'first_read' ? 'Write what you would fund today below. Once sealed, it cannot be edited.' : 'once you have sealed your first read.'}</span>${state.status?.data?.count ? `<span class="muted">${state.status.data.count} open asks wait behind it</span>` : ''}</div>`;
-    if (n.kind === 'terminal') return `<h3 id="${anchor(n.id)}" tabindex="-1" class="mv-group mv-term" style="--tm:${n.template ? tmColour(n.template) : 'var(--fail)'}">${esc(n.lines.join(' '))}<span>${n.count} option${n.count === 1 ? '' : 's'}${n.failedGroup ? ' · shown for contrast' : ` · ${n.passing} pass the gate`}${n.gapHere ? ' · empty ground here' : ''}</span></h3>`;
+    if (n.kind === 'terminal') return `<h3 id="${anchor(n.id)}" tabindex="-1" class="mv-group mv-term" style="--tm:${n.template ? tmColour(n.template) : 'var(--fail)'}">${esc(n.lines.join(' '))}<span>${n.count} option${n.count === 1 ? '' : 's'}${n.failedGroup ? ' · shown for contrast' : ` · ${passes(n.passing)} the gate`}${n.gapHere ? ' · empty ground here' : ''}</span></h3>`;
     if (n.kind === 'firstread') return `<button type="button" class="mv-fr${sel(n.id)}" data-id="${esc(n.id)}"><span class="mv-k">Your first read · sealed ${esc(clock(n.cmp.first_read.at))}</span><span class="mv-said it">${esc(n.cmp.first_read.text)}</span></button>`;
     if (n.kind === 'gap') return `<button type="button" class="mv-gap${sel(n.id)}" data-id="${esc(n.id)}"><span class="mv-k">Empty ground · ${esc(n.g.step_label)}</span><b>${esc(n.g.title)}</b><span class="muted">A plan and people to check</span></button>`;
     const r = n.r;

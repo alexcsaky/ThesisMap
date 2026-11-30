@@ -116,7 +116,7 @@ function mapTie(state) {
   if (!V) return '';
   const waived = V.shortlist.filter((x) => x.gate.passed && x.gate.little_public_record && !(x.gate.verified_signals || []).length);
   return `<section class="rp-sec tie"><h3>On your map</h3>
-    <p>${waived.length ? `<b>${waived.length} of your ${V.shortlist.length} shortlisted options</b> pass the gate only because their minimum ask is small, with no verified record. The back-test below is the evidence for that rule; read the “Minimum ask &lt;10k” row.` : `None of your ${V.shortlist.length} shortlisted options relies on the small-ask waiver: each has a verified record or a check that counts.`}</p>
+    <p>${waived.length ? `<b>${waived.length} of your ${V.shortlist.length} shortlisted options</b> ${waived.length === 1 ? 'passes' : 'pass'} the gate only because their minimum ask is small, with no verified record. The back-test below is the evidence for that rule; read the “Minimum ask &lt;10k” row.` : `None of your ${V.shortlist.length} shortlisted options relies on the small-ask waiver: each has a verified record or a check that counts.`}</p>
     ${waived.length ? `<button type="button" class="ghost sm" id="tie-show" data-ids="${esc(JSON.stringify(waived.map((x) => x.id)))}">Show them on the map</button>` : ''}</section>`;
 }
 function rate(g) { return g ? `${g.rate != null ? `${Math.round(g.rate * 100)}%` : '—'} <span class="muted">(${g.delivered ?? 0} of ${g.n ?? 0}${g.ci ? `; 95% CI ${Math.round(g.ci[0] * 100)}–${Math.round(g.ci[1] * 100)}%` : ''})</span>` : '—'; }

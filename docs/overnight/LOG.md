@@ -74,3 +74,4 @@
 - Fresh clone of the pushed branch (1b87725): `npm test` 33 pass, 0 fail; `ui-check --quick` against it on port 3008: PASS (no console errors, no failed requests, no sideways scrolling). Server stopped, clone removed.
 - 06:30 PST: hand-over audit found the phone gaps shots missing (the ui-check phone branch skipped the gaps lens). Added them; full `ui-check` PASS; screenshots regenerated. Feature work stopped.
 - 06:37 PST: copy fix in the gaps sheet ("1 open option of this kind passes"), found while checking the new phone shot. `npm test` 33 pass, full `ui-check` PASS, screenshots regenerated.
+- 06:42 PST: singular and plural agreement swept across the front end (`nOf` and `passes` in util.js): "1 verified record", "1 claim", "1 passes the gate" in the evidence sheet title, screen-reader labels, link tooltips, the phone view and Evaluate. `npm test` 33 pass, full `ui-check` PASS, screenshots regenerated.

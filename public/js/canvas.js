@@ -1,7 +1,7 @@
 // The atlas canvas: one SVG, one transformed group for pan and zoom, nodes keyed by id so that new data animates
 // from where things were to where they are now. Text stays real SVG text: crisp, selectable and readable by
 // assistive technology; every node is focusable and operable by keyboard.
-import { $, esc, money, pct, clock, reducedMotion, tmColour, tmIndex, KIND_LABEL, STANCE_LABEL, STANCE_SHORT, clampLines, wrapText, emit } from './util.js';
+import { $, esc, money, pct, clock, reducedMotion, tmColour, tmIndex, KIND_LABEL, STANCE_LABEL, STANCE_SHORT, clampLines, wrapText, emit, nOf, passes } from './util.js';
 import { BANDS, WORLD_W, connected, optionSummary } from './layout.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -357,12 +357,12 @@ function ariaFor(n, ctx) {
     case 'step': return `Step: ${n.own ? n.data.description || n.data.text : n.data.text}. ${n.focus ? 'The crux being asked now.' : `You ${STANCE_LABEL[n.data.state] || n.data.state}.`} Open details.`;
     case 'option': {
       const sm = optionSummary(n.r);
-      return `${n.rank ? `Option ${n.rank}` : 'Close fit outside the shortlist'}: ${n.r.opportunity.title}. Quality gate: ${n.passed ? 'passed' : 'failed'}. Fit ${pct(n.r.fit.score)}. Ask ${sm.ask}. ${sm.verified} verified records, ${sm.supported} claims supported by tool research, ${sm.claimed} only claimed. Open details.`;
+      return `${n.rank ? `Option ${n.rank}` : 'Close fit outside the shortlist'}: ${n.r.opportunity.title}. Quality gate: ${n.passed ? 'passed' : 'failed'}. Fit ${pct(n.r.fit.score)}. Ask ${sm.ask}. ${nOf(sm.verified, 'verified record')}, ${nOf(sm.supported, 'claim')} supported by tool research, ${sm.claimed} only claimed. Open details.`;
     }
     case 'gap': return `Gap: ${n.g.title}. ${n.g.step_label}. Open the plan.`;
     case 'warn': return n.lines.join(' ');
     case 'more': return n.open ? 'Show fewer options on this route' : `Show ${n.hidden} more options on this route`;
-    case 'terminal': return `Options via the step ${n.lines.join(' ')}: ${n.count} options, ${n.passing} pass the gate${n.gapHere ? ', and empty ground' : ''}. Select to light their routes.`;
+    case 'terminal': return `Options via the step ${n.lines.join(' ')}: ${nOf(n.count, 'option')}, ${passes(n.passing)} the gate${n.gapHere ? ', and empty ground' : ''}. Select to light their routes.`;
     case 'firstread': return `Your first read, sealed: ${n.cmp.first_read.text}. Open the comparison.`;
     case 'sealed': return `Funding options are sealed until you record your first read. ${ctx.openCount || ''} open asks considered.`;
     default: return n.text || '';
@@ -414,7 +414,7 @@ function drawLinks(P) {
     const { d, std } = linkPath(l, P) || {};
     if (!d) continue;
     {
-      const title = l.kind === 'fr' ? 'In your first read: the same kind of work' : l.kind === 'bundle' ? `${l.count} option${l.count === 1 ? '' : 's'} via this step, ${l.passing} pass the gate` : l.kind === 'matched' ? `Tool inference: matched on ${l.phrases.map((p) => `“${p}”`).join(', ')}` : l.kind === 'addresses' ? `${l.passed ? 'Gate passed' : 'Gate failed'} · via ${l.intervention || 'this step'} · fit contribution ${pct(l.weight)}` : l.kind === 'position' ? 'Your words on this step' : l.kind === 'gap' ? 'No gate-passing option here' : '';
+      const title = l.kind === 'fr' ? 'In your first read: the same kind of work' : l.kind === 'bundle' ? `${nOf(l.count, 'option')} via this step, ${passes(l.passing)} the gate` : l.kind === 'matched' ? `Tool inference: matched on ${l.phrases.map((p) => `“${p}”`).join(', ')}` : l.kind === 'addresses' ? `${l.passed ? 'Gate passed' : 'Gate failed'} · via ${l.intervention || 'this step'} · fit contribution ${pct(l.weight)}` : l.kind === 'position' ? 'Your words on this step' : l.kind === 'gap' ? 'No gate-passing option here' : '';
       if (!el.firstChild) el.innerHTML = `${l.kind === 'line' ? '<path class="std"/>' : ''}<path class="halo"/><path class="main"><title></title></path>`;
       const t = el.querySelector('title');
       if (t && t.textContent !== title) t.textContent = title;
