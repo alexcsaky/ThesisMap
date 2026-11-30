@@ -330,6 +330,11 @@ const actions = {
   runResearch, toggleFlip,
   openRail, closeRail,
   async resume(id) { await resume(id); },
+  showPrivate() {
+    const n = state.lastL?.nodes.find((x) => x.kind === 'option' && x.r.opportunity.private);
+    if (!n) { toast(state.view ? 'None of your uploads is a close fit for this funder’s threat models.' : 'Your uploads appear on the map once the first read is sealed.', 'info'); return; }
+    actions.openOption(n.r.id);
+  },
   async refreshStatus() { state.status = await api('/api/status'); renderTop(); },
   privateChanged() { if (state.results) loadResults({ quiet: true }); },
   node: onNode,
@@ -516,10 +521,17 @@ async function typeInto(text) {
   el.value = '';
   for (let i = 0; i < text.length; i += 3) { if (!state.demo) return; el.value = text.slice(0, i + 3); await sleep(26); }
 }
+function demoButton(running) {
+  const b = $('#btn-demo');
+  b.querySelector('span').textContent = running ? 'Stop' : 'Demo';
+  b.setAttribute('aria-label', running ? 'Stop the demo persona' : 'Play the demo persona: a fictional funder answers through the real flow');
+  b.querySelector('svg').innerHTML = running ? '<rect x="7" y="7" width="10" height="10" rx="1.5"/>' : '<path d="M8 5v14l11-7z"/>';
+}
 async function playDemo() {
-  if (state.demo) return;
+  if (state.demo) { state.demo = false; document.body.dataset.demo = 'done'; demoButton(false); toast('Demo stopped. You can carry on answering in the dock.', 'info'); return; }
   state.demo = true;
   document.body.dataset.demo = 'running';
+  demoButton(true);
   await startSession('demo');
   let guard = 0;
   while (state.session.stage !== 'results' && guard++ < 40 && state.demo) {
@@ -539,6 +551,7 @@ async function playDemo() {
   }
   state.demo = false;
   document.body.dataset.demo = 'done';
+  demoButton(false);
 }
 
 /** During a what-if preview: each option's rank now against its rank in the funder's own view. */

@@ -71,6 +71,7 @@ export async function openData(state) {
       ${conn('Claude assist', s.llm.enabled, s.llm.enabled ? 'On: reads free text and runs research agents' : 'Off: every step uses the deterministic matcher and rules', esc(s.llm.reason || s.llm.model || ''))}
       ${conn('Reliability API', s.reliability.configured, s.reliability.configured ? 'Connected' : 'Not connected (stub)', esc(s.reliability.note))}
       ${conn('Your application stack', s.private.applications > 0, `${s.private.applications} applications loaded · evaluated with the same gate and fit · shown on the map with the “your data · local” badge`, 'Upload below, or push from your own system via <code>POST /api/v1/rank</code>.', true)}
+      ${s.private.applications ? `<div class="conn priv"><p>Your uploads are ranked with the same gate and fit as public listings.</p><button type="button" class="ghost sm" id="show-private">Show them on the map</button></div>` : ''}
       ${conn('Your talent pool', s.private.talent > 0, `${s.private.talent} people loaded · matched to gaps on this machine only`, '', true)}
       ${conn("Other funders' stacks", false, 'Not built yet. The network idea: each funder connects their own stack through the same endpoints, so more options surface for everyone.', '')}
       </div><p class="sec-note">Data fetched ${esc(when(s.data.generated_at))} · ${s.data.count} open opportunities after merging duplicates.</p></section>
@@ -100,6 +101,7 @@ export async function openData(state) {
       A.privateChanged();
     } catch (e) { $(msg, el).textContent = e.message; }
   };
+  $('#show-private', el)?.addEventListener('click', () => { A.closeRail(); A.showPrivate(); });
   $('#up-apps', el).addEventListener('change', () => up('#up-apps', '/api/private/applications', '#up-apps-msg'));
   $('#up-talent', el).addEventListener('change', () => up('#up-talent', '/api/private/talent', '#up-talent-msg'));
   $('#clr-apps', el).addEventListener('click', async () => { await api('/api/private/applications', { method: 'DELETE' }); $('#up-apps-msg', el).textContent = 'Removed.'; await A.refreshStatus(); A.privateChanged(); });
