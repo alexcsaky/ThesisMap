@@ -30,7 +30,8 @@ No key is needed. Press **Play demo** in the left rail to watch the fictional fu
 - `POST /api/sessions/:id/decision`: each decision also stores `evidence`, the state of the evidence when it was taken (gate result and check counts, failed and waived checks, the minimum ask diligence tested, fit, verified records against applicant claims, research tally, data date). New `src/minutes.js`; test `test/minutes.test.js`.
 - Results: each portfolio scenario also carries `changes` (re-scored fit of every grant); results also carry `sensitivity` (the same belief reversals applied to every pipeline item and every close fit that failed). In `src/portfolio.js`; tests in `test/research.test.js`.
 - New read-only endpoints: `GET /api/opportunities` (search every open opportunity) and `GET /api/sessions/:id/opportunities/:oppId` (one opportunity ranked against that mandate, with its sensitivity). In `src/lookup.js`; test `test/lookup.test.js`.
-- `src/server.js`: MIME types for `.woff2`, `.png`, `.webm`, `.txt`, `.md`.
+- `src/server.js`: MIME types for `.woff2`, `.png`, `.webm`, `.txt`, `.md`; text responses gzipped when the client accepts it (results 467 KB → 76 KB, for poor wifi; transparent to browsers and to `curl --compressed`, unchanged for clients that do not ask).
+- `src/csv.js`: CSV cells that would run as spreadsheet formulas are neutralised (see Waiting on Alex 2).
 - Documented in `docs/integration.md`. `npm test`: 34 tests (29 before), all passing. Existing response shapes are unchanged.
 
 ## Known issues

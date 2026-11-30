@@ -2,6 +2,7 @@
 // Run: npm start  (PORT defaults to 3000)
 import { createServer } from 'node:http';
 import { createHash, timingSafeEqual } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 import { readFileSync, statSync, existsSync } from 'node:fs';
 import { join, extname, normalize } from 'node:path';
 import { ROOT } from './cache.js';
@@ -102,9 +103,18 @@ function results(s) {
 
 // ---------- HTTP plumbing ----------
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.csv': 'text/csv', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.png': 'image/png', '.webm': 'video/webm' };
+// Text responses are gzipped when the client accepts it (the results payload shrinks about eightfold, which
+// matters on poor wifi). Fonts, images and video are already compressed and go out as they are.
 function send(res, code, body, type = 'application/json') {
-  res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' });
-  res.end(type === 'application/json' ? JSON.stringify(body) : body);
+  const out = type === 'application/json' ? JSON.stringify(body) : body;
+  const headers = { 'content-type': type, 'cache-control': 'no-store', vary: 'accept-encoding' };
+  const len = Buffer.byteLength(out);
+  if (res.acceptsGzip && len > 1024 && /json|text|javascript|css|csv|svg/.test(type)) {
+    res.writeHead(code, { ...headers, 'content-encoding': 'gzip' });
+    return res.end(gzipSync(out));
+  }
+  res.writeHead(code, headers);
+  res.end(out);
 }
 async function body(req) {
   let data = '';
@@ -279,6 +289,7 @@ createServer(async (req, res) => {
     res.writeHead(401, { 'www-authenticate': 'Basic realm="ThesisMap", charset="UTF-8"', 'content-type': 'text/plain' });
     return res.end('ThesisMap: sign in with the password you were given (any user name).');
   }
+  res.acceptsGzip = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   try {
     if (url.pathname.startsWith('/api/')) {
