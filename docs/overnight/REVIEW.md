@@ -40,9 +40,17 @@ npm run ui-check     # optional: plays the demo persona through the UI, saves sc
 - `test/atlas.test.js`: 4 new tests. `npm test`: 33 pass.
 - No changes to `config/`, `data/` or any existing response shape.
 
-## Known issues
+## Known issues (honest list)
 
-Filled in at hand-over.
+- **The engine's ranking shows through.** Fit is keyword-based, so the persona's shortlist clusters at fit 84 to 89. It also includes off-topic listings, such as an animal-welfare paper and a clinical-LLM benchmark, because their text mentions evaluations. Nine of the 15 shortlisted options pass the gate only through the small-ask rule. The Atlas shows all of this plainly ("track record waived: small first ask"; Evaluate, "On your map"); it does not hide it. Fixing it is engine work (STATUS "In progress" 4).
+- **Engine wording.** `src/ranking.js` calls claims supported by tool research "verified signals" in the track-record check's reason. The Atlas relabels them ("supported by tool research, not verified") and lists what was counted. Other front ends would show the engine's wording (STATUS, Waiting on Alex E).
+- **Disputed steps often have no options of their own.** Options are grouped by the step that contributes most to their fit, which is usually one the funder agrees with. A dispute shows as a red label and a forked station, and its effect appears through the what-if preview, not as its own group of options.
+- **Option titles are clamped to two lines on the map**; the sheet and shortlist show them whole. The funder's words are never clamped.
+- **Pan and zoom:** a plain mouse wheel pans the map; zooming needs Ctrl or ⌘, a pinch, the + and − buttons or the keys. This suits trackpads; some mouse users expect the wheel to zoom.
+- **Phones get a guided vertical view, not the canvas.** Under 760 px the same structure is shown as stacked sections. Tablets from 768 px get the canvas.
+- **The research waiting state was checked visually without starting a run.** "Run research" was never clicked with Claude on (spend). The Claude-on path was checked once, for the conversation only.
+- **Local residue:** `npm run ui-check` creates demo sessions in `data/local/sessions/` (git-ignored). The log shows them; empty ones are collapsed into a count.
+- **Screenshots** are at 1× on desktop and 2× on phone, to keep the folder under 30 MB.
 
 ## Waiting on Alex
 
