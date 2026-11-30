@@ -315,7 +315,7 @@ export async function advance(s, input = {}) {
         const body = stance === 'reject_framing'
           ? 'Noted that you reject the framing. How would you frame this step instead, and why?'
           : `That differs from the usual argument. ${dep ? `A known version of that position is: "${dep.view}" If that is close to yours, it would mean: ${dep.implication}${dep.source ? '' : ''} ` : ''}What is your reasoning, and what would change your mind about this step?`;
-        ask(s, 'crux', body, { chips: [{ label: 'Skip', choice: 'skip' }, { label: 'I accept the consensus view', choice: 'accept' }], departure: dep || null, sub: 'challenge', ref: { template: t.id, crux: crux.id, step: crux.step } });
+        ask(s, 'crux', body, { chips: [{ label: 'Skip', choice: 'skip' }, { label: 'I accept the consensus view after all', choice: 'accept' }], departure: dep || null, sub: 'challenge', ref: { template: t.id, crux: crux.id, step: crux.step } });
         return s;
       }
       s.crux_pos++;

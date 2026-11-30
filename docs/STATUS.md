@@ -96,6 +96,7 @@ Nothing half-done. Next steps, in priority order:
 - Set `GITHUB_TOKEN` so repository claims can be checked; clear `data/local/sessions/` before demoing on a test machine.
 - Merge the branch by squash: its history holds about 1.9 GB of superseded screenshots.
 - Fit can rest on one generic word ("benchmark"); the Committee screens flag such paths "weak match". Consider discounting generic-keyword-only paths in `src/ranking.js`.
+- A first-time-funder test found: ticket answers in words ("between 20 and 60 thousand") are misread; the threat-model library has nothing for misuse (bio, cyber) or concentration of power; a free-text challenge answer is weighted as agreement. Details in `docs/overnight/REVIEW.md`, Waiting on Alex 9.
 
 **To go live on Modal (about 5 minutes, steps in `docs/deploy.md`):** add GitHub repository secrets `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET`; create the Modal secret `thesismap` with `THESISMAP_PASSWORD` and `THESISMAP_ANTHROPIC_API_KEY`; then run the "Deploy to Modal" workflow.
 
