@@ -103,7 +103,7 @@ function eventHtml(e, s) {
     case 'shown': {
       const n = e.items.length, gp = e.items.filter((x) => x.gate_passed).length;
       return `<li class="dl-ev">${evNode('shown')}<div class="dl-body"><div class="dl-line"><div class="dl-head"><h3>Results shown</h3>${e.views > 1 ? `<span class="pill-count" title="Viewed ${e.views} times">×${num(e.views)}</span>` : ''}</div>${when(e.at)}</div>
-        <p class="dl-sub">${plural(n, 'option')} on the shortlist, ${num(gp)} passing the quality gate (small first asks can pass by exception).${e.views > 1 ? ` Viewed ${num(e.views)} times, last ${esc(fmtTime(e.last))}.` : ''}</p>
+        <p class="dl-sub">${plural(n, 'option')} on the shortlist, ${num(gp)} passing the quality gate${e.items.some((x) => 'gate_by_exception' in x) ? (() => { const ex = e.items.filter((x) => x.gate_by_exception).length; return ex ? ` (${num(gp - ex)} on a record, ${num(ex)} by exception: small first asks with little public record)` : ' (all on a record)'; })() : ' (small first asks can pass by exception)'}.${e.views > 1 ? ` Viewed ${num(e.views)} times, last ${esc(fmtTime(e.last))}.` : ''}</p>
         ${e.fallback ? `<div class="callout warn dl-callout">${icon('warn')}<div><b>Fallback used.</b> Nothing that fits passed the gate, so the closest fits were shown: possibly low quality, but the only close match.</div></div>` : '<p class="dl-sub faint">Fallback not used: every option shown passed the gate first.</p>'}</div></li>`;
     }
     case 'filter_removed': {

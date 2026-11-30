@@ -88,7 +88,7 @@ function results(s) {
   if (reliabilityConfigured()) for (const r of ranked.shortlist) for (const sub of subjectsFor(r.opportunity)) requestReliability(sub);
   const shownIds = ranked.shortlist.map((r) => r.id);
   if (JSON.stringify(s.shown.at(-1)?.ids) !== JSON.stringify(shownIds)) {
-    s.shown.push({ at: new Date().toISOString(), ids: shownIds, items: ranked.shortlist.map((r, i) => ({ id: r.id, title: r.opportunity.title, rank: i + 1, gate_passed: r.gate.passed, fit: r.fit.score, fallback: !!r.fallback })), fallback_used: ranked.fallback_used, config: { gate: ranked.config_snapshot.gate, fit: ranked.config_snapshot.fit } });
+    s.shown.push({ at: new Date().toISOString(), ids: shownIds, items: ranked.shortlist.map((r, i) => ({ id: r.id, title: r.opportunity.title, rank: i + 1, gate_passed: r.gate.passed, gate_by_exception: !!(r.gate.passed && r.gate.little_public_record), fit: r.fit.score, fallback: !!r.fallback })), fallback_used: ranked.fallback_used, config: { gate: ranked.config_snapshot.gate, fit: ranked.config_snapshot.fit } });
     s.events.push({ at: new Date().toISOString(), type: 'results_shown', n: shownIds.length });
     saveSession(s);
   }

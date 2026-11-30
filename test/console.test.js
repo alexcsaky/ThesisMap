@@ -154,5 +154,10 @@ test('a funder can remove an inferred filter, and it is logged', async () => {
     assert.equal(d.in_shortlist, false);
     assert.equal(typeof d.gate_at_decision?.passed, 'boolean');
     assert.equal(d.gate_at_decision.passed, far.gate.passed);
+    // What was shown is logged with whether each option passed the gate by exception (additive).
+    const res = await (await fetch(`${base}/api/sessions/${s.id}/results`)).json();
+    const logged = (await (await fetch(`${base}/api/sessions/${s.id}`)).json()).shown.at(-1).items;
+    assert.ok(logged.length && logged.every((x) => typeof x.gate_by_exception === 'boolean'));
+    for (const x of logged) { const row = res.shortlist.find((y) => y.id === x.id); if (row) assert.equal(x.gate_by_exception, !!(row.gate.passed && row.gate.little_public_record)); }
   } finally { child.kill(); }
 });
