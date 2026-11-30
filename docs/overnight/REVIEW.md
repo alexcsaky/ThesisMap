@@ -45,6 +45,7 @@ npm run ui-check     # optional: plays the demo persona through the UI, saves sc
 - `src/server.js`: MIME types for `.woff2`, `.txt`, `.png`, `.md`; files under `/vendor/` get a one-day cache header.
 - `test/atlas.test.js`: 4 new tests. `npm test`: 33 pass.
 - No changes to `config/`, `data/` or any existing response shape.
+- Outside the engine: `.dockerignore` and `deploy/modal_app.py` skip `docs/overnight/` (screenshots and video), so they never go into a deployed image.
 
 ## Known issues (honest list)
 
