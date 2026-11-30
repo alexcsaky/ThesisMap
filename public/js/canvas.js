@@ -618,15 +618,19 @@ function snapToBand(target, keepId) {
   // the first band whose right edge lies past the screen's left edge (the view may start in a gap between bands)
   const band = BANDS.find((b) => left < b.x + b.w + 22);
   if (!band) return target;
-  const keep = keepId && S.L?.byId[keepId];
-  const fits = (x) => !keep || (x + (keep.x + keep.w) * k <= I.w - I.right + 1 && x + keep.x * k >= I.left - 1);
+  // keep the given place in view; with none given, keep the options band (what a panel is usually about)
+  const ob = BANDS[BANDS.length - 1];
+  const keep = (keepId && S.L?.byId[keepId]) || { x: ob.x, w: ob.w };
+  const fits = (x) => x + (keep.x + keep.w) * k <= I.w - I.right + 1 && x + keep.x * k >= I.left - 1;
   const edge = 6; // align to the screen edge so the band before is wholly off-screen, not shown as scraps
   const atStart = edge - (band.x - 22) * k; // show the whole band
   const next = BANDS[BANDS.indexOf(band) + 1];
   const atNext = next ? edge - (next.x - 22) * k : null; // or start cleanly at the next one
-  if (fits(atStart)) return { ...target, x: atStart };
-  if (atNext != null && fits(atNext)) return { ...target, x: atNext };
-  return target;
+  // of the clean positions that keep it in view, take the one nearest to where the camera was going
+  const ok = [atStart, atNext].filter((x) => x != null && fits(x));
+  if (!ok.length) return target;
+  ok.sort((a, b) => Math.abs(a - target.x) - Math.abs(b - target.x));
+  return { ...target, x: ok[0] };
 }
 function animateView(target) {
   cancelAnimationFrame(S.camAnim);
