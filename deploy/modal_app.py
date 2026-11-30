@@ -23,7 +23,7 @@ image = (
     .add_local_dir(
         ROOT,
         "/app",
-        ignore=["node_modules", ".git", ".github", "data/local", "data/cache", "**/__pycache__", "*.log"],
+        ignore=["node_modules", ".git", ".github", "data/local", "data/cache", "docs/overnight", "**/__pycache__", "*.log"],
     )
 )
 
