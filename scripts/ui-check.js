@@ -242,10 +242,13 @@ async function firstContext(c, videoDir) {
     sessionId = await page.evaluate(() => window.thesismap.state.session.id);
     await visit(page, cur, c.name, '01', 'mandate', '#/mandate');
     // The signed mandate must print as the document (at A4 width the narrow-screen pane switch once hid it).
+    const vp = page.viewportSize();
+    await page.setViewportSize({ width: 680, height: vp.height }); // the printable width of an A4 page
     await page.emulateMedia({ media: 'print' });
-    const printed = await page.evaluate(() => document.querySelector('.mandate-doc')?.innerText.length || 0);
+    const printed = await page.evaluate(() => Math.round(document.querySelector('.mandate-doc')?.getBoundingClientRect().height || 0));
     await page.emulateMedia({ media: null });
-    if (printed < 500) throw new Error(`the mandate prints almost empty (${printed} characters)`);
+    await page.setViewportSize(vp);
+    if (printed < 400) throw new Error(`the mandate prints almost empty (${printed}px tall)`);
   } catch (e) { mark(c.name, 'mandate', 'FAIL', firstLine(e)); }
   if (sessionId) await runViews(page, cur, c.name, true, sessionId);
   await ctx.close();
