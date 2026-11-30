@@ -17,7 +17,7 @@ const stageOf = (id) => decisionFor(id)?.decision || 'open';
 
 export function render(root, params) {
   el = root;
-  if (sid !== state.session?.id) { sid = state.session?.id; filter = null; stage = 'all'; fullOnly = false; picked.clear(); }
+  if (sid !== state.session?.id) { if (sid !== null) picked.clear(); sid = state.session?.id; filter = null; stage = 'all'; fullOnly = false; }
   if (params[0] === 'map') tab = 'map';
   const anchor = ['policy', 'beyond'].includes(params[0]) ? params[0] : null;
   if (!state.results) {

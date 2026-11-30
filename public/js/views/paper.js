@@ -2,7 +2,7 @@
 // (fit) are separate sections and never combined. Every representation carries its status and a footnoted source.
 import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo, unmd, hasText, gateLabel, method , decisionName , errText } from '../util.js';
 import { state, findItem, fetchItem, decisionFor, decide, parseAmount, rankOf, loadResults, emit } from '../state.js';
-import { verifiedCount, statedCount } from './pipeline.js';
+import { verifiedCount, statedCount, picked } from './pipeline.js';
 
 let el = null;
 let currentId = null;
@@ -221,7 +221,7 @@ function paint() {
   el.innerHTML = `<div class="paper-wrap">
     <article class="sheet paper" aria-label="Committee paper">${paperDoc(x)}</article>
     <aside class="paper-side no-print" aria-label="Paper tools">
-      <div class="box"><h4>This paper</h4><div style="display:grid;gap:6px"><button class="btn sm" type="button" id="print-paper">Print or save as PDF (A4)</button><a class="btn sm" href="#/pack">Board pack with all papers</a><a class="btn sm" href="#/pipeline">Back to the pipeline</a></div></div>
+      <div class="box"><h4>This paper</h4><div style="display:grid;gap:6px"><button class="btn sm" type="button" id="print-paper">Print or save as PDF (A4)</button><a class="btn sm" href="#/pack">Board pack with all papers</a><button class="btn sm" type="button" id="cmp-add" aria-pressed="${picked.has(x.id)}">${picked.has(x.id) ? 'In the comparison' : 'Add to comparison'}</button>${picked.size >= 2 ? `<a class="btn sm" href="#/compare/${[...picked].map(encodeURIComponent).join(',')}">Compare ${picked.size}</a>` : ''}<a class="btn sm" href="#/pipeline">Back to the pipeline</a></div></div>
       <div class="box"><h4>Contents</h4><div style="display:grid;gap:3px">${[['p-summary', '1 Summary'], ['p-diligence', '2 Due diligence'], ['p-alignment', '3 Fit to the mandate'], ['p-reps', '4 Representations'], ['p-risks', '5 Risks'], ['p-change', '6 What would change the view'], ['p-research', '7 Research record'], ['p-decision', '8 Decision']].map(([id, t]) => `<a href="#${id}" data-jump="${id}">${esc(t)}</a>`).join('')}</div></div>
       <div class="box"><h4>Pipeline</h4>${prev ? `<a href="#/paper/${encodeURIComponent(prev.id)}">← ${esc(prev.opportunity.title)}</a><br>` : ''}${next ? `<a href="#/paper/${encodeURIComponent(next.id)}">${esc(next.opportunity.title)} →</a>` : ''}${!prev && !next ? `<span class="muted">${idx >= 0 ? 'Only paper.' : x.place?.list === 'other' ? 'Outside the pipeline.' : 'Declined at diligence: listed in section 2 of the pipeline.'}</span>` : ''}</div>
     </aside></div>`;
@@ -273,6 +273,12 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
 }
 
 function wire(x) {
+  $('#cmp-add')?.addEventListener('click', () => {
+    if (picked.has(x.id)) picked.delete(x.id);
+    else { if (picked.size >= 4) { toast('A comparison holds at most four.'); return; } picked.add(x.id); }
+    paint();
+    $('#cmp-add')?.focus({ preventScroll: true });
+  });
   $('#print-paper').addEventListener('click', () => window.print());
   $$('[data-jump]', el).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jumpTo(a.dataset.jump); }));
   $$('.fn', el).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jumpTo(a.getAttribute('href').slice(1)); }));
