@@ -172,6 +172,19 @@ async function demoRun(browser, base) {
       if (verbatim !== true) log('   missing:', verbatim);
       if (verbatim === true) ok('thesis panel shows the funder\'s words verbatim'); else fail('thesis panel does not show every goal, worry and first read verbatim');
     }
+    if (name === 'pipeline') {
+      const checks = page.locator('#pl-body .pl-check');
+      if ((await checks.count()) >= 3) {
+        for (const i of [0, 1, 2]) await checks.nth(i).click({ force: true });
+        await page.click('#pl-compare');
+        await page.waitForSelector('.pl-cmp-table', { timeout: 10000 }).catch(() => fail('compare drawer did not open'));
+        await page.waitForTimeout(300);
+        await shot(page, 'pipeline-compare', 'desktop', 'light', { full: false });
+        await page.keyboard.press('Escape');
+        await page.click('#pl-bulk-clear');
+        ok('compare drawer shows gate, fit and evidence side by side');
+      }
+    }
     if (name === 'map') {
       const node = page.locator('#view [data-id^="b:"], #view .node').first();
       if (await node.count()) { await node.click(); await page.waitForTimeout(500); await shot(page, 'map-selected', 'desktop', 'light'); ok('map node selects'); } else fail('map has no nodes');
