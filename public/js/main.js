@@ -1,7 +1,7 @@
 // ThesisMap Atlas: boot and orchestration. No framework, no build step.
-import { $, $$, esc, money, pct, api, store, toast, on, sleep, clock, DISPUTED, STANCE_SHORT, tmColour } from './util.js';
+import { $, $$, esc, money, pct, api, store, toast, on, sleep, DISPUTED, STANCE_SHORT, tmColour } from './util.js';
 import { layout, connected } from './layout.js';
-import { initCanvas, render as renderCanvas, autoFrame, revealFrame, ensureVisible, setHover, highlight, focusNodeEl } from './canvas.js';
+import { initCanvas, render as renderCanvas, autoFrame, ensureVisible, setHover, focusNodeEl } from './canvas.js';
 import { initDock, renderDock, closeTranscript, focusInput } from './dock.js';
 import * as P from './panel.js';
 import { initViews, openLog, openData, openEval } from './views.js';

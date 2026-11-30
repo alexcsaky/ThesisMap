@@ -1,8 +1,8 @@
 // The atlas canvas: one SVG, one transformed group for pan and zoom, nodes keyed by id so that new data animates
 // from where things were to where they are now. Text stays real SVG text: crisp, selectable and readable by
 // assistive technology; every node is focusable and operable by keyboard.
-import { $, esc, money, pct, clock, reducedMotion, tmColour, tmIndex, KIND_LABEL, STANCE_LABEL, STANCE_SHORT, DISPUTED, clampLines, wrapText, emit } from './util.js';
-import { BANDS, WORLD_W, FONT, connected, optionSummary } from './layout.js';
+import { $, esc, money, pct, clock, reducedMotion, tmColour, tmIndex, KIND_LABEL, STANCE_LABEL, STANCE_SHORT, clampLines, wrapText, emit } from './util.js';
+import { BANDS, WORLD_W, connected, optionSummary } from './layout.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const S = {
@@ -642,12 +642,6 @@ function animateView(target) {
 }
 
 /** Frame the map. all: fit everything; focus: a node id to keep in view; bandsTo: rightmost band to include. */
-/** The reveal: show the whole map while the options arrive, then ease into a readable view of its top. */
-export function revealFrame() {
-  autoFrame({ all: true, overview: true, floor: 0.2 });
-  if (reducedMotion()) { autoFrame({ all: true }); return; }
-  setTimeout(() => autoFrame({ all: true }), 2600);
-}
 export function autoFrame({ all = false, focus = null, bandsTo = null, minK = 0.56, overview = false, floor = 0.3 } = {}) {
   if (!S.L) return;
   const I = insets();
