@@ -388,7 +388,7 @@ function rClaims(cl) {
       <div class="op-ck-badges">${verdictBadge(c.verdict)}${claimedBadge()}${c.type ? `<span class="op-cktype">${esc(String(c.type).replace(/_/g, ' '))}</span>` : ''}</div>
       ${aquote(c.span)}
       <div class="op-ck-why"><span>${esc(c.reason)}</span><span class="op-method">Method: ${esc(c.method || c.extracted_by || 'rules')}</span></div>
-      ${c.evidence?.length ? `<ul class="op-ev">${c.evidence.map((e) => `<li><span class="op-tool">${esc(e.tool)}</span><span class="op-evd">${esc(e.detail)}${e.ok === false && /could not be reached|HTTP (401|403|429|5\d\d)/i.test(e.detail || '') ? '<span class="op-evnote"> · our access failed, not a finding about the applicant</span>' : ''}</span>${srcLink(e.url)}</li>`).join('')}</ul>` : ''}
+      ${c.evidence?.length ? `<details class="disclose op-evd-wrap"><summary>Evidence: ${c.evidence.length} lookup${c.evidence.length === 1 ? '' : 's'}${c.evidence.some((e) => safeUrl(e.url)) ? ', with sources' : ''}</summary><ul class="op-ev">${c.evidence.map((e) => `<li><span class="op-tool">${esc(e.tool)}</span><span class="op-evd">${esc(e.detail)}${e.ok === false && /could not be reached|HTTP (401|403|429|5\d\d)/i.test(e.detail || '') ? '<span class="op-evnote"> · our access failed, not a finding about the applicant</span>' : ''}</span>${srcLink(e.url)}</li>`).join('')}</ul></details>` : ''}
     </li>`).join('')}</ol>`;
 }
 function rDelivery(d) {
