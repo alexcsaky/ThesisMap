@@ -674,14 +674,24 @@ export async function render(host, { id, query = {} } = {}) {
     let choice = latestDecision(id)?.decision || null;
     const save = $('.op-save', form);
     const segs = $$('[data-d]', form);
-    const sync = () => { segs.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.d === choice))); save.disabled = !choice; save.textContent = choice ? `Record: ${DEC_LABEL[choice]}` : 'Record decision'; };
+    // Until something changes, a recorded decision reads "Recorded", so it is clear it was saved.
+    let dirty = false;
+    const sync = () => {
+      segs.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.d === choice)));
+      const saved = !dirty && choice && latestDecision(id)?.decision === choice;
+      save.disabled = !choice || saved;
+      save.textContent = saved ? `Recorded: ${DEC_LABEL[choice]}` : choice ? `Record: ${DEC_LABEL[choice]}` : 'Record decision';
+    };
+    const touch = () => { dirty = true; sync(); };
+    form.amount.addEventListener('input', touch);
+    form.note.addEventListener('input', touch);
     segs.forEach((b, i) => {
-      b.addEventListener('click', () => { choice = b.dataset.d; sync(); });
+      b.addEventListener('click', () => { choice = b.dataset.d; dirty = true; sync(); });
       b.addEventListener('keydown', (e) => {
         let n = null;
         if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = segs[(i + 1) % segs.length];
         if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = segs[(i - 1 + segs.length) % segs.length];
-        if (n) { e.preventDefault(); n.focus(); choice = n.dataset.d; sync(); }
+        if (n) { e.preventDefault(); n.focus(); choice = n.dataset.d; dirty = true; sync(); }
       });
     });
     sync();
@@ -711,7 +721,7 @@ export async function render(host, { id, query = {} } = {}) {
         $('#op-fact-dec dd', host).innerHTML = decisionFact(latestDecision(id));
         const stk = $('#op-sticky', host); if (stk) stk.innerHTML = stickyHtml(x);
         wireDecide();
-        $('.op-save', slot)?.focus();
+        $('[data-d][aria-checked="true"]', slot)?.focus();
       } catch (err) {
         toast(`Could not record the decision: ${err.message}`, { kind: 'error' });
         sync();
