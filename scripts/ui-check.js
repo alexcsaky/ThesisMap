@@ -29,6 +29,16 @@ const notes = [];
 const log = (...a) => console.log(...a);
 const fail = (msg) => { problems.push(msg); log(`  ✗ ${msg}`); };
 const ok = (msg) => log(`  ✓ ${msg}`);
+// Wait until a smooth-scrolling container stops moving (at most about a second), so a shot is not taken mid-scroll.
+async function scrollSettled(page, sel) {
+  let last = -1;
+  for (let i = 0; i < 12; i++) {
+    const y = await page.evaluate((q) => document.querySelector(q)?.scrollTop ?? 0, sel);
+    if (y === last) return;
+    last = y;
+    await page.waitForTimeout(90);
+  }
+}
 
 async function startServer() {
   if (process.env.BASE) return { base: process.env.BASE.replace(/\/$/, ''), stop: () => {} };
@@ -114,7 +124,7 @@ async function demoRun(browser, base) {
   if (pb.src) ok('pushback card cites a source with a link'); else fail('pushback card has no source link');
   await shot(page, 'thesis-pushback', 'desktop', 'light', { full: false });
   // Transient states: captured when the pacing allows, never a failure on their own.
-  if (await page.waitForSelector('.firstread-card.is-live', { timeout: 90000 }).then(() => true).catch(() => false)) await shot(page, 'thesis-first-read', 'desktop', 'light', { full: false });
+  if (await page.waitForSelector('.firstread-card.is-live', { timeout: 90000 }).then(() => true).catch(() => false)) { await scrollSettled(page, '#th-scroll'); await shot(page, 'thesis-first-read', 'desktop', 'light', { full: false }); }
   else notes.push('first-read prompt passed too quickly to capture');
   if (await page.waitForSelector('.locked-card', { timeout: 60000 }).then(() => true).catch(() => false)) await shot(page, 'thesis-locked', 'desktop', 'light', { full: false });
   else notes.push('lock card passed too quickly to capture');
