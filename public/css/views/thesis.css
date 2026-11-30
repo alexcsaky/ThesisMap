@@ -185,3 +185,4 @@
 #th-send.is-armed { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
 .th-weak { margin-bottom: 10px; font-size: 13px; line-height: 19px; }
+.th-scroll { position: relative; }

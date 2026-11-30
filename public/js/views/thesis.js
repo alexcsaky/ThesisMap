@@ -143,9 +143,20 @@ function drawTurns(s) {
   for (let i = rendered; i < s.turns.length; i++) html += turnHtml(s.turns[i], i, s.turns[i] === live && i === s.turns.length - 1, rendered > 0);
   if (html) box.insertAdjacentHTML('beforeend', html);
   const first = rendered === 0;
+  const added = s.turns.length - rendered;
   rendered = s.turns.length;
   wireLive(s);
-  scrollDown(first);
+  if (first || added <= 0) { scrollDown(first); return; }
+  // A new tool turn: bring its top into view, so a long crux or pushback card is read from the start, not cut off.
+  const tools = $$('.turn.tool', box);
+  const last = tools[tools.length - 1];
+  const sc = $('#th-scroll');
+  if (!last || !sc) { scrollDown(); return; }
+  requestAnimationFrame(() => {
+    const top = last.offsetTop - 16;
+    const bottom = sc.scrollHeight - sc.clientHeight;
+    sc.scrollTop = Math.max(0, Math.min(bottom, top));
+  });
 }
 function scrollDown(instant = false) {
   const sc = $('#th-scroll');
@@ -334,7 +345,10 @@ function drawPanel(s) {
   const fresh = [...panel.querySelectorAll('.tp-item.arrive')].pop();
   if (fresh && panel.scrollHeight > panel.clientHeight) {
     const head = panel.querySelector('.tp-head')?.offsetHeight || 0;
-    const top = fresh.offsetTop - head - 48;
+    // Scroll to the section the new item belongs to, so its heading shows; if the item is far down a long section, to the item.
+    const sec = fresh.closest('.tp-sec');
+    const secTop = sec ? sec.offsetTop - head : fresh.offsetTop - head;
+    const top = fresh.offsetTop - secTop > panel.clientHeight * 0.6 ? fresh.offsetTop - head - 12 : secTop;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     panel.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
   }
