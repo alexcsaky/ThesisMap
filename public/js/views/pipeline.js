@@ -223,7 +223,7 @@ function drawMap(map) {
   const ys = [36, 36, 36, 36], pos = {};
   // Words with no path to a threat model (for example a bare "It doesn't differ.") add nothing to the map.
   const linked = new Set(map.edges.flatMap((e) => [e.from, e.to]));
-  for (const n of [...map.nodes].filter((x) => x.kind !== 'belief' || linked.has(x.id)).sort((a, b) => a.col - b.col)) {
+  for (const n of [...map.nodes].filter((x) => x.kind !== 'belief' || (linked.has(x.id) && !(x.statement_kind === 'crux' && /^it doesn.t differ\.?$/i.test(x.text.trim())))).sort((a, b) => a.col - b.col)) {
     const c = n.col;
     const label = n.kind === 'belief' ? `“${n.text}”` : n.kind === 'option' ? `${n.rank}. ${n.text}` : n.text;
     let lines = wrap(label, chars[c]);
