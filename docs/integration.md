@@ -14,7 +14,11 @@ ThesisMap is meant to be called by other grantmaking software, not to replace it
 { "statements": ["Labs will train models that pretend to be aligned in testing...", "..."] }
 ```
 
-Returns each template with a score and the funder's phrases it rests on.
+Returns each template with a score and the funder's phrases it rests on. Without a non-empty `statements` array it answers 400 with the expected shape.
+
+## Errors
+
+A caller's mistake is a 400 with `{ "error": "..." }` in plain words (for example, a body that is not valid JSON). A missing session or option is a 404. Anything else is a 500.
 
 ## Rank options for a funder
 
