@@ -166,7 +166,7 @@ function currentHtml(s) {
   if (!t) return '';
   if (s.stage === 'results') {
     return `<div class="iv-ready">
-      <p class="kicker">Complete</p>
+      <p class="kicker acc">Complete</p>
       <h2 class="iv-qbig">Your brief is ready.</h2>
       <p class="muted">It is assembled from your words and from ${state.status?.data?.count ?? 'the'} open funding asks, ranked by a quality gate first and fit second.</p>
       <p><a class="btn primary" href="/brief/${esc(s.id)}" data-nav id="read-brief">Read your brief <span aria-hidden="true">→</span></a></p>
