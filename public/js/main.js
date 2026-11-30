@@ -70,7 +70,9 @@ function draw({ frame = null } = {}) {
   document.body.dataset.lens = state.lens;
   const base = state.view ? state.view.map : (state.live || { nodes: [], edges: [] });
   const focus = cruxFocus();
-  const L = layout({ session: s, base, results: state.view, statuses: s.stage === 'confirm' ? state.statuses : null, focus, showFailed: state.showFailed, expanded: state.expanded, always: alwaysShow() });
+  // the sealed first read and its comparison never change during a what-if preview
+  const shown = state.whatIf ? { ...state.whatIf, comparison: state.results.comparison } : state.view;
+  const L = layout({ session: s, base, results: shown, statuses: s.stage === 'confirm' ? state.statuses : null, focus, showFailed: state.showFailed, expanded: state.expanded, always: alwaysShow() });
   state.lastL = L;
   const V = state.view;
   const cmp = V?.comparison;

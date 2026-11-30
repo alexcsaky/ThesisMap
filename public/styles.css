@@ -533,6 +533,7 @@ body[data-busy] .composer { opacity: .7; }
 .fc-ask { margin: 0 0 6px; font: 600 14px/1.45 var(--sans); color: var(--ink); }
 .fc-hint { margin: 0; font-size: 12px; color: var(--ink-3); }
 .push-k { font: 700 9.5px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--fail); margin-bottom: 4px; }
+.push-lead { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-3); }
 .push-q { margin: 8px 0; padding: 10px 12px; border-left: 3px solid var(--ink-3); background: var(--surface-2); border-radius: 0 10px 10px 0; }
 .push-q p { margin: 0 0 6px; font: 500 13.5px/1.5 var(--sans); }
 .push-q .push-imp { font: 400 12.5px/1.45 var(--sans); color: var(--ink-2); }

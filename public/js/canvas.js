@@ -278,7 +278,7 @@ function nodeHtml(n, ctx) {
         const W = w - 58, sc = (v) => Math.max(1.5, (W * Math.sqrt(v)) / Math.sqrt(ctx.askMax));
         return `<g class="ask-bar" transform="translate(44,${h - 9})"><rect class="ab-bg" width="${W}" height="4" rx="2"/><rect class="ab-range" width="${sc(hi).toFixed(1)}" height="4" rx="2"/><rect class="ab-min" width="${sc(lo).toFixed(1)}" height="4" rx="2"/>${alloc ? `<rect class="ab-alloc" y="-2" width="${sc(alloc).toFixed(1)}" height="8" rx="2"/>` : ''}</g>`;
       })() : '';
-      const flagRow = (n.flags || []).length ? `<text class="o-flags" x="44" y="${rowY + 40}">${n.flags.map(([c, t], i) => `${i ? '<tspan> · </tspan>' : ''}<tspan class="tag-${c}">${esc(t)}</tspan>`).join('')}</text>` : '';
+      const flagRow = (n.flags || []).map((row, ri) => `<text class="o-flags" x="44" y="${rowY + 40 + ri * 17}">${row.map(([c, t], i) => `${i ? '<tspan> · </tspan>' : ''}<tspan class="tag-${c}">${esc(t)}</tspan>`).join('')}</text>`).join('');
 
       const gateWord = n.passed ? 'Passes gate' : 'Fails gate';
       return `<rect class="card" width="${w}" height="${h}" rx="10"/>

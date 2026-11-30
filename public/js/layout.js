@@ -194,7 +194,14 @@ export function layout(p) {
       if (it.r.fit.score < 0.6) flags.push(['loose', 'loose match: fit below 60']);
       if (it.r.opportunity.private) flags.push(['priv', 'your data · local']);
       if (named) flags.push(['fr', 'you named this']);
-      entries.push({ kind: 'option', it, paths, best, lines, flags, h: 16 + lines.length * 18 + 54 + (flags.length ? 18 : 0) });
+      // flags share a line while they fit the card, otherwise each takes its own line
+      const flagRows = [];
+      for (const f of flags) {
+        const last = flagRows.at(-1);
+        const tryW = last ? textWidth(`${last.map((x) => x[1]).join(' · ')} · ${f[1]}`, '650 11.5px "Inter Variable", sans-serif') : 0;
+        if (last && tryW <= B.options.w - 14 - 56) last.push(f); else flagRows.push([f]);
+      }
+      entries.push({ kind: 'option', it, paths, best, lines, flags: flagRows, h: 16 + lines.length * 18 + 54 + flagRows.length * 17 });
     }
     for (const g of results.gaps || []) {
       const sid = `s:${g.template}:${g.step}`;

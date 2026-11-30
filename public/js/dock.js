@@ -89,7 +89,7 @@ function questionHtml(s, q, lt, state) {
   if (q.sub === 'challenge') {
     const d = q.departure;
     return `${remind}<div class="push"><div class="push-k">Pushback</div><p class="q-lead">${esc(q.text.replace(/A known version of that position is:.*?(What is your reasoning)/s, '$1'))}</p>
-      ${d ? `<blockquote class="push-q"><p>${esc(d.view)}</p>${d.implication ? `<p class="push-imp">If that is close to yours: ${esc(d.implication)}</p>` : ''}<footer>${d.source ? `Who argues this: ${link(d.source, d.source_title || d.source)}` : 'A known position from the threat-model library'}</footer></blockquote>` : ''}</div>`;
+      ${d ? `<p class="push-lead">One known position that departs from the standard view. It may not be yours; say how yours differs.</p><blockquote class="push-q"><p>${esc(d.view)}</p>${d.implication ? `<p class="push-imp">If that is close to yours: ${esc(d.implication)}</p>` : ''}<footer>${d.source ? `Who argues this: ${link(d.source, d.source_title || d.source)}` : 'A known position from the threat-model library'}</footer></blockquote>` : ''}</div>`;
   }
   if (c?.type === 'template_confirm') {
     return `${remind}<div class="infer-k">Tool inference</div><p class="q-lead">${esc(q.text.replace(/^Tool inference:\s*(\w)/, (m, c) => c.toUpperCase()))}</p>
