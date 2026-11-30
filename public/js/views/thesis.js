@@ -263,7 +263,7 @@ function confirmHtml(c, live) {
       <div class="tm-row"><span class="tm-name">${esc(o.name)}</span><span class="tm-score" title="How closely your words match this threat model">${icon('target')}${Math.round(o.score * 100)}% match</span></div>
       <p class="tm-line">${esc(o.one_line || '')}</p>
       <div class="tm-words">${o.phrases.length ? `<span class="muted xs">Rests on your words</span> ${o.phrases.map((p) => `<span class="quote-inline">${esc(p)}</span>`).join(' ')}` : '<span class="muted xs">No direct overlap with your words.</span>'}</div>
-      ${o.why ? `<p class="tm-why"><span class="muted">Why (model):</span> ${esc(o.why)}</p>` : ''}
+      ${o.why ? `<p class="tm-why"><span class="muted">Claude's reason:</span> ${esc(o.why)}</p>` : ''}
       ${live ? `<div class="seg" role="group" aria-label="Does ${esc(o.name)} fit?">${['fits', 'partly', 'no'].map((v) => `<button type="button" data-v="${v}" aria-pressed="${state.statuses[o.id] === v}">${{ fits: 'Fits', partly: 'Partly', no: "Doesn't fit" }[v]}</button>`).join('')}</div>` : ''}
     </div>`;
   const ownFirst = best < 0.4;
