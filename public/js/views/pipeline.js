@@ -148,13 +148,16 @@ const TALLY = [
   ['could not check', 'unchecked', 'could not check'],
 ];
 const SHORT = { supported: 'supported', 'partly supported': 'partly', contradicted: 'contradicted', 'not found': 'not found', 'could not check': 'unchecked' };
-// Tool research in words, with a status dot per word: what was confirmed first, then what was not.
+// Tool research as one segmented mini-bar (colour per verdict) and one line of words; the full breakdown is in the title.
 function tallyPills(t) {
   if (!t) return '';
   const total = TALLY.reduce((a, [k]) => a + (t[k] || 0), 0);
   if (!total) return '';
-  const parts = TALLY.filter(([k]) => t[k]).map(([k, cls, label]) => `<span class="pl-tw" title="${esc(`${t[k]} ${label}`)}"><i class="pl-dot ${cls}" aria-hidden="true"></i>${num(t[k])} ${esc(SHORT[k])}</span>`);
-  return `<span class="pl-twrap" aria-label="${esc(`Tool research on ${total} claims: ${TALLY.filter(([k]) => t[k]).map(([k, , l]) => `${t[k]} ${l}`).join(', ')}`)}">${parts.join('')}</span>`;
+  const full = TALLY.filter(([k]) => t[k]).map(([k, , l]) => `${t[k]} ${l}`).join(', ');
+  const bar = TALLY.filter(([k]) => t[k]).map(([k, cls]) => `<i class="pl-seg ${cls}" style="flex-grow:${t[k]}"></i>`).join('');
+  const lead = [['supported', 'supported'], ['partly supported', 'partly'], ['contradicted', 'contradicted']].filter(([k]) => t[k]).map(([k, w]) => `${num(t[k])} ${w}`);
+  const words = lead.length ? `${lead.join(' · ')} of ${total}` : `none of ${total} confirmed`;
+  return `<span class="pl-twrap2" title="${esc(`Tool research on ${total} claims: ${full}`)}" aria-label="${esc(`Tool research on ${total} claims: ${full}`)}"><span class="pl-segbar" aria-hidden="true">${bar}</span><span class="pl-tw2">${esc(words)}</span></span>`;
 }
 function decisionBadge(d) {
   if (!d) return '<span class="faint">—</span>';
@@ -192,7 +195,7 @@ function rowHtml(r, view, from, now, sel = null) {
     <td class="c-addr" data-label="Addresses">${r.best ? `<div class="pl-step clamp-2${r.best.template === 'own-chain' ? ' words' : ''}"${r.best.template === 'own-chain' ? ` title="${esc(r.best.step_label)}"` : ''}>${esc(r.best.step_label)}</div><div class="pl-sub truncate">${esc(r.best.template_name)}</div>` : '<span class="faint">No step matched</span>'}</td>
     <td class="c-ask num" data-label="Ask"><span class="pl-ask" title="${esc(r.ask_ideal && r.ask_ideal !== r.ask_min ? `Minimum ${money(r.ask_min)}, ideal ${money(r.ask_ideal)}` : 'Ask')}">${askText(r)}</span><span class="pl-ask-close pl-sub">${r.closes_at ? `closes ${esc(fmtShortDate(r.closes_at))}` : 'no deadline'}</span></td>
     <td class="c-claims" data-label="Claims and research">
-      <div class="pl-claims">${r.verified_signals ? `<span class="pl-ver" title="Verified platform records: prior grants, money moved, endorsements">${icon('check')}${num(r.verified_signals)} verified</span>` : '<span class="pl-sub" title="No verified prior grants, platform funding or endorsements">0 verified</span>'}${research?.tally ? `<span class="pl-sub" title="Claims the research agents found in the full application">· ${num(Object.values(research.tally).reduce((a, b) => a + (b || 0), 0))} researched</span>` : ''}</div>
+      <div class="pl-claims">${r.verified_signals ? `<span class="pl-ver" title="Verified platform records: prior grants, money moved, endorsements">${icon('check')}${num(r.verified_signals)} verified</span>` : '<span class="pl-sub" title="No verified prior grants, platform funding or endorsements">0 verified</span>'}</div>
       <div class="pl-tally">${research ? tallyPills(research.tally) || '<span class="pl-sub">No checkable claims</span>' : '<span class="pl-sub">Not researched</span>'}</div>
     </td>
     <td class="c-closes" data-label="Closes">${closesCell(r, now)}</td>
@@ -322,7 +325,7 @@ export async function render(host, { query = {} } = {}) {
       <div id="pl-empty"></div>
       <div class="pl-legend" aria-label="Legend">
         <span class="lg"><span class="gate-dots"><i class="pass"></i><i class="fail"></i><i class="unknown"></i><i class="na"></i></span>Gate checks: pass, fail, unknown or passed by exception, not applicable</span>
-        <span class="lg"><i class="pl-dot research"></i>supported = supported by tool research</span><span class="lg"><i class="pl-dot partly"></i>partly supported</span><span class="lg"><i class="pl-dot contradicted"></i>contradicted</span>
+        <span class="lg"><i class="pl-dot research"></i>supported by tool research</span><span class="lg"><i class="pl-dot partly"></i>partly supported</span><span class="lg"><i class="pl-dot contradicted"></i>contradicted</span>
         <span class="lg"><i class="pl-dot notfound"></i>not found, or unchecked (could not check)</span>
         <span class="lg muted">Tool research is never called verified; only platform records are.</span>
       </div>
