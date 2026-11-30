@@ -913,3 +913,10 @@ body[data-panel="open"] .toasts { left: calc((100% - min(470px, 100%) + var(--ra
 .mk-ph.none { font-style: italic; }
 details.mk-why summary { cursor: pointer; color: var(--ink-3); font-size: 12px; }
 .push-imp b { font-weight: 650; }
+.node.sealed:focus-visible .card, .node.firstread:focus-visible .card { stroke: var(--focus); stroke-width: 2.5; }
+label.q-lead { display: block; cursor: text; }
+@media (max-width: 760px) { #dock-tx { min-height: 44px; padding: 0 8px; } }
+#q-lead:focus { outline: none; }
+.mv-k { text-transform: none; letter-spacing: .01em; font-size: 11.5px; }
+.mv-gate.pass.basis-lpr { background: var(--raise); border: 1.6px dashed var(--unknown); color: var(--unknown); }
+.mv-gate.pass.basis-res { background: var(--raise); border: 1.6px solid var(--research); color: var(--research); }

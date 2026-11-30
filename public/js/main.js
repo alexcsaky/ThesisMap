@@ -183,7 +183,7 @@ function renderRouteStrip() {
     <span class="rs-tm">${esc(tname)}</span><span class="rs-arr" aria-hidden="true">→</span>
     <span class="rs-step"${stance && STANCE_SHORT[stance] ? ` title="${esc(STANCE_SHORT[stance])}"` : ''}>${esc(p.step_label)}${stance && DISPUTED.has(stance) ? ' <i class="rs-dif">≠</i>' : ''}</span><span class="rs-arr" aria-hidden="true">→</span>
     <span class="rs-via"${p.evidence?.length ? ` title="${esc(`The listing says: ${p.evidence.join(', ')}`)}"` : ''}>${esc(String(p.intervention_name || '').toLowerCase())}</span><span class="rs-arr" aria-hidden="true">→</span>
-    <span class="gate-chip ${x.gate.passed ? 'pass' : 'fail'}">${x.gate.passed ? '✓ Gate' : '✕ Gate'}</span>
+    <span class="gate-chip ${x.gate.passed ? 'pass' : 'fail'}">Gate</span>
     <span class="rs-fit">Fit ${pct(x.fit.score)}</span>`;
 }
 
@@ -417,7 +417,7 @@ async function runResearch(id) {
   const t0 = Date.now();
   let fails = 0;
   const stop = () => { const p = pollers.get(id); if (p) { clearInterval(p.poll); clearInterval(p.tick); pollers.delete(id); } };
-  const tick = setInterval(() => { const el = $('#rw-elapsed'); if (el) el.textContent = `Running for ${Math.round((Date.now() - t0) / 1000)} s.`; }, 1000);
+  const tick = setInterval(() => { const el = $('#rw-elapsed'); if (el) el.textContent = `${Math.round((Date.now() - t0) / 1000)} s`; }, 1000);
   const poll = setInterval(async () => {
     let r;
     try { r = await api(`/api/research/${encodeURIComponent(id)}`); fails = 0; } catch {

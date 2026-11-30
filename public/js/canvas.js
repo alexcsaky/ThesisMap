@@ -220,7 +220,7 @@ function nodeHtml(n, ctx) {
     case 'template': {
       const t = n.data;
       const sub = {
-        candidate: `Tool inference · ${pct(t.score)}%`, confirmed: '✓ Fits', partly: '◐ Partly',
+        candidate: `Tool inference · ${pct(t.score)}%`, confirmed: '✓ Fits', partly: 'Partly',
         inferred_unconfirmed: 'Tool inference', rejected: '✕ No fit',
       }[t.status] || t.status;
       const label = t.template === 'own-chain' ? 'Yours' : sub;
@@ -515,7 +515,12 @@ function wirePanZoom() {
     if (e.target.closest('.minimap,.zoom')) return;
     e.preventDefault();
     const r = rect();
+    // trackpad: two fingers pan, pinch (sent as Ctrl + wheel) zooms. A mouse wheel (whole notches, no sideways
+    // movement) zooms about the pointer, as on a map; Shift + wheel pans sideways.
+    const notch = e.deltaMode === 1 || (e.deltaX === 0 && Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY) && e.wheelDeltaY && Math.abs(e.wheelDeltaY) % 120 === 0);
     if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-e.deltaY * 0.0045), e.clientX - r.left, e.clientY - r.top);
+    else if (e.shiftKey) panBy(-(e.deltaX || e.deltaY), 0);
+    else if (notch) zoomAt(e.deltaY > 0 ? 1 / 1.15 : 1.15, e.clientX - r.left, e.clientY - r.top);
     else panBy(-e.deltaX, -e.deltaY);
   }, { passive: false });
   // a drag pans from anywhere on the map, nodes included; a click without a drag still opens the node

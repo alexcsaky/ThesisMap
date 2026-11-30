@@ -1,0 +1,116 @@
+/* Right-hand sheets and rail panels: show, not tell. Marks and numbers on the page; the long reason one hover or tap away.
+   Loaded after styles.css and reuses its custom properties and classes. */
+
+/* disclosure: anything needed once */
+details.more { margin: 6px 0 2px; font-size: 12.5px; color: var(--ink-2); }
+details.more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 5px; font: 600 11.5px var(--sans); color: var(--ink-3); border-radius: 4px; padding: 1px 0; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: ''; width: 0; height: 0; border-left: 4.5px solid currentColor; border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent; transition: transform .15s; }
+details.more[open] > summary::before { transform: rotate(90deg); }
+details.more > summary:hover { color: var(--ink); }
+details.more[open] > summary { margin-bottom: 4px; }
+details.more.in { display: inline; margin: 0 0 0 4px; }
+details.more.in[open] { display: block; margin: 4px 0 0; }
+.sec-d { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 10px; }
+.lock { vertical-align: -1px; flex: none; }
+
+/* header lines */
+.sh-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; color: var(--ink-2); margin: 0 0 8px; font-size: 13px; }
+.sh-meta .ask-n { color: var(--ink); font-variant-numeric: tabular-nums; }
+.fr-note { display: inline-flex; align-items: center; gap: 5px; }
+.badge.start { text-transform: none; letter-spacing: .02em; }
+.badge.start::before { content: '◇ '; }
+
+/* a pass on an exception or on tool research alone: a distinct mark and one word */
+.badge.basis::before { display: inline-block; margin-right: 3px; font: 800 11px/1 var(--sans); }
+.badge.basis.w::before { content: '~'; }
+.badge.basis.r::before { content: 'R'; }
+
+/* shortlist: a funnel of numbers instead of a sentence */
+.funnel { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; margin: 0 0 10px; font-size: 12px; color: var(--ink-3); }
+.funnel > span { white-space: nowrap; }
+.funnel > span + span::before { content: '›'; margin: 0 8px; color: var(--line-2); }
+.funnel b { font: 650 15px var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+.funnel > span:last-child b { color: var(--pass); }
+.sl-meta .gate-chip { text-transform: lowercase; }
+.sl-failed summary { display: flex; align-items: center; gap: 6px; }
+
+/* evidence counts as three cells: verified, supported by tool research, claimed by applicant */
+.ev-mini { display: inline-flex; gap: 2px; font: 650 10.5px/1 var(--sans); font-variant-numeric: tabular-nums; }
+.ev-mini i { font-style: normal; min-width: 17px; padding: 3px 4px; border-radius: 3px; text-align: center; }
+.ev-mini .v { color: var(--verified); background: var(--verified-bg); }
+.ev-mini .s { color: var(--research); background: var(--research-bg); }
+.ev-mini .c { color: var(--claimed); border: 1px dashed var(--claimed); padding: 2px 3px; }
+.ev-tot { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; }
+.ev-tot .badge { font-size: 12px; padding: 2px 8px; display: inline-flex; align-items: center; gap: 5px; }
+.sw { display: inline-block; width: 10px; height: 8px; border-radius: 1px; }
+.sw.v { background: var(--verified); }
+.sw.s { background: color-mix(in srgb, var(--research) 45%, transparent); outline: 1px solid var(--research); outline-offset: -1px; }
+.sw.c { border: 1px dashed var(--claimed); }
+
+/* gate checks: a row of marked chips; reasons on hover and under "Reasons" */
+.checks.ck-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.ck-row .ck { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px 2px 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 12.5px; cursor: help; }
+.ck-row .ck .ck-i { margin: 0; width: 18px; height: 18px; font-size: 10.5px; }
+.ck-row .ck.waived { border-color: color-mix(in srgb, var(--unknown) 55%, transparent); border-style: dashed; }
+.ck-row .ck.researched { border-color: color-mix(in srgb, var(--research) 55%, transparent); border-style: dashed; }
+.ck-row .ck.fail { border-color: color-mix(in srgb, var(--fail) 50%, transparent); }
+.ck-w { font: 650 11px var(--sans); color: var(--unknown); }
+.ck.researched .ck-w { color: var(--research); }
+.ck-lpr { display: inline-flex; align-items: center; }
+.ck-why { list-style: none; padding: 0; margin: 4px 0; display: grid; gap: 6px; font-size: 12.5px; color: var(--ink-2); }
+.ck-why li { border-left: 2px solid var(--tm, var(--line)); padding-left: 8px; }
+
+/* fit paths: step, kind of work, contribution */
+.paths li { align-items: stretch; }
+.p-row { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.p-step { font-weight: 600; color: var(--ink); min-width: 0; }
+.p-via { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.p-row .p-c { margin-left: auto; font: 650 12.5px var(--sans); color: var(--ink-2); padding-left: 6px; }
+
+/* research: waiting state is one line and a progress mark */
+.research-wait { padding: 10px 12px; }
+.rw-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin: 8px 0 0; font-size: 13px; }
+#rw-elapsed { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 12px; }
+
+/* what-if: how many grants hold */
+.hold { display: flex; align-items: center; gap: 8px; margin: 4px 0 10px; font-size: 12.5px; color: var(--ink-2); }
+.hold b { font: 650 16px var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+.hold-bar { display: inline-block; width: 60px; height: 6px; border-radius: 3px; background: var(--band); overflow: hidden; vertical-align: middle; }
+.hold-bar i { display: block; height: 100%; background: var(--pass); }
+.scen li { display: grid; grid-template-columns: 1fr auto 74px; }
+.sc-l { min-width: 0; }
+.sc-n { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scen button { justify-self: end; }
+
+/* crux: the standard view folds; who argues it stays in view */
+.fc-d > summary.fc-k { display: flex; margin-bottom: 0; }
+.fc-d[open] > summary.fc-k { margin-bottom: 6px; }
+.fc-d { margin: 0 0 4px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; }
+.chip { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); }
+.kv { margin: 4px 0; font-size: 13px; color: var(--ink-2); }
+.kv > span:first-child { display: inline-block; min-width: 44px; font: 700 9.5px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+
+/* money lens */
+.pf-sheet .sh-title .muted, .dec-sheet .sh-title .muted { font-weight: 450; }
+.pf-budget { margin-left: 4px; }
+.gaps-sheet .mk-sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
+.dec-sheet .sec h3 .badge { font-size: 11.5px; }
+
+/* rail panels */
+.lg-fr { margin: 4px 0 14px; }
+.lg-fr .sh-k { margin-bottom: 4px; }
+.icon-link { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; color: var(--ink-2); vertical-align: middle; }
+.icon-link:hover { background: var(--surface-2); color: var(--ink); }
+.rp-actions .btn svg, .up .btn svg { vertical-align: -1px; margin-right: 3px; }
+.rp-sec details.more .tbl { margin-top: 4px; }
+.tbl .gate-chip { padding: 0 6px; }
+.loading { display: flex; align-items: center; gap: 8px; }
+.spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--ink); animation: sheet-spin .8s linear infinite; }
+@keyframes sheet-spin { to { transform: rotate(360deg); } }
+.conn p b { font-variant-numeric: tabular-nums; }
+.endpoints > div { cursor: help; }
+.lead-stat .badge { margin-right: 4px; }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } details.more > summary::before { transition: none; } }

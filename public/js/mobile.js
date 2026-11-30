@@ -36,7 +36,7 @@ export function renderMobile(state, L, actions) {
   const rest = coreEnd < 0 ? [] : words.slice(coreEnd);
   const tmHtml = tms.length ? tms.map((t) => {
     const d = t.data;
-    const status = { candidate: `Tool inference · ${pct(d.score)}%`, confirmed: '✓ Fits', partly: '◐ Partly', rejected: '✕ No fit', inferred_unconfirmed: 'Tool inference' }[d.status] || d.status;
+    const status = { candidate: `Tool inference · ${pct(d.score)}%`, confirmed: '✓ Fits', partly: 'Partly', rejected: '✕ No fit', inferred_unconfirmed: 'Tool inference' }[d.status] || d.status;
     return `<div class="mv-tm st-${esc(d.status)}${d.status === 'candidate' ? ' inferred' : ''}" style="--tm:${tmColour(d.template)}">
       <button type="button" class="mv-tm-h${sel(t.id)}" data-id="${esc(t.id)}"><span class="mv-k">${esc(d.template === 'own-chain' ? 'Yours' : status)}</span><b>${esc(d.text)}</b></button>
       ${t.steps?.length ? `<ol class="mv-stations">${t.steps.map((st) => `<li class="${st.disputed ? 'disputed' : ''}${st.focus ? ' focus' : ''}"><button type="button" class="mv-step${sel(st.id)}" data-id="${esc(st.id)}"><span class="mv-stn" aria-hidden="true"></span><span${st.own ? ' class="mv-own"' : ''}>${esc(st.own ? st.data.description || st.data.text : st.data.text)}${st.focus ? '<span class="mv-state">Now</span>' : st.disputed ? `<span class="mv-state">≠ ${esc(STANCE_SHORT[st.data.state] || st.data.state)}</span>` : ''}</span></button>${dest(st.id)}</li>`).join('')}</ol>` : ''}
@@ -51,7 +51,7 @@ export function renderMobile(state, L, actions) {
     const sm = optionSummary(r);
     const d = state.decisions[r.id];
     return `<button type="button" class="mv-opt ${n.passed ? 'pass' : 'fail'}${sel(n.id)}" data-id="${esc(n.id)}" style="--tm:${tmColour(r.fit.paths[0]?.template)}">
-      <span class="mv-gate ${n.passed ? 'pass' : 'fail'}" aria-hidden="true">${n.passed ? '✓' : '✕'}</span>
+      <span class="mv-gate ${n.passed ? 'pass' : 'fail'}${n.gateBasis ? ` basis-${n.gateBasis}` : ''}" aria-hidden="true">${n.passed ? '✓' : '✕'}</span>
       <span class="mv-o"><span class="mv-k">${n.rank ? `#${n.rank}` : 'Close fit'} · ${n.passed ? 'Gate ✓' : 'Gate ✕'}${(n.flags || []).flat().filter(([c]) => c === 'lpr' || c === 'res' || c === 'loose').map(([, t]) => ` · ${esc(t)}`).join('')}${n.fallback ? ' · possibly low quality, only close match' : ''}${r.opportunity.private ? ' · your data · local' : ''}${d ? ` · ${esc(d.decision)}` : ''}</span>
       <b>${esc(r.opportunity.title)}</b>
       <span class="mv-meta"><span class="fit-mini"><span class="fm-k">Fit</span><span class="fm-bar"><span style="width:${pct(Math.min(1, r.fit.score))}%;background:var(--tm)"></span></span><span class="fm-n">${pct(r.fit.score)}</span></span><span title="verified · supported by tool research · claimed by applicant">${sm.verified} verified · ${sm.supported} researched · ${sm.claimed} claimed</span><span>${esc(sm.ask)}</span></span></span></button>`;

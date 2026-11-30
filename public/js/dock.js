@@ -57,7 +57,14 @@ export function renderDock(state) {
   const lead = $('#dock-body .q-lead');
   if (lead) { lead.id = 'q-lead'; lead.tabIndex = -1; }
   const inp = $('#input');
-  if (inp && lead) inp.setAttribute('aria-describedby', 'q-lead');
+  // the question itself is the answer box's visible label
+  if (inp && lead && lead.tagName === 'P' && !$('.push, .fork-card', $('#dock-body'))) {
+    const lab = document.createElement('label');
+    lab.className = lead.className; lab.id = 'q-lead'; lab.tabIndex = -1; lab.htmlFor = 'input'; lab.textContent = lead.textContent;
+    if (lead.title) lab.title = lead.title;
+    lead.replaceWith(lab);
+    $('#composer label.sr[for="input"]')?.remove();
+  } else if (inp && lead) inp.setAttribute('aria-describedby', 'q-lead');
   if (showTranscript) { const b = $('#dock-body'); b.scrollTop = b.scrollHeight; return; }
   wire(state, q);
 }
@@ -74,7 +81,8 @@ function questionHtml(s, q, lt, state) {
   const c = q.card;
   if (c?.type === 'crux') {
     const src = c.source;
-    return `${remind}<p class="q-lead">${esc(q.text)}</p>
+    // the map already shows which step is on the table; the server's lead sentence stays for screen readers
+    return `${remind}<p class="q-lead sr">${esc(q.text)}</p>
       <div class="fork-card" role="group" aria-label="The standard view against yours">
         <div class="fc-route std"><div class="fc-k"><span class="fc-line" aria-hidden="true"></span>Standard view</div>
           <p class="fc-text">${esc(c.standard_view)}</p>
@@ -90,12 +98,12 @@ function questionHtml(s, q, lt, state) {
       ${d ? `<blockquote class="push-q" title="A known position that departs from the standard view. It may not be yours."><p>${esc(d.view)}</p>${d.implication ? `<p class="push-imp"><b>If so:</b> ${esc(d.implication)}</p>` : ''}<footer>— ${d.source ? link(d.source, d.source_title || d.source) : 'threat-model library'}</footer></blockquote>` : ''}</div>`;
   }
   if (c?.type === 'template_confirm') {
-    return `${remind}<div class="infer-k">Tool inference</div><p class="q-lead">${esc(q.text.replace(/^Tool inference:\s*(\w)/, (m, c) => c.toUpperCase()))}</p>
+    return `${remind}<div class="infer-k">Tool inference</div><p class="q-lead" title="${esc(q.text)}">Do these fit your view?</p>
       <ul class="marks">${c.options.map((o) => `<li class="mark" data-id="${esc(o.id)}" style="--tm:var(--tm-${tmI(o.id)})">
         <div class="mk-head"><span class="mk-sw" style="background:var(--tm-${tmI(o.id)})" aria-hidden="true"></span><b title="${esc(o.one_line || '')}">${esc(o.name)}</b><span class="mk-score" title="Match with your words">${pct(o.score)}%</span></div>
         ${o.phrases.length ? `<p class="mk-ph"><span class="mk-q" aria-label="Your words">“</span>${o.phrases.map((p) => `<q>${esc(p)}</q>`).join(' ')}</p>` : '<p class="mk-ph none">No overlap with your words</p>'}
         ${o.why ? `<details class="mk-why"><summary>Why</summary>${esc(o.why)}</details>` : ''}
-        <div class="seg" role="group" aria-label="Does ${esc(o.name)} fit your view?">${[['fits', '✓ Fits'], ['partly', '◐ Partly'], ['no', '✕ No']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${state.statuses[o.id] === v}">${l}</button>`).join('')}</div>
+        <div class="seg" role="group" aria-label="Does ${esc(o.name)} fit your view?">${[['fits', '✓ Fits'], ['partly', 'Partly'], ['no', '✕ No']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${state.statuses[o.id] === v}">${l}</button>`).join('')}</div>
       </li>`).join('')}</ul>
       <div class="mk-actions"><button type="button" class="primary" id="confirm-go">Continue</button><button type="button" class="ghost" id="confirm-own" title="Build the map from your own sentences instead">None fit</button></div>`;
   }
@@ -128,12 +136,12 @@ function composerHtml(s, q, results) {
   if (s.stage === 'confirm') return '';
   const seal = s.stage === 'first_read';
   // the question's hint becomes the placeholder: an example where the answer goes, not a line above it
-  const ph = q?.hint || (seal ? 'Projects or kinds of work, and roughly how much…' : s.stage === 'grant_size' ? '$20k to $150k, usually about $50k' : 'In your own words…');
+  const ph = seal ? 'Projects or kinds of work, and roughly how much…' : q?.hint || (s.stage === 'grant_size' ? '$20k to $150k, usually about $50k' : 'In your own words…');
   return `<form id="composer" class="composer${seal ? ' seal' : ''}" autocomplete="off">
     ${chips ? `<div class="chips" role="group" aria-label="Quick answers">${chips}</div>` : ''}
     <div class="row"><label class="sr" for="input">${seal ? 'Your first read' : 'Your answer'}</label>
       <textarea id="input" rows="${seal ? 3 : 2}" placeholder="${esc(ph)}"></textarea>
-      <button type="submit" id="send" class="primary" title="Enter · Shift+Enter for a new line" aria-keyshortcuts="Enter">${seal ? '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg> Seal' : 'Send'}</button></div>
+      <button type="submit" id="send" class="primary" title="${seal ? 'Seal: it cannot be edited afterwards' : 'Enter · Shift+Enter for a new line'}" aria-keyshortcuts="Enter">${seal ? '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg> Seal' : 'Send'}</button></div>
   </form>`;
 }
 
