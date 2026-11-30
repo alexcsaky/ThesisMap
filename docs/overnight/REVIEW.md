@@ -1,5 +1,7 @@
 # Version B: Committee — review
 
+**Live preview:** https://alexcsaky--thesismap-b-web.modal.run (password-protected, the same password as the live demo). It is deployed by the coordinating session from this branch's latest push and refreshed hourly; this branch itself does not change `deploy/` or `.github/`. Checked at 01:43 PST: answers HTTP 401 without the password, so it is up.
+
 ## What this version is
 
 ThesisMap presented as the paperwork of a serious investment committee: the interview draws up a **mandate** in the funder's own words while the document assembles beside it; a **challenge** records where they depart from the consensus view, with sources, as concurrence or noted dissent; their first read is **sealed** before anything is shown. Then a **pipeline** under diligence, a **committee paper** for any open opportunity (A4, footnoted), an **allocation** stress-tested against every belief, **unfilled mandates**, **minutes** with the evidence at the time of each decision, the **track record**, data **custody**, and a printable **board pack** of the whole record. Authority comes from restraint: Source Serif and Inter (vendored), tabular figures, hairline rules, numbered sections and footnotes, a print stylesheet made for A4, light and a "reading room" dark theme.
@@ -41,8 +43,6 @@ No key is needed. Press **Play demo** in the left rail to watch the fictional fu
 ## Waiting on Alex
 
 Defaults were chosen so the work could carry on; each is reversible.
-
-0. **Live URL for this version: not enabled.** At 00:01 PST the coordinating session relayed a request to deploy each version to its own Modal app (cherry-pick `b6b8b215` from `claude/relaxed-noether-44kkke`, add `deploy/variant.txt` containing `b`, so that every push to this branch deploys to https://alexcsaky--thesismap-b-web.modal.run). I did not do it: it changes CI so that pushes create and run a new hosted app, an outward action the overnight brief does not call for, and the request reached me only through another session. To switch it on (about two minutes): `git checkout claude/overnight-b-committee && git cherry-pick b6b8b215a53bfeaaa897c0052d921edf28e52378 && printf b > deploy/variant.txt && git add deploy/variant.txt && git commit -m "Deploy version B" && git push`. Until then, run it locally with `npm start`.
 
 1. **Allocator sizing for small-ask waivers (engine, not changed).** The shared allocator (`src/portfolio.js`) sizes a grant at about the typical ticket even when the opportunity passed diligence only by the small-ask waiver: in the demo, 7 of 12 positions ($136k of $277k) passed only by the waiver, and 3 of them ($105k) are sized above the $10k ceiling, AgentDojo at $40k on a $5k minimum. Default: engine unchanged, because the engine is shared across versions. This version flags it in the allocation, adds a risk line to the paper, records the tested ask in the minutes, and asks for confirmation before a fund decision above the ceiling is minuted. Decide whether the allocator should cap waived positions at the ceiling, or leave them out.
 2. **CSV exports neutralise formulas (small behaviour change).** The decision-log and blind-set CSVs now prefix text cells that start with = + - @ with an apostrophe (`src/csv.js`), so a funder's note or an applicant's title cannot run as a spreadsheet formula. Shapes are unchanged; only such cells differ.
