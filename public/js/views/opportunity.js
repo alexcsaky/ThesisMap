@@ -118,7 +118,8 @@ function claimsFact(x) {
   const claimed = (o.claims || []).filter((c) => c.text).length;
   const t = x.research?.claims?.tally || {};
   const sup = t.supported || 0, part = t['partly supported'] || 0, contra = t.contradicted || 0;
-  const research = x.research?.ran_at ? [sup && `${sup} supported`, part && `${part} partly`, contra && `${contra} contradicted`].filter(Boolean).join(' · ') || 'nothing confirmed' : 'not researched';
+  const cited = (x.research?.claims?.claims || []).filter(citedWorkOnly).length;
+  const research = x.research?.ran_at ? [sup && `${sup} supported`, part && `${part} partly${cited ? ` (${cited} about cited work)` : ''}`, contra && `${contra} contradicted`].filter(Boolean).join(' · ') || 'nothing confirmed' : 'not researched';
   return `<div class="f-claims"><dt>Claims and records</dt><dd><span class="op-big sm">${num(verified)} verified</span><span class="op-fsub">${num(claimed)} claimed by applicant · tool research: ${esc(research)}</span><button type="button" class="link-btn op-jump" data-goto="op-claims-h">See every claim</button></dd></div>`;
 }
 function decisionFact(d) {
