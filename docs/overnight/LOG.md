@@ -75,3 +75,4 @@
 - 06:30 PST: hand-over audit found the phone gaps shots missing (the ui-check phone branch skipped the gaps lens). Added them; full `ui-check` PASS; screenshots regenerated. Feature work stopped.
 - 06:37 PST: copy fix in the gaps sheet ("1 open option of this kind passes"), found while checking the new phone shot. `npm test` 33 pass, full `ui-check` PASS, screenshots regenerated.
 - 06:42 PST: singular and plural agreement swept across the front end (`nOf` and `passes` in util.js): "1 verified record", "1 claim", "1 passes the gate" in the evidence sheet title, screen-reader labels, link tooltips, the phone view and Evaluate. `npm test` 33 pass, full `ui-check` PASS, screenshots regenerated.
+- 06:44 PST: walkthrough re-recorded after the copy fixes (104 s, 11.7 MB). British-English sweep of user-facing text: clean (the only hit is the browser API option `behavior`).
