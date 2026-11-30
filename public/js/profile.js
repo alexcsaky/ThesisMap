@@ -369,6 +369,15 @@ export function wireProfiles(root, ctx, decided, again = false) {
       const rr = e.target.closest('.run-research');
       if (rr) { const x = findItem(rr.dataset.id); if (x) runResearch(x, rr.closest('.profile')); }
     });
+    // Enter in the amount or reason cannot know which decision is meant: take the reader to the three buttons.
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || !e.target.matches('.dec-amt, .dec-why')) return;
+      e.preventDefault();
+      const box = e.target.closest('.m-decide');
+      if (e.target.matches('.dec-amt') && !$('.dec-why', box).value) { $('.dec-why', box).focus(); return; }
+      $('[data-decide="fund"]', box)?.focus();
+      toast('Choose Fund, Maybe or Pass to record it.');
+    });
   }
 }
 function findItem(id) { return [...(state.results?.shortlist || []), ...(state.results?.gate_failed_close || [])].find((x) => x.id === id); }

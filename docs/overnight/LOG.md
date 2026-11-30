@@ -90,3 +90,4 @@
   5. two esc() calls in non-HTML output (a textContent and an aria string escaped again) reverted.
   npm test 34/34, full ui-check passed.
 - Cycle 47 (04:20 PST): ui-check 1c gains two regressions from the code review: a persona-next failure mid-demo must leave the answer box usable, and typed words that look like a skip or a button label must be quoted verbatim. The old interview code fails them (the demo never stops); the new code passes.
+- Cycle 48 (04:24 PST): Enter in a profile's amount field moves to the reason; Enter in the reason moves to the Fund, Maybe, Pass buttons with a short status message (Enter cannot know which decision is meant). Checked by keyboard only: 25k, Enter, reason, Enter, Enter records Fund $25k with the reason. Quick ui-check passed.
