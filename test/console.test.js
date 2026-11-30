@@ -70,7 +70,7 @@ test('pipeline scope=all covers every open listing and flags close matches', asy
   for (const x of all) assert.ok(Array.isArray(x.interventions));
 });
 
-test('a thesis can be named over HTTP, and the name is listed', async () => {
+test('a thesis can be named over HTTP, the name is listed, and bad JSON is a 400', async () => {
   const { spawn } = await import('node:child_process');
   const { mkdtempSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');
@@ -87,5 +87,13 @@ test('a thesis can be named over HTTP, and the name is listed', async () => {
     assert.equal(r.name, 'Q1 loss-of-control round');
     const list = await (await fetch(`${base}/api/sessions`)).json();
     assert.equal(list.find((x) => x.id === s.id).name, 'Q1 loss-of-control round');
+    // Malformed JSON is the caller's mistake: 400 with a reason, not a 500.
+    const bad = await fetch(`${base}/api/v1/match`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"statements": [' });
+    assert.equal(bad.status, 400);
+    assert.match((await bad.json()).error, /not valid JSON/);
+    const wrongShape = await fetch(`${base}/api/v1/match`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 'labs lose control' }) });
+    assert.equal(wrongShape.status, 400);
+    const ok = await (await fetch(`${base}/api/v1/match`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ statements: ['models pretend to be aligned in testing'] }) })).json();
+    assert.ok(Array.isArray(ok.matches) && ok.matches.length > 0);
   } finally { child.kill(); }
 });

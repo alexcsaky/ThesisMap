@@ -116,7 +116,11 @@ function send(res, code, body, type = 'application/json') {
 async function body(req) {
   let data = '';
   for await (const chunk of req) { data += chunk; if (data.length > 5e6) throw new Error('body too large'); }
-  return data ? JSON.parse(data) : {};
+  if (!data) return {};
+  try { return JSON.parse(data); } catch {
+    // A caller's mistake, not a server fault: answer 400 with a plain reason.
+    throw Object.assign(new Error('The request body is not valid JSON.'), { status: 400 });
+  }
 }
 function csvEscape(v) { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
 
@@ -268,7 +272,8 @@ route('GET', '/api/sessions/:id/persona-next', (req, p) => {
 route('GET', '/api/v1/templates', () => { const l = loadLibrary(); return { templates: l.templates, interventions: l.interventions }; });
 route('POST', '/api/v1/match', async (req) => {
   const b = await body(req);
-  const statements = (b.statements || []).map((t, i) => ({ id: `q${i + 1}`, text: String(t) }));
+  if (!Array.isArray(b.statements) || !b.statements.some((t) => String(t ?? '').trim())) return { error: 'Expected a "statements" array holding the funder\'s own words.', _code: 400 };
+  const statements = b.statements.map((t, i) => ({ id: `q${i + 1}`, text: String(t) }));
   return { matches: await matchTemplates(statements) };
 });
 route('POST', '/api/v1/rank', async (req) => {
@@ -305,7 +310,8 @@ createServer(async (req, res) => {
         if (!m) continue;
         const out = await r.fn(req, m.groups || {}, url);
         if (out?._raw) return send(res, 200, out._raw, out._type);
-        return send(res, out?._code || 200, out);
+        if (out && out._code) { const { _code, ...rest } = out; return send(res, _code, rest); }
+        return send(res, 200, out);
       }
       return send(res, 404, { error: 'no such endpoint' });
     }
@@ -315,7 +321,7 @@ createServer(async (req, res) => {
     if (!file.startsWith(PUB) || !existsSync(file)) return send(res, 404, 'Not found', 'text/plain');
     send(res, 200, readFileSync(file), MIME[extname(file)] || 'application/octet-stream');
   } catch (e) {
-    console.error(e);
-    send(res, 500, { error: e.message });
+    if (e.status !== 400) console.error(e);
+    send(res, e.status === 400 ? 400 : 500, { error: e.message });
   }
 }).listen(PORT, () => console.log(`ThesisMap on http://localhost:${PORT}  (LLM: ${llmStatus().enabled ? 'on' : 'off'}; reliability API: ${reliabilityConfigured() ? 'on' : 'stub'})`));

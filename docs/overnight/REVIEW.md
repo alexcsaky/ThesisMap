@@ -38,6 +38,7 @@ No build step and no framework: plain ES modules in `public/js/`, CSS in `public
 - `src/server.js` serves `.woff2`, `.txt`, `.md`, `.webm` and `.png` with the right types, and gzips text responses over 2 KB when the browser accepts it (the results payload drops from about 450 KB to 75 KB).
 - One wording fix in `src/ranking.js`: the track-record reason said "N verified signals" even when one was a claim supported by tool research, which broke the rule that tool research is never called verified. It now says "track-record signals" and notes when tool research counts.
 - `GET /api/sessions/:id/pipeline?scope=all` lists every open listing, not just close matches (the "All open listings" view).
+- Callers' mistakes are answered as such: a body that is not valid JSON gets 400 "The request body is not valid JSON." (was 500), and `/api/v1/match` without a non-empty `statements` array gets 400 with the expected shape (it used to return all-zero matches). Error responses no longer echo the internal `_code` field. Tested.
 - Pipeline rows carry the words their best path rests on (`best.evidence`, at most four), so the list can say a match is a keyword match.
 - `POST /api/sessions/:id/name` gives a thesis a label (trimmed, at most 80 characters, logged as a `renamed` event); `GET /api/sessions` includes it. The funder's statements are not touched.
 - `npm test`: 35 tests, all pass.
@@ -49,7 +50,7 @@ No build step and no framework: plain ES modules in `public/js/`, CSS in `public
 - GitHub is unreachable from the cloud container (HTTP 401), so code claims show "could not check" with that error as the evidence.
 - The threat-model library covers loss of control only, so a misuse-focused funder gets weak matches.
 - Custom saved views in the Pipeline are kept in the browser (localStorage), not on the server.
-- From the rehearsal, engine-side and not changed here: "partly supported" is often earned by a public record of a cited paper that does not name the applicant; a claim that is only a GitHub link is marked "No checkable reference in the claim"; `/api/v1/match` misses close paraphrases ("deceive their developers to avoid being shut down" scores 0), accepts `{"text": …}` silently, gives no "no match" signal for out-of-library worries, and returns 500 on malformed JSON; a private upload's gate reason says "(platform field)"; listing text is shown verbatim, so applicant markdown (`**…**`) appears raw.
+- From the rehearsal, engine-side and not changed here: "partly supported" is often earned by a public record of a cited paper that does not name the applicant; a claim that is only a GitHub link is marked "No checkable reference in the claim"; `/api/v1/match` misses close paraphrases ("deceive their developers to avoid being shut down" scores 0) and gives no "no match" signal for out-of-library worries; a private upload's gate reason says "(platform field)"; listing text is shown verbatim, so applicant markdown (`**…**`) appears raw.
 
 ## Decisions waiting on Alex
 
