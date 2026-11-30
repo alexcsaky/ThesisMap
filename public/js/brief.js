@@ -135,6 +135,7 @@ function titlePage(s) {
       <div><dt>Prepared for</dt><dd>${who}</dd></div>
       <div><dt>Dated</dt><dd>${esc(fmtDate(new Date()))}</dd></div>
       <div><dt>Drawn from</dt><dd>${st ? `${st.data.count} open funding asks on Manifund and grantmaking.ai, fetched ${esc(fmtDate(st.data.generated_at))}` : 'public funding listings'}</dd></div>
+      <div><dt>Your decisions</dt><dd id="tp-status">None recorded yet</dd></div>
     </dl>
   </header>`;
 }
@@ -371,6 +372,9 @@ export function refreshDecisions() {
   let committed = 0;
   for (const d of latest.values()) { counts[d.decision] = (counts[d.decision] || 0) + 1; if (d.decision === 'fund' && d.amount) committed += d.amount; }
   const budget = s.funder.money.total_budget;
+  const lastAt = ds.length ? ds[ds.length - 1].at : null;
+  const tps = $('#tp-status');
+  if (tps) tps.textContent = latest.size ? `${latest.size} option${latest.size > 1 ? 's' : ''} decided; last revised ${fmtDateTime(lastAt)}` : 'None recorded yet';
   $('#bb-dec').innerHTML = latest.size ? `<b>${counts.fund}</b> fund · <b>${counts.maybe}</b> maybe · <b>${counts.pass}</b> pass${committed ? ` · ${money(committed)}` : ''} · <a href="#appendix">log</a>` : 'No decisions yet';
   $('#rail-decisions').innerHTML = `<p class="kicker">Decisions so far</p>${latest.size ? `<p class="rd-line"><b>${counts.fund}</b> fund · <b>${counts.maybe}</b> maybe · <b>${counts.pass}</b> pass</p>
     ${committed ? `<p class="rd-line">${money(committed)} committed${budget ? ` of ${money(budget)}` : ''}</p><div class="rd-bar" aria-hidden="true"><span style="width:${Math.min(100, Math.round((100 * committed) / (budget || committed)))}%"></span></div>` : ''}

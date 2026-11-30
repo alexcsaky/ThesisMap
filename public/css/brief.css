@@ -11,7 +11,7 @@
 @supports (hanging-punctuation: first) { .epigraph p { text-indent: 0; } }
 .epigraph footer { font-family: var(--sans); font-size: var(--fs-s); color: var(--ink-2); }
 .epigraph footer::before { content: '— '; }
-.tp-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; margin: 0; border-top: 1px solid var(--rule); padding-top: 1rem; }
+.tp-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; margin: 0; border-top: 1px solid var(--rule); padding-top: 1rem; }
 .tp-meta dt { font-family: var(--sans); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; margin-bottom: .2rem; }
 .tp-meta dd { margin: 0; font-size: var(--fs-s); line-height: 1.45; }
 @media (max-width: 640px) { .titlepage { padding: 2.6rem 0 2.4rem; } .tp-meta { grid-template-columns: 1fr; gap: .7rem; } .tp-sub { margin-bottom: 2rem; } .epigraph { padding-left: 1rem; } }
@@ -399,6 +399,7 @@ mark.hit { background: none; color: inherit; text-decoration: underline; text-de
   .brief-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; align-items: center; gap: 1rem; justify-content: space-between; padding: .5rem 1.5rem calc(.5rem + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--rule-2); font-family: var(--sans); font-size: var(--fs-s); }
   .bb-dec { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .bb-link { font-weight: 600; }
+  .brief-bar .btn { white-space: nowrap; flex: none; }
   .brief { padding-bottom: 5rem; }
 }
 @media (max-width: 640px) { .brief-bar { padding-left: 1rem; padding-right: 1rem; gap: .6rem; } }

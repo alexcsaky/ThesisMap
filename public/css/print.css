@@ -28,7 +28,7 @@ a.cite, .fn-ref { color: var(--accent); }
 .tp-title { font-size: 46pt; }
 .tp-sub { font-size: 13pt; }
 .epigraph p { font-size: 19pt; }
-.tp-meta { grid-template-columns: repeat(3, 1fr); }
+.tp-meta { grid-template-columns: repeat(4, 1fr); }
 
 .brief-grid { display: block; margin: 0; }
 .contents-block { display: block !important; break-after: page; max-width: none; }
