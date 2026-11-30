@@ -26,14 +26,14 @@ export async function newInterview(persona = null) {
 export async function renderInterview(main, id) {
   root = main;
   const nav = main.dataset.nav;
-  if (state.session?.id !== id) {
-    let s;
-    try { s = await api(`/api/sessions/${encodeURIComponent(id)}`); }
-    catch { if (main.dataset.nav === nav) main.innerHTML = notFound(); return; }
-    if (main.dataset.nav !== nav) return;
-    state.session = s;
-    state.statuses = {};
-  }
+  // Always fetch afresh: an answer may have been recorded since this copy was drawn (another tab, or a reply
+  // that arrived after the reader left), and drawing a stale copy would file the next answer under the wrong question.
+  let s;
+  try { s = await api(`/api/sessions/${encodeURIComponent(id)}`); }
+  catch { if (main.dataset.nav === nav) main.innerHTML = notFound(); return; }
+  if (main.dataset.nav !== nav) return;
+  if (state.session?.id !== id) state.statuses = {};
+  state.session = s;
   store.set('thesismap.session', id);
   main.innerHTML = `<div class="interview view-in">
     <div class="iv-grid">
@@ -52,6 +52,8 @@ export async function renderInterview(main, id) {
       </aside>
     </div>
   </div>`;
+  // While the fictional funder is answering, the reader's clicks on its buttons do nothing (attached once; #iv-current persists).
+  $('#iv-current', main).addEventListener('click', (e) => { if (state.demo && e.isTrusted && e.target.closest('button')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   draw({ initial: true });
 }
 
@@ -73,8 +75,9 @@ function draw({ initial = false } = {}) {
     <h1 class="iv-title">Your giving thesis</h1>
     <p class="iv-dek">${started ? 'Notes towards your brief. Each answer is kept in your own words and becomes the opening pages of the document.' : 'A short interview of about eleven questions. Your answers, in your own words, become the opening pages of a brief: how you think AI goes wrong, where you depart from the standard argument, and the open funding asks most likely to produce the change you want.'}</p>
     ${!started && !state.demo ? '<p class="iv-or sans">Or <button type="button" class="linkish" id="iv-watch">watch a fictional funder answer</button> through the same interview, about seventy seconds.</p>' : ''}
+    ${started && s.persona && s.stage !== 'results' && !state.demo ? '<p class="iv-or sans">The fictional funder stopped here. <button type="button" class="linkish" id="iv-resume">Let them carry on</button>, or answer the rest yourself.</p>' : ''}
     <ol class="iv-steps" aria-label="Progress">${STAGE_ORDER.map((k) => `<li class="${doneKeys.has(k) ? 'done' : ''}${stageKey(s.stage) === k ? ' now' : ''}"><span>${esc({ goal: 'Aim', worry: 'Story', confirm: 'Models', crux: 'Cruxes', past: 'Lessons', money: 'Money', summary: 'Read-back', first_read: 'Sealed note' }[k])}</span></li>`).join('')}</ol>
-    ${p ? `<p class="iv-progress label">Question ${p.step} of ${p.of}${lt.card?.type === 'crux' ? ` · crux ${lt.card.n} of ${lt.card.of}` : ''} · any question can be skipped</p>` : ''}`;
+    ${p && p.step > p.of ? '<p class="iv-progress label">Interview complete</p>' : p ? `<p class="iv-progress label">Question ${p.step} of ${p.of}${lt.card?.type === 'crux' ? ` · crux ${lt.card.n} of ${lt.card.of}` : ''} · any question can be skipped</p>` : ''}`;
   $('#iv-pages', root).innerHTML = pagesHtml(s);
   $('#iv-current', root).innerHTML = currentHtml(s);
   const narrow = matchMedia('(max-width: 1100px)').matches;
@@ -116,6 +119,9 @@ function entryHtml(t, answers, s) {
   const ans = answers.map((a) => {
     if (a.stage === 'confirm') return `<p class="iv-record">${esc(a.text)}</p>`;
     if (a.stage === 'first_read') return sealedHtml(s);
+    // A button choice or a skip is not the funder's words: record it plainly, never as a quotation.
+    if (/^\(.+\)$/.test(a.text)) return `<p class="iv-record">${esc(cap(a.text.slice(1, -1)))} <span class="faint">· ${esc(fmtTime(a.at || s.created_at))}</span></p>`;
+    if ((t.chips || []).some((c) => c.label === a.text)) return `<p class="iv-record"><span class="label">Chose</span> ${esc(a.text)} <span class="faint">· from the options offered, ${esc(fmtTime(a.at || s.created_at))}</span></p>`;
     return `<blockquote class="pull"><p>${q(a.text)}</p><footer>You, ${esc(fmtTime(a.at || s.created_at))}</footer></blockquote>`;
   }).join('');
   let pre = '';
@@ -266,11 +272,23 @@ function inferencesHtml(s) {
 // ---------- events ----------
 function wireCurrent() {
   $('#iv-watch', root)?.addEventListener('click', () => playDemo());
+  $('#iv-resume', root)?.addEventListener('click', () => playDemo({ resume: true }));
   const form = $('#iv-form', root);
   const input = $('#iv-input', root);
-  form?.addEventListener('submit', (e) => { e.preventDefault(); const t = input.value.trim(); if (t) send({ text: t }); else { const err = $('#iv-err', root); if (err) err.textContent = $('.chip', root) ? 'Write an answer, or choose one of the options above.' : 'Write an answer first; a sentence is plenty.'; } });
+  // While the fictional funder is answering, the box is theirs: the reader's typing and clicks do nothing.
+  if (input && state.demo) { input.readOnly = true; input.setAttribute('aria-label', 'The fictional funder is answering'); }
+  form?.addEventListener('submit', (e) => { e.preventDefault(); if (state.demo) return; const t = input.value.trim(); if (t) send({ text: t }); else { const err = $('#iv-err', root); if (err) err.textContent = $('.chip', root) ? 'Write an answer, or choose one of the options above.' : 'Write an answer first; a sentence is plenty.'; } });
   input?.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
-  $$('.chip', root).forEach((b) => b.addEventListener('click', () => send({ choice: b.dataset.choice, text: input?.value || '' })));
+  $$('.chip', root).forEach((b) => b.addEventListener('click', () => {
+    // "Skip", "Nothing to add" and "Looks right" ignore the box, so never drop what the funder has typed there.
+    if (['skip', 'ok'].includes(b.dataset.choice) && input?.value.trim()) {
+      const err = $('#iv-err', root);
+      if (err) err.textContent = `There is an answer in the box. Press Enter to send it, or clear the box to choose “${b.textContent.trim()}”.`;
+      input.focus();
+      return;
+    }
+    send({ choice: b.dataset.choice, text: input?.value || '' });
+  }));
   $$('.tm-opt', root).forEach((el) => $$('.seg button', el).forEach((b) => b.addEventListener('click', () => {
     state.statuses[el.dataset.id] = b.dataset.v;
     $$('.seg button', el).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -285,7 +303,8 @@ function wireCurrent() {
     }
     send({ statuses: state.statuses });
   });
-  $('#confirm-own', root)?.addEventListener('click', () => send({ choice: 'own_chain', statuses: state.statuses }));
+  // "None fit" means none: record every model shown as not fitting, so the record and what is used agree.
+  $('#confirm-own', root)?.addEventListener('click', () => send({ choice: 'own_chain', statuses: Object.fromEntries($$('.tm-opt', root).map((el) => [el.dataset.id, 'no'])) }));
 }
 
 let sending = false;
@@ -299,8 +318,8 @@ async function send(input) {
   try {
     const sid = state.session.id;
     const next = await api(`/api/sessions/${encodeURIComponent(sid)}/reply`, { method: 'POST', body: input });
+    if (state.session?.id === sid) state.session = next; // keep the newest copy even if the reader has moved on
     if (location.pathname !== `/interview/${sid}`) return;
-    state.session = next;
     draw();
   } catch (e) {
     $$('#iv-current button, #iv-current textarea', root).forEach((b) => { b.disabled = false; });
@@ -322,13 +341,14 @@ async function typeInto(text, alive = () => state.demo) {
   if (state.fast) { el.value = text; return; }
   for (let i = 0; i < text.length; i += 3) { if (!alive()) return; el.value = text.slice(0, i + 3); el.scrollTop = el.scrollHeight; await sleep(26); }
 }
-export async function playDemo() {
+export async function playDemo({ resume = false } = {}) {
   if (state.demo) return;
   const run = ++demoRun;
   state.demo = true;
   document.body.classList.add('demo-running');
   const pace = state.fast ? 0.05 : 1;
-  await newInterview('demo');
+  if (resume && state.session?.persona && location.pathname === `/interview/${state.session.id}`) draw();
+  else await newInterview('demo');
   if (run !== demoRun) return;
   const sid = state.session.id;
   // The run is alive only while it is the current run and the reader is still on its interview.

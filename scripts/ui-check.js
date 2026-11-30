@@ -246,6 +246,19 @@ async function main() {
       await rp.waitForTimeout(2500);
       const after = (await api(`/api/sessions/${mine}`)).turns.length;
       if (after !== before || !rp.url().includes(mine)) problems.push(`demo kept running after Back: ${before} → ${after} turns on the reader's interview`);
+      // Text in the box is never dropped by a "Nothing to add" click, and a skip is recorded plainly, not as a quotation.
+      await rp.waitForSelector('#iv-input');
+      await rp.fill('#iv-input', 'Models deceive their overseers.'); await rp.keyboard.press('Enter');
+      await rp.waitForSelector('.chip[data-choice="skip"]');
+      await rp.fill('#iv-input', 'A second route, typed but not sent.');
+      const t0 = (await api(`/api/sessions/${mine}`)).turns.length;
+      await rp.click('.chip[data-choice="skip"]'); await rp.waitForTimeout(500);
+      if ((await api(`/api/sessions/${mine}`)).turns.length !== t0 || (await rp.inputValue('#iv-input')) !== 'A second route, typed but not sent.') problems.push('a quick-answer click dropped the text in the box');
+      await rp.fill('#iv-input', ''); await rp.click('.chip[data-choice="skip"]'); await rp.waitForSelector('.tm-opt');
+      if (await rp.$('#iv-pages blockquote.pull >> text=nothing to add')) problems.push('a skip was shown as a quotation of the funder');
+      // A finished interview says so (it once read "Question 12 of 11").
+      await rp.goto(`${BASE}/interview/${briefId}`); await rp.waitForSelector('#iv-pages');
+      if (!/Interview complete/.test(await rp.textContent('.iv-progress').catch(() => ''))) problems.push('a finished interview did not say it is complete');
       // An amount the tool cannot read is refused, not guessed.
       await rp.goto(`${BASE}/brief/${briefId}`); await rp.waitForSelector('body[data-brief-ready="true"]');
       const n0 = (await api(`/api/sessions/${briefId}`)).decisions.length;
