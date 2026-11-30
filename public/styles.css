@@ -133,6 +133,7 @@ body[data-demo="running"] #btn-demo { color: var(--pass); }
 .top-right { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .topstat { display: inline-flex; align-items: center; gap: 7px; border: 0; background: none; color: var(--ink-3); font-size: 12px; white-space: nowrap; padding: 4px 6px; border-radius: 6px; }
 .topstat:hover { color: var(--ink); background: var(--surface-2); }
+#btn-shortlist[aria-expanded="true"], #btn-transcript[aria-expanded="true"] { background: var(--band); border-color: var(--ink); }
 #btn-shortlist.pulse { animation: sl-pulse 1.3s ease 3; }
 @keyframes sl-pulse { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--pass) 35%, transparent); border-color: var(--pass); } }
 #btn-shortlist .count { font-variant-numeric: tabular-nums; background: var(--band); border-radius: 999px; padding: 0 7px; font-size: 12px; }
