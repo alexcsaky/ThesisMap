@@ -599,3 +599,5 @@ table.pipe tbody tr { cursor: pointer; }
 .phone-only { display: none; }
 @media (max-width: 900px) { .phone-only { display: block; } }
 .nav-sub { max-height: 168px; overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 600px) { .doc-sec > h3 .plain { flex: 1 1 100%; margin-left: 0; text-align: left; } }
+.rail-foot .svc { flex-wrap: wrap; white-space: normal; }

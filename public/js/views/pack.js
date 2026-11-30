@@ -33,7 +33,7 @@ export function render(el) {
   all.push(...Object.values(state.extra).filter((x) => decided.has(x.id) && !all.some((y) => y.id === x.id)));
   const papers = all.filter((x) => decided.has(x.id) || allocated.has(x.id));
   const funder = s.persona ? 'the demo funder (fictional)' : 'the funder';
-  const parts = [['pk-mandate', 'Mandate'], ['pk-pre', 'Pre-commitment record and attribution'], ['pk-pipe', 'Pipeline under diligence'], ['pk-alloc', 'Proposed allocation and scenario analysis'], ['pk-papers', `Committee papers (${papers.length})`], ['pk-minutes', 'Minutes']];
+  const parts = [['pk-mandate', 'Mandate'], ['pk-pre', 'Pre-commitment record and attribution'], ['pk-pipe', 'Pipeline under diligence'], ['pk-alloc', 'Proposed allocation and scenario analysis'], ['pk-papers', `Committee papers (${papers.length})`], ['pk-gaps', `Unfilled mandates (${(R.gaps || []).length})`], ['pk-minutes', 'Minutes']];
 
   const cover = `<article class="sheet pack-sheet pack-cover">
     <div class="doc-kicker"><span>Board pack</span><span>Prepared ${esc(dateTime(new Date().toISOString()))}</span></div>
@@ -90,7 +90,15 @@ export function render(el) {
     <p class="plain" style="margin-top:8px">${esc(pf.method)}</p></article>` : '';
 
   const decs = s.decisions || [];
-  const minutes = `<article class="sheet pack-sheet" id="pk-minutes"><div class="doc-kicker"><span>Part 6</span><span>Minutes</span></div>
+  const gaps = `<article class="sheet pack-sheet" id="pk-gaps"><div class="doc-kicker"><span>Part 6</span><span>Unfilled mandates · terms of reference are starting points, not recommendations to fund</span></div>
+    <h2 class="doc-title">Unfilled mandates</h2>
+    ${(R.gaps || []).length ? R.gaps.map((g, i) => `<section class="doc-sec"><h3><span class="no">6.${i + 1}</span>${esc(g.title)}<span class="plain">${esc(g.template_name)} · ${esc(g.step_label)}</span></h3>
+      <p class="doc-body" style="font-size:14px">${esc(g.what)}</p>
+      <p class="small"><b>Why it is unfilled.</b> ${esc(String(g.why_gap || '').replace(/\b1 open options that pass\b/, '1 open option that passes').replace(/\b1 open option that pass\b/, '1 open option that passes'))}</p>
+      <p class="small"><b>Is it really a gap?</b> ${esc(g.gap_level || 'not checked')}. ${esc(g.evidence_note || '')}</p>
+      <p class="small"><b>Draft terms of reference.</b> ${g.first_steps.map((x, k) => `${k + 1}. ${esc(x)}`).join(' ')} Indicative cost: ${esc(g.cost)}. Who could do it: ${esc(g.profile)}</p></section>`).join('') : '<p class="empty-line">Every step the mandate weights has open work that passes diligence.</p>'}
+    <p class="plain" style="margin-top:12px">People to consider are listed on the screen, as suggestions from public sources for the funder to check; they are left out of the printed pack.</p></article>`;
+  const minutes = `<article class="sheet pack-sheet" id="pk-minutes"><div class="doc-kicker"><span>Part 7</span><span>Minutes</span></div>
     <h2 class="doc-title">Minutes</h2>
     ${decs.length ? `<div class="table-wrap"><table class="ledger"><thead><tr><th>Minute</th><th>Time</th><th>Opportunity</th><th>Decision</th><th class="r">Amount</th><th>Reason, verbatim</th><th>Evidence at the time</th></tr></thead><tbody>
       ${decs.map((d, i) => { const e = d.evidence; return `<tr><td class="num">${i + 1}</td><td class="num nowrap">${esc(dateTime(d.at))}</td><td>${esc(d.title)}</td><td><span class="decided-tag ${esc(d.decision)}">${esc(decisionName(d.decision))}</span></td><td class="r num">${d.amount ? money(d.amount) : '—'}</td><td>${d.note ? `<span class="quote">“${esc(d.note)}”</span>` : '<span class="muted">none given</span>'}</td><td class="small">${e ? `Diligence ${e.gate_passed ? 'passed' : 'failed'} · fit ${e.fit != null ? Math.round(e.fit * 100) : '—'} · ${e.verified_records} verified, ${e.applicant_claims} claimed${e.research ? ' · researched' : ''}` : `Diligence ${d.gate_passed ? 'passed' : d.gate_passed === false ? 'failed' : '—'} · rank ${d.tool_rank ?? '—'}`}</td></tr>`; }).join('')}
@@ -107,6 +115,7 @@ export function render(el) {
     ${pre}${pipe}${alloc}
     ${unavailable.length ? `<p class="small no-print" style="margin:0">${unavailable.length} decided ${unavailable.length === 1 ? 'opportunity is' : 'opportunities are'} no longer listed, so ${unavailable.length === 1 ? 'its paper' : 'their papers'} cannot be drawn; the decisions remain in the minutes.</p>` : ''}
     <div id="pk-papers">${papers.map((x, i) => `<article class="sheet pack-sheet paper">${paperDoc(x, { pack: true, prefix: `p${i}-` }).replace('<span>Committee paper', `<span>Part 5.${i + 1} · Committee paper`)}</article>`).join('') || '<article class="sheet pack-sheet"><p class="empty-line">No committee papers: nothing has been decided or allocated yet.</p></article>'}</div>
+    ${gaps}
     ${minutes}
   </div>`;
   $('#print-pack').addEventListener('click', () => window.print());
