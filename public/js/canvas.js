@@ -319,7 +319,7 @@ function nodeHtml(n, ctx) {
       const g = n.g;
       return `<rect class="ground-fill" width="${w}" height="${h}" rx="10"/>
         <rect class="card" width="${w}" height="${h}" rx="10"/>
-        <text class="g-k" x="16" y="24">${g.gap_level === 'likely gap' || !g.supply_passing ? 'EMPTY GROUND' : 'THIN GROUND'}${g.gap_level ? ` · ${esc(g.gap_level === 'likely gap' ? 'LIKELY A REAL GAP' : g.gap_level.toUpperCase())}` : ''}</text>
+        <text class="g-k" x="16" y="24">${g.gap_level === 'likely gap' || !g.supply_passing ? 'EMPTY GROUND' : 'THIN GROUND'}${g.gap_level ? ` · ${esc(g.gap_level === 'likely gap' ? 'LIKELY A REAL GAP' : g.gap_level === 'partly covered' ? 'SOME WORK ELSEWHERE' : g.gap_level.toUpperCase())}` : ''}</text>
         <text class="g-name" x="16" y="46">${tspans(n.lines, 16, 17)}</text>
         <text class="g-sub" x="16" y="${46 + n.lines.length * 17 + 8}">${g.supply_passing ? `Only ${g.supply_passing} open option${g.supply_passing === 1 ? '' : 's'} of this kind pass${g.supply_passing === 1 ? 'es' : ''} the gate` : 'Nothing open of this kind passes the gate'}</text>
         <text class="g-go" x="16" y="${46 + n.lines.length * 17 + 25}">Open for a plan and people to check →</text>`;

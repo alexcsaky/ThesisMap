@@ -195,6 +195,7 @@ function renderRouteStrip() {
     ${phrases.length ? `<span class="rs-words" title="Your exact words">${phrases.map((ph) => `<q>${esc(ph)}</q>`).join(' ')}</span><span class="rs-arr" aria-hidden="true">→</span>` : ''}
     <span class="rs-tm">${esc(tname)}</span><span class="rs-arr" aria-hidden="true">→</span>
     <span class="rs-step">${esc(p.step_label)}${stance && STANCE_SHORT[stance] ? ` <i>(${esc(STANCE_SHORT[stance].toLowerCase())})</i>` : ''}</span><span class="rs-arr" aria-hidden="true">→</span>
+    <span class="rs-via">via ${esc(String(p.intervention_name || '').toLowerCase())}${p.evidence?.length ? ` <i>(listing says: ${esc(p.evidence.filter((e) => !/^platform tag/.test(e)).slice(0, 2).join(', ') || p.evidence[0])})</i>` : ''}</span><span class="rs-arr" aria-hidden="true">→</span>
     <span class="gate-chip ${x.gate.passed ? 'pass' : 'fail'}">${x.gate.passed ? 'Passes gate' : 'Fails gate'}</span>
     <span class="rs-opt">${esc(x.opportunity.title)}</span><span class="rs-fit">fit ${pct(x.fit.score)}</span>`;
 }

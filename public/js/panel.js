@@ -138,7 +138,7 @@ function routeLine(state, x) {
   const ft = state.session.funder.templates.find((t) => t.id === p.template);
   const stance = ft?.steps?.[p.step];
   return `<p class="route-line" style="--tm:${tmColour(p.template)}"><span class="rl-k">Your route here</span>
-    ${phrases.length ? `${phrases.map((ph) => `<q class="rl-words">${esc(ph)}</q>`).join(' ')} → ` : ''}<b>${esc(p.template_name)}</b> → ${esc(p.step_label)}${stance && STANCE_SHORT[stance] ? ` <span class="muted">(${esc(STANCE_SHORT[stance].toLowerCase())})</span>` : ''}</p>`;
+    ${phrases.length ? `${phrases.map((ph) => `<q class="rl-words">${esc(ph)}</q>`).join(' ')} → ` : ''}<b>${esc(p.template_name)}</b> → ${esc(p.step_label)}${stance && STANCE_SHORT[stance] ? ` <span class="muted">(${esc(STANCE_SHORT[stance].toLowerCase())})</span>` : ''} → via ${esc(String(p.intervention_name || '').toLowerCase())}${p.evidence?.length ? ` <span class="muted">(the listing says: ${esc(p.evidence.slice(0, 3).join(', '))})</span>` : ''}</p>`;
 }
 
 const RS_STEPS = ['Claims: extract checkable claims and look for public evidence', 'Past delivery: earlier funded projects and their reports', 'Structured reading: map the theory of change to your steps', 'Review evidence: budget against comparable grants, prior work'];

@@ -454,6 +454,8 @@ body[data-panel="closed"] .routestrip { right: 16px; }
 .rs-step { color: var(--ink); }
 .rs-step i { font-style: normal; color: var(--ink-3); }
 .rs-opt { font-weight: 650; }
+.rs-via { color: var(--ink-2); }
+.rs-via i { font-style: normal; color: var(--ink-3); }
 .rs-fit { color: var(--ink-2); font-variant-numeric: tabular-nums; }
 body[data-panel="open"] .band-heads { opacity: 1; }
 
