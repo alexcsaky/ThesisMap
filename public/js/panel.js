@@ -291,6 +291,26 @@ export function portfolioHtml(state) {
     <section class="sec"><h3>Spread across steps</h3><ul class="claims">${Object.entries(pf.spread).map(([k, v]) => `<li>${esc(k)}: ${money(v)}</li>`).join('')}</ul><p class="sec-note">${esc(pf.method)}</p></section>
   </article>`;
 }
+export function decisionsHtml(state) {
+  const ds = Object.values(state.decisions);
+  const pf = state.view.portfolio;
+  const budget = pf?.budget || state.session.funder.money.total_budget || null;
+  const sum = (k) => ds.filter((d) => d.decision === k).reduce((a, d) => a + (d.amount || 0), 0);
+  const funded = sum('fund');
+  const group = (k, title, note) => {
+    const list = ds.filter((d) => d.decision === k);
+    return `<section class="sec"><h3>${esc(title)} <span class="muted sm">${list.length}</span></h3>${note ? `<p class="sec-note">${esc(note)}</p>` : ''}
+      ${list.length ? `<ol class="pf-items">${list.map((d) => `<li><button type="button" class="linkish" data-oid="${esc(d.opportunity_id)}">${esc(d.title)}</button>${d.amount ? `<span class="pf-amt">${money(d.amount)}</span>` : ''}<br><span class="muted">${d.tool_rank ? `tool rank ${esc(d.tool_rank)}` : 'outside the shortlist'} · gate ${d.gate_passed ? 'passed' : 'failed'} · ${esc(clock(d.at))}${d.note ? ` · <q>${esc(d.note)}</q>` : ''}</span></li>`).join('')}</ol>` : '<p class="empty">None yet.</p>'}</section>`;
+  };
+  return `<article class="sheet dec-sheet">
+    <div class="sh-k">Decisions lens · what you have chosen</div>
+    <h2 class="sh-title">${ds.length ? `${ds.length} decision${ds.length === 1 ? '' : 's'}, ${money(funded)} to fund` : 'No decisions yet'}</h2>
+    <p class="sh-sub">${ds.length ? 'Each is in your decision log with what the tool showed when you chose.' : 'Open any option on the map and choose fund, park as maybe, or pass. Your choices appear here and on the map.'}</p>
+    ${budget ? `<div class="meter" role="img" aria-label="${esc(`Recorded as fund ${money(funded)} of a budget of ${money(budget)}`)}"><span class="m-d" style="width:${pct(Math.min(1, funded / budget))}%"></span></div><p class="sec-note"><span class="key d"></span> recorded as fund: ${money(funded)} of ${money(budget)}</p>` : ''}
+    ${group('fund', 'Fund', '')}${group('maybe', 'Parked as maybe', '')}${group('pass', 'Passed', 'Passing is a decision too: it is logged with your reason.')}
+    <p class="rp-actions"><a class="btn ghost" href="/api/sessions/${esc(state.session.id)}/export" download="thesismap-${esc(state.session.id)}.json">Export this session's log (JSON)</a></p>
+  </article>`;
+}
 function scenarioKey(state, label) {
   const m = label.match(/^If you are wrong about "(.+)" \((.+)\)$/);
   if (!m) return null;

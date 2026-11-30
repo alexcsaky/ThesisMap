@@ -479,7 +479,7 @@ body[data-busy] .composer { opacity: .7; }
 .mark { border: 1.3px dashed var(--line-2); border-radius: 12px; padding: 10px 12px; background: var(--surface-2); }
 .mk-head { display: flex; align-items: center; gap: 8px; }
 .mk-head b { font-size: 14px; }
-.mk-score { margin-left: auto; font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.mk-score { white-space: nowrap; margin-left: auto; font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .mk-sw { display: inline-block; width: 12px; height: 4px; border-radius: 2px; flex: none; margin-right: 4px; vertical-align: middle; }
 .mk-one { margin: 4px 0; font-size: 12.5px; color: var(--ink-2); }
 .mk-ph { margin: 4px 0 8px; font-size: 12.5px; color: var(--ink-3); }

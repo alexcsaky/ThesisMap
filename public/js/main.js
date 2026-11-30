@@ -105,7 +105,8 @@ function renderTop() {
     $('#topstat').innerHTML = `<span class="dot ${st.llm.enabled ? 'on' : 'off'}" aria-hidden="true"></span><span>${st.data.count} open asks · ${esc(new Date(st.data.generated_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))} · Claude ${st.llm.enabled ? 'on' : 'off'}</span>`;
     $('#topstat').title = `Data fetched ${new Date(st.data.generated_at).toLocaleString('en-GB')}. Claude assist ${st.llm.enabled ? 'on' : 'off (deterministic matcher)'}. Reliability API ${st.reliability.configured ? 'connected' : 'not connected'}. Private stack: ${st.private.applications} applications, ${st.private.talent} people (local only).`;
   }
-  $('#session-label').textContent = s ? (s.persona ? 'Demo funder (fictional)' : `Session ${s.id}`) : '';
+  $('#session-label').textContent = s ? (s.persona ? 'Fictional demo funder' : `Session ${s.id}`) : '';
+  $('#session-label').title = s?.persona ? 'A fictional funder whose answers are scripted; everything else is real data' : '';
 }
 
 const LEGENDS = {
@@ -173,6 +174,7 @@ function refreshPanel() {
     gap: () => n && [P.gapHtml(state, n), () => P.wireGap(state)],
     firstread: () => state.view?.comparison && [P.firstReadHtml(state)],
     portfolio: () => state.view && [P.portfolioHtml(state), () => P.wirePortfolio()],
+    decisions: () => state.view && [P.decisionsHtml(state), () => P.wirePortfolio()],
   };
   const r = kinds[p.kind]?.();
   if (!r) { closePanel(); return; }
@@ -481,7 +483,8 @@ function wire() {
     if (!state.view) { toast('Lenses open once your first read is sealed.', 'info'); return; }
     state.lens = b.dataset.lens;
     if (state.lens === 'money') openSheet('portfolio', 'portfolio', { noFocus: true });
-    else if (state.panel?.kind === 'portfolio') openShortlist();
+    else if (state.lens === 'decisions') openSheet('decisions', 'decisions', { noFocus: true });
+    else if (['portfolio', 'decisions'].includes(state.panel?.kind)) openShortlist();
     draw();
     // point the camera at what the lens is about
     const L = state.lastL;
