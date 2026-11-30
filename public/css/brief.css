@@ -403,3 +403,14 @@ mark.hit { background: none; color: inherit; text-decoration: underline; text-de
 @media (max-width: 640px) { .brief-bar { padding-left: 1rem; padding-right: 1rem; gap: .6rem; } }
 
 .lvl .glyph, .arg-pos .glyph, .m-note .glyph { width: .75rem; height: .75rem; vertical-align: -.08em; }
+
+/* Decision control: marginalia, not a form */
+.m-decide { border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: .55rem 0 .4rem; background: none; }
+.dec-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: .45rem 0 .2rem; border: 1px solid var(--line-ui); border-radius: var(--radius); overflow: hidden; }
+.dec-btns .btn { border: 0; border-radius: 0; padding: .45rem .3rem; background: var(--paper); }
+.dec-btns .btn + .btn { border-left: 1px solid var(--line-ui); }
+.dec-btns .btn:hover { background: var(--paper-2); }
+.dec-btns [data-decide="fund"]:hover { color: var(--accent); }
+.m-decide input { border: 0; border-bottom: 1px solid var(--line-ui); border-radius: 0; background: transparent; padding: .35rem 0; margin-top: .25rem; }
+.m-decide input:focus { outline: none; border-bottom: 2px solid var(--accent); }
+.dec-now { padding: .35rem .5rem; background: var(--paper-2); border-radius: var(--radius); }
