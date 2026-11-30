@@ -22,7 +22,13 @@ function cruxFocus() {
   if (!s || s.stage !== 'crux') return null;
   const q = lastTool(s);
   if (q?.card?.type === 'crux') return { template: q.card.template, step: q.card.step, author: q.card.source?.author || null, sub: 'ask' };
-  if (q?.sub === 'challenge' && q.ref) return { template: q.ref.template, step: q.ref.step, author: null, sub: 'challenge' };
+  if (q?.sub === 'challenge' && q.ref) {
+    // name who argues each side: the standard view's author, and the author of the known position nearest the funder's
+    const t = state.library?.templateById?.[q.ref.template];
+    const crux = t?.cruxes?.find((c) => c.id === q.ref.crux);
+    const author = (url) => t?.sources?.find((x) => x.url === url)?.author?.split(',')[0] || null;
+    return { template: q.ref.template, step: q.ref.step, author: author(crux?.standard_source), depAuthor: q.departure?.source ? author(q.departure.source) : null, sub: 'challenge' };
+  }
   return null;
 }
 function rebuildDecisions() {
@@ -55,7 +61,7 @@ function draw({ frame = null } = {}) {
     lens: state.lens, selected: state.selected, decisions: state.decisions, alloc, delta: rankDelta(), allocMax: alloc ? Math.max(...Object.values(alloc)) : 0,
     firstReadIvs: new Set((cmp?.agree || []).map((a) => a.id)), namedIds: new Set((cmp?.named || []).map((n) => n.id)),
     stepLabel: (tid, sid) => L.byId[`s:${tid}:${sid}`]?.data.text || null,
-    focusAuthor: focus?.author, openCount: state.status?.data?.count, flips: state.flips, whatIf: !!state.whatIf,
+    focusAuthor: focus?.author, focusDep: focus ? { sub: focus.sub, author: focus.depAuthor } : null, openCount: state.status?.data?.count, flips: state.flips, whatIf: !!state.whatIf,
     filterIds: state.filter?.ids || null, landing: state.landing,
     bandCounts: {
       words: words ? `${words} statement${words > 1 ? 's' : ''}, verbatim` : 'verbatim, as you write them',

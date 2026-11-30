@@ -224,7 +224,9 @@ body[data-demo="running"] #btn-demo { color: var(--pass); }
 @keyframes pulse { 0%, 100% { r: 7; } 50% { r: 9.5; } }
 .fork-live path { fill: none; stroke-width: 2.2; }
 .fork-live .fl-std { stroke: var(--ink-3); stroke-dasharray: 3 3; }
-.fork-live .fl-you { stroke: var(--ink); }
+.fork-live .fl-you { stroke: var(--ink); stroke-dasharray: 4 3; }
+.fork-live.taken .fl-you { stroke-dasharray: none; stroke-width: 3; }
+.fork-live.taken .fl-t.you { font-weight: 650 !important; }
 .fl-t { font: 550 11px var(--sans) !important; }
 .fl-t.std { fill: var(--ink-3) !important; }
 .fl-t.you { fill: var(--ink) !important; }
@@ -575,7 +577,8 @@ a.src::after { content: ' ↗'; }
 .pf-items li { font-size: 13px; }
 .pf-amt { float: right; font-weight: 650; font-variant-numeric: tabular-nums; margin-left: 8px; }
 .scen { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-.pf-items .linkish { text-align: left; }
+.pf-items .linkish { text-align: left; text-decoration: none; font-weight: 600; }
+.pf-items .linkish:hover { text-decoration: underline; }
 .scen li { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--ink-2); border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
 .whatif-sec { background: var(--surface-2); border-radius: 12px; padding: 12px 14px; border-top: 0; }
 
