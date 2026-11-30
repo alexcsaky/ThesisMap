@@ -49,6 +49,7 @@ export async function thesisReport() {
 
   L.push('## Pipeline', '', `${r.counts.total} open listings; ${r.counts.close_matches} close to this thesis; ${r.counts.passing_close} pass the quality gate; ${r.shortlist.length} shortlisted.${r.fallback_used ? ' No option that fits passed the gate: the shortlist shows the closest fits, flagged as possibly low quality but the only close match.' : ''}`, '');
   L.push('Gate and fit are separate: the gate is pass or fail; fit (0 to 100) ranks what passes.', '');
+  { const n = r.shortlist.filter((x) => isGateException(x.gate)).length; if (n) L.push(`${n} of the ${r.shortlist.length} shortlisted pass by exception: a small first ask (up to the small-ask limit in the gate settings) from a team with little public record. In the back-test such grants delivered at about the base rate, so read these as a chance, not a track record.`, ''); }
   L.push('| # | Option | Gate | Fit | Ask | Addresses | Decision |', '|---|---|---|---|---|---|---|');
   const latest = new Map((s.decisions || []).map((d) => [d.opportunity_id, d]));
   r.shortlist.forEach((x, i) => {

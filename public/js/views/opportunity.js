@@ -120,7 +120,7 @@ function memoMarkdown(x) {
   L.push(`# ${o.title}`, '');
   L.push(`Decision memo from ThesisMap, ${fmtDateTime(new Date())}. Listing: ${o.source_url || o.source_label} (fetched ${fmtDate(o.fetched_at)}).`, '');
   L.push(`- Applicant: ${o.who?.org?.name || o.who?.name || 'not named'}`, `- Ask: ${askLine}`, `- Closes: ${o.closes_at ? fmtDate(o.closes_at) : 'no deadline'}`, `- Shortlist rank: ${x.shortlist_rank ? `#${x.shortlist_rank}` : 'not shortlisted'}`, '');
-  L.push('## Quality gate (checked first)', '', `Verdict: **${isException(x) ? 'passes by exception' : g.passed ? 'passes' : 'fails'}**${x.fallback ? ' (shown only as the closest fit: possibly low quality, but the only close match)' : ''}`, '');
+  L.push('## Quality gate (checked first)', '', `Verdict: **${isException(x) ? 'passes by exception' : g.passed ? 'passes' : 'fails'}**${x.fallback ? ' (shown only as the closest fit: possibly low quality, but the only close match)' : ''}${isException(x) ? '. The exception lets a small first ask through without a verified record; in the back-test such grants delivered at about the base rate, so read it as a chance, not a track record.' : ''}`, '');
   for (const c of g.checks) L.push(`- ${c.label}: **${c.result === 'n/a' ? 'not applicable' : c.result}**. ${c.reason}`);
   L.push('', '## Fit to the thesis (scored separately)', '', `Fit ${fit100(f.score)} of 100 (threat fit ${fit100(f.threat_fit)}, size fit ${fit100(f.size_fit)}). ${f.size_reason}`, '');
   for (const p of (f.paths || []).slice(0, 4)) L.push(`- Addresses "${p.step_label}" in ${p.template_name} via ${String(p.intervention_name || '').toLowerCase()}; the funder's stance on this step: ${stanceLabel(p.step_state)}.`);
@@ -129,7 +129,7 @@ function memoMarkdown(x) {
   for (const v of verified) L.push(`- [${v.status}] ${v.text}${v.source_url ? ` (source: ${v.source_url})` : ''}`);
   if (R?.claims?.claims?.length) {
     L.push('', `Tool research, ${fmtDate(R.ran_at)}${R.llm ? `, with ${R.llm}` : ', without Claude (public APIs and rules)'}:`, '');
-    for (const c of R.claims.claims) L.push(`- [${VERDICT_WORD[c.verdict] || c.verdict}] "${c.span}". ${c.reason}${(c.evidence || []).filter((e) => e.url).slice(0, 2).map((e) => ` (${e.tool}: ${e.url})`).join('')}`);
+    for (const c of R.claims.claims) L.push(`- [${VERDICT_WORD[c.verdict] || c.verdict}${citedWorkOnly(c) ? ', about cited work' : ''}] "${c.span}". ${c.reason}${(c.evidence || []).filter((e) => e.url).slice(0, 2).map((e) => ` (${e.tool}: ${e.url})`).join('')}`);
   }
   L.push('', '## The funder\'s thesis, in their words', '');
   if (words('goal')) L.push('What they want to change:', '', words('goal'), '');
