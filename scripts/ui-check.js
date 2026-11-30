@@ -258,6 +258,7 @@ async function stageShots(browser, resultsId) {
     } else {
       await page.click('.lens-btn[data-lens="money"]');
       await page.waitForSelector('.pf-sheet');
+      await page.waitForTimeout(600); // let the sheet finish sliding in
       await shot(page, `12-money-${c.tag}`);
       await page.keyboard.press('Escape');
       await page.click('.lens-btn[data-lens="gaps"]');
