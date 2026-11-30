@@ -97,3 +97,14 @@ test('a thesis can be named over HTTP, the name is listed, and bad JSON is a 400
     assert.ok(Array.isArray(ok.matches) && ok.matches.length > 0);
   } finally { child.kill(); }
 });
+
+test('a pushback card carries the title and author of the position it cites', async () => {
+  const { runPersona } = await import('../src/persona.js');
+  const s = await runPersona();
+  const deps = s.turns.map((t) => t.departure).filter(Boolean);
+  assert.ok(deps.length > 0, 'the persona meets at least one pushback');
+  for (const d of deps.filter((x) => x.source)) {
+    assert.ok('source_title' in d && 'source_author' in d);
+  }
+  assert.ok(deps.some((d) => d.source_author), 'at least one pushback names who argues it');
+});

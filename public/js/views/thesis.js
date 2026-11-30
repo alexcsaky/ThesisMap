@@ -203,7 +203,7 @@ function pushbackHtml(t) {
     <div class="crux-top"><span class="pb-label">${icon('flag')}Pushback</span><span class="faint xs">A known version of your position</span></div>
     <blockquote class="pb-view">${esc(d.view)}</blockquote>
     ${d.implication ? `<p class="pb-impl"><span class="muted">If that is close to yours, it would mean:</span> ${esc(d.implication)}</p>` : ''}
-    ${d.source ? `<div class="crux-src">${icon('book')}<span><span class="muted">Who argues this:</span> ${link(d.source, d.source_title || d.source)}</span></div>` : ''}
+    ${d.source ? `<div class="crux-src">${icon('book')}<span><span class="muted">Who argues this:</span> ${link(d.source, d.source_title || d.source)}${d.source_author ? ` <span class="muted">· ${esc(d.source_author)}</span>` : ''}</span></div>` : ''}
   </div>
   <p class="tool-text follow">${esc(tail)}</p>`;
 }
