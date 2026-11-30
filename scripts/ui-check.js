@@ -89,10 +89,8 @@ async function demoRun(browser) {
   await shot(page, 'demo-d-first-read');
   await page.waitForSelector('body[data-demo="done"]', { timeout: 120000 });
   await page.waitForSelector('.node.option', { timeout: 20000 });
-  await page.waitForTimeout(1500);
-  await shot(page, 'demo-e1-reveal-overview');
-  await page.waitForTimeout(3600);
-  await shot(page, 'demo-e2-reveal');
+  await page.waitForTimeout(2600);
+  await shot(page, 'demo-e-reveal');
   log(`demo: persona finished in ${Math.round((Date.now() - t0) / 1000)} s`);
   const nOpt = await page.locator('.node.option').count();
   if (nOpt < 3) problems.push(`[demo] only ${nOpt} options on the map`);

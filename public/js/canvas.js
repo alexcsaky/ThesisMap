@@ -27,6 +27,7 @@ export function initCanvas(host) {
     <div class="zoom" role="group" aria-label="Zoom">
       <button type="button" data-z="in" aria-label="Zoom in" title="Zoom in (+)">+</button>
       <button type="button" data-z="out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+      <button type="button" data-z="mini" aria-label="Show the overview map" aria-pressed="false" title="Overview map"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="4" y="5" width="5" height="4" rx="1" fill="currentColor"/></svg></button>
       <button type="button" data-z="fit" aria-label="Fit the map to the screen" title="Fit (0)"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
     </div>
     <div class="minimap" id="minimap" hidden><svg id="mini-svg" aria-hidden="true"></svg></div>`;
@@ -38,6 +39,7 @@ export function initCanvas(host) {
   wirePanZoom();
   host.querySelectorAll('.zoom button').forEach((b) => b.addEventListener('click', () => {
     const z = b.dataset.z;
+    if (z === 'mini') { S.miniOn = !S.miniOn; b.setAttribute('aria-pressed', String(S.miniOn)); drawMini(); return; }
     if (z === 'fit') autoFrame({ all: true });
     else zoomAt(z === 'in' ? 1.25 : 0.8);
   }));
@@ -116,6 +118,7 @@ export function render(L, ctx) {
     }
     el.setAttribute('class', linkClass(l, ctx) + (el.classList.contains('enter') ? ' enter' : ''));
     el.style.setProperty('--tm', tmColour(l.template));
+    if (l.kind === 'bundle') el.style.setProperty('--bw', (2 + 2.4 * Math.sqrt(l.count || 1)).toFixed(2));
     if (l.kind === 'addresses') {
       el.style.setProperty('--w', (0.6 + 2.6 * Math.max(0, Math.min(1, l.weight)) ** 2).toFixed(2));
       const alloc = ctx.alloc?.[l.to.slice(2)];
@@ -168,6 +171,8 @@ function nodeClass(n, ctx) {
 
 function linkClass(l, ctx) {
   const c = ['link', `l-${l.kind}`];
+  if (l.kind === 'bundle' && !l.count && l.gapHere) c.push('to-gap');
+  else if (l.kind === 'bundle' && !l.passing) c.push('fail');
   if (l.kind === 'addresses') { c.push(l.passed ? 'pass' : 'fail'); c.push(l.primary ? 'primary' : 'secondary'); if (ctx.alloc?.[l.to.slice(2)]) c.push('alloc'); }
   return c.join(' ');
 }
@@ -244,9 +249,7 @@ function nodeHtml(n, ctx) {
       const d = ctx.decisions?.[r.id];
       const alloc = ctx.alloc?.[r.id];
       const tags = [];
-      if (o.private) tags.push('<tspan class="tag-priv">your data · local</tspan>');
-      if (n.fallback) tags.push('<tspan class="tag-fb">possibly low quality · only close match</tspan>');
-      if (ctx.namedIds?.has(r.id)) tags.push('<tspan class="tag-fr">you named this</tspan>');
+      const flagRow = (n.flags || []).length ? `<text class="o-flags" x="44" y="${rowY + 40}">${n.flags.map(([c, t], i) => `${i ? '<tspan> · </tspan>' : ''}<tspan class="tag-${c}">${esc(t)}</tspan>`).join('')}</text>` : '';
 
       const gateWord = n.passed ? 'Passes gate' : 'Fails gate';
       return `<rect class="card" width="${w}" height="${h}" rx="10"/>
@@ -260,10 +263,20 @@ function nodeHtml(n, ctx) {
         <rect class="fit-bg" x="66" y="${rowY - 7}" width="56" height="7" rx="1.5"/>
         <rect class="fit-v" x="66" y="${rowY - 7}" width="${(56 * fit).toFixed(1)}" height="7" rx="1.5" style="fill:${tmColour(r.fit.paths[0]?.template)}"/>
         <text class="o-num" x="128" y="${rowY}">${pct(fit)}</text>
-        <text class="o-k" x="156" y="${rowY}">EVIDENCE</text>
-        <g class="evm">${seg(sm.verified, 'v', 214)}${seg(sm.supported, 's', 214 + w1)}${seg(sm.claimed, 'c', 214 + w1 + w2)}</g>
+        <text class="o-k" x="160" y="${rowY}">EVIDENCE</text>
+        <g class="evm">${seg(sm.verified, 'v', 224)}${seg(sm.supported, 's', 224 + w1)}${seg(sm.claimed, 'c', 224 + w1 + w2)}</g>
         ${alloc && !d ? (() => { const t = `${money(alloc).toUpperCase()} PROPOSED`; const tw = t.length * 6.2 + 14; return `<g class="alloc-pill" transform="translate(${w - tw - 8},-9)"><rect width="${tw}" height="18" rx="9"/><text x="${tw / 2}" y="12.5" text-anchor="middle">${esc(t)}</text></g>`; })() : ''}
-        <text class="o-sub" x="44" y="${rowY + 20}"><tspan class="gate-word ${n.passed ? 'pass' : 'fail'}">${gateWord}</tspan><tspan class="o-ask"> · asks ${esc(sm.ask)}</tspan><tspan class="o-src"> · ${esc(o.private ? 'private upload' : o.source_label)}</tspan>${tags.map((t) => `<tspan> · </tspan>${t}`).join('')}</text>`;
+        <text class="o-sub" x="44" y="${rowY + 22}"><tspan class="gate-word ${n.passed ? 'pass' : 'fail'}">${gateWord}</tspan><tspan class="o-ask"> · asks ${esc(sm.ask)}</tspan>${tags.map((t) => `<tspan> · </tspan>${t}`).join('')}</text>${flagRow}`;
+    }
+    case 'terminal': {
+      const bits = [`${n.count} option${n.count === 1 ? '' : 's'}`];
+      if (n.failedGroup) bits.push('shown for contrast; routes on hover');
+      else if (n.count) bits.push(`${n.passing} pass${n.passing === 1 ? 'es' : ''} the gate`);
+      if (n.gapHere) bits.push('empty ground here');
+      return `<rect class="x-hit" width="${w}" height="${h}" rx="8"/>
+        ${n.failedGroup ? '<circle class="x-dot fail" cx="0" cy="17" r="5.5"/>' : `<circle class="x-dot" cx="0" cy="17" r="5.5" style="stroke:${tmColour(n.template)}"/>`}
+        <text class="x-label" x="14" y="21">${tspans(n.lines, 14, 16)}</text>
+        <text class="x-sub" x="14" y="${21 + n.lines.length * 16 + 1}">${esc(bits.join(' · ').toUpperCase())}</text>`;
     }
     case 'gap': {
       const g = n.g;
@@ -271,7 +284,8 @@ function nodeHtml(n, ctx) {
         <rect class="card" width="${w}" height="${h}" rx="10"/>
         <text class="g-k" x="16" y="24">EMPTY GROUND · ${esc((g.gap_level || 'no gate-passing option').toUpperCase())}</text>
         <text class="g-name" x="16" y="46">${tspans(n.lines, 16, 17)}</text>
-        <text class="g-sub" x="16" y="${46 + n.lines.length * 17 + 8}">${g.supply_passing || 0} open option${g.supply_passing === 1 ? '' : 's'} pass the gate here · a plan and people to check</text>`;
+        <text class="g-sub" x="16" y="${46 + n.lines.length * 17 + 8}">${g.supply_passing ? `Only ${g.supply_passing} open option${g.supply_passing === 1 ? '' : 's'} of this kind pass${g.supply_passing === 1 ? 'es' : ''} the gate` : 'Nothing open of this kind passes the gate'}</text>
+        <text class="g-go" x="16" y="${46 + n.lines.length * 17 + 25}">Open for a plan and people to check →</text>`;
     }
     case 'firstread': {
       const c = n.cmp;
@@ -279,7 +293,8 @@ function nodeHtml(n, ctx) {
         <g class="seal" transform="translate(22,24)" aria-hidden="true"><rect x="-7" y="-3" width="14" height="11" rx="2"/><path d="M-4,-3 v-3 a4,4 0 0 1 8,0 v3"/></g>
         <text class="fr-k" x="38" y="28">YOUR FIRST READ · SEALED ${esc(clock(c.first_read.at))}</text>
         <text class="fr-t" x="20" y="56">${tspans(n.lines, 20, 21)}</text>
-        <text class="fr-sum" x="20" y="${h - 16}">Both: ${c.agree.length} kind${c.agree.length === 1 ? '' : 's'} of work · Tool adds: ${c.tool_only.length} · Only you: ${c.funder_only.length}</text>`;
+        <line class="fr-rule" x1="20" x2="${w - 20}" y1="${58 + n.lines.length * 21 - 6}" y2="${58 + n.lines.length * 21 - 6}"/>
+        ${(() => { let yy = 58 + n.lines.length * 21 + 12; return n.rows.map((r) => { const out = `<text class="fr-rk ${r.cls}" x="20" y="${yy}">${esc(r.k.toUpperCase())}</text><text class="fr-rv ${r.cls}" x="92" y="${yy}">${tspans(r.lines, 92, 16)}</text>`; yy += r.lines.length * 16 + 6; return out; }).join(''); })()}`;
     }
     case 'sealed': {
       const count = ctx.openCount;
@@ -307,6 +322,7 @@ function ariaFor(n, ctx) {
       return `${n.rank ? `Option ${n.rank}` : 'Close fit outside the shortlist'}: ${n.r.opportunity.title}. Quality gate: ${n.passed ? 'passed' : 'failed'}. Fit ${pct(n.r.fit.score)}. Ask ${sm.ask}. ${sm.verified} verified records, ${sm.supported} claims supported by tool research, ${sm.claimed} only claimed. Open details.`;
     }
     case 'gap': return `Gap: ${n.g.title}. ${n.g.step_label}. Open the plan.`;
+    case 'terminal': return `Options via the step ${n.lines.join(' ')}: ${n.count} options, ${n.passing} pass the gate${n.gapHere ? ', and empty ground' : ''}. Select to light their routes.`;
     case 'firstread': return `Your first read, sealed: ${n.cmp.first_read.text}. Open the comparison.`;
     case 'sealed': return `Funding options are sealed until you record your first read. ${ctx.openCount || ''} open asks considered.`;
     default: return n.text || '';
@@ -340,6 +356,7 @@ function linkPath(l, P) {
   const a = g(l.from), b = g(l.to);
   let x1, y1, x2, y2;
   if (l.kind === 'matched' || l.kind === 'own') { x1 = a.x + a.w; y1 = a.y + Math.min(a.h / 2, 46); x2 = b.x; y2 = b.y + b.h / 2; }
+  else if (l.kind === 'bundle') { x1 = a.x + Math.min(a.w, 44 + (a.labelW || a.w) + 10); y1 = a.y + 22; x2 = b.x - 6; y2 = b.y + 17; }
   else if (l.kind === 'position') { x1 = a.x + a.w; y1 = a.y + Math.min(a.h / 2, 46); x2 = stationX(b) - 8; y2 = b.y + 22; }
   else { x1 = a.x + Math.min(a.w, 44 + (a.labelW || a.w) + 10); y1 = a.y + 22; x2 = b.x; y2 = b.y + Math.min(28, b.h / 2); }
   const mx = (x1 + x2) / 2;
@@ -353,7 +370,7 @@ function drawLinks(P) {
     const { d, std } = linkPath(l, P) || {};
     if (!d) continue;
     if (!el.firstChild) {
-      const title = l.kind === 'matched' ? `Tool inference: matched on ${l.phrases.map((p) => `“${p}”`).join(', ')}` : l.kind === 'addresses' ? `${l.passed ? 'Gate passed' : 'Gate failed'} · via ${l.intervention || 'this step'} · fit contribution ${pct(l.weight)}` : l.kind === 'position' ? 'Your words on this step' : l.kind === 'gap' ? 'No gate-passing option here' : '';
+      const title = l.kind === 'bundle' ? `${l.count} option${l.count === 1 ? '' : 's'} via this step, ${l.passing} pass the gate` : l.kind === 'matched' ? `Tool inference: matched on ${l.phrases.map((p) => `“${p}”`).join(', ')}` : l.kind === 'addresses' ? `${l.passed ? 'Gate passed' : 'Gate failed'} · via ${l.intervention || 'this step'} · fit contribution ${pct(l.weight)}` : l.kind === 'position' ? 'Your words on this step' : l.kind === 'gap' ? 'No gate-passing option here' : '';
       el.innerHTML = `${l.kind === 'line' ? '<path class="std"/>' : ''}<path class="halo"/><path class="main"><title>${esc(title)}</title></path>`;
     }
     el.querySelectorAll('.main,.halo').forEach((p) => p.setAttribute('d', d));
@@ -611,7 +628,7 @@ function drawMini() {
   const { x, y, k } = S.view;
   const vis = { x: -x / k, y: -y / k, w: r.width / k, h: r.height / k };
   const covers = vis.x <= E.x + 10 && vis.y <= E.y + 50 && vis.x + vis.w >= E.x + E.w - 10 && vis.y + vis.h >= E.y + E.h - 10;
-  mm.hidden = covers || r.width < 700 || document.querySelector('#railpanel[data-open="true"]') !== null;
+  mm.hidden = !S.miniOn || r.width < 700 || document.querySelector('#railpanel[data-open="true"]') !== null || document.body.dataset.stage !== 'results';
   if (mm.hidden) return;
   const W = 168, s = W / E.w, H = Math.min(150, E.h * s);
   const svg = $('#mini-svg', mm);

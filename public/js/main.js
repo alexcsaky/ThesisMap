@@ -111,8 +111,10 @@ function renderLegend() {
   const el = $('#legend');
   const pre = !state.view;
   const pref = store.get(`thesismap.legend.${pre ? 'pre' : 'post'}`);
-  el.innerHTML = `<details ${pref === 'open' || (pref == null && pre) ? 'open' : ''}><summary>Key</summary>
-    <ul class="lg">
+  // open by default only while the map is small enough that the key does not sit on the funder's words
+  const roomy = pre && (state.session?.statements.length || 0) < 3;
+  el.innerHTML = `<details ${pref === 'open' || (pref == null && roomy) ? 'open' : ''}><summary>Key</summary>
+    <ul class="lg-list">
       <li><span class="lg-word" aria-hidden="true">“</span>Your words, verbatim</li>
       <li><span class="lg-inf" aria-hidden="true"></span>Tool inference (dashed)</li>
       <li><span class="lg-fork" aria-hidden="true"><svg viewBox="0 0 26 26" width="18" height="18"><path d="M8 1v24" stroke="currentColor" stroke-dasharray="2 3" fill="none"/><path d="M8 1v6c0 3 7 3 7 6s-7 3-7 6v6" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></span>You depart: the route forks</li>
@@ -288,6 +290,7 @@ function onNode(id) {
   if (!n) return;
   if (n.kind === 'sealed') { toast(state.session.stage === 'first_read' ? 'Write your first read in the question dock and seal it to open this ground.' : 'Funding options stay sealed until you record your first read.', 'info'); return; }
   if (n.kind === 'option') { actions.openOption(n.r.id); return; }
+  if (n.kind === 'terminal') { if (n.sid && state.lastL.byId[n.sid]) onNode(n.sid); return; }
   state.selected = state.selected === id && state.panel ? null : id;
   if (!state.selected) { closePanel(); return; }
   if ((n.kind === 'step' || n.kind === 'template') && state.view) {
@@ -368,10 +371,11 @@ async function loadResults({ reveal = false, quiet = false } = {}) {
   if (state.flips.length) await applyWhatIf();
   closeTranscript();
   renderDock(state);
-  if (reveal && !isPhone()) { draw(); requestAnimationFrame(() => revealFrame()); } else draw({ frame: { all: true } });
+  draw({ frame: { all: true } });
   if (reveal) {
     toast(`${state.results.shortlist.length} open options shortlisted from ${state.results.counts.total}. ${state.results.counts.passing_close} of ${state.results.counts.close_matches} close matches pass the quality gate.`, 'ok', 6000);
-    if (!isPhone() && innerWidth > 1100) setTimeout(() => { if (!state.panel) openShortlist(); draw({ frame: { all: true } }); }, 4200);
+    $('#btn-shortlist').classList.add('pulse');
+    setTimeout(() => $('#btn-shortlist').classList.remove('pulse'), 4000);
   }
 }
 async function startSession(persona = null) {

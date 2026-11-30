@@ -143,8 +143,15 @@ export function layout(p) {
     const cmp = results.comparison;
     if (cmp) {
       const lines = clampLines(wrapText(cmp.first_read.text, FONT.read, B.options.w - 40), 6);
-      const h = 58 + lines.length * 21 + 40;
-      put({ id: 'firstread', kind: 'firstread', band: 'options', x: B.options.x, y: 0, w: B.options.w, h, lines, cmp });
+      const names = (arr) => arr.map((x) => x.name).join(', ');
+      const rows = [
+        ['Both', cmp.agree.length ? names(cmp.agree) : 'none in common', 'both'],
+        ['Tool adds', cmp.tool_only.length ? names(cmp.tool_only) : 'nothing new', 'tool'],
+        ['Only you', cmp.funder_only.length ? names(cmp.funder_only) : 'nothing', 'you'],
+      ].map(([k, v, cls]) => ({ k, cls, lines: clampLines(wrapText(v, '500 12px "Inter Variable", sans-serif', B.options.w - 112), 2) }));
+      const rowsH = rows.reduce((a, r) => a + r.lines.length * 16 + 6, 0);
+      const h = 58 + lines.length * 21 + 18 + rowsH + 12;
+      put({ id: 'firstread', kind: 'firstread', band: 'options', x: B.options.x, y: 0, w: B.options.w, h, lines, rows, cmp });
       oy = h + 28;
     }
     const items = [];
@@ -163,67 +170,62 @@ export function layout(p) {
         paths.push({ sid, w: pth.contrib ?? pth.score ?? 0.5, pth });
       }
       const best = paths.reduce((m, x) => (!m || x.w > m.w ? x : m), null);
-      const lines = clampLines(wrapText(it.r.opportunity.title, FONT.opt, B.options.w - 58), 2);
-      entries.push({ kind: 'option', it, paths, best, lines, h: 16 + lines.length * 18 + 52 });
+      const lines = clampLines(wrapText(it.r.opportunity.title, FONT.opt, B.options.w - 72), 2);
+      const sm = optionSummary(it.r);
+      const named = (results.comparison?.named || []).some((x) => x.id === it.r.id);
+      const flags = [];
+      if (it.r.fallback) flags.push(['fb', 'possibly low quality · only close match']);
+      else if (it.r.gate.passed && it.r.gate.little_public_record && !sm.verified) flags.push(['lpr', 'little public record · claims only']);
+      if (it.r.opportunity.private) flags.push(['priv', 'your data · local']);
+      if (named) flags.push(['fr', 'you named this']);
+      entries.push({ kind: 'option', it, paths, best, lines, flags, h: 16 + lines.length * 18 + 54 + (flags.length ? 18 : 0) });
     }
     for (const g of results.gaps || []) {
       const sid = `s:${g.template}:${g.step}`;
       if (!byId[sid]) continue;
-      const lines = clampLines(wrapText(g.title, FONT.gap, B.options.w - 40), 2);
-      entries.push({ kind: 'gap', g, sid, best: { sid }, lines, h: 46 + lines.length * 17 + 26 });
+      const lines = clampLines(wrapText(g.title, FONT.gap, B.options.w - 54), 2);
+      entries.push({ kind: 'gap', g, sid, best: { sid }, lines, h: 46 + lines.length * 17 + 30 });
     }
+    // Group the options band by the station each option mainly serves, in the order of the stations. One
+    // bundled route runs from each station to its group; single routes appear only when something is
+    // highlighted. Stations stay compact, so every threat model fits on screen at once.
     const centre = (sid) => byId[sid].y + byId[sid].h / 2;
-    const placeAll = () => {
-      for (const e of entries) {
-        if (e.kind === 'gap') e.anchor = centre(e.sid) + 0.5;
-        else if (e.paths.length) {
-          const wsum = e.paths.reduce((a, x) => a + x.w, 0) || 1;
-          // lean towards the strongest path so each option sits near the station it mainly serves
-          e.anchor = 0.6 * centre(e.best.sid) + 0.4 * (e.paths.reduce((a, x) => a + centre(x.sid) * x.w, 0) / wsum);
-        } else e.anchor = 1e6 + (e.it.rank || 50);
-      }
-      entries.sort((a, b) => a.anchor - b.anchor || (a.it?.rank ?? 99) - (b.it?.rank ?? 99));
-      let cursor = oy;
-      for (const e of entries) { e.top = Math.max(cursor, e.anchor - e.h / 2); cursor = e.top + e.h + 10; }
-    };
-    const shiftGroup = (g, dy) => {
-      if (!dy) return;
-      g.top += dy; g.tnode.y += dy;
-      for (const s of g.steps) s.y += dy;
-    };
-    placeAll();
-    // Space the stations out like a transit line: each step keeps its place in the argument, but slides down
-    // to sit level with the first of the options it mainly serves, so most routes run nearly flat. Options
-    // stay where they were stacked. One pass, no feedback loop.
-    let prevBottom = -Infinity;
-    for (const g of groups) {
-      const dy0 = Math.max(0, prevBottom + 40 - g.top);
-      shiftGroup(g, dy0);
-      let cursor = g.steps.length ? g.steps[0].y : g.top;
-      for (const s of g.steps) {
-        const mine = entries.filter((e) => e.best?.sid === s.id);
-        const want = mine.length ? Math.min(...mine.map((e) => e.top + Math.min(28, e.h / 2))) - 22 : cursor;
-        s.y = Math.max(cursor, want);
-        cursor = s.y + s.h + 6;
-      }
-      if (g.steps.length) {
-        const first = g.steps[0].y;
-        g.tnode.y = Math.max(g.tnode.y, first + 22 - g.tnode.h / 2);
-        g.top = Math.min(first, g.tnode.y);
-        g.h = Math.max(cursor - 6, g.tnode.y + g.tnode.h) - g.top;
-      }
-      prevBottom = g.top + g.h;
-    }
+    const bySid = new Map();
     for (const e of entries) {
-      if (e.kind === 'option') {
-        const r = e.it.r;
-        const n = put({ id: `o:${r.id}`, kind: 'option', band: 'options', x: B.options.x, y: e.top, w: B.options.w, h: e.h, lines: e.lines, r, rank: e.it.rank, failedList: e.it.failedList, passed: r.gate.passed, fallback: !!r.fallback });
-        for (const pth of e.paths) links.push({ id: `${pth.sid}>${n.id}`, kind: 'addresses', from: pth.sid, to: n.id, weight: pth.w, passed: r.gate.passed, template: byId[pth.sid].template, intervention: pth.pth.intervention_name, primary: pth === e.best });
-      } else {
-        const g = e.g;
-        const n = put({ id: `g:${g.template}:${g.step}`, kind: 'gap', band: 'options', x: B.options.x, y: e.top, w: B.options.w, h: e.h, lines: e.lines, g, gapIndex: results.gaps.indexOf(g) });
-        links.push({ id: `${e.sid}>${n.id}`, kind: 'gap', from: e.sid, to: n.id, template: byId[e.sid].template });
+      const sid = e.it?.failedList ? 'failed' : e.best?.sid || 'none';
+      if (!bySid.has(sid)) bySid.set(sid, []);
+      bySid.get(sid).push(e);
+    }
+    const rankKey = (k) => (k === 'failed' ? 2e9 : k === 'none' ? 1e9 : centre(k));
+    const order = [...bySid.keys()].sort((x, y) => rankKey(x) - rankKey(y));
+    let cursor = oy;
+    for (const sid of order) {
+      const list = bySid.get(sid).sort((x, y) => (x.kind === 'gap' ? -1 : y.kind === 'gap' ? 1 : 0) || (x.it?.rank ?? 999) - (y.it?.rank ?? 999) || (x.it?.failedIndex ?? 0) - (y.it?.failedIndex ?? 0));
+      const opts = list.filter((e) => e.kind === 'option');
+      const passing = opts.filter((e) => e.it.r.gate.passed).length;
+      const gapHere = list.some((e) => e.kind === 'gap');
+      const step = byId[sid];
+      // the group starts level with its station if there is room, otherwise right after the previous group
+      const top = Math.max(cursor, step ? centre(sid) - 17 : cursor);
+      const label = sid === 'failed' ? 'Close fits that failed the quality gate' : step ? `Via “${step.data.text}”` : 'Other options';
+      const tlines = clampLines(wrapText(label, '650 12px "Inter Variable", sans-serif', B.options.w - 24), 2);
+      const th = 14 + tlines.length * 16 + 18;
+      const tn = put({ id: `x:${sid}`, kind: 'terminal', band: 'options', x: B.options.x, y: top, w: B.options.w, h: th, lines: tlines, sid, template: step?.template, count: opts.length, passing, gapHere, failedGroup: sid === 'failed' });
+      if (step) links.push({ id: `${sid}>${tn.id}`, kind: 'bundle', from: sid, to: tn.id, template: step.template, count: opts.length, passing, gapHere });
+      let y = top + th + 8;
+      for (const e of list) {
+        if (e.kind === 'option') {
+          const r = e.it.r;
+          const n = put({ id: `o:${r.id}`, kind: 'option', band: 'options', x: B.options.x + 14, y, w: B.options.w - 14, h: e.h, lines: e.lines, flags: e.flags, r, rank: e.it.rank, failedList: e.it.failedList, passed: r.gate.passed, fallback: !!r.fallback, group: tn.id });
+          for (const pth of e.paths) links.push({ id: `${pth.sid}>${n.id}`, kind: 'addresses', from: pth.sid, to: n.id, weight: pth.w, passed: r.gate.passed, template: byId[pth.sid].template, intervention: pth.pth.intervention_name, primary: pth === e.best });
+        } else {
+          const g = e.g;
+          const n = put({ id: `g:${g.template}:${g.step}`, kind: 'gap', band: 'options', x: B.options.x + 14, y, w: B.options.w - 14, h: e.h, lines: e.lines, g, gapIndex: results.gaps.indexOf(g), group: tn.id });
+          links.push({ id: `${e.sid}>${n.id}`, kind: 'gap', from: e.sid, to: n.id, template: byId[e.sid].template });
+        }
+        y += e.h + 8;
       }
+      cursor = y + 22;
     }
   }
 

@@ -39,8 +39,8 @@ export function shortlistHtml(state) {
   };
   return `<div class="sheet shortlist">
     <div class="sh-k">Ranked shortlist</div>
-    <h2 class="sh-title">${R.counts.passing_close} of ${R.counts.close_matches} close matches pass the quality gate</h2>
-    <p class="sh-sub">${R.counts.total} open opportunities considered · ranked by the gate first, then by fit to your threat models.${state.whatIf ? ' <b>Showing the what-if preview.</b>' : ''}</p>
+    <h2 class="sh-title">${R.shortlist.length} shortlisted for you</h2>
+    <p class="sh-sub">From ${R.counts.total} open opportunities: ${R.counts.close_matches} fit your threat models closely, ${R.counts.passing_close} of those pass the quality gate, and these are the ${R.shortlist.length} that fit best. Ranked by the gate first, then by fit.${state.whatIf ? ' <b>Showing the what-if preview.</b>' : ''}</p>
     ${R.fallback_used ? '<div class="banner warn" role="alert"><b>No option that fits passed the quality gate.</b> These are the closest fits, flagged: possibly low quality, but the only close matches. Read each gate result before relying on any of them.</div>' : ''}
     ${f ? `<div class="filter-note">Showing options connected to ${esc(f.label)} <button type="button" class="linkish" id="sl-clear">Show all</button></div>` : ''}
     <ol class="sl">${list.map((x) => row(x, R.shortlist.indexOf(x) + 1)).join('') || '<li class="empty">No shortlisted option connects to this. Look for empty ground on the map: it marks a gap.</li>'}</ol>
