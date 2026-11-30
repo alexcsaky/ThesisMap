@@ -73,7 +73,7 @@ function paint() {
     return `<tr class="${d ? 'weak' : ''}">
       <td data-l="#"><span class="rank">${n + 1}</span></td>
       <td data-l="Grant"><a class="t-title" href="#/paper/${encodeURIComponent(i.id)}">${esc(i.title)}</a><span class="sub">${esc(k.template)} · ${esc(k.step)}</span></td>
-      <td data-l="Amount" class="r num nowrap">${money(i.amount)}${i.co_funding_needed ? '<span class="sub">co-funding needed</span>' : ''}${(() => { const it = state.results.shortlist.find((y) => y.id === i.id); const min = it?.opportunity.amount?.min; return it && gateLabel(it.gate).cls === 'unknown' && min && i.amount > min ? `<span class="sub" style="color:var(--caution)">diligence waived at ${money(min)}</span>` : ''; })()}</td>
+      <td data-l="Amount" class="r num nowrap">${money(i.amount)}${i.co_funding_needed ? '<span class="sub">co-funding needed</span>' : ''}${(() => { const it = state.results.shortlist.find((y) => y.id === i.id); const min = it?.opportunity.amount?.min; const lim = state.config?.gate?.small_ask_without_record_usd; if (!it || gateLabel(it.gate).cls !== 'unknown') return ''; return lim && i.amount > lim ? `<span class="sub" style="color:var(--caution)">waiver at ${money(min)}; above the ${money(lim)} ceiling</span>` : '<span class="sub">passed by waiver</span>'; })()}</td>
       <td data-l="Of budget" class="r num">${pct(i.amount / pf.budget)}</td>
       <td data-l="Mandate fit" class="r num">${Math.round(i.fit * 100)}</td>
       <td data-l="Others likely to fund">${esc(i.others_likely.level)}${i.others_likely.reasons.length ? `<span class="sub">${esc(i.others_likely.reasons.join('; '))}</span>` : ''}</td>
@@ -108,9 +108,10 @@ function paint() {
   ${bar}
   ${(() => {
     const limit = state.config?.gate?.small_ask_without_record_usd;
-    const over = items.filter((i) => { const it = state.results.shortlist.find((y) => y.id === i.id); return it && gateLabel(it.gate).cls === 'unknown' && limit && i.amount > limit; });
-    const sum = over.reduce((a, i) => a + i.amount, 0);
-    return over.length ? `<div class="banner" style="margin-top:14px"><b>${money(sum)} of the proposal (${plural(over.length, 'grant')}) sits above the ${money(limit)} small-ask waiver.</b> These grants passed diligence only because their minimum ask is small; nothing about the teams has been verified, and at the proposed size the waiver would not apply. Marked <span style="color:var(--caution)">“diligence waived”</span> below. Treat them as the committee's call, not the tool's.</div>` : '';
+    const waived = items.filter((i) => { const it = state.results.shortlist.find((y) => y.id === i.id); return it && gateLabel(it.gate).cls === 'unknown'; });
+    const over = waived.filter((i) => limit && i.amount > limit);
+    const sumW = waived.reduce((a, i) => a + i.amount, 0), sumO = over.reduce((a, i) => a + i.amount, 0);
+    return waived.length ? `<div class="banner" style="margin-top:14px"><b>${plural(waived.length, 'grant')} (${money(sumW)}) passed diligence only by the small-ask waiver; ${over.length} of them (${money(sumO)}) ${over.length === 1 ? 'is' : 'are'} sized above its ${money(limit)} ceiling.</b> Nothing about these teams has been verified, and above the ceiling the waiver would not apply. They are marked in the positions below. Treat them as the committee's call, not the tool's.</div>` : '';
   })()}
   ${(() => {
     const latest = new Map();
