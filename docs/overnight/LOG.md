@@ -62,3 +62,4 @@
 - 03:07 Same-origin check: across all ten screens the page makes 50 requests, all to its own server; ui-check now fails on any request to another origin.
 - 03:09 Rendering safety probe: a private application with markup and a javascript: link in every field renders as plain text on the Pipeline, Overview, Map, Portfolio, Data and its own page; ui-check now runs this probe on every full run (in its temporary state, removed afterwards).
 - 03:11 Reload mid-thesis: the conversation was already restored from the server; an unsent draft is now kept in this browser per thesis and put back when the Thesis screen opens (cleared once sent; a convenience only, never the record).
+- 03:12 Thesis panel says how each inference was made: threat-model matches "Matched by keyword rules" or "Read by Claude, checked against keyword rules"; each crux stance "you chose this", "read from your words by Claude" or "by keyword rules".

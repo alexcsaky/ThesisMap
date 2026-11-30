@@ -320,6 +320,9 @@ function drawPanel(s) {
     tm = confirmed.map((ft) => item(`tm:${ft.id}:${ft.status}`, `<div class="tm-mini${ft.status === 'rejected' ? ' is-rejected' : ''}"><span class="tm-name">${esc(templateName(ft.id))}</span><span class="badge outline">${esc(STATUS[ft.status] || ft.status)}</span></div>`)).join('');
   } else if (s.matches?.length && stageIdx >= 2) {
     tm = s.matches.slice(0, 4).map((m) => item(`m:${m.template}`, `<div class="tm-mini"><span class="tm-name">${esc(m.name || templateName(m.template))}</span><span class="tm-pct">${Math.round(m.score * 100)}%</span></div><div class="mbar"><span style="width:${Math.round(m.score * 100)}%"></span></div>`)).join('');
+    // Say how the matches were made: keyword rules, or Claude's reading checked against the keywords.
+    const how = s.matches.some((m) => /llm/.test(m.method || '')) ? 'Read by Claude, checked against keyword rules' : 'Matched by keyword rules';
+    tm += `<div class="tp-how faint xs">${esc(how)}</div>`;
   }
 
   // cruxes: every step the funder took a position on, with their words and reasoning
@@ -329,8 +332,9 @@ function drawPanel(s) {
     const stance = s.funder.templates.find((x) => x.id === st.ref?.template)?.steps?.[st.ref?.step];
     const reason = s.statements.find((x) => x.kind === 'crux_reason' && x.ref?.template === st.ref?.template && x.ref?.step === st.ref?.step);
     const inf = s.inferences.find((x) => x.kind === 'reasoning_check' && x.template === st.ref?.template && x.step === st.ref?.step);
+    const how = { choice: 'you chose this', llm: 'read from your words by Claude', keywords: 'read from your words by keyword rules' }[[...s.inferences].reverse().find((x) => x.kind === 'crux_stance' && x.template === st.ref?.template && x.step === st.ref?.step)?.method] || '';
     return item(`cx:${st.id}:${reason?.id || ''}`, `<div class="cx-head"><span class="cx-step">${esc(step?.label || st.ref?.step || '')}</span>${stance ? `<span class="th-stance th-stance-${esc(stance)}">${esc(stanceLabel(stance))}</span>` : ''}</div>
-      <div class="cx-tmpl faint xs">${esc(t?.name || '')}</div>
+      <div class="cx-tmpl faint xs">${esc(t?.name || '')}${how ? ` · ${esc(how)}` : ''}</div>
       <div class="quote words">${esc(st.text)}</div>
       ${reason ? `<div class="quote words cx-reason">${esc(reason.text)}</div>` : ''}
       ${inf ? `<div class="cx-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span> ${esc(inf.text)}</div>` : ''}`);
