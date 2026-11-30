@@ -32,7 +32,8 @@ function peopleHtml(people) {
     return { kind, title, rows: [...byWork.values()] };
   }).filter((g) => g.rows.length);
   return groups.map((g) => {
-    const rows = g.rows.map((r) => `<div><b>${r.names.map(esc).join(', ')}</b> · ${esc(r.basis)} ${link(r.url, 'source')}</div>`).join('');
+    const failedUrls = new Set((state.results?.gate_failed_close || []).map((x) => x.opportunity.source_url));
+    const rows = g.rows.map((r) => `<div><b>${r.names.map(esc).join(', ')}</b> · ${esc(r.basis)} ${link(r.url, 'source')}${failedUrls.has(r.url) ? ' <span class="st fail">their listing failed diligence</span>' : ''}</div>`).join('');
     return g.kind === '*' ? `<details><summary>${esc(g.title)} · ${g.rows.reduce((a, r) => a + r.names.length, 0)}</summary>${rows}</details>` : `<div class="kicker" style="margin:10px 0 2px;font-size:10px">${esc(g.title)}</div>${rows}`;
   }).join('');
 }
@@ -51,7 +52,7 @@ function paint() {
       <div class="ref">Unfilled mandate ${i + 1} · missing kind of work: ${esc(g.intervention_name.toLowerCase())} · on the step “${esc(g.step_label)}” (${esc(g.template_name)})</div>
       <h2 id="gap-${i}">${esc(g.title)}</h2>
       <p class="doc-body" style="font-size:15px">${esc(g.what)}</p>
-      <p class="small"><b>Why it is unfilled.</b> ${esc(g.why_gap)}${(() => { const n = state.results.shortlist.filter((x) => x.fit.paths.some((p) => p.template === g.template && p.step === g.step)).length; return n ? ` The pipeline does hold ${n} ${n === 1 ? 'opportunity' : 'opportunities'} on this step through other kinds of work; what is missing is ${esc(g.intervention_name.toLowerCase())}.` : ''; })()}</p>
+      <p class="small"><b>Why it is unfilled.</b> ${esc(String(g.why_gap || '').replace(/\b1 open options that pass\b/, '1 open option that passes').replace(/\(1 including those that fail it\)/, '(1 including any that fail it)'))}${(() => { const n = state.results.shortlist.filter((x) => x.fit.paths.some((p) => p.template === g.template && p.step === g.step)).length; return n ? ` The pipeline does hold ${n} ${n === 1 ? 'opportunity' : 'opportunities'} on this step through other kinds of work; what is missing is ${esc(g.intervention_name.toLowerCase())}.` : ''; })()}</p>
       <div class="kicker" style="margin:14px 0 4px">Draft terms of reference</div>
       <ol>${g.first_steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
       <dl class="facts"><dt>Indicative cost</dt><dd>${esc(g.cost)}</dd><dt>Who could do it</dt><dd>${esc(g.profile)}</dd><dt>Search</dt><dd><a href="#/pipeline/beyond/${encodeURIComponent(g.intervention_name.toLowerCase().split(/[ (]/).slice(0, 2).join(' '))}">Search every open listing for ${esc(g.intervention_name.toLowerCase())}</a></dd><dt>Supply now</dt><dd class="num">${g.supply_passing} open ${g.supply_passing === 1 ? 'option passes' : 'options pass'} diligence; ${g.supply_any} in all, counting those that fail</dd></dl>
