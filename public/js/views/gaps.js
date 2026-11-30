@@ -91,7 +91,8 @@ export async function render(host, { query }) {
       </header>
 
       <section class="gp-sec gp-why" aria-labelledby="gp-why-h">
-        <h3 id="gp-why-h">Why it is a gap</h3>
+        <h3 id="gp-why-h">Why this kind of work is a gap</h3>
+        ${onStep(g)?.passing ? `<p class="gp-p gp-why-sub">The gap is ${esc(lc(g.intervention_name))} on this step. The step itself is covered by ${num(onStep(g).passing)} gate-passing options doing other kinds of work.</p>` : ''}
         <div class="gp-figs">
           <div class="gp-fig"><div class="gp-fig-v">${num(g.supply_passing)}</div><div class="gp-fig-l">open options for ${esc(lc(g.intervention_name))} that pass the gate</div></div>
           <div class="gp-fig"><div class="gp-fig-v">${num(g.supply_any)}</div><div class="gp-fig-l">open options for ${esc(lc(g.intervention_name))}, of any quality</div></div>

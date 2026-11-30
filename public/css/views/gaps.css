@@ -104,3 +104,4 @@
 .gp-group { grid-column: 1 / -1; }
 .gp-group .gp-av { background: var(--accent-soft); color: var(--accent-ink); }
 .gp-av-group svg { width: 15px; height: 15px; }
+.gp-why-sub { margin: -2px 0 12px; color: var(--muted); }
