@@ -291,3 +291,8 @@ details.disclose[open] > summary::before { transform: rotate(45deg); }
 .tabs.fade-l.fade-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
 .cov-note { margin-bottom: 16px; }
 @media (max-width: 760px) { body:has(.op-sticky:not([hidden])) .toasts { bottom: 84px; } }
+
+/* A library keyword the match rests on that is not the funder's exact words: plain, dashed, never in the serif of their words. */
+.tool-kw { font-size: .92em; padding: 0 5px; border: 1px dashed var(--line-strong, var(--line)); border-radius: 3px; color: var(--muted); white-space: nowrap; }
+.mp-phrases .tool-kw { margin: 0 4px 2px 0; display: inline-block; }
+.mp-phrases .tool-kw:first-child { margin-left: 4px; }

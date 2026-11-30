@@ -125,3 +125,13 @@ export function checkName(c) {
 
 // Library text shown on screen in British English where the source data uses American spelling.
 export const british = (t) => String(t ?? '').replace(/\badvisor(s?)\b/g, 'adviser$1').replace(/\bAdvisor(s?)\b/g, 'Adviser$1');
+
+// A phrase a threat-model match rests on: shown as the funder's words only when they actually wrote it;
+// otherwise it is a library keyword matched loosely ("deployed internally" for "internal deployment") and says so.
+const normWords = (t) => String(t || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ');
+export const saidVerbatim = (p, said) => !!said && normWords(said).includes(normWords(p).trim());
+export function phraseChip(p, said) {
+  return saidVerbatim(p, said)
+    ? `<span class="quote-inline">${esc(p)}</span>`
+    : `<span class="tool-kw" title="A keyword from the threat-model library, matched loosely to your words; not your exact words">${esc(p)}</span>`;
+}

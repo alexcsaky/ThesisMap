@@ -1,7 +1,7 @@
 // Map: the funder's own words -> threat models (tool inference) -> steps (with their stance) -> options.
 // Nodes are HTML buttons laid out in four columns; edges are drawn in an SVG layer measured from the DOM,
 // so text stays crisp at any width. Selecting a node highlights its paths and fills the linked panel.
-import { $, $$, esc, fmtDateTime, plural, emptyState, fitMeter, gateBadge, gateBadgeFor, gateDots, privateBadge, srcLink, stanceLabel, isGateException } from '../util.js';
+import { $, $$, esc, fmtDateTime, plural, emptyState, fitMeter, gateBadge, gateBadgeFor, gateDots, privateBadge, srcLink, stanceLabel, isGateException, phraseChip } from '../util.js';
 import { icon } from '../icons.js';
 import { getResults, templateName, state } from '../api.js';
 import { href } from '../shell.js';
@@ -312,7 +312,7 @@ export async function render(host, { query }) {
       body = `<blockquote class="words quote mp-words">${marked}</blockquote>
         ${hits.length ? '<p class="mp-hitnote"><mark class="mp-hit">Marked</mark> words are what the threat-model match rests on.</p>' : ''}
         <div class="mp-meta">${icon('clock')}Said ${esc(fmtDateTime(n.at))}</div>
-        ${tmpl.length ? `<div class="mp-sec"><h3>Matched to threat models</h3><div class="inference mp-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span><ul class="mp-list">${tmpl.map((e) => { const t = byId.get(e.to); return `<li><button class="link-btn" type="button" data-go="${esc(t.id)}">${esc(t.text)}</button>${e.phrases?.length ? `<div class="mp-sub mp-phrases">Matched on ${e.phrases.map((p) => `<span class="quote-inline">${esc(p)}</span>`).join('')}</div>` : ''}</li>`; }).join('')}</ul></div></div>` : ''}
+        ${tmpl.length ? `<div class="mp-sec"><h3>Matched to threat models</h3><div class="inference mp-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span><ul class="mp-list">${tmpl.map((e) => { const t = byId.get(e.to); return `<li><button class="link-btn" type="button" data-go="${esc(t.id)}">${esc(t.text)}</button>${e.phrases?.length ? `<div class="mp-sub mp-phrases">Matched on ${e.phrases.map((p) => phraseChip(p, n.text)).join('')}</div>` : ''}</li>`; }).join('')}</ul></div></div>` : ''}
         ${pos.length ? `<div class="mp-sec"><h3>Your answer on</h3><ul class="mp-list">${pos.map((e) => { const s = byId.get(e.to); return `<li class="mp-step">${stanceGlyph(s.state)}<span><button class="link-btn" type="button" data-go="${esc(s.id)}">${esc(s.text)}</button><span class="mp-sub">${esc(templateName(s.template))} · ${esc(stanceLabel(s.state))}</span></span></li>`; }).join('')}</ul></div>` : ''}`;
       const ts = [...new Set(tmpl.map((e) => byId.get(e.to)?.template).concat(pos.map((e) => byId.get(e.to)?.template)).filter(Boolean))];
       if (ts.length === 1) pipeQuery = { template: ts[0] };

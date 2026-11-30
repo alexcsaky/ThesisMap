@@ -1,6 +1,6 @@
 // Thesis: the conversation on the left, the live thesis panel on the right (Rogo-style).
 // The server owns the conversation (src/elicitation.js); this view renders turns and posts replies.
-import { $, $$, esc, link, money, fmtTime, fmtDateTime, stanceLabel } from '../util.js';
+import { $, $$, esc, link, money, fmtTime, fmtDateTime, stanceLabel, phraseChip, saidVerbatim } from '../util.js';
 import { icon, brandMark } from '../icons.js';
 import { state, onChange, emit, reply, newSession, templateName, filtersInForce, filterItems, removeFilter } from '../api.js';
 import { toast } from '../shell.js';
@@ -273,10 +273,11 @@ function confirmHtml(c, live) {
   const offered = new Set(c.options.map((o) => o.id));
   const notOffered = (state.library?.templates || []).filter((t) => !offered.has(t.id)).map((t) => ({ id: t.id, name: t.name, one_line: t.one_line || '', score: 0, phrases: [] }));
   const folded = [...c.options.filter(none), ...notOffered];
+  const saidAll = (state.session?.statements || []).map((x) => x.text).join(' \n ');
   const optHtml = (o) => `<div class="tm-opt" data-id="${esc(o.id)}">
       <div class="tm-row"><span class="tm-name">${esc(o.name)}</span><span class="tm-score" title="How closely your words match this threat model">${icon('target')}${Math.round(o.score * 100)}% match</span></div>
       <p class="tm-line">${esc(o.one_line || '')}</p>
-      <div class="tm-words">${o.phrases.length ? `<span class="muted xs">Rests on your words</span> ${o.phrases.map((p) => `<span class="quote-inline">${esc(p)}</span>`).join(' ')}` : '<span class="muted xs">No direct overlap with your words.</span>'}</div>
+      <div class="tm-words">${o.phrases.length ? `<span class="muted xs">${o.phrases.every((p) => saidVerbatim(p, saidAll)) ? 'Rests on your words' : 'Matched on'}</span> ${o.phrases.map((p) => phraseChip(p, saidAll)).join(' ')}` : '<span class="muted xs">No direct overlap with your words.</span>'}</div>
       ${o.why ? `<p class="tm-why"><span class="muted">Claude's reason:</span> ${esc(o.why)}</p>` : ''}
       ${live ? `<div class="seg" role="group" aria-label="Does ${esc(o.name)} fit?">${['fits', 'partly', 'no'].map((v) => `<button type="button" data-v="${v}" aria-pressed="${state.statuses[o.id] === v}">${{ fits: 'Fits', partly: 'Partly', no: "Doesn't fit" }[v]}</button>`).join('')}</div>` : ''}
     </div>`;
