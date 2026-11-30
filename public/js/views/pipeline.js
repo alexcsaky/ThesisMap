@@ -15,12 +15,14 @@ const stageOf = (id) => decisionFor(id)?.decision || 'open';
 export function render(root, params) {
   el = root;
   if (params[0] === 'map') tab = 'map';
+  const anchor = ['policy', 'beyond'].includes(params[0]) ? params[0] : null;
   if (!state.results) {
     el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 03 · Diligence</div><h1>Pipeline</h1></div></div>${state.resultsError ? `<div class="banner fail"><b>The pipeline could not be built.</b> ${esc(state.resultsError)}</div>` : skeleton(8)}`;
     if (!state.resultsError) loadResults();
     return;
   }
   paint();
+  if (anchor) requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ block: 'start' }));
 }
 export function update(what) {
   if (!el || !document.body.contains(el)) return false;
@@ -112,7 +114,8 @@ function paint() {
   <section class="sec"><div class="sec-head"><span class="no">B</span><h2>Declined at diligence</h2><span class="aside">Close to the mandate, but at least one check failed</span></div>
     <p class="plain">Shown so the gate can be second-guessed. Open a paper to see which check failed and why.</p>
     ${R.gate_failed_close.length ? tableHtml(R.gate_failed_close, true) : '<p class="empty-line">None: every close match passed diligence.</p>'}</section>
-  <section class="sec" id="beyond"><div class="sec-head"><span class="no">C</span><h2>Beyond the pipeline</h2><span class="aside">Any open opportunity, ranked against this mandate</span></div>
+  ${policyHtml()}
+  <section class="sec" id="beyond"><div class="sec-head"><span class="no">D</span><h2>Beyond the pipeline</h2><span class="aside">Any open opportunity, ranked against this mandate</span></div>
     <p class="plain">Search all ${c.total} open opportunities and open a committee paper for any of them. Its diligence and fit are computed against this mandate, and a decision on it is minuted as outside the shortlist.</p>
     <div class="search-row"><label class="sr" for="opp-q">Search open opportunities</label><input type="search" id="opp-q" placeholder="Search titles, organisations, applicants…" value="${esc(beyond.q)}" autocomplete="off">
       <button type="button" class="btn sm" id="opp-claude" aria-pressed="${beyond.researched === 'claude'}">Researched with Claude</button></div>
@@ -130,6 +133,34 @@ function paint() {
   $$('[data-stage]', el).forEach((b) => b.addEventListener('click', () => { stage = b.dataset.stage; paint(); $(`[data-stage="${stage}"]`, el)?.focus({ preventScroll: true }); }));
   $('#fclear')?.addEventListener('click', () => { filter = null; paint(); $('[data-tab="table"]', el)?.focus({ preventScroll: true }); });
   if (tab === 'map') drawMap(R.map);
+}
+
+// ---------- the diligence policy, read live from config/ranking.json ----------
+function policyHtml() {
+  const g = state.config?.gate;
+  if (!g) return '';
+  const on = g.track_record_signals || {};
+  const signals = [
+    on.verified_prior_grant && `a verified earlier grant of at least ${money(g.min_prior_grant_usd)}`,
+    on.platform_donations && `at least ${money(g.min_platform_donations_usd)} already moved to the team on a funding platform`,
+    on.public_endorsement && 'a public, named endorsement',
+    on.reliability_score && `an external reliability score of ${g.reliability_min_score} or more`,
+    on.research_supported_claim && 'a claim supported by tool research',
+    on.delivered_past_project && 'an earlier funded project that reported back',
+  ].filter(Boolean);
+  const r = g.research || {};
+  const rows = [
+    ['Ask stated', g.require_ask_specified ? 'The listing must state what it asks for.' : 'Not required.'],
+    ['Ask without a record', `A team with no verified funding record may ask for up to ${money(g.max_ask_without_verified_record_usd)}.`],
+    ['Ask with a record', `A team with a record may ask for up to ${g.max_ask_to_largest_verified_funding_ratio} times its largest verified funding.`],
+    ['Track record', `At least ${g.min_verified_track_record_signals} verified ${g.min_verified_track_record_signals === 1 ? 'signal' : 'signals'}: ${signals.join('; ')}.`],
+    ['Small-ask waiver', g.small_ask_without_record_usd ? `Minimum asks of ${money(g.small_ask_without_record_usd)} or less pass the track-record check without a record. Shown as “passed with waiver”: nothing about the team has been verified.` : 'Off.'],
+    ['Undecided checks', `A check that cannot be decided counts as ${esc(g.unknown_is === 'fail' ? 'a fail' : g.unknown_is)}.`],
+    ['Research checks', [r.delivery_check && `where earlier funded projects exist, at least ${Math.round((r.min_delivery_rate ?? 0) * 100)}% must have reported back`, r.contradicted_claims_fail && `a claim contradicted by research fails the option${r.contradicted_claims_fail === 'llm_only' ? ' (research run with Claude only)' : ''}`, r.review_in_gate && `the reviewer panel's median must be at least ${r.min_review_median} of 5${r.review_in_gate === 'llm_only' ? ' (Claude only)' : ''}`].filter(Boolean).join('; ').replace(/^./, (ch) => ch.toUpperCase()) + '.'],
+  ];
+  return `<section class="sec" id="policy"><div class="sec-head"><span class="no">C</span><h2>Diligence policy</h2><span class="aside">The rules every opportunity is held to</span></div>
+    <p class="plain">Quality is a gate, not a weight: an opportunity passes only if no applicable check fails, and only then is its fit to the mandate considered. These are the settings in force now, read from <code>config/ranking.json</code>; section 08 tests how this policy would have done on past grants.</p>
+    <div class="table-wrap"><table class="ledger stack"><tbody>${rows.map(([k, v], i) => `<tr><td data-l="Rule" style="width:26%"><span class="rank" style="margin-right:8px">${i + 1}</span><b>${esc(k)}</b></td><td data-l="Setting">${v}</td></tr>`).join('')}</tbody></table></div></section>`;
 }
 
 // ---------- beyond the pipeline: search every open opportunity ----------
