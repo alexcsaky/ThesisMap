@@ -113,17 +113,21 @@ function onKey(e) {
 /** Show a beat and resolve when the demo may move on (dwell in Auto, Next in Step). */
 export async function beat(def) {
   if (!root) return;
-  let el = await waitFor(def);
+  // The live beat goes to its screen only while the viewer is with it; if they have gone Back, it waits for them.
+  const withViewer = () => view >= beats.length - 1;
+  let el = await waitFor(def, 240000, null, withViewer);
   if (!root) return;
-  if (def.settle) { await sleep(def.settle); el = await waitFor(def); if (!root) return; }
+  if (def.settle) { await sleep(def.settle); el = await waitFor(def, 240000, null, withViewer); if (!root) return; }
   // Remember where the beat was shown, so Back can return to it from another screen.
   // A caption may be computed from the data on screen (figures are never typed into the script).
   const caption = typeof def.caption === 'function' ? def.caption() : def.caption;
-  beats.push({ ...def, caption, route: def.route || location.hash }); view = beats.length - 1;
-  await show(beats[view], el);
+  // If the viewer has gone Back while this beat was arriving, it waits for them: Next walks forward to it.
+  const behind = view < beats.length - 1;
+  beats.push({ ...def, caption, route: def.route || location.hash });
+  if (!behind) { view = beats.length - 1; await show(beats[view], el); } else drawDots();
   await new Promise((resolve) => {
     release = resolve;
-    if (mode === 'auto') autoDwell(view);
+    if (mode === 'auto' && !behind) autoDwell(view);
   });
 }
 async function autoDwell(i) {
@@ -141,19 +145,28 @@ function done() { if (release) { const r = release; release = null; r(); } }
 function next() {
   if (!root) return;
   if (view < beats.length - 1) { view++; show(beats[view]); if (view === beats.length - 1 && mode === 'auto' && !paused && release) autoDwell(view); return; }
+  // At the live beat while the demo is still on its way to the next one (a reply is coming): never swallow the press,
+  // show that it is waiting. The next beat appears by itself when its region is ready.
+  if (!release) { nudgeWaiting(); return; }
   done();
 }
-async function back() {
+function back() {
   if (!root || view <= 0) return;
-  view--; await show(beats[view]);
+  view--; show(beats[view]);
+}
+function nudgeWaiting() {
+  const w = root && $('.tour-wait', root); if (!w) return;
+  w.hidden = false; w.classList.remove('nudge'); void w.offsetWidth; w.classList.add('nudge');
+  live.textContent = 'Waiting for the reply';
+  setTimeout(() => { if (root && !busy) w.hidden = true; }, 1600);
 }
 
 /** Wait until the beat's region exists and has a size (the reply has rendered), however long Claude takes. */
-async function waitFor(def, timeout = 240000) {
+async function waitFor(def, timeout = 240000, stale = null, mayNavigate = () => true) {
   const t0 = Date.now();
   for (;;) {
-    if (!root) return null;
-    if (def.route && !location.hash.startsWith(def.route.split('?')[0])) { location.hash = def.route; await sleep(300); }
+    if (!root || stale?.()) return null;
+    if (def.route && mayNavigate() && !location.hash.startsWith(def.route.split('?')[0])) { location.hash = def.route; await sleep(300); }
     def.prepare?.();
     const el = find(def);
     if (el && el.getClientRects().length) { setWaiting(false); return el; }
@@ -171,16 +184,26 @@ async function show(b, el = null) {
   current = b;
   document.documentElement.dataset.tourBeat = String(beats.indexOf(b) + 1);
   document.documentElement.dataset.tourId = b.id || '';
-  el = el || await waitFor(b);
-  if (!root || current !== b) return;
-  // On a phone the caption is a sheet at the foot, so the region goes to the top of the screen.
-  el.scrollIntoView({ block: innerWidth < 700 ? 'start' : (b.block || 'center'), behavior: reduced() ? 'auto' : 'smooth' });
+  // The caption and the dots change at once, so a key press always shows; the light follows when the region is there.
   if (!$('.tour-cap-t', cap)) { cap.innerHTML = '<p class="tour-cap-t"></p><span class="tour-cap-n"></span>'; cap.classList.remove('is-end'); root.classList.remove('is-end'); }
   $('.tour-cap-t', cap).textContent = b.caption;
   $('.tour-cap-n', cap).textContent = `${beats.indexOf(b) + 1} / ${total}`;
   cap.hidden = false;
-  cap.classList.toggle('is-end', !!b.end);
   live.textContent = b.caption;
+  drawDots();
+  if (!el) {
+    // Revisiting: the region may have re-rendered in another form (an answered crux folds). Try the beat's own
+    // selector briefly, then its fallback; if neither is there, keep the caption with the light lifted.
+    // A revisit gives up as soon as the viewer has moved on, so it never navigates away from a later beat.
+    const stale = () => current !== b;
+    try { el = await waitFor(b, 2500, stale); } catch { el = null; }
+    if (!el && b.backSel && !stale()) { try { el = await waitFor({ ...b, sel: b.backSel }, 1500, stale); } catch { el = null; } if (el) b.sel = b.backSel; }
+    setWaiting(false);
+  }
+  if (!root || current !== b) return;
+  if (!el) { root.classList.remove('is-lit'); return; }
+  // On a phone the caption is a sheet at the foot, so the region goes to the top of the screen.
+  el.scrollIntoView({ block: innerWidth < 700 ? 'start' : (b.block || 'center'), behavior: reduced() ? 'auto' : 'smooth' });
   root.classList.add('is-lit');
   drawDots(); place();
 }

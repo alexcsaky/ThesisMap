@@ -320,6 +320,20 @@ async function sweep(browser, base, sid, device, theme) {
       await sweep(browser, srv.base, sid, 'phone', 'light');
       await sweep(browser, srv.base, sid, 'phone', 'dark');
       await safetyProbe(browser, srv.base, sid);
+      // Guided demo by keyboard: in Step mode, ← and → pressed the instant each beat arrives must always act.
+      {
+        log('\nguided demo: arrows pressed on arrival at every beat (Step mode)');
+        const { keysOnArrival } = await import('./demo-frames.js');
+        const kctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+        await kctx.addInitScript(() => { try { if (!sessionStorage.getItem('keys')) { localStorage.clear(); sessionStorage.setItem('keys', '1'); } localStorage.setItem('thesismap.demoMode', 'step'); localStorage.setItem('thesismap.demoSpeed', '0.3'); } catch { /* storage */ } });
+        const kp = await kctx.newPage();
+        watch(kp, 'keys');
+        await kp.goto(`${srv.base}/#/overview`); await settle(kp, 500);
+        const probs = await keysOnArrival(kp, 'keys');
+        probs.forEach(fail);
+        if (!probs.length) ok('every arrow press acted on, at every beat, to "Your turn"');
+        await kctx.close();
+      }
       // Three funders who type their own words (scripts/hand-test.js), on the same server. --no-hand skips them.
       if (!args.has('--no-hand')) {
         log('\nhand test: three typed-in funders');

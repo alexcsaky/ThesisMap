@@ -290,6 +290,10 @@ Alex's request after testing the polish: "It currently moves very fast with lots
   - ← twice from the Overview re-shows the Thesis's "Locked" beat;
   - Esc leaves and keeps the thesis;
   - the mode is remembered.
+- **Arrow presses on arrival** (`npm run demo-frames -- --keys`, also in the full `ui-check`). In Step mode, the instant each beat appears the check presses ← (the previous beat must show), → (back again), then → twice at once (each press must act: it moves a beat, or the waiting mark answers it; never more than two beats).
+  - *Bug it caught:* Back was dropped after arriving on a beat. Revisiting a crux whose card had since folded waited on a selector that no longer matched.
+  - *Fix:* the caption and dots now change at once. A revisit falls back to the folded card, gives up when the viewer moves on, and never navigates away from a later beat. Every beat carries its screen, and the live beat goes there only while the viewer is with it.
+  - *Results:* every press acted on at 1440×900 and 1280×720, and three times in a row with replies held 3 s.
 - **Blind read.** A fresh agent saw only the 24 frames (1440 light, 1280 dark), in order. It said what the product does, and listed the four things that make it different:
   - the funder's words kept verbatim;
   - pushback with a cited source;

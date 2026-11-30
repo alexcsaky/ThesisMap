@@ -4,7 +4,7 @@
 // same API a real funder uses, and every figure on screen is real.
 import { $, sleep, store, num } from './util.js';
 import { state, emit, newSession, reply, api, getPipeline } from './api.js';
-import { navigate, toast, newThesis } from './shell.js';
+import { navigate, href, toast, newThesis } from './shell.js';
 import { startTour, endTour, beat, lift, setWaiting, finish, tourActive } from './tour.js';
 
 // Pacing multiplier: 1 is presentation speed. scripts/ui-check.js sets a smaller value.
@@ -16,12 +16,12 @@ const pane = (which) => () => { const b = document.querySelector(`.th-switch [da
 const openDet = (id) => () => { const d = document.getElementById(id); if (d && !d.open) d.open = true; };
 
 export const BEATS = {
-  goal: { sel: '#th-scroll .turn.funder .bubble', caption: 'A funder says, in their own words, what they want to change.', prepare: pane('convo') },
-  words: { sel: '#th-panel [data-sec="change"]', caption: 'Their words are kept exactly as written, never paraphrased.', prepare: pane('panel'), block: 'start' },
-  models: { sel: '.confirm-card', caption: 'The tool matches threat models, labelled as its own inference.', prepare: pane('convo') },
-  crux: { sel: '.crux-card:not(.is-past)', caption: 'At each crux: the standard argument, and who makes it.', prepare: pane('convo') },
-  pushback: { sel: '.pushback-card', caption: 'They disagree. The tool pushes back with a published view.', prepare: pane('convo') },
-  lock: { sel: '.locked-card', caption: 'Before any recommendation, they say what they would fund. Locked.', prepare: pane('convo') },
+  goal: { route: '#/thesis', sel: '#th-scroll .turn.funder .bubble', caption: 'A funder says, in their own words, what they want to change.', prepare: pane('convo') },
+  words: { route: '#/thesis', sel: '#th-panel [data-sec="change"]', caption: 'Their words are kept exactly as written, never paraphrased.', prepare: pane('panel'), block: 'start' },
+  models: { route: '#/thesis', sel: '.confirm-card', caption: 'The tool matches threat models, labelled as its own inference.', prepare: pane('convo') },
+  crux: { route: '#/thesis', sel: '.crux-card:not(.is-past)', backSel: '.crux-card', caption: 'At each crux: the standard argument, and who makes it.', prepare: pane('convo') },
+  pushback: { route: '#/thesis', sel: '.pushback-card', caption: 'They disagree. The tool pushes back with a published view.', prepare: pane('convo') },
+  lock: { route: '#/thesis', sel: '.locked-card', caption: 'Before any recommendation, they say what they would fund. Locked.', prepare: pane('convo') },
   funnel: { route: '#/overview', sel: '.ov-funnel', caption: () => { const c = state.overview?.counts; return c ? `${num(c.total)} open asks: ${num(c.close_matches)} fit their thesis, ${num(c.passing_close)} pass the quality gate.` : 'Open asks narrowed down: fit to their thesis, then the quality gate.'; }, block: 'start', settle: 1800 },
   compare: { route: '#/overview', sel: '.ov-cmp', caption: 'Their first read, set against the tool’s shortlist.' },
   gate: { sel: '#op-det-gate', caption: 'One shortlisted option: the quality gate, check by check, with reasons.', prepare: openDet('op-det-gate'), block: 'start' },
@@ -35,7 +35,7 @@ async function send(input) {
   state.sending = true; emit('sending'); setWaiting(true);
   try { await reply(input); } finally { state.sending = false; emit('sending'); setWaiting(false); const el = $('#th-input'); if (el) { el.value = ''; el.style.height = ''; } }
 }
-const show = async (id) => { if (state.demo) await beat({ id, ...BEATS[id] }); };
+const show = async (id, extra = {}) => { if (state.demo) await beat({ id, ...BEATS[id], ...extra }); };
 
 export async function playDemo() {
   if (state.demo) return;
@@ -84,9 +84,10 @@ export async function playDemo() {
     const row = p?.rows?.find((r) => r.shortlist_rank === 3) || p?.rows?.find((r) => r.shortlist_rank);
     if (row) {
       navigate('pipeline', row.id);
-      await show('gate');
-      await show('fit');
-      await show('claims');
+      const route = href('pipeline', row.id);
+      await show('gate', { route });
+      await show('fit', { route });
+      await show('claims', { route });
     }
     if (!state.demo) return;
     finish({

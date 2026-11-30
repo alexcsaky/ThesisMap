@@ -71,3 +71,7 @@
 }
 /* While touring, scrolled regions clear the sticky top bar and the control bar. */
 html.touring * { scroll-margin-top: 76px; scroll-margin-bottom: 96px; }
+/* A Next pressed while a reply is coming: the waiting mark answers. */
+.tour-wait.nudge { animation: tour-nudge 600ms cubic-bezier(.2, .8, .2, 1); color: var(--accent); }
+@keyframes tour-nudge { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .tour-wait.nudge { animation: none; } }

@@ -4,6 +4,7 @@
 //   node scripts/demo-frames.js                       # 1440x900 and 1280x720, light and dark, to docs/overnight/demo-frames/
 //   node scripts/demo-frames.js --sizes=1440x900 --themes=light --out=/tmp/frames
 //   node scripts/demo-frames.js --step                # Step mode, driven by the keyboard only (→ / Space)
+//   node scripts/demo-frames.js --keys                # Step mode: ← and → pressed the instant each beat arrives
 //   SLOW_MS=4000 node scripts/demo-frames.js          # every reply held 4 s, as with a slow Claude: beats must wait
 //   BASE=http://localhost:3000 HTTP_PASSWORD=... node scripts/demo-frames.js
 // Fails on any console error, page error, a beat that never shows, or a demo that does not reach "Your turn".
@@ -108,6 +109,38 @@ export async function playGuided(page, { label, out = null, step = false, timeou
   return { seen, seconds: (Date.now() - t0) / 1000, shots, reachedEnd: await page.locator('.tour.is-end').count() > 0 };
 }
 
+/** Keyboard on arrival: in Step mode, the instant each beat appears press ← (must show the previous beat), then →
+ *  (back to it), then → twice at once (each press acts: it moves a beat, or the waiting mark answers it). Returns problems. */
+export async function keysOnArrival(page, label) {
+  const out = [];
+  const beatNo = () => page.evaluate(() => Number(document.documentElement.dataset.tourBeat || 0));
+  const waitBeat = (n, ms = 2500) => page.waitForFunction((k) => Number(document.documentElement.dataset.tourBeat) === k, n, { timeout: ms }).then(() => true).catch(() => false);
+  await page.focus('#demo-btn'); await page.keyboard.press('Enter');
+  let n = 0;
+  const t0 = Date.now();
+  while (Date.now() - t0 < 240000) {
+    const ok = await page.waitForFunction((k) => Number(document.documentElement.dataset.tourBeat || 0) > k, n, { timeout: 120000 }).then(() => true).catch(() => false);
+    if (!ok) { out.push(`[${label}] no beat after ${n} (at ${await page.evaluate(() => `${location.hash} · ${document.querySelector('.tour-cap-t')?.textContent} · lit ${!!document.querySelector('.tour.is-lit')}`)})`); break; }
+    n = await beatNo();
+    if (await page.locator('.tour.is-end').count()) break;
+    if (n >= 2) {
+      await page.keyboard.press('ArrowLeft');
+      if (!(await waitBeat(n - 1))) out.push(`[${label}] ← pressed on arrival at beat ${n} was not acted on`);
+      await page.keyboard.press('ArrowRight');
+      if (!(await waitBeat(n))) out.push(`[${label}] → back to beat ${n} was not acted on`);
+    }
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    const answered = await page.evaluate(() => { const w = document.querySelector('.tour-wait'); return !!w && (!w.hidden || w.classList.contains('nudge')); });
+    const now = await beatNo();
+    // Two presses may move two beats when no reply sits between them (beats on one page); never more.
+    if (now > n + 2) out.push(`[${label}] two → at beat ${n} moved ${now - n} beats`);
+    else if (now === n && !answered) out.push(`[${label}] a second → at beat ${n} was swallowed (no waiting mark)`);
+  }
+  if (!(await page.locator('.tour.is-end').count())) out.push(`[${label}] did not reach Your turn (last beat ${n})`);
+  return out;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) (async () => {
   mkdirSync(OUT, { recursive: true });
   for (const f of readdirSync(OUT)) if (f.endsWith('.png')) unlinkSync(join(OUT, f));
@@ -117,13 +150,20 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) (async () => {
     for (const [w, h] of SIZES) for (const theme of THEMES) {
       const label = `${w}x${h}-${theme}${STEP ? '-step' : ''}`;
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: theme, ...CREDS });
-      await ctx.addInitScript(({ sp, step }) => { try { if (!sessionStorage.getItem('df')) { localStorage.clear(); sessionStorage.setItem('df', '1'); } localStorage.setItem('thesismap.demoSpeed', String(sp)); localStorage.setItem('thesismap.demoMode', step ? 'step' : 'auto'); } catch { /* storage */ } }, { sp: SPEED, step: STEP });
+      await ctx.addInitScript(({ sp, step }) => { try { if (!sessionStorage.getItem('df')) { localStorage.clear(); sessionStorage.setItem('df', '1'); } localStorage.setItem('thesismap.demoSpeed', String(sp)); localStorage.setItem('thesismap.demoMode', step ? 'step' : 'auto'); } catch { /* storage */ } }, { sp: SPEED, step: STEP || process.argv.includes('--keys') });
       // SLOW_MS: hold every conversation reply that long, as a slow Claude would; the beats must wait, not run ahead.
       if (process.env.SLOW_MS) await ctx.route(/\/reply$/, async (route) => { await new Promise((r) => setTimeout(r, Number(process.env.SLOW_MS))); await route.continue(); });
       const page = await ctx.newPage();
       page.on('console', (m) => { if (m.type() === 'error') fail(`[${label}] console error: ${m.text()}`); });
       page.on('pageerror', (e) => fail(`[${label}] page error: ${e.message}`));
       await page.goto(`${srv.base}/#/overview`); await page.waitForLoadState('networkidle');
+      if (process.argv.includes('--keys')) {
+        const probs = await keysOnArrival(page, label);
+        probs.forEach(fail);
+        log(`${label}: arrows on arrival at every beat: ${probs.length ? `${probs.length} problem(s)` : 'every press acted on'}`);
+        await ctx.close();
+        continue;
+      }
       const r = await playGuided(page, { label, out: OUT, step: STEP });
       log(`${label}: ${r.seen.length} beats in ${r.seconds.toFixed(0)}s${r.reachedEnd ? ', ended on Your turn' : ''}`);
       r.seen.forEach((s) => log(`   ${s}`));
