@@ -137,7 +137,7 @@ function summaryHtml(s) {
   const pctOf = (v) => (budget ? Math.min(100, (v / budget) * 100) : 0);
   return `<div class="dl-kpis">
     <div class="kpi"><div class="label">${icon('decisions')}Decisions</div><div class="figure">${num(latest.length)}</div>
-      <div class="foot">${latest.length ? `Last ${esc(relTime((s.decisions || []).at(-1).at))}${(s.decisions || []).length > latest.length ? ` · ${num((s.decisions || []).length)} recorded, latest per option counted` : ''}` : 'None recorded yet'}</div></div>
+      <div class="foot">${latest.length ? `Latest ${esc(relTime((s.decisions || []).at(-1).at))}${(s.decisions || []).length > latest.length ? ` · ${num((s.decisions || []).length)} recorded, latest per option counted` : ''}` : 'None recorded yet'}</div></div>
     <div class="kpi dl-kpi-split"><div class="label">Fund, maybe, pass</div>
       <div class="dl-split"><span><b class="tnum">${num(c.fund)}</b> fund</span><span><b class="tnum">${num(c.maybe)}</b> maybe</span><span><b class="tnum">${num(c.pass)}</b> pass</span></div>
       <div class="dl-splitbar" role="img" aria-label="${num(c.fund)} fund, ${num(c.maybe)} maybe, ${num(c.pass)} pass">${latest.length ? `<span class="f" style="width:${share('fund')}%"></span><span class="m" style="width:${share('maybe')}%"></span><span class="p" style="width:${share('pass')}%"></span>` : ''}</div></div>
@@ -147,7 +147,7 @@ function summaryHtml(s) {
       <div class="foot">${budget ? `${esc(money(Math.max(0, budget - committed)))} left` : ''}${maybeAmt ? ` · ${esc(money(maybeAmt))} more marked maybe` : ''}</div>` : '<div class="foot">No budget stated in this thesis</div>'}</div>
     <div class="kpi"><div class="label">Shortlist reviewed</div>
       <div class="figure">${lastShown ? num(reviewed) : '—'}${lastShown ? `<small>of ${num(lastShown.ids?.length || 0)}</small>` : ''}</div>
-      <div class="foot">${lastShown ? `Shown options with a decision · shown ${esc(relTime(lastShown.at))}` : 'Shown after your first read'}</div></div>
+      <div class="foot">${lastShown ? `Of the options last shown, ${esc(relTime(lastShown.at))}` : 'Shown after your first read'}</div></div>
   </div>`;
 }
 

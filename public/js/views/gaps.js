@@ -82,8 +82,8 @@ export async function render(host, { query }) {
       <section class="gp-sec gp-why" aria-labelledby="gp-why-h">
         <h3 id="gp-why-h">Why it is a gap</h3>
         <div class="gp-figs">
-          <div class="gp-fig"><div class="gp-fig-v">${num(g.supply_passing)}</div><div class="gp-fig-l">open ${esc(lc(g.intervention_name))} options that pass the gate</div></div>
-          <div class="gp-fig"><div class="gp-fig-v">${num(g.supply_any)}</div><div class="gp-fig-l">open ${esc(lc(g.intervention_name))} options of any quality</div></div>
+          <div class="gp-fig"><div class="gp-fig-v">${num(g.supply_passing)}</div><div class="gp-fig-l">open options for ${esc(lc(g.intervention_name))} that pass the gate</div></div>
+          <div class="gp-fig"><div class="gp-fig-v">${num(g.supply_any)}</div><div class="gp-fig-l">open options for ${esc(lc(g.intervention_name))}, of any quality</div></div>
           ${onStep(g) ? `<div class="gp-fig"><div class="gp-fig-v">${num(onStep(g).passing)}</div><div class="gp-fig-l">gate-passing options on this step through other kinds of work</div></div>` : ''}
           <div class="gp-fig" title="Threat-model weight × step weight, from your answers"><div class="gp-fig-v">${esc(Number(g.demand).toFixed(2).replace(/\.?0+$/, '') || '0')}</div><div class="gp-fig-l">how much this step weighs in your thesis (0 to 1)</div></div>
         </div>

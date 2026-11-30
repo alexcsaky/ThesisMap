@@ -147,9 +147,14 @@ const TALLY = [
   ['not found', 'notfound', 'not found'],
   ['could not check', 'unchecked', 'could not check'],
 ];
+const SHORT = { supported: 'supported', 'partly supported': 'partly', contradicted: 'contradicted', 'not found': 'not found', 'could not check': 'unchecked' };
+// Tool research in words, with a status dot per word: what was confirmed first, then what was not.
 function tallyPills(t) {
   if (!t) return '';
-  return TALLY.filter(([k]) => t[k]).map(([k, cls, label]) => `<span class="pl-pill ${cls}" title="${esc(`${t[k]} ${label}`)}"><span class="sr-only">${esc(`${t[k]} ${label}`)}</span><span aria-hidden="true">${num(t[k])}</span></span>`).join('');
+  const total = TALLY.reduce((a, [k]) => a + (t[k] || 0), 0);
+  if (!total) return '';
+  const parts = TALLY.filter(([k]) => t[k]).map(([k, cls, label]) => `<span class="pl-tw" title="${esc(`${t[k]} ${label}`)}"><i class="pl-dot ${cls}" aria-hidden="true"></i>${num(t[k])} ${esc(SHORT[k])}</span>`);
+  return `<span class="pl-twrap" aria-label="${esc(`Tool research on ${total} claims: ${TALLY.filter(([k]) => t[k]).map(([k, , l]) => `${t[k]} ${l}`).join(', ')}`)}">${parts.join('')}</span>`;
 }
 function decisionBadge(d) {
   if (!d) return '<span class="faint">—</span>';
@@ -311,10 +316,8 @@ export async function render(host, { query = {} } = {}) {
       <div id="pl-empty"></div>
       <div class="pl-legend" aria-label="Legend">
         <span class="lg"><span class="gate-dots"><i class="pass"></i><i class="fail"></i><i class="unknown"></i><i class="na"></i></span>Gate checks: pass, fail, unknown or passed by exception, not applicable</span>
-        <span class="lg"><span class="pl-pill research"></span>supported by tool research</span>
-        <span class="lg"><span class="pl-pill partly"></span>partly supported</span>
-        <span class="lg"><span class="pl-pill contradicted"></span>contradicted</span>
-        <span class="lg"><span class="pl-pill notfound"></span>not found or could not check</span>
+        <span class="lg"><i class="pl-dot research"></i>supported = supported by tool research</span><span class="lg"><i class="pl-dot partly"></i>partly supported</span><span class="lg"><i class="pl-dot contradicted"></i>contradicted</span>
+        <span class="lg"><i class="pl-dot notfound"></i>not found, or unchecked (could not check)</span>
         <span class="lg muted">Tool research is never called verified; only platform records are.</span>
       </div>
     </div>
