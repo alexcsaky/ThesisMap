@@ -613,7 +613,7 @@ function wire() {
     const target = state.lens === 'gaps' ? L?.nodes.find((n) => n.kind === 'gap')
       : state.lens === 'money' ? L?.nodes.find((n) => n.kind === 'option' && V_alloc(n))
       : state.lens === 'decisions' ? L?.nodes.find((n) => n.kind === 'option' && state.decisions[n.r.id]) : null;
-    if (target && !isPhone()) setTimeout(() => ensureVisible(target.id, { centre: true }), 80);
+    if (target && !isPhone()) setTimeout(() => ensureVisible(target.id), 80);
   }));
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
