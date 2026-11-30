@@ -21,6 +21,7 @@ import { draftRfp } from './research/gaps.js';
 import { buildPortfolio } from './portfolio.js';
 import { evaluationSummary, blindSetCsv, importRatings } from './evaluation.js';
 import { sessionSummary } from './shelf.js';
+import { maybeCompress } from './compress.js';
 
 const PORT = Number(process.env.PORT || 3000);
 const PUB = join(ROOT, 'public');
@@ -100,8 +101,9 @@ function results(s) {
 // ---------- HTTP plumbing ----------
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.csv': 'text/csv', '.woff2': 'font/woff2', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8' };
 function send(res, code, body, type = 'application/json') {
-  res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' });
-  res.end(type === 'application/json' ? JSON.stringify(body) : body);
+  const out = maybeCompress(res.req?.headers?.['accept-encoding'], type, type === 'application/json' ? JSON.stringify(body) : body);
+  res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', vary: 'accept-encoding', ...(out.encoding ? { 'content-encoding': out.encoding } : {}) });
+  res.end(out.body);
 }
 async function body(req) {
   let data = '';
