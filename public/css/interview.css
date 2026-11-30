@@ -44,7 +44,8 @@
 .iv-pages:empty + .iv-current { border-top: 0; margin-top: 0; padding-top: .6rem; }
 .iv-current { margin-top: 2.4rem; padding-top: 2rem; border-top: 1px solid var(--rule); scroll-margin-top: 7.5rem; min-height: calc(100vh - 9rem); }
 .iv-live, .iv-ready { animation: viewin .45s var(--ease) both; }
-.iv-live.is-sending, .sealed.is-sending { opacity: .6; transition: opacity .2s; }
+.iv-live.is-sending > *:not(.iv-reading), .sealed.is-sending > *:not(.iv-reading) { opacity: .55; transition: opacity .2s; }
+.iv-reading { font-family: var(--sans); font-size: var(--fs-s); color: var(--ink-2); display: flex; align-items: center; gap: .5rem; margin-top: .8rem; }
 .iv-qbig { font-size: var(--fs-2xl); font-weight: 500; line-height: 1.22; letter-spacing: -.012em; margin: .4rem 0 1.2rem; max-width: 38rem; }
 .iv-lede { font-size: var(--fs-l); margin: .2rem 0 .6rem; }
 .iv-ask { font-size: var(--fs-xl); font-weight: 500; margin: 1rem 0; }

@@ -263,12 +263,16 @@ async function send(input) {
   if (!state.session || sending) return;
   sending = true;
   $$('#iv-current button, #iv-current textarea', root).forEach((b) => { b.disabled = true; });
-  root?.querySelector('.iv-live, .sealed')?.classList.add('is-sending');
+  const live = root?.querySelector('.iv-live, .sealed.is-open');
+  live?.classList.add('is-sending');
+  live?.insertAdjacentHTML('beforeend', `<p class="iv-reading" role="status"><span class="rw-dot" aria-hidden="true"></span>${input.statuses ? 'Recording your choices' : state.status?.llm?.enabled ? 'Reading your answer' : 'Recording your answer'}…</p>`);
   try {
     state.session = await api(`/api/sessions/${state.session.id}/reply`, { method: 'POST', body: input });
     draw();
   } catch (e) {
     $$('#iv-current button, #iv-current textarea', root).forEach((b) => { b.disabled = false; });
+    root?.querySelector('.iv-reading')?.remove();
+    root?.querySelector('.is-sending')?.classList.remove('is-sending');
     const err = $('#iv-err', root);
     if (err) err.textContent = `That did not go through: ${e.message}. Your answer is still in the box; try again.`;
     else toast(e.message);

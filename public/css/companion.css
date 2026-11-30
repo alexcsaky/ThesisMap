@@ -29,6 +29,7 @@ table.conn td:first-child { min-width: 11rem; }
 .rate-axis { display: flex; justify-content: space-between; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .rate-track { position: relative; display: block; height: 14px; background: linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat; }
 .rate-ci { position: absolute; top: 4px; height: 6px; background: var(--rule-2); border-radius: 3px; }
+.rate-base { position: absolute; top: -3px; bottom: -3px; border-left: 1.5px dashed var(--accent); }
 .rate-dot { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--paper); }
 .ablation { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin: 1rem 0 .4rem; }
 .ab-col { border-top: 2px solid var(--ink); padding-top: .5rem; }

@@ -5,8 +5,8 @@ import { $, esc, api, fmtDateTime, q, labelTables } from './util.js';
 const pctOf = (g) => (g?.rate != null ? `${Math.round(g.rate * 100)}%` : '—');
 const ci = (g) => (g?.ci ? `${Math.round(g.ci[0] * 100)}–${Math.round(g.ci[1] * 100)}%` : '—');
 
-function rateRow(label, g) {
-  return `<tr><td>${esc(label)}</td><td class="num r">${g?.n ?? 0}</td><td class="num r">${g?.delivered ?? 0}</td><td class="num r"><b>${pctOf(g)}</b></td><td class="num r faint">${ci(g)}</td><td class="rate-cell"><span class="rate-track"><span class="rate-ci" style="left:${g?.ci ? g.ci[0] * 100 : 0}%;width:${g?.ci ? (g.ci[1] - g.ci[0]) * 100 : 0}%"></span><span class="rate-dot" style="left:${(g?.rate || 0) * 100}%"></span></span></td></tr>`;
+function rateRow(label, g, base) {
+  return `<tr><td>${esc(label)}</td><td class="num r">${g?.n ?? 0}</td><td class="num r">${g?.delivered ?? 0}</td><td class="num r"><b>${pctOf(g)}</b></td><td class="num r faint">${ci(g)}</td><td class="rate-cell"><span class="rate-track"><span class="rate-ci" style="left:${g?.ci ? g.ci[0] * 100 : 0}%;width:${g?.ci ? (g.ci[1] - g.ci[0]) * 100 : 0}%"></span>${base != null ? `<span class="rate-base" style="left:${base}%"></span>` : ''}<span class="rate-dot" style="left:${(g?.rate || 0) * 100}%"></span></span></td></tr>`;
 }
 
 export async function renderEvaluation(main) {
@@ -25,13 +25,13 @@ export async function renderEvaluation(main) {
     <section class="doc-sec"><h2 class="doc-h2"><span class="sec-n">1</span> A back-test of the quality gate</h2>
       ${b ? `<p>Historical Manifund AI safety grants, with the gate rebuilt from the signals available when each project started. Of ${b.counts.delivered + b.counts.no_report} grants with a known outcome, ${b.counts.delivered} delivered a report: a base rate of <b>${base}%</b>.</p>
       <figure class="figure"><div class="table-wrap"><table class="data rates"><thead><tr><th>Group</th><th class="r">Grants</th><th class="r">Delivered</th><th class="r">Rate</th><th class="r">95% interval</th><th class="rate-h"><span class="rate-axis"><span>0%</span><span>50%</span><span>100%</span></span></th></tr></thead><tbody>
-        ${rateRow('The gate would have passed', b.by_gate?.pass)}
-        ${rateRow('The gate would have failed', b.by_gate?.fail)}
-        ${rateRow('Any verified prior signal', b.by_prior_signal?.yes)}
-        ${rateRow('No verified prior signal', b.by_prior_signal?.no)}
-        ${Object.entries(b.by_ask || {}).filter(([, v]) => v?.n).map(([k, v]) => rateRow(`Minimum ask ${k}`, v)).join('')}
+        ${rateRow('The gate would have passed', b.by_gate?.pass, base)}
+        ${rateRow('The gate would have failed', b.by_gate?.fail, base)}
+        ${rateRow('Any verified prior signal', b.by_prior_signal?.yes, base)}
+        ${rateRow('No verified prior signal', b.by_prior_signal?.no, base)}
+        ${Object.entries(b.by_ask || {}).filter(([, v]) => v?.n).map(([k, v]) => rateRow(`Minimum ask ${k}`, v, base)).join('')}
       </tbody></table></div>
-      <figcaption><span class="fig-n">Table 1.</span> Delivery rate by group: the dot is the rate, the bar its 95% interval. ${pv?.by_gate != null ? `Gate pass against fail: Fisher p = ${pv.by_gate}, not statistically significant; read as indicative.` : ''} Run ${esc(fmtDateTime(b.generated_at))}.</figcaption></figure>
+      <figcaption><span class="fig-n">Table 1.</span> Delivery rate by group: the dot is the rate, the bar its 95% interval, the dashed line the base rate of ${base}%. ${pv?.by_gate != null ? `Gate pass against fail: Fisher p = ${pv.by_gate}, not statistically significant; read as indicative.` : ''} Run ${esc(fmtDateTime(b.generated_at))}.</figcaption></figure>
       <p class="small muted">${esc(b.label_rule)}</p>
       <details class="limits"><summary>Limitations (${(b.limitations || []).length})</summary><ul class="small">${(b.limitations || []).map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>` : '<p class="muted">Not run yet: <code>node scripts/backtest.js</code>.</p>'}
     </section>
