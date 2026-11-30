@@ -255,6 +255,7 @@ function openShortlist({ focus = true } = {}) {
 }
 function closePanel() {
   const wasOption = state.panel?.kind === 'option' ? `o:${state.panel.id}` : null;
+  if (state.session) store.del(`thesismap.open.${state.session.id}`);
   state.panel = null;
   P.closePanelEl();
   document.body.dataset.panel = 'closed';
@@ -269,6 +270,9 @@ const actions = {
     if (!state.session || state.busy) return;
     setBusy(true);
     const before = state.session.statements.length;
+    const draftKey = `thesismap.draft.${state.session.id}.${state.session.turns.length}`;
+    // text typed before pressing a chip such as Skip is not sent; keep it in the box rather than lose it
+    const keep = input.choice && $('#input')?.value.trim() ? $('#input').value : '';
     const sealing = state.session.stage === 'first_read';
     const ta = $('#input');
     const from = ta && input.text && !input.choice ? ta.getBoundingClientRect() : null;
@@ -278,6 +282,7 @@ const actions = {
       state.session = await api(`/api/sessions/${state.session.id}/reply`, { method: 'POST', body: input });
     } catch (e) { toast(e.message, 'error'); setBusy(false); if (from) ta.value = typed; return; }
     setBusy(false);
+    store.del(draftKey);
     const added = state.session.statements.slice(before);
     const newest = added.filter((x) => x.kind !== 'first_read').at(-1);
     if (newest) state.landing = `b:${newest.id}`;
@@ -297,14 +302,17 @@ const actions = {
     const aboutStep = newest?.ref?.template && newest?.ref?.step ? `s:${newest.ref.template}:${newest.ref.step}` : null;
     draw({ frame: { bandsTo: 'steps', focus: f ? `s:${f.template}:${f.step}` : aboutStep || (shapes ? landing : null) } });
     if (from && landing && newest?.text === typed && !isPhone()) flyIntoMap(typed, from, landing);
+    if (keep && !state.session.statements.some((x) => x.text === keep.trim()) && $('#input')) $('#input').value = keep;
     focusInput();
   },
   marks() { draw(); },
+  toast,
   hover(id) { setHover(id); },
   closePanel, openShortlist,
   openOption(id, opts = {}) {
     const nid = `o:${id}`;
     state.filter = null;
+    store.set(`thesismap.open.${state.session.id}`, id); // a reload reopens it
     openSheet('option', id, { fromList: !!opts.fromList });
     draw(); // an option behind "+N more" is brought onto the map while its sheet is open
     state.selected = state.lastL?.byId[nid] ? nid : null;
@@ -500,20 +508,31 @@ async function startSession(persona = null) {
   closePanel(); closeRail(); closeTranscript();
   state.session = await api('/api/sessions', { method: 'POST', body: { persona } });
   store.set('thesismap.session', state.session.id);
+  setUrl(state.session.id);
   rebuildDecisions();
   await loadLive();
   renderDock(state);
   draw({ frame: { bandsTo: 'steps' } });
   focusInput();
 }
+// The address always names the session on screen, so a reload or a shared link opens the same one.
+function setUrl(id) {
+  try { const u = new URL(location.href); u.searchParams.delete('fresh'); u.searchParams.set('session', id); history.replaceState(null, '', u); } catch { /* sandboxed */ }
+}
 async function resume(id) {
   stopPollers();
-  try { state.session = await api(`/api/sessions/${id}`); } catch { return startSession(); }
+  const open = store.get(`thesismap.open.${id}`);
+  try { state.session = await api(`/api/sessions/${id}`); } catch { toast('Session not found: started a new one', 'info'); return startSession(); }
   store.set('thesismap.session', id);
+  setUrl(id);
   state.results = null; state.whatIf = null; state.flips = []; state.selected = null; state.filter = null; state.statuses = {};
   closePanel();
   rebuildDecisions();
-  if (state.session.stage === 'results') { await loadResults(); return; }
+  if (state.session.stage === 'results') {
+    await loadResults();
+    if (open && findItem(open)) actions.openOption(open);
+    return;
+  }
   await loadLive();
   renderDock(state);
   const f = cruxFocus();

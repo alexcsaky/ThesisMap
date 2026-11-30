@@ -29,7 +29,7 @@ export function initCanvas(host) {
       <button type="button" data-z="out" aria-label="Zoom out" title="Zoom out (−)">−</button>
       <button type="button" data-z="mini" aria-label="Show the overview map" aria-pressed="false" title="Overview map"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="4" y="5" width="5" height="4" rx="1" fill="currentColor"/></svg></button>
       <button type="button" data-z="keys" aria-label="Keyboard and mouse controls" title="Controls (?)">?</button>
-      <button type="button" data-z="fit" aria-label="Fit the map to the screen" title="Fit (0)"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <button type="button" data-z="fit" aria-label="Fit the map to the screen; press again for the whole map" title="Fit (0) · again for the whole map"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
     </div>
     <div class="minimap" id="minimap" hidden><svg id="mini-svg" aria-hidden="true"></svg></div>`;
   S.svg = $('#atlas-svg', host);
@@ -42,7 +42,13 @@ export function initCanvas(host) {
     const z = b.dataset.z;
     if (z === 'mini') { S.miniOn = !S.miniOn; b.setAttribute('aria-pressed', String(S.miniOn)); drawMini(); return; }
     if (z === 'keys') { document.getElementById('keys')?.showModal(); return; }
-    if (z === 'fit') autoFrame({ all: true });
+    // fit: the map's width, read from the top; press again for the whole map at once
+    if (z === 'fit') {
+      // pressed again with nothing moved since: show the whole map
+      const again = S.fitView && !S.userMoved && Math.abs(S.view.k - S.fitView.k) < 1e-3 && Math.abs(S.view.x - S.fitView.x) < 2 && Math.abs(S.view.y - S.fitView.y) < 2;
+      const t = autoFrame(again ? { all: true, overview: true, floor: 0.05 } : { all: true });
+      S.fitView = again ? null : t;
+    }
     else zoomAt(z === 'in' ? 1.25 : 0.8);
   }));
   $('#minimap', host).addEventListener('pointerdown', miniJump);
@@ -499,11 +505,27 @@ function panBy(dx, dy) { S.view = clampView({ ...S.view, x: S.view.x + dx, y: S.
 // The map can never be pushed off the screen: at least a strip of it always stays in view, so there is always a way back.
 function clampView(v) {
   if (!S.L) return v;
-  const r = rect(), E = S.L.extent, m = Math.min(160, r.width / 3, r.height / 3);
+  // keep real places in view, not just empty ground: bound by the nodes, not the whole extent
+  if (S.boundsFor !== S.L) {
+    const ns = S.L.nodes.filter((n) => n.kind !== 'heading');
+    S.bounds = ns.length ? { x: Math.min(...ns.map((n) => n.x)), y: Math.min(...ns.map((n) => n.y)), r: Math.max(...ns.map((n) => n.x + n.w)), b: Math.max(...ns.map((n) => n.y + n.h)) } : null;
+    S.boundsFor = S.L;
+  }
+  const B = S.bounds;
+  const r = rect(), E = B ? { x: B.x, y: B.y, w: B.r - B.x, h: B.b - B.y } : S.L.extent, m = Math.min(160, r.width / 3, r.height / 3);
   const left = v.x + E.x * v.k, right = v.x + (E.x + E.w) * v.k, top = v.y + E.y * v.k, bottom = v.y + (E.y + E.h) * v.k;
   let { x, y } = v;
   if (right < m) x += m - right; else if (left > r.width - m) x -= left - (r.width - m);
   if (bottom < m) y += m - bottom; else if (top > r.height - m) y -= top - (r.height - m);
+  // and at least one place on screen: if none is, bring the nearest one just inside the edge
+  const ns = S.L.nodes.filter((n) => n.kind !== 'heading');
+  const sc = (n) => ({ cx: x + (n.x + n.w / 2) * v.k, cy: y + (n.y + n.h / 2) * v.k });
+  if (ns.length && !ns.some((n) => { const c = sc(n); return c.cx > 0 && c.cx < r.width && c.cy > 0 && c.cy < r.height; })) {
+    const mid = { cx: r.width / 2, cy: r.height / 2 };
+    const near = ns.map((n) => ({ n, c: sc(n) })).sort((a, b) => Math.hypot(a.c.cx - mid.cx, a.c.cy - mid.cy) - Math.hypot(b.c.cx - mid.cx, b.c.cy - mid.cy))[0].c;
+    x += Math.min(Math.max(near.cx, m), r.width - m) - near.cx;
+    y += Math.min(Math.max(near.cy, m), r.height - m) - near.cy;
+  }
   return { ...v, x, y };
 }
 
@@ -663,6 +685,7 @@ function animateView(target) {
   };
   S.camAnim = requestAnimationFrame(step);
   if (!dur) step(t0 + 1);
+  return target;
 }
 
 /** Frame the map. all: fit everything; focus: a node id to keep in view; bandsTo: rightmost band to include. */
@@ -695,7 +718,8 @@ export function autoFrame({ all = false, focus = null, bandsTo = null, minK = 0.
     cy = y0 + ah / k / 2;
   }
   S.userMoved = false;
-  animateView(snapToBand({ k, x: I.left + aw / 2 - cx * k, y: I.top + ah / 2 - cy * k }, null));
+  S.fitView = null;
+  return animateView(snapToBand({ k, x: I.left + aw / 2 - cx * k, y: I.top + ah / 2 - cy * k }, null));
 }
 
 export function ensureVisible(id, { centre = false } = {}) {

@@ -1,6 +1,6 @@
 // The question dock: the conversation happens here, docked to the map. One question at a time; each answer
 // lands on the canvas in the funder's own words. The server owns the conversation (src/elicitation.js).
-import { $, $$, esc, link, money, pct, clock, KIND_LABEL } from './util.js';
+import { $, $$, esc, link, money, pct, clock, store, KIND_LABEL } from './util.js';
 
 const ROUTE = [
   ['goal', 'Aim'], ['worry', 'Story'], ['worry_more', 'More'], ['confirm', 'Models'], ['crux', 'Cruxes'], ['past', 'Grants'],
@@ -21,7 +21,9 @@ export function renderDock(state) {
   if (!s) { dock.hidden = true; return; }
   dock.hidden = false;
   const results = s.stage === 'results';
-  dock.classList.toggle('mini', results && !showTranscript);
+  // results with nothing at all to show (no steps to match): say what to do instead of an empty map
+  const empty = results && state.results && !state.results.shortlist.length && !(state.results.gate_failed_close || []).length;
+  dock.classList.toggle('mini', results && !showTranscript && !empty);
   dock.dataset.stage = s.stage;
   const tb = $('#btn-transcript');
   if (tb) {
@@ -29,7 +31,7 @@ export function renderDock(state) {
     tb.setAttribute('aria-expanded', String(results && showTranscript));
     tb.onclick = () => { showTranscript = !showTranscript; renderDock(state); };
   }
-  if (results && !showTranscript) { dock.hidden = true; dock.innerHTML = ''; return; }
+  if (results && !showTranscript && !empty) { dock.hidden = true; dock.innerHTML = ''; return; }
   const lt = lastTool(s);
   const q = lastQuestion(s);
   const stageIdx = ROUTE.findIndex(([k]) => k === s.stage);
@@ -37,6 +39,7 @@ export function renderDock(state) {
   const cruxNote = q?.card?.type === 'crux' ? `${q.card.n} / ${q.card.of}` : '';
   let body = '';
   if (showTranscript) body = transcriptHtml(s);
+  else if (empty) body = `<p class="q-lead big">No open ask matches these answers.</p><p class="q-lead">Start again and tell the story of how it goes wrong in a sentence or two.</p><div class="mk-actions"><button type="button" class="primary" id="empty-new">Start again</button></div>`;
   else body = questionHtml(s, q, lt, state);
   const composer = composerHtml(s, q, results);
   dock.innerHTML = `
@@ -66,6 +69,7 @@ export function renderDock(state) {
     $('#composer label.sr[for="input"]')?.remove();
   } else if (inp && lead) inp.setAttribute('aria-describedby', 'q-lead');
   if (showTranscript) { const b = $('#dock-body'); b.scrollTop = b.scrollHeight; return; }
+  $('#empty-new')?.addEventListener('click', () => $('#btn-new').click());
   wire(state, q);
 }
 
@@ -151,15 +155,34 @@ function wire(state, q) {
     form.addEventListener('submit', (e) => { e.preventDefault(); const t = $('#input').value.trim(); if (t) actions.send({ text: t }); });
     $('#input').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
     $$('.chip', form).forEach((b) => b.addEventListener('click', () => actions.send({ choice: b.dataset.choice, text: $('#input').value.trim() })));
+    // keep an unsent answer across reloads (per session and question)
+    const key = `thesismap.draft.${state.session.id}.${state.session.turns.length}`;
+    const ta = $('#input');
+    if (!ta.value) ta.value = store.get(key) || '';
+    // while there is an answer in the box, Skip would throw it away: hide it, so Send is the one action
+    const skips = $$('.chip[data-choice="skip"]', form);
+    const sync = () => skips.forEach((c) => { c.hidden = !!ta.value.trim(); });
+    sync();
+    ta.addEventListener('input', () => { sync(); if (ta.value) store.set(key, ta.value); else store.del(key); });
   }
   $('.fc-more')?.addEventListener('click', (e) => { const card = e.currentTarget.closest('.fork-card'); const open = card.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(open)); e.currentTarget.textContent = open ? 'Less' : 'More'; });
   if (q?.card?.type === 'template_confirm') {
     $$('.mark').forEach((li) => $$('.seg button', li).forEach((b) => b.addEventListener('click', () => {
       state.statuses[li.dataset.id] = b.dataset.v;
       $$('.seg button', li).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $$('.mark').forEach((x) => x.classList.toggle('need', false));
       actions.marks();
     })));
-    $('#confirm-go')?.addEventListener('click', () => actions.send({ statuses: state.statuses }));
+    // Continue with nothing marked would quietly fall back to an empty chain of your own: ask for a mark instead
+    $('#confirm-go')?.addEventListener('click', () => {
+      if (!$$('.mark').some((li) => state.statuses[li.dataset.id])) {
+        $$('.mark').forEach((x) => x.classList.toggle('need', true));
+        $('.mark .seg button')?.focus();
+        actions.toast('Mark at least one, or press None fit');
+        return;
+      }
+      actions.send({ statuses: state.statuses });
+    });
     $('#confirm-own')?.addEventListener('click', () => actions.send({ choice: 'own_chain', statuses: state.statuses }));
     $$('.mark').forEach((li) => {
       li.addEventListener('pointerenter', () => actions.hover(`t:${li.dataset.id}`));

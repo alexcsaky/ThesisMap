@@ -3,7 +3,7 @@
 // Then renders each stage of the conversation and each results view at 1440x900 and 390x844, light and dark,
 // from sessions advanced through the same API, and saves screenshots to docs/overnight/shots/.
 //
-//   node scripts/ui-check.js            full run (about three minutes)
+//   node scripts/ui-check.js            full run (about four minutes, ending with scripts/hand-test.js: three funders)
 //   node scripts/ui-check.js --quick    skip the clicked-through demo, stage screenshots only
 //   BASE=http://localhost:3000 (default). Start the server first, with the Claude key unset.
 import { createRequire } from 'node:module';
@@ -300,6 +300,13 @@ async function stageShots(browser, resultsId) {
   try {
     if (!QUICK) id = await demoRun(browser);
     await stageShots(browser, id);
+    if (!QUICK && !ONLY) { // three funders typing their own words, through the whole flow (scripts/hand-test.js, about 45 s)
+      log('hand test: three funders');
+      const { spawnSync } = await import('node:child_process');
+      const r = spawnSync(process.execPath, [path.join(__dirname, 'hand-test.js')], { env: { ...process.env, BASE }, encoding: 'utf8' });
+      if (r.status !== 0) problems.push(`hand test failed:\n${(r.stdout + r.stderr).split('\n').slice(-12).join('\n')}`);
+      else log('hand test: no problems');
+    }
   } catch (e) {
     problems.push(`script: ${e.message.split('\n').slice(0, 3).join(' | ')}`);
     try { await current?.screenshot({ path: path.join(OUT, '..', 'ui-check-failure.png') }); problems.push('see docs/overnight/ui-check-failure.png'); } catch { /* page gone */ }
