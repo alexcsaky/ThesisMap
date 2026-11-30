@@ -347,7 +347,7 @@ export function gapsHtml(state) {
     <div class="sh-k">Gaps lens · empty ground in your argument</div>
     <h2 class="sh-title">${gaps.length ? `${gaps.length} step${gaps.length === 1 ? '' : 's'} where little or nothing open passes the gate` : 'No clear gaps'}</h2>
     <p class="sh-sub">${gaps.length ? 'Each is marked “gap here” on its station and as hatched ground among the options. Plans are starting points written by the tool; people are suggestions from public sources for you to check.' : 'Every step you weighted has open work that passes the gate.'}</p>
-    <ol class="pf-items">${gaps.map((g, gi) => `<li style="--tm:${tmColour(g.template)}"><button type="button" class="linkish" data-gap="g:${esc(g.template)}:${esc(g.step)}:${gi}">${esc(g.title)}</button><br><span class="muted">${esc(g.template_name)} · ${esc(g.step_label)} · ${esc(g.gap_level || '')}${g.supply_passing ? ` · ${g.supply_passing} open option${g.supply_passing === 1 ? '' : 's'} of this kind pass` : ' · nothing of this kind passes'}</span></li>`).join('')}</ol>
+    <ol class="pf-items">${gaps.map((g, gi) => `<li style="--tm:${tmColour(g.template)}"><button type="button" class="linkish" data-gap="g:${esc(g.template)}:${esc(g.step)}:${gi}">${esc(g.title)}</button><br><span class="muted">${esc(g.template_name)} · ${esc(g.step_label)} · ${esc(g.gap_level || '')}${g.supply_passing ? ` · ${g.supply_passing} open option${g.supply_passing === 1 ? '' : 's'} of this kind pass${g.supply_passing === 1 ? 'es' : ''}` : ' · nothing of this kind passes'}</span></li>`).join('')}</ol>
   </article>`;
 }
 export function decisionsHtml(state) {
