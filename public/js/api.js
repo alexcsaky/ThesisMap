@@ -3,7 +3,8 @@ import { store } from './util.js';
 
 export async function api(path, opts = {}) {
   const res = await fetch(path, { headers: { 'content-type': 'application/json' }, ...opts, body: opts.body ? JSON.stringify(opts.body) : undefined });
-  const data = await res.json().catch(() => ({}));
+  // Some listings carry the literal text "null" where a field was empty upstream; treat it as missing, never show it.
+  const data = await res.text().then((t) => (t ? JSON.parse(t, (k, v) => (v === 'null' ? null : v)) : {})).catch(() => ({}));
   if (!res.ok) { const e = new Error(data.error || `HTTP ${res.status}`); e.status = res.status; throw e; }
   return data;
 }
