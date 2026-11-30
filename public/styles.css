@@ -794,6 +794,9 @@ body[data-panel="open"] .toasts { left: calc((100% - min(470px, 100%) + var(--ra
   .pn-scroll { padding: 0 16px 32px; }
 }
 .mv-sec { margin-bottom: 26px; }
+.mv-intro { margin: 4px 0 22px; }
+.mv-intro-t { font: 700 22px/1.2 var(--sans); letter-spacing: -.02em; margin: 6px 0 8px; }
+.mv-intro p { margin: 0 0 10px; color: var(--ink-2); font-size: 14px; }
 .ev-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: baseline; }
 .ev-row .linkish { text-align: left; text-decoration: none; font-weight: 600; }
 .ev-row .linkish:hover { text-decoration: underline; }

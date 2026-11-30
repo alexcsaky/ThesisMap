@@ -54,13 +54,15 @@ export function renderMobile(state, L, actions) {
       <span class="mv-meta"><span class="fit-mini"><span class="fm-k">Fit</span><span class="fm-bar"><span style="width:${pct(Math.min(1, r.fit.score))}%;background:var(--tm)"></span></span><span class="fm-n">${pct(r.fit.score)}</span></span><span>${sm.verified} verified · ${sm.supported} supported · ${sm.claimed} claimed</span><span>${esc(sm.ask)}</span></span></span></button>`;
   }).join('');
   const wordsBlock = state.view && rest.length ? `${wordHtml(core)}<details class="mv-fold"><summary>Show your other ${rest.filter((n) => n.kind === 'word').length} answers, word for word</summary>${wordHtml(rest)}</details>` : wordsHtml;
-  host.innerHTML = sec(1, 'Your words', 'Verbatim, as you wrote them', wordsBlock)
+  const intro = !s.statements.length ? `<div class="mv-intro"><div class="intro-k">ThesisMap · Atlas</div><h2 class="mv-intro-t">A map from what you believe to what you could fund</h2><p>Answer in your own words below. Each answer becomes part of a route from your beliefs to real, open funding options.</p><button type="button" class="ghost sm" id="mv-demo">Watch a fictional funder go through it</button></div>` : '';
+  host.innerHTML = intro + sec(1, 'Your words', 'Verbatim, as you wrote them', wordsBlock)
     + sec(2, 'Threat models and their steps', 'Tool inferences you confirm; forks where you depart', tmHtml)
     + sec(3, 'Funding options', state.view ? `${state.view.shortlist.length} shortlisted · gate first, then fit` : 'Sealed until your first read', optHtml);
   $$('[data-id]', host).forEach((b) => b.addEventListener('click', () => actions.node(b.dataset.id)));
   // during a crux, bring the step being argued into the strip of map above the question sheet
   const focusLi = host.querySelector('.mv-stations li.focus');
   if (focusLi) requestAnimationFrame(() => focusLi.scrollIntoView({ block: 'start' }));
+  $('#mv-demo', host)?.addEventListener('click', () => document.getElementById('btn-demo').click());
   $$('[data-go]', host).forEach((b) => b.addEventListener('click', () => { const el = document.getElementById(b.dataset.go); if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); } }));
   void GROUP_LABEL; void s;
 }
