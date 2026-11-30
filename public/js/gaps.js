@@ -16,6 +16,10 @@ function whyGap(g) {
   return `<span title="${esc(g.why_gap)}">${lead}</span>`;
 }
 
+// The engine's basis says "a recent paper on this topic"; the literature search is loose, so say what is true:
+// the paper was returned by the search, and its relevance is for the funder to check.
+const basisText = (b) => String(b || '').split(/ Found by searching /)[0].replace(/^Author of a recent paper on this topic, e\.g\. /, 'Author of a paper the literature search returned (check its relevance): ');
+
 export function gapsHtml(gaps, s, status) {
   if (!gaps?.length) return passage('<p class="lede">No clear gaps: every step you weighted has open work that passes the gate.</p>');
   const talent = status?.private?.talent > 0;
@@ -33,7 +37,7 @@ export function gapsHtml(gaps, s, status) {
         <p class="small sans"><b>Who could do it:</b> ${esc(g.profile)}</p>
       </div>
       <p class="label">People and groups to consider <span class="faint">(suggestions for you to check)</span></p>
-      ${people.length ? `<ul class="people">${people.map((p) => `<li><b>${esc(p.name)}</b> <span class="faint small sans">${esc(p.kind || '')}</span><br><span class="small" title="${esc(p.basis)}">${esc(p.basis.split(/ Found by searching /)[0])}</span> ${link(p.source_url, 'source')}</li>`).join('')}</ul>${g.people.length > people.length ? `<details class="more-people"><summary class="sans small">${g.people.length - people.length} more from the same sources</summary><ul class="people">${g.people.slice(people.length).map((p) => `<li><b>${esc(p.name)}</b> <span class="faint small sans">${esc(p.kind || '')}</span><br><span class="small" title="${esc(p.basis)}">${esc(p.basis.split(/ Found by searching /)[0])}</span> ${link(p.source_url, 'source')}</li>`).join('')}</ul></details>` : ''}` : '<p class="faint small sans">None found in public sources.</p>'}
+      ${people.length ? `<ul class="people">${people.map((p) => `<li><b>${esc(p.name)}</b> <span class="faint small sans">${esc(p.kind || '')}</span><br><span class="small" title="${esc(p.basis)}">${esc(basisText(p.basis))}</span> ${link(p.source_url, 'source')}</li>`).join('')}</ul>${g.people.length > people.length ? `<details class="more-people"><summary class="sans small">${g.people.length - people.length} more from the same sources</summary><ul class="people">${g.people.slice(people.length).map((p) => `<li><b>${esc(p.name)}</b> <span class="faint small sans">${esc(p.kind || '')}</span><br><span class="small" title="${esc(p.basis)}">${esc(basisText(p.basis))}</span> ${link(p.source_url, 'source')}</li>`).join('')}</ul></details>` : ''}` : '<p class="faint small sans">None found in public sources.</p>'}
       <div class="rfp-out" id="rfp-${i}"></div>`,
       `${g.gap_level ? `<div class="m-note"><span class="label">Is it really a gap?</span><span class="lvl">${LEVEL_MARK[g.gap_level] || ''}</span> <b>${esc(cap(g.gap_level))}.</b> ${ty(g.evidence_note || '')}${(g.literature?.top_papers || []).slice(0, 2).map((pp) => `<br><span class="faint">A paper matching the search (check relevance):</span> ${link(pp.url, `${pp.title} (${pp.year})`)}`).join('')}</div>` : g.evidence_note ? `<div class="m-note">${ty(g.evidence_note)}</div>` : ''}
        <div class="m-note screen-only"><span class="label">Request for proposals</span><button type="button" class="btn small rfp" data-i="${i}">Draft one</button><br><span class="faint small sans">A draft for you to edit, from this plan.</span></div>
