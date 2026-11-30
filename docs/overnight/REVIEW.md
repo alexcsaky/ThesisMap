@@ -52,7 +52,7 @@ The persona takes about 65 seconds on its own (75 with Claude on), so the two mi
 - **Everywhere**: Ctrl K command palette, g then a letter to jump between screens, ? for shortcuts, light and dark, desktop and phone (with a sticky decision bar on an option), the whole thesis usable by keyboard alone.
 - **Data and connections**: each `/api/v1/*` endpoint with a copyable request and a live response, your private application stack and talent pool kept on this machine, and honest connection states.
 
-## What changed in the engine (additive only)
+## What changed in the engine (additive, plus a few small wording and validation fixes)
 
 - `src/console.js` and three read-only endpoints: `GET /api/sessions/:id/pipeline` (every close match as a compact row), `/overview` (the Overview's figures), `/opportunities/:oid` (one option in full, including `others_likely` from the public-signal rule the portfolio already uses). Tests in `test/console.test.js`.
 - `GET /api/research/:id` gains a `progress` field (current stage and stages done) so the two-minute research wait shows real progress. `src/research/runner.js` reports stages; nothing else in the research path changed.
