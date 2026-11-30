@@ -28,6 +28,7 @@ export function initCanvas(host) {
       <button type="button" data-z="in" aria-label="Zoom in" title="Zoom in (+)">+</button>
       <button type="button" data-z="out" aria-label="Zoom out" title="Zoom out (−)">−</button>
       <button type="button" data-z="mini" aria-label="Show the overview map" aria-pressed="false" title="Overview map"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="4" y="5" width="5" height="4" rx="1" fill="currentColor"/></svg></button>
+      <button type="button" data-z="keys" aria-label="Keyboard and mouse controls" title="Controls (?)">?</button>
       <button type="button" data-z="fit" aria-label="Fit the map to the screen" title="Fit (0)"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
     </div>
     <div class="minimap" id="minimap" hidden><svg id="mini-svg" aria-hidden="true"></svg></div>`;
@@ -40,6 +41,7 @@ export function initCanvas(host) {
   host.querySelectorAll('.zoom button').forEach((b) => b.addEventListener('click', () => {
     const z = b.dataset.z;
     if (z === 'mini') { S.miniOn = !S.miniOn; b.setAttribute('aria-pressed', String(S.miniOn)); drawMini(); return; }
+    if (z === 'keys') { document.getElementById('keys')?.showModal(); return; }
     if (z === 'fit') autoFrame({ all: true });
     else zoomAt(z === 'in' ? 1.25 : 0.8);
   }));

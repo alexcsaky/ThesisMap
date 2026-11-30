@@ -397,7 +397,7 @@ body[data-demo="running"] #btn-demo { color: var(--pass); }
 .minimap .mm-template { opacity: .9; }
 .minimap .mm-gap, .minimap .mm-sealed, .minimap .mm-firstread { fill: none; stroke: var(--ink-3); stroke-width: 6; stroke-dasharray: 14 10; }
 .minimap .mm-view { fill: color-mix(in srgb, var(--focus) 8%, transparent); stroke: var(--focus); stroke-width: 9; opacity: 1; }
-.legend { position: absolute; left: 16px; bottom: 164px; z-index: 6; max-width: 300px; }
+.legend { position: absolute; left: 16px; bottom: 196px; z-index: 6; max-width: 300px; }
 .legend details { background: color-mix(in srgb, var(--surface) 94%, transparent); border: 1px solid var(--line); border-radius: 9px; padding: 6px 10px; box-shadow: var(--shadow-sm); backdrop-filter: blur(6px); }
 .legend summary { font: 700 10px/1.8 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); cursor: pointer; list-style: none; }
 .legend summary::-webkit-details-marker { display: none; }
@@ -703,6 +703,15 @@ a.src::after { content: ' ↗'; }
 .booting { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); margin: 0; font: 500 15px var(--sans); color: var(--ink-2); z-index: 1; }
 .booting.err { color: var(--fail); font-family: var(--sans); font-size: 14px; }
 body[data-ready="true"] .booting { display: none; }
+
+.keys { border: 1px solid var(--line); border-radius: 14px; background: var(--raise); color: var(--ink); padding: 20px 24px; width: min(520px, calc(100% - 32px)); box-shadow: var(--shadow); }
+.keys::backdrop { background: color-mix(in srgb, var(--ground) 60%, transparent); backdrop-filter: blur(2px); }
+.keys h2 { font: 650 17px var(--sans); margin: 0 0 12px; }
+.keys dl { display: grid; gap: 8px; margin: 0 0 16px; }
+.keys dl > div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; font-size: 13px; }
+.keys dt { color: var(--ink); font-weight: 600; }
+.keys dd { margin: 0; color: var(--ink-2); }
+kbd { display: inline-block; min-width: 20px; padding: 1px 6px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px; background: var(--surface); font: 600 11.5px/1.5 var(--sans); text-align: center; }
 
 /* ------------------------------------------------------------------ toasts */
 .toasts { position: fixed; top: calc(var(--top) + 52px); left: calc(50% + var(--rail) / 2); transform: translateX(-50%); z-index: 60; display: grid; gap: 8px; width: min(520px, calc(100% - 32px)); pointer-events: none; }

@@ -628,7 +628,9 @@ function wire() {
     if (target && !isPhone()) setTimeout(() => ensureVisible(target.id), 80);
   }));
   document.addEventListener('keydown', (e) => {
+    if (e.key === '?' && !e.target.closest?.('input,textarea')) { e.preventDefault(); $('#keys').showModal(); return; }
     if (e.key !== 'Escape') return;
+    if ($('#keys').open) return; // the dialog closes itself
     if ($('#railpanel').dataset.open === 'true') { closeRail(); e.preventDefault(); return; }
     if (state.panel) { closePanel(); e.preventDefault(); return; }
     if (state.selected) { state.selected = null; state.filter = null; draw(); }

@@ -45,3 +45,4 @@
 - **Mon 30 Nov 03:46 PST** · Shortlist to map sync completed: opening an option that sits behind '+N more' brings it onto the map, selected, with its routes lit. Threat-model cards keep their places while the funder marks them.
 - **Mon 30 Nov 03:50 PST** · Step sheet: 'What if you are wrong?' with the flip button now sits right after the funder's position, above the fold.
 - **Mon 30 Nov 03:55 PST** · Phone results keep the funder's core sentences (what they want to change, how it goes wrong) in view; only the other answers fold away.
+- **Mon 30 Nov 03:59 PST** · Keyboard and mouse controls card (press ? or the ? button in the zoom stack).

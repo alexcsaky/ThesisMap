@@ -69,6 +69,20 @@
     <p id="canvas-help" class="sr">The map. Tab moves through its places in reading order: your words, threat models, steps, then funding options. Arrow keys move up and down within a band and left and right along the routes. Enter opens a place. Plus and minus zoom, zero fits the map, and arrow keys on the background pan.</p>
   </main>
 </div>
+<dialog id="keys" class="keys" aria-labelledby="keys-t">
+  <h2 id="keys-t">Moving around the map</h2>
+  <dl>
+    <div><dt><kbd>Tab</kbd></dt><dd>Through the places in reading order: your words, threat models, steps, options</dd></div>
+    <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Up and down within a band</dd></div>
+    <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Along the routes, towards your words or towards the options</dd></div>
+    <div><dt><kbd>Enter</kbd></dt><dd>Open the place in a sheet beside the map</dd></div>
+    <div><dt><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd></dt><dd>Zoom in, zoom out, fit the map</dd></div>
+    <div><dt>Drag, scroll, pinch</dt><dd>Pan and zoom; hold Ctrl or ⌘ while scrolling to zoom</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>Close the sheet or panel and return to the map</dd></div>
+    <div><dt><kbd>?</kbd></dt><dd>Show this card</dd></div>
+  </dl>
+  <form method="dialog"><button class="primary" type="submit">Close</button></form>
+</dialog>
 <div id="toasts" class="toasts" aria-live="polite"></div>
 <script src="/js/main.js" type="module"></script>
 </body>
