@@ -74,7 +74,7 @@ export async function render(host) {
       </div>
       <div class="table-wrap pf-table-wrap">
         <table class="table pf-table">
-          <thead><tr><th class="num" scope="col">Rank</th><th scope="col">Option</th><th scope="col">Gate</th><th scope="col">Fit</th><th scope="col">Others likely to fund</th><th class="num" scope="col">Amount</th></tr></thead>
+          <thead><tr><th class="num" scope="col" title="Rank on your shortlist. Gaps mean a shortlisted option was left out: another grant already covers its step, or the budget ran out.">Rank</th><th scope="col">Option</th><th scope="col">Gate</th><th scope="col">Fit</th><th scope="col">Others likely to fund</th><th class="num" scope="col">Amount</th></tr></thead>
           <tbody>${items.length ? items.map((it) => `<tr data-id="${esc(it.id)}">
             <td class="num pf-rank">${it.rank ?? '—'}</td>
             <td class="pf-opt"><a class="title-cell" href="${href('pipeline', it.id)}">${esc(it.title)}</a>
@@ -84,7 +84,7 @@ export async function render(host) {
             <td class="pf-others">${othersHtml(it.others_likely)}</td>
             <td class="num pf-amt"><span class="pf-amt-v">${esc(moneyFull(it.amount))}</span>${it.co_funding_needed ? '<span class="badge outline pf-co" title="The minimum ask is above twice your typical grant, so this amount needs other funders alongside you">Co-funding needed</span>' : ''}<span class="pf-amt-s">${esc(pct(share(it.amount)))} of budget</span></td>
           </tr>`).join('') : `<tr><td colspan="6">${emptyState({ ic: 'portfolio', title: 'No gate-passing option fits the budget', body: 'Every option that passes the quality gate asks for more than is left. See the pipeline for the closest matches.' })}</td></tr>`}</tbody>
-          ${items.length ? `<tfoot><tr><td class="pf-blank"></td><td colspan="4" class="pf-total-l">Allocated across ${esc(plural(items.length, 'grant'))}</td><td class="num pf-total">${esc(moneyFull(pf.allocated))}<span class="pf-amt-s">of ${esc(moneyFull(B))}</span></td></tr></tfoot>` : ''}
+          ${items.length ? `<tfoot><tr><td class="pf-blank"></td><td colspan="4" class="pf-total-l">Allocated across ${esc(plural(items.length, 'grant'))}<span class="pf-total-n">Ranks are shortlist ranks; a gap means that option was left out because another grant already covers its step or the budget ran out.</span></td><td class="num pf-total">${esc(moneyFull(pf.allocated))}<span class="pf-amt-s">of ${esc(moneyFull(B))}</span></td></tr></tfoot>` : ''}
         </table>
       </div>
     </section>

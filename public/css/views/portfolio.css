@@ -137,3 +137,4 @@
   .pf-alloc .card-body { padding: 16px; }
   .pf-alloc .card-head { flex-wrap: wrap; row-gap: 2px; }
 }
+.pf-total-n { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--muted); }
