@@ -215,8 +215,8 @@ body[data-demo="running"] #btn-demo { color: var(--pass); }
 .node.step.st-unanswered .s-label { fill: var(--ink-2) !important; }
 .node.step .s-label.own { font: 400 14.5px var(--serif) !important; fill: var(--ink) !important; }
 .node.step .s-state { font: 700 10.5px var(--sans) !important; letter-spacing: .07em; fill: var(--ink-3) !important; }
-.node.step .s-state.dispute { fill: var(--fail) !important; }
-.node.step.disputed .s-state { fill: var(--ink) !important; }
+.node.step.disputed .s-state.dispute, .node.step .s-state.dispute { fill: var(--fail) !important; }
+.node.step.disputed .s-state:not(.dispute) { fill: var(--ink) !important; }
 .node.step.disputed .station { stroke-width: 4; }
 .node.step.focus .hit { fill: var(--raise); stroke: var(--ink); stroke-width: 1.5; }
 .node.step.focus .station { animation: pulse 1.8s ease-in-out infinite; }
