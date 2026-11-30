@@ -66,6 +66,7 @@ export async function render(host, { query }) {
             <span class="lg-item"><i class="lg-sw sw-opt"></i>Option</span></span>
           <span class="lg-group"><span class="lg-title">Your stance</span>${STANCE_ORDER.map((s) => `<span class="lg-item">${stanceGlyph(s)}${esc(STANCE_SHORT[s])}</span>`).join('')}</span>
           <span class="lg-group"><span class="lg-title">Flags</span><span class="lg-item"><span class="badge fail mvsq">${icon('x')}Fails gate</span></span><span class="lg-item"><span class="badge warn mvsq">Fallback</span></span><span class="lg-item"><span class="badge private mvsq">${icon('lock')}Private</span></span></span>
+          <span class="lg-group"><span class="lg-title">Paths</span><span class="lg-item"><svg class="lg-path" viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4h20" stroke="var(--accent)" stroke-width="2"/></svg>What the option's fit rests on</span><span class="lg-item"><svg class="lg-path" viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4h20" stroke="var(--accent-line)" stroke-width="1.2"/></svg>Its other paths</span></span>
         </div>
         <div class="map-scroll">
           <div class="map-canvas" data-mode="cols">

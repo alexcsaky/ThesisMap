@@ -176,3 +176,4 @@
 @media (max-width: 680px) { .mp-empty-opts { display: none; } }
 .map-canvas.has-sel .edge.on.minor { stroke: var(--accent-line); stroke-width: 1; opacity: .7; }
 .map-canvas.has-sel .edge.on.best { stroke-width: 2; }
+.lg-path { width: 22px; height: 8px; display: inline-block; vertical-align: middle; margin-right: 4px; }
