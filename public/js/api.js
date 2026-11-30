@@ -67,18 +67,19 @@ export async function getResults(force = false) {
     state.results = await api(`/api/sessions/${sid()}/results`);
     // The server records what was shown; refresh the session so decisions and "shown" stay in step.
     state.session = await api(`/api/sessions/${sid()}`);
+    emit('counts');
   }
   return state.results;
 }
 export async function getPipeline(force = false) {
   if (!hasFirstRead()) return null;
   // Every open listing, flagged close_match; the views default to close matches and "All open" shows the rest.
-  if (!state.pipeline || force) state.pipeline = await api(`/api/sessions/${sid()}/pipeline?scope=all`);
+  if (!state.pipeline || force) { state.pipeline = await api(`/api/sessions/${sid()}/pipeline?scope=all`); emit('counts'); }
   return state.pipeline;
 }
 export async function getOverview(force = false) {
   if (!hasFirstRead()) return null;
-  if (!state.overview || force) state.overview = await api(`/api/sessions/${sid()}/overview`);
+  if (!state.overview || force) { state.overview = await api(`/api/sessions/${sid()}/overview`); emit('counts'); } // the sidebar shows the close-match count
   return state.overview;
 }
 export const getOpportunity = (oid) => api(`/api/sessions/${sid()}/opportunities/${encodeURIComponent(oid)}`);

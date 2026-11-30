@@ -211,7 +211,8 @@ export function renderSidebar() {
     if (meta.locked && !unlocked) c.innerHTML = `<span title="Unlocks after your first read">${icon('lock', 'lock')}</span>`;
     else c.textContent = '';
   });
-  if (unlocked && (state.pipeline || state.overview)) $('[data-count="pipeline"]').textContent = num(state.pipeline ? state.pipeline.rows.filter((r) => r.close_match).length : state.overview.counts.close_matches);
+  const closeN = state.pipeline ? state.pipeline.rows.filter((r) => r.close_match).length : state.overview?.counts?.close_matches ?? state.results?.counts?.close_matches;
+  if (unlocked && closeN != null) $('[data-count="pipeline"]').textContent = num(closeN);
   if (s?.decisions?.length) $('[data-count="decisions"]').textContent = num(s.decisions.length);
   if (s && !unlocked) $('[data-count="thesis"]').textContent = STAGE_LABEL[s.stage] || '';
   // thesis switcher
