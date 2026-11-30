@@ -43,3 +43,4 @@
 - 02:40 — Cycle 25 (rest of the fourth review): applicant text set in roman, grey, with a dotted rule, so it can never be mistaken for the funder's italic words; the funder's decision reasons in italic serif; one superscript style for note numbers and citations (no brackets, no extra leading); margin source numbers on the baseline; typographic apostrophes throughout the copy; option labels typeset; shorter labels that fit one line; no italic labels.
 - 02:42 — Cycle 26: map gains a one-line key to its line and node styles; evaluation chart labels its base-rate line in its own row; funnel captions start just after their bars.
 - 02:43 — Cycle 27: print: profiles flow on from one another (each header kept with its gate), notes in two columns at 7.5 pt; no near-empty pages; 49 pages.
+- 02:46 — Cycle 28: the interview's tool-inference column grouped by kind (threat models, your stance on each step, money, limits), without the repeated 'Read as:'.

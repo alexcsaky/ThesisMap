@@ -141,3 +141,6 @@ body.demo-running .iv-cover .kicker::after { content: ' · playing'; color: var(
 .inf-fold summary { cursor: pointer; color: var(--ink-2); margin-bottom: .8rem; }
 
 .crux-q { font-style: normal; }
+
+.inf-group { margin: 1rem 0 .4rem; color: var(--ink-3); }
+.iv-side .inf-group:first-of-type { margin-top: 0; }

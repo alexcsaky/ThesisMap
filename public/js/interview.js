@@ -247,9 +247,20 @@ function summaryHtml(s) {
 }
 
 function inferencesHtml(s) {
-  if (!s.inferences.length) return '<p class="faint small sans">None yet. They appear here as the tool reads your answers.</p>';
+  const list = s.inferences.filter((i) => i.kind !== 'reasoning_check');
+  if (!list.length) return '<p class="faint small sans">None yet. They appear here as the tool reads your answers.</p>';
   const rejected = new Set(s.funder.templates.filter((t) => t.status === 'rejected').map((t) => t.id));
-  return s.inferences.filter((i) => i.kind !== 'reasoning_check').map((i) => `<div class="inference side-inf${rejected.has(i.template) && i.kind === 'template_match' ? ' rejected' : ''}">${rejected.has(i.template) && i.kind === 'template_match' ? '<span class="rej">You said this does not fit.</span> ' : ''}<span class="inf-t">${ty(i.text)}</span>${i.phrases?.length ? `<br><span class="faint">On your words: ${i.phrases.map((p) => q(p)).join(', ')}</span>` : ''}</div>`).join('');
+  const GROUPS = [['template_match', 'Threat models'], ['crux_stance', 'Your stance on each step'], ['money', 'Money'], ['constraints', 'Limits']];
+  const known = new Set(GROUPS.map(([k]) => k));
+  const item = (i) => {
+    const rej = rejected.has(i.template) && i.kind === 'template_match';
+    const text = String(i.text || '').replace(/^Read as:\s*/, '').replace(/^Applied as filters:\s*/, '');
+    return `<div class="inference side-inf${rej ? ' rejected' : ''}">${rej ? '<span class="rej">You said this does not fit.</span> ' : ''}<span class="inf-t">${ty(cap(text))}</span>${i.phrases?.length ? `<br><span class="faint">On your words: ${i.phrases.map((p) => q(p)).join(', ')}</span>` : ''}</div>`;
+  };
+  return [...GROUPS, ['other', 'Other']].map(([k, label]) => {
+    const g = list.filter((i) => (k === 'other' ? !known.has(i.kind) : i.kind === k));
+    return g.length ? `<p class="inf-group label">${esc(label)}</p>${g.map(item).join('')}` : '';
+  }).join('');
 }
 
 // ---------- events ----------
