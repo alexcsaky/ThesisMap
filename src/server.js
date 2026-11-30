@@ -28,7 +28,9 @@ const PUB = join(ROOT, 'public');
 const OPP_FILE = join(ROOT, 'data', 'opportunities.json');
 const PLANS = JSON.parse(readFileSync(join(ROOT, 'data', 'library', 'gap-plans.json'), 'utf8'));
 
-let oppCache = { mtime: 0, data: null };
+// Keyed on the file's mtime, but never trusts a zero: some hosts give every file an mtime of 0, and a cache that starts
+// at 0 would then never load the file. Load whenever nothing is loaded yet, or the mtime changed.
+let oppCache = { mtime: null, data: null };
 /** When the public listings were last fetched from the platforms (the file's build time if no listing says). */
 function listingsFetchedAt() {
   const po = publicOpportunities();
@@ -37,7 +39,7 @@ function listingsFetchedAt() {
 function publicOpportunities() {
   if (!existsSync(OPP_FILE)) return { generated_at: null, opportunities: [], sources: {} };
   const m = statSync(OPP_FILE).mtimeMs;
-  if (m !== oppCache.mtime) {
+  if (!oppCache.data || m !== oppCache.mtime) {
     const d = JSON.parse(readFileSync(OPP_FILE, 'utf8'));
     for (const o of d.opportunities) o._ivs = classifyOpportunity(o);
     oppCache = { mtime: m, data: d };
