@@ -184,7 +184,10 @@ function gateSummary(x) {
   const fail = ch.filter((c) => c.result === 'fail').length;
   const unk = ch.filter((c) => c.result === 'unknown').length;
   const na = ch.filter((c) => c.result === 'n/a').length;
-  return [pass && `${num(pass)} passed`, exc && `${num(exc)} by exception`, fail && `${num(fail)} failed`, unk && `${num(unk)} unknown`, na && `${num(na)} not applicable`].filter(Boolean).join(' · ');
+  // A track record that rests only on tool research is weaker than a platform record: say so where the gate is summarised.
+  const tr = ch.find((c) => c.id === 'track' && c.result === 'pass' && (c.evidence || []).length);
+  const toolOnly = tr && tr.evidence.every((e) => /tool research/i.test(`${e.kind || ''} ${e.verified_by || ''}`));
+  return [pass && `${num(pass)} passed`, exc && `${num(exc)} by exception`, fail && `${num(fail)} failed`, unk && `${num(unk)} unknown`, na && `${num(na)} not applicable`, toolOnly && 'track record from tool research only, no verified record'].filter(Boolean).join(' · ');
 }
 
 function gateHtml(x) {
