@@ -188,7 +188,7 @@ export function layout(p) {
       if (it.r.fallback) flags.push(['fb', 'possibly low quality', 'Failed the quality gate: possibly low quality, but the only close match']);
       else if (it.r.gate.passed) {
         const sig = it.r.gate.verified_signals || [];
-        if (!sig.length && it.r.gate.little_public_record) flags.push(['lpr', 'waived', 'Passes on an exception: track record waived for a small first ask (little public record)']);
+        if (!sig.length && it.r.gate.little_public_record) flags.push(['lpr', 'record waived', 'Passes on an exception: track record waived for a small first ask (little public record)']);
         else if (sig.length && sig.every((v) => /tool research/i.test(v.kind || ''))) flags.push(['res', 'tool research', 'Track record from tool research only, not verified']);
       }
       if (it.r.fit.score < 0.6) flags.push(['loose', 'loose fit', 'Fit below 60']);

@@ -302,7 +302,7 @@ function nodeHtml(n, ctx) {
         <text class="wn-k" x="20" y="24">⚠ Fallback</text>
         <text class="wn-t" x="20" y="46">${tspans(n.lines, 20, 17)}</text>`;
     case 'terminal': {
-      const bits = [n.failedGroup ? `✕ ${n.count}` : `${n.count}`];
+      const bits = [n.failedGroup ? `✕ ${n.count}` : nOf(n.count, 'option')];
       if (!n.failedGroup && n.count) bits.push(`✓ ${n.passing}`);
       if (n.gapHere) bits.push(`▨ ${n.gapCount || 1}`);
       return `<rect class="x-hit" width="${w}" height="${h}" rx="8"/>

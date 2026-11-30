@@ -33,7 +33,7 @@ export function renderDock(state) {
   const lt = lastTool(s);
   const q = lastQuestion(s);
   const stageIdx = ROUTE.findIndex(([k]) => k === s.stage);
-  const route = `<ol class="route" aria-label="Where you are in the conversation">${ROUTE.map(([k, label], i) => `<li class="${i < stageIdx || results ? 'done' : i === stageIdx ? 'now' : ''}"${i === stageIdx ? ' aria-current="step"' : ''}><span class="stn" aria-hidden="true"></span><span class="rl">${esc(label)}</span></li>`).join('')}</ol>`;
+  const route = `<ol class="route" aria-label="Where you are in the conversation">${ROUTE.map(([k, label], i) => `<li class="${i < stageIdx || results ? 'done' : i === stageIdx ? 'now' : ''}"${i === stageIdx ? ' aria-current="step"' : ''} title="${esc(label)}"><span class="stn" aria-hidden="true"></span><span class="rl">${esc(label)}</span></li>`).join('')}</ol>`;
   const cruxNote = q?.card?.type === 'crux' ? `${q.card.n} / ${q.card.of}` : '';
   let body = '';
   if (showTranscript) body = transcriptHtml(s);
@@ -95,7 +95,7 @@ function questionHtml(s, q, lt, state) {
   if (q.sub === 'challenge') {
     const d = q.departure;
     return `${remind}<div class="push"><div class="push-k">Pushback</div><p class="q-lead">${esc(q.text.replace(/A known version of that position is:.*?(What is your reasoning)/s, '$1'))}</p>
-      ${d ? `<blockquote class="push-q" title="A known position that departs from the standard view. It may not be yours."><p>${esc(d.view)}</p>${d.implication ? `<p class="push-imp"><b>If so:</b> ${esc(d.implication)}</p>` : ''}<footer>— ${d.source ? link(d.source, d.source_title || d.source) : 'threat-model library'}</footer></blockquote>` : ''}</div>`;
+      ${d ? `<blockquote class="push-q" title="A known position that departs from the standard view. It may not be yours."><div class="push-who">Another view</div><p>${esc(d.view)}</p>${d.implication ? `<p class="push-imp"><b>If so:</b> ${esc(d.implication)}</p>` : ''}<footer>— ${d.source ? link(d.source, d.source_title || d.source) : 'threat-model library'}</footer></blockquote>` : ''}</div>`;
   }
   if (c?.type === 'template_confirm') {
     return `${remind}<div class="infer-k">Tool inference</div><p class="q-lead" title="${esc(q.text)}">Do these fit your view?</p>
