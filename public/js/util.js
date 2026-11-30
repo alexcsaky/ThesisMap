@@ -4,7 +4,7 @@ export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Application text is stored as Markdown; show "Dr." rather than "Dr\\." (presentation only, words unchanged).
-export const unmd = (s) => String(s ?? '').replace(/\\([\\`*_{}\[\]()#+\-.!|>~])/g, '$1');
+export const unmd = (s) => String(s ?? '').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '$1').replace(/\\([\\`*_{}\[\]()#+\-.!|>~])/g, '$1');
 // Placeholder values some listings carry in place of text.
 export const hasText = (s) => s != null && !/^(null|undefined|n\/a)?$/i.test(String(s).trim());
 export const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : null);
