@@ -2,7 +2,7 @@
 // a committee paper for every opportunity decided or allocated, and the minutes, as one document that prints on
 // A4 with a page break between parts. Everything is drawn from the same session and results as the other screens.
 import { $, esc, money, pct, dateTime, dateOnly, timeOnly, skeleton, checkSummary, jumpTo , decisionName , scenarioLabel , gateLabel } from '../util.js';
-import { state, loadResults, decisionFor, rankOf, templateName, stepLabel, fetchItem } from '../state.js';
+import { state, portfolio, loadResults, decisionFor, rankOf, templateName, stepLabel, fetchItem } from '../state.js';
 import { mandateDoc } from './mandate.js';
 import { paperDoc } from './paper.js';
 
@@ -17,7 +17,7 @@ export function render(el) {
   }
   const R = state.results;
   const s = state.session;
-  const pf = R.portfolio?.status === 'ok' ? R.portfolio : null;
+  const pf = portfolio()?.status === 'ok' ? portfolio() : null;
   const decided = new Set((s.decisions || []).map((d) => d.opportunity_id));
   const allocated = new Set((pf?.items || []).map((i) => i.id));
   const all = [...R.shortlist, ...R.gate_failed_close];
@@ -79,9 +79,9 @@ export function render(el) {
 
   const alloc = pf ? `<article class="sheet pack-sheet" id="pk-alloc"><div class="doc-kicker"><span>Part 4</span><span>Allocation · a starting point, not a recommendation to fund</span></div>
     <h2 class="doc-title">Proposed allocation and scenario analysis</h2>
-    <p class="small">Budget ${money(pf.budget)} (${esc(pf.budget_source)}); ${money(pf.allocated)} proposed across ${pf.items.length} grants that passed diligence; ${money(pf.remaining)} unallocated.</p>
+    <p class="small">Budget ${money(pf.budget)} (${esc(pf.budget_source)}); ${money(pf.allocated)} proposed across ${pf.items.length} grants that passed diligence; ${money(pf.remaining)} unallocated.${pf === R.portfolio_waiver_capped ? ` Grants marked <i>waived</i> passed diligence only by the small-ask waiver and are sized within its ${money(state.config?.gate?.small_ask_without_record_usd)} ceiling; nothing about those teams has been verified.` : ' Sized as the shared allocator proposes, without capping grants that passed only by the small-ask waiver.'}</p>
     <div class="table-wrap"><table class="ledger"><thead><tr><th>#</th><th>Grant</th><th>Threat model · step</th><th class="r">Amount</th><th class="r">Of budget</th><th class="r">Fit</th><th>Others likely to fund</th></tr></thead><tbody>
-      ${pf.items.map((i, n) => { const [t, st] = i.step.split(':'); return `<tr><td class="num">${n + 1}</td><td>${esc(i.title)}</td><td class="small">${esc(templateName(t))} · ${esc(stepLabel(t, st))}</td><td class="r num">${money(i.amount)}</td><td class="r num">${pct(i.amount / pf.budget)}</td><td class="r num">${Math.round(i.fit * 100)}</td><td>${esc(i.others_likely.level)}</td></tr>`; }).join('')}
+      ${pf.items.map((i, n) => { const [t, st] = i.step.split(':'); return `<tr><td class="num">${n + 1}</td><td>${esc(i.title)}${(() => { const it = R.shortlist.find((y) => y.id === i.id); return it && gateLabel(it.gate).cls === 'unknown' ? ' <span class="waived-tag">waived</span>' : ''; })()}</td><td class="small">${esc(templateName(t))} · ${esc(stepLabel(t, st))}</td><td class="r num">${money(i.amount)}</td><td class="r num">${pct(i.amount / pf.budget)}</td><td class="r num">${Math.round(i.fit * 100)}</td><td>${esc(i.others_likely.level)}</td></tr>`; }).join('')}
     </tbody><tfoot><tr><td></td><td>Total proposed</td><td></td><td class="r num">${money(pf.allocated)}</td><td class="r num">${pct(pf.allocated / pf.budget)}</td><td colspan="2"></td></tr></tfoot></table></div>
     <h3 style="font-size:17px;margin:22px 0 8px">If a belief in the mandate is wrong</h3>
     <div class="table-wrap"><table class="ledger"><thead><tr><th>Scenario</th><th class="r">Grants that hold</th><th class="r">Allocation that weakens</th></tr></thead><tbody>

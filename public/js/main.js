@@ -90,7 +90,7 @@ function renderRail() {
       }).join('')}</div>`;
     }
     return `<a class="nav-item${locked ? ' locked' : ''}" href="#/${x.id}${x.id === 'paper' && state.results?.shortlist[0] ? `/${encodeURIComponent(state.results.shortlist[0].id)}` : ''}"${cur}>
-      <span class="n">${x.n}</span><span class="t">${esc(x.t)}</span>${locked ? '<span class="lock" title="Sealed until the first read is recorded" aria-label="sealed">sealed</span>' : '<span></span>'}
+      <span class="n">${x.n}</span><span class="t">${esc(x.t)}</span>${locked ? '<span class="lock" title="Locked until the first read is sealed" aria-label="locked">locked</span>' : '<span></span>'}
       <span class="d">${esc(x.d)}</span></a>${sub}`;
   }).join('');
   $('#nav').innerHTML = items;

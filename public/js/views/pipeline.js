@@ -40,6 +40,9 @@ export function verifiedCount(o) {
   return [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].filter((v) => v.status === 'verified').length;
 }
 export const statedCount = (o) => (o.claims || []).filter((c) => c.text).length;
+// Everything the applicant asserts that the papers mark "claimed by applicant": the application's own fields plus the
+// statements tool research quoted from it to check. One definition for the pipeline, the papers and the comparison.
+export const claimedCount = (x) => statedCount(x.opportunity) + (x.research?.claims?.claims?.length || 0);
 const gateScore = (g) => (g.passed ? 1000 : 0) + (gateLabel(g).cls === 'pass' ? 100 : 0) + g.checks.filter((c) => c.result === 'pass').length;
 
 function rows(list) {
@@ -61,7 +64,7 @@ function th(key, label, cls = '') {
 function tableHtml(list, failed = false) {
   if (!list.length) return '<div class="empty"><h3>Nothing here</h3><p>No option in the pipeline connects to this part of the map. See the unfilled mandates for what the market does not offer.</p></div>';
   return `<div class="table-wrap"><table class="ledger stack pipe">
-    <thead><tr><th class="pick-col"><span class="sr">Compare</span></th>${th('rank', '<span aria-hidden="true">#</span><span class="sr">Rank</span>')}${th('title', 'Opportunity')}${th('ask', 'Ask', 'r')}${th('dili', 'Diligence')}${th('fit', 'Mandate fit', 'r')}${th('reps', 'Representations')}${th('closes', 'Closes')}<th>Decision</th></tr></thead>
+    <thead><tr><th class="pick-col"><span class="sr">Compare</span></th>${th('rank', '<span aria-hidden="true">#</span><span class="sr">Rank</span>')}${th('title', 'Opportunity')}${th('ask', 'Ask', 'r')}${th('dili', 'Diligence')}${th('fit', 'Mandate fit', 'r')}${th('reps', 'Represent&shy;ations')}${th('closes', 'Closes', 'col-closes')}<th>Decision</th></tr></thead>
     <tbody>${rows(list).map(({ x, rank }) => {
       const o = x.opportunity;
       const g = x.gate;
@@ -72,12 +75,12 @@ function tableHtml(list, failed = false) {
         <td class="pick-col" data-l="Compare"><input type="checkbox" class="pick" data-pick="${esc(x.id)}" aria-label="Compare ${esc(o.title)}"${picked.has(x.id) ? ' checked' : ''}${!picked.has(x.id) && picked.size >= 4 ? ' disabled' : ''}></td>
         <td data-l="Rank"><span class="rank">${failed ? '—' : rank}</span></td>
         <td data-l="Opportunity"><a class="t-title" href="#/paper/${encodeURIComponent(x.id)}">${esc(o.title)}</a>
-          <span class="sub">${esc(o.who?.org?.name || o.who?.name || 'Applicant not named')} · ${o.private ? '<span class="st priv">your data · local</span>' : esc(o.source_label)}${x.fallback ? ' · <b style="color:var(--fail)">possibly low quality, but the only close match</b>' : ''}</span></td>
+          <span class="sub">${esc(o.who?.org?.name || o.who?.name || 'Applicant not named')} · ${o.private ? '<span class="st priv">your data · local</span>' : esc(o.source_label)}${x.fallback ? ' · <b style="color:var(--fail)">possibly low quality, but the only close match</b>' : ''}</span><span class="sub closes-inline">${o.closes_at ? `Closes ${esc(dateOnly(o.closes_at))}` : 'No deadline'}</span></td>
         <td data-l="Ask" class="r num nowrap">${money(o.amount?.min)}${o.amount?.ideal && o.amount.ideal !== o.amount.min ? `<span class="sub">to ${money(o.amount.ideal)}</span>` : ''}</td>
         <td data-l="Diligence"><span class="dili">${pips(g.checks, g)} <span class="st ${gateLabel(g).cls}">${gateLabel(g).short}</span></span><span class="sub">${esc(checkSummary(g))}${g.little_public_record ? ' · little public record' : ''}</span></td>
         <td data-l="Mandate fit" class="r"><span class="score">${Math.round(x.fit.score * 100)}</span><span class="meter" aria-hidden="true"><i style="width:${Math.min(100, Math.round(x.fit.score * 100))}%"></i></span>${top ? `<span class="sub">Step: ${esc(top.step_label)}</span>` : ''}</td>
-        <td data-l="Representations"><span class="num">${verifiedCount(o)} verified · ${statedCount(o)} claimed</span><span class="sub">${!t ? 'not researched' : [t.supported ? `${t.supported} supported by research` : '', t['partly supported'] ? `${t['partly supported']} partly` : '', t.contradicted ? `<b style="color:var(--fail)">${t.contradicted} contradicted</b>` : ''].filter(Boolean).join(', ') || 'no claim confirmed by research'}</span></td>
-        <td data-l="Closes" class="num nowrap">${o.closes_at ? esc(dateOnly(o.closes_at)) : '<span class="muted">no deadline</span>'}</td>
+        <td data-l="Representations"><span class="num">${verifiedCount(o)} verified · ${claimedCount(x)} claimed</span><span class="sub">${!t ? 'not researched' : [t.supported ? `${t.supported} supported by research` : '', t['partly supported'] ? `${t['partly supported']} partly` : '', t.contradicted ? `<b style="color:var(--fail)">${t.contradicted} contradicted</b>` : ''].filter(Boolean).join(', ') || 'no claim confirmed by research'}</span></td>
+        <td data-l="Closes" class="num nowrap col-closes">${o.closes_at ? esc(dateOnly(o.closes_at)) : '<span class="muted">no deadline</span>'}</td>
         <td data-l="Decision">${d ? `<span class="decided-tag ${esc(d.decision)}">${esc(decisionName(d.decision))}</span>${d.amount ? `<span class="sub num">${money(d.amount)}</span>` : ''}` : '<span class="muted">—</span>'}</td>
       </tr>`;
     }).join('')}</tbody></table></div>`;
@@ -122,7 +125,7 @@ function paint() {
   <div class="sec-head" style="margin-top:${tab === 'map' ? 8 : 0}px"><span class="no">1</span><h2>In the pipeline</h2><span class="aside">${plural(list.length, 'opportunity', 'opportunities')}${filter ? ' (filtered)' : ''}${fullOnly ? ', full diligence only' : ''} · sorted by ${esc({ rank: 'rank', title: 'name', ask: 'ask', dili: 'diligence', fit: 'mandate fit', reps: 'representations', closes: 'closing date' }[sort.key])}</span></div>
   ${tableHtml(list)}
   <section class="sec"><div class="sec-head"><span class="no">2</span><h2>Failed diligence</h2><span class="aside">Close to the mandate, but at least one check failed</span></div>
-    <p class="plain">Shown so the gate can be second-guessed. Open a paper to see which check failed and why.</p>
+    <p class="plain">Shown so the gate can be second-guessed. Open a paper to see which check failed and why.${(() => { const all = (c.close_matches || 0) - (c.passing_close || 0); return all > R.gate_failed_close.length ? ` These are the ${R.gate_failed_close.length} best fits of the ${all} close matches that failed; search section 4 for the rest.` : ''; })()}</p>
     ${R.gate_failed_close.length ? tableHtml(R.gate_failed_close, true) : '<p class="empty-line">None: every close match passed diligence.</p>'}</section>
   ${policyHtml()}
   <section class="sec" id="beyond"><div class="sec-head"><span class="no">4</span><h2>Beyond the pipeline</h2><span class="aside">Any open opportunity, ranked against this mandate</span></div>
@@ -163,7 +166,7 @@ function exportCsv() {
   const head = ['list', 'rank', 'title', 'applicant', 'source', 'url', 'ask_min_usd', 'ask_ideal_usd', 'diligence', 'checks', 'mandate_fit', 'top_step', 'verified_records', 'applicant_claims', 'research_supported', 'research_partly', 'research_contradicted', 'closes', 'decision', 'decision_amount_usd', 'decision_reason'];
   const rows = [...R.shortlist.map((x, i) => ['pipeline', i + 1, x]), ...R.gate_failed_close.map((x) => ['failed diligence', '', x])].map(([list, rank, x]) => {
     const o = x.opportunity; const t = x.research?.claims?.tally || {}; const d = decisionFor(x.id);
-    return [list, rank, o.title, o.who?.org?.name || o.who?.name || '', o.source_label, o.source_url, o.amount?.min ?? '', o.amount?.ideal ?? '', gateLabel(x.gate).short, checkSummary(x.gate), Math.round(x.fit.score * 100), x.fit.paths[0]?.step_label || '', verifiedCount(o), statedCount(o), t.supported ?? '', t['partly supported'] ?? '', t.contradicted ?? '', o.closes_at ? o.closes_at.slice(0, 10) : '', d?.decision || '', d?.amount ?? '', d?.note || ''];
+    return [list, rank, o.title, o.who?.org?.name || o.who?.name || '', o.source_label, o.source_url, o.amount?.min ?? '', o.amount?.ideal ?? '', gateLabel(x.gate).short, checkSummary(x.gate), Math.round(x.fit.score * 100), x.fit.paths[0]?.step_label || '', verifiedCount(o), claimedCount(x), t.supported ?? '', t['partly supported'] ?? '', t.contradicted ?? '', o.closes_at ? o.closes_at.slice(0, 10) : '', d?.decision || '', d?.amount ?? '', d?.note || ''];
   });
   const csv = [head, ...rows].map((r) => r.map(cell).join(',')).join('\n');
   const a = document.createElement('a');

@@ -1,7 +1,7 @@
 // 01 Mandate: the interview on the left, and the mandate document assembling itself on the right.
 // The funder's statements are quoted verbatim; anything the tool inferred is labelled "Tool inference".
 import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, toast , errText } from '../util.js';
-import { state, reply, templateName } from '../state.js';
+import { state, portfolio, reply, templateName } from '../state.js';
 
 let el = null;
 const seen = new Set();
@@ -244,7 +244,7 @@ function positionsHtml() {
 // Link a recorded position to the allocation scenario that reverses it (once the pipeline exists).
 function scenarioLink(label) {
   if (packMode) return '';
-  const sc = state.results?.portfolio?.scenarios || [];
+  const sc = portfolio()?.scenarios || [];
   const k = sc.findIndex((x) => x.label === label);
   if (k < 0) return '';
   const x = sc[k];

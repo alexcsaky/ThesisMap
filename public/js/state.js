@@ -6,6 +6,14 @@ export const state = {
   demo: false, statuses: {}, resultsError: null, busy: false,
   extra: {}, // opportunities outside the shortlist, fetched for their committee papers
   routeSeq: 0, // increases on every navigation: a slow fetch checks it before painting
+  capWaived: true, // size waived passes within the small-ask ceiling (the allocation the gate supports); the allocation screen can switch it off
+};
+
+// The allocation shown everywhere: by default the one with waived passes sized within the small-ask ceiling.
+export const portfolio = () => {
+  const R = state.results;
+  if (!R) return null;
+  return state.capWaived && R.portfolio_waiver_capped?.status === 'ok' ? R.portfolio_waiver_capped : R.portfolio;
 };
 
 const listeners = new Set();
@@ -23,7 +31,7 @@ export async function loadConfig() { try { state.config = await api('/api/config
 export async function startSession(persona = null) {
   state.results = null; state.statuses = {}; state.resultsError = null; state.extra = {};
   state.session = await api('/api/sessions', { method: 'POST', body: { persona } });
-  state.results = null; state.resultsError = null; state.extra = {}; state.statuses = {};
+  state.results = null; state.resultsError = null; state.extra = {}; state.statuses = {}; state.capWaived = true;
   store.set('thesismap.session', state.session.id);
   emit('session');
   return state.session;
@@ -34,7 +42,7 @@ export async function resumeSession(id) {
   try { s = await api(`/api/sessions/${encodeURIComponent(id)}`); }
   catch { return null; }
   state.session = s;
-  state.results = null; state.resultsError = null; state.extra = {}; state.statuses = {};
+  state.results = null; state.resultsError = null; state.extra = {}; state.statuses = {}; state.capWaived = true;
   store.set('thesismap.session', id);
   emit('session');
   if (state.session.first_read) await loadResults();

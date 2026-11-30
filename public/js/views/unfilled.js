@@ -31,11 +31,14 @@ function peopleHtml(people) {
     for (const p of list) { const key = `${strip(p.basis)}|${p.source_url || ''}`; if (!byWork.has(key)) byWork.set(key, { basis: strip(p.basis), url: p.source_url, names: [] }); byWork.get(key).names.push(p.name); }
     return { kind, title, rows: [...byWork.values()] };
   }).filter((g) => g.rows.length);
-  return groups.map((g) => {
-    const failedUrls = new Set((state.results?.gate_failed_close || []).map((x) => x.opportunity.source_url));
-    const rows = g.rows.map((r) => `<div><b>${r.names.map(esc).join(', ')}</b> · ${esc(r.basis)} ${link(r.url, 'source')}${failedUrls.has(r.url) ? ' <span class="st fail">their listing failed diligence</span>' : ''}</div>`).join('');
+  const failedUrls = new Set((state.results?.gate_failed_close || []).map((x) => x.opportunity.source_url));
+  let dropped = 0;
+  for (const g of groups) { const n = g.rows.length; g.rows = g.rows.filter((r) => !failedUrls.has(r.url)); dropped += n - g.rows.length; }
+  const note = dropped ? `<p class="plain" style="margin-top:6px">${dropped === 1 ? 'One lead is' : `${dropped} leads are`} left out because ${dropped === 1 ? 'its' : 'their'} own listing failed diligence.</p>` : '';
+  return groups.filter((g) => g.rows.length).map((g) => {
+    const rows = g.rows.map((r) => `<div><b>${r.names.map(esc).join(', ')}</b> · ${esc(r.basis)} ${link(r.url, 'source')}</div>`).join('');
     return g.kind === '*' ? `<details><summary>${esc(g.title)} · ${g.rows.reduce((a, r) => a + r.names.length, 0)}</summary>${rows}</details>` : `<div class="kicker" style="margin:10px 0 2px;font-size:10px">${esc(g.title)}</div>${rows}`;
-  }).join('');
+  }).join('') + note;
 }
 
 const LEVEL = { 'likely gap': 'dissent', 'partly covered': 'neutral', 'active elsewhere': 'concur' };
@@ -43,16 +46,16 @@ const LEVEL = { 'likely gap': 'dissent', 'partly covered': 'neutral', 'active el
 function paint() {
   const gaps = state.results.gaps || [];
   el.className = 'view';
-  const talent = state.status?.private?.talent || 0;
   el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 06 · Allocation</div><h1>Unfilled mandates</h1>
-    <p class="lede">Steps the mandate weights where little or no open work passes diligence. Each comes with the evidence that it is a gap, and draft terms of reference written by the tool as a starting point, not a recommendation to fund. People named are suggestions from public sources for the funder to check; no contact details are held.</p></div></div>
+    <p class="lede">Steps the mandate weights where little or no open work passes diligence. Each comes with the evidence that it is a gap, and draft terms of reference written by the tool as a starting point, not a recommendation to fund. People named are suggestions from public sources for the funder to check; no contact details are held.</p>
+    ${gaps.length && !gaps.some((g) => g.private_talent?.connected) ? `<p class="small" style="margin-top:8px">${privMark()} Your talent pool is not connected. <a href="#/custody">Add your talent list</a> to see who in it matches each unfilled mandate; it stays on this machine.</p>` : ''}</div></div>
   ${gaps.length ? gaps.map((g, i) => `
   <article class="tor" aria-labelledby="gap-${i}">
     <div>
       <div class="ref">Unfilled mandate ${i + 1} · missing kind of work: ${esc(g.intervention_name.toLowerCase())} · on the step “${esc(g.step_label)}” (${esc(g.template_name)})</div>
       <h2 id="gap-${i}">${esc(g.title)}</h2>
       <p class="doc-body" style="font-size:15px">${esc(g.what)}</p>
-      <p class="small"><b>Why it is unfilled.</b> ${esc(String(g.why_gap || '').replace(/\b1 open options? that pass\b/, '1 open option that passes').replace(/\(1 including those that fail it\)/, '(1 including any that fail it)'))}${(() => { const n = state.results.shortlist.filter((x) => x.fit.paths.some((p) => p.template === g.template && p.step === g.step)).length; return n ? ` The pipeline does hold ${n} ${n === 1 ? 'opportunity' : 'opportunities'} on this step through other kinds of work; what is missing is ${esc(g.intervention_name.toLowerCase())}.` : ''; })()}</p>
+      <p class="small"><b>Why it is unfilled.</b> ${esc(String(g.why_gap || '').replace(/\b1 open options? that pass\b/, '1 open option that passes').replace(/\(1 including those that fail it\)/, '(1 including any that fail it)').replace(/^0 open options that pass the quality gate address\b/, 'No open option that passes the quality gate addresses').replace(/\(0 including those that fail it\)/, '(none, even counting those that fail it)'))}${(() => { const n = state.results.shortlist.filter((x) => x.fit.paths.some((p) => p.template === g.template && p.step === g.step)).length; return n ? ` The pipeline does hold ${n} ${n === 1 ? 'opportunity' : 'opportunities'} on this step through other kinds of work; what is missing is ${esc(g.intervention_name.toLowerCase())}.` : ''; })()}</p>
       <div class="kicker" style="margin:14px 0 4px">Draft terms of reference</div>
       <ol>${g.first_steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
       <dl class="facts"><dt>Indicative cost</dt><dd>${esc(g.cost)}</dd><dt>Who could do it</dt><dd>${esc(g.profile)}</dd><dt>Search</dt><dd><a href="#/pipeline/beyond/${encodeURIComponent(g.intervention_name.toLowerCase().split(/[ (]/).slice(0, 2).join(' '))}">Search every open listing for ${esc(g.intervention_name.toLowerCase())}</a></dd><dt>Supply now</dt><dd class="num">${g.supply_passing} open ${g.supply_passing === 1 ? 'option passes' : 'options pass'} diligence; ${g.supply_any} in all, counting those that fail</dd></dl>
@@ -60,17 +63,19 @@ function paint() {
       ${drafts[i] ? `<pre class="rfp"><b>${esc(drafts[i].title)}</b>\n\n${esc(drafts[i].body).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}</pre><p class="plain" style="margin-top:4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span>${esc(String(drafts[i].method || '').replace(/^./, (c) => c.toUpperCase()))}. A draft for the committee to edit.</span><button class="btn sm no-print" type="button" data-copy="${i}">Copy text</button></p>` : ''}
     </div>
     <div>
-      <div class="kicker" style="margin-bottom:6px">Is it really a gap?</div>
+      <div class="kicker" style="margin-bottom:6px">In the open pipeline</div>
+      <p><span class="verdict ${g.supply_passing ? 'neutral' : 'dissent'}">${g.supply_passing ? 'thin' : 'unfilled'}</span> <span class="small">${g.supply_passing ? `${g.supply_passing} open ${g.supply_passing === 1 ? 'option passes' : 'options pass'} diligence for this exact kind of work on this step` : 'no open option that passes diligence does this kind of work on this step'}.</span></p>
+      <div class="kicker" style="margin:12px 0 6px">Elsewhere: is it really a gap?</div>
       <p><span class="verdict ${LEVEL[g.gap_level] || 'neutral'}">${esc(g.gap_level || 'not checked')}</span></p>
-      <p class="small">${esc(g.evidence_note || '')}</p>
+      <p class="small">${esc(g.evidence_note || '')}${g.gap_level === 'partly covered' ? ' Recent grants and papers of the same kind mean others are working near this; the open question is whether any of it addresses this step.' : ''}</p>
       ${g.literature ? `${(g.literature.top_papers || []).length ? `<details class="small"><summary>${g.literature.top_papers.length} ${g.literature.top_papers.length === 1 ? 'paper matches' : 'papers match'} the literature search (keyword match: check relevance)</summary>${g.literature.top_papers.map((p) => `<div style="padding:4px 0">${link(p.url, `${p.title} (${p.year})`)}</div>`).join('')}</details>` : ''}
-        ${g.literature.recent_grants?.n ? (() => { const ex = (g.literature.recent_grants.examples || []).filter((x) => (x.amount || 0) >= 1000 && !/^manifund user [0-9a-f]+$/i.test(String(x.funder || '').trim())); return `<p class="small" style="margin-top:8px">${g.literature.recent_grants.n} recent public grants matched the same search, ${money(g.literature.recent_grants.total_usd)} in total${ex.length ? `, for example: ${ex.slice(0, 3).map((x) => `${link(x.url, x.name)} (${esc(x.funder)}, ${money(x.amount)})`).join('; ')}` : ''}.${ex.length < (g.literature.recent_grants.examples || []).length ? ' <span class="muted">Grants under $1k and from anonymous accounts are not listed.</span>' : ''}</p>`; })() : ''}
+        ${g.literature.recent_grants?.n ? (() => { const ex = [...new Map((g.literature.recent_grants.examples || []).filter((x) => (x.amount || 0) >= 1000 && !/^manifund user [0-9a-f]+$/i.test(String(x.funder || '').trim())).map((x) => [`${String(x.name || '').trim().toLowerCase()}|${x.funder}|${x.amount}`, x])).values()]; return `<p class="small" style="margin-top:8px">${g.literature.recent_grants.n} recent public grants matched the same search, ${money(g.literature.recent_grants.total_usd)} in total${ex.length ? `, for example: ${ex.slice(0, 3).map((x) => `${link(x.url, x.name)} (${esc(x.funder)}, ${money(x.amount)})`).join('; ')}` : ''}.${ex.length < (g.literature.recent_grants.examples || []).length ? ' <span class="muted">Grants under $1k and from anonymous accounts are not listed.</span>' : ''}</p>`; })() : ''}
         ${g.literature.search_url ? `<p class="plain">${link(g.literature.search_url, 'The literature search on OpenAlex')}</p>` : ''}` : ''}
       <div class="kicker" style="margin:16px 0 6px">People and groups to consider</div>
       <p class="plain">Suggestions from public, professional sources for you to check. No contact details.</p>
       <div class="people">${peopleHtml(g.people)}</div>
-      <div class="kicker" style="margin:16px 0 6px">Your talent pool ${privMark()}</div>
-      <p class="small">${g.private_talent?.connected ? (g.private_talent.matches.length ? g.private_talent.matches.map((m) => `<b>${esc(m.name)}</b>${m.role ? ` (${esc(m.role)})` : ''} <span class="muted">matched on ${esc(m.evidence.join(', '))}</span>`).join('; ') : 'No matches in your list.') : `Not connected${talent ? '' : ''}. <a href="#/custody">Add your talent list</a> to see matches from it here; it stays on this machine.`}</p>
+      ${g.private_talent?.connected ? `<div class="kicker" style="margin:16px 0 6px">Your talent pool ${privMark()}</div>
+      <p class="small">${g.private_talent.matches.length ? g.private_talent.matches.map((m) => `<b>${esc(m.name)}</b>${m.role ? ` (${esc(m.role)})` : ''} <span class="muted">matched on ${esc(m.evidence.join(', '))}</span>`).join('; ') : 'No matches in your list.'}</p>` : ''}
     </div>
   </article>`).join('') : '<div class="empty"><h3>No unfilled mandates</h3><p>Every step the mandate weights has open work that passes diligence.</p></div>'}`;
   $$('[data-copy]', el).forEach((b) => b.addEventListener('click', async () => {

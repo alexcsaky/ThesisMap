@@ -197,12 +197,12 @@ function ablationHtml(a) {
     <p class="rec-intro">${esc(a.note)}</p>
     <p class="small muted">Run ${esc(dateTime(a.generated_at))}${a.model ? ` · model ${esc(a.model)}` : ''}.</p>
     ${res.length ? `<div class="table-wrap"><table class="ledger stack"><caption class="sr">Chat model suggestions against ThesisMap</caption>
-      <thead><tr><th scope="col">Session</th><th scope="col" class="r">Chat suggestions</th><th scope="col" class="r">Match an open listing</th><th scope="col" class="r">Of those, pass the gate</th><th scope="col" class="r">Overlap with shortlist</th><th scope="col" class="r">With a source link</th><th scope="col" class="r">ThesisMap gate-passing</th></tr></thead>
+      <thead><tr><th scope="col">Session</th><th scope="col" class="r">Chat suggestions</th><th scope="col" class="r">Match an open listing</th><th scope="col" class="r">Of those, pass the gate</th><th scope="col" class="r">Overlap with shortlist</th><th scope="col" class="r">With a source link</th><th scope="col" class="r">ThesisMap pipeline</th></tr></thead>
       <tbody>${res.map((r) => `<tr><td data-l="Session">${r.persona ? 'Demo persona' : `<code>${esc(r.session)}</code>`}</td>
         <td data-l="Suggestions" class="r">${r.suggestions}</td><td data-l="Open listing" class="r">${r.matched_open_listing}</td><td data-l="Pass gate" class="r">${r.matched_and_pass_gate}</td>
         <td data-l="Overlap" class="r">${r.overlap_with_shortlist}</td>
         <td data-l="Source link" class="r">${r.with_source_link ?? '—'}${r.source_link_resolves != null ? `<span class="sub">${r.source_link_resolves} resolve</span>` : ''}</td>
-        <td data-l="ThesisMap" class="r">${r.thesismap_shortlist_pass_gate} of ${r.thesismap_shortlist ?? '—'}<span class="sub">each with its claims labelled by status and source</span></td></tr>`).join('')}</tbody></table></div>
+        <td data-l="ThesisMap" class="r">${r.thesismap_shortlist ?? '—'} open listings<span class="sub">each linked to its listing; all pass the gate by construction, so compare the first two columns, not this one</span></td></tr>`).join('')}</tbody></table></div>
       ${res.map((r) => (r.rows?.length ? `<details class="rec-details"><summary>What the chat model suggested · ${r.persona ? 'demo persona' : esc(r.session)} (${plural(r.rows.length, 'suggestion')})</summary>
         <div class="table-wrap"><table class="ledger stack"><thead><tr><th scope="col">Suggestion</th><th scope="col">Its source</th><th scope="col">Open listing</th><th scope="col">Gate</th><th scope="col">In ThesisMap shortlist</th></tr></thead>
         <tbody>${r.rows.map((x) => `<tr><td data-l="Suggestion">${esc(x.name)}${x.organisation ? `<span class="sub">${esc(x.organisation)}</span>` : ''}</td>
@@ -210,7 +210,7 @@ function ablationHtml(a) {
           <td data-l="Listing">${x.matched_listing ? link(x.matched_listing.url, x.matched_listing.title || 'matched listing') : '<span class="muted">none open</span>'}</td>
           <td data-l="Gate">${x.gate_passed == null ? '<span class="muted">—</span>' : x.gate_passed ? '<span class="st pass">pass</span>' : '<span class="st fail">fail</span>'}</td>
           <td data-l="Shortlist">${x.in_thesismap_shortlist ? 'yes' : '<span class="muted">no</span>'}</td></tr>`).join('')}</tbody></table></div>
-        <p class="small muted">The chat model's own descriptions are not shown as fact; a suggestion with no open listing may be real but is not currently seeking funding on these platforms.</p></details>` : '')).join('')}`
+        <p class="small muted">A source link that resolves shows the organisation or paper exists, not that it is seeking funding now. The chat model's own descriptions are not shown as fact; a suggestion with no open listing may be real but is not currently seeking funding on these platforms.</p></details>` : '')).join('')}`
       : '<p class="empty-line">No results in the last run.</p>'}
   </section>`;
 }

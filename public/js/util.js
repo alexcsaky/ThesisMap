@@ -84,7 +84,11 @@ export function jumpTo(id) {
 // Diligence result in one vocabulary: passed, passed with waiver (small-ask rule, nothing verified), failed.
 export function gateLabel(gate) {
   if (!gate.passed) return { text: 'Failed', short: 'failed', cls: 'fail' };
-  return checkCounts(gate).waived ? { text: 'Passed with waiver', short: 'passed with waiver', cls: 'unknown' } : { text: 'Passed', short: 'passed', cls: 'pass' };
+  if (checkCounts(gate).waived) return { text: 'Passed with waiver', short: 'passed with waiver', cls: 'unknown' };
+  // A track record resting only on tool research findings (no platform record) passes, but is not called verified.
+  const sig = gate.verified_signals || [];
+  if (sig.length && sig.every((x) => /tool research/i.test(x.kind || ''))) return { text: 'Passed on research', short: 'passed on research', cls: 'pass', basis: 'research' };
+  return { text: 'Passed', short: 'passed', cls: 'pass' };
 }
 // Research methods in plain language.
 export const METHOD = { rules: 'pattern rules', llm: 'Claude', 'llm+web': 'Claude with web search', 'llm+keywords': 'Claude and keywords', web: 'web search', none: 'not run' };

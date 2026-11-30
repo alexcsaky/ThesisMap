@@ -1,8 +1,8 @@
 // 04 Committee paper: one page per opportunity, designed to print on A4. Diligence (the gate) and alignment
 // (fit) are separate sections and never combined. Every representation carries its status and a footnoted source.
 import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo, unmd, hasText, gateLabel, method , decisionName , errText , scenarioLabel , reasonText , plural , tidy } from '../util.js';
-import { state, findItem, fetchItem, decisionFor, decide, parseAmount, rankOf, loadResults, emit } from '../state.js';
-import { verifiedCount, statedCount, picked } from './pipeline.js';
+import { state, portfolio, findItem, fetchItem, decisionFor, decide, parseAmount, rankOf, loadResults, emit } from '../state.js';
+import { verifiedCount, claimedCount, picked } from './pipeline.js';
 
 let el = null;
 let currentId = null;
@@ -85,10 +85,12 @@ function repsHtml(x, fn) {
   for (const c of R?.claims?.claims || []) {
     // A lookup that failed (for example GitHub refusing an unauthenticated request) is not a source: it is named
     // as a gap in the checking, and only lookups that answered are footnoted.
-    const ok = (c.evidence || []).filter((e) => e.ok !== false);
+    // A search that answered but found nothing is named, not footnoted: its query URL is not a source.
+    const ok = (c.evidence || []).filter((e) => e.ok !== false && !e.none);
+    const empty = [...new Set((c.evidence || []).filter((e) => e.ok !== false && e.none).map((e) => e.tool))];
     const failed = [...new Set((c.evidence || []).filter((e) => e.ok === false).map((e) => e.tool))];
     const isLink = /^https?:\/\/\S+$/.test(String(c.span).trim());
-    rows.push(row(`${isLink ? `<span class="muted">Link cited:</span> ${link(c.span.trim(), c.span.trim().replace(/^https?:\/\//, ''))}` : `<span class="quote">“${esc(unmd(c.span))}”</span>`}<span class="sub">${esc(c.reason)} <span class="muted">Checked by ${esc(method(c.method))}.</span>${failed.length ? ` <span class="muted">Not checked: ${esc(failed.join(', '))} could not be reached from this server.</span>` : ''}</span>`, `${claimedMark()}<div style="margin-top:4px">${verdictMark(c.verdict)}</div>`, `Tool research${[...new Set(ok.map((e) => fn.ref(e.url, `${e.tool}: ${e.detail}`)))].join('') || ' <span class="muted">(no source answered)</span>'}`));
+    rows.push(row(`${isLink ? `<span class="muted">Link cited:</span> ${link(c.span.trim(), c.span.trim().replace(/^https?:\/\//, ''))}` : `<span class="quote">“${esc(unmd(c.span))}”</span>`}<span class="sub">${esc(c.reason)} <span class="muted">Checked by ${esc(method(c.method))}.</span>${empty.length ? ` <span class="muted">Searched ${esc(empty.join(', '))}: nothing matching found.</span>` : ''}${failed.length ? ` <span class="muted">Not checked: ${esc(failed.join(', '))} could not be reached from this server.</span>` : ''}</span>`, `${claimedMark()}<div style="margin-top:4px">${verdictMark(c.verdict)}</div>`, `Tool research${[...new Set(ok.map((e) => fn.ref(e.url, `${e.tool}: ${e.detail}`)))].join('') || '<span class="sub muted">no source to cite</span>'}`));
   }
   if (!rows.length) return '<p class="empty-line">No representations recorded.</p>';
   return `<p class="plain">Platform records are <b>verified</b>. Everything the applicant wrote is <b>claimed by applicant</b>. Tool research reports what public evidence it found; it is never called verified.</p>
@@ -104,7 +106,7 @@ function risksOf(x) {
     out.push('<b>No verified track record.</b> The track-record check was waived because the minimum ask is small; nothing about this team has been verified.');
     const min = o.amount?.min ?? o.amount?.ideal;
     const limit = state.config?.gate?.small_ask_without_record_usd;
-    const pfAmt = state.results.portfolio?.items?.find((i) => i.id === x.id)?.amount;
+    const pfAmt = portfolio()?.items?.find((i) => i.id === x.id)?.amount;
     const decAmt = decisionFor(x.id)?.amount;
     const big = Math.max(pfAmt || 0, decAmt || 0);
     if (min && big > min) out.push(`<b>Diligence tested the minimum ask (${money(min)}), not the amount on the table.</b> ${pfAmt ? `The proposed allocation is ${money(pfAmt)}` : ''}${pfAmt && decAmt ? ' and ' : ''}${decAmt ? `the minuted decision is ${money(decAmt)}` : ''}${limit && big > limit ? `; at that size the small-ask waiver (up to ${money(limit)}) would not apply` : ''}.`);
@@ -113,13 +115,13 @@ function risksOf(x) {
   if (g.little_public_record) out.push('<b>Little public record.</b> No organisation or cited bodies could be checked by an external reliability service.');
   const t = x.research?.claims?.tally;
   if (t?.contradicted) out.push(`<b>${t.contradicted} claim${t.contradicted > 1 ? 's' : ''} contradicted</b> by tool research.`);
-  if (t && (t['not found'] || t['could not check'])) out.push(`${(t['not found'] || 0) + (t['could not check'] || 0)} of the applicant's checkable claims were not found or could not be checked.`);
+  if (t && (t['not found'] || t['could not check'])) out.push(`Of the applicant's statements tool research tried to check, ${[t['not found'] ? `${t['not found']} found no supporting record` : '', t['could not check'] ? `${t['could not check']} could not be checked` : ''].filter(Boolean).join(' and ')} (see section 4).`);
   const d = x.research?.delivery;
   if (d && /poor|not delivered|no report/i.test(`${d.status} ${d.summary}`)) out.push(`<b>Past delivery:</b> ${esc(d.summary)}`);
   const b = x.research?.review?.budget;
-  if (b?.percentile != null && b.percentile >= 75) out.push(`Ask sits at the ${b.percentile}th percentile of comparable public grants.`);
+  if (b?.percentile != null && b.percentile >= 75) out.push(`The minimum ask is at or above ${b.percentile}% of comparable public grants (median ${money(b.median)}).`);
   if (x.fit.size_fit != null && x.fit.size_fit < 1) out.push(`Ticket size: ${esc(x.fit.size_reason)}`);
-  const pf = state.results.portfolio?.items?.find((i) => i.id === x.id);
+  const pf = portfolio()?.items?.find((i) => i.id === x.id);
   if (pf?.others_likely?.level && pf.others_likely.level !== 'low') out.push(`Additionality: the chance that others fund this anyway is ${esc(pf.others_likely.level)} (${esc(pf.others_likely.reasons.join('; '))}).`);
   if (!x.research?.ran_at) out.push('No tool research has been run on this application yet.');
   return out;
@@ -128,7 +130,7 @@ function risksOf(x) {
 function changeHtml(x) {
   const R = state.results;
   const s = state.session;
-  const inAlloc = R.portfolio?.items?.some((i) => i.id === x.id);
+  const inAlloc = portfolio()?.items?.some((i) => i.id === x.id);
   // Scenarios for any opportunity: from the results (pipeline and declined) or from the item fetched on its own.
   const scen = R.sensitivity?.items?.[x.id] ? { labels: R.sensitivity.scenarios.map((v) => v.label), changes: R.sensitivity.items[x.id] }
     : x.sensitivity ? { labels: x.sensitivity.scenarios.map((v) => v.label), changes: x.sensitivity.changes } : null;
@@ -166,11 +168,11 @@ function researchHtml(x, pack = false) {
     <dl class="facts" style="margin-top:12px">
       ${R.claims ? `<dt>Claims checked</dt><dd>${Object.entries(R.claims.tally || {}).map(([k, v]) => `${v} ${esc(VERDICT_LABEL[k] || k)}`).join(' · ')} <span class="muted">(${esc(R.claims.method || '')})</span></dd>` : ''}
       ${d ? `<dt>Past delivery</dt><dd>${esc(d.summary)} ${d.profile_url ? link(d.profile_url, 'Manifund profile') : ''}${(d.past || []).map((p) => `<div class="small">${link(p.url, p.title)} · ${esc(p.created)} · <b>${esc(p.label)}</b>${p.comparison ? ` · promises against report: ${esc(p.comparison.verdict)}` : ''}</div>`).join('')}</dd>` : ''}
-      ${rv?.budget ? `<dt>Ask against comparable grants</dt><dd>${esc(tidy(rv.budget.note || ''))}</dd>` : ''}
-      ${rv?.prior_art ? `<dt>Prior work</dt><dd>${esc(tidy(rv.prior_art.note || ''))}${(rv.prior_art.similar_listings || []).slice(0, 3).map((l) => `<div class="small">Similar listing: ${link(l.url, l.title)}</div>`).join('')}${(rv.prior_art.similar_papers || []).slice(0, 3).map((pp) => `<div class="small">Similar paper: ${link(pp.url, `${pp.title} (${pp.year})`)}</div>`).join('')}</dd>` : ''}
+      ${rv?.budget ? `<dt>Ask against comparable grants</dt><dd>${rv.budget.status === 'ok' && rv.budget.median != null ? `Minimum ask ${money(rv.budget.ask)} is at or above ${rv.budget.percentile}% of ${rv.budget.n} public grants for ${esc((state.library?.interventionById?.[rv.budget.intervention]?.name || rv.budget.intervention).toLowerCase())}: median ${money(rv.budget.median)}, middle half ${money(rv.budget.p25)} to ${money(rv.budget.p75)}, 90th percentile ${money(rv.budget.p90)}.` : esc(tidy(rv.budget.note || ''))}</dd>` : ''}
+      ${rv?.prior_art ? `<dt>Prior work</dt><dd>${esc(tidy(rv.prior_art.note || ''))}${[...new Map((rv.prior_art.similar_listings || []).filter((l) => !/^manifund funding goal$/i.test(String(l.title || '').trim())).map((l) => [l.url, l])).values()].slice(0, 3).map((l) => `<div class="small">Similar listing: ${link(l.url, l.title)}</div>`).join('')}${(rv.prior_art.similar_papers || []).slice(0, 3).map((pp) => `<div class="small">Similar paper: ${link(pp.url, `${pp.title} (${pp.year})`)}</div>`).join('')}</dd>` : ''}
       ${rv?.specificity ? `<dt>Plan specificity</dt><dd>${rv.specificity.score} of 5 on a rule-based count · ${plural(rv.specificity.milestones, 'milestone mention')}, ${plural(rv.specificity.numbers, 'quantity', 'quantities')}, ${rv.specificity.success_criteria ? 'states success criteria' : 'no success criteria'}</dd>` : ''}
       ${rv?.overall_median != null ? `<dt>Reviewer panel</dt><dd>median ${rv.overall_median}/5</dd>` : ''}
-      ${st?.steps?.length ? `<dt>Theory of change</dt><dd>${st.steps.every((x2) => (x2.maps_to[0]?.confidence ?? 0) < 0.5) ? '<div class="small muted">No sentence reads onto a threat-model step with 50% confidence or more.</div>' : ''}${[...new Map(st.steps.filter((x2) => (x2.maps_to[0]?.confidence ?? 0) >= 0.5).map((x2) => [x2.span, x2])).values()].slice(0, 3).map((x2) => `<div class="small" style="margin-bottom:4px"><span class="quote">“${esc(unmd(x2.span))}”</span>${x2.maps_to.slice(0, 1).map((m) => ` <span class="muted">reads as</span> ${esc(m.label)} <span class="muted">(confidence ${Math.round(m.confidence * 100)}%)</span>`).join('')}</div>`).join('')}<div class="muted small">Method: ${esc(st.method)}</div></dd>` : ''}
+      ${st?.steps?.length ? `<dt>Theory of change</dt><dd>${st.steps.every((x2) => (x2.maps_to[0]?.confidence ?? 0) < 0.5) ? '<div class="small muted">No sentence reads onto a threat-model step with 50% confidence or more.</div>' : ''}${[...new Map(st.steps.filter((x2) => (x2.maps_to[0]?.confidence ?? 0) >= 0.5).map((x2) => [x2.span, x2])).values()].slice(0, 3).map((x2) => `<div class="small" style="margin-bottom:4px"><span class="quote">“${esc(unmd(x2.span))}”</span>${x2.maps_to.slice(0, 1).map((m) => ` <span class="muted">reads as</span> ${esc(m.label)}${/rule|keyword/i.test(st.method || '') ? ' <span class="muted">(keyword match)</span>' : ` <span class="muted">(confidence ${Math.round(m.confidence * 100)}%)</span>`}`).join('')}</div>`).join('')}<div class="muted small">Method: ${esc(st.method)}</div></dd>` : ''}
     </dl>`;
 }
 
@@ -248,7 +250,7 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
     <div class="status-strip">
       <div><div class="k">Diligence</div><div class="v ${gateLabel(g).cls}">${gateLabel(g).text}</div><div class="s">${esc(checkSummary(g))}</div></div>
       <div><div class="k">Mandate fit</div><div class="v">${Math.round(x.fit.score * 100)}<span class="muted" style="font-weight:400;font-size:12px"> / 100</span></div><div class="s">Scored separately from diligence</div></div>
-      <div><div class="k">Representations</div><div class="v">${verifiedCount(o)} verified</div><div class="s">against ${statedCount(o)} claimed by the applicant</div></div>
+      <div><div class="k">Representations</div><div class="v">${verifiedCount(o)} verified</div><div class="s">against ${claimedCount(x)} claimed by the applicant${x.research?.claims?.claims?.length ? `, ${x.research.claims.claims.length} of them checked by tool research` : ''}</div></div>
       <div><div class="k">Decision</div><div class="v">${last ? `<span class="decided-tag ${esc(last.decision)}" style="font-size:13px">${esc(decisionName(last.decision))}</span>${last.amount ? ` ${money(last.amount)}` : ''}` : '<span class="muted" style="font-weight:500">Open</span>'}</div><div class="s">${last ? `Minuted ${esc(timeOnly(last.at))}` : 'Not yet decided'}</div></div>
     </div>
     ${x.fallback ? '<div class="banner fail"><b>Possibly low quality, but the only close match.</b> This opportunity failed diligence; it is shown because nothing that fits the mandate passed.</div>' : ''}`;

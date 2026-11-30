@@ -14,7 +14,7 @@ export function render(root) {
   const my = ++token;
   el.className = 'view';
   if (state.status) paint(); else el.innerHTML = `${headHtml()}${skeleton(8)}`;
-  Promise.all([loadStatus(), api('/api/sessions').then((l) => { sessionsCount = { all: l.length, signed: l.filter((x) => x.stage === 'results' || x.decisions > 0).length }; }).catch(() => {})])
+  Promise.all([loadStatus(), api('/api/sessions').then((l) => { const real = l.filter((x) => !x.persona); sessionsCount = { all: l.length, demo: l.length - real.length, signed: real.filter((x) => x.stage === 'results' || x.decisions > 0).length }; }).catch(() => {})])
     .then(() => { if (my === token && location.hash.startsWith('#/custody')) paint(); })
     .catch((e) => { if (my === token && location.hash.startsWith('#/custody') && !state.status) el.innerHTML = `${headHtml()}<div class="banner fail"><b>Status could not be loaded.</b> ${esc(e.message)}</div>`; });
 }
@@ -58,7 +58,7 @@ function paint() {
         <div class="asset"><div class="nm"><span>Your talent pool</span>${privMark()}</div>
           <div class="ds"><b class="tnum">${plural(s.private?.talent ?? 0, 'person', 'people')}</b> loaded. Used only to suggest people for unfilled mandates, on this machine.</div></div>
         <div class="asset"><div class="nm"><span>Session records and minutes</span>${privMark()}</div>
-          <div class="ds">${sessionsCount != null ? `<b class="tnum">${plural(sessionsCount.all, 'session')}</b> (${sessionsCount.signed} signed) in` : 'Kept in'} <code>data/local/sessions/</code>: your words verbatim, the sealed first read, what was shown and every decision. <a href="#/minutes">See the minutes</a>.</div></div>
+          <div class="ds">${sessionsCount != null ? `<b class="tnum">${plural(sessionsCount.all, 'session')}</b> (${sessionsCount.demo} demo-funder replays; of the rest, ${sessionsCount.signed} signed, the others unfinished drafts) in` : 'Kept in'} <code>data/local/sessions/</code>: your words verbatim, the sealed first read, what was shown and every decision. <a href="#/minutes">See the minutes</a>.</div></div>
       </section>
 
       <section aria-labelledby="cu-ext">
