@@ -295,3 +295,4 @@
 .pl-menu-n { margin-left: auto; padding-left: 12px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .pl-menu-n.zero { color: var(--faint); }
 .pl-split a { text-decoration: underline; text-underline-offset: 2px; }
+.pl-unapplied { margin-bottom: 16px; }

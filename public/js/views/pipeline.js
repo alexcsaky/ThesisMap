@@ -369,6 +369,7 @@ export async function render(host, { query = {} } = {}) {
     </div>
   </div>
   ${coverageNote(state.session)}
+  ${(() => { const na = state.session?.funder?.constraints?.not_applied || []; return na.length ? `<div class="callout info pl-unapplied" role="note">${icon('info')}<div><b>Not applied as a filter:</b> ${na.map((x) => `<span class="quote-inline">${esc(x)}</span>`).join(' ')}. The tool could not turn this into a rule, so the list below does not reflect it. Use <b>Kind of work</b> or <b>Source</b> to leave such options out.</div></div>` : ''; })()}
   ${p.fallback_used ? `<div class="callout warn pl-fallback" role="alert">${icon('warn')}<div><b>No option that fits passed the quality gate.</b> These are the closest fits, flagged: possibly low quality, but the only close match. Read each gate check before acting on one.</div></div>` : ''}
   <div class="card pl-card">
     <div class="tabs pl-tabs" role="tablist" aria-label="Saved views" id="pl-tabs"></div>
