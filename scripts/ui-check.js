@@ -110,6 +110,8 @@ async function main() {
     await scrollTo(page, '#s4');
     await page.click('.map-svg .node.belief');
     await page.waitForSelector('#map-trace .trace-list, #map-trace p');
+    await scrollTo(page, '#fig-1', -80);
+    await shot(page, '09b-brief-4-map-traced-desktop-light');
     if (VIDEO) await page.waitForTimeout(2500);
     await scrollTo(page, '.profile');
     await page.click('.profile .fn-ref');

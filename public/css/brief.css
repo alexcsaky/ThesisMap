@@ -490,3 +490,4 @@ a.xref:hover { text-decoration: underline; }
 .map-wrap.tracing .edge.addresses.on { opacity: .85; stroke: var(--accent); }
 .map-svg .step text.ranks { font-size: 10.5px; font-weight: 600; fill: var(--accent); letter-spacing: .02em; }
 .map-svg .step text.ranks.none { fill: var(--ink-3); font-weight: 400; font-style: italic; }
+.map-wrap.tracing .edge.addresses.on { opacity: .45; stroke-width: 1px; }
