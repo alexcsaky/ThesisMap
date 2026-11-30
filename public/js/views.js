@@ -110,13 +110,22 @@ export async function openData(state) {
 }
 
 // ---------------------------------------------------------------- evaluation
+// Tie the back-test to this funder's map: which shortlisted options pass only on the small-ask waiver.
+function mapTie(state) {
+  const V = state?.view;
+  if (!V) return '';
+  const waived = V.shortlist.filter((x) => x.gate.passed && x.gate.little_public_record && !(x.gate.verified_signals || []).length);
+  return `<section class="rp-sec tie"><h3>On your map</h3>
+    <p>${waived.length ? `<b>${waived.length} of your ${V.shortlist.length} shortlisted options</b> pass the gate only because their minimum ask is small, with no verified record. The back-test below is the evidence for that rule; read the “Minimum ask &lt;10k” row.` : `None of your ${V.shortlist.length} shortlisted options relies on the small-ask waiver: each has a verified record or a check that counts.`}</p>
+    ${waived.length ? `<button type="button" class="ghost sm" id="tie-show" data-ids="${esc(JSON.stringify(waived.map((x) => x.id)))}">Show them on the map</button>` : ''}</section>`;
+}
 function rate(g) { return g ? `${g.rate != null ? `${Math.round(g.rate * 100)}%` : '—'} <span class="muted">(${g.delivered ?? 0} of ${g.n ?? 0}${g.ci ? `; 95% CI ${Math.round(g.ci[0] * 100)}–${Math.round(g.ci[1] * 100)}%` : ''})</span>` : '—'; }
 function bar(g, base) {
   if (!g || g.rate == null) return '';
   const ci = g.ci ? `<span class="ci" style="left:${g.ci[0] * 100}%;width:${(g.ci[1] - g.ci[0]) * 100}%"></span>` : '';
   return `<span class="rbar" role="img" aria-label="${Math.round(g.rate * 100)}%">${ci}<span class="rv" style="left:${g.rate * 100}%"></span>${base != null ? `<span class="rb" style="left:${base * 100}%" title="Base rate"></span>` : ''}</span>`;
 }
-export async function openEval() {
+export async function openEval(state) {
   mount(shell('eval', 'Evaluation', 'How far to trust the gate and the ranking', '', '<p class="empty">Loading…</p>'));
   let e;
   try { e = await api('/api/eval'); } catch (err) { const t = $('#railpanel .rp-scroll[data-view="eval"]'); if (t) t.innerHTML = `<p class="empty">${esc(err.message)}</p>`; return; }
@@ -126,6 +135,7 @@ export async function openEval() {
   const base = b?.counts?.delivered != null ? b.counts.delivered / Math.max(1, b.counts.delivered + b.counts.no_report) : null;
   const row = (label, g) => `<tr><td>${esc(label)}</td><td class="num">${rate(g)}</td><td class="barcell">${bar(g, base)}</td></tr>`;
   target.innerHTML = `
+  ${mapTie(state)}
   <section class="rp-sec"><h3>Back-test of the quality gate</h3>
     ${b ? `<p>Would the gate have picked the grants that went on to deliver? Historical Manifund AI safety grants, with the gate run on the signals available when each project started.</p>
     <details class="rule"><summary>How delivery is measured</summary><p>${esc(b.label_rule)}</p></details>
@@ -151,6 +161,7 @@ export async function openEval() {
   <section class="rp-sec"><h3>Against a plain chat model</h3>
     ${a ? `<p>${esc(a.note)}</p><ul class="claims">${a.results.map((r) => `<li>${esc(r.persona ? 'Demo persona' : r.session)}: <b>${r.matched_open_listing} of ${r.suggestions}</b> chat suggestions match an open listing; ${r.matched_and_pass_gate} of those pass the gate; ${r.overlap_with_shortlist} overlap with ThesisMap's shortlist (which has ${r.thesismap_shortlist_pass_gate} gate-passing options, each with sourced claims).</li>`).join('')}</ul>` : '<p class="empty">Not run: needs a Claude key (<code>THESISMAP_ANTHROPIC_API_KEY</code>), then <code>node scripts/ablation.js</code>.</p>'}
   </section>`;
+  $('#tie-show')?.addEventListener('click', (ev) => { A.closeRail(); A.filterOptions(JSON.parse(ev.currentTarget.dataset.ids), 'the options that pass the gate only because their ask is small'); });
   $('#up-ratings')?.addEventListener('change', async () => {
     const f = $('#up-ratings').files[0]; if (!f) return;
     try {

@@ -330,6 +330,17 @@ const actions = {
   runResearch, toggleFlip,
   openRail, closeRail,
   async resume(id) { await resume(id); },
+  filterOptions(ids, label) {
+    state.selected = null;
+    state.filter = { ids: new Set(ids.map((i) => `o:${i}`)), label, plain: true };
+    for (const id of ids) { const n = state.lastL?.byId[`o:${id}`]; if (n?.group) state.expanded.add(n.group); }
+    // make sure every one of them is on the map, not behind a "+N more"
+    for (const n of state.lastL?.nodes || []) if (n.kind === 'more') state.expanded.add(n.group);
+    openShortlist({ focus: false });
+    draw();
+    const first = state.lastL?.byId[`o:${ids[0]}`];
+    if (first && !isPhone()) setTimeout(() => ensureVisible(first.id), 80);
+  },
   showPrivate() {
     const n = state.lastL?.nodes.find((x) => x.kind === 'option' && x.r.opportunity.private);
     if (!n) { toast(state.view ? 'None of your uploads is a close fit for this funder’s threat models.' : 'Your uploads appear on the map once the first read is sealed.', 'info'); return; }

@@ -42,7 +42,7 @@ export function shortlistHtml(state) {
     <h2 class="sh-title">${R.shortlist.length} shortlisted for you</h2>
     <p class="sh-sub">From ${R.counts.total} open opportunities: ${R.counts.close_matches} fit your threat models closely, ${R.counts.passing_close} of those pass the quality gate, and these are the ${R.shortlist.length} that fit best. Ranked by the gate first, then by fit.${state.whatIf ? ' <b>Showing the what-if preview.</b>' : ''}</p>
     ${R.fallback_used ? '<div class="banner warn" role="alert"><b>No option that fits passed the quality gate.</b> These are the closest fits, flagged: possibly low quality, but the only close matches. Read each gate result before relying on any of them.</div>' : ''}
-    ${f ? `<div class="filter-note">Showing options connected to ${esc(f.label)} <button type="button" class="linkish" id="sl-clear">Show all</button></div>` : ''}
+    ${f ? `<div class="filter-note">${f.plain ? `Showing ${esc(f.label)}.` : `Showing options connected to ${esc(f.label)}.`} <button type="button" class="linkish" id="sl-clear">Show all</button></div>` : ''}
     <ol class="sl">${list.map((x) => row(x, R.shortlist.indexOf(x) + 1)).join('') || '<li class="empty">No shortlisted option connects to this. Look for empty ground on the map: it marks a gap.</li>'}</ol>
     ${R.gate_failed_close?.length && !R.fallback_used ? `<details class="sl-failed"${f ? ' open' : ''}><summary>Close fits that failed the quality gate (${R.gate_failed_close.length})</summary><ol class="sl">${(f ? R.gate_failed_close.filter((x) => f.ids.has(`o:${x.id}`)) : R.gate_failed_close).map((x) => row(x, null, true)).join('')}</ol></details>` : ''}
   </div>`;

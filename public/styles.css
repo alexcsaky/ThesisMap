@@ -166,7 +166,7 @@ body[data-demo="running"] #btn-demo { color: var(--pass); }
 .node:hover .card, .node.hover .card { stroke: var(--line-2); }
 .node:focus-visible .card, .node:focus-visible .hit { stroke: var(--focus); stroke-width: 2.5; }
 .node.sel .card { stroke: var(--ink); stroke-width: 1.8; }
-.node.dim { opacity: .28; }
+.node.dim { opacity: .28; animation: none !important; }
 .atlas .node:focus-visible :is(.card, .hit, .x-hit) { stroke: var(--focus) !important; stroke-width: 2.5 !important; stroke-dasharray: none !important; }
 .atlas .node.dim:focus-visible { opacity: 1; }
 .node.dim:hover { opacity: .7; }
@@ -691,6 +691,8 @@ a.src::after { content: ' ↗'; }
 .endpoints dd { margin: 2px 0 0 0; font-size: 12.5px; color: var(--ink-3); }
 .verb { display: inline-block; min-width: 42px; font: 700 10.5px var(--sans); letter-spacing: .06em; color: var(--research); }
 .lg-fr { margin: 4px 0 14px; }
+.rp-sec.tie { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.rp-sec.tie p { margin: 4px 0 10px; }
 
 .flyer { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; background: var(--raise); border: 1.5px solid var(--focus); border-radius: 10px; padding: 10px 14px; font: 400 15px/1.45 var(--serif); color: var(--ink); box-shadow: var(--shadow); max-height: 180px; overflow: hidden; will-change: transform, width, opacity; }
 
