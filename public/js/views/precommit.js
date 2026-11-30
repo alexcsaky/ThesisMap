@@ -13,7 +13,7 @@ export function render(el) {
     const rows = [
       ...c.agree.map((x) => ({ name: x.name, fr: 'Named', tool: x.tool_options, attr: ['concur', 'In both'], why: 'Kinds of work in the first read that the pipeline also holds.' })),
       ...c.tool_only.map((x) => ({ name: x.name, fr: '—', tool: x.tool_options, attr: ['dissent', 'Tool only'], why: x.why })),
-      ...c.funder_only.map((x) => ({ name: x.name, fr: 'Named', tool: 0, attr: ['reject', 'First read only'], why: x.why })),
+      ...c.funder_only.map((x) => ({ name: x.name, fr: 'Named', tool: 0, attr: ['skip', 'First read only'], why: x.why })),
     ];
     if (!rows.length) return '<p class="empty-line">The first read named no kind of work the tool could match.</p>';
     return `<div class="table-wrap"><table class="ledger stack"><thead><tr><th>Kind of work</th><th>First read</th><th class="r">In the pipeline</th><th>Attribution</th><th>Note</th></tr></thead>
@@ -27,7 +27,7 @@ export function render(el) {
     <blockquote class="words" style="border:0;padding:0;font-size:21px;line-height:1.5;max-width:56ch">${esc(fr.text)}</blockquote>
     <div class="stamp">Sealed ${esc(dateOnly(fr.at))} at ${esc(timeOnly(fr.at))} · before any recommendation was shown · locked, cannot be edited · ref. ${esc(s.id)}</div>
   </div>
-  ${c?.amount_note ? `<p class="small" style="margin-top:12px"><b>On amounts.</b> ${esc(c.amount_note)}</p>` : ''}
+  ${c?.amount_note ? `<p class="small" style="margin-top:12px"><b>Amounts compared.</b> ${esc(c.amount_note)} <span class="muted">The first read stands as written; the pipeline sizes grants from the typical ticket in the mandate.</span></p>` : ''}
   <section class="sec"><div class="sec-head"><span class="no">1</span><h2>Attribution against the pipeline</h2><span class="aside">Where the tool agrees with the first read, and where it differs</span></div>
     ${attribution}
     <p class="plain" style="margin-top:8px">“Tool only” rows are kinds of work the pipeline holds for a step in the mandate's threat models that the first read did not mention; “first read only” rows are kinds of work the funder named that rank lower against the steps they stressed.</p></section>

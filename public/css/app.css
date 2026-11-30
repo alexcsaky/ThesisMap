@@ -530,7 +530,7 @@ pre.rfp { white-space: pre-wrap; font: 400 14px/1.6 var(--serif); background: va
   dl.facts dd { margin-bottom: 8px; overflow-wrap: anywhere; }
 }
 .pack-title { font-size: clamp(28px, 6vw, 40px); margin-top: 48px; }
-.seal-lg { max-width: 760px; padding: 28px 120px 28px 32px; }
+.seal-lg { max-width: none; padding: 28px 120px 28px 32px; }
 @media (max-width: 600px) { .seal-lg { padding: 44px 18px 20px; } .pack-title { margin-top: 24px; } }
 .committed { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); }
 
