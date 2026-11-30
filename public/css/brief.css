@@ -401,3 +401,5 @@ mark.hit { background: none; color: inherit; text-decoration: underline; text-de
   .brief { padding-bottom: 5rem; }
 }
 @media (max-width: 640px) { .brief-bar { padding-left: 1rem; padding-right: 1rem; gap: .6rem; } }
+
+.lvl .glyph, .arg-pos .glyph, .m-note .glyph { width: .75rem; height: .75rem; vertical-align: -.08em; }

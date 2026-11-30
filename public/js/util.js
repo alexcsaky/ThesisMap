@@ -31,19 +31,30 @@ export async function api(path, opts = {}) {
   return data;
 }
 
-// Status marks: legible in black and white (shape + label); colour only reinforces.
-export const MARKS = {
-  verified: { glyph: '●', cls: 'm-verified', label: 'verified' },
-  claimed: { glyph: '○', cls: 'm-claimed', label: 'claimed by applicant' },
-  supported: { glyph: '◑', cls: 'm-supported', label: 'supported by tool research' },
-  'partly supported': { glyph: '◔', cls: 'm-partly', label: 'partly supported' },
-  contradicted: { glyph: '✕', cls: 'm-contradicted', label: 'contradicted' },
-  'not found': { glyph: '∅', cls: 'm-notfound', label: 'not found' },
-  'could not check': { glyph: '?', cls: 'm-unchecked', label: 'could not check' },
+// Status marks: legible in black and white (a drawn shape + a label); colour only reinforces.
+const C = '<circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.4"/>';
+const SHAPES = {
+  verified: '<circle cx="6" cy="6" r="5" fill="currentColor"/>',
+  claimed: C,
+  supported: `${C}<path d="M6 1.4a4.6 4.6 0 0 0 0 9.2z" fill="currentColor"/>`,
+  'partly supported': `${C}<path d="M6 6V1.4A4.6 4.6 0 0 0 1.4 6z" fill="currentColor"/>`,
+  contradicted: '<path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  'not found': `${C}<path d="M2.6 9.4l6.8-6.8" stroke="currentColor" stroke-width="1.4"/>`,
+  'could not check': '<circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 1.6"/>',
 };
+export const MARKS = {
+  verified: { cls: 'm-verified', label: 'verified' },
+  claimed: { cls: 'm-claimed', label: 'claimed by applicant' },
+  supported: { cls: 'm-supported', label: 'supported by tool research' },
+  'partly supported': { cls: 'm-partly', label: 'partly supported' },
+  contradicted: { cls: 'm-contradicted', label: 'contradicted' },
+  'not found': { cls: 'm-notfound', label: 'not found' },
+  'could not check': { cls: 'm-unchecked', label: 'could not check' },
+};
+export const glyph = (kind) => `<svg class="glyph" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">${SHAPES[kind] || C}</svg>`;
 export function mark(kind, opts = {}) {
-  const m = MARKS[kind] || { glyph: '·', cls: 'm-other', label: kind };
-  return `<span class="mark ${m.cls}"${opts.title ? ` title="${esc(opts.title)}"` : ''}><span class="glyph" aria-hidden="true">${m.glyph}</span>${opts.short ? `<span class="sr-only">${esc(m.label)}</span>` : `<span class="lbl">${esc(m.label)}</span>`}</span>`;
+  const m = MARKS[kind] || { cls: 'm-other', label: kind };
+  return `<span class="mark ${m.cls}"${opts.title ? ` title="${esc(opts.title)}"` : ''}>${glyph(kind)}${opts.short ? `<span class="sr-only">${esc(m.label)}</span>` : `<span class="lbl">${esc(m.label)}</span>`}</span>`;
 }
 export const CHECK = { pass: '✓', fail: '✗', unknown: '?', 'n/a': '–' };
 export const CHECK_LABEL = { pass: 'passes', fail: 'fails', unknown: 'unknown', 'n/a': 'not applicable' };

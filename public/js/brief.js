@@ -1,6 +1,6 @@
 // The brief: "Your giving thesis", a typeset document assembled from the funder's own words and the real data.
 // Sections render as their data arrives; a section waiting for data shows a placeholder, never a half-built page.
-import { $, $$, esc, ty, link, money, moneyFull, api, store, fmtDate, fmtDateTime, fmtTime, q, words, plural, cap, pct, labelTables } from './util.js';
+import { $, $$, esc, ty, link, money, moneyFull, api, store, fmtDate, fmtDateTime, fmtTime, q, words, plural, cap, pct, labelTables, MARKS, glyph } from './util.js';
 import { state, tname } from './state.js';
 import { renderMap } from './map.js';
 import { profilesHtml, failedHtml, wireProfiles, decisionsFor } from './profile.js';
@@ -26,7 +26,7 @@ const SECTIONS = [
 ];
 
 const STATE_WORD = { agree: 'you accept', depart: 'you depart', partly: 'you partly accept', reject_framing: 'you reject the framing', reject: 'you reject the framing', emphasised: 'you stress this', unanswered: 'not asked' };
-const STATE_MARK = { agree: '●', depart: '◌', partly: '◐', reject_framing: '✕', reject: '✕', emphasised: '◉', unanswered: '·' };
+const STATE_MARK = { agree: glyph('verified'), depart: glyph('could not check'), partly: glyph('supported'), reject_framing: glyph('contradicted'), reject: glyph('contradicted'), emphasised: glyph('verified'), unanswered: '' };
 
 let ctx = null; // { s, r, persona, config, evalData }
 
@@ -163,7 +163,7 @@ function twoMinutes(s, r) {
     <ul class="tm-points">
       <li>Your account rests on ${words(kept.length)} standard threat model${kept.length === 1 ? '' : 's'}: ${kept.map((t) => `<b>${esc(tname(t.id))}</b>${t.status === 'partly' ? ' (in part)' : ''}`).join(' and ')}. You depart from the usual argument on ${departs.length ? `${words(departs.length)} step${departs.length > 1 ? 's' : ''} (<a href="#s3">section 3</a>)` : 'no step'}.</li>
       ${r.fallback_used ? `<li class="warn-line"><b>No option that fits passed the quality gate.</b> The closest fits are profiled with a warning: possibly low quality, but the only close match.</li>` : ''}
-      <li>The strongest fits that pass the gate: ${top.map((x, i) => `<a href="#${profileAnchor(x)}">${esc(x.opportunity.title)}</a>${i < top.length - 2 ? ', ' : i === top.length - 2 ? ' and ' : ''}`).join('')} (<a href="#s6">section 6</a>).</li>
+      <li>${r.fallback_used ? 'The closest fits, none of which passed the gate' : 'The strongest fits that pass the gate'}: ${top.map((x, i) => `<a href="#${profileAnchor(x)}">${esc(x.opportunity.title)}</a>${i < top.length - 2 ? ', ' : i === top.length - 2 ? ' and ' : ''}`).join('')} (<a href="#s6">section 6</a>).</li>
       ${pf?.status === 'ok' ? `<li>One way to spend ${money(pf.budget)}: ${pf.items.length} grants totalling ${money(pf.allocated)}, leaving ${money(pf.remaining)} for what the shortlist does not cover. A starting point, not a recommendation (<a href="#s7">section 7</a>).</li>` : ''}
       ${r.gaps?.length ? `<li>${cap(words(r.gaps.length))} step${r.gaps.length > 1 ? 's' : ''} in your threat models have little or no open work that passes the gate (<a href="#s8">section 8</a>).</li>` : ''}
     </ul>`;
@@ -312,13 +312,7 @@ function s6(r) {
     <p>Each profile puts the <b>quality gate</b> first: a pass or a fail, check by check, because a good idea from a team that cannot use the money well is not fundable. <b>Fit</b> follows separately, with the path from the option back to your words. Then come the applicant's claims, each with a status mark and a numbered note to its source.</p>
     <div class="legend-marks" aria-label="Key to status marks">
       <span class="label">Key</span>
-      <span class="mark m-verified"><span class="glyph" aria-hidden="true">●</span><span class="lbl">verified: platform record</span></span>
-      <span class="mark m-claimed"><span class="glyph" aria-hidden="true">○</span><span class="lbl">claimed by applicant</span></span>
-      <span class="mark m-supported"><span class="glyph" aria-hidden="true">◑</span><span class="lbl">supported by tool research</span></span>
-      <span class="mark m-partly"><span class="glyph" aria-hidden="true">◔</span><span class="lbl">partly supported</span></span>
-      <span class="mark m-contradicted"><span class="glyph" aria-hidden="true">✕</span><span class="lbl">contradicted</span></span>
-      <span class="mark m-notfound"><span class="glyph" aria-hidden="true">∅</span><span class="lbl">not found</span></span>
-      <span class="mark m-unchecked"><span class="glyph" aria-hidden="true">?</span><span class="lbl">could not check</span></span>
+      ${[['verified', 'verified: a platform record'], ['claimed', 'claimed by applicant'], ['supported', 'supported by tool research'], ['partly supported', 'partly supported'], ['contradicted', 'contradicted'], ['not found', 'not found'], ['could not check', 'could not check']].map(([k, l]) => `<span class="mark ${MARKS[k].cls}">${glyph(k)}<span class="lbl">${l}</span></span>`).join('')}
     </div>`, `<div class="m-note screen-only"><span class="label">Using the margin</span>Select a note number to open its evidence here. Record a decision on any option (fund, maybe or pass) and it appears in the allocation and in the appendix.</div>`);
   const fb = r.fallback_used ? `<div class="warn-box fallback-warn" role="note"><strong>No option that fits passed the quality gate.</strong>These are the closest fits, flagged: possibly low quality, but the only close match. Read each gate result before relying on any of them.</div>` : '';
   return intro + fb + profilesHtml(r.shortlist, ctx.s) + restTable(r.shortlist.slice(5)) + failedHtml(r.gate_failed_close);

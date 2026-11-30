@@ -132,7 +132,7 @@ input[type="file"] { font-family: var(--sans); font-size: var(--fs-s); max-width
 
 /* ---------- status marks (shape + label, legible in black and white) ---------- */
 .mark { display: inline-flex; align-items: baseline; gap: .3em; font-family: var(--sans); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .01em; white-space: nowrap; color: var(--ink-2); vertical-align: baseline; }
-.mark .glyph { font-size: 1.3em; line-height: 1; width: 1em; text-align: center; display: inline-block; font-family: var(--sans); }
+.mark .glyph { width: .82rem; height: .82rem; flex: none; align-self: center; }
 .m-verified .glyph { color: var(--pass); }
 .m-verified { color: var(--pass); }
 .m-claimed .glyph { color: var(--ink-2); }
