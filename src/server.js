@@ -29,6 +29,11 @@ const OPP_FILE = join(ROOT, 'data', 'opportunities.json');
 const PLANS = JSON.parse(readFileSync(join(ROOT, 'data', 'library', 'gap-plans.json'), 'utf8'));
 
 let oppCache = { mtime: 0, data: null };
+/** When the public listings were last fetched from the platforms (the file's build time if no listing says). */
+function listingsFetchedAt() {
+  const po = publicOpportunities();
+  return po.opportunities.reduce((m, o) => (o.fetched_at && (!m || o.fetched_at > m) ? o.fetched_at : m), null) || po.generated_at;
+}
 function publicOpportunities() {
   if (!existsSync(OPP_FILE)) return { generated_at: null, opportunities: [], sources: {} };
   const m = statSync(OPP_FILE).mtimeMs;
@@ -146,7 +151,7 @@ route('GET', '/api/status', () => {
     library: { templates: lib.templates.length, interventions: lib.interventions.length },
     // generated_at is when the file was built (possibly from cached responses); listings_fetched_at is when the listings
     // themselves were last fetched from the platforms, which is what "fetched" should mean on screen.
-    data: { generated_at: po.generated_at, listings_fetched_at: po.opportunities.reduce((m, o) => (o.fetched_at && (!m || o.fetched_at > m) ? o.fetched_at : m), null), sources: po.sources, count: po.opportunities.length },
+    data: { generated_at: po.generated_at, listings_fetched_at: listingsFetchedAt(), sources: po.sources, count: po.opportunities.length },
     private: { applications: privateApps.list().length, talent: privateTalent.list().length },
   };
 });
@@ -240,9 +245,9 @@ function withFirstRead(p, fn) {
 route('GET', '/api/sessions/:id/pipeline', (req, p, url) => withFirstRead(p, (s) => {
   const ranked = rankFor(s);
   const scope = url.searchParams.get('scope') === 'all' ? 'all' : 'close';
-  return { counts: ranked.counts, fallback_used: ranked.fallback_used, data_as_of: publicOpportunities().generated_at, budget: s.funder.money?.total_budget || null, typical_grant: s.funder.money?.typical_grant?.best || null, scope, rows: pipelineRows(ranked, s, { scope }) };
+  return { counts: ranked.counts, fallback_used: ranked.fallback_used, data_as_of: listingsFetchedAt(), budget: s.funder.money?.total_budget || null, typical_grant: s.funder.money?.typical_grant?.best || null, scope, rows: pipelineRows(ranked, s, { scope }) };
 }));
-route('GET', '/api/sessions/:id/overview', (req, p) => withFirstRead(p, (s) => overviewFigures(rankFor(s), s, { dataAsOf: publicOpportunities().generated_at, templates: sessionTemplates(s) })));
+route('GET', '/api/sessions/:id/overview', (req, p) => withFirstRead(p, (s) => overviewFigures(rankFor(s), s, { dataAsOf: listingsFetchedAt(), templates: sessionTemplates(s) })));
 route('GET', '/api/sessions/:id/opportunities/:oid', (req, p) => withFirstRead(p, (s) => {
   const ranked = rankFor(s);
   const oid = decodeURIComponent(p.oid);

@@ -54,3 +54,4 @@
 - 02:49 Map: phones already trace a tapped statement (the page moves to its connections); the description no longer says the panel is "beside the map".
 - 02:50 Pipeline: sorting by Quality gate puts passes on a record first, then passes by exception, then fails, each by fit (a view choice; the ranking is unchanged). REVIEW.md tells Alex how to answer "why so many exceptions?" in the room.
 - 02:53 Data freshness told the truth only approximately: "fetched 10 hours ago" was the time the data file was rebuilt from cached responses; the listings were fetched on 29 Nov at 01:24 UTC. Additive `data.listings_fetched_at` on /api/status (tested), used for every "fetched" on screen, in the report and in the sidebar.
+- 02:54 The Overview's freshness tiles and the Pipeline's "data fetched" (both tonight's endpoints) now count from the listing fetch time too.
