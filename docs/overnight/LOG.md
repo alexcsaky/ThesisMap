@@ -57,3 +57,4 @@
 - **Mon 30 Nov 04:57 PST** · Phone word cards carry the same phrase marks as the desktop map, coloured by threat model (shared safe highlighter in util.js). Shorter steps subtitle.
 - **Mon 30 Nov 04:58 PST** · Checked: reduced motion (options fully visible at once, no route drawing, lenses fine, no errors); the gap sheet's request-for-proposals draft renders (deterministic without a key).
 - **Mon 30 Nov 05:02 PST** · Hosted-style check: behind HTTP Basic auth (as on Modal) every module and both fonts load, no failed requests. Shortlist rows say what a gate pass rests on.
+- **Mon 30 Nov 05:11 PST** · Laptop size (1366×768) checked: on short screens the crux card clamps the standard view behind 'Read the whole argument' so its source stays in view; results map fits. Keyboard flows re-checked. Stray list bullets stripped from quoted applicant text.
