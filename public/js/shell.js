@@ -125,7 +125,7 @@ export function mountShell() {
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
       <div class="brand-row"><a class="brand" href="#/overview">${brandMark}<span class="brand-name">ThesisMap</span></a><button class="btn ghost sm icon collapse-btn" id="collapse-btn" aria-label="Collapse the sidebar" title="Collapse the sidebar">${icon('chevronLeft')}</button></div>
       <div class="thesis-wrap" style="position:relative">
-        <button class="thesis-switch" id="thesis-switch" aria-haspopup="true" aria-expanded="false"><span class="thesis-avatar" id="thesis-avatar">–</span><span><span class="t1" id="thesis-t1">No thesis</span><br><span class="t2" id="thesis-t2"></span></span>${icon('selector')}</button>
+        <button class="thesis-switch" id="thesis-switch" aria-haspopup="true" aria-expanded="false"><span class="thesis-avatar" id="thesis-avatar">–</span><span><span class="t1" id="thesis-t1">No thesis</span><span class="t2" id="thesis-t2"></span></span>${icon('selector')}</button>
         <div class="popover hidden" id="thesis-menu" role="menu"></div>
       </div>
       <nav class="nav">${NAV.map((g) => `<div class="nav-group" role="group" aria-label="${esc(g.group)}">${g.items.map((it) => `<a href="#/${it.id}" data-id="${it.id}">${icon(it.ic)}<span>${esc(it.label)}</span><span class="count" data-count="${it.id}"></span></a>`).join('')}</div>`).join('')}</nav>

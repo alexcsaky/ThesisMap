@@ -20,8 +20,9 @@
 .thesis-switch { transition: border-color var(--t-out) var(--ease); }
 .thesis-switch:hover { border-color: var(--line-strong); transition-duration: var(--t-in); }
 .thesis-avatar { width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; background: var(--surface-3); color: var(--ink-2); font-weight: 600; font-size: 12px; }
-.thesis-switch .t1 { font-size: 13px; font-weight: 600; line-height: 16px; }
-.thesis-switch .t2 { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); line-height: 16px; white-space: nowrap; }
+.thesis-switch .t1 { display: block; font-size: 13px; font-weight: 600; line-height: 16px; overflow: hidden; text-overflow: ellipsis; }
+.thesis-switch .t2:empty { display: none; }
+.thesis-switch .t2 { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); line-height: 16px; white-space: nowrap; }
 .thesis-switch .t2 svg { width: 12px; height: 12px; color: var(--accent-ink); }
 .thesis-switch > span:nth-child(2) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .thesis-switch svg { color: var(--faint); }

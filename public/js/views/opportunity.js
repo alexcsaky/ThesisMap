@@ -124,15 +124,15 @@ function gateVerdict(x) {
   const k = gateKind(x);
   const failed = x.gate.checks.filter((c) => c.result === 'fail').map(checkName);
   return {
-    pass: { cls: 'pass', ic: 'shieldCheck', word: 'Pass', short: 'Pass', why: 'Every check passed on verified records' },
-    tool: { cls: 'research', ic: 'search', word: 'Pass on tool research', short: 'Tool research', why: 'Track record rests on tool research only, no verified record. Open the sources before relying on it.' },
-    exc: { cls: 'warn', ic: 'minus', word: 'Pass by exception', short: 'Exception', why: 'No verified record. A small first ask is let through by rule: a chance given, not a record checked.' },
-    fail: { cls: 'fail', ic: 'x', word: 'Fail', short: 'Fail', why: `Failed: ${failed.join(', ') || 'a check'}` },
+    pass: { cls: 'pass', ic: 'shieldCheck', word: 'Passes gate', short: 'Passes gate', why: 'Every check passed on verified records' },
+    tool: { cls: 'research', ic: 'search', word: 'Passes on tool research', short: 'Tool research', why: 'Track record rests on tool research only, no verified record. Open the sources before relying on it.' },
+    exc: { cls: 'warn', ic: 'minus', word: 'Passes by exception', short: 'By exception', why: 'No verified record. A small first ask is let through by rule: a chance given, not a record checked.' },
+    fail: { cls: 'fail', ic: 'x', word: 'Fails gate', short: 'Fails gate', why: `Failed: ${failed.join(', ') || 'a check'}` },
   }[k];
 }
 function verdictEl(x, small = false) {
   const v = gateVerdict(x);
-  return `<button type="button" class="op-verdict ${v.cls}${small ? ' sm' : ''}" data-open="op-det-gate" title="${esc(v.why)}" aria-label="${esc(`Gate: ${v.word}. ${v.why}`)}">${icon(v.ic)}<span>${esc(small ? v.short : v.word)}</span></button>`;
+  return `<button type="button" class="op-verdict ${v.cls}${small ? ' sm' : ''}" data-open="op-det-gate" title="${esc(v.why)}" aria-label="${esc(`${v.word}. ${v.why}`)}">${icon(v.ic)}<span>${esc(small ? v.short : v.word)}</span></button>`;
 }
 const isExcCheck = (x, c) => c.id === 'track' && c.result === 'pass' && !(c.evidence || []).length && (c.by_exception || /little public record/i.test(c.reason || ''));
 function gateMarks(x) {
@@ -361,7 +361,7 @@ function researchDets(x) {
   let out = det('op-det-research', 'search', 'Tool research', `${num(cl.length)} checked · ${how} · ${esc(fmtDate(R.ran_at))}`,
     `<p class="op-filterline" id="op-filterline" hidden><span></span><button type="button" class="link-btn" data-vclear>Show all</button></p>${rClaims(cl)}`);
   if (d) out += det('op-det-delivery', 'clock', 'Delivery record', `${esc(d.status)}${d.rate != null ? ` · ${num(d.delivered)} of ${num(d.delivered + d.no_report)}` : ''}`, rDelivery(d));
-  if (st?.steps?.length) out += det('op-det-structure', 'layers', 'Theory of change', `${num(st.steps.length)} steps · tool inference`, rStructure(st));
+  if (st?.steps?.length) out += det('op-det-structure', 'layers', 'Theory of change', `${plural(st.steps.length, 'step')} · tool inference`, rStructure(st));
   if (rv) {
     const bits = [rv.budget?.percentile != null && `ask at ${ordinal(rv.budget.percentile)} percentile`, rv.overall_median != null && `panel ${esc(rv.overall_median)}/5`].filter(Boolean).join(' · ');
     out += det('op-det-review', 'scale', 'Review evidence', bits || '—', rReview(rv));
@@ -619,6 +619,7 @@ export async function render(host, { id, query = {} } = {}) {
     onResearch: async () => {
       runLocal = false;
       const y = window.scrollY;
+      const hadFocus = !!document.activeElement?.closest?.('#op-blocks');
       try { x = await getOpportunity(id); } catch { /* keep the old item */ }
       // Research can change the gate (claims supported by tool research count as track record): refresh it too.
       const gOpen = $('#op-det-gate', host)?.open;
@@ -627,6 +628,7 @@ export async function render(host, { id, query = {} } = {}) {
       drawResearch(false);
       const st = $('#op-sticky', host); if (st) st.innerHTML = stickyHtml(x);
       window.scrollTo(0, y);
+      if (hadFocus) $('#op-run', host)?.focus({ preventScroll: true });
       $('#op-blocks .op-blk-claims', host)?.classList.add('op-flash');
     },
   };
