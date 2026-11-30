@@ -149,6 +149,7 @@ function downloadMemo(x) {
 }
 
 // The small-ask rule: a track-record pass with no record behind it.
+const ordinal = (n) => { const v = Math.round(n); const t = v % 100; const s = t >= 11 && t <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[v % 10] || 'th'); return `${v}${s}`; };
 function isException(x) { return x.gate.passed && x.gate.checks.some((c) => c.id === 'track' && c.result === 'pass' && !(c.evidence || []).length && /little public record/i.test(c.reason || '')); }
 function gateSummary(x) {
   const ch = x.gate.checks;
@@ -352,7 +353,7 @@ function researchDone(x, R) {
     : `<span class="op-tally zero">${verdictBadge(k).replace('</span>', ' <b>0</b></span>')}</span>`)).join('');
   const summaryBits = [];
   if (d) summaryBits.push(`<span>Past delivery: <b>${esc(d.status)}</b>${d.rate != null ? ` (${num(d.delivered)} of ${num(d.delivered + d.no_report)})` : ''}</span>`);
-  if (rv?.budget?.percentile != null) summaryBits.push(`<span>Ask at the <b>${num(rv.budget.percentile)}th</b> percentile of comparable grants</span>`);
+  if (rv?.budget?.percentile != null) summaryBits.push(`<span>Ask at the <b>${ordinal(rv.budget.percentile)}</b> percentile of comparable grants</span>`);
   if (rv?.overall_median != null) summaryBits.push(`<span>Reviewer panel median <b>${esc(rv.overall_median)}/5</b></span>`);
   return `<div class="op-res-sum">
       <div class="op-tallies" aria-label="Claims checked, by verdict">${tallyBadges}</div>
@@ -404,7 +405,7 @@ function rReview(rv) {
     <div class="op-rv-method">${esc(rv.method || '')}</div>
     <div class="op-rv-grid">
       <div class="op-rv"><div class="k">Budget against comparable grants</div>
-        ${b.percentile != null ? `<div class="op-pctl" role="img" aria-label="${esc(`Ask at percentile ${b.percentile}`)}"><span class="track"></span><span class="mark" style="left:${Math.max(0, Math.min(100, b.percentile))}%"><b>${num(b.percentile)}th</b></span></div>` : ''}
+        ${b.percentile != null ? `<div class="op-pctl" role="img" aria-label="${esc(`Ask at percentile ${b.percentile}`)}"><span class="track"></span><span class="mark" style="left:${Math.max(0, Math.min(100, b.percentile))}%"><b>${ordinal(b.percentile)}</b></span></div>` : ''}
         <p>${esc(b.note || 'Not available.')}</p></div>
       <div class="op-rv"><div class="k">Plan specificity <span class="faint">(rule-based)</span></div>
         ${sp ? `<div class="op-spec"><b>${esc(sp.score)}</b><span>/5</span>${meter(sp.score / 5, 'Plan specificity')}</div><p>${num(sp.milestones)} milestone mentions, ${num(sp.numbers)} quantities${sp.budget_lines != null ? `, ${num(sp.budget_lines)} budget lines` : ''}; ${sp.success_criteria ? 'states success criteria' : 'no success criteria'}.</p>` : '<p>Not available.</p>'}</div>
