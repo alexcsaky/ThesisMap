@@ -437,7 +437,9 @@ export async function render(host, { query }) {
   document.fonts?.ready?.then(() => { if (host.isConnected) layout(); });
 
   const start = query?.node || (query?.option ? `o:${query.option}` : null);
-  select(start && byId.has(start) ? start : null);
+  // With nothing asked for, open on the funder's goal so the map shows paths from their own words, not every edge at once.
+  const goal = nodes.find((n) => n.kind === 'belief' && n.statement_kind === 'goal')?.id;
+  select(start && byId.has(start) ? start : goal && byId.has(goal) ? goal : null);
   if (start && byId.has(start)) requestAnimationFrame(() => focusNode(start, true));
 
   host.insertAdjacentHTML("beforeend", "<p id=\"map-node-help\" class=\"sr-only\">Enter traces this node’s paths and shows them beside the map. Arrow keys move between nodes; Escape clears.</p>");

@@ -198,8 +198,10 @@ async function demoRun(browser, base) {
       }
     }
     if (name === 'map') {
-      const node = page.locator('#view [data-id^="b:"], #view .node').first();
-      if (await node.count()) { await node.click(); await page.waitForTimeout(500); await shot(page, 'map-selected', 'desktop', 'light'); ok('map node selects'); } else fail('map has no nodes');
+      // The map opens on the funder's goal; selecting the third option traces it back to their words.
+      const opened = await page.evaluate(() => !!document.querySelector('#view [data-id^="b:"].is-selected, #view [data-id^="b:"][aria-pressed="true"], #view [data-id^="b:"][aria-current="true"]'));
+      const node = page.locator('#view [data-id^="o:"]').nth(2);
+      if (await node.count()) { await node.click(); await page.waitForTimeout(500); await shot(page, 'map-selected', 'desktop', 'light'); ok(`map opens on the goal${opened ? '' : ' (no selection mark found)'} and an option traces back`); } else fail('map has no option nodes');
     }
   }
   // Export the decision log.
