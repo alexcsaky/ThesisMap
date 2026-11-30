@@ -10,7 +10,8 @@
     "ingest": "node scripts/ingest.js",
     "ingest:sources": "node scripts/ingest-sources.js",
     "test": "node --test test/*.test.js",
-    "ui-check": "node scripts/ui-check.js"
+    "ui-check": "node scripts/ui-check.js",
+    "walkthrough": "node scripts/walkthrough.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0"
