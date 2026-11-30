@@ -185,10 +185,13 @@ function twoMinutes(s, r) {
       ${r.fallback_used ? `<li class="warn-line"><b>No option that fits passed the quality gate.</b> The closest fits are profiled with a warning: possibly low quality, but the only close match.</li>` : ''}
       <li>${r.fallback_used ? 'The closest fits, none of which passed the gate' : 'The strongest fits that pass the gate'}: ${top.map((x, i) => `<a href="#${profileAnchor(x)}">${esc(x.opportunity.title)}</a>${i < top.length - 2 ? ', ' : i === top.length - 2 ? ' and ' : ''}`).join('')} (<a href="#s6">section 6</a>).</li>
       ${pf?.status === 'ok' ? `<li>One way to spend ${money(pf.budget)}: ${pf.items.length} grants totalling ${money(pf.allocated)}, leaving ${money(pf.remaining)} for what the shortlist does not cover. A starting point, not a recommendation (<a href="#s7">section 7</a>).</li>` : ''}
+      ${r.comparison ? `<li>Your sealed note and the tool agree on ${r.comparison.agree.length ? r.comparison.agree.map((x) => esc(lowerFirst(x.name))).join(' and ') : 'no kind of work'}${r.comparison.tool_only.length ? `; the tool also suggests ${r.comparison.tool_only.map((x) => esc(lowerFirst(x.name))).join(' and ')}, which you did not name` : ''}${r.comparison.funder_only.length ? `; it ranks ${r.comparison.funder_only.map((x) => esc(lowerFirst(x.name))).join(' and ')} lower than you might expect` : ''} (<a href="#s5">section 5</a>).</li>` : ''}
       ${r.gaps?.length ? `<li>${cap(words(r.gaps.length))} step${r.gaps.length > 1 ? 's' : ''} in your threat models have little or no open work that passes the gate (<a href="#s8">section 8</a>).</li>` : ''}
     </ul>`;
 }
 export const stepAnchor = (t, st) => `step-${String(t)}-${String(st)}`.replace(/[^a-zA-Z0-9-]+/g, '-');
+// Lower-case a kind of work for running text, keeping acronyms ("AI control").
+const lowerFirst = (t) => (/^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
 export const profileAnchor = (x) => `p-${x.id.replace(/[^a-zA-Z0-9]+/g, '-')}`;
 
 // ---------- 1. What you told us ----------
