@@ -373,7 +373,7 @@ export async function playDemo({ resume = false } = {}) {
   // own box and buttons never stay locked.
   try {
   if (resume && store.get(`thesismap.manual.${state.session?.id}`)) { toast('Someone has answered this interview by hand, so the fictional funder cannot carry on.'); return; }
-  if (resume && state.session?.persona && location.pathname === `/interview/${state.session.id}`) draw();
+  if (resume && state.session?.persona && location.pathname === `/interview/${state.session.id}`) { draw(); const cur = $('#iv-current', root); cur?.setAttribute('tabindex', '-1'); cur?.focus({ preventScroll: true }); } // the box is redrawn after each answer; the region persists
   else await newInterview('demo');
   if (run !== demoRun) return;
   sid = state.session.id;

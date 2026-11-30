@@ -146,3 +146,4 @@ body.demo-running .iv-cover .kicker::after { content: ' · playing'; color: var(
 
 .inf-group { margin: 1rem 0 .4rem; color: var(--ink-3); }
 .iv-side .inf-group:first-of-type { margin-top: 0; }
+#iv-current:focus { outline: none; } /* focused only to keep the reader's place after "Let them carry on"; not a control */

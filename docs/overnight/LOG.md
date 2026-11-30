@@ -119,3 +119,4 @@
   - amounts: "40.000" refused as ambiguous, anything under $1 refused before rounding, $1bn or more refused; Figure 2's decision tag shows the funder's amount when it differs from the allocation's.
   Left as a known issue: two tabs answering one interview at once (needs an engine check). Verified in the browser; npm test 34/34, full ui-check passed.
 - 05:19 PST: ui-check gains a regression for a failed reply during the demo (the demo must stop at once and leave the box usable); the pre-fix code fails it (17 replies, box locked), the current code passes.
+- 05:20 PST: after "Let them carry on" from the keyboard, focus dropped to the page; it now stays on the current-question region (the box itself is redrawn after each answer). Quick ui-check passed.
