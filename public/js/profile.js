@@ -58,7 +58,7 @@ function profileHtml(x, i, s, opts = {}) {
   const lastNote = notes.length;
 
   // Fit: the paths to the funder's threat models, and the applicant's own sentence the match rests on.
-  const paths = f.paths.slice(0, 3).map((p) => `<li><span class="path-head">Addresses <b>${esc(p.step_label)}</b> (${esc(p.template_name)}) through ${esc(p.intervention_name.toLowerCase())}.</span>
+  const paths = f.paths.slice(0, 3).map((p) => `<li><span class="path-head">Addresses <b>${esc(p.step_label)}</b> (${esc(p.template_name)}) through ${esc(p.intervention_name.toLowerCase())}.${state.stepRefs[`${p.template}:${p.step}`] ? ` <a class="xref" href="#${state.stepRefs[`${p.template}:${p.step}`].id}">${esc(state.stepRefs[`${p.template}:${p.step}`].label)}</a>` : ''}</span>
       <span class="path-sub">${esc(STANCE[p.step_state] || '')}${p.step_state ? '.' : ''} <span class="faint">${p.structure ? `Structured reading of the application, ${Math.round(p.structure.mean * 100)}% confident.` : p.evidence?.length ? `Matched on the listing's words: ${esc(p.evidence.join(', '))}.` : ''}</span></span></li>`).join('');
   const why = quoteFromListing(o, f.paths[0]?.evidence || []);
   const method = f.paths.some((p) => p.structure) ? 'a structured reading of the application, checked against keyword rules' : 'keyword rules over the listing, not a reading of it';

@@ -425,3 +425,11 @@ mark.hit { background: none; color: inherit; text-decoration: underline; text-de
 .rail-in a:focus-visible, .table-wrap :focus-visible, .m-sticky :focus-visible { outline-offset: -2px; }
 .rail-in { padding-left: 3px; padding-right: 3px; }
 @media (max-width: 1200px) { html { scroll-padding-bottom: 4.5rem; } }
+
+/* Cross-references between sections */
+a.xref { font-family: var(--sans); font-size: var(--fs-xs); font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap; margin-left: .2rem; }
+a.xref:hover { text-decoration: underline; }
+.arg-step:target { background: var(--sel); }
+.dep-opts { margin-top: .4rem; }
+.dep-opts .label { margin-right: .4rem; }
+.dep-opts a { font-weight: 600; }

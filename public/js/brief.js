@@ -90,6 +90,7 @@ export async function renderBrief(main, id) {
   $('#twomin').innerHTML = twoMinutes(ctx.s, r);
   fillSec('s4', s4(r));
   renderMap($('#map-figure'), r.map, ctx.s);
+  fillSec('s3', s3(ctx.s));
   fillSec('s5', s5(ctx.s, r));
   fillSec('s6', s6(r));
   wireProfiles($('#s6'), ctx, refreshDecisions);
@@ -207,6 +208,8 @@ function s2(s) {
   const rejected = s.funder.templates.filter((t) => t.status === 'rejected');
   const intro = passage(`<p class="lede">Your account matches ${words(kept.length)} of the ${words(lib.templates.length)} threat models in the ThesisMap library. Each is set out below as its standard argument, step by step, with your position on each step you were asked about. The steps are what the options in this brief are matched against.</p>`,
     rejected.length ? `<div class="inference"><span class="label">Set aside</span>You said ${rejected.map((t) => `<b>${esc(tname(t.id))}</b>`).join(', ')} does not fit, so it carries no weight.</div>` : '');
+  state.stepRefs = {};
+  kept.forEach((ft, ti) => (lib.templateById[ft.id]?.steps || []).forEach((st, si) => { state.stepRefs[`${ft.id}:${st.id}`] = { id: `step-${ft.id}-${st.id}`, label: `§2.${ti + 1}, step ${si + 1}` }; }));
   const body = kept.map((ft, ti) => {
     const t = lib.templateById[ft.id];
     if (!t) return passage(`<h3 class="sub">${esc(tname(ft.id))}</h3><p>Your own chain of reasoning.</p>`);
@@ -214,7 +217,7 @@ function s2(s) {
     const primary = (t.sources || []).filter((x) => x.role === 'primary');
     const steps = t.steps.map((st) => {
       const pos = ft.steps[st.id] || 'unanswered';
-      return `<li class="arg-step st-${esc(pos)}"><div class="arg-h"><span class="arg-label">${esc(st.label)}</span>${pos !== 'unanswered' ? `<span class="arg-pos"><span aria-hidden="true">${STATE_MARK[pos] || '·'}</span> ${esc(STATE_WORD[pos] || pos)}</span>` : ''}</div><p>${ty(st.description)}</p></li>`;
+      return `<li class="arg-step st-${esc(pos)}" id="step-${esc(ft.id)}-${esc(st.id)}"><div class="arg-h"><span class="arg-label">${esc(st.label)}</span>${pos !== 'unanswered' ? `<span class="arg-pos"><span aria-hidden="true">${STATE_MARK[pos] || '·'}</span> ${esc(STATE_WORD[pos] || pos)}</span>` : ''}</div><p>${ty(st.description)}</p></li>`;
     }).join('');
     const margin = `${inf ? `<div class="inference"><span class="label">Tool inference</span>${esc(inf.text)}${inf.phrases?.length ? ` It rests on your words ${inf.phrases.map((p) => q(p)).join(', ')}.` : ''}</div>` : ''}
       <div class="m-note"><span class="label">You said</span>${ft.status === 'confirmed' ? 'This fits.' : ft.status === 'partly' ? 'This partly fits. It carries less weight in the ranking.' : esc(ft.status)}</div>
@@ -266,11 +269,21 @@ function s3(s) {
         <div class="dep-col"><p class="label">The standard view</p><p>${ty(it.crux?.standard_view || it.step?.description || '')} ${stdSrc ? refs.cite(stdSrc) : ''}</p></div>
         <div class="dep-col yours"><p class="label">Your stance</p>${it.sts.map((x) => `<blockquote class="pull small"><p>${q(x.text)}</p></blockquote>`).join('') || `<p>${esc(STATE_WORD[it.pos])}</p>`}</div>
       </div>
-      ${it.dep ? `<p class="dep-follow"><span class="label">What follows</span> ${ty(it.dep.implication || '')}</p>` : ''}`,
+      ${it.dep ? `<p class="dep-follow"><span class="label">What follows</span> ${ty(it.dep.implication || '')}</p>` : ''}
+      ${optionsForStep(it.t.id, it.step?.id)}`,
       `<div class="m-note"><span class="label">Your position</span><span aria-hidden="true">${STATE_MARK[it.pos] || ''}</span> ${esc(cap(STATE_WORD[it.pos] || it.pos))}.</div>
        ${it.dep ? `<div class="m-note"><span class="label">A known version of your position</span>${ty(it.dep.view)} ${depSrc ? refs.cite(depSrc) : ''}</div>` : ''}
        <div class="inference"><span class="label">How the tool uses this</span>Options addressing this step are weighted ${weight != null ? `×${weight}` : 'down'} rather than ×1 when ranked for fit.</div>`);
   }).join('');
+}
+
+// Shortlisted options whose fit runs through a step (once results have arrived).
+function optionsForStep(tid, sid) {
+  const r = ctx?.r;
+  if (!r || !sid) return '';
+  const hits = r.shortlist.map((x, i) => ({ x, i })).filter(({ x }) => x.fit.paths.some((p) => p.template === tid && p.step === sid));
+  const ref = state.stepRefs[`${tid}:${sid}`];
+  return `<p class="dep-opts sans small"><span class="label">In this brief</span> ${hits.length ? `${hits.length === 1 ? 'One option addresses' : `${hits.length} options address`} this step: ${hits.map(({ x, i }) => `<a href="#${profileAnchor(x)}" title="${esc(x.opportunity.title)}">6.${i + 1}</a>`).join(', ')}.` : 'No shortlisted option addresses this step; see <a href="#s8">what is missing</a>.'}${ref ? ` The argument: <a href="#${ref.id}">${esc(ref.label)}</a>.` : ''}</p>`;
 }
 
 // ---------- 4. The map ----------

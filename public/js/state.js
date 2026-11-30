@@ -9,6 +9,7 @@ export const state = {
   statuses: {},     // template confirm choices in progress
   demo: false,      // demo persona running
   fast: new URLSearchParams(location.search).has('fast'), // UI check: quicker persona pacing
+  stepRefs: {},     // 'template:step' -> { id, label } for cross-references to section 2
 };
 
 export async function loadStatus() { state.status = await api('/api/status'); return state.status; }
