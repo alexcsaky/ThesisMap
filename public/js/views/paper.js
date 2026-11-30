@@ -223,7 +223,7 @@ function paint() {
     <aside class="paper-side no-print" aria-label="Paper tools">
       <div class="box"><h4>This paper</h4><div style="display:grid;gap:6px"><button class="btn sm" type="button" id="print-paper">Print or save as PDF (A4)</button><a class="btn sm" href="#/pack">Board pack with all papers</a><button class="btn sm" type="button" id="cmp-add" aria-pressed="${picked.has(x.id)}">${picked.has(x.id) ? 'In the comparison' : 'Add to comparison'}</button>${picked.size >= 2 ? `<a class="btn sm" href="#/compare/${[...picked].map(encodeURIComponent).join(',')}">Compare ${picked.size}</a>` : ''}<a class="btn sm" href="#/pipeline">Back to the pipeline</a></div></div>
       <div class="box"><h4>Contents</h4><div style="display:grid;gap:3px">${[['p-summary', '1 Summary'], ['p-diligence', '2 Due diligence'], ['p-alignment', '3 Fit to the mandate'], ['p-reps', '4 Representations'], ['p-risks', '5 Risks'], ['p-change', '6 What would change the view'], ['p-research', '7 Research record'], ['p-decision', '8 Decision']].map(([id, t]) => `<a href="#${id}" data-jump="${id}">${esc(t)}</a>`).join('')}</div></div>
-      <div class="box"><h4>Pipeline</h4>${prev ? `<a href="#/paper/${encodeURIComponent(prev.id)}">← ${esc(prev.opportunity.title)}</a><br>` : ''}${next ? `<a href="#/paper/${encodeURIComponent(next.id)}">${esc(next.opportunity.title)} →</a>` : ''}${!prev && !next ? `<span class="muted">${idx >= 0 ? 'Only paper.' : x.place?.list === 'other' ? 'Outside the pipeline.' : 'Failed diligence: listed in section 2 of the pipeline.'}</span>` : ''}</div>
+      <div class="box"><h4>Pipeline</h4>${prev || next ? '<p class="plain" style="margin:0 0 6px">Keys <kbd>[</kbd> and <kbd>]</kbd> move between papers.</p>' : ''}${prev ? `<a href="#/paper/${encodeURIComponent(prev.id)}">← ${esc(prev.opportunity.title)}</a><br>` : ''}${next ? `<a href="#/paper/${encodeURIComponent(next.id)}">${esc(next.opportunity.title)} →</a>` : ''}${!prev && !next ? `<span class="muted">${idx >= 0 ? 'Only paper.' : x.place?.list === 'other' ? 'Outside the pipeline.' : 'Failed diligence: listed in section 2 of the pipeline.'}</span>` : ''}</div>
     </aside></div>`;
   wire(x);
 }
@@ -273,7 +273,16 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
 }
 
 let spy = null;
+let keyHandler = null;
 function wire(x) {
+  if (keyHandler) document.removeEventListener('keydown', keyHandler);
+  const list = state.results.shortlist, idx = list.findIndex((y) => y.id === x.id);
+  keyHandler = (e) => {
+    if (!location.hash.startsWith('#/paper/') || e.target.closest('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
+    const to = e.key === ']' ? list[idx + 1] : e.key === '[' ? list[idx - 1] : null;
+    if (to) { e.preventDefault(); location.hash = `#/paper/${encodeURIComponent(to.id)}`; }
+  };
+  document.addEventListener('keydown', keyHandler);
   // Contents follow the reader: the section in view is marked in the side panel.
   spy?.disconnect();
   if ('IntersectionObserver' in window) {

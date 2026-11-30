@@ -604,3 +604,5 @@ table.pipe tbody tr { cursor: pointer; }
 .nav-sub { max-height: 168px; overflow-y: auto; overscroll-behavior: contain; }
 @media (max-width: 600px) { .doc-sec > h3 .plain { flex: 1 1 100%; margin-left: 0; text-align: left; } }
 .rail-foot .svc { flex-wrap: wrap; white-space: normal; }
+
+kbd { font: 600 11px/1 var(--mono); border: 1px solid var(--rule-2); border-bottom-width: 2px; border-radius: 3px; padding: 1px 5px; background: var(--sheet); color: var(--ink); }
