@@ -67,7 +67,7 @@ The persona takes about 65 seconds on its own (75 with Claude on), so the two mi
 - `POST /api/sessions/:id/filters/remove` (`{ kind: intervention | keyword | organisations_only | max_ask, value }`) lets the funder remove a filter the tool inferred from their words, for example from a summary correction; it is logged as a `filter_removed` event and shown in the decision timeline, and the funder's statements are untouched. Tested.
 - `POST /api/sessions/:id/name` gives a thesis a label (trimmed, at most 80 characters, logged as a `renamed` event); `GET /api/sessions` includes it. The funder's statements are not touched.
 - From the final credibility audit: the track-record check is labelled "Track record" (was "Verified track record", though its signals can include tool research) and a pass by exception carries `by_exception: true`, so an integrator reading `/api/v1/rank` or an option's JSON can tell it from a pass on a record; the shortlist logged when results are shown carries `gate_by_exception` per option, and the decisions CSV a `gate_by_exception` column. Tested.
-- `npm test`: 38 tests, all pass.
+- `npm test`: 39 tests, all pass.
 
 ## Known issues
 
