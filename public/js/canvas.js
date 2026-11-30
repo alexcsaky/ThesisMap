@@ -637,7 +637,14 @@ export function autoFrame({ all = false, focus = null, bandsTo = null, minK = 0.
   }
   if (all && k < 0.5 && !overview) { k = Math.min(kW, 0.95); cy = y0 + ah / k / 2; } // too tall to fit: fit the width, read from the top
   if (overview && k < floor) { k = Math.min(kW, floor + 0.12); cy = y0 + ah / k / 2; }
-  const cx = (x0 + x1) / 2;
+  let cx = (x0 + x1) / 2;
+  // a panel beside the map: keep text readable and keep the right-hand bands (routes and options) in view
+  const panelOpen = !!document.querySelector('#panel[data-open="true"]');
+  if (all && panelOpen && !overview && k < 0.72) {
+    k = 0.72;
+    cx = x1 - aw / k / 2;
+    cy = y0 + ah / k / 2;
+  }
   S.userMoved = false;
   animateView({ k, x: I.left + aw / 2 - cx * k, y: I.top + ah / 2 - cy * k });
 }
