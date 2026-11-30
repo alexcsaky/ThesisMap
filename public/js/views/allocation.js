@@ -37,6 +37,8 @@ function paint() {
   const items = pf.items;
   const sc = pick != null ? pf.scenarios[pick] : null;
   const weak = new Map((sc?.drops || []).map((d) => [d.id, d]));
+  const chg = (scn, id) => scn?.changes?.find((c) => c.id === id) || null;
+  const delta = (c) => (c ? Math.round(c.to * 100) - Math.round(c.from * 100) : null);
   const exposed = items.filter((i) => weak.has(i.id)).reduce((a, i) => a + i.amount, 0);
   const largest = items.reduce((m, i) => (i.amount > (m?.amount || 0) ? i : m), null);
   const byStep = {}, byTemplate = {};
@@ -51,7 +53,7 @@ function paint() {
   const maxPerStep = Math.max(...Object.values(items.reduce((a, i) => { a[i.step] = (a[i.step] || 0) + 1; return a; }, {})));
 
   const bar = `<div class="budget-bar" role="img" aria-label="Allocation of ${money(pf.budget)}: ${money(pf.allocated)} proposed across ${items.length} grants, ${money(pf.remaining)} unallocated">${items.map((i) => `<span style="width:${(100 * i.amount) / pf.budget}%" class="${sc ? (weak.has(i.id) ? 'weak' : '') : ''}" title="${esc(i.title)}: ${money(i.amount)}${weak.has(i.id) ? ' · weakens in this scenario' : ''}"></span>`).join('')}</div>
-    <div class="legend"><span><i style="background:var(--accent)"></i>Proposed grants (${money(pf.allocated)})</span>${sc ? `<span><i style="background:var(--fail)"></i>Weakens if this belief is wrong (${money(exposed)})</span>` : ''}<span><i style="background:repeating-linear-gradient(-45deg,transparent 0 3px,var(--rule-2) 3px 4px);border:1px solid var(--rule-2)"></i>Unallocated (${money(pf.remaining)})</span></div>`;
+    <div class="legend"><span><i style="background:var(--accent)"></i>Proposed grants (${money(pf.allocated)}), alternately shaded, one segment each</span>${sc ? `<span><i style="background:var(--fail)"></i>Weakens if this belief is wrong (${money(exposed)})</span>` : ''}<span><i style="background:repeating-linear-gradient(-45deg,transparent 0 3px,var(--rule-2) 3px 4px);border:1px solid var(--rule-2)"></i>Unallocated (${money(pf.remaining)})</span></div>`;
 
   const rows = items.map((i, n) => {
     const d = weak.get(i.id);
@@ -62,9 +64,9 @@ function paint() {
       <td data-l="Grant"><a class="t-title" href="#/paper/${encodeURIComponent(i.id)}">${esc(i.title)}</a><span class="sub">${esc(k.template)} · ${esc(k.step)}</span></td>
       <td data-l="Amount" class="r num nowrap">${money(i.amount)}${i.co_funding_needed ? '<span class="sub">co-funding needed</span>' : ''}</td>
       <td data-l="Of budget" class="r num">${pct(i.amount / pf.budget)}</td>
-      <td data-l="Alignment" class="r num">${Math.round(i.fit * 100)}</td>
+      <td data-l="Mandate fit" class="r num">${Math.round(i.fit * 100)}</td>
       <td data-l="Others likely to fund">${esc(i.others_likely.level)}${i.others_likely.reasons.length ? `<span class="sub">${esc(i.others_likely.reasons.join('; '))}</span>` : ''}</td>
-      ${sc ? `<td data-l="In this scenario">${d ? `<span class="chg down">weakens ${Math.round(d.from * 100)} → ${Math.round(d.to * 100)}</span>` : '<span class="chg hold">holds</span>'}</td>` : ''}
+      ${sc ? (() => { const c = chg(sc, i.id); const ft = c ? `${Math.round(c.from * 100)} → ${Math.round(c.to * 100)}` : ''; return `<td data-l="In this scenario">${d ? `<span class="chg down">weakens · fit ${ft}</span>` : `<span class="chg hold">holds</span>${ft ? ` <span class="muted num">· fit ${ft}</span>` : ''}`}</td>`; })() : ''}
       <td data-l="Decision">${dec ? `<span class="decided-tag ${esc(dec.decision)}">${esc(dec.decision)}</span>` : '<span class="muted">—</span>'}</td>
     </tr>`;
   }).join('');
@@ -79,11 +81,11 @@ function paint() {
     ['Single position', `ticket near the typical grant (${money(fund.money?.typical_grant?.best)})`, largest ? `largest ${money(largest.amount)}, ${pct(largest.amount / pf.budget)} of the budget` : '—'],
     ['Maximum ask', fund.constraints?.max_ask_usd ? money(fund.constraints.max_ask_usd) : 'none set', 'applied before diligence'],
     ['Others likely to fund', cfg.others_fund_discount != null ? `value discounted by up to ${pct(cfg.others_fund_discount)}` : '—', `${items.filter((i) => i.others_likely.level !== 'low').length} of ${items.length} grants are medium or high`],
-    ['Scenario test', cfg.robustness_drop != null ? `a grant "holds" if alignment falls by less than ${pct(cfg.robustness_drop)}` : '—', `${pf.scenarios.length} scenarios`],
+    ['Scenario test', cfg.robustness_drop != null ? `a grant "holds" if its fit falls by less than ${pct(cfg.robustness_drop)}` : '—', `${pf.scenarios.length} scenarios`],
   ];
 
   const matrix = `<div class="table-wrap"><table class="ledger matrix"><thead><tr><th>Grant</th>${pf.scenarios.map((s, k) => `<th class="c" title="${esc(s.label)}">S${k + 1}</th>`).join('')}</tr></thead>
-    <tbody>${items.map((i) => `<tr><td title="${esc(i.title)}"><span class="sub" style="margin:0;color:var(--ink)">${esc(i.title)}</span></td>${pf.scenarios.map((s, k) => { const d = s.drops.find((x) => x.id === i.id); return `<td class="c${pick === k ? ' on' : ''}" title="${esc(s.label)}: ${d ? `weakens ${Math.round(d.from * 100)} → ${Math.round(d.to * 100)}` : 'holds'}">${d ? '<span class="chg down" aria-label="weakens">↓</span>' : '<span class="chg hold" aria-label="holds">✓</span>'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+    <tbody>${items.map((i) => `<tr><td title="${esc(i.title)}"><span class="sub" style="margin:0;color:var(--ink)">${esc(i.title)}</span></td>${pf.scenarios.map((s, k) => { const d = s.drops.find((x) => x.id === i.id); const c = chg(s, i.id); const dl = delta(c); const txt = dl == null ? (d ? '↓' : '✓') : dl === 0 ? '0' : `${dl > 0 ? '+' : '−'}${Math.abs(dl)}`; return `<td class="c num${pick === k ? ' on' : ''}" title="${esc(s.label)}: ${d ? 'weakens' : 'holds'}${c ? `, fit ${Math.round(c.from * 100)} → ${Math.round(c.to * 100)}` : ''}"><span class="chg ${d ? 'down' : dl > 0 ? 'hold' : dl < 0 ? 'neg' : 'zero'}">${txt}</span></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
 
   el.innerHTML = `${head}
   <div class="kpis">
@@ -97,11 +99,11 @@ function paint() {
     <div class="two-col even">
       <div><div class="scen-picker" role="group" aria-label="Scenarios">${pf.scenarios.map((s, k) => `<button type="button" data-k="${k}" aria-pressed="${pick === k}"><span><span class="muted num">S${k + 1}</span> ${esc(s.label)}</span><span class="h">${s.holds} of ${s.of} hold<span class="holds-bar" aria-hidden="true">${Array.from({ length: s.of }, (_, j) => `<i class="${j < s.holds ? '' : 'x'}"></i>`).join('')}</span></span></button>`).join('') || '<p class="empty-line">The mandate took no positions on the challenges, so there is nothing to stress-test.</p>'}</div>
         ${pick != null ? '<button class="quiet" type="button" id="clear-scen" style="margin-top:8px">Clear the scenario</button>' : '<p class="plain" style="margin-top:8px">Choose a scenario to see it on the allocation below.</p>'}</div>
-      <div>${sc ? `<div class="banner ${sc.drops.length ? 'fail' : 'info'}" style="margin-top:0"><b>${esc(sc.label)}:</b> ${sc.holds} of ${sc.of} grants hold. ${sc.drops.length ? `${money(exposed)} (${pct(exposed / Math.max(1, pf.allocated))} of the proposed allocation) sits in grants whose alignment falls by ${pct(cfg.robustness_drop ?? 0.3)} or more.` : 'Nothing in the allocation depends on this belief.'}</div>` : ''}
-        <div class="kicker" style="margin-bottom:8px">Stress-test grid</div>${matrix}<p class="plain" style="margin-top:6px">✓ holds · ↓ weakens. Re-scored with that belief reversed; the scenarios are listed on the left.</p></div>
+      <div>${sc ? `<div class="banner ${sc.drops.length ? 'fail' : 'info'}" style="margin-top:0"><b>${esc(sc.label)}:</b> ${sc.holds} of ${sc.of} grants hold. ${sc.drops.length ? `${money(exposed)} (${pct(exposed / Math.max(1, pf.allocated))} of the proposed allocation) sits in grants whose fit falls by ${pct(cfg.robustness_drop ?? 0.3)} or more.` : 'Nothing in the allocation depends on this belief.'}</div>` : ''}
+        <div class="kicker" style="margin-bottom:8px">Stress-test grid</div>${matrix}<p class="plain" style="margin-top:6px">Change in mandate fit (out of 100) with that belief reversed. <b style="color:var(--fail)">Red</b>: falls by ${pct(cfg.robustness_drop ?? 0.3)} or more, so the grant weakens; anything smaller holds. A grant that also serves another threat model in the mandate barely moves when one is dropped; a reversed dissent can raise fit.</p></div>
     </div></section>
   <section class="sec"><div class="sec-head"><span class="no">2</span><h2>Positions</h2><span class="aside">${money(pf.allocated)} across ${plural(items.length, 'grant')}${sc ? ` · scenario S${pick + 1} applied` : ''}</span></div>
-    <div class="table-wrap"><table class="ledger stack"><thead><tr><th>#</th><th>Grant</th><th class="r">Amount</th><th class="r">Of budget</th><th class="r">Alignment</th><th>Others likely to fund</th>${sc ? '<th>In this scenario</th>' : ''}<th>Decision</th></tr></thead>
+    <div class="table-wrap"><table class="ledger stack"><thead><tr><th>#</th><th>Grant</th><th class="r">Amount</th><th class="r">Of budget</th><th class="r">Mandate fit</th><th>Others likely to fund</th>${sc ? '<th>In this scenario</th>' : ''}<th>Decision</th></tr></thead>
     <tbody>${rows}</tbody><tfoot><tr><td></td><td>Total proposed</td><td class="r num">${money(pf.allocated)}</td><td class="r num">${pct(pf.allocated / pf.budget)}</td><td colspan="${sc ? 4 : 3}"></td></tr></tfoot></table></div></section>
   <div class="two-col sec">
     <section><div class="sec-head"><span class="no">3</span><h2>Exposure</h2><span class="aside">By threat model and step</span></div><div class="exposure">${exposure}</div></section>

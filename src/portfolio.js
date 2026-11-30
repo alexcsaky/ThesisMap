@@ -78,13 +78,15 @@ export function buildPortfolio(ranked, funder, templates) {
     scenarios.push(scenario(`If ${t.name} is not a real risk`, rescore(fdrop)));
   }
   function scenario(label, scores) {
-    const holds = [], drops = [];
+    const holds = [], drops = [], changes = [];
     for (const c of chosen) {
       const before = c.r.fit.score, after = scores[c.r.id];
+      changes.push({ id: c.r.id, from: before, to: +after.toFixed(3) });
       if (after >= (1 - pc.robustness_drop) * before) holds.push(c.r.id);
       else drops.push({ id: c.r.id, title: c.o.title, from: before, to: +after.toFixed(3) });
     }
-    return { label, holds: holds.length, of: chosen.length, drops };
+    // `changes` (additive): the re-scored fit of every grant, so a reader can see by how much each one holds.
+    return { label, holds: holds.length, of: chosen.length, drops, changes };
   }
 
   const spread = {};

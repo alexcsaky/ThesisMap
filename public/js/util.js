@@ -47,6 +47,22 @@ export const statusMark = (status) => (status === 'verified' ? '<span class="st 
 export const privMark = () => '<span class="st priv" title="Held only on this machine">your data · local</span>';
 
 export const CHECK_MARK = { pass: '<span class="mark-pass" aria-label="pass">✓</span>', fail: '<span class="mark-fail" aria-label="fail">✕</span>', unknown: '<span class="mark-unknown" aria-label="unknown">?</span>', 'n/a': '<span class="mark-na" aria-label="not applicable">–</span>' };
-export function pips(checks) {
-  return `<span class="pips" aria-hidden="true">${checks.map((c) => `<i class="${{ pass: 'p', fail: 'f', unknown: 'u' }[c.result] || 'n'}"></i>`).join('')}</span>`;
+CHECK_MARK.waived = '<span class="mark-waived" aria-label="passed by waiver">✓</span>';
+// The gate passes small asks on the track-record check without a verified record (config: small_ask_without_record_usd).
+// Show that as "waived", never as a plain tick, so a pass is not mistaken for a verified record.
+export function checkState(c, gate) {
+  if (c.id === 'track' && c.result === 'pass' && !(gate?.verified_signals || []).length) return 'waived';
+  return c.result;
+}
+export function checkCounts(gate) {
+  const n = { pass: 0, waived: 0, fail: 0, unknown: 0, 'n/a': 0 };
+  for (const c of gate.checks) n[checkState(c, gate)] = (n[checkState(c, gate)] || 0) + 1;
+  return n;
+}
+export function checkSummary(gate) {
+  const n = checkCounts(gate);
+  return [n.pass ? `${n.pass} pass` : '', n.waived ? `${n.waived} waived (small ask)` : '', n.fail ? `${n.fail} fail` : '', n.unknown ? `${n.unknown} unknown` : ''].filter(Boolean).join(' · ');
+}
+export function pips(checks, gate) {
+  return `<span class="pips" aria-hidden="true">${checks.filter((c) => c.result !== 'n/a').map((c) => `<i class="${{ pass: 'p', waived: 'w', fail: 'f', unknown: 'u' }[checkState(c, gate)] || 'n'}"></i>`).join('')}</span>`;
 }

@@ -74,4 +74,10 @@ test('portfolio stays within budget and stress-tests crux positions', async () =
   assert.ok(pf.allocated <= pf.budget);
   assert.ok(pf.items.length > 0);
   assert.ok(pf.scenarios.length > 0);
+  // Additive field: every scenario carries the re-scored fit of every grant, consistent with holds and drops.
+  for (const sc of pf.scenarios) {
+    assert.equal(sc.changes.length, pf.items.length);
+    for (const d of sc.drops) assert.equal(sc.changes.find((c) => c.id === d.id).to, d.to);
+    assert.equal(sc.holds + sc.drops.length, sc.of);
+  }
 });

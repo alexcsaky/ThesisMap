@@ -135,7 +135,7 @@ function backtestHtml(b) {
     <div id="rec-pane-table" role="tabpanel" aria-labelledby="rec-tab-table" hidden>${tableHtml(rows)}</div>
     ${withinAskHtml(b)}
     <p class="small muted rec-counts">${c.funded_ai_safety_grants ?? '—'} funded AI safety grants: ${c.delivered ?? 0} delivered, ${c.no_report ?? 0} no report, ${c.in_progress ?? 0} in progress${c.unclear ? `, ${c.unclear} unclear` : ''}. Excluded: ${c.not_funded_excluded ?? 0} not funded, ${c.funded_non_grant_excluded ?? 0} prizes and impact certificates. Run ${esc(dateTime(b.generated_at))}.</p>
-    <p class="small muted rec-rule"><b>How the outcome is labelled.</b> ${esc(b.label_rule)}</p>
+    <details class="rec-rule"><summary class="small"><b>How the outcome is labelled</b> (technical)</summary><p class="small muted">${esc(b.label_rule)}</p></details>
     ${b.limitations?.length ? `<details class="rec-details"><summary>Limitations (${b.limitations.length})</summary><ul class="rec-lims">${b.limitations.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}
   </section>`;
 }
@@ -155,6 +155,8 @@ function overridesHtml(o) {
     ['Mean tool rank of funded options', o.mean_rank_funded ?? '—'],
     ['Mean tool rank of passed options', o.mean_rank_passed ?? '—'],
   ];
+  if (!o.decisions) return `<section class="sec" aria-labelledby="rec-ov">${head}
+    <div class="empty"><h3>No real decisions yet</h3><p>${o.sessions} real ${o.sessions === 1 ? 'session has' : 'sessions have'} been opened on this machine (the demo funder is excluded), but none has minuted a decision. Once funders decide, this section shows where they followed the tool and where they overrode it, with their reasons in their own words.</p></div></section>`;
   return `<section class="sec" aria-labelledby="rec-ov">${head}
     ${o.caveat ? `<div class="banner">${esc(o.caveat)}</div>` : ''}
     <div class="rec-ov">

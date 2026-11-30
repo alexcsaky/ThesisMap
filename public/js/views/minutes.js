@@ -26,7 +26,7 @@ export function render(root) {
     <div class="kicker">Section 07</div>
     <h1>Minutes</h1>
     <p class="lede">Every decision is minuted with the time it was taken, the funder's reason in their own words, and the state of the evidence at that moment, so a later reader can see what was known when the money was committed.</p>
-    ${s ? `<div class="meta"><span>Ref. ${esc(s.id)}</span><span>Opened ${esc(dateTime(s.created_at))}</span><span>${esc(stageName(s.stage))}</span>${s.persona ? '<span>Demo funder (fictional)</span>' : ''}</div>` : ''}
+    ${s ? `<div class="meta"><span>Ref. ${esc(s.id)}</span><span>Opened ${esc(dateTime(s.created_at))}</span><span>${esc(stageName(s.stage))}</span>${s.persona ? '<span>Demo funder (fictional): a scripted replay, so the interview times are compressed</span>' : ''}</div>` : ''}
   </div></div>
   ${s ? sessionHtml(s) : '<div class="empty"><h3>No session open</h3><p>Open a mandate from the rail to begin a record.</p></div>'}
   <section class="sec" aria-labelledby="min-all">
@@ -42,7 +42,7 @@ function sessionHtml(s) {
   const decs = s.decisions || [];
   return `
   <section class="sec" aria-labelledby="min-dec">
-    <div class="sec-head"><span class="no">1</span><h2 id="min-dec">Decisions of this session</h2><span class="aside">${decs.length ? `${plural(decs.length, 'minute')} · oldest first` : 'None yet'}</span></div>
+    <div class="sec-head"><span class="no">1</span><h2 id="min-dec">Decisions of this session</h2><span class="aside">${decs.length ? `${plural(decs.length, 'decision')} minuted · oldest first` : 'None yet'}</span></div>
     ${decs.length ? decisionsTable(decs) : emptyDecisions(s)}
   </section>
   <section class="sec" aria-labelledby="min-trail">

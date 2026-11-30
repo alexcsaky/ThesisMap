@@ -12,4 +12,8 @@
 | 6 | TZ=America/Los_Angeles date | PASS | Sun Nov 29 23:58:00 PST 2026 |
 
 ## Cycles
+
+| Time (PST) | What changed | Next |
+|---|---|---|
 | 00:16 | Shell, mandate, pipeline, paper, allocation, unfilled built; minutes, track record, custody and ui-check by subagents; phone funnel/scenario fixes; demo animation fix | First screen for a new funder; rail density |
+| 00:30 | First independent review (5 problems). Fixed: scenario analysis now shows the re-scored fit of every grant (additive `changes` field on each portfolio scenario, tested); small-ask track-record pass shown as "waived", never a plain tick; "alignment" renamed "mandate fit"; people in unfilled mandates grouped and stripped of raw queries; seal stamp, transcript fade, toast position; demo replay labelled as compressed time; empty overrides collapsed | Paper first viewport; rail density; dark-mode pass |

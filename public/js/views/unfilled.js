@@ -17,6 +17,24 @@ export function render(root) {
   paint();
 }
 
+// People are grouped by why they are suggested (library source authors first, then leads of related listings,
+// then authors of papers the literature search found), and co-authors of the same work share one line.
+const KIND = [['author', 'Authors of the threat-model library\'s sources'], ['listed project lead', 'Leads of related work listed on funding platforms'], ['*', 'Authors of recent papers the literature search found (check relevance)']];
+function peopleHtml(people) {
+  if (!people.length) return '<div class="muted">None found in public sources.</div>';
+  const strip = (b) => String(b || '').replace(/\s*Found by searching[\s\S]*$/, '').trim();
+  const groups = KIND.map(([kind, title]) => {
+    const list = people.filter((p) => (kind === '*' ? !KIND.slice(0, 2).some(([k]) => k === p.kind) : p.kind === kind));
+    const byWork = new Map();
+    for (const p of list) { const key = `${strip(p.basis)}|${p.source_url || ''}`; if (!byWork.has(key)) byWork.set(key, { basis: strip(p.basis), url: p.source_url, names: [] }); byWork.get(key).names.push(p.name); }
+    return { kind, title, rows: [...byWork.values()] };
+  }).filter((g) => g.rows.length);
+  return groups.map((g) => {
+    const rows = g.rows.map((r) => `<div><b>${r.names.map(esc).join(', ')}</b> · ${esc(r.basis)} ${link(r.url, 'source')}</div>`).join('');
+    return g.kind === '*' ? `<details><summary>${esc(g.title)} · ${g.rows.reduce((a, r) => a + r.names.length, 0)}</summary>${rows}</details>` : `<div class="kicker" style="margin:10px 0 2px;font-size:10px">${esc(g.title)}</div>${rows}`;
+  }).join('');
+}
+
 const LEVEL = { 'likely gap': 'dissent', 'partly covered': 'skip', 'active elsewhere': 'concur' };
 
 function paint() {
@@ -31,7 +49,7 @@ function paint() {
       <div class="ref">Unfilled mandate ${i + 1} · ${esc(g.template_name)} · ${esc(g.step_label)}</div>
       <h3 id="gap-${i}">${esc(g.title)}</h3>
       <p class="doc-body" style="font-size:15px">${esc(g.what)}</p>
-      <p class="small"><b>Why it is unfilled.</b> ${esc(g.why_gap)}</p>
+      <p class="small"><b>Why it is unfilled.</b> ${esc(g.why_gap)}${(() => { const n = state.results.shortlist.filter((x) => x.fit.paths.some((p) => p.template === g.template && p.step === g.step)).length; return n ? ` The pipeline does hold ${n} ${n === 1 ? 'opportunity' : 'opportunities'} on this step through other kinds of work; what is missing is ${esc(g.intervention_name.toLowerCase())}.` : ''; })()}</p>
       <div class="kicker" style="margin:14px 0 4px">Draft terms of reference</div>
       <ol>${g.first_steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
       <dl class="facts"><dt>Indicative cost</dt><dd>${esc(g.cost)}</dd><dt>Who could do it</dt><dd>${esc(g.profile)}</dd><dt>Supply now</dt><dd class="num">${g.supply_passing} open options pass diligence (${g.supply_any} including those that fail)</dd></dl>
@@ -47,7 +65,7 @@ function paint() {
         ${g.literature.search_url ? `<p class="plain">${link(g.literature.search_url, 'The literature search on OpenAlex')}</p>` : ''}` : ''}
       <div class="kicker" style="margin:16px 0 6px">People and groups to consider</div>
       <p class="plain">Suggestions from public, professional sources for you to check. No contact details.</p>
-      <div class="people">${g.people.length ? (() => { const one = (p) => `<div><b>${esc(p.name)}</b> · ${esc(p.basis)} ${link(p.source_url, 'source')}</div>`; return g.people.slice(0, 4).map(one).join('') + (g.people.length > 4 ? `<details><summary>${g.people.length - 4} more suggestions</summary>${g.people.slice(4).map(one).join('')}</details>` : ''); })() : '<div class="muted">None found in public sources.</div>'}</div>
+      <div class="people">${peopleHtml(g.people)}</div>
       <div class="kicker" style="margin:16px 0 6px">Your talent pool ${privMark()}</div>
       <p class="small">${g.private_talent?.connected ? (g.private_talent.matches.length ? g.private_talent.matches.map((m) => `<b>${esc(m.name)}</b>${m.role ? ` (${esc(m.role)})` : ''} <span class="muted">matched on ${esc(m.evidence.join(', '))}</span>`).join('; ') : 'No matches in your list.') : `Not connected${talent ? '' : ''}. <a href="#/custody">Add your talent list</a> to see matches from it here; it stays on this machine.`}</p>
     </div>

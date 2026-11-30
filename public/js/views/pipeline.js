@@ -1,6 +1,6 @@
 // 03 Pipeline: the funnel from every open opportunity to the shortlist, a dense sortable table, and the
 // alignment map from the funder's own words to options. Diligence (the gate) and alignment (fit) stay separate.
-import { $, $$, esc, link, money, dateOnly, dateTime, pips, plural, skeleton } from '../util.js';
+import { $, $$, esc, link, money, dateOnly, dateTime, pips, plural, skeleton, checkSummary } from '../util.js';
 import { state, decisionFor, loadResults } from '../state.js';
 
 let el = null;
@@ -50,23 +50,21 @@ function th(key, label, cls = '') {
 function tableHtml(list, failed = false) {
   if (!list.length) return '<div class="empty"><h3>Nothing here</h3><p>No option in the pipeline connects to this part of the map. See the unfilled mandates for what the market does not offer.</p></div>';
   return `<div class="table-wrap"><table class="ledger stack pipe">
-    <thead><tr>${th('rank', '#')}${th('title', 'Opportunity')}${th('ask', 'Ask', 'r')}${th('dili', 'Diligence')}${th('fit', 'Alignment', 'r')}${th('reps', 'Representations')}${th('closes', 'Closes')}<th>Decision</th></tr></thead>
+    <thead><tr>${th('rank', '#')}${th('title', 'Opportunity')}${th('ask', 'Ask', 'r')}${th('dili', 'Diligence')}${th('fit', 'Mandate fit', 'r')}${th('reps', 'Representations')}${th('closes', 'Closes')}<th>Decision</th></tr></thead>
     <tbody>${rows(list).map(({ x, rank }) => {
       const o = x.opportunity;
       const g = x.gate;
       const d = decisionFor(x.id);
       const t = x.research?.claims?.tally;
       const top = x.fit.paths[0];
-      const nPass = g.checks.filter((c) => c.result === 'pass').length;
-      const nApplicable = g.checks.filter((c) => c.result !== 'n/a').length;
       return `<tr${x.fallback ? ' class="fbrow"' : ''}>
         <td data-l="Rank"><span class="rank">${failed ? '—' : rank}</span></td>
         <td data-l="Opportunity"><a class="t-title" href="#/paper/${encodeURIComponent(x.id)}">${esc(o.title)}</a>
           <span class="sub">${esc(o.who?.org?.name || o.who?.name || 'Applicant not named')} · ${o.private ? '<span class="st priv">your data · local</span>' : esc(o.source_label)}${x.fallback ? ' · <b style="color:var(--fail)">possibly low quality, but the only close match</b>' : ''}</span></td>
         <td data-l="Ask" class="r num nowrap">${money(o.amount?.min)}${o.amount?.ideal && o.amount.ideal !== o.amount.min ? `<span class="sub">to ${money(o.amount.ideal)}</span>` : ''}</td>
-        <td data-l="Diligence"><span class="dili">${pips(g.checks)} <span class="st ${g.passed ? 'pass' : 'fail'}">${g.passed ? 'passed' : 'failed'}</span></span><span class="sub">${nPass} of ${nApplicable} checks pass${g.little_public_record ? ' · little public record' : ''}</span></td>
-        <td data-l="Alignment" class="r"><span class="score">${Math.round(x.fit.score * 100)}</span><span class="meter" aria-hidden="true"><i style="width:${Math.min(100, Math.round(x.fit.score * 100))}%"></i></span>${top ? `<span class="sub">${esc(top.step_label)}</span>` : ''}</td>
-        <td data-l="Representations"><span class="num">${verifiedCount(o)} verified · ${statedCount(o)} stated</span><span class="sub">${t ? `research: ${t.supported || 0} supported, ${t['partly supported'] || 0} partly${t.contradicted ? `, <b style="color:var(--fail)">${t.contradicted} contradicted</b>` : ''}` : 'not researched'}</span></td>
+        <td data-l="Diligence"><span class="dili">${pips(g.checks, g)} <span class="st ${g.passed ? 'pass' : 'fail'}">${g.passed ? 'passed' : 'failed'}</span></span><span class="sub">${esc(checkSummary(g))}${g.little_public_record ? ' · little public record' : ''}</span></td>
+        <td data-l="Mandate fit" class="r"><span class="score">${Math.round(x.fit.score * 100)}</span><span class="meter" aria-hidden="true"><i style="width:${Math.min(100, Math.round(x.fit.score * 100))}%"></i></span>${top ? `<span class="sub">${esc(top.step_label)}</span>` : ''}</td>
+        <td data-l="Representations"><span class="num">${verifiedCount(o)} verified · ${statedCount(o)} stated</span><span class="sub">${!t ? 'not researched' : [t.supported ? `${t.supported} supported by research` : '', t['partly supported'] ? `${t['partly supported']} partly` : '', t.contradicted ? `<b style="color:var(--fail)">${t.contradicted} contradicted</b>` : ''].filter(Boolean).join(', ') || 'research found nothing to confirm'}</span></td>
         <td data-l="Closes" class="num nowrap">${o.closes_at ? esc(dateOnly(o.closes_at)) : '<span class="muted">open</span>'}</td>
         <td data-l="Decision">${d ? `<span class="decided-tag ${esc(d.decision)}">${esc(d.decision)}</span>${d.amount ? `<span class="sub num">${money(d.amount)}</span>` : ''}` : '<span class="muted">—</span>'}</td>
       </tr>`;
@@ -84,13 +82,13 @@ function paint() {
   el.className = 'view wide';
   el.innerHTML = `
   <div class="page-head"><div><div class="kicker">Section 03 · Diligence</div><h1>Pipeline</h1>
-    <p class="lede">Every open opportunity, screened against the mandate. Diligence, the quality gate, is a pass or fail on each check and comes first; alignment with the mandate is scored separately. The two are never combined into one number.</p>
+    <p class="lede">Every open opportunity, screened against the mandate. Diligence, the quality gate, is a pass or fail on each check and comes first; fit to the mandate is scored separately. The two are never combined into one number.</p>
     <div class="meta"><span>Data as of ${esc(dateTime(R.data_as_of))}</span><span>Sources: Manifund and grantmaking.ai public APIs</span>${state.status?.private?.applications ? `<span>Plus ${state.status.private.applications} of your own applications (local)</span>` : ''}</div></div>
     <div class="actions"><a class="btn" href="#/allocation">Allocation</a><a class="btn primary" href="#/paper/${encodeURIComponent(R.shortlist[0]?.id || '')}">Read the first paper</a></div></div>
   <div class="funnel six">
     <div><div class="k">Screened</div><div class="v">${c.total}</div><div class="l">open opportunities considered</div></div>
-    <div><div class="k">Within constraints</div><div class="v">${c.total - c.excluded}</div><div class="l">${c.excluded ? `${c.excluded} excluded by your constraints` : 'none excluded by your constraints'}</div></div>
-    <div><div class="k">Close to mandate</div><div class="v">${c.close_matches}</div><div class="l">alignment ${thr != null ? `${Math.round(thr * 100)} or more` : 'above the threshold'}</div></div>
+    <div><div class="k">Within constraints</div><div class="v">${c.total - c.excluded}</div><div class="l">${c.excluded ? `${c.excluded} excluded by your constraints` : (state.session.funder.constraints?.applied || []).length ? `none matched: ${esc(state.session.funder.constraints.applied.join('; ').toLowerCase())}` : 'no constraints set'}</div></div>
+    <div><div class="k">Close to mandate</div><div class="v">${c.close_matches}</div><div class="l">mandate fit ${thr != null ? `${Math.round(thr * 100)} or more` : 'above the threshold'}</div></div>
     <div><div class="k">Pass diligence</div><div class="v">${c.passing_close}</div><div class="l">of the close matches pass every check</div></div>
     <div><div class="k">In pipeline</div><div class="v">${R.shortlist.length}</div><div class="l">${R.fallback_used ? 'closest fits, flagged' : 'best aligned of those passing'}</div></div>
     <div><div class="k">Decided</div><div class="v">${decidedIds.size}</div><div class="l">${decidedIds.size ? 'recorded in the minutes' : 'decisions are taken on each paper'}</div></div>
@@ -98,11 +96,11 @@ function paint() {
   ${R.fallback_used ? '<div class="banner fail"><b>No option that fits passed diligence.</b> These are the closest fits, flagged: possibly low quality, but the only close matches. Read each diligence checklist before relying on any of them.</div>' : ''}
   <div class="tabs" role="tablist" aria-label="Pipeline views">
     <button role="tab" type="button" data-tab="table" aria-selected="${tab === 'table'}">Pipeline table</button>
-    <button role="tab" type="button" data-tab="map" aria-selected="${tab === 'map'}">Alignment map</button>
+    <button role="tab" type="button" data-tab="map" aria-selected="${tab === 'map'}">Mandate map</button>
   </div>
   ${filter ? `<div class="banner info" style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><span>Showing opportunities connected to ${esc(filter.label)}.</span><button class="btn sm" type="button" id="fclear">Show the whole pipeline</button></div>` : ''}
-  ${tab === 'map' ? `<p class="plain" style="margin-bottom:10px">From the funder's own words, through the threat models and their steps, to the opportunities. Select any box to filter the pipeline. <b>Dashed steps</b> are where the mandate departs from the consensus view; <b>dashed red options</b> failed diligence.</p><div class="map-box" id="map"></div><div style="height:24px"></div>` : ''}
-  <div class="sec-head" style="margin-top:${tab === 'map' ? 8 : 0}px"><span class="no">A</span><h2>In the pipeline</h2><span class="aside">${plural(list.length, 'opportunity', 'opportunities')}${filter ? ' (filtered)' : ''} · sorted by ${esc({ rank: 'rank', title: 'name', ask: 'ask', dili: 'diligence', fit: 'alignment', reps: 'representations', closes: 'closing date' }[sort.key])}</span></div>
+  ${tab === 'map' ? `<p class="plain" style="margin-bottom:10px">From the funder's own words, through the threat models and their steps, to the opportunities. The top ${state.results.map.nodes.filter((n) => n.kind === 'option').length} of the pipeline are drawn. Select any box to filter the pipeline. <b>Dashed steps</b> are where the mandate departs from the consensus view; <b>dashed red options</b> failed diligence.</p><div class="map-box" id="map"></div><div style="height:24px"></div>` : ''}
+  <div class="sec-head" style="margin-top:${tab === 'map' ? 8 : 0}px"><span class="no">A</span><h2>In the pipeline</h2><span class="aside">${plural(list.length, 'opportunity', 'opportunities')}${filter ? ' (filtered)' : ''} · sorted by ${esc({ rank: 'rank', title: 'name', ask: 'ask', dili: 'diligence', fit: 'mandate fit', reps: 'representations', closes: 'closing date' }[sort.key])}</span></div>
   ${tableHtml(list)}
   <section class="sec"><div class="sec-head"><span class="no">B</span><h2>Declined at diligence</h2><span class="aside">Close to the mandate, but at least one check failed</span></div>
     <p class="plain">Shown so the gate can be second-guessed. Open a paper to see which check failed and why.</p>
