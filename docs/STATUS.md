@@ -45,7 +45,7 @@ This branch replaces the front end with a document: the interview becomes the op
 - **LLM assist**: on when `THESISMAP_ANTHROPIC_API_KEY` is set (tested in session 3, above); everything still runs on the deterministic matcher without it.
 - **Reliability API**: client written to the public contract at etaklabs.com/developers (`POST /v1/reports`, poll `GET /v1/reports/{id}`), runs in the background, caches 14 days, shows "little public record" when evidence is thin, and checks organisations and cited bodies rather than lone individuals. Stubbed: never called, because no endpoint or key is set.
 - **Private stack**: application and talent uploads (CSV/JSON) are stored only in `data/local/private/` and evaluated the same way as public options. Nothing private is preloaded. Sample CSVs in `public/` contain made-up rows marked EXAMPLE.
-- **Demo persona**: a fictional funder plays through the real API in about 70 seconds (the target was about two minutes; the pacing can be slowed in `playDemo` (on the C2 branch, `public/js/interview.js`)).
+- **Demo persona**: a fictional funder plays through the real API in about 75 seconds (measured in a rehearsal on the C2 branch); the pacing is set in `playDemo` (on the C2 branch, `public/js/interview.js`). A demo left part-way can carry on from where it stopped.
 - **Research agents (session 2)**, see `docs/research-agents.md`. All 337 opportunities researched without Claude (public-API evidence and rules), 43 minutes, no errors:
   - Claims: 1,113 checkable claims extracted from 283 applications. Verdicts: 32 supported by tool research (22 applications), 116 partly supported, 538 not found, 427 could not check (roles, degrees, awards need web research), 0 contradicted. Two false-contradiction bugs were found and fixed: Zenodo DOIs are not in Crossref (now checked through the doi.org handle API with DataCite as fallback), and escaped or versioned DOIs.
   - Delivery: 7 applicants linked to earlier funded Manifund projects with a decided outcome (4 good records, 3 poor); 260 had no earlier funded project; 66 could not be linked to a Manifund account.
@@ -75,9 +75,9 @@ This branch replaces the front end with a document: the interview becomes the op
 | Measured: this Claude Code session's usage report at 23:36 UTC on 29 Nov (sessions 1 and 2 ran in the same session) | **$40.25** |
 | Modal hosting | small continuous charge while `min_containers=1`; see `docs/deploy.md` |
 | Claude Code session 4 (branch tidy-up and context doc) | roughly $2 to $4, estimated; not measured |
-| Overnight build, Version C2 (this branch, 30 Nov 00:00–07:00 PST): one long Claude Code session plus about 9 review, audit and test subagents (roughly 150k–180k tokens each) | roughly $60 to $110, estimated from token volume at Opus list prices; not measured |
+| Overnight build, Version C2 (this branch, 30 Nov 00:00–07:00 PST): one long Claude Code session plus about 12 review, audit, test and rehearsal subagents (roughly 150k–190k tokens each) | roughly $70 to $125, estimated from token volume at Opus list prices; not measured |
 | Anthropic API calls made by the app in the C2 session (one Claude-on persona run, capped at $3) | under $0.10, estimated |
-| **Running total** | **about $122 to $184** (measured $40.25 + $9.10, plus the session 3, 4 and C2 estimates), plus hosting |
+| **Running total** | **about $131 to $198** (measured $40.25 + $9.10, plus the session 3, 4 and C2 estimates), plus hosting |
 
 ## In progress
 
