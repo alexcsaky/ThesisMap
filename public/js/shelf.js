@@ -8,7 +8,9 @@ export async function renderShelf(main) {
   main.innerHTML = '<div class="companion shelf view-in"><div class="ph"><span class="ph-note">Fetching your briefs…</span><i></i><i></i><i></i></div></div>';
   const list = await api('/api/sessions');
   const ready = list.filter((s) => s.stage === 'results');
-  const open = list.filter((s) => s.stage !== 'results' && s.opening);
+  const real = ready.filter((s) => !s.persona);
+  const demo = ready.filter((s) => s.persona);
+  const open = list.filter((s) => s.stage !== 'results' && s.opening && !s.persona);
   const card = (s) => {
     const href = s.stage === 'results' ? `/brief/${s.id}` : `/interview/${s.id}`;
     return `<li class="shelf-item${s.stage === 'results' ? '' : ' draft'}">
@@ -29,8 +31,12 @@ export async function renderShelf(main) {
       <p class="doc-dek">Each interview produces a brief, dated and kept here with your decisions. Open one to read it, decide in its margin, or save it as a PDF.</p>
       <p class="sans small"><button type="button" class="btn primary" id="shelf-new">Begin a new brief</button> <button type="button" class="btn" id="shelf-demo">Watch the demo persona</button></p>
     </header>
-    <section aria-labelledby="sh-ready"><h2 class="doc-h2" id="sh-ready">Finished briefs <span class="faint num">${ready.length}</span></h2>
-      ${ready.length ? `<ol class="shelf-list">${ready.map(card).join('')}</ol>` : '<p class="muted">None yet. A brief is produced once the interview is complete and your note is sealed.</p>'}</section>
+    <section aria-labelledby="sh-ready"><h2 class="doc-h2" id="sh-ready">Finished briefs <span class="faint num">${real.length}</span></h2>
+      ${real.length ? `<ol class="shelf-list">${real.map(card).join('')}</ol>` : '<p class="muted">None yet. A brief is produced once the interview is complete and your note is sealed.</p>'}</section>
+    ${demo.length ? `<section aria-labelledby="sh-demo"><h2 class="doc-h2" id="sh-demo">The demo persona <span class="faint num">${demo.length} ${demo.length === 1 ? 'run' : 'runs'}</span></h2>
+      <p class="small muted">A fictional funder played through the real interview. The latest run is shown${demo.length > 1 ? '; earlier runs are folded away' : ''}.</p>
+      <ol class="shelf-list">${card(demo[0])}</ol>
+      ${demo.length > 1 ? `<details class="older"><summary class="sans small">Earlier demo runs (${demo.length - 1})</summary><ul class="older-list sans small">${demo.slice(1).map((s) => `<li><a href="/brief/${esc(s.id)}" data-nav>${esc(fmtShort(s.created_at))}, ${esc(fmtTime(s.created_at))}</a>${s.decisions ? ` · ${plural(s.decisions, 'decision')}` : ''}</li>`).join('')}</ul></details>` : ''}</section>` : ''}
     ${open.length ? `<section aria-labelledby="sh-open"><h2 class="doc-h2" id="sh-open">Interviews in progress <span class="faint num">${open.length}</span></h2><ol class="shelf-list">${open.map(card).join('')}</ol></section>` : ''}
     ${empty ? `<p class="faint small sans">${plural(empty, 'interview')} not yet begun ${empty === 1 ? 'is' : 'are'} not shown.</p>` : ''}
     <p class="sans small"><a href="/api/log/export?format=json" download="thesismap-log.json">Export every decision log (JSON)</a> · <a href="/api/log/export?format=csv" download="thesismap-log.csv">Every decision (CSV)</a></p>

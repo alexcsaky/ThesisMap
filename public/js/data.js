@@ -56,7 +56,7 @@ export async function renderData(main) {
     if (!f) return;
     try {
       const r = await api(url, { method: 'POST', body: { format: f.name.endsWith('.json') ? 'json' : 'csv', content: await f.text() } });
-      $(msgSel).textContent = `Loaded ${r.count} rows from ${f.name}. They are evaluated in your next brief.`;
+      $(msgSel).textContent = `Loaded ${r.count} rows from ${f.name}. ${url.includes('talent') ? 'They are matched to the gaps in your next brief.' : 'They are ranked alongside public options in your next brief.'}`;
       await loadStatus(); renderColophon();
     } catch (e) { $(msgSel).textContent = `Could not load ${f.name}: ${e.message}`; }
   };
