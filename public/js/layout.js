@@ -1,0 +1,214 @@
+// Deterministic layout of the atlas. Input: the session, the live map (during the conversation) or the results
+// map (after the first read), and the funder's in-progress marks. Output: positioned nodes and links in world units.
+// Positions depend only on the data, so the map does not jump when the same data arrives again.
+import { wrapText, clampLines, DISPUTED, money, textWidth } from './util.js';
+
+export const BANDS = [
+  { id: 'words', x: 0, w: 316, title: 'Your words', sub: 'verbatim' },
+  { id: 'tm', x: 412, w: 214, title: 'Threat models', sub: 'matched to your words' },
+  { id: 'steps', x: 712, w: 280, title: 'Steps in each argument', sub: 'where you depart, the route forks' },
+  { id: 'options', x: 1112, w: 320, title: 'Funding options', sub: 'open asks, gate first, then fit' },
+];
+const B = Object.fromEntries(BANDS.map((b) => [b.id, b]));
+export const WORLD_W = B.options.x + B.options.w;
+
+export const FONT = {
+  word: '400 15px "Newsreader Variable", Georgia, serif',
+  label: '600 14px "Inter Variable", system-ui, sans-serif',
+  step: '500 13px "Inter Variable", system-ui, sans-serif',
+  opt: '600 13.5px "Inter Variable", system-ui, sans-serif',
+  read: 'italic 400 15px "Newsreader Variable", Georgia, serif',
+  gap: '600 13px "Inter Variable", system-ui, sans-serif',
+};
+const WORD_KINDS = ['goal', 'worry', 'crux', 'crux_reason', 'past_grants', 'grant_size', 'budget', 'constraints', 'correction'];
+const GROUP = { goal: 'goal', worry: 'worry', crux: 'crux', crux_reason: 'crux', past_grants: 'past', grant_size: 'money', budget: 'money', constraints: 'money', correction: 'money' };
+export const GROUP_LABEL = { goal: 'What you want to change', worry: 'How it goes wrong', crux: 'Your view on the steps', past: 'Grants you would make, or regret', money: 'Money and limits' };
+
+const STATUS_ORDER = { confirmed: 0, partly: 1, candidate: 2, inferred_unconfirmed: 3 };
+
+/**
+ * @param {object} p
+ *  session, base ({nodes, edges} from live-map or results.map), results (or null), statuses (confirm marks),
+ *  focus ({template, step} of the live crux), lens, showFailed, decisions (by id), compare (first-read comparison)
+ */
+export function layout(p) {
+  const { session, base, results } = p;
+  const nodes = [];
+  const links = [];
+  const byId = {};
+  const put = (n) => { nodes.push(n); byId[n.id] = n; return n; };
+
+  // ---------- band 0: the funder's words, verbatim, in conversation order ----------
+  let y = 0;
+  let lastGroup = null;
+  for (const st of session.statements.filter((x) => WORD_KINDS.includes(x.kind))) {
+    const g = GROUP[st.kind];
+    if (g !== lastGroup) {
+      put({ id: `h:${g}:${st.id}`, kind: 'heading', band: 'words', x: B.words.x, y, w: B.words.w, h: 22, text: GROUP_LABEL[g] });
+      y += 26;
+      lastGroup = g;
+    }
+    const lines = wrapText(st.text, FONT.word, B.words.w - 40);
+    const h = 40 + lines.length * 21 + 12;
+    put({ id: `b:${st.id}`, kind: 'word', band: 'words', x: B.words.x, y, w: B.words.w, h, lines, st });
+    y += h + 12;
+  }
+  const wordsBottom = y;
+
+  // ---------- band 1 and 2: threat models and their steps ----------
+  const tms = base.nodes.filter((n) => n.kind === 'template').map((n) => {
+    const mark = p.statuses?.[n.template];
+    let status = n.status;
+    if (n.status === 'candidate' && mark) status = { fits: 'confirmed', partly: 'partly', no: 'rejected' }[mark] || status;
+    return { ...n, status, mark };
+  });
+  // Barycentre of the words each threat model rests on, to keep lines from crossing.
+  const bary = (tid) => {
+    const ys = base.edges.filter((e) => e.to === `t:${tid}` && byId[e.from]).map((e) => byId[e.from].y + byId[e.from].h / 2);
+    return ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : 1e6;
+  };
+  tms.sort((a, b) => (STATUS_ORDER[a.status] ?? 4) - (STATUS_ORDER[b.status] ?? 4) || bary(a.template) - bary(b.template) || a.template.localeCompare(b.template));
+  const stepsOf = (tid) => base.nodes.filter((n) => n.kind === 'step' && n.template === tid);
+
+  let ty = 0;
+  for (const t of tms) {
+    const steps = stepsOf(t.template);
+    const nameLines = wrapText(t.text, FONT.label, B.tm.w - 30);
+    const th = 44 + nameLines.length * 18 + 12;
+    // steps
+    const stepNodes = [];
+    let sy = ty;
+    for (const s of steps) {
+      const isFocus = p.focus && p.focus.template === s.template && p.focus.step === s.step;
+      const lines = wrapText(s.text, FONT.step, B.steps.w - 48);
+      const disputed = DISPUTED.has(s.state);
+      const hasState = s.state && s.state !== 'unanswered';
+      let h = 14 + lines.length * 17 + (hasState || isFocus ? 18 : 0) + 12;
+      if (isFocus) h += 38; // room for the two routes of the fork
+      h = Math.max(h, 44);
+      const labelW = Math.max(...lines.map((l) => textWidth(l, FONT.step)));
+      const sn = put({ id: s.id, kind: 'step', band: 'steps', x: B.steps.x, y: sy, w: B.steps.w, h, lines, labelW, data: s, template: s.template, disputed, focus: isFocus });
+      stepNodes.push(sn);
+      sy += h + 6;
+    }
+    const groupH = Math.max(th, sy - ty - 6);
+    const tnode = put({ id: t.id, kind: 'template', band: 'tm', x: B.tm.x, y: ty + Math.max(0, (Math.min(groupH, 260) - th) / 2), w: B.tm.w, h: th, lines: nameLines, data: t, template: t.template, steps: stepNodes });
+    // the transit line through the stations
+    if (stepNodes.length) links.push({ id: `line:${t.template}`, kind: 'line', from: t.id, template: t.template, stations: stepNodes.map((s) => s.id) });
+    ty += groupH + 40;
+    void tnode;
+  }
+
+  // edges from words to threat models and to steps
+  for (const e of base.edges) {
+    if (!byId[e.from] || !byId[e.to]) continue;
+    if (e.kind === 'matched' || e.kind === 'own') links.push({ id: `${e.from}>${e.to}`, kind: e.kind, from: e.from, to: e.to, phrases: e.phrases || [], template: byId[e.to].template });
+    if (e.kind === 'position') links.push({ id: `${e.from}>${e.to}`, kind: 'position', from: e.from, to: e.to, template: byId[e.to].template });
+  }
+
+  // ---------- band 3: options (or sealed ground before the first read) ----------
+  let oy = 0;
+  if (!results) {
+    const h = Math.max(260, Math.min(520, Math.max(wordsBottom, ty) - 40));
+    put({ id: 'sealed', kind: 'sealed', band: 'options', x: B.options.x, y: 0, w: B.options.w, h, stage: session.stage });
+  } else {
+    const cmp = results.comparison;
+    if (cmp) {
+      const lines = clampLines(wrapText(cmp.first_read.text, FONT.read, B.options.w - 40), 6);
+      const h = 58 + lines.length * 21 + 40;
+      put({ id: 'firstread', kind: 'firstread', band: 'options', x: B.options.x, y: 0, w: B.options.w, h, lines, cmp });
+      oy = h + 28;
+    }
+    const items = [];
+    const shortlist = results.shortlist || [];
+    shortlist.forEach((r, i) => items.push({ r, rank: i + 1, failedList: false }));
+    if (p.showFailed !== false && !results.fallback_used) (results.gate_failed_close || []).slice(0, 6).forEach((r, i) => items.push({ r, rank: null, failedIndex: i + 1, failedList: true }));
+    const anchors = [];
+    for (const it of items) {
+      const paths = [];
+      const seen = new Set();
+      for (const pth of it.r.fit.paths) {
+        const sid = `s:${pth.template}:${pth.step}`;
+        if (!byId[sid] || seen.has(sid)) continue;
+        seen.add(sid);
+        paths.push({ sid, w: pth.contrib ?? pth.score ?? 0.5, pth });
+      }
+      const wsum = paths.reduce((a, x) => a + x.w, 0) || 1;
+      const anchor = paths.length ? paths.reduce((a, x) => a + (byId[x.sid].y + byId[x.sid].h / 2) * x.w, 0) / wsum : 1e6 + (it.rank || 50);
+      anchors.push({ kind: 'option', it, paths, anchor });
+    }
+    for (const g of results.gaps || []) {
+      const sid = `s:${g.template}:${g.step}`;
+      if (!byId[sid]) continue;
+      anchors.push({ kind: 'gap', g, sid, anchor: byId[sid].y + byId[sid].h / 2 + 0.5 });
+    }
+    anchors.sort((a, b) => a.anchor - b.anchor || (a.it?.rank ?? 99) - (b.it?.rank ?? 99));
+    let cursor = oy;
+    for (const a of anchors) {
+      if (a.kind === 'option') {
+        const r = a.it.r;
+        const o = r.opportunity;
+        const titleLines = clampLines(wrapText(o.title, FONT.opt, B.options.w - 58), 2);
+        const h = 16 + titleLines.length * 18 + 52;
+        const top = Math.max(cursor, a.anchor - h / 2);
+        const n = put({ id: `o:${r.id}`, kind: 'option', band: 'options', x: B.options.x, y: top, w: B.options.w, h, lines: titleLines, r, rank: a.it.rank, failedList: a.it.failedList, passed: r.gate.passed, fallback: !!r.fallback });
+        cursor = top + h + 10;
+        for (const pth of a.paths) links.push({ id: `${pth.sid}>${n.id}`, kind: 'addresses', from: pth.sid, to: n.id, weight: pth.w, passed: r.gate.passed, template: byId[pth.sid].template, intervention: pth.pth.intervention_name });
+      } else {
+        const g = a.g;
+        const lines = clampLines(wrapText(g.title, FONT.gap, B.options.w - 40), 2);
+        const h = 46 + lines.length * 17 + 26;
+        const top = Math.max(cursor, a.anchor - h / 2);
+        const n = put({ id: `g:${g.template}:${g.step}`, kind: 'gap', band: 'options', x: B.options.x, y: top, w: B.options.w, h, lines, g, gapIndex: results.gaps.indexOf(g) });
+        cursor = top + h + 10;
+        links.push({ id: `${a.sid}>${n.id}`, kind: 'gap', from: a.sid, to: n.id, template: byId[a.sid].template });
+      }
+    }
+  }
+
+  // extent
+  let maxY = 0;
+  for (const n of nodes) maxY = Math.max(maxY, n.y + n.h);
+  return { nodes, links, byId, extent: { x: -24, y: -64, w: WORLD_W + 48, h: maxY + 100 } };
+}
+
+/** Everything connected to a node, walking left and right along the links (for highlighting paths). */
+export function connected(L, id) {
+  const ns = new Set([id]);
+  const ls = new Set();
+  const adj = (dir) => {
+    const frontier = [id];
+    const seen = new Set([id]);
+    while (frontier.length) {
+      const cur = frontier.pop();
+      for (const l of L.links) {
+        if (l.kind === 'line') {
+          // a threat model's line connects the template node to every station on it
+          const members = [l.from, ...l.stations];
+          if (members.includes(cur)) {
+            ls.add(l.id);
+            if (cur === l.from && dir === 'down') for (const s of l.stations) if (!seen.has(s)) { seen.add(s); ns.add(s); frontier.push(s); }
+            if (cur !== l.from && dir === 'up' && !seen.has(l.from)) { seen.add(l.from); ns.add(l.from); frontier.push(l.from); }
+          }
+          continue;
+        }
+        const [a, b] = dir === 'down' ? [l.from, l.to] : [l.to, l.from];
+        if (a === cur) { ls.add(l.id); if (!seen.has(b)) { seen.add(b); ns.add(b); frontier.push(b); } }
+      }
+    }
+  };
+  adj('down'); adj('up');
+  return { nodes: ns, links: ls };
+}
+
+export function optionSummary(r) {
+  const o = r.opportunity;
+  const s = o.signals || {};
+  const verified = [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].filter((v) => v.status === 'verified').length;
+  const tally = r.research?.claims?.tally || {};
+  const supported = (tally.supported || 0) + (tally['partly supported'] || 0);
+  const checked = Object.values(tally).reduce((a, b) => a + b, 0);
+  const claimed = Math.max(0, checked - supported) || (checked ? 0 : (o.claims || []).filter((c) => c.text).length);
+  const ask = o.amount?.min && o.amount?.ideal && o.amount.ideal !== o.amount.min ? `${money(o.amount.min)}–${money(o.amount.ideal)}` : money(o.amount?.min ?? o.amount?.ideal);
+  return { verified, supported, claimed, contradicted: tally.contradicted || 0, ask };
+}

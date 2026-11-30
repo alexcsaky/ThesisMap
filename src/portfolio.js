@@ -24,7 +24,7 @@ export function othersLikely(o) {
   return { p: +p.toFixed(2), level: p >= 0.5 ? 'high' : p >= 0.2 ? 'medium' : 'low', reasons };
 }
 
-function flipState(st) {
+export function flipState(st) {
   return ['agree', 'emphasised', 'unanswered'].includes(st) ? 'depart' : 'agree';
 }
 

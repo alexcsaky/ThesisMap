@@ -1,0 +1,633 @@
+// The atlas canvas: one SVG, one transformed group for pan and zoom, nodes keyed by id so that new data animates
+// from where things were to where they are now. Text stays real SVG text: crisp, selectable and readable by
+// assistive technology; every node is focusable and operable by keyboard.
+import { $, esc, money, pct, clock, reducedMotion, tmColour, tmIndex, KIND_LABEL, STANCE_LABEL, STANCE_SHORT, DISPUTED, clampLines, wrapText, emit } from './util.js';
+import { BANDS, WORLD_W, FONT, connected, optionSummary } from './layout.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const S = {
+  svg: null, vp: null, gLinks: null, gNodes: null, host: null,
+  view: { x: 40, y: 80, k: 0.8 }, anim: null, camAnim: null,
+  L: null, nodeEls: new Map(), linkEls: new Map(), pos: new Map(), ctx: {},
+  hover: null, userMoved: false,
+};
+
+export function initCanvas(host) {
+  S.host = host;
+  host.innerHTML = `
+    <svg class="atlas" id="atlas-svg" role="group" aria-label="Map from your words to threat models, steps and funding options">
+      <defs>
+        <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="hatch-line"/></pattern>
+        <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" class="grid-dot"/></pattern>
+      </defs>
+      <rect class="ground" x="-5000" y="-5000" width="12000" height="12000" fill="url(#dots)"/>
+      <g id="vp"><g id="bands"></g><g id="links"></g><g id="nodes"></g></g>
+    </svg>
+    <div class="band-heads" id="band-heads" aria-hidden="true"></div>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button type="button" data-z="in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+      <button type="button" data-z="out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+      <button type="button" data-z="fit" aria-label="Fit the map to the screen" title="Fit (0)"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+    <div class="minimap" id="minimap" hidden><svg id="mini-svg" aria-hidden="true"></svg></div>`;
+  S.svg = $('#atlas-svg', host);
+  S.vp = $('#vp', host);
+  S.gLinks = $('#links', host);
+  S.gNodes = $('#nodes', host);
+  S.gBands = $('#bands', host);
+  wirePanZoom();
+  host.querySelectorAll('.zoom button').forEach((b) => b.addEventListener('click', () => {
+    const z = b.dataset.z;
+    if (z === 'fit') autoFrame({ all: true });
+    else zoomAt(z === 'in' ? 1.25 : 0.8);
+  }));
+  $('#minimap', host).addEventListener('pointerdown', miniJump);
+  new ResizeObserver(() => { applyView(); }).observe(host);
+}
+
+// ---------------------------------------------------------------- rendering
+export function render(L, ctx) {
+  S.L = L; S.ctx = ctx;
+  S.svg.setAttribute('class', `atlas lens-${ctx.lens || 'routes'}${ctx.selected ? ' has-sel' : ''}${ctx.whatIf ? ' what-if' : ''}`);
+  drawBands(L);
+  const seen = new Set();
+  const fresh = [];
+  for (const n of L.nodes) {
+    seen.add(n.id);
+    let rec = S.nodeEls.get(n.id);
+    const html = nodeHtml(n, ctx);
+    if (!rec) {
+      const g = document.createElementNS(NS, 'g');
+      g.dataset.id = n.id;
+      if (n.kind !== 'heading') { g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); }
+      g.addEventListener('click', (e) => { e.stopPropagation(); emit('node', n.id, e); });
+      g.addEventListener('keydown', (e) => nodeKey(e, n.id));
+      g.addEventListener('pointerenter', () => hover(n.id));
+      g.addEventListener('pointerleave', () => hover(null));
+      g.addEventListener('focus', () => { if (g.matches(':focus-visible')) ensureVisible(n.id); });
+      S.gNodes.appendChild(g);
+      rec = { el: g, html: '' };
+      S.nodeEls.set(n.id, rec);
+      fresh.push(n);
+      // enter from the left (the words) so the eye reads growth left to right
+      const prev = S.pos.get(n.id);
+      if (!prev) S.pos.set(n.id, { x: n.x - (n.kind === 'word' ? 0 : 36), y: n.y });
+      g.classList.add('enter');
+      // options and gaps arrive one after another, top to bottom, so the reveal reads as routes reaching places
+      const order = (n.kind === 'option' || n.kind === 'gap') ? fresh.filter((f) => f.kind === 'option' || f.kind === 'gap').length : 0;
+      const delay = reducedMotion() ? 0 : Math.min(order * 70, 1400) + (order ? 350 : 0);
+      if (delay) g.style.setProperty('--enter-delay', `${delay}ms`);
+      if (n.kind === 'word' && ctx.landing === n.id) g.classList.add('landing');
+      setTimeout(() => { g.classList.remove('enter', 'landing'); g.style.removeProperty('--enter-delay'); }, 1900 + delay);
+    }
+    if (rec.html !== html) { rec.el.innerHTML = html; rec.html = html; }
+    rec.el.setAttribute('class', nodeClass(n, ctx) + (rec.el.classList.contains('enter') ? ' enter' : '') + (rec.el.classList.contains('landing') ? ' landing' : ''));
+    rec.el.setAttribute('aria-label', ariaFor(n, ctx));
+    if (ctx.selected === n.id) rec.el.setAttribute('aria-pressed', 'true'); else rec.el.removeAttribute('aria-pressed');
+  }
+  for (const [id, rec] of S.nodeEls) {
+    if (seen.has(id)) continue;
+    S.nodeEls.delete(id);
+    S.pos.delete(id);
+    rec.el.classList.add('leave');
+    setTimeout(() => rec.el.parentNode && rec.el.parentNode.removeChild(rec.el), 320);
+  }
+  // keep DOM order = reading order (words, threat models, steps, options) for keyboard users
+  const want = L.nodes.map((n) => S.nodeEls.get(n.id)?.el).filter(Boolean);
+  const have = [...S.gNodes.children].filter((el) => !el.classList.contains('leave'));
+  if (want.length !== have.length || want.some((el, i) => el !== have[i])) for (const el of want) S.gNodes.appendChild(el);
+
+  // links
+  const seenL = new Set();
+  for (const l of L.links) {
+    seenL.add(l.id);
+    let el = S.linkEls.get(l.id);
+    if (!el) {
+      el = document.createElementNS(NS, 'g');
+      el.dataset.id = l.id;
+      S.gLinks.appendChild(el);
+      S.linkEls.set(l.id, el);
+      el.classList.add('enter');
+      const tgt = S.nodeEls.get(l.to)?.el.style.getPropertyValue('--enter-delay');
+      if (tgt) el.style.setProperty('--enter-delay', tgt);
+      setTimeout(() => { el.classList.remove('enter'); el.style.removeProperty('--enter-delay'); }, 900 + (parseInt(tgt, 10) || 0));
+    }
+    el.setAttribute('class', linkClass(l, ctx) + (el.classList.contains('enter') ? ' enter' : ''));
+    el.style.setProperty('--tm', tmColour(l.template));
+    if (l.kind === 'addresses') {
+      el.style.setProperty('--w', (0.6 + 2.6 * Math.max(0, Math.min(1, l.weight)) ** 2).toFixed(2));
+      const alloc = ctx.alloc?.[l.to.slice(2)];
+      el.style.setProperty('--aw', alloc ? (2 + 10 * Math.sqrt(alloc / (ctx.allocMax || alloc))).toFixed(2) : '0.8');
+    }
+  }
+  for (const [id, el] of S.linkEls) {
+    if (seenL.has(id)) continue;
+    S.linkEls.delete(id);
+    el.classList.add('leave');
+    setTimeout(() => el.parentNode && el.parentNode.removeChild(el), 320);
+  }
+  tweenTo(L);
+  highlight();
+  drawMini();
+}
+
+const EMPTY_HINT = {
+  words: 'Your answers land here, word for word.',
+  tm: 'Threat models appear here once you have told the story of how it goes wrong, each resting on your own phrases.',
+  steps: 'The steps of each argument unfold here once you mark the threat models. Where you depart from the standard view, the route forks.',
+};
+function drawBands(L) {
+  const h = Math.max(L.extent.h + 40, 560);
+  S.gBands.innerHTML = BANDS.map((b, i) => {
+    const empty = !L.nodes.some((n) => n.band === b.id && n.kind !== 'heading');
+    const hint = empty && EMPTY_HINT[b.id] ? wrapText(EMPTY_HINT[b.id], '400 13px "Inter Variable", sans-serif', b.w - 30) : null;
+    return `<rect class="band b${i}" x="${b.x - 22}" y="-48" width="${b.w + 44}" height="${h}" rx="18"/>${hint ? `<text class="band-hint" x="${b.x + b.w / 2}" y="40" text-anchor="middle">${hint.map((t, j) => `<tspan x="${b.x + b.w / 2}" dy="${j ? 19 : 0}">${esc(t)}</tspan>`).join('')}</text>` : ''}`;
+  }).join('');
+}
+
+function nodeClass(n, ctx) {
+  const c = ['node', n.kind];
+  if (n.kind === 'word') c.push(`k-${n.st.kind}`);
+  if (n.kind === 'template') { c.push(`st-${n.data.status}`); if (n.data.inference || n.data.status === 'candidate') c.push('inferred'); }
+  if (n.kind === 'step') { c.push(`st-${n.data.state}`); if (n.focus) c.push('focus'); if (n.disputed) c.push('disputed'); if (ctx.flips?.includes(`${n.template}:${n.data.step}`)) c.push('flipped'); }
+  if (n.kind === 'option') {
+    c.push(n.passed ? 'pass' : 'fail');
+    if (n.fallback) c.push('fallback');
+    if (n.failedList) c.push('failed-list');
+    if (n.r.opportunity.private) c.push('private');
+    const d = ctx.decisions?.[n.r.id];
+    if (d) c.push(`dec-${d.decision}`);
+    if (ctx.alloc?.[n.r.id]) c.push('alloc');
+    if (ctx.firstReadIvs?.has(n.r.fit.paths[0]?.intervention) || ctx.namedIds?.has(n.r.id)) c.push('in-first-read');
+  }
+  if (ctx.selected === n.id) c.push('sel');
+  return c.join(' ');
+}
+
+function linkClass(l, ctx) {
+  const c = ['link', `l-${l.kind}`];
+  if (l.kind === 'addresses') { c.push(l.passed ? 'pass' : 'fail'); if (ctx.alloc?.[l.to.slice(2)]) c.push('alloc'); }
+  return c.join(' ');
+}
+
+const tspans = (lines, x, lh) => lines.map((t, i) => `<tspan x="${x}" dy="${i ? lh : 0}">${esc(t)}</tspan>`).join('');
+
+function nodeHtml(n, ctx) {
+  const w = n.w, h = n.h;
+  switch (n.kind) {
+    case 'heading':
+      return `<text class="h-label" x="0" y="15">${esc(n.text.toUpperCase())}</text>`;
+    case 'word': {
+      const st = n.st;
+      let k = clock(st.at);
+      if (st.kind === 'crux' && st.ref?.step) {
+        const lbl = ctx.stepLabel?.(st.ref.template, st.ref.step);
+        k = lbl ? `On “${clampLines(wrapText(lbl, '600 10.5px "Inter Variable", sans-serif', w - 110), 1)[0]}” · ${clock(st.at)}` : k;
+      } else if (st.kind === 'crux_reason') k = `Your reasoning · ${clock(st.at)}`;
+      else if (st.kind !== 'goal' && st.kind !== 'worry') k = `${KIND_LABEL[st.kind] || st.kind} · ${clock(st.at)}`;
+      return `<rect class="card" width="${w}" height="${h}" rx="10"/>
+        <text class="qmark" x="9" y="66" aria-hidden="true">“</text>
+        <text class="w-k" x="26" y="24">${esc(k.toUpperCase())}</text>
+        <text class="w-t" x="26" y="50">${tspans(n.lines, 26, 21)}</text>`;
+    }
+    case 'template': {
+      const t = n.data;
+      const sub = {
+        candidate: `Tool inference · match ${pct(t.score)}%`, confirmed: 'You said it fits', partly: 'You said it partly fits',
+        inferred_unconfirmed: 'Tool inference · unmarked', rejected: 'You said it does not fit',
+      }[t.status] || t.status;
+      const label = t.template === 'own-chain' ? 'Your own chain' : sub;
+      return `<rect class="card" width="${w}" height="${h}" rx="10"/>
+        <rect class="bar" width="5" height="${h}" rx="2" style="fill:${tmColour(t.template)}"/>
+        <text class="t-k" x="18" y="24">${esc(label.toUpperCase())}</text>
+        <text class="t-name" x="18" y="46">${tspans(n.lines, 18, 18)}</text>
+        <circle class="port" cx="${w}" cy="${h / 2}" r="5" style="stroke:${tmColour(t.template)}"/>`;
+    }
+    case 'step': {
+      const s = n.data;
+      const sx = n.disputed ? 30 : 16;
+      let state = '';
+      if (n.focus) state = 'On the table now';
+      else if (s.state && s.state !== 'unanswered') state = `${STANCE_SHORT[s.state] || s.state}${s.reasoning === 'explained' ? ' · reason given' : s.reasoning === 'brief' ? ' · reason brief' : ''}`;
+      if (ctx.flips?.includes(`${n.template}:${s.step}`)) state = 'What if: flipped for this preview';
+      const ly = 14 + 13;
+      let fork = '';
+      if (n.focus) {
+        const fy = ly + n.lines.length * 17 + 14;
+        const author = ctx.focusAuthor ? `Standard view · ${ctx.focusAuthor}` : 'Standard view';
+        fork = `<g class="fork-live" aria-hidden="true">
+          <path class="fl-std" d="M${sx},${fy - 8} C${sx + 20},${fy - 8} ${sx + 10},${fy + 6} 46,${fy + 6}"/>
+          <path class="fl-you" d="M${sx},${fy - 8} C${sx + 20},${fy - 8} ${sx + 10},${fy + 28} 46,${fy + 28}"/>
+          <text class="fl-t std" x="52" y="${fy + 10}">${esc(clampLines(wrapText(author, '500 11px "Inter Variable", sans-serif', w - 70), 1)[0])}</text>
+          <text class="fl-t you" x="52" y="${fy + 32}">Your view · yours to say</text></g>`;
+      }
+      return `<rect class="hit" x="0" y="0" width="${w}" height="${h}" rx="8"/>
+        <circle class="station" cx="${sx}" cy="22" r="7" style="stroke:${tmColour(n.template)}"/>
+        ${n.disputed ? `<circle class="station-std" cx="16" cy="22" r="3.2"/>` : ''}
+        <text class="s-label" x="44" y="${ly}">${tspans(n.lines, 44, 17)}</text>
+        ${state ? `<text class="s-state" x="44" y="${ly + n.lines.length * 17 + 4}">${esc(state.toUpperCase())}</text>` : ''}
+        ${fork}`;
+    }
+    case 'option': {
+      const r = n.r;
+      const o = r.opportunity;
+      const sm = optionSummary(r);
+      const fit = Math.max(0, Math.min(1, r.fit.score));
+      const ty = 16 + 13;
+      const rowY = 16 + n.lines.length * 18 + 14;
+      const total = Math.max(1, sm.verified + sm.supported + sm.claimed);
+      const seg = (v, cls, x0) => `<rect class="ev ${cls}" x="${x0}" y="${rowY - 7}" width="${Math.max(v ? 3 : 0, (v / total) * 64)}" height="7" rx="1.5"/>`;
+      const w1 = (sm.verified / total) * 64, w2 = (sm.supported / total) * 64;
+      const d = ctx.decisions?.[r.id];
+      const alloc = ctx.alloc?.[r.id];
+      const tags = [];
+      if (o.private) tags.push('<tspan class="tag-priv">your data · local</tspan>');
+      if (n.fallback) tags.push('<tspan class="tag-fb">possibly low quality · only close match</tspan>');
+      if (ctx.namedIds?.has(r.id)) tags.push('<tspan class="tag-fr">you named this</tspan>');
+
+      const gateWord = n.passed ? 'Passes gate' : 'Fails gate';
+      return `<rect class="card" width="${w}" height="${h}" rx="10"/>
+        <g class="gate-mark ${n.passed ? 'pass' : 'fail'}" transform="translate(22,${ty - 4})">
+          ${n.passed ? '<circle r="9.5"/><path d="M-4.2,0.2 L-1.2,3.2 L4.4,-3"/>' : '<circle r="9.5"/><path d="M-3.4,-3.4 L3.4,3.4 M3.4,-3.4 L-3.4,3.4"/>'}
+        </g>
+        <text class="o-rank" x="22" y="${ty + 22}" text-anchor="middle">${n.rank ? n.rank : '·'}</text>
+        ${d ? (() => { const t = `${({ fund: 'FUND', maybe: 'MAYBE', pass: 'PASSED' })[d.decision] || d.decision.toUpperCase()}${d.amount && d.decision !== 'pass' ? ` ${money(d.amount).toUpperCase()}` : ''}`; const tw = t.length * 6.4 + 14; return `<g class="dec-pill ${esc(d.decision)}" transform="translate(${w - tw - 8},-9)"><rect width="${tw}" height="18" rx="9"/><text x="${tw / 2}" y="12.5" text-anchor="middle">${esc(t)}</text></g>`; })() : ''}
+        <text class="o-title" x="44" y="${ty}">${tspans(n.lines, 44, 18)}</text>
+        <text class="o-k" x="44" y="${rowY}">FIT</text>
+        <rect class="fit-bg" x="66" y="${rowY - 7}" width="56" height="7" rx="1.5"/>
+        <rect class="fit-v" x="66" y="${rowY - 7}" width="${(56 * fit).toFixed(1)}" height="7" rx="1.5" style="fill:${tmColour(r.fit.paths[0]?.template)}"/>
+        <text class="o-num" x="128" y="${rowY}">${pct(fit)}</text>
+        <text class="o-k" x="156" y="${rowY}">EVIDENCE</text>
+        <g class="evm">${seg(sm.verified, 'v', 214)}${seg(sm.supported, 's', 214 + w1)}${seg(sm.claimed, 'c', 214 + w1 + w2)}</g>
+        ${alloc ? `<text class="o-alloc" x="${w - 12}" y="${rowY}" text-anchor="end">${money(alloc)} proposed</text>` : ''}
+        <text class="o-sub" x="44" y="${rowY + 20}"><tspan class="gate-word ${n.passed ? 'pass' : 'fail'}">${gateWord}</tspan><tspan class="o-ask"> · asks ${esc(sm.ask)}</tspan><tspan class="o-src"> · ${esc(o.private ? 'private upload' : o.source_label)}</tspan>${tags.map((t) => `<tspan> · </tspan>${t}`).join('')}</text>`;
+    }
+    case 'gap': {
+      const g = n.g;
+      return `<rect class="ground-fill" width="${w}" height="${h}" rx="10"/>
+        <rect class="card" width="${w}" height="${h}" rx="10"/>
+        <text class="g-k" x="16" y="24">EMPTY GROUND · ${esc((g.gap_level || 'no gate-passing option').toUpperCase())}</text>
+        <text class="g-name" x="16" y="46">${tspans(n.lines, 16, 17)}</text>
+        <text class="g-sub" x="16" y="${46 + n.lines.length * 17 + 8}">${g.supply_passing || 0} open option${g.supply_passing === 1 ? '' : 's'} pass the gate here · a plan and people to check</text>`;
+    }
+    case 'firstread': {
+      const c = n.cmp;
+      return `<rect class="card" width="${w}" height="${h}" rx="10"/>
+        <g class="seal" transform="translate(22,24)" aria-hidden="true"><rect x="-7" y="-3" width="14" height="11" rx="2"/><path d="M-4,-3 v-3 a4,4 0 0 1 8,0 v3"/></g>
+        <text class="fr-k" x="38" y="28">YOUR FIRST READ · SEALED ${esc(clock(c.first_read.at))}</text>
+        <text class="fr-t" x="20" y="56">${tspans(n.lines, 20, 21)}</text>
+        <text class="fr-sum" x="20" y="${h - 16}">Both: ${c.agree.length} kind${c.agree.length === 1 ? '' : 's'} of work · Tool adds: ${c.tool_only.length} · Only you: ${c.funder_only.length}</text>`;
+    }
+    case 'sealed': {
+      const count = ctx.openCount;
+      const cy = Math.min(150, h / 2 - 30);
+      const msg = n.stage === 'first_read' ? 'Seal your first read to open this ground' : 'Funding options arrive here';
+      const sub = n.stage === 'first_read' ? 'Write what you would fund today. Once sealed, it cannot be edited.' : 'once you have sealed your first read.';
+      return `<rect class="ground-fill" width="${w}" height="${h}" rx="14"/>
+        <rect class="card" width="${w}" height="${h}" rx="14"/>
+        <g class="seal big" transform="translate(${w / 2},${cy})" aria-hidden="true"><rect x="-11" y="-4" width="22" height="17" rx="3"/><path d="M-6.5,-4 v-5 a6.5,6.5 0 0 1 13,0 v5"/></g>
+        <text class="sd-t" x="${w / 2}" y="${cy + 46}" text-anchor="middle">${esc(msg)}</text>
+        <text class="sd-s" x="${w / 2}" y="${cy + 68}" text-anchor="middle">${tspans(wrapText(sub, '400 12.5px "Inter Variable", sans-serif', w - 60), w / 2, 17)}</text>
+        ${count ? `<text class="sd-c" x="${w / 2}" y="${cy + 120}" text-anchor="middle">${count} open asks from Manifund and grantmaking.ai wait behind it</text>` : ''}`;
+    }
+    default: return '';
+  }
+}
+
+function ariaFor(n, ctx) {
+  switch (n.kind) {
+    case 'word': return `Your words (${KIND_LABEL[n.st.kind] || n.st.kind}): ${n.st.text}`;
+    case 'template': return `Threat model: ${n.data.text}. ${n.data.status === 'candidate' ? `Tool inference, match ${pct(n.data.score)}%` : `Status: ${n.data.status}`}. Open details.`;
+    case 'step': return `Step: ${n.data.text}. ${n.focus ? 'The crux being asked now.' : `You ${STANCE_LABEL[n.data.state] || n.data.state}.`} Open details.`;
+    case 'option': {
+      const sm = optionSummary(n.r);
+      return `${n.rank ? `Option ${n.rank}` : 'Close fit outside the shortlist'}: ${n.r.opportunity.title}. Quality gate: ${n.passed ? 'passed' : 'failed'}. Fit ${pct(n.r.fit.score)}. Ask ${sm.ask}. ${sm.verified} verified records, ${sm.supported} claims supported by tool research, ${sm.claimed} only claimed. Open details.`;
+    }
+    case 'gap': return `Gap: ${n.g.title}. ${n.g.step_label}. Open the plan.`;
+    case 'firstread': return `Your first read, sealed: ${n.cmp.first_read.text}. Open the comparison.`;
+    case 'sealed': return `Funding options are sealed until you record your first read. ${ctx.openCount || ''} open asks considered.`;
+    default: return n.text || '';
+  }
+}
+
+// ---------------------------------------------------------------- geometry and animation
+function stationX(n) { return n.x + (n.disputed ? 30 : 16); }
+function linkPath(l, P) {
+  const g = (id) => { const n = S.L.byId[id]; const p = P.get(id) || n; return { ...n, x: p.x, y: p.y }; };
+  if (l.kind === 'line') {
+    const t = g(l.from);
+    const st = l.stations.map(g);
+    if (!st.length) return '';
+    const x0 = t.x + t.w, y0 = t.y + t.h / 2;
+    const spine = st[0].x + 16;
+    let d = `M${x0},${y0} C${x0 + 50},${y0} ${spine - 46},${st[0].y + 22} ${spine - 14},${st[0].y + 22} L${spine},${st[0].y + 22}`;
+    let std = '';
+    for (let i = 0; i < st.length; i++) {
+      const s = st[i];
+      const cy = s.y + 22;
+      if (i > 0) d += ` L${spine},${cy - (s.disputed ? 16 : 0)}`;
+      if (s.disputed) {
+        if (i === 0) d += ` M${spine},${cy - 16}`;
+        d += ` C${spine},${cy - 6} ${spine + 14},${cy - 8} ${spine + 14},${cy} C${spine + 14},${cy + 8} ${spine},${cy + 6} ${spine},${cy + 16}`;
+        std += `M${spine},${cy - 16} L${spine},${cy + 16} `;
+      }
+    }
+    return { d, std };
+  }
+  const a = g(l.from), b = g(l.to);
+  let x1, y1, x2, y2;
+  if (l.kind === 'matched' || l.kind === 'own') { x1 = a.x + a.w; y1 = a.y + Math.min(a.h / 2, 46); x2 = b.x; y2 = b.y + b.h / 2; }
+  else if (l.kind === 'position') { x1 = a.x + a.w; y1 = a.y + Math.min(a.h / 2, 46); x2 = stationX(b) - 8; y2 = b.y + 22; }
+  else { x1 = a.x + Math.min(a.w, 44 + (a.labelW || a.w) + 10); y1 = a.y + 22; x2 = b.x; y2 = b.y + Math.min(28, b.h / 2); }
+  const mx = (x1 + x2) / 2;
+  return { d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}` };
+}
+
+function drawLinks(P) {
+  for (const l of S.L.links) {
+    const el = S.linkEls.get(l.id);
+    if (!el) continue;
+    const { d, std } = linkPath(l, P) || {};
+    if (!d) continue;
+    if (!el.firstChild) {
+      const title = l.kind === 'matched' ? `Tool inference: matched on ${l.phrases.map((p) => `“${p}”`).join(', ')}` : l.kind === 'addresses' ? `${l.passed ? 'Gate passed' : 'Gate failed'} · via ${l.intervention || 'this step'} · fit contribution ${pct(l.weight)}` : l.kind === 'position' ? 'Your words on this step' : l.kind === 'gap' ? 'No gate-passing option here' : '';
+      el.innerHTML = `${l.kind === 'line' ? '<path class="std"/>' : ''}<path class="halo"/><path class="main"><title>${esc(title)}</title></path>`;
+    }
+    el.querySelectorAll('.main,.halo').forEach((p) => p.setAttribute('d', d));
+    if (l.kind === 'line') el.querySelector('.std').setAttribute('d', std || '');
+  }
+}
+
+function placeNodes(P) {
+  for (const n of S.L.nodes) {
+    const rec = S.nodeEls.get(n.id);
+    const p = P.get(n.id) || n;
+    if (rec) rec.el.setAttribute('transform', `translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`);
+  }
+}
+
+function tweenTo(L) {
+  const from = new Map();
+  for (const n of L.nodes) from.set(n.id, S.pos.get(n.id) || { x: n.x, y: n.y });
+  const to = new Map(L.nodes.map((n) => [n.id, { x: n.x, y: n.y }]));
+  cancelAnimationFrame(S.anim);
+  const dur = reducedMotion() ? 0 : 620;
+  const t0 = performance.now();
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  const step = (now) => {
+    const t = dur ? Math.min(1, (now - t0) / dur) : 1;
+    const e = ease(t);
+    const P = new Map();
+    for (const [id, b] of to) { const a = from.get(id); P.set(id, { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e }); }
+    placeNodes(P); drawLinks(P);
+    for (const [id, p] of P) S.pos.set(id, p);
+    if (t < 1) S.anim = requestAnimationFrame(step);
+  };
+  S.anim = requestAnimationFrame(step);
+  if (!dur) step(t0 + 1);
+}
+
+// ---------------------------------------------------------------- highlighting
+function hover(id) { S.hover = id; highlight(); }
+export function highlight() {
+  if (!S.L) return;
+  const focusId = S.hover || S.ctx.selected;
+  const c = focusId && S.L.byId[focusId] ? connected(S.L, focusId) : null;
+  const filter = S.ctx.filterIds;
+  for (const [id, rec] of S.nodeEls) {
+    rec.el.classList.toggle('hl', !!c && c.nodes.has(id));
+    rec.el.classList.toggle('dim', (!!c && !c.nodes.has(id)) || (!c && !!filter && id.startsWith('o:') && !filter.has(id)));
+    rec.el.classList.toggle('hover', S.hover === id);
+  }
+  for (const [id, el] of S.linkEls) {
+    el.classList.toggle('hl', !!c && c.links.has(id));
+    el.classList.toggle('dim', !!c && !c.links.has(id));
+  }
+}
+export function setHover(id) { hover(id); }
+
+// ---------------------------------------------------------------- pan and zoom
+function applyView() {
+  const { x, y, k } = S.view;
+  S.vp.setAttribute('transform', `translate(${x.toFixed(2)},${y.toFixed(2)}) scale(${k.toFixed(4)})`);
+  const heads = $('#band-heads', S.host);
+  if (heads) {
+    heads.innerHTML = BANDS.map((b) => {
+      const left = x + b.x * k, width = b.w * k;
+      const sub = S.ctx.bandCounts?.[b.id] || b.sub;
+      return width < 70 ? '' : `<div class="bh" style="left:${left.toFixed(1)}px;width:${width.toFixed(1)}px"><span class="bh-t">${esc(b.title)}</span>${width > 150 ? `<span class="bh-s">${esc(sub)}</span>` : ''}</div>`;
+    }).join('');
+  }
+  drawMini();
+}
+function rect() { return S.host.getBoundingClientRect(); }
+export function zoomAt(f, cx, cy) {
+  const r = rect();
+  cx ??= r.width / 2; cy ??= r.height / 2;
+  const k = Math.max(0.18, Math.min(2.6, S.view.k * f));
+  const ratio = k / S.view.k;
+  S.view = { k, x: cx - (cx - S.view.x) * ratio, y: cy - (cy - S.view.y) * ratio };
+  S.userMoved = true;
+  applyView();
+}
+function panBy(dx, dy) { S.view = { ...S.view, x: S.view.x + dx, y: S.view.y + dy }; S.userMoved = true; applyView(); }
+
+function wirePanZoom() {
+  const el = S.host;
+  const pts = new Map();
+  let last = null, pinch = null, moved = 0, downOnBg = false;
+  el.addEventListener('wheel', (e) => {
+    if (e.target.closest('.minimap,.zoom')) return;
+    e.preventDefault();
+    const r = rect();
+    if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-e.deltaY * 0.0045), e.clientX - r.left, e.clientY - r.top);
+    else panBy(-e.deltaX, -e.deltaY);
+  }, { passive: false });
+  el.addEventListener('pointerdown', (e) => {
+    downOnBg = false;
+    if (e.target.closest('.node,.minimap,.zoom,button,a')) return;
+    downOnBg = true;
+    el.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    last = { x: e.clientX, y: e.clientY }; moved = 0;
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) }; }
+    el.classList.add('grabbing');
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2 && pinch) {
+      const [a, b] = [...pts.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      const r = rect();
+      zoomAt(d / pinch.d, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+      pinch.d = d;
+      return;
+    }
+    const dx = e.clientX - last.x, dy = e.clientY - last.y;
+    moved += Math.abs(dx) + Math.abs(dy);
+    last = { x: e.clientX, y: e.clientY };
+    panBy(dx, dy);
+  });
+  const up = (e) => {
+    pts.delete(e.pointerId);
+    if (pts.size < 2) pinch = null;
+    if (!pts.size) { el.classList.remove('grabbing'); if (downOnBg && moved < 4 && e.type === 'pointerup') emit('background'); downOnBg = false; }
+    if (pts.size === 1) last = [...pts.values()][0];
+  };
+  el.addEventListener('pointerup', up);
+  el.addEventListener('pointercancel', up);
+  el.addEventListener('keydown', (e) => {
+    if (e.target.closest('input,textarea')) return;
+    const k = e.key;
+    if (k === '+' || k === '=') { zoomAt(1.2); e.preventDefault(); }
+    else if (k === '-' || k === '_') { zoomAt(1 / 1.2); e.preventDefault(); }
+    else if (k === '0') { autoFrame({ all: true }); e.preventDefault(); }
+    else if (e.target === el && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(k)) {
+      const s = 60;
+      panBy(k === 'ArrowLeft' ? s : k === 'ArrowRight' ? -s : 0, k === 'ArrowUp' ? s : k === 'ArrowDown' ? -s : 0);
+      e.preventDefault();
+    }
+  });
+}
+
+/** Keyboard movement between nodes: up and down within a band, left and right along links. */
+function nodeKey(e, id) {
+  const n = S.L?.byId[id];
+  if (!n) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); emit('node', id, e); return; }
+  const focusNode = (nid) => { const rec = S.nodeEls.get(nid); if (rec) { rec.el.focus(); ensureVisible(nid); } };
+  const inBand = S.L.nodes.filter((m) => m.band === n.band && m.kind !== 'heading').sort((a, b) => a.y - b.y);
+  const i = inBand.indexOf(n);
+  if (e.key === 'ArrowDown' && inBand[i + 1]) { e.preventDefault(); focusNode(inBand[i + 1].id); }
+  else if (e.key === 'ArrowUp' && inBand[i - 1]) { e.preventDefault(); focusNode(inBand[i - 1].id); }
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    const right = e.key === 'ArrowRight';
+    const cands = [];
+    for (const l of S.L.links) {
+      if (l.kind === 'line') { if (right && l.from === id) cands.push(l.stations[0]); if (!right && l.stations.includes(id)) cands.push(l.from); continue; }
+      if (right && l.from === id) cands.push(l.to);
+      if (!right && l.to === id) cands.push(l.from);
+    }
+    const best = cands.map((c) => S.L.byId[c]).filter(Boolean).sort((a, b) => Math.abs(a.y - n.y) - Math.abs(b.y - n.y))[0];
+    if (best) focusNode(best.id);
+    else {
+      const bi = BANDS.findIndex((b) => b.id === n.band) + (right ? 1 : -1);
+      const band = BANDS[bi];
+      const near = band && S.L.nodes.filter((m) => m.band === band.id && m.kind !== 'heading').sort((a, b) => Math.abs(a.y - n.y) - Math.abs(b.y - n.y))[0];
+      if (near) focusNode(near.id);
+    }
+  }
+}
+
+function insets() {
+  const r = rect();
+  const ins = { top: 52, left: 16, right: 16, bottom: 16 };
+  const dock = document.querySelector('#dock:not([hidden])');
+  if (dock && getComputedStyle(dock).position === 'absolute' && !dock.classList.contains('mini')) {
+    const d = dock.getBoundingClientRect();
+    if (d.left > r.left + r.width / 2) ins.right = Math.max(ins.right, r.right - d.left + 16);
+  }
+  const panel = document.querySelector('#panel[data-open="true"]');
+  if (panel && panel.offsetWidth < r.width * 0.8) ins.right = Math.max(ins.right, panel.offsetWidth + 16);
+  return { ...ins, w: r.width, h: r.height };
+}
+
+function animateView(target) {
+  cancelAnimationFrame(S.camAnim);
+  const from = { ...S.view };
+  const dur = reducedMotion() ? 0 : 700;
+  const t0 = performance.now();
+  const ease = (t) => 1 - (1 - t) ** 3;
+  const step = (now) => {
+    const t = dur ? Math.min(1, (now - t0) / dur) : 1;
+    const e = ease(t);
+    S.view = { x: from.x + (target.x - from.x) * e, y: from.y + (target.y - from.y) * e, k: from.k + (target.k - from.k) * e };
+    applyView();
+    if (t < 1) S.camAnim = requestAnimationFrame(step);
+  };
+  S.camAnim = requestAnimationFrame(step);
+  if (!dur) step(t0 + 1);
+}
+
+/** Frame the map. all: fit everything; focus: a node id to keep in view; bandsTo: rightmost band to include. */
+export function autoFrame({ all = false, focus = null, bandsTo = null, minK = 0.56 } = {}) {
+  if (!S.L) return;
+  const I = insets();
+  const aw = Math.max(200, I.w - I.left - I.right), ah = Math.max(200, I.h - I.top - I.bottom);
+  const E = S.L.extent;
+  let x0 = E.x, x1 = E.x + E.w;
+  if (bandsTo) { const b = BANDS.find((bb) => bb.id === bandsTo); x1 = b.x + b.w + 40; }
+  const y0 = E.y + 40, y1 = E.y + E.h;
+  let k = Math.min(1.1, aw / (x1 - x0), ah / (y1 - y0));
+  let cy = (y0 + y1) / 2;
+  if (k >= 1.1 * 0.999) cy = y0 - 40 + ah / k / 2; // small content: anchor it to the top like a page, not floating mid-screen
+  const kW = Math.min(1.1, aw / (x1 - x0));
+  if (!all && k < minK) {
+    k = Math.max(Math.min(kW, minK), Math.min(kW, 0.9));
+    const f = focus && S.L.byId[focus];
+    const visH = ah / k;
+    cy = f ? Math.min(Math.max(f.y + f.h / 2, y0 + visH / 2), y1 - visH / 2) : y0 + visH / 2;
+  }
+  if (all && k < 0.5) { k = Math.min(kW, 0.78); cy = y0 + ah / k / 2; }
+  const cx = (x0 + x1) / 2;
+  S.userMoved = false;
+  animateView({ k, x: I.left + aw / 2 - cx * k, y: I.top + ah / 2 - cy * k });
+}
+
+export function ensureVisible(id, { centre = false } = {}) {
+  const n = S.L?.byId[id];
+  if (!n) return;
+  const I = insets();
+  const { x, y, k } = S.view;
+  const sx = x + n.x * k, sy = y + n.y * k, sw = n.w * k, sh = n.h * k;
+  const inView = sx >= I.left && sx + sw <= I.w - I.right && sy >= I.top && sy + sh <= I.h - I.bottom;
+  if (inView && !centre) return;
+  const kk = Math.max(k, 0.7);
+  const aw = I.w - I.left - I.right, ah = I.h - I.top - I.bottom;
+  animateView({ k: kk, x: I.left + aw / 2 - (n.x + n.w / 2) * kk, y: I.top + Math.min(ah / 2, Math.max(60, ah / 2)) - (n.y + n.h / 2) * kk });
+}
+
+// ---------------------------------------------------------------- minimap
+function drawMini() {
+  const mm = $('#minimap', S.host);
+  if (!mm || !S.L) return;
+  const r = rect();
+  const E = S.L.extent;
+  const { x, y, k } = S.view;
+  const vis = { x: -x / k, y: -y / k, w: r.width / k, h: r.height / k };
+  const covers = vis.x <= E.x + 10 && vis.y <= E.y + 50 && vis.x + vis.w >= E.x + E.w - 10 && vis.y + vis.h >= E.y + E.h - 10;
+  mm.hidden = covers || r.width < 700 || document.body.dataset.panel === 'open';
+  if (mm.hidden) return;
+  const W = 168, s = W / E.w, H = Math.min(150, E.h * s);
+  const svg = $('#mini-svg', mm);
+  svg.setAttribute('viewBox', `${E.x} ${E.y} ${E.w} ${E.h}`);
+  svg.setAttribute('width', W); svg.setAttribute('height', H);
+  svg.setAttribute('preserveAspectRatio', 'xMidYMin meet');
+  svg.innerHTML = S.L.nodes.filter((n) => n.kind !== 'heading').map((n) => `<rect class="mm-${n.kind}" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8"/>`).join('')
+    + `<rect class="mm-view" x="${vis.x}" y="${vis.y}" width="${vis.w}" height="${vis.h}" rx="10"/>`;
+}
+function miniJump(e) {
+  const svg = $('#mini-svg', S.host);
+  const move = (ev) => {
+    const b = svg.getBoundingClientRect();
+    const E = S.L.extent;
+    const s = b.width / E.w;
+    const wx = E.x + (ev.clientX - b.left) / s, wy = E.y + (ev.clientY - b.top) / s;
+    const r = rect();
+    S.view = { ...S.view, x: r.width / 2 - wx * S.view.k, y: r.height / 2 - wy * S.view.k };
+    applyView();
+  };
+  e.preventDefault();
+  move(e);
+  const mm = $('#minimap', S.host);
+  mm.setPointerCapture(e.pointerId);
+  const mv = (ev) => move(ev);
+  mm.addEventListener('pointermove', mv);
+  mm.addEventListener('pointerup', () => mm.removeEventListener('pointermove', mv), { once: true });
+}
+
+export function focusNodeEl(id) { const rec = S.nodeEls.get(id); if (rec) rec.el.focus({ preventScroll: true }); }
+export const canvasState = S;
+export { WORLD_W, tmIndex };

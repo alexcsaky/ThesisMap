@@ -13,3 +13,4 @@
 
 ## Cycles
 
+- **Mon 30 Nov 00:39 PST** · Shell built and working end to end. New front end in `public/js/` (util, layout, canvas, dock, panel, views, mobile, main), vendored Inter and Newsreader, `docs/overnight/DESIGN.md`, `scripts/ui-check.js` (persona through the UI to an exported log, then every stage and view at 1440×900 and 390×844, light and dark). Engine, additive only: `GET /api/sessions/:id/live-map` and `GET /api/sessions/:id/what-if?flip=…` (`src/atlas.js`, 3 new tests, 32 pass). Fixed: lost clicks when a re-render moved a node mid-click; phone header overflow. Next: reveal and first-answer moments, link bundling into options, phone guided view polish.

@@ -1,0 +1,450 @@
+// ThesisMap Atlas: boot and orchestration. No framework, no build step.
+import { $, $$, esc, money, pct, api, store, toast, on, sleep, clock, DISPUTED } from './util.js';
+import { layout, connected } from './layout.js';
+import { initCanvas, render as renderCanvas, autoFrame, ensureVisible, setHover, highlight, focusNodeEl } from './canvas.js';
+import { initDock, renderDock, closeTranscript, focusInput } from './dock.js';
+import * as P from './panel.js';
+import { initViews, openLog, openData, openEval } from './views.js';
+import { renderMobile, isPhone } from './mobile.js';
+
+const state = {
+  session: null, live: null, results: null, whatIf: null, flips: [], library: null, status: null,
+  lens: 'routes', selected: null, filter: null, statuses: {}, decisions: {}, demo: false,
+  panel: null, showFailed: true, landing: null, busy: false, lastL: null,
+  get view() { return this.whatIf || this.results; },
+};
+window.__thesismap = state; // handy for debugging in the console; holds nothing secret
+
+// ------------------------------------------------------------------ helpers
+function lastTool(s) { return [...s.turns].reverse().find((t) => t.role === 'tool' && !t.reminder); }
+function cruxFocus() {
+  const s = state.session;
+  if (!s || s.stage !== 'crux') return null;
+  const q = lastTool(s);
+  if (q?.card?.type === 'crux') return { template: q.card.template, step: q.card.step, author: q.card.source?.author || null, sub: 'ask' };
+  if (q?.sub === 'challenge' && q.ref) return { template: q.ref.template, step: q.ref.step, author: null, sub: 'challenge' };
+  return null;
+}
+function rebuildDecisions() {
+  state.decisions = {};
+  for (const d of state.session?.decisions || []) state.decisions[d.opportunity_id] = d;
+}
+function setBusy(b) { state.busy = b; document.body.toggleAttribute('data-busy', b); const s = $('#send'); if (s) s.disabled = b; }
+function findItem(id) {
+  const V = state.view;
+  if (!V) return null;
+  return V.shortlist.find((x) => x.id === id) || V.gate_failed_close.find((x) => x.id === id) || null;
+}
+
+// ------------------------------------------------------------------ rendering
+function draw({ frame = null } = {}) {
+  const s = state.session;
+  if (!s) return;
+  document.body.dataset.stage = s.stage;
+  document.body.dataset.lens = state.lens;
+  const base = state.view ? state.view.map : (state.live || { nodes: [], edges: [] });
+  const focus = cruxFocus();
+  const L = layout({ session: s, base, results: state.view, statuses: s.stage === 'confirm' ? state.statuses : null, focus, showFailed: state.showFailed });
+  state.lastL = L;
+  const V = state.view;
+  const cmp = V?.comparison;
+  const alloc = state.lens === 'money' && V?.portfolio?.status === 'ok' ? Object.fromEntries(V.portfolio.items.map((i) => [i.id, i.amount])) : null;
+  const disputed = L.nodes.filter((n) => n.kind === 'step' && n.disputed).length;
+  const words = s.statements.filter((x) => x.kind !== 'first_read').length;
+  const ctx = {
+    lens: state.lens, selected: state.selected, decisions: state.decisions, alloc, allocMax: alloc ? Math.max(...Object.values(alloc)) : 0,
+    firstReadIvs: new Set((cmp?.agree || []).map((a) => a.id)), namedIds: new Set((cmp?.named || []).map((n) => n.id)),
+    stepLabel: (tid, sid) => L.byId[`s:${tid}:${sid}`]?.data.text || null,
+    focusAuthor: focus?.author, openCount: state.status?.data?.count, flips: state.flips, whatIf: !!state.whatIf,
+    filterIds: state.filter?.ids || null, landing: state.landing,
+    bandCounts: {
+      words: words ? `${words} statement${words > 1 ? 's' : ''}, verbatim` : 'verbatim, as you write them',
+      tm: L.nodes.some((n) => n.kind === 'template' && n.data.status === 'candidate') ? 'tool inference: mark each one' : undefined,
+      steps: disputed ? `${disputed} where you depart from the standard` : undefined,
+      options: V ? `${V.shortlist.length} shortlisted · gate first, then fit` : 'sealed until your first read',
+    },
+  };
+  renderCanvas(L, ctx);
+  state.landing = null;
+  renderTop();
+  renderLegend();
+  renderWhatIf();
+  if (isPhone()) renderMobile(state, L, actions);
+  if (frame) requestAnimationFrame(() => autoFrame(frame));
+}
+
+function renderTop() {
+  const V = state.view;
+  const s = state.session;
+  $$('.lens-btn').forEach((b) => {
+    const enabled = !!V;
+    b.setAttribute('aria-disabled', String(!enabled));
+    b.setAttribute('aria-pressed', String(state.lens === b.dataset.lens));
+    b.title = enabled ? b.dataset.tip : 'Lenses open once your first read is sealed';
+  });
+  const sl = $('#btn-shortlist');
+  sl.hidden = !V;
+  if (V) $('#sl-count').textContent = V.shortlist.length;
+  const meter = $('#budget');
+  const pf = V?.portfolio;
+  if (pf?.status === 'ok') {
+    const funded = Object.values(state.decisions).filter((d) => d.decision === 'fund').reduce((a, d) => a + (d.amount || 0), 0);
+    meter.hidden = false;
+    meter.innerHTML = `<span class="bm-l">Budget ${money(pf.budget)}</span><span class="bm-bar" role="img" aria-label="${esc(`Proposed allocation ${money(pf.allocated)}; recorded as fund ${money(funded)}; budget ${money(pf.budget)}`)}"><span class="m-a" style="width:${pct(Math.min(1, pf.allocated / pf.budget))}%"></span><span class="m-d" style="width:${pct(Math.min(1, funded / pf.budget))}%"></span></span><span class="bm-v">${state.lens === 'decisions' ? `${money(funded)} decided` : `${money(pf.allocated)} proposed`}</span>`;
+  } else meter.hidden = true;
+  const st = state.status;
+  if (st) {
+    $('#topstat').innerHTML = `<span class="dot ${st.llm.enabled ? 'on' : 'off'}" aria-hidden="true"></span><span>${st.data.count} open asks · ${esc(new Date(st.data.generated_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))} · Claude ${st.llm.enabled ? 'on' : 'off'}</span>`;
+    $('#topstat').title = `Data fetched ${new Date(st.data.generated_at).toLocaleString('en-GB')}. Claude assist ${st.llm.enabled ? 'on' : 'off (deterministic matcher)'}. Reliability API ${st.reliability.configured ? 'connected' : 'not connected'}. Private stack: ${st.private.applications} applications, ${st.private.talent} people (local only).`;
+  }
+  $('#session-label').textContent = s ? (s.persona ? 'Demo funder (fictional)' : `Session ${s.id}`) : '';
+}
+
+const LEGENDS = {
+  routes: 'Link weight shows fit. Solid routes reach options that pass the quality gate; dashed routes reach options that fail it.',
+  money: 'Node labels show the proposed portfolio; the thick routes carry the money. The top bar compares it with your budget.',
+  evidence: 'Each option’s meter: verified platform records, claims supported by tool research, and claims only the applicant makes.',
+  gaps: 'Hatched places are empty ground: steps in your argument where no open option passes the gate. Open one for a plan and people to check.',
+  decisions: 'Options you have decided on are marked fund, maybe or pass. The rest are faded.',
+};
+function renderLegend() {
+  const el = $('#legend');
+  const pre = !state.view;
+  el.innerHTML = `<details ${store.get('thesismap.legend') === 'closed' ? '' : 'open'}><summary>Key</summary>
+    <ul class="lg">
+      <li><span class="lg-word" aria-hidden="true">“</span>Your words, verbatim</li>
+      <li><span class="lg-inf" aria-hidden="true"></span>Tool inference (dashed)</li>
+      <li><span class="lg-fork" aria-hidden="true"><svg viewBox="0 0 26 26" width="18" height="18"><path d="M8 1v24" stroke="currentColor" stroke-dasharray="2 3" fill="none"/><path d="M8 1v6c0 3 7 3 7 6s-7 3-7 6v6" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></span>You depart: the route forks</li>
+      ${pre ? '' : `<li><span class="lg-gate pass" aria-hidden="true">✓</span>Passes the quality gate</li>
+      <li><span class="lg-gate fail" aria-hidden="true">✕</span>Fails the quality gate</li>
+      <li><span class="lg-gap" aria-hidden="true"></span>Empty ground (a gap)</li>`}
+    </ul>${pre ? '' : `<p class="lg-lens">${esc(LEGENDS[state.lens])}</p>`}</details>`;
+  $('details', el).addEventListener('toggle', (e) => store.set('thesismap.legend', e.target.open ? 'open' : 'closed'));
+}
+
+function renderWhatIf() {
+  const el = $('#whatif');
+  if (!state.whatIf) { el.hidden = true; el.innerHTML = ''; return; }
+  const ap = state.whatIf.what_if.applied;
+  const before = new Set(state.results.shortlist.map((x) => x.id));
+  const after = new Set(state.whatIf.shortlist.map((x) => x.id));
+  const enter = [...after].filter((x) => !before.has(x)).length;
+  const leave = [...before].filter((x) => !after.has(x)).length;
+  const lbl = (a) => state.lastL?.byId[`s:${a.template}:${a.step}`]?.data.text || a.step;
+  el.hidden = false;
+  el.innerHTML = `<div class="wi-k">What-if preview</div>
+    <p>As if you ${ap.map((a) => `${DISPUTED.has(a.from) ? 'agreed with the standard view' : 'differed from the standard view'} on <b>“${esc(lbl(a))}”</b>`).join(' and ')}. The engine re-ranked every open option: ${enter} enter the shortlist, ${leave} leave. Your recorded answers are unchanged and nothing is saved.</p>
+    <button type="button" class="primary sm" id="wi-off">Return to your view</button>`;
+  $('#wi-off').addEventListener('click', () => { state.flips = []; applyWhatIf(); });
+}
+
+// ------------------------------------------------------------------ panel
+function refreshPanel() {
+  const p = state.panel;
+  if (!p) return;
+  if (p.mode === 'shortlist') { P.openPanel(P.shortlistHtml(state), { label: 'Shortlist' }); P.wireShortlist(state); return; }
+  const L = state.lastL;
+  if (p.kind === 'option') {
+    const x = findItem(p.id);
+    if (!x) { closePanel(); return; }
+    const scroll = $('#pn-scroll')?.scrollTop || 0;
+    P.openPanel(P.optionHtml(state, x), { label: 'Option details', back: p.fromList });
+    P.wireOption(state, x);
+    if (p.keepScroll) $('#pn-scroll').scrollTop = scroll;
+    return;
+  }
+  const n = L?.byId[p.id];
+  const kinds = {
+    step: () => n && [P.stepHtml(state, n), () => $('#flip-btn')?.addEventListener('click', (e) => toggleFlip(e.currentTarget.dataset.key))],
+    template: () => n && [P.templateHtml(state, n)],
+    word: () => n && [P.wordHtml(state, n)],
+    gap: () => n && [P.gapHtml(state, n), () => P.wireGap(state)],
+    firstread: () => state.view?.comparison && [P.firstReadHtml(state)],
+    portfolio: () => state.view && [P.portfolioHtml(state), () => P.wirePortfolio()],
+  };
+  const r = kinds[p.kind]?.();
+  if (!r) { closePanel(); return; }
+  P.openPanel(r[0], { label: `${p.kind} details` });
+  r[1]?.();
+}
+function openSheet(kind, id, opts = {}) {
+  state.panel = { mode: 'sheet', kind, id, ...opts };
+  refreshPanel();
+  if (!opts.noFocus) $('#pn-close')?.focus({ preventScroll: true });
+  document.body.dataset.panel = 'open';
+}
+function openShortlist() {
+  state.panel = { mode: 'shortlist' };
+  refreshPanel();
+  document.body.dataset.panel = 'open';
+  $('#btn-shortlist').setAttribute('aria-expanded', 'true');
+}
+function closePanel() {
+  const wasOption = state.panel?.kind === 'option' ? `o:${state.panel.id}` : null;
+  state.panel = null;
+  P.closePanelEl();
+  document.body.dataset.panel = 'closed';
+  $('#btn-shortlist').setAttribute('aria-expanded', 'false');
+  if (state.selected) { state.selected = null; state.filter = null; draw(); }
+  if (wasOption) focusNodeEl(wasOption);
+}
+
+// ------------------------------------------------------------------ actions
+const actions = {
+  async send(input) {
+    if (!state.session || state.busy) return;
+    setBusy(true);
+    const before = state.session.statements.length;
+    const sealing = state.session.stage === 'first_read';
+    try {
+      state.session = await api(`/api/sessions/${state.session.id}/reply`, { method: 'POST', body: input });
+    } catch (e) { toast(e.message, 'error'); setBusy(false); return; }
+    setBusy(false);
+    const added = state.session.statements.slice(before);
+    const newest = added.filter((x) => x.kind !== 'first_read').at(-1);
+    if (newest) state.landing = `b:${newest.id}`;
+    if (state.session.stage === 'results') {
+      if (sealing) await sealMoment();
+      await loadResults({ reveal: true });
+      return;
+    }
+    await loadLive();
+    renderDock(state);
+    const f = cruxFocus();
+    draw({ frame: { bandsTo: 'steps', focus: f ? `s:${f.template}:${f.step}` : state.landing || null } });
+    focusInput();
+  },
+  marks() { draw(); },
+  hover(id) { setHover(id); },
+  closePanel, openShortlist,
+  openOption(id, opts = {}) {
+    const nid = `o:${id}`;
+    state.selected = state.lastL?.byId[nid] ? nid : null;
+    state.filter = null;
+    openSheet('option', id, { fromList: !!opts.fromList });
+    draw();
+    if (state.selected && !isPhone()) setTimeout(() => ensureVisible(nid), 60);
+  },
+  clearFilter() { state.filter = null; state.selected = null; draw(); refreshPanel(); },
+  async decide(id, decision, amount, note) {
+    try {
+      state.session = await api(`/api/sessions/${state.session.id}/decision`, { method: 'POST', body: { opportunity_id: id, decision, amount, note } });
+      rebuildDecisions();
+      const d = state.decisions[id];
+      toast(`Recorded: ${decision}${d?.amount ? ` ${money(d.amount)}` : ''}. It is in your decision log.`, 'ok');
+      state.panel.keepScroll = true;
+      draw(); refreshPanel();
+    } catch (e) { toast(e.message, 'error'); }
+  },
+  runResearch, toggleFlip,
+  openRail, closeRail,
+  async resume(id) { await resume(id); },
+  async refreshStatus() { state.status = await api('/api/status'); renderTop(); },
+  privateChanged() { if (state.results) loadResults({ quiet: true }); },
+  node: onNode,
+};
+
+async function sealMoment() {
+  const dock = $('#dock');
+  dock.classList.add('sealing');
+  await sleep(matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 900);
+  dock.classList.remove('sealing');
+}
+
+function onNode(id) {
+  const n = state.lastL?.byId[id];
+  if (!n) return;
+  if (n.kind === 'sealed') { toast(state.session.stage === 'first_read' ? 'Write your first read in the question dock and seal it to open this ground.' : 'Funding options stay sealed until you record your first read.', 'info'); return; }
+  if (n.kind === 'option') { actions.openOption(n.r.id); return; }
+  state.selected = state.selected === id && state.panel ? null : id;
+  if (!state.selected) { closePanel(); return; }
+  if ((n.kind === 'step' || n.kind === 'template') && state.view) {
+    const c = connected(state.lastL, id);
+    state.filter = { ids: new Set([...c.nodes].filter((x) => x.startsWith('o:'))), label: `${n.kind === 'step' ? 'the step' : 'the threat model'} “${n.data.text}”` };
+  } else state.filter = null;
+  const kind = { word: 'word', template: 'template', step: 'step', gap: 'gap', firstread: 'firstread' }[n.kind];
+  if (kind) openSheet(kind, id);
+  draw();
+}
+
+async function runResearch(id) {
+  const setState = (r) => { for (const V of [state.results, state.whatIf]) { if (!V) continue; for (const list of [V.shortlist, V.gate_failed_close]) { const it = list.find((x) => x.id === id); if (it) it.research = r; } } };
+  try {
+    await api(`/api/research/${encodeURIComponent(id)}`, { method: 'POST' });
+  } catch (e) { toast(e.message, 'error'); return; }
+  setState({ ...(findItem(id)?.research || {}), state: 'queued' });
+  if (state.panel?.id === id) { state.panel.keepScroll = true; refreshPanel(); }
+  const t0 = Date.now();
+  const tick = setInterval(() => { const el = $('#rw-elapsed'); if (el) el.textContent = `Running for ${Math.round((Date.now() - t0) / 1000)} s.`; }, 1000);
+  const poll = setInterval(async () => {
+    let r;
+    try { r = await api(`/api/research/${encodeURIComponent(id)}`); } catch { return; }
+    if (r.state === 'done' || r.state === 'error') {
+      clearInterval(poll); clearInterval(tick);
+      setState(r);
+      toast(r.state === 'done' ? 'Research finished. The option’s evidence is updated on the map.' : `Research stopped: ${r.error || 'error'}`, r.state === 'done' ? 'ok' : 'error');
+      draw();
+      if (state.panel?.id === id) { state.panel.keepScroll = true; refreshPanel(); }
+    }
+  }, 4000);
+}
+
+async function toggleFlip(key) {
+  state.flips = state.flips.includes(key) ? state.flips.filter((k) => k !== key) : [...state.flips, key];
+  await applyWhatIf();
+}
+async function applyWhatIf() {
+  if (!state.flips.length) state.whatIf = null;
+  else {
+    try { state.whatIf = await api(`/api/sessions/${state.session.id}/what-if?flip=${encodeURIComponent(state.flips.join(','))}`); }
+    catch (e) { toast(e.message, 'error'); state.flips = []; state.whatIf = null; }
+  }
+  if (state.panel?.kind === 'option' && !findItem(state.panel.id)) closePanel();
+  draw({ frame: { all: true } });
+  if (state.panel) { state.panel.keepScroll = true; refreshPanel(); }
+}
+
+// ------------------------------------------------------------------ rail panels
+function openRail(which) {
+  $$('.rail-btn').forEach((b) => b.setAttribute('aria-current', String(b.dataset.rail === which)));
+  document.body.dataset.rail = which;
+  if (which === 'log') openLog(state);
+  else if (which === 'data') openData(state);
+  else if (which === 'eval') openEval(state);
+  else closeRail();
+}
+function closeRail() {
+  const el = $('#railpanel');
+  el.dataset.open = 'false';
+  el.innerHTML = '';
+  document.body.dataset.rail = 'map';
+  $$('.rail-btn').forEach((b) => b.setAttribute('aria-current', String(b.dataset.rail === 'map')));
+}
+
+// ------------------------------------------------------------------ data loading
+async function loadLive() {
+  try { state.live = await api(`/api/sessions/${state.session.id}/live-map`); } catch { state.live = { nodes: [], edges: [] }; }
+}
+async function loadResults({ reveal = false, quiet = false } = {}) {
+  try { state.results = await api(`/api/sessions/${state.session.id}/results`); }
+  catch (e) { if (!quiet) toast(e.message, 'error'); return; }
+  state.session = await api(`/api/sessions/${state.session.id}`);
+  rebuildDecisions();
+  if (state.flips.length) await applyWhatIf();
+  closeTranscript();
+  renderDock(state);
+  draw({ frame: { all: true } });
+  if (reveal) {
+    toast(`${state.results.shortlist.length} open options shortlisted from ${state.results.counts.total}. ${state.results.counts.passing_close} of ${state.results.counts.close_matches} close matches pass the quality gate.`, 'ok', 6000);
+    if (!isPhone() && innerWidth > 1100) setTimeout(() => { if (!state.panel) openShortlist(); draw({ frame: { all: true } }); }, 1400);
+  }
+}
+async function startSession(persona = null) {
+  state.results = null; state.whatIf = null; state.flips = []; state.selected = null; state.filter = null; state.statuses = {}; state.live = null; state.lens = 'routes';
+  closePanel(); closeRail(); closeTranscript();
+  state.session = await api('/api/sessions', { method: 'POST', body: { persona } });
+  store.set('thesismap.session', state.session.id);
+  rebuildDecisions();
+  await loadLive();
+  renderDock(state);
+  draw({ frame: { bandsTo: 'steps' } });
+  focusInput();
+}
+async function resume(id) {
+  try { state.session = await api(`/api/sessions/${id}`); } catch { return startSession(); }
+  store.set('thesismap.session', id);
+  state.results = null; state.whatIf = null; state.flips = []; state.selected = null; state.filter = null; state.statuses = {};
+  closePanel();
+  rebuildDecisions();
+  if (state.session.stage === 'results') { await loadResults(); return; }
+  await loadLive();
+  renderDock(state);
+  const f = cruxFocus();
+  draw({ frame: { bandsTo: 'steps', focus: f ? `s:${f.template}:${f.step}` : null } });
+}
+
+// ------------------------------------------------------------------ demo persona
+async function typeInto(text) {
+  const el = $('#input');
+  if (!el) return;
+  el.value = '';
+  for (let i = 0; i < text.length; i += 3) { if (!state.demo) return; el.value = text.slice(0, i + 3); await sleep(26); }
+}
+async function playDemo() {
+  if (state.demo) return;
+  state.demo = true;
+  document.body.dataset.demo = 'running';
+  await startSession('demo');
+  let guard = 0;
+  while (state.session.stage !== 'results' && guard++ < 40 && state.demo) {
+    await sleep(state.session.stage === 'crux' ? 3000 : 1700);
+    const inp = await api(`/api/sessions/${state.session.id}/persona-next`);
+    if (inp.done || !state.demo) break;
+    if (state.session.stage === 'confirm') {
+      for (const [k, v] of Object.entries(inp.statuses)) { state.statuses[k] = v; renderDock(state); draw(); await sleep(900); }
+      await sleep(1200);
+      await actions.send({ statuses: inp.statuses });
+      continue;
+    }
+    if (inp.text) await typeInto(inp.text);
+    if (!state.demo) break;
+    await sleep(600);
+    await actions.send(inp);
+  }
+  state.demo = false;
+  document.body.dataset.demo = 'done';
+}
+
+// ------------------------------------------------------------------ boot
+function applyTheme(t) {
+  if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  const b = $('#btn-theme');
+  b.setAttribute('aria-label', `Theme: ${t || 'match system'}. Change theme`);
+  b.title = `Theme: ${t || 'match system'}`;
+}
+function wire() {
+  on('node', (id) => onNode(id));
+  on('background', () => { if (state.selected) { state.selected = null; state.filter = null; draw(); if (state.panel?.mode === 'sheet') closePanel(); else refreshPanel(); } });
+  $('#btn-new').addEventListener('click', () => { state.demo = false; startSession(); });
+  $('#btn-demo').addEventListener('click', playDemo);
+  $$('.rail-btn').forEach((b) => b.addEventListener('click', () => (b.dataset.rail === 'map' ? closeRail() : openRail(b.dataset.rail))));
+  $('#topstat').addEventListener('click', () => openRail('data'));
+  $('#btn-shortlist').addEventListener('click', () => (state.panel?.mode === 'shortlist' ? closePanel() : openShortlist()));
+  $('#btn-theme').addEventListener('click', () => {
+    const cur = store.get('thesismap.theme') || '';
+    const next = cur === '' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark') : cur === 'dark' ? 'light' : '';
+    store.set('thesismap.theme', next);
+    applyTheme(next);
+  });
+  $$('.lens-btn').forEach((b) => b.addEventListener('click', () => {
+    if (!state.view) { toast('Lenses open once your first read is sealed.', 'info'); return; }
+    state.lens = b.dataset.lens;
+    if (state.lens === 'money') openSheet('portfolio', 'portfolio', { noFocus: true });
+    else if (state.panel?.kind === 'portfolio') openShortlist();
+    draw();
+  }));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if ($('#railpanel').dataset.open === 'true') { closeRail(); e.preventDefault(); return; }
+    if (state.panel) { closePanel(); e.preventDefault(); return; }
+    if (state.selected) { state.selected = null; state.filter = null; draw(); }
+  });
+  let rz;
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => draw(), 150); });
+}
+
+(async () => {
+  applyTheme(store.get('thesismap.theme') || '');
+  await Promise.all(['400 15px "Newsreader Variable"', 'italic 400 15px "Newsreader Variable"', '600 14px "Inter Variable"', '500 13px "Inter Variable"'].map((f) => document.fonts.load(f).catch(() => null)));
+  initCanvas($('#canvas'));
+  initDock(actions);
+  P.initPanel(actions);
+  initViews(actions);
+  wire();
+  try { state.status = await api('/api/status'); } catch (e) { toast(`Cannot reach the server: ${e.message}`, 'error', 9000); }
+  const lib = await api('/api/library');
+  state.library = { ...lib, templateById: Object.fromEntries(lib.templates.map((t) => [t.id, t])), interventionById: Object.fromEntries((lib.interventions || []).map((i) => [i.id, i])) };
+  const id = new URLSearchParams(location.search).get('session') || store.get('thesismap.session');
+  if (id) await resume(id); else await startSession();
+  document.body.dataset.ready = 'true';
+})();

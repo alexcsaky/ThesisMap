@@ -20,6 +20,7 @@ import { loadAllResearch, enqueueResearch, researchState } from './research/runn
 import { draftRfp } from './research/gaps.js';
 import { buildPortfolio } from './portfolio.js';
 import { evaluationSummary, blindSetCsv, importRatings } from './evaluation.js';
+import { liveMap, whatIfSession } from './atlas.js';
 
 const PORT = Number(process.env.PORT || 3000);
 const PUB = join(ROOT, 'public');
@@ -71,7 +72,7 @@ function slim(r) {
   };
 }
 
-function results(s) {
+function results(s, { record = true } = {}) {
   const opps = allOpportunities();
   const ranked = rank(opps, funderFor(s), reliabilityAdapter);
   const map = buildMap(s, ranked);
@@ -80,7 +81,7 @@ function results(s) {
   // Background reliability checks for what is shown (never blocks).
   if (reliabilityConfigured()) for (const r of ranked.shortlist) for (const sub of subjectsFor(r.opportunity)) requestReliability(sub);
   const shownIds = ranked.shortlist.map((r) => r.id);
-  if (JSON.stringify(s.shown.at(-1)?.ids) !== JSON.stringify(shownIds)) {
+  if (record && JSON.stringify(s.shown.at(-1)?.ids) !== JSON.stringify(shownIds)) {
     s.shown.push({ at: new Date().toISOString(), ids: shownIds, items: ranked.shortlist.map((r, i) => ({ id: r.id, title: r.opportunity.title, rank: i + 1, gate_passed: r.gate.passed, fit: r.fit.score, fallback: !!r.fallback })), fallback_used: ranked.fallback_used, config: { gate: ranked.config_snapshot.gate, fit: ranked.config_snapshot.fit } });
     s.events.push({ at: new Date().toISOString(), type: 'results_shown', n: shownIds.length });
     saveSession(s);
@@ -97,7 +98,7 @@ function results(s) {
 }
 
 // ---------- HTTP plumbing ----------
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.csv': 'text/csv' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.csv': 'text/csv', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.md': 'text/markdown; charset=utf-8' };
 function send(res, code, body, type = 'application/json') {
   res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' });
   res.end(type === 'application/json' ? JSON.stringify(body) : body);
@@ -150,6 +151,21 @@ route('GET', '/api/sessions/:id/results', (req, p) => {
   if (!s) return { error: 'not found', _code: 404 };
   if (!s.first_read) return { error: 'Record your first read before seeing recommendations.', _code: 409 };
   return results(s);
+});
+// Atlas (additive): the map during the conversation, and a non-saving "what if I flip this crux" preview.
+route('GET', '/api/sessions/:id/live-map', (req, p) => {
+  const s = loadSession(p.id);
+  if (!s) return { error: 'not found', _code: 404 };
+  return liveMap(s);
+});
+route('GET', '/api/sessions/:id/what-if', (req, p, url) => {
+  const s = loadSession(p.id);
+  if (!s) return { error: 'not found', _code: 404 };
+  if (!s.first_read) return { error: 'Record your first read before seeing recommendations.', _code: 409 };
+  const flips = (url.searchParams.get('flip') || '').split(',').filter(Boolean).slice(0, 8);
+  const { session: copy, applied } = whatIfSession(s, flips);
+  if (!applied.length) return { error: 'Nothing to flip: give flip=templateId:stepId for a step in one of your threat models.', _code: 400 };
+  return { what_if: { applied, note: 'A preview only. Your recorded answers are unchanged and nothing here is saved.' }, ...results(copy, { record: false }) };
 });
 route('POST', '/api/sessions/:id/decision', async (req, p) => {
   const s = loadSession(p.id);
@@ -269,6 +285,10 @@ createServer(async (req, res) => {
     if (path === '/' || !extname(path)) path = '/index.html';
     const file = join(PUB, path);
     if (!file.startsWith(PUB) || !existsSync(file)) return send(res, 404, 'Not found', 'text/plain');
+    if (path.startsWith('/vendor/')) { // vendored fonts and libraries never change between deploys of a file name
+      res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream', 'cache-control': 'public, max-age=86400' });
+      return res.end(readFileSync(file));
+    }
     send(res, 200, readFileSync(file), MIME[extname(file)] || 'application/octet-stream');
   } catch (e) {
     console.error(e);

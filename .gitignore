@@ -6,3 +6,5 @@ data/cache/
 
 # Python (Modal deploy script)
 __pycache__/
+docs/overnight/ui-check-failure.png
+docs/overnight/shots/*.png
