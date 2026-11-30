@@ -3,6 +3,10 @@
 // Starts its own server on a clean temporary state directory with the Claude key unset.
 //   node scripts/walkthrough.js
 import { spawn } from 'node:child_process';
+import { createServer as createNetServer } from 'node:net';
+// A port the operating system says is free, so this never collides with another server on the machine.
+const freePort = () => new Promise((resolve) => { const srv = createNetServer(); srv.listen(0, () => { const { port } = srv.address(); srv.close(() => resolve(port)); }); });
+
 import { mkdtempSync, symlinkSync, existsSync, renameSync, rmSync, statSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -16,7 +20,7 @@ const OUT = join(ROOT, 'docs', 'overnight');
 const SPEED = Number(process.env.DEMO_SPEED || 0.6);
 
 async function server() {
-  const port = 3800 + Math.floor(Math.random() * 100);
+  const port = await freePort();
   const state = mkdtempSync(join(tmpdir(), 'thesismap-walk-'));
   if (existsSync(join(ROOT, 'data', 'cache'))) symlinkSync(join(ROOT, 'data', 'cache'), join(state, 'cache'));
   const env = { ...process.env, PORT: String(port), THESISMAP_STATE_DIR: state };

@@ -9,6 +9,10 @@
 //   node scripts/ui-check.js --video    # also record docs/overnight/walkthrough.webm of the desktop run
 //   AXE=/path/to/axe.min.js node scripts/ui-check.js   # also run axe-core (WCAG 2.1 AA) on every screen; not a dependency
 import { spawn } from 'node:child_process';
+import { createServer as createNetServer } from 'node:net';
+// A port the operating system says is free, so this never collides with another server on the machine.
+const freePort = () => new Promise((resolve) => { const srv = createNetServer(); srv.listen(0, () => { const { port } = srv.address(); srv.close(() => resolve(port)); }); });
+
 import { mkdirSync, readdirSync, unlinkSync, renameSync, existsSync, statSync, mkdtempSync, symlinkSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -42,7 +46,7 @@ async function scrollSettled(page, sel) {
 
 async function startServer() {
   if (process.env.BASE) return { base: process.env.BASE.replace(/\/$/, ''), stop: () => {} };
-  const port = 3300 + Math.floor(Math.random() * 500);
+  const port = await freePort();
   // A fresh state directory, so screenshots show one clean demo thesis rather than every earlier test run.
   // The fetch cache is linked in, so nothing extra is fetched from outside.
   const state = mkdtempSync(join(tmpdir(), 'thesismap-uicheck-'));
