@@ -1,4 +1,4 @@
-// Section 8: what is missing. Steps in the funder's threat models with little or no open work that passes the
+// Section 8: what is missing. Steps in the funder’s threat models with little or no open work that passes the
 // gate, each with a plan written by the tool (a starting point) and people from public sources (suggestions to
 // check, professional information only, never contact details).
 import { $$, esc, ty, link, api, cap, toast, glyph } from './util.js';
@@ -7,7 +7,7 @@ const passage = (text, margin = '', cls = '') => `<div class="passage ${cls}"><d
 const LEVEL_MARK = { 'likely gap': glyph('claimed'), 'active elsewhere': glyph('verified'), 'partly covered': glyph('supported') };
 
 const STANCE = { agree: 'you accept this step', depart: 'you depart from the standard argument here', partly: 'you partly accept this step', emphasised: 'you stressed this step', reject_framing: 'you reject the framing' };
-// Why it is a gap, from the engine's counts (the engine's own sentence is kept on hover).
+// Why it is a gap, from the engine’s counts (the engine’s own sentence is kept on hover).
 function whyGap(g) {
   const kind = esc(g.intervention_name.toLowerCase());
   const lead = g.supply_passing === 0

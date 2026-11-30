@@ -41,7 +41,7 @@ export async function renderEvaluation(main) {
     </section>
 
     <section class="doc-sec"><h2 class="doc-h2"><span class="sec-n">2</span> Where funders override the tool</h2>
-      <p>${o.sessions} real ${o.sessions === 1 ? 'session' : 'sessions'} on this machine (the demo persona is excluded), with ${o.decisions} decisions: ${o.fund} fund, ${o.maybe} maybe, ${o.pass} pass. Funded from the tool's top five: ${o.fund_in_top5}. Funded despite failing the gate: ${o.fund_gate_failed}. Funded from outside the shortlist: ${o.fund_outside_shortlist}. Passed on one of the top three: ${o.pass_in_top3}.</p>
+      <p>${o.sessions} real ${o.sessions === 1 ? 'session' : 'sessions'} on this machine (the demo persona is excluded), with ${o.decisions} decisions: ${o.fund} fund, ${o.maybe} maybe, ${o.pass} pass. Funded from the tool’s top five: ${o.fund_in_top5}. Funded despite failing the gate: ${o.fund_gate_failed}. Funded from outside the shortlist: ${o.fund_outside_shortlist}. Passed on one of the top three: ${o.pass_in_top3}.</p>
       ${o.caveat ? `<p class="small muted">${esc(o.caveat)}</p>` : ''}
       ${o.notes.length ? `<ul class="small">${o.notes.map((n) => `<li>${esc(n.decision)} on ${q(n.title)} (rank ${n.rank ?? '—'}): ${q(n.note)}</li>`).join('')}</ul>` : ''}
     </section>

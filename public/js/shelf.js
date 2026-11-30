@@ -1,4 +1,4 @@
-// The shelf: earlier briefs listed as documents, each with its date and the funder's opening line (verbatim).
+// The shelf: earlier briefs listed as documents, each with its date and the funder’s opening line (verbatim).
 import { esc, api, fmtShort, fmtTime, q, plural } from './util.js';
 import { state, tname } from './state.js';
 

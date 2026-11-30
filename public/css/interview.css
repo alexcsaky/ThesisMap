@@ -139,3 +139,5 @@ body.demo-running .iv-cover .kicker::after { content: ' · playing'; color: var(
 .pull p, .iv-record { overflow-wrap: anywhere; unicode-bidi: plaintext; }
 
 .inf-fold summary { cursor: pointer; color: var(--ink-2); margin-bottom: .8rem; }
+
+.crux-q { font-style: normal; }

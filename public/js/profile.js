@@ -1,5 +1,5 @@
 // Shortlist profiles (section 6) and their living margin: evidence for a note, tool research, decisions.
-// Order inside a profile is fixed: quality gate first, then fit, then the applicant's claims with status marks.
+// Order inside a profile is fixed: quality gate first, then fit, then the applicant’s claims with status marks.
 import { $, $$, esc, link, money, api, fmtDate, fmtShort, fmtTime, fmtDateTime, q, qLinked, mark, CHECK, CHECK_LABEL, toast, safeUrl } from './util.js';
 import { state, tname } from './state.js';
 
@@ -55,7 +55,7 @@ function profileHtml(x, i, s, opts = {}) {
   const R = x.research;
   const checkedItems = (R?.claims?.claims || []).map((c) => {
     const n = addNote({ kind: 'research', text: c.span, status: VERDICT_KIND[c.verdict] || c.verdict, reason: c.reason, method: c.method, evidence: c.evidence || [], fetched_at: R.ran_at, optId: x.id, title: o.title, llm: R.llm });
-    return { verdict: c.verdict, html: `<li>${mark(VERDICT_KIND[c.verdict] || c.verdict)}${ref(n)}<span class="cl-on">On the applicant's claim</span> <span class="cl-quote">${qLinked(c.span)}</span></li>` };
+    return { verdict: c.verdict, html: `<li>${mark(VERDICT_KIND[c.verdict] || c.verdict)}${ref(n)}<span class="cl-on">On the applicant’s claim</span> <span class="cl-quote">${qLinked(c.span)}</span></li>` };
   });
   const decided = checkedItems.filter((c) => c.verdict !== 'could not check');
   const unchecked = checkedItems.filter((c) => c.verdict === 'could not check');
@@ -65,9 +65,9 @@ function profileHtml(x, i, s, opts = {}) {
   const waived = g.checks.some((c) => c.id === 'track' && c.result === 'pass' && /^little public record/i.test(c.reason || ''));
   const supportedCount = (R?.claims?.claims || []).filter((c) => c.verdict === 'supported' || c.verdict === 'partly supported').length;
 
-  // Fit: the paths to the funder's threat models, and the applicant's own sentence the match rests on.
+  // Fit: the paths to the funder’s threat models, and the applicant’s own sentence the match rests on.
   const paths = f.paths.slice(0, 3).map((p) => `<li><span class="path-head">Addresses <b>${esc(p.step_label)}</b> (${esc(p.template_name)}) through ${esc(p.intervention_name.toLowerCase())}.${state.stepRefs[`${p.template}:${p.step}`] ? ` <a class="xref" href="#${state.stepRefs[`${p.template}:${p.step}`].id}">${esc(state.stepRefs[`${p.template}:${p.step}`].label)}</a>` : ''}</span>
-      <span class="path-sub">${esc(STANCE[p.step_state] || '')}${p.step_state ? '.' : ''} <span class="faint">${p.structure ? `Structured reading of the application, ${Math.round(p.structure.mean * 100)}% confident.` : p.evidence?.length ? `Matched on the listing's words: ${esc(p.evidence.join(', '))}.` : ''}</span></span></li>`).join('');
+      <span class="path-sub">${esc(STANCE[p.step_state] || '')}${p.step_state ? '.' : ''} <span class="faint">${p.structure ? `Structured reading of the application, ${Math.round(p.structure.mean * 100)}% confident.` : p.evidence?.length ? `Matched on the listing’s words: ${esc(p.evidence.join(', '))}.` : ''}</span></span></li>`).join('');
   const why = quoteFromListing(o, f.paths[0]?.evidence || []);
   const method = f.paths.some((p) => p.structure) ? 'a structured reading of the application, checked against keyword rules' : 'keyword rules over the listing, not a reading of it';
   const failedOpt = !g.passed;
@@ -83,7 +83,7 @@ function profileHtml(x, i, s, opts = {}) {
         <span class="gl gl-gate ${g.passed ? (waived ? 'waived' : 'ok') : 'no'}"><span class="gl-k">Gate</span> ${g.passed ? (waived ? '✓ passed, track record waived for a small ask' : '✓ passed') : '✗ failed'}</span>
         <span class="gl"><span class="gl-k">Fit</span> <span class="num">${Math.round(f.score * 100)}</span>/100 <span class="faint">${f.paths.some((p) => p.structure) ? 'read from the application' : 'by keyword rules'}</span></span>
         <span class="gl"><span class="gl-k">Asks</span> <span class="num">${amount}</span> <span class="faint">(platform field)</span></span>
-        <span class="gl"><span class="gl-k">Beyond the applicant's word</span> ${verifiedCount ? `${verifiedCount} verified record${verifiedCount > 1 ? 's' : ''}` : 'no verified record'}${supportedCount ? `, ${supportedCount} claim${supportedCount > 1 ? 's' : ''} supported by tool research` : ''}</span>
+        <span class="gl"><span class="gl-k">Beyond the applicant’s word</span> ${verifiedCount ? `${verifiedCount} verified record${verifiedCount > 1 ? 's' : ''}` : 'no verified record'}${supportedCount ? `, ${supportedCount} claim${supportedCount > 1 ? 's' : ''} supported by tool research` : ''}</span>
       </p>
       <p class="pr-what">${mark('claimed', { short: true })} ${esc(o.what || '')}</p>
       <dl class="pr-meta">
@@ -108,7 +108,7 @@ function profileHtml(x, i, s, opts = {}) {
     <div class="pr-block claims">
       <h4 class="pr-h"><span class="pr-hn">III</span> What is verified, and what the applicant claims</h4>
       ${recs ? `<p class="label">Platform records</p><ul class="claim-list">${recs}</ul>` : '<p class="small sans muted">No platform record of past funding, grants or endorsements.</p>'}
-      ${claims ? `<p class="label">In the applicant's words</p><ul class="claim-list">${claims}</ul>` : ''}
+      ${claims ? `<p class="label">In the applicant’s words</p><ul class="claim-list">${claims}</ul>` : ''}
       ${checked ? `<p class="label">Checked by tool research <span class="faint">(${R.llm ? `with ${esc(R.llm)}` : 'public records and rules, without Claude'}, ${esc(fmtDate(R.ran_at))})</span></p><ul class="claim-list">${checked}</ul>` : ''}
       ${researchExtras(R)}
     </div>
@@ -126,7 +126,7 @@ function profileHtml(x, i, s, opts = {}) {
   </article>`;
 }
 
-// The applicant's own sentence containing the word the keyword match rests on (verbatim; shortened with an ellipsis).
+// The applicant’s own sentence containing the word the keyword match rests on (verbatim; shortened with an ellipsis).
 function quoteFromListing(o, evidence) {
   const terms = evidence.filter((t) => !/^platform tag/i.test(t)).map((t) => t.toLowerCase());
   const texts = [o.what, ...(o.claims || []).map((c) => c.text)].filter(Boolean);
@@ -146,7 +146,7 @@ function noteLine(nt) {
   const src = nt.source_url ? link(nt.source_url, hostOf(nt.source_url)) : nt.evidence?.find((e) => safeUrl(e.url)) ? link(nt.evidence.find((e) => safeUrl(e.url)).url, hostOf(nt.evidence.find((e) => safeUrl(e.url)).url)) : 'no source link';
   if (nt.kind === 'research') return `${esc(nt.status)}. ${esc(nt.reason || '')} ${src}. Tool research, ${esc(fmtDate(nt.fetched_at))}.`;
   if (nt.kind === 'record') return `${nt.status === 'verified' ? 'Verified' : 'Claimed'}${nt.verified_by ? ` by ${esc(nt.verified_by)}` : ''}: ${src}, checked ${esc(fmtDate(nt.fetched_at))}.`;
-  return `Applicant's listing (${esc(nt.label || 'claim')}): ${src}, fetched ${esc(fmtDate(nt.fetched_at))}.`;
+  return `Applicant’s listing (${esc(nt.label || 'claim')}): ${src}, fetched ${esc(fmtDate(nt.fetched_at))}.`;
 }
 function hostOf(u) { try { const h = new URL(u); return h.hostname.replace(/^www\./, '') + (h.pathname.length > 1 ? h.pathname.replace(/\/$/, '').slice(0, 42) + (h.pathname.length > 43 ? '…' : '') : ''); } catch { return u; } }
 
@@ -242,7 +242,7 @@ async function runResearch(x, profileEl) {
 function rerenderProfile(x) {
   const el = document.getElementById(anchorOf(x.id));
   if (!el) return;
-  // Notes are numbered across the document, so re-render the whole shortlist, keeping the reader's place.
+  // Notes are numbered across the document, so re-render the whole shortlist, keeping the reader’s place.
   const y = el.getBoundingClientRect().top;
   const list = state.results.shortlist;
   const host = el.parentElement;

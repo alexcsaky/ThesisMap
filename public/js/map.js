@@ -1,4 +1,4 @@
-// Figure 1: the map from the funder's words to open options. Typographic nodes, four columns, cubic edges.
+// Figure 1: the map from the funder’s words to open options. Typographic nodes, four columns, cubic edges.
 // Selecting a node traces its paths and lists the profiles it leads to; selecting an option goes to its profile.
 import { $, $$, esc, q } from './util.js';
 import { anchorOf } from './profile.js';
@@ -80,7 +80,7 @@ export function renderMap(el, map, session) {
   svg += '<g class="cols" aria-hidden="true">';
   COLS.forEach((c, i) => { svg += `<text class="colhead" x="${c.x}" y="14">${String(i + 1).padStart(2, '0')}  ${c.title.toUpperCase()}</text><line class="colrule" x1="${c.x}" x2="${c.x + c.w}" y1="24" y2="24"/>`; });
   svg += '</g><g class="edges" aria-hidden="true">';
-  // Each option's strongest link is drawn firmly; the others stay faint until a node is traced.
+  // Each option’s strongest link is drawn firmly; the others stay faint until a node is traced.
   const best = {};
   for (const e of map.edges) if (e.kind === 'addresses' && (!best[e.to] || e.weight > best[e.to].weight)) best[e.to] = e;
   for (const [i, e] of map.edges.entries()) {

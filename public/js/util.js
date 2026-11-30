@@ -68,7 +68,7 @@ export function toast(msg) {
   clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3200);
 }
 
-// Typeset tool and library text (never the funder's or an applicant's words): straight quotes become curly.
+// Typeset tool and library text (never the funder’s or an applicant’s words): straight quotes become curly.
 export const curly = (s) => String(s ?? '').replace(/ - /g, ' – ').replace(/(^|[\s(\[—–-])"(?=\S)/g, '$1“').replace(/"/g, '”').replace(/(^|[\s(\[—–-])'(?=\S)/g, '$1‘').replace(/'/g, '’');
 export const ty = (s) => esc(curly(s));
 

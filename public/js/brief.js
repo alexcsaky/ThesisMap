@@ -1,4 +1,4 @@
-// The brief: "Your giving thesis", a typeset document assembled from the funder's own words and the real data.
+// The brief: "Your giving thesis", a typeset document assembled from the funder’s own words and the real data.
 // Sections render as their data arrives; a section waiting for data shows a placeholder, never a half-built page.
 import { $, $$, esc, ty, link, money, moneyFull, api, store, fmtDate, fmtShort, fmtDateTime, fmtTime, q, words, plural, cap, pct, labelTables, MARKS, glyph } from './util.js';
 import { state, tname } from './state.js';
@@ -15,7 +15,7 @@ export const refs = {
     if (!src?.url) return '';
     let n = this.byUrl.get(src.url);
     if (!n) { this.list.push(src); n = this.list.length; this.byUrl.set(src.url, n); }
-    return `<a class="cite" href="#ref-${n}" aria-label="Reference ${n}">[${n}]</a>`;
+    return `<a class="cite" href="#ref-${n}" aria-label="Reference ${n}">${n}</a>`;
   },
 };
 
@@ -215,7 +215,7 @@ function marginInferences(s, sts) {
   const inf = s.inferences.filter((i) => i.kind !== 'reasoning_check' && (i.basis || []).some((b) => ids.has(b)) && !shownInf.has(i.text) && shownInf.add(i.text));
   const money1 = sts.some((x) => x.kind === 'grant_size' || x.kind === 'budget');
   const m = s.funder.money;
-  const out = inf.map((i) => `<div class="inference${rejected.has(i.template) ? ' rejected' : ''}"><span class="label">${esc(i.label)}${rejected.has(i.template) ? ' · you said this does not fit' : ''}</span><span class="inf-t">${ty(i.text)}</span>${i.phrases?.length ? ` <span class="faint">On: ${i.phrases.map((p) => q(p)).join(', ')}.</span>` : ''}</div>`);
+  const out = inf.map((i) => `<div class="inference${rejected.has(i.template) ? ' rejected' : ''}"><span class="label">${esc(i.label)}${rejected.has(i.template) ? ' · set aside by you' : ''}</span><span class="inf-t">${ty(i.text)}</span>${i.phrases?.length ? ` <span class="faint">On: ${i.phrases.map((p) => q(p)).join(', ')}.</span>` : ''}</div>`);
   if (money1 && !inf.length && sts[0].kind === 'grant_size') out.push(`<div class="inference"><span class="label">Tool inference</span>Read as a typical grant of ${money(m.typical_grant?.best)}, range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)}.</div>`);
   if (money1 && !inf.length && sts[0].kind === 'budget') out.push(`<div class="inference"><span class="label">Tool inference</span>Read as a total budget of ${money(m.total_budget)}.</div>`);
   if (!inf.length && sts[0].kind === 'constraints') { const c = s.funder.constraints || {}; out.push(`<div class="inference"><span class="label">Tool inference</span>Filters applied: ${esc((c.applied || []).join('; ') || 'none')}.${c.not_applied?.length ? ` Noted but not applied by machine: ${c.not_applied.map((x) => q(x)).join(', ')}.` : ''}</div>`); }
@@ -299,7 +299,7 @@ function s3(s) {
       ${it.dep ? `<p class="dep-follow"><span class="label">If that challenge is right</span> ${ty(it.dep.implication || '')}</p>` : ''}
       ${optionsForStep(it.t.id, it.step?.id)}`,
       `<div class="m-note"><span class="label">Your position</span><span aria-hidden="true">${STATE_MARK[it.pos] || ''}</span> ${esc(cap(STATE_WORD[it.pos] || it.pos))}.</div>
-       ${it.dep ? `<div class="m-note"><span class="label">A known challenge to the standard view</span>${ty(it.dep.view)} ${depSrc ? refs.cite(depSrc) : ''}</div>` : ''}
+       ${it.dep ? `<div class="m-note"><span class="label">A known challenge</span>${ty(it.dep.view)} ${depSrc ? refs.cite(depSrc) : ''}</div>` : ''}
        <div class="inference"><span class="label">How the tool uses this</span>Options addressing this step are weighted ${weight != null ? `×${weight}` : 'down'} rather than ×1 when ranked for fit.</div>`);
   }).join('');
 }
@@ -338,8 +338,8 @@ function s5(s, r) {
     passage(`<h3 class="sub">Set against what the tool found</h3>
       <div class="cmp">
         <div class="cmp-col"><p class="label">In both</p>${li(c.agree)}</div>
-        <div class="cmp-col"><p class="label">The tool suggests; you did not mention</p>${li(c.tool_only, false)}</div>
-        <div class="cmp-col"><p class="label">You mentioned; the tool ranks lower</p>${li(c.funder_only, true)}</div>
+        <div class="cmp-col"><p class="label">Only the tool suggests</p>${li(c.tool_only, false)}</div>
+        <div class="cmp-col"><p class="label">Only you named</p>${li(c.funder_only, true)}</div>
       </div>
       ${c.named.length ? `<p class="label" style="margin-top:1rem">Projects you named</p><ul class="cmp-list">${c.named.map((n) => `<li><b>${esc(n.title)}</b> <span class="faint">(matched on ${esc(n.matched_on)})</span>: ${esc(n.why)}</li>`).join('')}</ul>` : '<p class="muted small sans">No specific open listing matched a project or organisation you named.</p>'}`,
       `${c.amount_note ? `<div class="inference"><span class="label">Tool inference</span>${esc(c.amount_note)}</div>` : ''}
@@ -350,7 +350,7 @@ function s5(s, r) {
 function s6(r) {
   const c = r.counts;
   const intro = passage(`<p class="lede">Of ${c.total} open funding asks, ${c.close_matches} address a step in your threat models closely enough to consider. ${c.passing_close} of those pass the quality gate. The ${r.shortlist.length} below are the best fits among them${r.fallback_used ? ', with a warning: none of them passed the gate' : ''}.</p>
-    <p>Each profile puts the <b>quality gate</b> first: a pass or a fail, check by check, because a good idea from a team that cannot use the money well is not fundable. <b>Fit</b> follows separately, with the path from the option back to your words. Then come the applicant's claims, each with a status mark and a numbered note to its source.</p>
+    <p>Each profile puts the <b>quality gate</b> first: a pass or a fail, check by check, because a good idea from a team that cannot use the money well is not fundable. <b>Fit</b> follows separately, with the path from the option back to your words. Then come the applicant’s claims, each with a status mark and a numbered note to its source.</p>
     <div class="legend-marks" role="group" aria-label="Key to status marks">
       <span class="label">Key</span>
       ${[['verified', 'verified: a platform record'], ['claimed', 'claimed by applicant'], ['supported', 'supported by tool research'], ['partly supported', 'partly supported'], ['contradicted', 'contradicted'], ['not found', 'not found'], ['could not check', 'could not check']].map(([k, l]) => `<span class="mark ${MARKS[k].cls}">${glyph(k)}<span class="lbl">${l}</span></span>`).join('')}
@@ -370,7 +370,7 @@ function restTable(rest) {
   };
   return `<div class="print-only print-rest"><h3 class="sub">Options 6.6 to 6.${rest.length + 5}, in brief</h3>
     <p class="small">The full profiles, with every claim, status mark and source, are in the brief on screen.</p>
-    <table class="data"><thead><tr><th>#</th><th>Option and the step it addresses</th><th class="r">Asks from</th><th>Quality gate</th><th class="r">Fit</th><th>Evidence beyond the applicant's word</th></tr></thead><tbody>${rest.map(row).join('')}</tbody></table></div>`;
+    <table class="data"><thead><tr><th>#</th><th>Option and the step it addresses</th><th class="r">Asks from</th><th>Quality gate</th><th class="r">Fit</th><th>Evidence beyond the applicant’s word</th></tr></thead><tbody>${rest.map(row).join('')}</tbody></table></div>`;
 }
 
 // The engine describes the allocation in plain ASCII; set its exponent as a superscript and say what it means.
@@ -428,10 +428,10 @@ export function refreshDecisions() {
     ${committed ? `<p class="rd-line">${money(committed)} committed${budget ? ` of ${money(budget)}` : ''}${over ? ` <b class="over">· ${money(over)} over budget</b>` : ''}</p><div class="rd-bar" aria-hidden="true"><span style="width:${Math.min(100, Math.round((100 * committed) / (budget || committed)))}%"></span></div>` : ''}
     <a href="#appendix" class="small sans">The decision log</a>` : '<p class="rd-line faint">None yet. Decide in the margin of any profile.</p>'}`;
   // Appendix
-  const rows = ds.map((d) => `<tr><td class="num nowrap">${esc(fmtShort(d.at))}<br>${esc(fmtTime(d.at))}</td><td>${esc(d.title)}</td><td><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span></td><td class="num">${d.amount ? money(d.amount) : '—'}</td><td>${d.tool_rank ?? '—'}</td><td>${d.gate_passed == null ? '—' : d.gate_passed ? 'passed' : 'failed'}</td><td>${d.note ? q(d.note) : ''}</td></tr>`).join('');
-  fillSec('appendix', passage(`<p class="lede">Every decision is recorded with the time, the tool's rank and gate result at that moment, and your reason in your own words. Later decisions on the same option supersede earlier ones in the allocation; all are kept here.</p>
+  const rows = ds.map((d) => `<tr><td class="num nowrap">${esc(fmtShort(d.at))}<br>${esc(fmtTime(d.at))}</td><td>${esc(d.title)}</td><td><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span></td><td class="num">${d.amount ? money(d.amount) : '—'}</td><td>${d.tool_rank ?? '—'}</td><td>${d.gate_passed == null ? '—' : d.gate_passed ? 'passed' : 'failed'}</td><td>${d.note ? `<span class="funder-words">${q(d.note)}</span>` : ''}</td></tr>`).join('');
+  fillSec('appendix', passage(`<p class="lede">Every decision is recorded with the time, the tool’s rank and gate result at that moment, and your reason in your own words. Later decisions on the same option supersede earlier ones in the allocation; all are kept here.</p>
     <div class="table-wrap"><table class="data"><thead><tr><th>When</th><th>Option</th><th>Decision</th><th>Amount</th><th>Tool rank</th><th>Gate</th><th>Your reason</th></tr></thead><tbody>${rows || '<tr><td colspan="7" class="faint">No decisions yet.</td></tr>'}</tbody></table></div>
-    <p class="export-links sans small"><a href="/api/sessions/${esc(s.id)}/export" download="thesismap-${esc(s.id)}.json" data-export="json">Export this brief's decision log (JSON)</a> · <a href="/api/log/export?format=csv" download="thesismap-log.csv" data-export="csv">All decisions on this machine (CSV)</a></p>`,
+    <p class="export-links sans small"><a href="/api/sessions/${esc(s.id)}/export" download="thesismap-${esc(s.id)}.json" data-export="json">Export this brief’s decision log (JSON)</a> · <a href="/api/log/export?format=csv" download="thesismap-log.csv" data-export="csv">All decisions on this machine (CSV)</a></p>`,
     `<div class="m-note"><span class="label">Stored locally</span>The log is kept on the machine that runs ThesisMap, not sent anywhere. The JSON export includes your words, the sealed note, what was shown and what you chose.</div>`));
   if (ctx?.r) { fillSec('s7', allocationHtml(ctx.r.portfolio, s, ctx.r)); wireAllocation($('#s7')); }
 }

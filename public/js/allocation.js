@@ -1,5 +1,5 @@
 // Section 7: a possible allocation. The portfolio as a table and a figure, the stress test of each crux,
-// and the funder's own decisions reflected beside it. Worded as a starting point, never as advice to fund.
+// and the funder’s own decisions reflected beside it. Worded as a starting point, never as advice to fund.
 import { $, $$, esc, ty, link, money, q, words } from './util.js';
 import { decisionsFor, anchorOf } from './profile.js';
 
@@ -39,7 +39,7 @@ export function allocationHtml(pf, s, r) {
 
   const rows = pf.items.map((it, i) => `<tr${dec.get(it.id) ? ' class="has-dec"' : ''}><td class="num">${i + 1}</td><td>${inShort.has(it.id) ? `<a href="#${anchorOf(it.id)}">${esc(it.title)}</a>` : link(it.source_url, it.title)}<br><span class="faint small sans">${esc(stepName(it.step))}</span></td><td class="num r">${money(it.amount)}${it.co_funding_needed ? '<br><span class="faint small">co-funding needed</span>' : ''}</td><td class="num r">${Math.round(it.fit * 100)}</td><td>${esc(it.others_likely.level)}${it.others_likely.reasons.length ? `<br><span class="faint small sans">${esc(it.others_likely.reasons.join('; '))}</span>` : ''}</td><td>${decMark(it.id)}</td></tr>`).join('');
 
-  // Funder's decisions: committed so far, and decisions outside this allocation.
+  // Funder’s decisions: committed so far, and decisions outside this allocation.
   let committed = 0, nFund = 0;
   let nMaybe = 0, nPass = 0;
   for (const d of dec.values()) { if (d.decision === 'fund') { nFund++; committed += d.amount || 0; } if (d.decision === 'maybe') nMaybe++; if (d.decision === 'pass') nPass++; }

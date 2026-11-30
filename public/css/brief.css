@@ -564,3 +564,24 @@ b.over, .over { color: var(--fail); }
   .fg-head .fg-scale { display: none; }
   .fig-grid.stress .fg-row { grid-template-columns: 0 minmax(0, 1fr) 8.5ch; }
 }
+
+/* Whose words: the funder's in italic serif with hung quotes; the applicant's in roman, grey, with a dotted rule. */
+blockquote.applicant { border-left: 1px dotted var(--ink-3); padding-left: .9rem; }
+blockquote.applicant p, .ev-text, .cl-quote { font-style: normal; font-size: .95em; color: var(--ink-2); text-indent: 0; }
+.funder-words { font-family: var(--serif); font-style: italic; font-size: var(--fs-m); }
+/* One style for note numbers and citations: a small superscript figure that never opens the leading. */
+sup.fn { font-size: inherit; line-height: 0; vertical-align: baseline; position: relative; top: -.45em; }
+.fn-ref, a.cite { font-family: var(--sans); font-size: .68rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; line-height: 0; vertical-align: baseline; position: relative; top: -.5em; color: var(--accent); text-decoration: none; padding: 0 .12em; border: 0; border-radius: 2px; }
+a.cite + a.cite::before { content: ','; color: var(--ink-3); margin-right: .1em; }
+.fn-ref.active { box-shadow: none; background: var(--sel); color: var(--ink); }
+.cl-head .fn-ref { top: -.35em; }
+sup { line-height: 0; }
+/* Labels: one style, never italic; pills follow the label's case rules */
+.crux-q { font-style: normal; }
+.label .tag { text-transform: none; letter-spacing: .02em; }
+.cmp-col > .label { min-height: 2.6em; }
+.nowrap, .ev-src .faint { white-space: nowrap; }
+a.cite { padding: 0; }
+a.cite + a.cite { margin-left: .05em; }
+a.cite + a.cite::before { content: ','; color: var(--accent); margin: 0 .12em 0 0; }
+.m-note a.cite { top: 0; font-size: .75rem; margin-right: .3rem; display: inline-block; min-width: 1ch; }

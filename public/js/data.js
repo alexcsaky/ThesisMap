@@ -46,7 +46,7 @@ export async function renderData(main) {
       <p>Other grantmaking software can call the same engine that produced your brief. All endpoints take and return JSON; they are stateless and keep nothing. See <code>docs/integration.md</code>.</p>
       <dl class="endpoints">
         <div><dt><span class="verb">GET</span> <code>${esc(origin)}/api/v1/templates</code></dt><dd>The threat-model library and the taxonomy of kinds of work.</dd></div>
-        <div><dt><span class="verb">POST</span> <code>${esc(origin)}/api/v1/match</code></dt><dd>Match a funder's statements to threat models. Body: <code>{"statements": ["how the funder thinks AI goes wrong", …]}</code></dd></div>
+        <div><dt><span class="verb">POST</span> <code>${esc(origin)}/api/v1/match</code></dt><dd>Match a funder’s statements to threat models. Body: <code>{"statements": ["how the funder thinks AI goes wrong", …]}</code></dd></div>
         <div><dt><span class="verb">POST</span> <code>${esc(origin)}/api/v1/rank</code></dt><dd>Quality gate, then fit, over public listings and your own records. Body: <code>{"funder": {…}, "opportunities": [your records], "include_public": true}</code></dd></div>
         <div><dt><span class="verb">GET</span> <code>${esc(origin)}/api/log/export?format=csv</code></dt><dd>Every decision recorded on this machine.</dd></div>
       </dl>

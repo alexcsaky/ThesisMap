@@ -1,4 +1,4 @@
-// The interview: one question in focus, set large; the funder's earlier answers build up above it as the
+// The interview: one question in focus, set large; the funder’s earlier answers build up above it as the
 // opening pages of their brief. The server owns the conversation (src/elicitation.js); we post replies and
 // re-render what comes back.
 import { $, $$, esc, ty, link, money, api, store, sleep, fmtTime, fmtDate, fmtDateTime, q, toast, cap } from './util.js';
@@ -197,7 +197,7 @@ function currentHtml(s) {
   const chips = (t.chips || []);
   const showText = s.stage !== 'confirm';
   return `<div class="iv-live">${body}
-    ${chips.length ? `<div class="chips" role="group" aria-label="Quick answers">${chips.map((c) => `<button type="button" class="chip" data-choice="${esc(c.choice)}">${esc(c.label)}</button>`).join('')}</div>` : ''}
+    ${chips.length ? `<div class="chips" role="group" aria-label="Quick answers">${chips.map((c) => `<button type="button" class="chip" data-choice="${esc(c.choice)}">${ty(c.label)}</button>`).join('')}</div>` : ''}
     ${showText ? composer({ placeholder: chips.length ? 'Or say it in your own words…' : 'In your own words…', button: 'Send' }) : ''}
     <p class="iv-err" id="iv-err" role="alert"></p>
   </div>`;
