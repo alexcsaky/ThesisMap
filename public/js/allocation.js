@@ -41,7 +41,7 @@ export function allocationHtml(pf, s, r) {
   for (const d of dec.values()) { if (d.decision === 'fund') { nFund++; committed += d.amount || 0; } if (d.decision === 'maybe') nMaybe++; if (d.decision === 'pass') nPass++; }
   const inPf = new Set(pf.items.map((i) => i.id));
   const outside = [...dec.values()].filter((d) => !inPf.has(d.opportunity_id));
-  const decNote = dec.size ? `<div class="m-note dec-summary"><span class="label">Your decisions so far</span>${nFund} to fund, ${nMaybe} maybe, ${nPass} pass${committed ? `, ${money(committed)} committed of ${money(pf.budget)} (${money(Math.max(0, pf.budget - committed))} left)` : ''}${[...dec.values()].some((d) => d.decision === 'fund' && !d.amount) ? '; some without an amount' : ''}.${outside.length ? `<br>Outside this allocation: ${outside.map((d) => `${esc(d.title)} (${esc(d.decision)})`).join('; ')}.` : ''}</div>` : '<div class="m-note faint">Decisions you record on any profile appear here and on the figure.</div>';
+  const decNote = dec.size ? `<div class="m-note dec-summary"><span class="label">Your decisions so far</span>${nFund} to fund, ${nMaybe} maybe, ${nPass} pass${committed ? `, ${money(committed)} committed of ${money(pf.budget)} ${committed > pf.budget ? `<b class="over">(${money(committed - pf.budget)} over budget)</b>` : `(${money(pf.budget - committed)} left)`}` : ''}${[...dec.values()].some((d) => d.decision === 'fund' && !d.amount) ? '; some without an amount' : ''}.${outside.length ? `<br>Outside this allocation: ${outside.map((d) => `${esc(d.title)} (${esc(d.decision)})`).join('; ')}.` : ''}</div>` : '<div class="m-note faint">Decisions you record on any profile appear here and on the figure.</div>';
 
   // Figure 3: the stress test.
   const sc = pf.scenarios || [];

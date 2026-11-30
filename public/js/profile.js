@@ -317,10 +317,16 @@ function openEvidence(n) {
 }
 
 // ---------- wiring ----------
-function parseAmount(raw) {
-  const m = String(raw || '').match(/([\d.,]+)\s*(k|m)?/i);
-  return m ? parseFloat(m[1].replace(/,/g, '')) * (m[2]?.toLowerCase() === 'k' ? 1e3 : m[2]?.toLowerCase() === 'm' ? 1e6 : 1) : null;
+// '40k', '$40,000', '1.5m', '40000' are understood; anything else (ranges, negatives, words) is refused.
+export function parseAmount(raw) {
+  const t = String(raw || '').trim().replace(/^[$£€]\s*/, '').replace(/\s+/g, '');
+  if (!t) return { amount: null };
+  const m = t.match(/^(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(k|m)?$/i);
+  if (!m) return { error: `“${raw}” is not an amount the tool can read. Write it as 40k, 40,000 or 1.5m.` };
+  const n = parseFloat(`${m[1].replace(/,/g, '')}${m[2] ? `.${m[2]}` : ''}`) * (m[3]?.toLowerCase() === 'k' ? 1e3 : m[3]?.toLowerCase() === 'm' ? 1e6 : 1);
+  return n > 0 && Number.isFinite(n) ? { amount: Math.round(n) } : { error: 'The amount must be more than zero.' };
 }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelector('.evidence-card .ev-close')?.click(); });
 export function wireProfiles(root, ctx, decided, again = false) {
   ctxRef = ctx; onDecided = decided;
   if (!again) {
@@ -339,7 +345,9 @@ function findItem(id) { return [...(state.results?.shortlist || []), ...(state.r
 async function decide(btn) {
   const box = btn.closest('.m-decide');
   const id = box.dataset.id;
-  const amount = parseAmount($('.dec-amt', box).value);
+  const parsed = parseAmount($('.dec-amt', box).value);
+  if (parsed.error) { const f = $('.dec-amt', box); f.setAttribute('aria-invalid', 'true'); toast(parsed.error); f.focus(); return; }
+  const amount = parsed.amount;
   const note = $('.dec-why', box).value;
   $$('button', box).forEach((b) => { b.disabled = true; });
   try {

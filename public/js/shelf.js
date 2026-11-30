@@ -6,7 +6,9 @@ const STAGE = { results: 'Brief ready', first_read: 'Awaiting the sealed note', 
 
 export async function renderShelf(main) {
   main.innerHTML = '<div class="companion shelf view-in"><div class="ph"><span class="ph-note">Fetching your briefs…</span><i></i><i></i><i></i></div></div>';
+  const nav = main.dataset.nav;
   const list = await api('/api/sessions');
+  if (main.dataset.nav !== nav) return;
   const ready = list.filter((s) => s.stage === 'results');
   const real = ready.filter((s) => !s.persona);
   const demo = ready.filter((s) => s.persona);

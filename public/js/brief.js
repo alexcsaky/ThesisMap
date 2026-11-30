@@ -33,12 +33,16 @@ let ctx = null; // { s, r, persona, config, evalData }
 export async function renderBrief(main, id) {
   refs.reset();
   let s;
-  try { s = await api(`/api/sessions/${encodeURIComponent(id)}`); } catch { main.innerHTML = missing(); return; }
+  const nav = main.dataset.nav;
+  const stale = () => main.dataset.nav !== nav;
+  try { s = await api(`/api/sessions/${encodeURIComponent(id)}`); } catch { if (!stale()) main.innerHTML = missing(); return; }
+  if (stale()) return;
   state.session = s;
   store.set('thesismap.session', id);
   if (!s.first_read) { main.innerHTML = unsealed(s); return; }
   ctx = { s, r: null, persona: null };
   const [persona, cfg] = await Promise.all([s.persona ? api('/api/persona').catch(() => null) : null, api('/api/config').catch(() => null)]);
+  if (stale()) return;
   ctx.persona = persona; ctx.config = cfg;
 
   main.innerHTML = `<div class="brief view-in" id="brief">
@@ -88,7 +92,9 @@ export async function renderBrief(main, id) {
   ctx.r = r; ctx.evalData = evalData;
   state.results = r;
   // The server records what was shown; refresh the session so the decision log is current.
+  if (stale()) return;
   try { state.session = ctx.s = await api(`/api/sessions/${encodeURIComponent(id)}`); } catch { /* keep */ }
+  if (stale()) return;
 
   $('#twomin').innerHTML = twoMinutes(ctx.s, r);
   const top = r.shortlist[0];
@@ -195,7 +201,7 @@ function s1(s) {
     const st = s.statements.filter((x) => x.kind === k);
     if (!st.length) return '';
     const inf = marginInferences(s, st);
-    return passage(`<h3 class="sub">${esc(label)}</h3>${st.map((x) => `<blockquote class="pull"><p>${q(x.text)}</p><footer>${esc(fmtTime(x.at))}${x.ref?.template ? ` · on ${esc(tname(x.ref.template))}` : ''}</footer></blockquote>`).join('')}`, inf);
+    return passage(`<h3 class="sub">${esc(label)}</h3>${st.map((x) => `<blockquote class="pull"><p>${q(x.text)}</p><footer>${esc(fmtTime(x.at))}${x.ref?.choice && x.text.length < 40 ? ' · chosen from the options offered' : ''}${x.ref?.template ? ` · on ${esc(tname(x.ref.template))}` : ''}</footer></blockquote>`).join('')}`, inf);
   }).join('');
   return intro + blocks;
 }
@@ -407,9 +413,10 @@ export function refreshDecisions() {
   const lastAt = ds.length ? ds[ds.length - 1].at : null;
   const tps = $('#tp-status');
   if (tps) tps.textContent = latest.size ? `Revised ${fmtDateTime(lastAt)}: ${latest.size} option${latest.size > 1 ? 's' : ''} decided so far.` : 'No decisions recorded yet.';
-  $('#bb-dec').innerHTML = latest.size ? `<b>${latest.size}</b> decided${committed ? ` · <b>${money(committed)}</b>${budget ? ` of ${money(budget)}` : ''}` : ''}<span class="bb-x"> · ${counts.fund} fund, ${counts.maybe} maybe, ${counts.pass} pass</span>${committed ? ` · ${money(committed)}` : ''} · <a href="#appendix">log</a>` : 'No decisions yet';
+  const over = budget && committed > budget ? committed - budget : 0;
+  $('#bb-dec').innerHTML = latest.size ? `<b>${latest.size}</b> decided${committed ? ` · <b>${money(committed)}</b>${budget ? ` of ${money(budget)}` : ''}` : ''}${over ? ` · <b class="over">${money(over)} over</b>` : ''}<span class="bb-x"> · ${counts.fund} fund, ${counts.maybe} maybe, ${counts.pass} pass · <a href="#appendix">log</a></span>` : 'No decisions yet';
   $('#rail-decisions').innerHTML = `<p class="kicker">Decisions so far</p>${latest.size ? `<p class="rd-line"><b>${counts.fund}</b> fund · <b>${counts.maybe}</b> maybe · <b>${counts.pass}</b> pass</p>
-    ${committed ? `<p class="rd-line">${money(committed)} committed${budget ? ` of ${money(budget)}` : ''}</p><div class="rd-bar" aria-hidden="true"><span style="width:${Math.min(100, Math.round((100 * committed) / (budget || committed)))}%"></span></div>` : ''}
+    ${committed ? `<p class="rd-line">${money(committed)} committed${budget ? ` of ${money(budget)}` : ''}${over ? ` <b class="over">· ${money(over)} over budget</b>` : ''}</p><div class="rd-bar" aria-hidden="true"><span style="width:${Math.min(100, Math.round((100 * committed) / (budget || committed)))}%"></span></div>` : ''}
     <a href="#appendix" class="small sans">The decision log</a>` : '<p class="rd-line faint">None yet. Decide in the margin of any profile.</p>'}`;
   // Appendix
   const rows = ds.map((d) => `<tr><td class="num nowrap">${esc(fmtShort(d.at))}<br>${esc(fmtTime(d.at))}</td><td>${esc(d.title)}</td><td><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span></td><td class="num">${d.amount ? money(d.amount) : '—'}</td><td>${d.tool_rank ?? '—'}</td><td>${d.gate_passed == null ? '—' : d.gate_passed ? 'passed' : 'failed'}</td><td>${d.note ? q(d.note) : ''}</td></tr>`).join('');

@@ -13,7 +13,9 @@ const askBand = (k) => String(k).replace(/^<\s*(\d+)k$/, 'under $$$1k').replace(
 
 export async function renderEvaluation(main) {
   main.innerHTML = '<div class="companion view-in"><div class="ph"><span class="ph-note">Reading the evaluation results…</span><i></i><i></i><i></i></div></div>';
+  const nav = main.dataset.nav;
   const e = await api('/api/eval');
+  if (main.dataset.nav !== nav) return;
   const b = e.backtest, o = e.overrides, a = e.ablation;
   const base = b ? Math.round((100 * b.counts.delivered) / Math.max(1, b.counts.delivered + b.counts.no_report)) : null;
   const pv = b?.fisher || b?.p_values || b?.significance;

@@ -17,6 +17,7 @@ export function navigate(path, { replace = false, hash = '' } = {}) {
 window.__navigate = navigate;
 
 let lastPath = null;
+let navSeq = 0;
 async function route({ force = false } = {}) {
   const path = location.pathname.replace(/\/+$/, '') || '/';
   // A change of #fragment only (contents links, notes, back to an anchor) scrolls; it never rebuilds the page.
@@ -26,6 +27,8 @@ async function route({ force = false } = {}) {
     return;
   }
   lastPath = path;
+  main.dataset.nav = String(++navSeq);
+  if (state.demo && path !== `/interview/${state.session?.id}`) stopDemo();
   const [, a, b] = path.split('/');
   $$('.mast-nav [data-route]').forEach((el) => { if (el.dataset.route === a) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
   document.body.dataset.view = a || 'home';
@@ -39,6 +42,11 @@ async function route({ force = false } = {}) {
     if (a === 'shelf') return await renderShelf(main);
     if (a === 'data') return await renderData(main);
     if (a === 'evaluation') return await renderEvaluation(main);
+    if (a) {
+      main.innerHTML = `<div class="companion view-in"><p class="kicker">Not found</p><h1 class="doc-title">There is no page here</h1><p>That address is not part of ThesisMap. <a href="/shelf" data-nav>See your shelf</a> or begin a new brief.</p></div>`;
+      document.title = 'Not found · ThesisMap';
+      return;
+    }
     // Home: continue the last brief, or begin a new interview.
     const id = store.get('thesismap.session');
     if (id) {

@@ -219,6 +219,40 @@ async function main() {
       await hc.close();
     }
 
+    // ---------- 1c. Regressions found by exploratory testing ----------
+    {
+      const rc = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+      const rp = await rc.newPage();
+      watch(rp, 'regressions');
+      // Back during the demo must not post the persona's answers into the reader's own interview.
+      await rp.goto(`${BASE}/?fast=1`); await rp.waitForSelector('#iv-input');
+      await rp.click('#btn-new'); await rp.waitForSelector('#iv-input');
+      await rp.fill('#iv-input', 'My own goal, typed by hand.'); await rp.keyboard.press('Enter');
+      await rp.waitForSelector('.iv-entry');
+      const mine = rp.url().split('/interview/')[1];
+      const before = (await api(`/api/sessions/${mine}`)).turns.length;
+      await rp.click('#btn-demo');
+      await rp.waitForURL((u) => !u.pathname.endsWith(mine));
+      await rp.waitForTimeout(600);
+      await rp.goBack();
+      await rp.waitForTimeout(2500);
+      const after = (await api(`/api/sessions/${mine}`)).turns.length;
+      if (after !== before || !rp.url().includes(mine)) problems.push(`demo kept running after Back: ${before} → ${after} turns on the reader's interview`);
+      // An amount the tool cannot read is refused, not guessed.
+      await rp.goto(`${BASE}/brief/${briefId}`); await rp.waitForSelector('body[data-brief-ready="true"]');
+      const n0 = (await api(`/api/sessions/${briefId}`)).decisions.length;
+      await rp.fill('.profile .dec-amt', '30k-50k');
+      await rp.click('.profile [data-decide="fund"]');
+      await rp.waitForTimeout(500);
+      const n1 = (await api(`/api/sessions/${briefId}`)).decisions.length;
+      if (n1 !== n0) problems.push('an unreadable amount was recorded as a decision');
+      // Unknown paths say so.
+      await rp.goto(`${BASE}/no-such-page`); await rp.waitForSelector('.doc-title');
+      if (!/no page here/i.test(await rp.textContent('.doc-title'))) problems.push('unknown path did not show a not-found page');
+      await rc.close();
+      log('regression checks done');
+    }
+
     // ---------- 2. Screens in demo order, every size and theme ----------
     const confirm = await personaTo('confirm');
     const crux = await personaTo('crux');

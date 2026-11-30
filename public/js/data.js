@@ -5,7 +5,9 @@ import { state, loadStatus } from './state.js';
 import { renderColophon } from './app.js';
 
 export async function renderData(main) {
+  const nav = main.dataset.nav;
   const s = await loadStatus();
+  if (main.dataset.nav !== nav) return;
   renderColophon();
   const origin = location.origin;
   const src = s.data.sources || {};
@@ -79,12 +81,38 @@ export async function renderData(main) {
         <details class="tech-note"><summary class="sans small">The request and response</summary><pre class="json">POST /api/v1/match\n${esc(JSON.stringify(body, null, 2))}\n\n${esc(JSON.stringify(r, null, 2).slice(0, 2400))}${JSON.stringify(r).length > 2400 ? '\n…' : ''}</pre></details>`;
     } catch (err) { out.innerHTML = `<p class="small">The call failed: ${esc(err.message)}</p>`; }
   });
+  // Check a file before it goes to the server: a malformed upload would otherwise replace good data or break
+  // the ranking. Uploads replace what is loaded; the message says so.
+  const check = (name, content, talent) => {
+    const need = talent ? 'name' : 'title';
+    if (/\.json$/i.test(name)) {
+      let rows;
+      try { rows = JSON.parse(content); } catch { return 'it is not valid JSON.'; }
+      if (!Array.isArray(rows)) return 'it should be a JSON list of records, one per application or person.';
+      if (!rows.length) return 'it has no records.';
+      const bad = rows.findIndex((r) => !r || typeof r !== 'object' || Array.isArray(r) || !String(r[need] ?? '').trim());
+      return bad >= 0 ? `record ${bad + 1} has no “${need}”.` : null;
+    }
+    const lines = content.split(/\r?\n/).filter((l) => l.trim());
+    if (lines.length < 2) return 'it needs a header row and at least one row of data.';
+    const head = lines[0].toLowerCase().split(',').map((h) => h.trim().replace(/^"|"$/g, ''));
+    if (!head.includes(need)) return `the header row has no “${need}” column.`;
+    if ((content.match(/"/g) || []).length % 2) return 'a quotation mark is not closed, so rows would run together.';
+    return null;
+  };
   const up = async (inputSel, url, msgSel) => {
-    const f = $(inputSel).files[0];
+    const input = $(inputSel);
+    const f = input.files[0];
     if (!f) return;
+    const talent = url.includes('talent');
+    const content = await f.text();
+    input.value = '';
+    const problem = check(f.name, content, talent);
+    if (problem) { $(msgSel).textContent = `Not loaded: ${f.name} could not be used because ${problem} Nothing already loaded was changed.`; return; }
+    const before = talent ? state.status?.private?.talent || 0 : state.status?.private?.applications || 0;
     try {
-      const r = await api(url, { method: 'POST', body: { format: f.name.endsWith('.json') ? 'json' : 'csv', content: await f.text() } });
-      $(msgSel).textContent = `Loaded ${r.count} rows from ${f.name}. ${url.includes('talent') ? 'They are matched to the gaps in your next brief.' : 'They are ranked alongside public options in your next brief.'}`;
+      const r = await api(url, { method: 'POST', body: { format: /\.json$/i.test(f.name) ? 'json' : 'csv', content } });
+      $(msgSel).textContent = `Loaded ${r.count} ${r.count === 1 ? 'row' : 'rows'} from ${f.name}${before ? `, replacing the ${before} loaded before` : ''}. ${talent ? 'They are matched to the gaps in your next brief.' : 'They are ranked alongside public options in your next brief.'}`;
       await loadStatus(); renderColophon();
     } catch (e) { $(msgSel).textContent = `Could not load ${f.name}: ${e.message}`; }
   };

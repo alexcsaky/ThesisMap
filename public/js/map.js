@@ -16,7 +16,8 @@ function wrap(text, max) {
   const words = String(text).split(/\s+/);
   const lines = [];
   let cur = '';
-  for (const w of words) { if ((`${cur} ${w}`).trim().length > max) { if (cur) lines.push(cur); cur = w; } else cur = `${cur} ${w}`.trim(); }
+  const parts = words.flatMap((w) => (w.length > max ? w.match(new RegExp(`.{1,${max - 1}}`, 'g')).map((x, i, a) => (i < a.length - 1 ? `${x}-` : x)) : [w]));
+  for (const w of parts) { if ((`${cur} ${w}`).trim().length > max) { if (cur) lines.push(cur); cur = w; } else cur = `${cur} ${w}`.trim(); }
   if (cur) lines.push(cur);
   return lines;
 }
@@ -39,6 +40,7 @@ export function renderMap(el, map, session) {
   if (!el) return;
   if (!map?.nodes?.length) { el.innerHTML = '<p class="faint">No map: no statement matched a threat model.</p>'; return; }
   const pos = {};
+  const chosen = new Set((session?.statements || []).filter((st) => st.ref?.choice && st.text.length < 40).map((st) => st.id));
   const ys = [40, 40, 40, 40];
   // Steps grouped under their template; options by rank.
   const byCol = [0, 1, 2, 3].map((c) => map.nodes.filter((n) => n.col === c));
@@ -103,7 +105,7 @@ export function renderMap(el, map, session) {
     const tx = n.kind === 'option' ? p.x + 18 : n.kind === 'template' ? p.x + 10 : n.kind === 'step' ? p.x + 8 : p.x;
     p.lines.forEach((l, k) => { svg += `<text x="${tx}" y="${p.y + 16 + k * LINE[n.col]}">${k === 0 && n.kind === 'option' ? `<tspan class="rk">${n.rank}</tspan> ` : ''}${esc(l)}</text>`; });
     if (n.kind === 'step') svg += `<text class="ranks${p.ranks.length ? '' : ' none'}" x="${tx}" y="${p.y + 16 + p.lines.length * LINE[2] + 1}">${p.ranks.length ? `→ ${runs(p.ranks)}` : 'no option on the shortlist'}</text>`;
-    if (n.kind === 'belief') svg += `<text class="meta" x="${p.x}" y="${p.y + 16 + p.lines.length * LINE[0] + 2}">${esc((n.statement_kind || '').replace('_', ' '))}</text>`;
+    if (n.kind === 'belief') svg += `<text class="meta" x="${p.x}" y="${p.y + 16 + p.lines.length * LINE[0] + 2}">${esc((n.statement_kind || '').replace('_', ' '))}${chosen.has(n.statement_id) ? ' · chosen option' : ''}</text>`;
     svg += '</g>';
   }
   svg += '</g></svg>';
@@ -180,7 +182,7 @@ function select(id) {
 function goTo(optId) {
   const target = document.getElementById(anchorOf(optId));
   if (!target) return;
-  history.replaceState(null, '', `#${target.id}`);
+  history.pushState(null, '', `#${target.id}`);
   target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   target.classList.remove('arrive'); void target.offsetWidth; target.classList.add('arrive');
   target.focus({ preventScroll: true });

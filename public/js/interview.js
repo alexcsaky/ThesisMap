@@ -25,9 +25,13 @@ export async function newInterview(persona = null) {
 
 export async function renderInterview(main, id) {
   root = main;
+  const nav = main.dataset.nav;
   if (state.session?.id !== id) {
-    try { state.session = await api(`/api/sessions/${encodeURIComponent(id)}`); }
-    catch { main.innerHTML = notFound(); return; }
+    let s;
+    try { s = await api(`/api/sessions/${encodeURIComponent(id)}`); }
+    catch { if (main.dataset.nav === nav) main.innerHTML = notFound(); return; }
+    if (main.dataset.nav !== nav) return;
+    state.session = s;
     state.statuses = {};
   }
   store.set('thesismap.session', id);
@@ -250,14 +254,23 @@ function wireCurrent() {
   $('#iv-watch', root)?.addEventListener('click', () => playDemo());
   const form = $('#iv-form', root);
   const input = $('#iv-input', root);
-  form?.addEventListener('submit', (e) => { e.preventDefault(); const t = input.value.trim(); if (t) send({ text: t }); });
+  form?.addEventListener('submit', (e) => { e.preventDefault(); const t = input.value.trim(); if (t) send({ text: t }); else { const err = $('#iv-err', root); if (err) err.textContent = $('.chip', root) ? 'Write an answer, or choose one of the options above.' : 'Write an answer first; a sentence is plenty.'; } });
   input?.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
   $$('.chip', root).forEach((b) => b.addEventListener('click', () => send({ choice: b.dataset.choice, text: input?.value || '' })));
   $$('.tm-opt', root).forEach((el) => $$('.seg button', el).forEach((b) => b.addEventListener('click', () => {
     state.statuses[el.dataset.id] = b.dataset.v;
     $$('.seg button', el).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   })));
-  $('#confirm-go', root)?.addEventListener('click', () => send({ statuses: state.statuses }));
+  $('#confirm-go', root)?.addEventListener('click', () => {
+    const ids = $$('.tm-opt', root).map((el) => el.dataset.id);
+    const missing = ids.filter((id) => !state.statuses[id]);
+    if (missing.length) {
+      $('#iv-err', root).textContent = missing.length === ids.length ? 'Mark each model as fits, partly or does not fit, or choose “None fit: use my own chain”.' : `Mark ${missing.length === 1 ? 'the remaining model' : `the remaining ${missing.length} models`} as well; a model left unmarked would be dropped.`;
+      root.querySelector(`.tm-opt[data-id="${CSS.escape(missing[0])}"] .seg button`)?.focus();
+      return;
+    }
+    send({ statuses: state.statuses });
+  });
   $('#confirm-own', root)?.addEventListener('click', () => send({ choice: 'own_chain', statuses: state.statuses }));
 }
 
@@ -270,7 +283,10 @@ async function send(input) {
   live?.classList.add('is-sending');
   live?.insertAdjacentHTML('beforeend', `<p class="iv-reading" role="status"><span class="rw-dot" aria-hidden="true"></span>${input.statuses ? 'Recording your choices' : state.status?.llm?.enabled ? 'Reading your answer' : 'Recording your answer'}…</p>`);
   try {
-    state.session = await api(`/api/sessions/${encodeURIComponent(state.session.id)}/reply`, { method: 'POST', body: input });
+    const sid = state.session.id;
+    const next = await api(`/api/sessions/${encodeURIComponent(sid)}/reply`, { method: 'POST', body: input });
+    if (location.pathname !== `/interview/${sid}`) return;
+    state.session = next;
     draw();
   } catch (e) {
     $$('#iv-current button, #iv-current textarea', root).forEach((b) => { b.disabled = false; });
@@ -283,26 +299,32 @@ async function send(input) {
 }
 
 // ---------- demo persona: scripted answers typed through the same reply endpoint ----------
-export function stopDemo() { state.demo = false; document.body.classList.remove('demo-running'); }
-async function typeInto(text) {
+let demoRun = 0;
+export function stopDemo() { demoRun++; state.demo = false; document.body.classList.remove('demo-running'); }
+async function typeInto(text, alive = () => state.demo) {
   const el = $('#iv-input', root);
   if (!el) return;
   el.value = '';
   if (state.fast) { el.value = text; return; }
-  for (let i = 0; i < text.length; i += 3) { if (!state.demo) return; el.value = text.slice(0, i + 3); el.scrollTop = el.scrollHeight; await sleep(26); }
+  for (let i = 0; i < text.length; i += 3) { if (!alive()) return; el.value = text.slice(0, i + 3); el.scrollTop = el.scrollHeight; await sleep(26); }
 }
 export async function playDemo() {
   if (state.demo) return;
+  const run = ++demoRun;
   state.demo = true;
   document.body.classList.add('demo-running');
   const pace = state.fast ? 0.05 : 1;
   await newInterview('demo');
+  if (run !== demoRun) return;
+  const sid = state.session.id;
+  // The run is alive only while it is the current run and the reader is still on its interview.
+  const alive = () => run === demoRun && state.demo && state.session?.id === sid && location.pathname === `/interview/${sid}`;
   let guard = 0;
-  while (state.demo && state.session.stage !== 'results' && guard++ < 40) {
+  while (alive() && state.session.stage !== 'results' && guard++ < 40) {
     await sleep((state.session.stage === 'crux' ? 3400 : 1900) * pace);
-    if (!state.demo) break;
-    const inp = await api(`/api/sessions/${encodeURIComponent(state.session.id)}/persona-next`);
-    if (inp.done) break;
+    if (!alive()) break;
+    const inp = await api(`/api/sessions/${encodeURIComponent(sid)}/persona-next`);
+    if (inp.done || !alive()) break;
     if (state.session.stage === 'confirm') {
       for (const [id, v] of Object.entries(inp.statuses || {})) {
         state.statuses[id] = v;
@@ -311,6 +333,7 @@ export async function playDemo() {
         await sleep(700 * pace);
       }
       await sleep(1600 * pace);
+      if (!alive()) break;
       await send({ statuses: inp.statuses });
       continue;
     }
@@ -318,12 +341,13 @@ export async function playDemo() {
       const chip = root.querySelector(`.chip[data-choice="${CSS.escape(inp.choice)}"]`);
       chip?.classList.add('pressed');
     }
-    if (inp.text) await typeInto(inp.text);
-    if (!state.demo) break;
+    if (inp.text) await typeInto(inp.text, alive);
+    if (!alive()) break;
     await sleep(800 * pace);
+    if (!alive()) break;
     await send(inp);
   }
-  const done = state.demo && state.session.stage === 'results';
-  stopDemo();
-  if (done) { await sleep(1200 * pace); window.__navigate(`/brief/${state.session.id}`); }
+  const done = alive() && state.session.stage === 'results';
+  if (run === demoRun) stopDemo();
+  if (done) { await sleep(1200 * pace); if (location.pathname === `/interview/${sid}`) window.__navigate(`/brief/${sid}`); }
 }
