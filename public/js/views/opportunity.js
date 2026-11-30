@@ -615,6 +615,14 @@ export async function render(host, { id, query = {} } = {}) {
     </div>
     <div class="op-sticky" id="op-sticky" hidden>${stickyHtml(x)}</div>`;
   $('#op-memo', host)?.addEventListener('click', () => { downloadMemo(x); toast('Decision memo downloaded (Markdown)'); });
+  // The map draws only the top of the shortlist; for any other option say so here rather than open a map without it.
+  api('/api/config').then((cfg) => {
+    const max = cfg?.shortlist?.max_map_options;
+    const onMap = x.shortlist_rank && (!max || x.shortlist_rank <= max);
+    const btn = $('.op-mapbtn', host);
+    if (onMap || !btn || !max) return;
+    btn.outerHTML = `<span class="btn sm op-mapbtn is-off" title="The map draws the top ${max} of your shortlist, so it stays readable; this option's paths are under “How it connects” below">${icon('map')}<span>Not on the map</span></span>`;
+  }).catch(() => {});
 
   // ----- wiring -----
   const wireMore = (root) => $$('.op-more', root).forEach((b) => b.addEventListener('click', () => {
