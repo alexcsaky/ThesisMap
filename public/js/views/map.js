@@ -13,7 +13,7 @@ const COLS = [
   { kind: 'option', title: 'Options', sub: 'Gate first, then fit' },
 ];
 const BELIEF_KIND = { goal: 'Goal', worry: 'How it goes wrong', crux: 'Crux answer', crux_reason: 'Your reason', past_grants: 'Past grants' };
-const TEMPLATE_STATUS = { confirmed: 'You confirmed it fits', partly: 'You said it partly fits', inferred_unconfirmed: 'Inferred, not confirmed' };
+const TEMPLATE_STATUS = { confirmed: 'You confirmed it fits', partly: 'You said it partly fits', inferred_unconfirmed: 'Suggested by the tool, not marked', own: 'Your own chain' };
 const STANCE_SHORT = { agree: 'Agrees', emphasised: 'Agrees, stresses it', partly: 'Partly differs', depart: 'Differs', reject_framing: 'Rejects the framing', unanswered: 'Not asked', skipped: 'Skipped' };
 const STANCE_ORDER = ['agree', 'emphasised', 'partly', 'depart', 'reject_framing', 'unanswered'];
 const NARROW_CANVAS = 680;

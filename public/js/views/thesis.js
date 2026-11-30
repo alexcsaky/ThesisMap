@@ -363,7 +363,7 @@ function drawPanel(s) {
 
   // threat models: before confirmation show the matches (inference); after, the funder's marked status
   const confirmed = s.funder.templates || [];
-  const STATUS = { confirmed: 'Fits', partly: 'Partly fits', rejected: "Doesn't fit", own: 'Your own chain' };
+  const STATUS = { confirmed: 'Fits', partly: 'Partly fits', rejected: "Doesn't fit", own: 'Your own chain', inferred_unconfirmed: 'Not marked' };
   let tm = '';
   if (confirmed.length) {
     tm = confirmed.map((ft) => item(`tm:${ft.id}:${ft.status}`, `<div class="tm-mini${ft.status === 'rejected' ? ' is-rejected' : ''}"><span class="tm-name">${esc(templateName(ft.id))}</span><span class="badge outline">${esc(STATUS[ft.status] || ft.status)}</span></div>`)).join('');
@@ -439,10 +439,12 @@ function summaryHtml(s) {
   const q = (k) => s.statements.filter((x) => x.kind === k).map((x) => `<div class="quote words">${esc(x.text)}</div>`).join('');
   const m = s.funder.money || {};
   const c = s.funder.constraints || {};
-  const STATUS = { confirmed: 'fits', partly: 'partly fits', rejected: "doesn't fit", own: 'your own chain' };
+  const STATUS = { confirmed: 'fits', partly: 'partly fits', rejected: "doesn't fit", own: 'your own chain', inferred_unconfirmed: 'suggested by the tool, not marked by you' };
   // Money is easy to misread from free text, so the figures read are shown first, with the words they were read from.
-  const gsSt = s.statements.filter((x) => x.kind === 'grant_size').at(-1);
-  const bdSt = s.statements.filter((x) => x.kind === 'budget').at(-1);
+  // Cite the statement each figure was last read from (a correction, once there is one), using the money inferences' basis.
+  const moneyFrom = (re) => { const inf = (s.inferences || []).filter((x) => x.kind === 'money' && re.test(x.text || '')).at(-1); const id = inf?.basis?.[0]; return id ? s.statements.find((x) => x.id === id) : null; };
+  const gsSt = moneyFrom(/typical grant/i) || s.statements.filter((x) => x.kind === 'grant_size').at(-1);
+  const bdSt = moneyFrom(/budget/i) || s.statements.filter((x) => x.kind === 'budget').at(-1);
   const moneyCheck = (m.typical_grant?.best || m.total_budget) ? `<div class="sum-money" role="note">${icon('info')}<div><b>Check these figures before going on.</b> I read a typical grant of <b>${money(m.typical_grant?.best)}</b> (range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)})${gsSt ? ` from <span class="quote-inline">${esc(gsSt.text)}</span>` : ''}, and a budget of <b>${money(m.total_budget)}</b>${bdSt ? ` from <span class="quote-inline">${esc(bdSt.text)}</span>` : ''}. If either is wrong, type the right figure, for example “typical grant 30k”.</div></div>` : '';
   return `${moneyCheck}<div class="sum-grid">
     <div><div class="overline">You want to change</div>${q('goal')}</div>

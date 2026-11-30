@@ -6,7 +6,7 @@ import { href, navigate, toast, startDemo, STAGE_LABEL } from '../shell.js';
 
 const FILTER_KEY = 'thesismap.decisions.filter';
 const LIST_CAP = 8;
-const MARK_LABEL = { fits: 'Fits', partly: 'Partly', no: 'Does not fit' };
+const MARK_LABEL = { fits: 'Fits', partly: 'Partly', no: 'Does not fit', rejected: 'Does not fit', own: 'Own chain', inferred_unconfirmed: 'Not marked' };
 const STATEMENT_LABEL = { goal: 'Goal', worry: 'How it goes wrong', crux: 'Crux answer', crux_reason: 'Reasoning', past_grants: 'Past grants', grant_size: 'Grant size', budget: 'Budget', constraints: 'Constraints', first_read: 'First read', own_chain: 'Your own chain' };
 
 const dlName = (id) => `thesismap-${String(id).replace(/[^\w-]/g, '')}.json`;

@@ -22,7 +22,7 @@ export async function thesisReport() {
   }
 
   L.push('## Threat models (tool inference, confirmed by the funder)', '');
-  const STATUS = { confirmed: 'fits', partly: 'partly fits', rejected: 'does not fit', own: 'their own chain' };
+  const STATUS = { confirmed: 'fits', partly: 'partly fits', rejected: 'does not fit', own: 'their own chain', inferred_unconfirmed: 'suggested by the tool, not marked by the funder' };
   for (const t of s.funder.templates) L.push(`- ${templateName(t.id)}: ${STATUS[t.status] || t.status}`);
   L.push('');
 
