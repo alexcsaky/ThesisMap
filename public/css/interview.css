@@ -129,3 +129,6 @@ body.demo-running .iv-cover .kicker::after { content: ' · playing'; color: var(
 .side-inf { position: relative; }
 .side-inf::before { content: '◇'; position: absolute; left: -1.05rem; top: .05rem; color: var(--accent); font-size: .7rem; }
 .iv-side .inference.side-inf { border-left: 0; padding-left: 0; margin-left: 1rem; }
+
+.iv-or { font-size: var(--fs-s); color: var(--ink-2); margin: -.6rem 0 1.4rem; }
+.linkish { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }

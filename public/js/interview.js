@@ -68,6 +68,7 @@ function draw({ initial = false } = {}) {
     <p class="kicker"><span class="acc">ThesisMap</span> · ${s.persona ? 'Demo persona · ' : ''}${esc(fmtDate(s.created_at))}</p>
     <h1 class="iv-title">Your giving thesis</h1>
     <p class="iv-dek">${started ? 'Notes towards your brief. Each answer is kept in your own words and becomes the opening pages of the document.' : 'A short interview of about eleven questions. Your answers, in your own words, become the opening pages of a brief: how you think AI goes wrong, where you depart from the standard argument, and the open funding asks most likely to produce the change you want.'}</p>
+    ${!started && !state.demo ? '<p class="iv-or sans">Or <button type="button" class="linkish" id="iv-watch">watch a fictional funder answer</button> through the same interview, about seventy seconds.</p>' : ''}
     <ol class="iv-steps" aria-label="Progress">${STAGE_ORDER.map((k) => `<li class="${doneKeys.has(k) ? 'done' : ''}${stageKey(s.stage) === k ? ' now' : ''}"><span>${esc({ goal: 'Aim', worry: 'Story', confirm: 'Models', crux: 'Cruxes', past: 'Lessons', money: 'Money', summary: 'Read-back', first_read: 'Sealed note' }[k])}</span></li>`).join('')}</ol>
     ${p ? `<p class="iv-progress label">Question ${p.step} of ${p.of}${lt.card?.type === 'crux' ? ` · crux ${lt.card.n} of ${lt.card.of}` : ''} · any question can be skipped</p>` : ''}`;
   $('#iv-pages', root).innerHTML = pagesHtml(s);
@@ -245,6 +246,7 @@ function inferencesHtml(s) {
 
 // ---------- events ----------
 function wireCurrent() {
+  $('#iv-watch', root)?.addEventListener('click', () => playDemo());
   const form = $('#iv-form', root);
   const input = $('#iv-input', root);
   form?.addEventListener('submit', (e) => { e.preventDefault(); const t = input.value.trim(); if (t) send({ text: t }); });
