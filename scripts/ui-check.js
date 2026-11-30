@@ -6,6 +6,7 @@
 //   node scripts/ui-check.js            # starts its own server on a spare port, Claude key unset
 //   BASE=http://localhost:3000 node scripts/ui-check.js   # use a running server instead
 //   node scripts/ui-check.js --quick    # desktop light only
+//   node scripts/ui-check.js --no-hand  # skip the three typed-in funders (scripts/hand-test.js) at the end of a full run
 //   node scripts/ui-check.js --video    # also record docs/overnight/walkthrough.webm of the desktop run
 //   AXE=/path/to/axe.min.js node scripts/ui-check.js   # also run axe-core (WCAG 2.1 AA) on every screen; not a dependency
 import { spawn } from 'node:child_process';
@@ -313,6 +314,20 @@ async function sweep(browser, base, sid, device, theme) {
       await sweep(browser, srv.base, sid, 'phone', 'light');
       await sweep(browser, srv.base, sid, 'phone', 'dark');
       await safetyProbe(browser, srv.base, sid);
+      // Three funders who type their own words (scripts/hand-test.js), on the same server. --no-hand skips them.
+      if (!args.has('--no-hand')) {
+        log('\nhand test: three typed-in funders');
+        // Asynchronous, so this process keeps draining the server's output pipes while the funders play.
+        const r = await new Promise((resolve) => {
+          const c = spawn(process.execPath, [join(ROOT, 'scripts', 'hand-test.js')], { env: { ...process.env, BASE: srv.base }, stdio: ['ignore', 'pipe', 'pipe'] });
+          let stdout = ''; c.stdout.on('data', (d) => { stdout += d; }); c.stderr.on('data', (d) => { stdout += d; });
+          const t = setTimeout(() => c.kill(), 600000);
+          c.on('close', (status) => { clearTimeout(t); resolve({ status, stdout }); });
+        });
+        const lines = (r.stdout || '').split('\n').filter((l) => /^\s+[✓✗]/.test(l));
+        lines.forEach((l) => log(l));
+        if (r.status !== 0) fail(`hand test failed (${lines.filter((l) => l.includes('✗')).length} problem(s))`);
+      }
     }
   } catch (e) {
     fail(`run aborted: ${e.message}`);
