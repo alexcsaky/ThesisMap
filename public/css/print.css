@@ -96,3 +96,7 @@ table.pipe tbody tr { cursor: auto; }
 :is(body.print-brief, .pack-brief) .paper .sec-p-summary .doc-body p { -webkit-line-clamp: 2; }
 :is(body.print-brief, .pack-brief) .paper .align-path blockquote.words { margin: 4pt 0; }
 :is(body.print-brief, .pack-brief) .paper .checklist li { padding-top: 3pt; padding-bottom: 3pt; }
+
+/* At A4 width the narrow-screen pane switch would apply: the printed mandate is always the document. */
+.mandate-grid .mandate-doc { display: block !important; }
+.pane-switch { display: none !important; }

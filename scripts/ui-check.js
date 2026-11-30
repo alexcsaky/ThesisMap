@@ -241,6 +241,11 @@ async function firstContext(c, videoDir) {
       .catch((e) => { throw new Error(`demo did not reach results in ${DEMO_TIMEOUT / 1000} s (${firstLine(e)})`); });
     sessionId = await page.evaluate(() => window.thesismap.state.session.id);
     await visit(page, cur, c.name, '01', 'mandate', '#/mandate');
+    // The signed mandate must print as the document (at A4 width the narrow-screen pane switch once hid it).
+    await page.emulateMedia({ media: 'print' });
+    const printed = await page.evaluate(() => document.querySelector('.mandate-doc')?.innerText.length || 0);
+    await page.emulateMedia({ media: null });
+    if (printed < 500) throw new Error(`the mandate prints almost empty (${printed} characters)`);
   } catch (e) { mark(c.name, 'mandate', 'FAIL', firstLine(e)); }
   if (sessionId) await runViews(page, cur, c.name, true, sessionId);
   await ctx.close();
