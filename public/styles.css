@@ -177,6 +177,10 @@ body[data-demo="running"] #btn-demo { color: var(--pass); }
 /* words: the funder's own sentences */
 .node.word .card { fill: var(--raise); stroke: color-mix(in srgb, var(--ink) 14%, transparent); }
 .node.word .qmark { font: 400 34px var(--serif) !important; fill: color-mix(in srgb, var(--ink) 18%, transparent) !important; }
+.node.word .ph { fill: var(--tm); opacity: .16; animation: ph-in 1.6s ease both; }
+.node.word .ph-u { fill: var(--tm); opacity: .9; animation: ph-u-in 1.6s ease both; }
+@keyframes ph-in { 0% { opacity: 0; } 35% { opacity: .42; } 100% { opacity: .16; } }
+@keyframes ph-u-in { 0% { opacity: 0; } 100% { opacity: .9; } }
 .node.word .w-k { font: 650 10px var(--sans) !important; letter-spacing: .08em; fill: var(--ink-3) !important; }
 .node.word .w-t { font: 400 15px var(--serif) !important; fill: var(--ink) !important; }
 .node.word.landing .card { animation: land 2s ease both; }
@@ -423,7 +427,7 @@ body[data-busy] .composer { opacity: .7; }
 .mk-sw { display: inline-block; width: 12px; height: 4px; border-radius: 2px; flex: none; margin-right: 4px; vertical-align: middle; }
 .mk-one { margin: 4px 0; font-size: 12.5px; color: var(--ink-2); }
 .mk-ph { margin: 4px 0 8px; font-size: 12.5px; color: var(--ink-3); }
-.mk-ph q { color: var(--ink); background: color-mix(in srgb, var(--unknown) 16%, transparent); border-radius: 3px; padding: 0 3px; }
+.mk-ph q { color: var(--ink); background: color-mix(in srgb, var(--tm) 16%, transparent); box-shadow: inset 0 -1.6px 0 var(--tm); border-radius: 3px 3px 0 0; padding: 0 3px; }
 .mk-why { margin: 0 0 8px; font-size: 12px; color: var(--ink-3); }
 .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: var(--surface); }
 .seg button { border: 0; background: none; padding: 5px 12px; font-size: 12.5px; font-weight: 550; color: var(--ink-2); }
@@ -577,6 +581,8 @@ a.src::after { content: ' ↗'; }
 .endpoints dd { margin: 2px 0 0 0; font-size: 12.5px; color: var(--ink-3); }
 .verb { display: inline-block; min-width: 42px; font: 700 10.5px var(--sans); letter-spacing: .06em; color: var(--research); }
 .lg-fr { margin: 4px 0 14px; }
+
+.flyer { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; background: var(--raise); border: 1.5px solid var(--focus); border-radius: 10px; padding: 10px 14px; font: 400 15px/1.45 var(--serif); color: var(--ink); box-shadow: var(--shadow); max-height: 180px; overflow: hidden; will-change: transform, width, opacity; }
 
 /* ------------------------------------------------------------------ toasts */
 .toasts { position: fixed; bottom: 22px; left: calc(50% + var(--rail) / 2); transform: translateX(-50%); z-index: 60; display: grid; gap: 8px; width: min(520px, calc(100% - 32px)); pointer-events: none; }

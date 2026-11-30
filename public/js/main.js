@@ -197,9 +197,13 @@ const actions = {
     setBusy(true);
     const before = state.session.statements.length;
     const sealing = state.session.stage === 'first_read';
+    const ta = $('#input');
+    const from = ta && input.text && !input.choice ? ta.getBoundingClientRect() : null;
+    const typed = from ? ta.value : null;
+    if (from) ta.value = '';
     try {
       state.session = await api(`/api/sessions/${state.session.id}/reply`, { method: 'POST', body: input });
-    } catch (e) { toast(e.message, 'error'); setBusy(false); return; }
+    } catch (e) { toast(e.message, 'error'); setBusy(false); if (from) ta.value = typed; return; }
     setBusy(false);
     const added = state.session.statements.slice(before);
     const newest = added.filter((x) => x.kind !== 'first_read').at(-1);
@@ -210,9 +214,11 @@ const actions = {
       return;
     }
     await loadLive();
+    const landing = state.landing;
     renderDock(state);
     const f = cruxFocus();
-    draw({ frame: { bandsTo: 'steps', focus: f ? `s:${f.template}:${f.step}` : state.landing || null } });
+    draw({ frame: { bandsTo: 'steps', focus: f ? `s:${f.template}:${f.step}` : landing || null } });
+    if (from && landing && newest?.text === typed && !isPhone()) flyIntoMap(typed, from, landing);
     focusInput();
   },
   marks() { draw(); },
@@ -244,6 +250,31 @@ const actions = {
   privateChanged() { if (state.results) loadResults({ quiet: true }); },
   node: onNode,
 };
+
+// Moment one: the answer leaves the question box and settles onto the map in the funder's own words.
+function flyIntoMap(text, from, nodeId) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const target = () => document.querySelector(`#nodes g[data-id="${CSS.escape(nodeId)}"]`)?.getBoundingClientRect();
+  if (!target()) return;
+  const ghost = document.createElement('div');
+  ghost.className = 'flyer';
+  ghost.setAttribute('aria-hidden', 'true');
+  ghost.textContent = text;
+  document.body.appendChild(ghost);
+  const t0 = performance.now(), dur = 900;
+  const ease = (t) => 1 - (1 - t) ** 3;
+  const step = (now) => {
+    const t = Math.min(1, (now - t0) / dur), e = ease(t);
+    const to = target() || from;
+    const x = from.left + (to.left - from.left) * e, y = from.top + (to.top - from.top) * e;
+    const w = from.width + (to.width - from.width) * e;
+    ghost.style.transform = `translate(${x}px, ${y}px)`;
+    ghost.style.width = `${w}px`;
+    ghost.style.opacity = String(t < 0.75 ? 1 : 1 - (t - 0.75) / 0.25);
+    if (t < 1) requestAnimationFrame(step); else ghost.remove();
+  };
+  requestAnimationFrame(step);
+}
 
 async function sealMoment() {
   const dock = $('#dock');

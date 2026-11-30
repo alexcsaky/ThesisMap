@@ -100,6 +100,33 @@ export function layout(p) {
     ty += groupH + 40;
   }
 
+  // Mark the exact phrases each threat model rests on, inside the funder's own cards (positions per line).
+  for (const e of base.edges) {
+    const wn = byId[e.from];
+    if (e.kind !== 'matched' || !wn || wn.kind !== 'word' || !byId[e.to]) continue;
+    const joined = wn.lines.join(' ').toLowerCase();
+    const starts = [];
+    let acc = 0;
+    for (const l of wn.lines) { starts.push(acc); acc += l.length + 1; }
+    wn.marks ||= [];
+    for (const ph of e.phrases || []) {
+      const needle = String(ph).toLowerCase().replace(/\s+/g, ' ').trim();
+      if (!needle) continue;
+      let at = joined.indexOf(needle);
+      while (at >= 0) {
+        const end = at + needle.length;
+        wn.lines.forEach((line, li) => {
+          const a = Math.max(at, starts[li]), b = Math.min(end, starts[li] + line.length);
+          if (a < b) {
+            const pre = line.slice(0, a - starts[li]), seg = line.slice(a - starts[li], b - starts[li]);
+            wn.marks.push({ li, x: textWidth(pre, FONT.word), w: textWidth(seg, FONT.word), template: byId[e.to].template });
+          }
+        });
+        at = joined.indexOf(needle, end);
+      }
+    }
+  }
+
   // edges from words to threat models and to steps
   for (const e of base.edges) {
     if (!byId[e.from] || !byId[e.to]) continue;

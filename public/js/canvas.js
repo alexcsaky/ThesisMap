@@ -187,7 +187,8 @@ function nodeHtml(n, ctx) {
         k = lbl ? `On “${clampLines(wrapText(lbl, '600 10.5px "Inter Variable", sans-serif', w - 110), 1)[0]}” · ${clock(st.at)}` : k;
       } else if (st.kind === 'crux_reason') k = `Your reasoning · ${clock(st.at)}`;
       else if (st.kind !== 'goal' && st.kind !== 'worry') k = `${KIND_LABEL[st.kind] || st.kind} · ${clock(st.at)}`;
-      return `<rect class="card" width="${w}" height="${h}" rx="10"/>
+      const marks = (n.marks || []).map((m) => `<rect class="ph" x="${(26 + m.x - 1).toFixed(1)}" y="${50 + m.li * 21 - 14}" width="${(m.w + 2).toFixed(1)}" height="19" rx="3" style="--tm:${tmColour(m.template)}"/><rect class="ph-u" x="${(26 + m.x).toFixed(1)}" y="${50 + m.li * 21 + 4}" width="${m.w.toFixed(1)}" height="1.6" style="--tm:${tmColour(m.template)}"/>`).join('');
+      return `<rect class="card" width="${w}" height="${h}" rx="10"/>${marks}
         <text class="qmark" x="9" y="66" aria-hidden="true">“</text>
         <text class="w-k" x="26" y="24">${esc(k.toUpperCase())}</text>
         <text class="w-t" x="26" y="50">${tspans(n.lines, 26, 21)}</text>`;
@@ -290,7 +291,7 @@ function nodeHtml(n, ctx) {
         <g class="seal big" transform="translate(${w / 2},${cy})" aria-hidden="true"><rect x="-11" y="-4" width="22" height="17" rx="3"/><path d="M-6.5,-4 v-5 a6.5,6.5 0 0 1 13,0 v5"/></g>
         <text class="sd-t" x="${w / 2}" y="${cy + 46}" text-anchor="middle">${esc(msg)}</text>
         <text class="sd-s" x="${w / 2}" y="${cy + 68}" text-anchor="middle">${tspans(wrapText(sub, '400 12.5px "Inter Variable", sans-serif', w - 60), w / 2, 17)}</text>
-        ${count ? `<text class="sd-c" x="${w / 2}" y="${cy + 120}" text-anchor="middle">${count} open asks from Manifund and grantmaking.ai wait behind it</text>` : ''}`;
+        ${count ? `<text class="sd-c" x="${w / 2}" y="${cy + 116}" text-anchor="middle">${tspans(wrapText(`${count} open asks from Manifund and grantmaking.ai wait behind it`, '600 11.5px "Inter Variable", sans-serif', w - 60), w / 2, 16)}</text>` : ''}`;
     }
     default: return '';
   }
@@ -573,7 +574,7 @@ export function autoFrame({ all = false, focus = null, bandsTo = null, minK = 0.
   const y0 = E.y + 40, y1 = E.y + E.h;
   let k = Math.min(1.1, aw / (x1 - x0), ah / (y1 - y0));
   let cy = (y0 + y1) / 2;
-  if (k >= 1.1 * 0.999) cy = y0 - 40 + ah / k / 2; // small content: anchor it to the top like a page, not floating mid-screen
+  if ((y1 - y0) * k <= ah) cy = y0 - 40 + ah / k / 2; // content shorter than the screen: anchor it to the top like a page
   const kW = Math.min(1.1, aw / (x1 - x0));
   if (!all && k < minK) {
     k = Math.max(Math.min(kW, minK), Math.min(kW, 0.9));

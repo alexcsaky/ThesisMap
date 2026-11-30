@@ -82,7 +82,7 @@ function questionHtml(s, q, lt, state) {
   }
   if (c?.type === 'template_confirm') {
     return `${remind}<div class="infer-k">Tool inference</div><p class="q-lead">${esc(q.text.replace(/^Tool inference:\s*(\w)/, (m, c) => c.toUpperCase()))}</p>
-      <ul class="marks">${c.options.map((o) => `<li class="mark" data-id="${esc(o.id)}">
+      <ul class="marks">${c.options.map((o) => `<li class="mark" data-id="${esc(o.id)}" style="--tm:var(--tm-${tmI(o.id)})">
         <div class="mk-head"><span class="mk-sw" style="background:var(--tm-${tmI(o.id)})" aria-hidden="true"></span><b>${esc(o.name)}</b><span class="mk-score">match ${pct(o.score)}%</span></div>
         <p class="mk-one">${esc(o.one_line || '')}</p>
         <p class="mk-ph">${o.phrases.length ? `Rests on your words: ${o.phrases.map((p) => `<q>${esc(p)}</q>`).join(' ')}` : 'No direct overlap with your words.'}</p>
