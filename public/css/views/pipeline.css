@@ -290,3 +290,5 @@
   .pl-table td.c-claims .pl-twrap2 { grid-auto-flow: column; align-items: center; gap: 8px; }
 }
 .pl-kw { margin-top: 2px; font-size: 11.5px; line-height: 16px; color: var(--muted); }
+.pl-excl { display: inline-flex; align-items: center; gap: 4px; color: var(--warn); }
+.pl-excl svg { width: 13px; height: 13px; }

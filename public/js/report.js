@@ -1,7 +1,7 @@
 // Thesis report: one Markdown document for a funding committee. Built from the session, the results and the pipeline
 // rows the app already has; the funder's words are quoted verbatim and the tool's inferences are labelled.
 import { money, fmtDate, fmtDateTime, stanceLabel, isGateException } from './util.js';
-import { state, getResults, templateName, listingsFetchedAt } from './api.js';
+import { state, getResults, templateName, listingsFetchedAt, filtersInForce } from './api.js';
 
 const q = (t) => String(t || '').split('\n').map((l) => `> ${l}`).join('\n');
 const pct = (x) => Math.round((x || 0) * 100);
@@ -38,7 +38,7 @@ export async function thesisReport() {
   }
 
   const m = s.funder.money || {};
-  L.push('## Money and constraints', '', `- Typical grant ${money(m.typical_grant?.best)} (range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)})`, `- Budget ${money(m.total_budget)}`, `- Filters applied (tool inference): ${(s.funder.constraints?.applied || []).join('; ') || 'none'}`, '');
+  L.push('## Money and constraints', '', `- Typical grant ${money(m.typical_grant?.best)} (range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)})`, `- Budget ${money(m.total_budget)}`, `- Filters applied (tool inference): ${filtersInForce(s).join('; ') || 'none'}`, '');
 
   if (s.first_read) L.push('## First read, locked before any recommendation', '', `Recorded ${fmtDateTime(s.first_read.at)}.`, '', q(s.first_read.text), '');
   const c = r.comparison;

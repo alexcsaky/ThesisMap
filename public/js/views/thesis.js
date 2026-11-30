@@ -2,7 +2,7 @@
 // The server owns the conversation (src/elicitation.js); this view renders turns and posts replies.
 import { $, $$, esc, link, money, fmtTime, fmtDateTime, stanceLabel } from '../util.js';
 import { icon, brandMark } from '../icons.js';
-import { state, onChange, emit, reply, newSession, templateName } from '../api.js';
+import { state, onChange, emit, reply, newSession, templateName, filtersInForce } from '../api.js';
 import { toast } from '../shell.js';
 
 const PHASES = [
@@ -356,7 +356,8 @@ function drawPanel(s) {
   if (gs) money_ += item(`gs:${gs.id}`, `<div class="mo-row"><span class="mo-k">Per grant</span><span class="mo-v">${money(m.typical_grant?.best)}</span></div><div class="mo-sub muted xs">Range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)} · read from <span class="quote-inline">${esc(gs.text)}</span></div>`);
   if (bd) money_ += item(`bd:${bd.id}`, `<div class="mo-row"><span class="mo-k">Budget this year</span><span class="mo-v">${money(m.total_budget)}</span></div><div class="mo-sub muted xs">Read from <span class="quote-inline">${esc(bd.text)}</span></div>`);
   if (fx && (gs || bd)) money_ += `<div class="cx-inf mo-fx"><span class="inference-label">${icon('info')}Tool inference</span> You wrote amounts in ${/£|gbp|pound/i.test(fx[0]) ? 'pounds' : 'euros'}. Listings are in US dollars, and the figures above are your numbers read as dollars, with no conversion.</div>`;
-  if (cs) money_ += item(`cs:${cs.id}`, `<div class="mo-row"><span class="mo-k">Constraints</span></div><div class="quote words">${esc(cs.text)}</div>${(c.applied || []).length ? `<div class="cx-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span> Applied as filters: ${esc(c.applied.join('; '))}</div>` : ''}${(c.not_applied || []).length ? `<div class="mo-sub muted xs">Noted but not machine-applied: ${c.not_applied.map((x) => `<span class="quote-inline">${esc(x)}</span>`).join(' ')}</div>` : ''}`);
+  if (!cs && filtersInForce(s).length) money_ += item('cs:none', `<div class="mo-row"><span class="mo-k">Constraints</span></div><div class="cx-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span> Applied as filters, from your corrections: ${esc(filtersInForce(s).join('; '))}</div>`);
+  if (cs) money_ += item(`cs:${cs.id}`, `<div class="mo-row"><span class="mo-k">Constraints</span></div><div class="quote words">${esc(cs.text)}</div>${filtersInForce(s).length ? `<div class="cx-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span> Applied as filters: ${esc(filtersInForce(s).join('; '))}</div>` : ''}${(c.not_applied || []).length ? `<div class="mo-sub muted xs">Noted but not machine-applied: ${c.not_applied.map((x) => `<span class="quote-inline">${esc(x)}</span>`).join(' ')}</div>` : ''}`);
 
   const fr = s.first_read;
   const frHtml = fr ? item('fr', `<div class="fr-locked"><span class="lk-ic sm">${icon('lock')}</span><span><b>Locked</b> <span class="muted xs">${esc(fmtDateTime(fr.at))}</span></span></div><div class="quote words">${esc(fr.text)}</div>`, 'is-locked') : pending(s.stage === 'first_read' ? 'Waiting for your first read. It locks once recorded.' : 'Asked last, before any recommendation.');
@@ -398,7 +399,7 @@ function summaryHtml(s) {
   <div class="inference sum-inf"><div class="inference-label">${icon('sparkle')}Tool inferences</div><ul>
     ${s.funder.templates.map((t) => `<li><b>${esc(templateName(t.id))}</b>: ${esc(STATUS[t.status] || t.status)}${Object.keys(t.steps).length ? ` · positions on ${Object.keys(t.steps).length} step${Object.keys(t.steps).length > 1 ? 's' : ''}` : ''}</li>`).join('')}
     <li>Typical grant ${money(m.typical_grant?.best)} (range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)}); total budget ${money(m.total_budget)}</li>
-    <li>Filters applied: ${esc((c.applied || []).join('; ') || 'none')}</li>
+    <li>Filters applied: ${esc(filtersInForce(s).join('; ') || 'none')}</li>
   </ul></div>`;
 }
 

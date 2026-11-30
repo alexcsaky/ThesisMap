@@ -98,3 +98,16 @@ export const latestDecision = (oid) => [...(state.session?.decisions || [])].rev
 
 // When the listings were last fetched from the platforms (falls back to when the data file was built).
 export const listingsFetchedAt = (fallback) => state.status?.data?.listings_fetched_at || fallback || state.status?.data?.generated_at || null;
+
+// The filters actually in force for a thesis, read from the constraint fields the ranking uses (a correction can add
+// exclusions without updating the 'applied' wording, so never rely on that list alone).
+export function filtersInForce(session) {
+  const c = session?.funder?.constraints || {};
+  const ivName = (id) => state.library?.interventions?.find((x) => x.id === id)?.name || String(id).replace(/_/g, ' ');
+  const out = [];
+  for (const id of c.exclude_interventions || []) out.push(`Exclude ${ivName(id)} work`);
+  for (const k of c.exclude_keywords || []) out.push(`Exclude listings that mention “${k}”`);
+  if (c.organisations_only) out.push('Organisations only');
+  if (c.max_ask_usd) out.push(`Maximum ask $${Number(c.max_ask_usd).toLocaleString('en-US')}`);
+  return out;
+}

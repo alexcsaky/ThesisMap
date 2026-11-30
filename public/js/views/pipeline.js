@@ -2,7 +2,7 @@
 // Gate and fit are always separate columns; the gate comes first.
 import { $, $$, esc, money, num, fmtDate, fmtShortDate, relTime, plural, emptyState, fitMeter, gateDots, isGateException, edgeFade, coverageNote } from '../util.js';
 import { icon } from '../icons.js';
-import { getPipeline, onChange, decide, getOpportunity, state, listingsFetchedAt } from '../api.js';
+import { getPipeline, onChange, decide, getOpportunity, state, listingsFetchedAt, filtersInForce } from '../api.js';
 import { href, navigate, toast } from '../shell.js';
 
 const DAY = 86400000;
@@ -358,6 +358,7 @@ export async function render(host, { query = {} } = {}) {
         <span class="sep" aria-hidden="true"></span>
         <span><b>${num(shortlistN)}</b> shortlisted</span>
         ${p.data_as_of ? `<span class="sep" aria-hidden="true"></span><span title="${esc(fmtDate(listingsFetchedAt(p.data_as_of)))}">Data fetched ${esc(relTime(listingsFetchedAt(p.data_as_of)))}</span>` : ''}
+        ${(() => { const n = p.rows.filter((r) => r.excluded).length; const f = filtersInForce(state.session); return n ? `<span class="sep" aria-hidden="true"></span><a href="${esc(href('pipeline', null, { view: 'open' }))}" class="pl-excl" title="${esc(`Your filters: ${f.join('; ') || 'see the thesis'}. Open “All open listings” to see each excluded option and why.`)}">${icon('filter')}${num(n)} excluded by your filters</a>` : ''; })()}
       </div>
     </div>
     <div class="actions">
