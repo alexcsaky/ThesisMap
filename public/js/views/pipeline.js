@@ -288,7 +288,7 @@ export async function render(host, { query = {} } = {}) {
     </div>
     <div class="actions">
       <button class="btn" id="pl-export">${icon('download')}Export CSV</button>
-      <a class="btn" href="${esc(href('map'))}">${icon('map')}Open map</a>
+      <a class="btn" id="pl-maplink" href="${esc(href('map'))}">${icon('map')}Open map</a>
     </div>
   </div>
   ${p.fallback_used ? `<div class="callout warn pl-fallback" role="alert">${icon('warn')}<div><b>No option that fits passed the quality gate.</b> These are the closest fits, flagged: possibly low quality, but the only close match. Read each gate check before acting on one.</div></div>` : ''}
@@ -439,6 +439,11 @@ export async function render(host, { query = {} } = {}) {
     $('[data-clear-all]', host)?.addEventListener('click', clearAll);
     $$('[data-go-view]', host).forEach((b) => b.addEventListener('click', () => setView(b.dataset.goView)));
     drawFilters();
+    // The map follows the pipeline's filter: a step or threat model opens the map with that node selected.
+    const ml = $('#pl-maplink', host);
+    const node = filters.step ? `s:${filters.step}` : filters.template ? `t:${filters.template}` : null;
+    ml.href = href('map', null, node ? { node } : null);
+    ml.lastChild.textContent = node ? 'Show on the map' : 'Open map';
     syncUrl();
     remember();
   }
