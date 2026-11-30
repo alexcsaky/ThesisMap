@@ -683,7 +683,11 @@ export async function render(host, { id, query = {} } = {}) {
     const a = document.activeElement;
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(a?.tagName) || a?.isContentEditable || document.querySelector('.palette')) return;
     const to = e.key === 'j' ? nav.next : e.key === 'k' ? nav.prev : null;
-    if (to) { e.preventDefault(); navigate('pipeline', to, nav.from ? { from: nav.from } : null); }
+    if (to) { e.preventDefault(); navigate('pipeline', to, nav.from ? { from: nav.from } : null); return; }
+    // f, m, p choose Fund, Maybe or Pass in the decision form; then Enter on the focused button records it.
+    const d = { f: 'fund', m: 'maybe', p: 'pass' }[e.key];
+    const seg = d && host.querySelector(`#op-decform [data-d="${d}"]`);
+    if (seg) { e.preventDefault(); seg.click(); host.querySelector('#op-decform .op-save')?.focus(); }
   };
   document.addEventListener('keydown', onKey);
 

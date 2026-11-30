@@ -317,7 +317,7 @@ function openHelp() {
     <div class="help-body"><div><div class="pal-group">Anywhere</div>${row([mod, 'K'], 'Jump to a screen, opportunity or action')}${row(['/'], 'Search')}${row(['?'], 'Show these shortcuts')}${row(['Esc'], 'Close')}
     <div class="pal-group">Go to</div>${Object.entries(GO).map(([k, v]) => row(['g', k], ALL.find((x) => x.id === v)?.label || v)).join('')}</div>
     <div><div class="pal-group">Pipeline</div>${row(['↑', '↓'], 'Move between rows')}${row(['↵'], 'Open the option')}
-    <div class="pal-group">Opportunity</div>${row(['j'], 'Next option')}${row(['k'], 'Previous option')}
+    <div class="pal-group">Opportunity</div>${row(['j'], 'Next option')}${row(['k'], 'Previous option')}${row(['f'], 'Choose Fund')}${row(['m'], 'Choose Maybe')}${row(['p'], 'Choose Pass')}
     <div class="pal-group">Map</div>${row(['↵'], 'Select a node and trace its paths')}${row(['Esc'], 'Clear the selection')}
     <div class="pal-group">Thesis</div>${row(['↵'], 'Send your answer')}${row(['⇧', '↵'], 'New line')}</div></div>`;
   document.body.append(scrim, box);
