@@ -62,7 +62,7 @@ Checked at 06:27 PST on a fresh clone of the pushed branch: `npm test` 33 pass, 
   - Toasts ("15 open options shortlisted from 311…") sit over the band headers for 3.4 seconds and show in some screenshots; on a live screen they clear by themselves.
 - **Option titles are clamped to two lines on the map**; the sheet and shortlist show them whole. The crux fork's lane label is cut to one line ("Yours · differs (see…"); the funder's own words for that step are in full in their card and in the step sheet. The funder's words are never clamped.
 - **Pan and zoom:** a plain mouse wheel pans the map; zooming needs Ctrl or ⌘, a pinch, the + and − buttons or the keys. This suits trackpads; some mouse users expect the wheel to zoom.
-- **Phones get a guided vertical view, not the canvas.** At 760 px wide or narrower the same structure is shown as stacked sections. Tablets from 768 px get the canvas.
+- **Phones get a guided vertical view, not the canvas.** At 760 px wide or narrower the same structure is shown as stacked sections. Tablets from 768 px get the canvas. On a phone, the back-test table in Evaluate is wider than the screen: its third column (the interval bars) scrolls within the table.
 - **The research waiting state was checked visually without starting a run.** "Run research" was never clicked with Claude on (spend). The Claude-on path was checked once, for the conversation only.
 - **Local residue:** `npm run ui-check` creates demo sessions in `data/local/sessions/` (git-ignored). The log shows them; empty ones are collapsed into a count.
 - **Screenshots** are at 1× on desktop and 2× on phone, to keep the folder under 30 MB.
