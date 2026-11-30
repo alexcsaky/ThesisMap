@@ -191,3 +191,5 @@
 .tp-filters ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 2px; }
 .tp-filters li { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .tp-filters .link-btn { font-size: 12px; flex: none; }
+.sum-money { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 14px; padding: 10px 12px; border-radius: var(--r-1); background: var(--accent-soft); color: var(--ink); font-size: 13px; line-height: 19px; }
+.sum-money svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--accent-ink); }

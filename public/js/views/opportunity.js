@@ -468,7 +468,9 @@ function decideHtml(x) {
   const typical = state.session?.funder?.money?.typical_grant?.best;
   const exc = isGateException(x.gate);
   const minAsk = x.opportunity.amount?.min;
-  const ph = exc && minAsk ? minAsk : typical;
+  const ideal = x.opportunity.amount?.ideal;
+  const clampAsk = (v) => (v == null ? v : Math.max(minAsk || 0, ideal ? Math.min(v, ideal) : v));
+  const ph = exc && minAsk ? minAsk : clampAsk(typical);
   return `<section class="card op-decide" aria-labelledby="op-dec-h">
     <div class="card-head"><h2 id="op-dec-h">Your decision</h2>${d ? `<span class="op-right op-dec ${esc(d.decision)}">${esc(DEC_LABEL[d.decision] || d.decision)}</span>` : '<span class="op-right faint">Undecided</span>'}</div>
     <form class="card-body op-decform" id="op-decform">

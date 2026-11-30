@@ -245,7 +245,7 @@ function pushbackHtml(t) {
     <div class="crux-top"><span class="pb-label">${icon('flag')}Pushback</span><span class="faint xs">A known version of your position</span></div>
     <blockquote class="pb-view">${esc(d.view)}</blockquote>
     ${d.implication ? `<p class="pb-impl"><span class="muted">If that is close to yours, it would mean:</span> ${esc(d.implication)}</p>` : ''}
-    ${d.source ? `<div class="crux-src">${icon('book')}<span><span class="muted">Who argues this:</span> ${link(d.source, d.source_title || d.source)}${d.source_author ? ` <span class="muted">· ${esc(d.source_author)}</span>` : ''}</span></div>` : ''}
+    ${d.source ? `<div class="crux-src">${icon('book')}<span><span class="muted">Who argues this:</span> ${link(d.source, d.source_title || (() => { try { return new URL(d.source).hostname.replace(/^www\./, ''); } catch { return d.source; } })())}${d.source_author ? ` <span class="muted">· ${esc(d.source_author)}</span>` : ''}</span></div>` : ''}
   </div>
   <p class="tool-text follow">${esc(tail)}</p>`;
 }
@@ -258,7 +258,10 @@ function confirmHtml(c, live) {
   // the library does not face a wall of "0% match" cards.
   const none = (o) => !(o.score > 0) && !(o.phrases || []).length;
   const shown = c.options.filter((o) => !none(o));
-  const folded = c.options.filter(none);
+  // Library threat models the tool did not offer are still there to mark: the matching can miss what the funder means.
+  const offered = new Set(c.options.map((o) => o.id));
+  const notOffered = (state.library?.templates || []).filter((t) => !offered.has(t.id)).map((t) => ({ id: t.id, name: t.name, one_line: t.one_line || '', score: 0, phrases: [] }));
+  const folded = [...c.options.filter(none), ...notOffered];
   const optHtml = (o) => `<div class="tm-opt" data-id="${esc(o.id)}">
       <div class="tm-row"><span class="tm-name">${esc(o.name)}</span><span class="tm-score" title="How closely your words match this threat model">${icon('target')}${Math.round(o.score * 100)}% match</span></div>
       <p class="tm-line">${esc(o.one_line || '')}</p>
@@ -270,7 +273,7 @@ function confirmHtml(c, live) {
   return `${weak}<div class="th-card confirm-card">
     <div class="inference-label">${icon('sparkle')}Tool inference</div>
     ${shown.map(optHtml).join('')}
-    ${folded.length ? `<details class="disclose tm-folded"><summary>${folded.length} other threat model${folded.length === 1 ? '' : 's'} with no overlap with your words</summary>${folded.map(optHtml).join('')}</details>` : ''}
+    ${folded.length ? `<details class="disclose tm-folded"${live && Object.keys(state.statuses || {}).some((id) => folded.some((o) => o.id === id)) ? ' open' : ''}><summary>${shown.length ? `Add one the tool did not offer: ${folded.length} more in the library` : `${folded.length} other threat model${folded.length === 1 ? '' : 's'} with no overlap with your words`}</summary>${folded.map(optHtml).join('')}</details>` : ''}
     ${live ? `<div class="confirm-actions">${ownFirst
       ? `<button type="button" class="btn primary" id="confirm-own">None fit: use my own chain</button><button type="button" class="btn" id="confirm-go">${icon('check')}Continue with my marks</button>`
       : `<button type="button" class="btn primary" id="confirm-go">${icon('check')}Continue</button><button type="button" class="btn" id="confirm-own">None fit: use my own chain</button>`}</div>` : ''}
@@ -388,7 +391,7 @@ function drawPanel(s) {
   if (bd) money_ += item(`bd:${bd.id}`, `<div class="mo-row"><span class="mo-k">Budget this year</span><span class="mo-v">${money(m.total_budget)}</span></div><div class="mo-sub muted xs">Read from <span class="quote-inline">${esc(bd.text)}</span></div>`);
   if (fx && (gs || bd)) money_ += `<div class="cx-inf mo-fx"><span class="inference-label">${icon('info')}Tool inference</span> You wrote amounts in ${/£|gbp|pound/i.test(fx[0]) ? 'pounds' : 'euros'}. Listings are in US dollars, and the figures above are your numbers read as dollars, with no conversion.</div>`;
   if (!cs && filterItems(s).length) money_ += item(`cs:none:${filtersInForce(s).join('|')}`, `<div class="mo-row"><span class="mo-k">Constraints</span></div>${filterListHtml(s, 'Applied as filters, from your corrections')}`);
-  if (cs) money_ += item(`cs:${cs.id}:${filtersInForce(s).join('|')}`, `<div class="mo-row"><span class="mo-k">Constraints</span></div><div class="quote words">${esc(cs.text)}</div>${filterItems(s).length ? filterListHtml(s, 'Applied as filters') : ''}${(c.not_applied || []).length ? `<div class="mo-sub muted xs">Noted but not machine-applied: ${c.not_applied.map((x) => `<span class="quote-inline">${esc(x)}</span>`).join(' ')}</div>` : ''}`);
+  if (cs) money_ += item(`cs:${cs.id}:${filtersInForce(s).join('|')}`, `<div class="mo-row"><span class="mo-k">Constraints</span></div><div class="quote words">${esc(cs.text)}</div>${filterItems(s).length ? filterListHtml(s, 'Applied as filters') : ''}${(c.not_applied || []).length ? `<div class="mo-sub muted xs">Noted but not machine-applied: ${c.not_applied.map((x) => `<span class="quote-inline">${esc(x)}</span>`).join(' ')}. To leave out a kind of work, use the Kind of work filter in the Pipeline.</div>` : ''}`);
 
   const fr = s.first_read;
   const frHtml = fr ? item('fr', `<div class="fr-locked"><span class="lk-ic sm">${icon('lock')}</span><span><b>Locked</b> <span class="muted xs">${esc(fmtDateTime(fr.at))}</span></span></div><div class="quote words">${esc(fr.text)}</div>`, 'is-locked') : pending(s.stage === 'first_read' ? 'Waiting for your first read. It locks once recorded.' : 'Asked last, before any recommendation.');
@@ -423,7 +426,11 @@ function summaryHtml(s) {
   const m = s.funder.money || {};
   const c = s.funder.constraints || {};
   const STATUS = { confirmed: 'fits', partly: 'partly fits', rejected: "doesn't fit", own: 'your own chain' };
-  return `<div class="sum-grid">
+  // Money is easy to misread from free text, so the figures read are shown first, with the words they were read from.
+  const gsSt = s.statements.filter((x) => x.kind === 'grant_size').at(-1);
+  const bdSt = s.statements.filter((x) => x.kind === 'budget').at(-1);
+  const moneyCheck = (m.typical_grant?.best || m.total_budget) ? `<div class="sum-money" role="note">${icon('info')}<div><b>Check these figures before going on.</b> I read a typical grant of <b>${money(m.typical_grant?.best)}</b> (range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)})${gsSt ? ` from <span class="quote-inline">${esc(gsSt.text)}</span>` : ''}, and a budget of <b>${money(m.total_budget)}</b>${bdSt ? ` from <span class="quote-inline">${esc(bdSt.text)}</span>` : ''}. If either is wrong, type the right figure, for example “typical grant 30k”.</div></div>` : '';
+  return `${moneyCheck}<div class="sum-grid">
     <div><div class="overline">You want to change</div>${q('goal')}</div>
     <div><div class="overline">How it goes wrong, in your words</div>${q('worry')}</div>
   </div>

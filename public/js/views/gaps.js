@@ -138,7 +138,7 @@ export async function render(host, { query }) {
         <div class="gp-sugg">${icon('info')}<span><b>Suggestions for you to check.</b> Public, professional information only, each with its source. No contact details.</span></div>
         ${g.people?.length ? `<ul class="gp-people">${groupPeople(g.people).map((grp) => grp.people.length > 1 ? `<li class="gp-person gp-group">
             <span class="gp-av gp-av-group" aria-hidden="true" title="${esc(String(grp.people.length))} people">${icon('users')}</span>
-            <div class="gp-person-b"><div class="gp-person-n">${grp.people.map((p) => esc(p.name)).join(' · ')}${grp.kind ? `<span class="gp-person-k">${esc(grp.kind)}s</span>` : ''}</div><p class="gp-person-basis full">${esc(String(grp.basis || '').replace(/^Author of /, 'Authors of '))}</p>${srcLink(grp.source_url, 'Source')}</div>
+            <div class="gp-person-b"><div class="gp-person-n">${esc(grp.people.map((p) => p.name).join(' · ').replace(/\b(\d{1,3}) · (\d{3})\b/g, '$1,$2'))}${grp.kind ? `<span class="gp-person-k">${esc(grp.kind)}s</span>` : ''}</div><p class="gp-person-basis full">${esc(String(grp.basis || '').replace(/^Author of /, 'Authors of '))}</p>${srcLink(grp.source_url, 'Source')}</div>
           </li>` : `<li class="gp-person">
             <span class="gp-av" aria-hidden="true">${esc(initials(grp.people[0].name))}</span>
             <div class="gp-person-b"><div class="gp-person-n">${esc(grp.people[0].name)}${grp.kind ? `<span class="gp-person-k">${esc(grp.kind)}</span>` : ''}</div><p class="gp-person-basis full">${esc(grp.basis)}</p>${srcLink(grp.source_url, 'Source')}</div>
