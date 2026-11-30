@@ -89,3 +89,4 @@
   4. a pasted undecodable page address got the server's plain 400: page routes now get the app, whose router says "Not found" (test updated);
   5. two esc() calls in non-HTML output (a textContent and an aria string escaped again) reverted.
   npm test 34/34, full ui-check passed.
+- Cycle 47 (04:20 PST): ui-check 1c gains two regressions from the code review: a persona-next failure mid-demo must leave the answer box usable, and typed words that look like a skip or a button label must be quoted verbatim. The old interview code fails them (the demo never stops); the new code passes.
