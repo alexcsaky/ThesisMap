@@ -497,3 +497,5 @@ a.xref:hover { text-decoration: underline; }
 
 .bar-label { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); padding-left: 0; text-indent: 0; -webkit-line-clamp: unset; overflow: visible; white-space: normal; }
 .bl-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.dec-say { font-family: var(--sans); font-size: var(--fs-s); }
