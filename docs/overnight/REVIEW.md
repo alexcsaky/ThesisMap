@@ -28,6 +28,13 @@ Timings were checked by a rehearsal at 1440×900 with no Claude key. The rehears
 6. **Moment three: Save as PDF (20 s).** Click **Save as PDF**, and in Chrome's print dialog turn off **Headers and footers** (the brief has its own). The PDF has a title page with the finding, contents, running heads, page numbers and every profile in full, each with its notes (49 A4 pages for the persona). The file name defaults to *Your giving thesis – [date]*, with the funder's name added for the demo persona.
 7. **If there is time.** Section 7: the stress test, with one computed sentence on which grants hold if a view is wrong. Section 8: kinds of work the funder's threat models call for with little open supply, with people offered only as suggestions to check. **Data & connections**: the `/api/v1/*` integration points (with a live call to the match endpoint) and the "your data · local" uploads.
 
+## Hand-over files
+
+- `docs/overnight/shots/`: 102 screenshots of every screen in demo order (01 interview to 21 Evaluation), each at desktop 1440×900 and phone 390×844, light and dark; `shots/pdf/` holds all 49 pages of the PDF as images.
+- `docs/overnight/brief.pdf`: the demo persona's brief saved as PDF (49 A4 pages).
+- `docs/overnight/walkthrough.webm`: the demo persona run at 1440×900, 92 seconds, 12 MB.
+- `docs/overnight/LOG.md`: every improvement cycle, with what was checked.
+
 ## What changed in the engine (additive only)
 
 - `GET /api/sessions`: each row keeps its fields and gains `opening` (the funder's goal statement, verbatim), `first_read_at`, `templates` and `updated_at` (`src/shelf.js`, tested in `test/shelf.test.js`).
