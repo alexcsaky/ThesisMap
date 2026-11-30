@@ -12,3 +12,5 @@
 | 6 | `TZ=America/Los_Angeles date` | PASS | Mon Nov 30 00:00:16 PST 2026 |
 
 ## Cycles
+- 00:22 — Shell committed: interview, brief (nine sections and appendix), shelf, data and evaluation companions, print stylesheet, vendored fonts, `scripts/ui-check.js` (passes: desktop and phone, light and dark, PDF). Next: review the screenshots.
+- 00:40 — Cycle 1 (review of the first screenshots): evidence card now opens at the top of a sticky margin, beside the claim; allocation bars drawn to the largest amount with values beside each bar; departure labels resized; sealed-note question capitalised; no running head on the PDF title page; duplicate money inference removed; theme icon drawn. Next: the interview's first screen and the summary at the top of the brief.

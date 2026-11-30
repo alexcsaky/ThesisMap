@@ -140,7 +140,7 @@ function setRunningHead(s) {
   const txt = `Your giving thesis · prepared for ${name} · ${fmtDate(new Date())}`.replace(/["\\]/g, '');
   let el = $('#print-head-style');
   if (!el) { el = document.createElement('style'); el.id = 'print-head-style'; document.head.appendChild(el); }
-  el.textContent = `@media print { @page :left { @top-left { content: "${txt}"; } } @page :right { @top-right { content: "${txt}"; } } }`;
+  el.textContent = `@media print { @page :left { @top-left { content: "${txt}"; } } @page :right { @top-right { content: "${txt}"; } } @page :first { @top-left { content: none; } @top-right { content: none; } } }`;
 }
 
 function contentsBlock() {
@@ -191,9 +191,9 @@ function marginInferences(s, sts) {
   const money1 = sts.some((x) => x.kind === 'grant_size' || x.kind === 'budget');
   const m = s.funder.money;
   const out = inf.map((i) => `<div class="inference"><span class="label">${esc(i.label)}</span>${esc(i.text)}${i.phrases?.length ? ` <span class="faint">On: ${i.phrases.map((p) => q(p)).join(', ')}.</span>` : ''}</div>`);
-  if (money1 && sts[0].kind === 'grant_size') out.push(`<div class="inference"><span class="label">Tool inference</span>Read as a typical grant of ${money(m.typical_grant?.best)}, range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)}.</div>`);
-  if (money1 && sts[0].kind === 'budget') out.push(`<div class="inference"><span class="label">Tool inference</span>Read as a total budget of ${money(m.total_budget)}.</div>`);
-  if (sts[0].kind === 'constraints') { const c = s.funder.constraints || {}; out.push(`<div class="inference"><span class="label">Tool inference</span>Filters applied: ${esc((c.applied || []).join('; ') || 'none')}.${c.not_applied?.length ? ` Noted but not applied by machine: ${c.not_applied.map((x) => q(x)).join(', ')}.` : ''}</div>`); }
+  if (money1 && !inf.length && sts[0].kind === 'grant_size') out.push(`<div class="inference"><span class="label">Tool inference</span>Read as a typical grant of ${money(m.typical_grant?.best)}, range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)}.</div>`);
+  if (money1 && !inf.length && sts[0].kind === 'budget') out.push(`<div class="inference"><span class="label">Tool inference</span>Read as a total budget of ${money(m.total_budget)}.</div>`);
+  if (!inf.length && sts[0].kind === 'constraints') { const c = s.funder.constraints || {}; out.push(`<div class="inference"><span class="label">Tool inference</span>Filters applied: ${esc((c.applied || []).join('; ') || 'none')}.${c.not_applied?.length ? ` Noted but not applied by machine: ${c.not_applied.map((x) => q(x)).join(', ')}.` : ''}</div>`); }
   return out.join('');
 }
 

@@ -1,7 +1,7 @@
 // The interview: one question in focus, set large; the funder's earlier answers build up above it as the
 // opening pages of their brief. The server owns the conversation (src/elicitation.js); we post replies and
 // re-render what comes back.
-import { $, $$, esc, ty, link, money, api, store, sleep, fmtTime, fmtDate, fmtDateTime, q, toast } from './util.js';
+import { $, $$, esc, ty, link, money, api, store, sleep, fmtTime, fmtDate, fmtDateTime, q, toast, cap } from './util.js';
 import { state, tname } from './state.js';
 
 const SECTION = {
@@ -178,7 +178,7 @@ function currentHtml(s) {
     return `<div class="sealed is-open">
       <div class="seal open" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="5" y="10.5" width="14" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.6-1.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
       <p class="kicker acc">${esc(kick)} · a sealed note</p>
-      <h2 class="iv-qbig">${esc(t.text.replace(/^Before you see anything the tool suggests: /, ''))}</h2>
+      <h2 class="iv-qbig">${esc(cap(t.text.replace(/^Before you see anything the tool suggests: /, '')))}</h2>
       <p class="muted iv-help">Write it before the tool shows you anything. Once sealed, the note is locked and the brief sets it beside what the tool found, so you can see where your judgement and the evidence part ways.</p>
       ${composer({ placeholder: 'Name projects, organisations or kinds of work, and roughly how much', button: 'Seal this note', chips: false })}
     </div>`;

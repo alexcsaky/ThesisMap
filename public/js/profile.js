@@ -101,8 +101,8 @@ function profileHtml(x, i, s, opts = {}) {
     ${lastNote >= firstNote ? `<ol class="notes" start="${firstNote}" aria-label="Notes">${notes.slice(firstNote - 1, lastNote).map((nt) => `<li id="note-${nt.n}">${noteLine(nt)}</li>`).join('')}</ol>` : ''}`;
 
   const margin = opts.noMargin ? '' : `<div class="m-sticky">
+    <div class="m-evidence" aria-live="polite"></div>
     <div class="m-decide" data-id="${esc(x.id)}">${decideHtml(x, s)}</div>
-    <div class="m-evidence" aria-live="polite"><div class="m-note faint">Select a note number to see its evidence here.</div></div>
     <div class="m-research">${researchMargin(x)}</div>
     ${relHtml(x)}
   </div>`;
@@ -243,7 +243,7 @@ function openEvidence(n) {
   $$(`.fn-ref[data-note="${n}"]`).forEach((a) => a.classList.add('active'));
   const card = $('.evidence-card', slot);
   card.classList.add('flash');
-  $('.ev-close', card).addEventListener('click', () => { slot.innerHTML = '<div class="m-note faint">Select a note number to see its evidence here.</div>'; $$('.fn-ref.active').forEach((a) => a.classList.remove('active')); });
+  $('.ev-close', card).addEventListener('click', () => { slot.innerHTML = ''; $$('.fn-ref.active').forEach((a) => a.classList.remove('active')); });
   // On a phone the margin sits beneath the profile: bring the card into view.
   if (matchMedia('(max-width: 760px)').matches) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
   card.focus({ preventScroll: true });

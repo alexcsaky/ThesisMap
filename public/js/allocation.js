@@ -9,27 +9,27 @@ export function allocationHtml(pf, s, r) {
   if (!pf || pf.status !== 'ok') return passage(`<p class="lede">${esc(pf?.note || 'No allocation could be drawn up from the options that pass the gate.')}</p>`);
   const dec = decisionsFor(s);
   const inShort = new Set(r.shortlist.map((x) => x.id));
-  const max = Math.max(pf.budget || 0, ...pf.items.map((i) => i.amount));
+  const max = Math.max(pf.remaining || 0, ...pf.items.map((i) => i.amount));
   const decMark = (id) => { const d = dec.get(id); return d ? `<span class="dec dec-${esc(d.decision)}">${esc(d.decision)}${d.amount ? ` ${money(d.amount)}` : ''}</span>` : '<span class="faint">—</span>'; };
   const stepName = (key) => { const [t, st] = String(key || '').split(':'); const tm = r.templates.find((x) => x.id === t); return tm?.steps.find((x) => x.id === st)?.label || key; };
 
   // Figure 2: one bar per grant, in ink, on a common scale of the budget.
   const rowH = 30, labelW = 0;
   const bars = pf.items.map((it, i) => {
-    const w = Math.max(0.6, (100 * it.amount) / max);
+    const w = Math.max(0.006, it.amount / max);
     const d = dec.get(it.id);
     return `<div class="bar-row${d ? ` has-dec dec-${esc(d.decision)}` : ''}" title="${esc(it.title)}: ${money(it.amount)}">
       <span class="bar-label"><span class="num faint">${i + 1}</span> ${esc(it.title)}</span>
-      <span class="bar-track"><span class="bar-area"><span class="bar" style="width:${w.toFixed(2)}%"></span></span><span class="bar-val num">${money(it.amount)}${it.co_funding_needed ? ' · co-funding needed' : ''}${d ? ` · <b>${esc(d.decision)}</b>` : ''}</span></span>
+      <span class="bar-track"><span class="bar" style="--p:${w.toFixed(4)}"></span><span class="bar-val num">${money(it.amount)}${it.co_funding_needed ? ' · co-funding needed' : ''}${d ? ` · <b>${esc(d.decision)}</b>` : ''}</span></span>
     </div>`;
   }).join('');
-  const remW = (100 * pf.remaining) / max;
+  const remW = pf.remaining / max;
   void rowH; void labelW;
   const fig2 = `<figure class="figure fig-bars" id="fig-2">
     <div class="bars" role="img" aria-label="Allocation of ${money(pf.budget)}: ${pf.items.map((it) => `${it.title} ${money(it.amount)}`).join('; ')}; unallocated ${money(pf.remaining)}">${bars}
-      <div class="bar-row remainder"><span class="bar-label">Not allocated</span><span class="bar-track"><span class="bar-area"><span class="bar" style="width:${remW.toFixed(2)}%"></span></span><span class="bar-val num">${money(pf.remaining)}</span></span></div>
+      <div class="bar-row remainder"><span class="bar-label">Not allocated</span><span class="bar-track"><span class="bar" style="--p:${remW.toFixed(4)}"></span><span class="bar-val num">${money(pf.remaining)}</span></span></div>
     </div>
-    <figcaption><span class="fig-n">Figure 2.</span> One way to spend ${money(pf.budget)} (${esc(pf.budget_source)}): ${pf.items.length} grants from options that pass the gate, drawn on a common scale. Decisions you record in the margin are marked on the bars.</figcaption>
+    <figcaption><span class="fig-n">Figure 2.</span> One way to spend ${money(pf.budget)} (${esc(pf.budget_source)}): ${pf.items.length} grants from options that pass the gate, drawn to one scale: the longest bar is the largest amount. Decisions you record in the margin are marked on the bars.</figcaption>
   </figure>`;
 
   const rows = pf.items.map((it, i) => `<tr${dec.get(it.id) ? ' class="has-dec"' : ''}><td class="num">${i + 1}</td><td>${inShort.has(it.id) ? `<a href="#${anchorOf(it.id)}">${esc(it.title)}</a>` : link(it.source_url, it.title)}<br><span class="faint small sans">${esc(stepName(it.step))}</span></td><td class="num r">${money(it.amount)}${it.co_funding_needed ? '<br><span class="faint small">co-funding needed</span>' : ''}</td><td class="num r">${Math.round(it.fit * 100)}</td><td>${esc(it.others_likely.level)}${it.others_likely.reasons.length ? `<br><span class="faint small sans">${esc(it.others_likely.reasons.join('; '))}</span>` : ''}</td><td>${decMark(it.id)}</td></tr>`).join('');
