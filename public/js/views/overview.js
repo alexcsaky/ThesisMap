@@ -2,20 +2,20 @@
 // Every figure comes from /api/sessions/:id/overview, /results or /api/status; each tile links to the list behind it.
 import { esc, money, num, plural, fmtDateTime, fmtDate, relTime, gateBadge, fitMeter, stanceLabel, DECISION, emptyState } from '../util.js';
 import { icon } from '../icons.js';
-import { state, hasFirstRead, getOverview, getResults, loadStatus } from '../api.js';
+import { state, hasFirstRead, getOverview, getResults, getPipeline, loadStatus } from '../api.js';
 import { href, startDemo, newThesis, STAGE_LABEL } from '../shell.js';
 
 export async function render(host) {
   if (!hasFirstRead()) return renderWelcome(host);
   host.innerHTML = skeleton();
-  const [ov, res] = await Promise.all([getOverview(), getResults().catch(() => null)]);
-  host.innerHTML = page(ov, res);
+  const [ov, res, pl] = await Promise.all([getOverview(), getResults().catch(() => null), getPipeline().catch(() => null)]);
+  host.innerHTML = page(ov, res, pl);
   host.querySelectorAll('tr[data-href]').forEach((tr) => tr.addEventListener('click', (e) => { if (!e.target.closest('a')) location.hash = tr.dataset.href; }));
 }
 
 const skeleton = () => `<div class="skel" style="height:30px;width:220px;margin-bottom:24px"></div><div class="ov-funnel">${'<div class="skel" style="height:112px"></div>'.repeat(4)}</div><div class="grid cols-2" style="margin-top:16px"><div class="skel" style="height:240px"></div><div class="skel" style="height:240px"></div></div>`;
 
-function page(ov, res) {
+function page(ov, res, pl) {
   const c = ov.counts;
   const s = state.session;
   const m = ov.money;
@@ -72,7 +72,8 @@ function page(ov, res) {
           <a class="ov-dec-fig is-out" href="#/pipeline?view=shortlist"><span class="badge outline">Outstanding</span><span class="n">${num(d.shortlist_outstanding)}</span><span class="xs muted">on the shortlist</span></a>
         </div>
         ${d.recent.length ? `<ul class="ov-recent">${d.recent.map((r) => `<li><span class="badge ${DECISION[r.decision]?.cls || 'neutral'}">${esc(DECISION[r.decision]?.label || r.decision)}</span><a class="truncate" href="${href('pipeline', r.opportunity_id)}">${esc(r.title)}</a><span class="num muted">${r.amount ? money(r.amount) : ''}</span><span class="xs faint">${esc(relTime(r.at))}</span></li>`).join('')}</ul>`
-          : `<div class="ov-dec-empty">${icon('decisions')}<div><b>No decisions yet.</b><br><span class="muted">Open an option and choose Fund, Maybe or Pass. Each decision is logged with the tool's rank and gate result.</span></div></div>`}
+          : ''}
+        ${nextUp(pl)}
       </div>
     </section>
   </div>
@@ -103,6 +104,16 @@ function page(ov, res) {
       ${fresh('Researched by the tool', f.researched, `of ${num(c.close_matches)} close matches${f.researched_with_claude ? ` · ${f.researched_with_claude} with Claude` : ' · rule-based, without Claude'}`, 'sparkle')}
     </div>
   </section>`;
+}
+
+// What needs attention: undecided shortlist options, the ones closing soonest first.
+function nextUp(pl) {
+  const rows = (pl?.rows || []).filter((r) => r.shortlist_rank && !r.decision);
+  if (!rows.length) return pl ? '<p class="xs muted ov-next-done">Every shortlisted option has a decision.</p>' : '';
+  const t = (r) => (r.closes_at ? Date.parse(r.closes_at) : Infinity);
+  const next = rows.sort((a, b) => t(a) - t(b) || a.shortlist_rank - b.shortlist_rank).slice(0, 4);
+  return `<div class="ov-next"><div class="ov-next-h"><span class="overline">Next to decide</span><span class="xs muted">Undecided on the shortlist, closing soonest first</span></div>
+    <ul>${next.map((r) => `<li><a href="${href('pipeline', r.id)}"><span class="ov-next-rank num">${r.shortlist_rank}</span><span class="ov-next-t truncate">${esc(r.title)}</span><span class="ov-next-c xs ${r.closes_at && t(r) - Date.now() < 14 * 864e5 ? 'is-soon' : 'muted'}">${r.closes_at ? `closes ${esc(relTime(r.closes_at))}` : 'no deadline'}</span>${icon('chevronRight')}</a></li>`).join('')}</ul></div>`;
 }
 
 function moneyRow(label, value, w, sub, to, soft = false, committed = false, budget = null) {
