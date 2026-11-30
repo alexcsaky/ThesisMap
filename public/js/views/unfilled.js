@@ -56,7 +56,7 @@ function paint() {
       <div class="ref">Unfilled mandate ${i + 1} · ${esc(g.template_name)}</div>
       <h2 id="gap-${i}">${esc(gapTitle(g))}</h2>
       <p class="doc-body" style="font-size:15px">${esc(g.what)}</p>
-      <p class="small"><b>Why it is unfilled.</b> ${esc(String(g.why_gap || '').replace(/\b1 open options? that pass\b/, '1 open option that passes').replace(/\(1 including those that fail it\)/, '(1 including any that fail it)').replace(/^0 open options that pass the quality gate address\b/, 'No open option that passes the quality gate addresses').replace(/\(0 including those that fail it\)/, '(none, even counting those that fail it)'))}${(() => { const n = state.results.shortlist.filter((x) => x.fit.paths.some((p) => p.template === g.template && p.step === g.step)).length; return n ? ` The pipeline does hold ${n} ${n === 1 ? 'opportunity' : 'opportunities'} on this step through other kinds of work; what is missing is ${esc(g.intervention_name.toLowerCase())}.` : ''; })()}</p>
+      <p class="small"><b>Why it is unfilled.</b> ${esc(whyGap(g))}${(() => { const n = state.results.shortlist.filter((x) => x.fit.paths.some((p) => p.template === g.template && p.step === g.step)).length; return n ? ` The pipeline does hold ${n} ${n === 1 ? 'opportunity' : 'opportunities'} on this step through other kinds of work; what is missing is ${esc(g.intervention_name.toLowerCase())}.` : ''; })()}</p>
       <div class="kicker" style="margin:14px 0 4px">Draft terms of reference</div>
       <ol>${g.first_steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
       <dl class="facts"><dt>Indicative cost</dt><dd>${esc(g.cost)}</dd><dt>Who could do it</dt><dd>${esc(g.profile)}</dd><dt>Search</dt><dd><a href="#/pipeline/beyond/${encodeURIComponent(g.intervention_name.toLowerCase().split(/[ (]/).slice(0, 2).join(' '))}">Search every open listing for ${esc(g.intervention_name.toLowerCase())}</a></dd><dt>Supply now</dt><dd class="num">${g.supply_passing} open ${g.supply_passing === 1 ? 'option passes' : 'options pass'} diligence; ${g.supply_any} in all, counting those that fail</dd></dl>
@@ -121,3 +121,6 @@ export function summaryHtml(gaps, { links = true } = {}) {
     </tbody></table></div>
     <p class="plain" style="margin-top:6px">“Unfilled” means no open application that passes diligence does this kind of work on this step; “elsewhere” is what public grants and papers show others doing nearby. Terms of reference are starting points, not recommendations to fund.</p></section>`;
 }
+
+// The engine's reason a gap is unfilled, in plain English (counts of zero and one read naturally).
+export const whyGap = (g) => String(g.why_gap || '').replace(/\b1 open options? that pass\b/, '1 open option that passes').replace(/\(1 including those that fail it\)/, '(1 including any that fail it)').replace(/^0 open options that pass the quality gate address\b/, 'No open option that passes the quality gate addresses').replace(/\(0 including those that fail it\)/, '(none, even counting those that fail it)');
