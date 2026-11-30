@@ -22,6 +22,11 @@ export function evidenceOf(r, dataAsOf = null) {
     fallback: !!r.fallback,
     verified_records: verified,
     applicant_claims: (o.claims || []).filter((c) => c.text).length,
+    // Statements quoted from the application by tool research to check them: also the applicant's claims, so the
+    // screens show applicant_claims + research_claims as "claimed by applicant" (one definition everywhere).
+    research_claims: (R?.claims?.claims || []).length,
+    // The track record rests only on tool research findings (passes, but nothing about the team is verified).
+    track_on_research: (() => { const v = r.gate?.verified_signals || []; return v.length > 0 && v.every((x) => /tool research/i.test(x.kind || '')); })(),
     research: R?.ran_at ? { ran_at: R.ran_at, with_claude: !!R.llm?.enabled, tally: R.claims?.tally || null } : null,
     data_as_of: dataAsOf,
   };

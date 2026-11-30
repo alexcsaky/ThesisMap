@@ -26,7 +26,8 @@ export function render(el, params) {
   if (missing.length) {
     missing.forEach((id) => tried.add(key(id)));
     el.innerHTML = head + skeleton(8);
-    Promise.allSettled(missing.map((id) => fetchItem(id))).then(() => { if (location.hash.startsWith('#/compare')) render(el, params); });
+    const asked = location.hash;
+    Promise.allSettled(missing.map((id) => fetchItem(id))).then(() => { if (location.hash === asked) render(el, params); });
     return;
   }
   const items = ids.map(findItem).filter(Boolean);

@@ -114,6 +114,7 @@ function paint() {
     const sumW = waived.reduce((a, i) => a + i.amount, 0), sumO = over.reduce((a, i) => a + i.amount, 0);
     const alt = state.results.portfolio_waiver_capped?.status === 'ok';
     const toggle = alt ? `<div class="seg" role="group" aria-label="Sizing of waived passes" style="margin-top:10px"><button type="button" data-cap="1" aria-pressed="${capWaived}">Waived passes within the ${money(limit)} ceiling</button><button type="button" data-cap="0" aria-pressed="${!capWaived}">Uncapped, as the shared allocator sizes them</button></div>` : '';
+    if (capWaived && !waived.length) return '';
     if (capWaived) {
       const base = state.results.portfolio;
       const isW = (id) => { const it = state.results.shortlist.find((y) => y.id === id); return it && gateLabel(it.gate).cls === 'unknown'; };
@@ -129,7 +130,7 @@ function paint() {
     const funded = [...latest.values()].filter((d) => d.decision === 'fund');
     const total = funded.reduce((a, d) => a + (d.amount || 0), 0);
     const inProp = funded.filter((d) => items.some((i) => i.id === d.opportunity_id)).length;
-    return `<p class="small committed">${funded.length ? `<b>Committed by the committee:</b> <span class="num">${money(total)}</span> in ${plural(funded.length, 'fund decision')} (${inProp} within the proposal), so <span class="num">${money(pf.budget - total)}</span> of the ${money(pf.budget)} budget is not yet committed. <a href="#/minutes">See the minutes</a>.` : '<b>Committed by the committee:</b> nothing yet. Fund decisions taken on the committee papers are counted here against the budget.'}</p>`;
+    return `<p class="small committed">${funded.length ? `<b>Committed by the committee:</b> <span class="num">${money(total)}</span> in ${plural(funded.length, 'fund decision')} (${inProp} within the proposal), ${total > pf.budget ? `<b style="color:var(--fail)">${money(total - pf.budget)} over the ${money(pf.budget)} budget</b>.` : `so <span class="num">${money(pf.budget - total)}</span> of the ${money(pf.budget)} budget is not yet committed.`} <a href="#/minutes">See the minutes</a>.` : '<b>Committed by the committee:</b> nothing yet. Fund decisions taken on the committee papers are counted here against the budget.'}</p>`;
   })()}
   <section class="sec" style="margin-top:32px"><div class="sec-head"><span class="no">1</span><h2>Scenario analysis</h2><span class="aside">If a belief in the mandate is wrong, which grants still hold?</span></div>
     <div class="two-col even">

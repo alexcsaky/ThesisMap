@@ -107,11 +107,11 @@ function evidenceHtml(d) {
   const w = (ev.waived_checks || []).length;
   const counts = [`${(g.pass ?? 0) - w} pass`].concat(w ? [`${w} waived (small ask)`] : [], g.fail ? [`${g.fail} fail`] : [], g.unknown ? [`${g.unknown} unknown`] : []).join(' · ');
   return `<ul class="min-ev-list">${ovLi}
-    <li>${ev.gate_passed ? (w ? '<span class="st unknown">diligence passed with waiver</span>' : '<span class="st pass">diligence passed</span>') : '<span class="st fail">diligence failed</span>'} <span class="muted tnum">${esc(counts)}</span></li>
+    <li>${ev.gate_passed ? (w ? '<span class="st unknown">diligence passed with waiver</span>' : ev.track_on_research ? '<span class="st pass">diligence passed on research</span>' : '<span class="st pass">diligence passed</span>') : '<span class="st fail">diligence failed</span>'} <span class="muted tnum">${esc(counts)}</span></li>
     ${w && ev.min_ask && d.amount && d.amount > ev.min_ask ? `<li style="color:var(--caution)">Diligence tested the minimum ask, ${esc(moneyFull(ev.min_ask))}; the decision is for ${esc(moneyFull(d.amount))}.</li>` : ''}
     ${ev.failed_checks?.length ? `<li><span class="muted">Not passed:</span> ${esc(ev.failed_checks.join('; '))}</li>` : ''}
     <li class="tnum">Fit ${ev.fit != null ? Math.round(ev.fit * 100) : '—'} <span class="muted">· ${esc(rank)}</span></li>
-    <li class="tnum">${plural(ev.verified_records ?? 0, 'verified record')} · ${plural(ev.applicant_claims ?? 0, 'applicant claim')}</li>
+    <li class="tnum">${plural(ev.verified_records ?? 0, 'verified record')} · ${plural((ev.applicant_claims ?? 0) + (ev.research_claims ?? 0), 'claim')} by the applicant${ev.research_claims ? `, ${ev.research_claims} of them checked by tool research` : ''}</li>
     ${researchLine(ev.research)}
     ${ev.fallback ? '<li><span class="st fail">fallback</span> possibly low quality, but the only close match</li>' : ''}
     ${ev.data_as_of ? `<li class="muted">Listings as fetched ${esc(dateTime(ev.data_as_of))}</li>` : ''}

@@ -49,7 +49,7 @@ export function render(el) {
       const cells = [
         ['Budget', pf ? money(pf.budget) : '—', pf ? pf.budget_source : 'no budget given'],
         ['Proposed', pf ? money(pf.allocated) : '—', pf ? `${pf.items.length} grants that passed diligence` : ''],
-        ['Committed', money(fundedAmt), `${nDec} ${nDec === 1 ? 'decision' : 'decisions'} minuted`],
+        ['Committed', money(fundedAmt), `${nDec} ${nDec === 1 ? 'opportunity' : 'opportunities'} decided${(s.decisions || []).length > nDec ? ` in ${(s.decisions || []).length} minutes` : ''}`],
         ['Most exposed belief', worst && worst.ex ? money(worst.ex) : '—', worst && worst.ex ? worst.sc.label.replace(/^If /, 'if ') : 'no belief moves the allocation'],
       ];
       return `<div class="kpis" style="margin-top:28px">${cells.map(([k, v, sub]) => `<div><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div><div class="s">${esc(sub)}</div></div>`).join('')}</div>`;
@@ -101,7 +101,7 @@ export function render(el) {
   const minutes = `<article class="sheet pack-sheet" id="pk-minutes"><div class="doc-kicker"><span>Part 7</span><span>Minutes</span></div>
     <h2 class="doc-title">Minutes</h2>
     ${decs.length ? `<div class="table-wrap"><table class="ledger"><thead><tr><th>Minute</th><th>Time</th><th>Opportunity</th><th>Decision</th><th class="r">Amount</th><th>Reason, verbatim</th><th>Evidence at the time</th></tr></thead><tbody>
-      ${decs.map((d, i) => { const e = d.evidence; return `<tr><td class="num">${i + 1}</td><td class="num nowrap">${esc(dateTime(d.at))}</td><td>${esc(d.title)}</td><td><span class="decided-tag ${esc(d.decision)}">${esc(decisionName(d.decision))}</span></td><td class="r num">${d.amount ? money(d.amount) : '—'}</td><td>${d.note ? `<span class="quote">“${esc(d.note)}”</span>` : '<span class="muted">none given</span>'}</td><td class="small">${e ? `Diligence ${e.gate_passed ? 'passed' : 'failed'} · fit ${e.fit != null ? Math.round(e.fit * 100) : '—'} · ${e.verified_records} verified, ${e.applicant_claims} claimed${e.research ? ' · researched' : ''}` : `Diligence ${d.gate_passed ? 'passed' : d.gate_passed === false ? 'failed' : '—'} · rank ${d.tool_rank ?? '—'}`}</td></tr>`; }).join('')}
+      ${decs.map((d, i) => { const e = d.evidence; return `<tr><td class="num">${i + 1}</td><td class="num nowrap">${esc(dateTime(d.at))}</td><td>${esc(d.title)}</td><td><span class="decided-tag ${esc(d.decision)}">${esc(decisionName(d.decision))}</span></td><td class="r num">${d.amount ? money(d.amount) : '—'}</td><td>${d.note ? `<span class="quote">“${esc(d.note)}”</span>` : '<span class="muted">none given</span>'}</td><td class="small">${e ? `Diligence ${e.gate_passed ? ((e.waived_checks || []).length ? 'passed with waiver' : e.track_on_research ? 'passed on research' : 'passed') : 'failed'} · fit ${e.fit != null ? Math.round(e.fit * 100) : '—'} · ${e.verified_records} verified, ${(e.applicant_claims ?? 0) + (e.research_claims ?? 0)} claimed${e.research ? ' · researched' : ''}` : `Diligence ${d.gate_passed ? 'passed' : d.gate_passed === false ? 'failed' : '—'} · rank ${d.tool_rank ?? '—'}`}</td></tr>`; }).join('')}
     </tbody></table></div>` : '<p class="empty-line">No decisions minuted yet.</p>'}
     <div class="signoff"><div>Committee chair</div><div>Date</div></div></article>`;
 

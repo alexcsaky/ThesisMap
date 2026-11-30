@@ -10,7 +10,7 @@ export const hasText = (s) => s != null && !/^(null|undefined|n\/a)?$/i.test(Str
 export const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : null);
 export const link = (u, text, cls = '') => (safeUrl(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer"${cls ? ` class="${cls}"` : ''}>${esc(text)}</a>` : esc(text));
 export const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
-export const money = (n) => (n == null || isNaN(n) ? '—' : n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}m` : n >= 1e3 ? `$${Math.round(n / 1e3)}k` : `$${Math.round(n)}`);
+export const money = (n) => (n == null || isNaN(n) ? '—' : n < 0 ? `−${money(-n)}` : n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}m` : n >= 1e3 ? `$${Math.round(n / 1e3)}k` : `$${Math.round(n)}`);
 export const moneyFull = (n) => (n == null || isNaN(n) ? '—' : `$${Math.round(n).toLocaleString('en-GB')}`);
 export const pct = (x) => (x == null || isNaN(x) ? '—' : `${Math.round(x * 100)}%`);
 export const score = (x) => (x == null || isNaN(x) ? '—' : String(Math.round(x * 100)));

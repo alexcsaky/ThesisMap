@@ -27,5 +27,17 @@ test('evidenceOf summarises gate, fit, records, claims and research', () => {
   const waived = evidenceOf({ opportunity: { amount: { min: 5000 } }, gate: { passed: true, verified_signals: [], checks: [{ id: 'track', label: 'Verified track record', result: 'pass' }] }, fit: { score: 0.5 } });
   assert.deepEqual(waived.waived_checks, ['Verified track record']);
   assert.equal(waived.min_ask, 5000);
+  assert.equal(waived.track_on_research, false);
+  assert.equal(e.research_claims, 0);
+  // Statements research quoted from the application count as the applicant's claims too; a track record resting only
+  // on research findings is flagged.
+  const res = evidenceOf({
+    opportunity: { claims: [{ text: 'a' }], _research: { ran_at: 'x', claims: { claims: [{ span: 'b' }, { span: 'c' }], tally: { supported: 2 } } } },
+    gate: { passed: true, verified_signals: [{ kind: 'claim supported by tool research' }], checks: [{ id: 'track', label: 'Verified track record', result: 'pass' }] },
+    fit: { score: 0.7 },
+  });
+  assert.equal(res.applicant_claims, 1);
+  assert.equal(res.research_claims, 2);
+  assert.equal(res.track_on_research, true);
   assert.equal(evidenceOf(null), null);
 });

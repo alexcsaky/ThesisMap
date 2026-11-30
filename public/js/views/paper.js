@@ -79,7 +79,7 @@ function repsHtml(x, fn) {
   const rec = [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])];
   const rows = [];
   const row = (a, b, c) => `<tr><td data-l="Representation"><span class="rep-t">${a}</span></td><td data-l="Status">${b}</td><td data-l="Source">${c}</td></tr>`;
-  for (const v of rec) rows.push(row(`${esc(v.text)}${v.verified_by ? `<span class="sub">${esc(v.verified_by)}</span>` : ''}`, statusMark(v.status), `Platform record${fn.ref(v.source_url, 'Platform record')}`));
+  for (const v of rec) rows.push(row(`${esc(v.text)}${v.verified_by ? `<span class="sub">${esc(v.verified_by)}</span>` : ''}`, statusMark(v.status), o.private ? `Your records${fn.ref(v.source_url, 'Your records')}` : `Platform record${fn.ref(v.source_url, 'Platform record')}`));
   for (const c of (o.claims || []).filter((c) => hasText(c.text))) rows.push(row(`<b>${esc(c.label)}.</b> ${esc(unmd(c.text))}`, claimedMark(), `Application${fn.ref(c.source_url, `Application on ${o.source_label}`)}`));
   const R = x.research;
   for (const c of R?.claims?.claims || []) {
@@ -208,7 +208,13 @@ function paint() {
   const R = state.results;
   const x = findItem(currentId);
   el.className = 'view wide';
+  if (!currentId) {
+    if (keyHandler) { document.removeEventListener('keydown', keyHandler); keyHandler = null; }
+    el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 04 · Committee paper</div><h1>Committee paper</h1></div></div><div class="empty"><h3>No opportunity in the pipeline</h3><p>Nothing close to the mandate passed diligence, and there is no close fit to show instead. Search every open listing to open a paper on any of them.</p><a class="btn" href="#/pipeline/beyond">Search beyond the pipeline</a></div>`;
+    return;
+  }
   if (!x) {
+    if (keyHandler) { document.removeEventListener('keydown', keyHandler); keyHandler = null; }
     const want = currentId;
     el.innerHTML = `<div class="paper-wrap"><article class="sheet paper">${skeleton(12)}</article></div>`;
     fetchItem(want).then(() => { if (currentId === want && location.hash.startsWith('#/paper/')) paint(); }).catch(() => {
@@ -279,7 +285,8 @@ function wire(x) {
   if (keyHandler) document.removeEventListener('keydown', keyHandler);
   const list = state.results.shortlist, idx = list.findIndex((y) => y.id === x.id);
   keyHandler = (e) => {
-    if (!location.hash.startsWith('#/paper/') || e.target.closest('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
+    // Only on this paper, and only for a paper in the pipeline (a paper outside it has no neighbours).
+    if (idx < 0 || location.hash !== `#/paper/${encodeURIComponent(x.id)}` || e.target.closest('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
     const to = e.key === ']' ? list[idx + 1] : e.key === '[' ? list[idx - 1] : null;
     if (to) { e.preventDefault(); location.hash = `#/paper/${encodeURIComponent(to.id)}`; }
   };
@@ -339,7 +346,7 @@ async function startResearch(id) {
     const r = await api(`/api/research/${encodeURIComponent(id)}`, { method: 'POST' });
     runs[id] = { started: Date.now(), state: r.state || 'queued' };
   } catch (e) { toast(e.message); return; }
-  paint();
+  if (location.hash.startsWith('#/paper/')) paint();
   const tick = setInterval(() => {
     const e = $('#r-elapsed');
     if (e && runs[id]) { const s = Math.round((Date.now() - runs[id].started) / 1000); e.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
@@ -351,9 +358,14 @@ async function startResearch(id) {
     if ($('#r-state')) $('#r-state').textContent = r.state;
     if (r.state === 'done' || r.state === 'error') {
       clearInterval(poll); clearInterval(tick);
-      const it = findItem(id);
-      if (it && r.ran_at) it.research = r;
-      toast(r.state === 'done' ? 'Research finished; the paper is updated.' : 'Research failed. The previous record is kept.');
+      // Research feeds the gate (research-supported claims, contradicted claims) and the fit, so the whole ranking
+      // is fetched again rather than patching the research record alone.
+      if (r.state === 'done') {
+        const wasExtra = !!state.extra[id];
+        await loadResults();
+        if (wasExtra) { delete state.extra[id]; await fetchItem(id).catch(() => {}); }
+      }
+      toast(r.state === 'done' ? 'Research finished; diligence, fit and the paper are updated.' : 'Research failed. The previous record is kept.');
       emit('research');
     }
   }, 4000);

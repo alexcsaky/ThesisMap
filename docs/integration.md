@@ -46,7 +46,7 @@ Returns each template with a score and the funder's phrases it rests on.
 
 - `GET /api/sessions/{id}/export`: one session (beliefs verbatim, inferences, first read, what was shown with the config used, decisions).
 - `GET /api/log/export?format=json|csv`: all sessions.
-- Each decision in a session also carries `evidence` (added 30 Nov 2026): the state of the evidence when it was taken — `gate_passed`, `gate_checks` (pass, fail, unknown, not applicable counts), `failed_checks`, `fit`, `fallback`, `verified_records`, `applicant_claims`, `research` (run date, whether Claude was used, verdict tally) and `data_as_of`. Older decisions have no `evidence`.
+- Each decision in a session also carries `evidence` (added 30 Nov 2026): the state of the evidence when it was taken — `gate_passed`, `gate_checks` (pass, fail, unknown, not applicable counts), `failed_checks`, `fit`, `fallback`, `verified_records`, `applicant_claims` (the application's own claim fields), `research_claims` (statements tool research quoted from the application to check; also the applicant's claims), `track_on_research` (the track record rests only on research findings), `waived_checks`, `min_ask`, `research` (run date, whether Claude was used, verdict tally) and `data_as_of`. Older decisions have no `evidence`.
 
 ## Any open opportunity (added 30 Nov 2026)
 
