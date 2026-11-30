@@ -103,3 +103,7 @@ table.pipe tbody tr { cursor: auto; }
 .mandate-grid .mandate-doc { display: block !important; }
 .pane-switch { display: none !important; }
 :is(body.print-brief, .pack-brief) .paper .align-path > .small { display: none; }
+
+/* Board pack tables run a little tighter on paper, so the pipeline and allocation each fit their pages. */
+.pack-sheet:not(.paper) .ledger td, .pack-sheet:not(.paper) .ledger th { font-size: 8.5pt; padding-top: 3pt; padding-bottom: 3pt; }
+.pack-sheet:not(.paper) .ledger .sub { font-size: 7.5pt; }
