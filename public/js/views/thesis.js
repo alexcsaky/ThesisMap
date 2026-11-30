@@ -399,7 +399,7 @@ function drawPanel(s) {
     ${sec('change', 'What you want to change', 'target', goals.map(wordsItem).join('') || pending('Your first answer appears here, word for word.'))}
     ${sec('wrong', 'How it goes wrong', 'warn', worries.map(wordsItem).join('') || pending('Your account of how things go wrong.'))}
     ${sec('models', 'Threat models', 'layers', tm || pending('Matched from your words once you have described how it goes wrong.'), `<span class="inference-label sec-inf">${icon('sparkle')}Tool inference</span>`)}
-    ${sec('cruxes', 'Cruxes', 'scale', cruxes || pending('Where you agree or differ with the standard argument, step by step.'))}
+    ${sec('cruxes', 'Cruxes', 'scale', cruxes || pending((s.funder?.templates || []).some((t) => t.id === 'own-chain') && !(s.funder?.templates || []).some((t) => t.id !== 'own-chain' && ['confirmed', 'partly'].includes(t.status)) && phaseIndex(s.stage) > 3 ? 'None asked: your own chain has no standard argument to test your steps against.' : 'Where you agree or differ with the standard argument, step by step.'))}
     ${sec('record', 'Glad and regretted grants', 'book', pasts.map(wordsItem).join('') || pending('One grant you would be glad of, one you would regret.'))}
     ${sec('money', 'Money and constraints', 'portfolio', money_ || pending('Typical grant, budget and anything you will not fund.'))}
     ${corrections.length ? sec('corr', 'Your corrections', 'thesis', corrections.map(wordsItem).join('')) : ''}
