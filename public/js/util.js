@@ -138,3 +138,9 @@ const ord = (n) => { const v = n % 100; return `${n}${v >= 11 && v <= 13 ? 'th' 
 export const tidy = (t) => String(t ?? '')
   .replace(/\b(\d+)(?:st|nd|rd|th) percentile/g, (m, n) => `${ord(Number(n))} percentile`)
   .replace(/\b(\d+) ([a-z ]*?\b[a-z]+)\(s\)/gi, (m, n, w) => `${n} ${w}${Number(n) === 1 ? '' : 's'}`);
+
+// Rule-based research marks a claim "partly supported" when the work or page it cites exists but nothing ties it to
+// the applicant. That is a reference found, not support for what the applicant says about themselves, so the screens
+// count it apart (display only; the stored verdict is unchanged).
+export const refOnly = (c) => c?.verdict === 'partly supported' && /does not clearly name the applicant|its content was not checked/.test(c.reason || '');
+export const refOnlyCount = (R) => (R?.claims?.claims || []).filter(refOnly).length;

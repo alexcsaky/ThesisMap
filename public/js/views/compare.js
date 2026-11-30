@@ -1,6 +1,6 @@
 // 04 Comparison: two to four opportunities side by side, as a tear sheet. Diligence and fit stay in separate
 // groups; representations keep their statuses; nothing is combined into a single score.
-import { $, esc, link, money, pct, dateOnly, skeleton, checkState, gateLabel, CHECK_MARK, VERDICT_LABEL, decisionName , reasonText } from '../util.js';
+import { $, esc, link, money, pct, dateOnly, skeleton, checkState, gateLabel, CHECK_MARK, VERDICT_LABEL, decisionName , reasonText, refOnlyCount } from '../util.js';
 import { state, portfolio, findItem, fetchItem, loadResults, rankOf, decisionFor } from '../state.js';
 import { verifiedCount, claimedCount } from './pipeline.js';
 
@@ -61,7 +61,7 @@ export function render(el, params) {
       ${grp('Representations')}
       ${row('Verified records', items.map((x, i) => `<span class="num${verBest[i] ? ' best' : ''}">${ver[i]}</span><span class="sub">platform records</span>`))}
       ${row('Claimed by applicant', items.map((x) => `<span class="num">${claimedCount(x)}</span>${x.research?.claims?.claims?.length ? `<span class="sub">${x.research.claims.claims.length} checked by tool research</span>` : ''}`))}
-      ${row('Tool research', items.map((x) => { const R = x.research; if (!R?.ran_at) return '<span class="muted">not run</span>'; const t = R.claims?.tally || {}; return `${Object.entries(t).filter(([, v]) => v).map(([k, v]) => `${v} ${esc(VERDICT_LABEL[k] || k)}`).join('<br>') || '<span class="muted">no checkable claims</span>'}<span class="sub">${R.llm ? `with ${esc(R.llm)}` : 'rules and public APIs'}, ${esc(dateOnly(R.ran_at))}</span>`; }))}
+      ${row('Tool research', items.map((x) => { const R = x.research; if (!R?.ran_at) return '<span class="muted">not run</span>'; const t = R.claims?.tally || {}; return `${Object.entries(t).filter(([, v]) => v).map(([k, v]) => `${v} ${esc(VERDICT_LABEL[k] || k)}${k === 'partly supported' && refOnlyCount(R) ? ` <span class="muted">(${refOnlyCount(R) === v ? 'references only' : `${refOnlyCount(R)} references only`})</span>` : ''}`).join('<br>') || '<span class="muted">no checkable claims</span>'}<span class="sub">${R.llm ? `with ${esc(R.llm)}` : 'rules and public APIs'}, ${esc(dateOnly(R.ran_at))}</span>`; }))}
       ${row('Past delivery', items.map((x) => `<span class="small">${esc(x.research?.delivery?.summary || 'not researched')}</span>`))}
       ${grp('Allocation and decision')}
       ${row('Proposed amount', items.map((x) => { const it = pf?.items?.find((i) => i.id === x.id); const w = gateLabel(x.gate).cls === 'unknown'; return it ? `<span class="num">${money(it.amount)}</span>${w ? ' <span class="waived-tag">waived</span>' : ''}<span class="sub">${w ? (pf === state.results.portfolio_waiver_capped ? 'sized within the small-ask ceiling; ' : (it.amount > (state.config?.gate?.small_ask_without_record_usd ?? Infinity) ? '<b>sized above the small-ask ceiling</b>; ' : '')) : ''}others likely to fund: ${esc(it.others_likely.level)}</span>` : '<span class="muted">not in the proposal</span>'; }))}

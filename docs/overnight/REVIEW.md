@@ -12,7 +12,7 @@ ThesisMap presented as the paperwork of a serious investment committee: the inte
 git checkout claude/overnight-b-committee
 npm install
 npm start            # http://localhost:3000
-npm test             # 40 tests
+npm test             # 41 tests
 npm run ui-check     # demo funder end to end, every screen; desktop, laptop (1024) and phone, light and dark (about 25 s)
 node scripts/walkthrough.js   # records docs/overnight/walkthrough.webm at real pace
 ```
@@ -36,7 +36,7 @@ No key is needed. Press **Play demo** in the left rail to watch the fictional fu
 - New read-only endpoints: `GET /api/opportunities` (search every open opportunity) and `GET /api/sessions/:id/opportunities/:oppId` (one opportunity ranked against that mandate, with its sensitivity). In `src/lookup.js`; test `test/lookup.test.js`.
 - `src/server.js`: MIME types for `.woff2`, `.png`, `.webm`, `.txt`, `.md`; text responses gzipped when the client accepts it (results 467 KB → 76 KB, for poor wifi; transparent to browsers and to `curl --compressed`, unchanged for clients that do not ask).
 - `src/csv.js`: CSV cells that would run as spreadsheet formulas are neutralised (see Waiting on Alex 2).
-- Documented in `docs/integration.md`. `npm test`: 40 tests (29 before), all passing, including the display helpers that name diligence results (`test/ui-util.test.js`). Existing response shapes are unchanged.
+- Documented in `docs/integration.md`. `npm test`: 41 tests (29 before), all passing, including the display helpers that name diligence results (`test/ui-util.test.js`). Existing response shapes are unchanged.
 
 ## Known issues
 
@@ -56,4 +56,5 @@ Defaults were chosen so the work could carry on; each is reversible.
 4. **GitHub token for research.** Repository claims show "could not check" because GitHub answers HTTP 401 to unauthenticated requests from the server; set `GITHUB_TOKEN` to check them. Papers now say which lookups failed instead of footnoting them as sources.
 5. **Engine wording: "verified signals".** The gate's track-record reason (`src/ranking.js`, line 65) says "2 verified signals: … claim supported by tool research", which conflicts with the rule that tool research is never called verified. This version rewords it on screen to "track-record signals (verified records or research findings)"; the engine text is unchanged. Consider changing it at the source.
 6. **Merge by squash.** Screenshots were committed after every check during the night, so this branch's history holds about 1.9 GB of superseded PNGs under `docs/overnight/shots/`. A squash merge brings only the final files into `main`; a normal merge would bring the whole history. Default: history left as it is (no force-push).
-7. **Build step.** None added (plain ES modules, no framework); none needed for this version.
+7. **Research verdict for a cited reference alone.** The rule-based claim checker (`src/research/claims.js`, `ruleVerdict`) gives "partly supported" when the paper or page a claim cites exists but nothing ties it to the applicant (78 + 35 claims in the stored research). That is a reference found, not support. Default: verdicts unchanged; this version marks such rows "reference only: not tied to the applicant" and counts them apart in the tallies. Consider a separate status in the engine.
+8. **Build step.** None added (plain ES modules, no framework); none needed for this version.

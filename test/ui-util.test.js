@@ -2,7 +2,7 @@
 // They decide how a diligence result is named, so they are tested like engine code.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { gateLabel, reasonText, unmd, esc, checkState } from '../public/js/util.js';
+import { gateLabel, reasonText, unmd, esc, checkState, refOnly, scenarioLabel } from '../public/js/util.js';
 
 const track = (evidence) => ({ id: 'track', label: 'Verified track record', result: 'pass', reason: `${evidence.length} verified signals: ${evidence.map((e) => e.kind).join(', ')}.`, evidence });
 
@@ -30,4 +30,15 @@ test('tool research is never called verified in the track-record reason', () => 
 test('applicant text loses markdown but keeps its words, and stays escaped', () => {
   assert.equal(unmd('See <https://a.example/x> --- then **bold** and [a link](https://b.example)'), 'See https://a.example/x · then bold and a link');
   assert.equal(esc(unmd('<script>x</script>')), '&lt;script&gt;x&lt;/script&gt;');
+});
+
+test('a cited reference alone is told apart from support, and scenario labels keep their meaning', () => {
+  assert.equal(refOnly({ verdict: 'partly supported', reason: 'A public record matches the work cited, but it does not clearly name the applicant.' }), true);
+  assert.equal(refOnly({ verdict: 'partly supported', reason: 'The page the claim cites exists; its content was not checked.' }), true);
+  assert.equal(refOnly({ verdict: 'partly supported', reason: 'Independent SFF records show three grants.' }), false);
+  assert.equal(refOnly({ verdict: 'supported', reason: 'does not clearly name the applicant' }), false);
+  // With no stance known, the engine's label is shown as it is.
+  const l = 'If you are wrong about "Model becomes situationally aware" (Scheming / deceptive alignment)';
+  assert.equal(scenarioLabel(l), l);
+  assert.equal(scenarioLabel('If Scheming / deceptive alignment is not a real risk'), 'If Scheming / deceptive alignment is not a real risk');
 });
