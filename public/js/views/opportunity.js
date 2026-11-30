@@ -68,6 +68,7 @@ function headerHtml(x, nav, row) {
   return `
   <div class="op-bar">
     <a class="op-back" href="${esc(nav.back)}">${icon('arrowLeft')}<span>${esc(nav.label)}</span></a>
+    <button type="button" class="btn sm op-memobtn" id="op-memo" title="Download a decision memo (Markdown): gate, fit, claims with status and source, the thesis and your decision" aria-label="Download decision memo">${icon('download')}<span>Memo</span></button>
     <a class="btn sm op-mapbtn" href="${esc(href('map', null, { option: x.id }))}" title="Trace this option back to your words on the map" aria-label="Show on the map">${icon('map')}<span>Show on the map</span></a>
     <div class="op-stepper" role="group" aria-label="Move between options">
       ${nav.pos ? `<span class="op-pos"><b>${num(nav.pos)}</b> of ${num(nav.ids.length)}</span>` : ''}
@@ -101,6 +102,50 @@ function headerHtml(x, nav, row) {
 function decisionFact(d) {
   if (!d) return '<span class="op-big sm muted">Undecided</span><span class="op-fsub">Fund, Maybe or Pass</span>';
   return `<span class="op-dec ${esc(d.decision)}">${esc(DEC_LABEL[d.decision] || d.decision)}${d.amount ? ` <span class="amt">${money(d.amount)}</span>` : ''}</span><span class="op-fsub">${esc(relTime(d.at))}</span>`;
+}
+
+
+// ---------- decision memo: one option, gate, fit, claims with status and source, the funder's thesis and decision ----------
+function memoMarkdown(x) {
+  const o = x.opportunity, g = x.gate, f = x.fit;
+  const s = state.session || {};
+  const words = (k) => (s.statements || []).filter((t) => t.kind === k).map((t) => `> ${t.text}`).join('\n>\n');
+  const a = o.amount || {};
+  const askLine = a.min == null ? 'not stated' : a.ideal && a.ideal !== a.min ? `${money(a.min)} minimum, ${money(a.ideal)} ideal` : money(a.min);
+  const d = latestDecision(x.id);
+  const R = x.research;
+  const sig = o.signals || {};
+  const verified = [...(sig.prior_grants || []), ...(sig.platform_funding || []), ...(sig.endorsements || [])];
+  const L = [];
+  L.push(`# ${o.title}`, '');
+  L.push(`Decision memo from ThesisMap, ${fmtDateTime(new Date())}. Listing: ${o.source_url || o.source_label} (fetched ${fmtDate(o.fetched_at)}).`, '');
+  L.push(`- Applicant: ${o.who?.org?.name || o.who?.name || 'not named'}`, `- Ask: ${askLine}`, `- Closes: ${o.closes_at ? fmtDate(o.closes_at) : 'no deadline'}`, `- Shortlist rank: ${x.shortlist_rank ? `#${x.shortlist_rank}` : 'not shortlisted'}`, '');
+  L.push('## Quality gate (checked first)', '', `Verdict: **${isException(x) ? 'passes by exception' : g.passed ? 'passes' : 'fails'}**${x.fallback ? ' (shown only as the closest fit: possibly low quality, but the only close match)' : ''}`, '');
+  for (const c of g.checks) L.push(`- ${c.label}: **${c.result === 'n/a' ? 'not applicable' : c.result}**. ${c.reason}`);
+  L.push('', '## Fit to the thesis (scored separately)', '', `Fit ${fit100(f.score)} of 100 (threat fit ${fit100(f.threat_fit)}, size fit ${fit100(f.size_fit)}). ${f.size_reason}`, '');
+  for (const p of (f.paths || []).slice(0, 4)) L.push(`- Addresses "${p.step_label}" in ${p.template_name} via ${String(p.intervention_name || '').toLowerCase()}; the funder's stance on this step: ${stanceLabel(p.step_state)}.`);
+  L.push('', '## Claims and records', '', 'Listings are self-reported. Only platform records are verified; tool research is never called verified.', '');
+  for (const c of (o.claims || []).filter((c) => c.text)) L.push(`- [claimed by applicant] ${c.label}: ${c.text}${c.source_url ? ` (source: ${c.source_url})` : ''}`);
+  for (const v of verified) L.push(`- [${v.status}] ${v.text}${v.source_url ? ` (source: ${v.source_url})` : ''}`);
+  if (R?.claims?.claims?.length) {
+    L.push('', `Tool research, ${fmtDate(R.ran_at)}${R.llm ? `, with ${R.llm}` : ', without Claude (public APIs and rules)'}:`, '');
+    for (const c of R.claims.claims) L.push(`- [${VERDICT_WORD[c.verdict] || c.verdict}] "${c.span}". ${c.reason}${(c.evidence || []).filter((e) => e.url).slice(0, 2).map((e) => ` (${e.tool}: ${e.url})`).join('')}`);
+  }
+  L.push('', '## The funder\'s thesis, in their words', '');
+  if (words('goal')) L.push('What they want to change:', '', words('goal'), '');
+  if (words('worry')) L.push('How it goes wrong:', '', words('worry'), '');
+  if (s.first_read) L.push(`First read, recorded and locked ${fmtDateTime(s.first_read.at)} before any recommendation:`, '', `> ${s.first_read.text}`, '');
+  L.push('## Decision', '', d ? `**${d.decision}**${d.amount ? ` ${money(d.amount)}` : ''}, recorded ${fmtDateTime(d.at)}, tool rank ${d.tool_rank ?? 'n/a'}, gate ${d.gate_passed == null ? 'n/a' : d.gate_passed ? 'passed' : 'failed'}.${d.note ? `\n\n> ${d.note}` : ''}` : 'No decision recorded yet.', '');
+  return L.join('\n');
+}
+const VERDICT_WORD = { supported: 'supported by tool research', 'partly supported': 'partly supported', contradicted: 'contradicted', 'not found': 'not found', 'could not check': 'could not check' };
+function downloadMemo(x) {
+  const blob = new Blob([memoMarkdown(x)], { type: 'text/markdown;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `thesismap-memo-${String(x.opportunity.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'option'}.md`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 // The small-ask rule: a track-record pass with no record behind it.
@@ -481,6 +526,7 @@ export async function render(host, { id, query = {} } = {}) {
       <div class="op-decide-slot" id="op-decide-slot">${decideHtml(x)}</div>
       <aside class="op-side" aria-label="Details">${tocHtml(x)}${metaHtml(x, row)}</aside>
     </div>`;
+  $('#op-memo', host)?.addEventListener('click', () => { downloadMemo(x); toast('Decision memo downloaded (Markdown)'); });
 
   // ----- wiring -----
   const wireMore = (root) => $$('.op-more', root).forEach((b) => b.addEventListener('click', () => {
