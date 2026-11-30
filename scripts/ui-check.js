@@ -129,7 +129,12 @@ async function demoRun(browser, base) {
       const fund = page.locator('#view button', { hasText: /^\s*Fund\s*$/ }).first();
       if (await fund.count()) {
         await fund.click();
+        const amt = page.locator('#view input[name="amount"]');
+        if (await amt.count()) await amt.fill('40k');
+        const save = page.locator('#view button', { hasText: /^\s*Record/ }).first();
+        if (await save.count()) await save.click();
         await page.waitForTimeout(800);
+        await shot(page, 'opportunity-decided', 'desktop', 'light', { full: false });
         const n = await page.evaluate(async (id) => (await (await fetch(`/api/sessions/${id}`)).json()).decisions.length, sid);
         if (n > 0) ok('decision recorded from the opportunity page'); else fail('clicking Fund did not record a decision');
       } else fail('no Fund button on the opportunity page');

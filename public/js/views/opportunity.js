@@ -1,3 +1,558 @@
-// opportunity view (placeholder until built).
-import { emptyState } from '../util.js';
-export async function render(host) { host.innerHTML = '<div class="page-head"><div class="titles"><h1>opportunity</h1></div></div><div class="card">' + emptyState({ title: 'Being rebuilt' }) + '</div>'; }
+// Opportunity detail: one option fully accounted for. Gate first (every check and reason), then fit (score and paths),
+// then every claim with its status and source, tool research, reliability. Decision controls and metadata on the side.
+import { $, $$, esc, safeUrl, link, srcLink, money, num, pct, fit100, fmtDate, fmtDateTime, relTime, plural, emptyState,
+  verdictBadge, claimedBadge, verifiedBadge, privateBadge, gateBadge, CHECK_ICON, checkCls, stanceLabel, copyText, parseAmount } from '../util.js';
+import { icon } from '../icons.js';
+import { api, state, getOpportunity, getPipeline, decide, latestDecision, templateName } from '../api.js';
+import { href, navigate, toast, setCrumbLeaf } from '../shell.js';
+
+// ---------- research polling (module level, so it survives leaving the page) ----------
+const polls = new Map(); // id -> { timer, title }
+let mounted = null;      // { id, onResearch(view) }
+const startKey = (id) => `thesismap.research.start.${id}`;
+function researchStart(id) { try { return Number(sessionStorage.getItem(startKey(id))) || null; } catch { return null; } }
+function setResearchStart(id, t) { try { if (t) sessionStorage.setItem(startKey(id), String(t)); else sessionStorage.removeItem(startKey(id)); } catch { /* storage unavailable */ } }
+
+function pollResearch(id, title) {
+  if (polls.has(id)) return;
+  const tick = async () => {
+    let r;
+    try { r = await api(`/api/research/${encodeURIComponent(id)}`); } catch { r = null; }
+    if (r && (r.state === 'done' || r.state === 'error')) {
+      clearInterval(polls.get(id)?.timer);
+      polls.delete(id);
+      setResearchStart(id, null);
+      state.pipeline = null; state.overview = null; // tallies changed
+      const here = mounted?.id === id;
+      if (r.state === 'done') toast(here ? 'Tool research finished. The research section is up to date.' : `Tool research finished for “${esc(title)}”. <a href="${esc(href('pipeline', id))}">Open it</a>`, { html: !here, ms: 6000 });
+      else toast(`Tool research could not finish for “${title}”. You can try again.`, { kind: 'error', ms: 6000 });
+      if (here) mounted.onResearch(r);
+      return;
+    }
+    if (mounted?.id === id && r) mounted.onProgress?.(r);
+  };
+  polls.set(id, { timer: setInterval(tick, 4000), title });
+  setTimeout(tick, 1500);
+}
+
+// ---------- small local helpers ----------
+const COPY_ICON = icon('copy');
+const DEC_LABEL = { fund: 'Fund', maybe: 'Maybe', pass: 'Pass' };
+const STATUS_WORD = { pass: 'Passed', fail: 'Failed', unknown: 'Unknown', 'n/a': 'Not applicable' };
+const elapsed = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const host0 = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const askText = (a) => (a?.min == null ? (a?.ideal != null ? money(a.ideal) : '—') : a.ideal && a.ideal !== a.min ? `${money(a.min)}–${money(a.ideal)}` : money(a.min));
+/** Applicant text that may be long: clamp it, with a real button to show all. */
+function longText(text, lines = 3, min = 240) {
+  const t = String(text || '');
+  if (t.length <= min) return `<span class="op-text">${esc(t)}</span>`;
+  return `<span class="op-text op-clamp" style="--lines:${lines}">${esc(t)}</span><button type="button" class="link-btn op-more" aria-expanded="false">Show all</button>`;
+}
+function aquote(text) { return `<blockquote class="op-aquote">${esc(text)}</blockquote>`; }
+function meter(v, label) {
+  const w = Math.max(0, Math.min(100, Math.round((v || 0) * 100)));
+  return `<span class="op-meter" role="img" aria-label="${esc(`${label}: ${w} of 100`)}"><span style="width:${w}%"></span></span>`;
+}
+
+// ---------- sections ----------
+function headerHtml(x, nav, row) {
+  const o = x.opportunity;
+  const d = latestDecision(x.id);
+  const who = o.who || {};
+  const whoName = who.org?.name || who.name || 'Applicant not named';
+  const whoLink = safeUrl(who.profile_url) ? link(who.profile_url, whoName) : esc(whoName);
+  const site = safeUrl(who.website || who.org?.website) ? srcLink(who.website || who.org?.website, host0(who.website || who.org?.website) || 'Website') : '';
+  const passedN = x.gate.checks.filter((c) => c.result === 'pass').length;
+  const failedN = x.gate.checks.filter((c) => c.result === 'fail').length;
+  const c = o.closes_at ? Date.parse(o.closes_at) : null;
+  return `
+  <div class="op-bar">
+    <a class="op-back" href="${esc(nav.back)}">${icon('arrowLeft')}<span>${esc(nav.label)}</span></a>
+    <div class="op-stepper" role="group" aria-label="Move between options">
+      ${nav.pos ? `<span class="op-pos"><b>${num(nav.pos)}</b> of ${num(nav.ids.length)}</span>` : ''}
+      <a class="btn sm icon" ${nav.prev ? `href="${esc(href('pipeline', nav.prev, nav.from ? { from: nav.from } : null))}"` : 'aria-disabled="true"'} aria-label="Previous option (k)" title="Previous option (k)" data-nav="prev">${icon('chevronUp')}</a>
+      <a class="btn sm icon" ${nav.next ? `href="${esc(href('pipeline', nav.next, nav.from ? { from: nav.from } : null))}"` : 'aria-disabled="true"'} aria-label="Next option (j)" title="Next option (j)" data-nav="next">${icon('chevronDown')}</a>
+      <span class="op-kbd" aria-hidden="true"><kbd>j</kbd><kbd>k</kbd></span>
+    </div>
+  </div>
+  <header class="card op-head">
+    <div class="op-head-main">
+      <div class="op-tags">
+        ${x.shortlist_rank ? `<span class="op-rank">Shortlist #${x.shortlist_rank}</span>` : x.close_match ? '<span class="op-rank muted">Close match</span>' : '<span class="op-rank muted">Not a close match</span>'}
+        ${o.private ? privateBadge() : `<span class="badge outline">${esc(o.source_label || o.source)}</span>`}
+        ${(o.also_listed || []).map((a) => `<span class="badge outline" title="Also listed">also on ${esc(a.source)}</span>`).join('')}
+        ${x.fallback ? '<span class="badge warn">Possibly low quality · only close match</span>' : ''}
+      </div>
+      <h1 class="op-title">${safeUrl(o.source_url) ? `<a href="${esc(safeUrl(o.source_url))}" target="_blank" rel="noopener noreferrer">${esc(o.title)}<span class="op-ext">${icon('external')}</span></a>` : esc(o.title)}</h1>
+      <div class="op-who"><span class="op-who-ic">${icon(who.org ? 'layers' : 'users')}</span><span>${whoLink}</span>${who.org && who.lead_name && who.lead_name !== who.org.name ? `<span class="faint">· led by ${esc(who.lead_name)}</span>` : ''}${site ? `<span class="faint">·</span>${site}` : ''}</div>
+      ${o.what ? `<div class="op-what">${claimedBadge()}<p>${esc(o.what)}</p></div>` : ''}
+    </div>
+    <dl class="op-facts">
+      <div class="f-gate"><dt>Quality gate</dt><dd>${gateBadge(x.gate.passed)}<span class="op-fsub">${num(passedN)} passed${failedN ? ` · ${num(failedN)} failed` : ''} of ${num(x.gate.checks.length)} checks</span></dd></div>
+      <div class="f-fit"><dt>Fit</dt><dd><span class="op-big">${fit100(x.fit.score)}</span><span class="op-of">/100</span>${meter(x.fit.score, 'Fit')}</dd></div>
+      <div><dt>Ask</dt><dd><span class="op-big sm">${askText(o.amount)}</span><span class="op-fsub">${o.amount?.ideal && o.amount.ideal !== o.amount.min ? 'minimum to ideal' : 'minimum'}</span></dd></div>
+      <div><dt>Closes</dt><dd><span class="op-big sm">${c ? esc(fmtDate(c)) : 'No deadline'}</span>${c ? `<span class="op-fsub">${esc(c < Date.now() ? 'closed' : relTime(c))}</span>` : '<span class="op-fsub">open listing</span>'}</dd></div>
+      <div class="f-dec" id="op-fact-dec"><dt>Your decision</dt><dd>${decisionFact(d)}</dd></div>
+    </dl>
+  </header>
+  `;
+}
+function decisionFact(d) {
+  if (!d) return '<span class="op-big sm muted">Undecided</span><span class="op-fsub">Fund, Maybe or Pass</span>';
+  return `<span class="op-dec ${esc(d.decision)}">${esc(DEC_LABEL[d.decision] || d.decision)}${d.amount ? ` <span class="amt">${money(d.amount)}</span>` : ''}</span><span class="op-fsub">${esc(relTime(d.at))}</span>`;
+}
+
+function gateHtml(x) {
+  const g = x.gate;
+  const checks = g.checks.map((c) => {
+    const ev = (c.evidence || []).map((e) => `<li><span class="op-evkind">${esc(e.kind)}</span><span class="op-evtext">${esc(e.text)}</span><span class="op-evsrc">${e.verified_by ? `<span class="faint">${esc(e.verified_by)}</span>` : ''}${srcLink(e.source_url)}</span></li>`).join('');
+    return `<li class="${checkCls(c.result)}"><span class="ic" aria-hidden="true">${icon(CHECK_ICON[c.result] || 'minus')}</span><div>
+      <div class="op-checkhead"><span class="lbl">${esc(c.label)}</span><span class="op-checkres ${checkCls(c.result)}">${esc(STATUS_WORD[c.result] || c.result)}</span></div>
+      <div class="why">${esc(c.reason)}${c.source_url ? ` ${srcLink(c.source_url)}` : ''}</div>
+      ${ev ? `<ul class="op-evlist" aria-label="Evidence">${ev}</ul>` : ''}
+    </div></li>`;
+  }).join('');
+  return `<section class="card op-sec op-gate ${g.passed ? 'is-pass' : 'is-fail'}" aria-labelledby="op-gate-h">
+    <div class="card-head"><span class="op-secic">${icon(g.passed ? 'shieldCheck' : 'shield')}</span><div class="op-sechead"><h2 id="op-gate-h">Quality gate</h2><span class="sub">Checked before fit. A good idea from a team that cannot use the money well is not fundable.</span></div><span class="op-right">${gateBadge(g.passed)}</span></div>
+    <div class="card-body">
+      ${x.fallback ? `<div class="callout warn op-callout">${icon('warn')}<div><b>Possibly low quality, but the only close match:</b> this option failed the quality gate. It is shown because nothing that fits passed.</div></div>` : ''}
+      ${g.little_public_record ? `<div class="callout op-callout">${icon('info')}<div><b>Little public record.</b> No verified prior grants, platform funding or endorsements were found, so everything below is the applicant’s own account. Read the claims and their sources yourself.</div></div>` : ''}
+      <ul class="gate-list op-gatelist">${checks}</ul>
+    </div>
+  </section>`;
+}
+
+function fitHtml(x) {
+  const f = x.fit;
+  const paths = f.paths || [];
+  const pathRow = (p) => `<li class="op-path">
+      <div class="op-path-main">
+        <div class="op-path-line">Addresses <b>${esc(p.step_label)}</b> in ${esc(p.template_name)} via <b>${esc(String(p.intervention_name || '').toLowerCase())}</b></div>
+        <div class="op-path-meta">
+          <span class="op-stance${p.step_state === 'unanswered' || p.step_state === 'skipped' ? ' muted' : ''}" title="Your stance on this step, from the thesis conversation">${icon('flag')}You: ${esc(stanceLabel(p.step_state))}</span>
+          ${p.evidence?.length ? `<span class="op-words"><span class="k">Words in the listing</span>${p.evidence.map((w) => `<span class="op-word">${esc(w)}</span>`).join('')}</span>` : ''}
+        </div>
+        ${p.structure ? `<div class="op-struct"><div class="op-struct-k"><span class="inference-label">${icon('sparkle')}Tool inference</span> Structured reading, ${pct(p.structure.mean)}${p.structure.spread != null ? ` ± ${Math.round(p.structure.spread * 50)}` : ''} support${p.structure.span ? ', from this passage:' : ''}</div>${p.structure.span ? aquote(p.structure.span) : ''}</div>` : ''}
+      </div>
+      <div class="op-path-score" title="Contribution to fit: match strength × how much this step matters to you">${fit100(p.contrib)}</div>
+    </li>`;
+  const first = paths.slice(0, 3).map(pathRow).join('');
+  const rest = paths.slice(3).map(pathRow).join('');
+  const per = (f.per_template || []).map((t) => `<li><span class="truncate">${esc(templateName(t.id))}</span><span class="faint">weight ${Number(t.weight).toFixed(1)}</span><b>${fit100(t.tfit)}</b></li>`).join('');
+  return `<section class="card op-sec op-fit" aria-labelledby="op-fit-h">
+    <div class="card-head"><span class="op-secic">${icon('target')}</span><div class="op-sechead"><h2 id="op-fit-h">Fit to your threat models</h2><span class="sub">Scored separately from the gate and never combined with it.</span></div><span class="op-right op-fitscore"><b>${fit100(f.score)}</b><span>/100</span></span></div>
+    <div class="card-body">
+      <div class="op-parts">
+        <div class="op-part"><div class="k">Threat fit</div><div class="v"><b>${fit100(f.threat_fit)}</b>${meter(f.threat_fit, 'Threat fit')}</div><div class="d">How strongly the work bears on the steps in your threat models.</div></div>
+        <div class="op-part"><div class="k">Size fit</div><div class="v"><b>${fit100(f.size_fit)}</b>${meter(f.size_fit, 'Size fit')}</div><div class="d">${esc(f.size_reason || '')}</div></div>
+        ${per ? `<div class="op-part"><div class="k">By threat model</div><ul class="op-per">${per}</ul></div>` : ''}
+      </div>
+      <p class="op-note">Fit is the threat fit, scaled down when the ask does not suit your grant size.</p>
+      ${paths.length ? `<h3 class="op-h3">How it connects <span class="pill-count">${num(paths.length)}</span></h3><ol class="op-paths">${first}</ol>${rest ? `<details class="disclose op-morepaths"><summary>${plural(paths.length - 3, 'more path')}</summary><ol class="op-paths">${rest}</ol></details>` : ''}` : '<p class="muted op-none">No step in your threat models matched this listing.</p>'}
+    </div>
+  </section>`;
+}
+
+function claimsHtml(x) {
+  const o = x.opportunity;
+  const claims = (o.claims || []).filter((c) => c.text);
+  const s = o.signals || {};
+  const groups = [['Prior grant', s.prior_grants], ['Platform funding', s.platform_funding], ['Endorsement', s.endorsements]];
+  const records = groups.flatMap(([kind, arr]) => (arr || []).map((v) => ({ kind, ...v })));
+  const a = o.amount || {};
+  const claimRows = claims.map((c) => `<tr>
+      <td class="op-c-status">${claimedBadge()}</td>
+      <td class="op-c-what"><div class="op-c-label">${esc(c.label)}</div><div class="op-c-text">${longText(c.text)}</div></td>
+      <td class="op-c-src">${srcLink(c.source_url) || (o.private ? '<span class="faint">Your upload</span>' : '<span class="faint">No link</span>')}</td>
+    </tr>`).join('');
+  const recRows = records.map((v) => `<tr>
+      <td class="op-c-status">${v.status === 'verified' ? verifiedBadge() : `<span class="badge claimed">${esc(v.status || 'claimed by applicant')}</span>`}</td>
+      <td class="op-c-what"><div class="op-c-label">${esc(v.kind)}</div><div class="op-c-text">${esc(v.text)}</div>${v.verified_by ? `<div class="op-c-by">${icon('check')}${esc(v.verified_by)}${v.checked_at ? `, checked ${esc(fmtDate(v.checked_at))}` : ''}</div>` : ''}</td>
+      <td class="op-c-src">${srcLink(v.source_url) || '<span class="faint">No link</span>'}</td>
+    </tr>`).join('');
+  const askVerified = /verified/i.test(a.status || '');
+  const askRow = a.min != null || a.ideal != null ? `<tr>
+      <td class="op-c-status">${askVerified ? verifiedBadge() : `<span class="badge claimed">${esc(a.status || 'claimed by applicant')}</span>`}</td>
+      <td class="op-c-what"><div class="op-c-label">Amount asked</div><div class="op-c-text">${a.min != null ? `${esc(money(a.min))} minimum` : ''}${a.ideal != null && a.ideal !== a.min ? `${a.min != null ? ', ' : ''}${esc(money(a.ideal))} ideal` : ''}${a.currency && a.currency !== 'USD' ? ` (${esc(a.currency)})` : ''}</div><div class="op-c-by">${icon('info')}${esc(a.status || 'Platform field')}: what they are asking for, not a judgement of the plan</div></td>
+      <td class="op-c-src">${srcLink(a.source_url || o.source_url) || '<span class="faint">No link</span>'}</td>
+    </tr>` : '';
+  const verifiedN = records.filter((v) => v.status === 'verified').length;
+  return `<section class="card op-sec op-claims" aria-labelledby="op-claims-h">
+    <div class="card-head"><span class="op-secic">${icon('file')}</span><div class="op-sechead"><h2 id="op-claims-h">Claims and records</h2><span class="sub">Listings are self-reported. Only platform records are verified; everything the applicant wrote stays “claimed by applicant”.</span></div><span class="op-right op-counts"><span>${num(claims.length)} claimed</span><span class="sep"></span><span>${num(verifiedN)} verified</span></span></div>
+    <div class="op-tablewrap"><table class="table op-ctable">
+      <thead><tr><th scope="col" class="op-c-status">Status</th><th scope="col">What it says</th><th scope="col" class="op-c-src">Source</th></tr></thead>
+      <tbody>
+        <tr class="op-grp"><th colspan="3" scope="colgroup">What the applicant says <span class="pill-count">${num(claims.length)}</span></th></tr>
+        ${claimRows || '<tr><td colspan="3" class="op-c-empty">No claims in this listing beyond its title.</td></tr>'}
+        <tr class="op-grp"><th colspan="3" scope="colgroup">Records <span class="pill-count">${num(records.length + (askRow ? 1 : 0))}</span></th></tr>
+        ${askRow}${recRows || `<tr><td colspan="3" class="op-c-empty">No prior grants, platform funding or endorsements on record.${x.gate.little_public_record ? ' Little public record.' : ''}</td></tr>`}
+      </tbody>
+    </table></div>
+  </section>`;
+}
+
+// ---------- tool research ----------
+const TALLY = [['supported', 'research'], ['partly supported', 'partly'], ['contradicted', 'contradicted'], ['not found', 'notfound'], ['could not check', 'unchecked']];
+function researchHtml(x, run) {
+  const R = x.research || {};
+  const running = run || ['queued', 'running'].includes(R.state);
+  const done = !!R.ran_at;
+  const btn = `<button class="btn${done ? '' : ' primary'}" id="op-run"${running ? ' disabled' : ''}>${icon(done ? 'refresh' : 'bolt')}${running ? 'Researching…' : done ? 'Re-run' : 'Run research'}</button>`;
+  let body = '';
+  if (running) body = runningPanel(x, R);
+  else if (R.state === 'error' && !done) body = emptyState({ ic: 'warn', title: 'Research could not finish', body: 'The last run stopped with an error. Public APIs are sometimes slow or rate-limited; try again in a minute.' });
+  else if (!done) body = `<div class="op-noresearch">${emptyState({ ic: 'search', title: 'Not researched yet', body: `Research agents check the applicant’s claims against public APIs (arXiv, Semantic Scholar, GitHub, Manifund and others), look up past delivery, read the theory of change into your threat-model steps and gather review evidence. ${state.status?.llm?.enabled ? 'With Claude on it takes about two minutes.' : 'Without Claude it uses evidence tools and rules only, usually about a minute.'}` })}</div>`;
+  else body = researchDone(x, R);
+  return `<section class="card op-sec op-research" aria-labelledby="op-res-h" id="op-research">
+    <div class="card-head"><span class="op-secic">${icon('search')}</span><div class="op-sechead"><h2 id="op-res-h">Tool research</h2><span class="sub">${done ? `Ran ${esc(fmtDateTime(R.ran_at))} ${R.llm ? `with ${esc(R.llm)}` : 'without Claude (evidence tools and rules only)'}` : 'Public evidence gathered by research agents, then judged'}</span></div><span class="op-right">${btn}</span></div>
+    ${body}
+  </section>`;
+}
+
+function runningPanel(x, R) {
+  const started = researchStart(x.id) || Date.now();
+  const claude = state.status?.llm?.enabled;
+  const stages = [
+    ['Claims checked against public APIs', 'Each checkable claim (papers, code, grants, organisations) looked up at the source.'],
+    ['Past delivery', 'Earlier funded projects by the same people, and whether they reported back.'],
+    ['Structured reading', 'The theory of change read into steps of the threat models.'],
+    ['Review evidence', 'Budget against comparable grants, prior work, plan specificity' + (claude ? ', reviewer panel.' : '.')],
+  ];
+  return `<div class="op-run" role="status" aria-live="polite">
+    <div class="op-run-top">
+      <span class="op-spin" aria-hidden="true"></span>
+      <div class="op-run-title"><b>${R.state === 'queued' ? 'Queued for research' : 'Researching this option'}</b><span>Runs in the background on the server. Keep working: open other options or leave this page, and a notice appears when it is done.</span></div>
+      <div class="op-run-time"><span class="k">Elapsed</span><span class="v" id="op-elapsed" data-start="${started}">${elapsed(Date.now() - started)}</span><span class="k">${claude ? 'about 2 min with Claude' : 'usually about a minute'}</span></div>
+    </div>
+    <div class="op-run-bar" aria-hidden="true"><span></span></div>
+    <ol class="op-stages">${stages.map(([t, d], i) => `<li style="--i:${i}"><span class="n">${i + 1}</span><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('')}</ol>
+    <p class="op-run-foot">The server reports only queued, running and done, so stages are listed rather than ticked off. Results replace this panel when the run finishes${x.research?.ran_at ? '; the previous results stay on record until then' : ''}.</p>
+  </div>`;
+}
+
+function researchDone(x, R) {
+  const t = R.claims?.tally || {};
+  const cl = R.claims?.claims || [];
+  const d = R.delivery;
+  const st = R.structure;
+  const rv = R.review;
+  const tabs = [
+    { id: 'claims', label: 'Claims checked', n: cl.length },
+    { id: 'delivery', label: 'Past delivery', n: d ? (d.past || []).length : null, off: !d },
+    { id: 'structure', label: 'Theory of change', n: st?.steps?.length || 0, off: !st?.steps?.length },
+    { id: 'review', label: 'Review evidence', n: null, off: !rv },
+  ];
+  const tallyBadges = TALLY.map(([k, cls]) => `<span class="op-tally ${t[k] ? '' : 'zero'}">${verdictBadge(k).replace('</span>', ` <b>${num(t[k] || 0)}</b></span>`)}</span>`).join('');
+  const summaryBits = [];
+  if (d) summaryBits.push(`<span>Past delivery: <b>${esc(d.status)}</b>${d.rate != null ? ` (${num(d.delivered)} of ${num(d.delivered + d.no_report)})` : ''}</span>`);
+  if (rv?.budget?.percentile != null) summaryBits.push(`<span>Ask at the <b>${num(rv.budget.percentile)}th</b> percentile of comparable grants</span>`);
+  if (rv?.overall_median != null) summaryBits.push(`<span>Reviewer panel median <b>${esc(rv.overall_median)}/5</b></span>`);
+  return `<div class="op-res-sum">
+      <div class="op-tallies" aria-label="Claims checked, by verdict">${tallyBadges}</div>
+      ${summaryBits.length ? `<div class="op-res-bits">${summaryBits.join('<span class="sep" aria-hidden="true"></span>')}</div>` : ''}
+      <p class="op-note">“Supported by tool research” means the tool found public evidence. It is weaker than a platform record: open the source before relying on it.</p>
+    </div>
+    <div class="tabs op-rtabs" role="tablist" aria-label="Research results">${tabs.map((tb, i) => `<button class="tab" role="tab" id="op-rt-${tb.id}" aria-controls="op-rp-${tb.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-rt="${tb.id}">${esc(tb.label)}${tb.n != null ? `<span class="count">${num(tb.n)}</span>` : ''}</button>`).join('')}</div>
+    <div class="op-rpanel" role="tabpanel" id="op-rp-claims" aria-labelledby="op-rt-claims">${rClaims(cl)}</div>
+    <div class="op-rpanel" role="tabpanel" id="op-rp-delivery" aria-labelledby="op-rt-delivery" hidden>${rDelivery(d)}</div>
+    <div class="op-rpanel" role="tabpanel" id="op-rp-structure" aria-labelledby="op-rt-structure" hidden>${rStructure(st)}</div>
+    <div class="op-rpanel" role="tabpanel" id="op-rp-review" aria-labelledby="op-rt-review" hidden>${rReview(rv)}</div>`;
+}
+
+function rClaims(cl) {
+  if (!cl.length) return '<p class="op-none muted">No checkable claims found: nothing in the listing names a paper, repository, grant or organisation that a public API could confirm.</p>';
+  return `<ol class="op-checked">${cl.map((c) => `<li>
+      <div class="op-ck-badges">${verdictBadge(c.verdict)}${claimedBadge()}${c.type ? `<span class="op-cktype">${esc(String(c.type).replace(/_/g, ' '))}</span>` : ''}</div>
+      ${aquote(c.span)}
+      <div class="op-ck-why"><span>${esc(c.reason)}</span><span class="op-method">Method: ${esc(c.method || c.extracted_by || 'rules')}</span></div>
+      ${c.evidence?.length ? `<ul class="op-ev">${c.evidence.map((e) => `<li><span class="op-tool">${esc(e.tool)}</span><span class="op-evd">${esc(e.detail)}</span>${srcLink(e.url)}</li>`).join('')}</ul>` : ''}
+    </li>`).join('')}</ol>`;
+}
+function rDelivery(d) {
+  if (!d) return '<p class="op-none muted">No past-delivery check in this run.</p>';
+  const past = d.past || [];
+  return `<div class="op-deliv">
+      <div class="op-deliv-head"><span class="badge outline">${esc(d.status)}</span><span>${esc(d.summary)}</span>${srcLink(d.profile_url, 'Manifund profile')}</div>
+      <div class="op-method">${esc(d.method || '')}${d.matched_by ? `; linked by ${esc(d.matched_by)}` : ''}</div>
+      ${past.length ? `<div class="op-tablewrap"><table class="table op-ptable"><thead><tr><th>Earlier project</th><th>Started</th><th>Outcome</th><th class="num">Updates</th></tr></thead><tbody>${past.map((p) => `<tr>
+          <td><div>${link(p.url, p.title)}</div>${p.final_report ? `<div class="op-fr"><span class="k">Final report, ${esc(p.final_report.date)}, self-reported</span>${aquote(p.final_report.excerpt)}</div>` : ''}${p.comparison ? `<div class="op-cmp"><span class="inference-label">${icon('sparkle')}Tool inference</span> Promises against report: <b>${esc(p.comparison.verdict)}</b>. ${esc(p.comparison.reason)}</div>` : ''}</td>
+          <td class="nowrap">${esc(p.created)}</td><td><b>${esc(p.label)}</b></td><td class="num">${num(p.updates || 0)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    </div>`;
+}
+function rStructure(st) {
+  if (!st?.steps?.length) return '<p class="op-none muted">No theory-of-change steps could be read from the listing.</p>';
+  return `<div class="op-structw"><div class="inference op-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span><span>The listing read into steps of the threat-model library (${esc(st.method || 'rules')}). Confidence is how sure the reading is, not how good the work is.</span></div>
+    <ol class="op-tsteps">${st.steps.map((s) => `<li>${aquote(s.span)}<ul class="op-maps">${(s.maps_to || []).map((m) => `<li>${icon('arrowRight')}<span><b>${esc(m.label)}</b> <span class="muted">in ${esc(templateName(m.template))}</span></span><span class="op-conf">${meter(m.confidence, 'Confidence')}<b>${pct(m.confidence)}</b></span></li>`).join('')}</ul></li>`).join('')}</ol></div>`;
+}
+function rReview(rv) {
+  if (!rv) return '<p class="op-none muted">No review evidence in this run.</p>';
+  const b = rv.budget || {};
+  const pa = rv.prior_art || {};
+  const sp = rv.specificity;
+  const crit = rv.criteria ? Object.entries(rv.criteria) : [];
+  return `<div class="op-review">
+    <div class="op-rv-method">${esc(rv.method || '')}</div>
+    <div class="op-rv-grid">
+      <div class="op-rv"><div class="k">Budget against comparable grants</div>
+        ${b.percentile != null ? `<div class="op-pctl" role="img" aria-label="${esc(`Ask at percentile ${b.percentile}`)}"><span class="track"></span><span class="mark" style="left:${Math.max(0, Math.min(100, b.percentile))}%"><b>${num(b.percentile)}th</b></span></div>` : ''}
+        <p>${esc(b.note || 'Not available.')}</p></div>
+      <div class="op-rv"><div class="k">Plan specificity <span class="faint">(rule-based)</span></div>
+        ${sp ? `<div class="op-spec"><b>${esc(sp.score)}</b><span>/5</span>${meter(sp.score / 5, 'Plan specificity')}</div><p>${num(sp.milestones)} milestone mentions, ${num(sp.numbers)} quantities${sp.budget_lines != null ? `, ${num(sp.budget_lines)} budget lines` : ''}; ${sp.success_criteria ? 'states success criteria' : 'no success criteria'}.</p>` : '<p>Not available.</p>'}</div>
+    </div>
+    <div class="op-rv"><div class="k">Prior work</div><p>${esc(pa.note || 'Not available.')}</p>
+      ${(pa.similar_listings || []).length || (pa.similar_papers || []).length ? `<ul class="op-prior">${(pa.similar_listings || []).map((l) => `<li><span class="op-tool">Similar listing</span>${link(l.url, l.title)}</li>`).join('')}${(pa.similar_papers || []).map((pp) => `<li><span class="op-tool">Similar paper</span>${link(pp.url, `${pp.title}${pp.year ? ` (${pp.year})` : ''}`)}</li>`).join('')}</ul>` : ''}</div>
+    ${crit.length || rv.overall_median != null ? `<div class="op-rv"><div class="k">Reviewer panel${rv.overall_median != null ? ` · median ${esc(rv.overall_median)}/5` : ''} <span class="inference-label">${icon('sparkle')}Tool inference</span></div><ul class="op-crit">${crit.map(([k, v]) => `<li><div class="op-crit-h"><b>${esc(k.replace(/_/g, ' '))}</b><span>median ${esc(v.median)}/5 <span class="faint">(range ${esc(v.min)} to ${esc(v.max)})</span></span></div>${(v.notes || []).filter((n) => n.quote).slice(0, 1).map((n) => `${aquote(n.quote)}<div class="muted op-small">${esc(n.reason)}</div>`).join('')}</li>`).join('')}</ul></div>` : ''}
+  </div>`;
+}
+
+function reliabilityHtml(x) {
+  const rel = x.reliability || [];
+  const configured = state.status?.reliability?.configured;
+  const rows = rel.map((r) => `<li><div class="op-rel-name"><b>${esc(r.name || r.subject)}</b><span class="muted">${esc(r.role || '')}</span></div><div class="op-rel-st">${r.status === 'complete' ? `<span class="badge outline">${esc(r.label)}</span>${srcLink(r.report_url, 'Report')}` : `<span class="muted">${esc(r.status === 'little_public_record' ? 'Little public record' : r.status === 'not_configured' ? 'Not checked' : r.label || r.status)}</span>${srcLink(r.report_url, 'Report')}`}</div></li>`).join('');
+  return `<section class="card op-sec op-rel" aria-labelledby="op-rel-h">
+    <div class="card-head"><span class="op-secic">${icon('plug')}</span><div class="op-sechead"><h2 id="op-rel-h">Reliability checks</h2><span class="sub">Organisations and the bodies the application cites, checked in the background by the external reliability API.</span></div><span class="op-right"><span class="op-conn ${configured ? 'on' : ''}"><span class="dot ${configured ? 'on' : 'off'}"></span>${configured ? 'Connected' : 'Not connected'}</span></span></div>
+    <div class="card-body">
+      ${!configured && rel.length ? '<p class="op-note op-note-top">The reliability API is not connected, so these are listed but not checked. Set it up under Data and connections.</p>' : ''}
+      ${rel.length ? `<ul class="op-rellist">${rows}</ul>` : '<p class="muted op-none">Little public record: no organisation or cited bodies to check.</p>'}
+    </div>
+  </section>`;
+}
+
+function decideHtml(x) {
+  const d = latestDecision(x.id);
+  const all = (state.session?.decisions || []).filter((e) => e.opportunity_id === x.id).slice().reverse();
+  const typical = state.session?.funder?.money?.typical_grant?.best;
+  return `<section class="card op-decide" aria-labelledby="op-dec-h">
+    <div class="card-head"><h2 id="op-dec-h">Your decision</h2>${d ? `<span class="op-right op-dec ${esc(d.decision)}">${esc(DEC_LABEL[d.decision] || d.decision)}</span>` : '<span class="op-right faint">Undecided</span>'}</div>
+    <form class="card-body op-decform" id="op-decform">
+      <div class="op-seg" role="radiogroup" aria-label="Decision">
+        ${['fund', 'maybe', 'pass'].map((k) => `<button type="button" role="radio" aria-checked="${d?.decision === k}" data-d="${k}" class="op-segbtn ${k}">${icon(k === 'fund' ? 'check' : k === 'maybe' ? 'question' : 'x')}${DEC_LABEL[k]}</button>`).join('')}
+      </div>
+      <label class="field"><span>Amount <span class="faint">(optional)</span></span><span class="op-amt"><span class="cur">$</span><input class="input" name="amount" inputmode="decimal" autocomplete="off" placeholder="${typical ? esc(String(Math.round(typical / 1000)) + 'k') : 'e.g. 40k'}" value="${d?.amount ? esc(String(d.amount)) : ''}"></span></label>
+      <label class="field"><span>Why <span class="faint">(optional, kept in the log)</span></span><textarea class="textarea" name="note" rows="2" placeholder="What tipped it"></textarea></label>
+      <button type="submit" class="btn primary op-save" disabled>Record decision</button>
+      <p class="op-small muted">Each decision is logged with the tool’s rank at the time. Ask ${esc(askText(x.opportunity.amount))}${typical ? ` · your typical grant ${esc(money(typical))}` : ''}.</p>
+    </form>
+    ${all.length ? `<div class="op-hist"><div class="overline">History</div><ol class="timeline">${all.map((e) => `<li><span class="node ${e.decision === 'fund' ? 'accent' : ''}"></span><div class="op-hist-row"><b>${esc(DEC_LABEL[e.decision] || e.decision)}${e.amount ? ` · ${money(e.amount)}` : ''}</b><span class="muted">${esc(fmtDateTime(e.at))}</span></div>${e.note ? `<div class="op-hist-note">${esc(e.note)}</div>` : ''}</li>`).join('')}</ol></div>` : ''}
+  </section>`;
+}
+
+function metaHtml(x, row) {
+  const o = x.opportunity;
+  const who = o.who || {};
+  const web = who.website || who.org?.website;
+  const cited = o.cited || {};
+  const item = (k, v) => (v ? `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>` : '');
+  return `<section class="card op-meta" aria-labelledby="op-meta-h">
+    <div class="card-head"><h2 id="op-meta-h">Details</h2></div>
+    <div class="card-body"><dl class="meta-list">
+      ${item('Source', o.private ? `${privateBadge()}<div class="op-small muted" style="margin-top:6px">From your uploads. Stored only on this machine.</div>` : `${esc(o.source_label || o.source)}${safeUrl(o.source_url) ? `<div>${srcLink(o.source_url, host0(o.source_url) || 'Open listing')}</div>` : ''}`)}
+      ${item('Also listed on', (o.also_listed || []).map((a) => link(a.url, a.source)).join(', '))}
+      ${item('Applicant', `${esc(who.org?.name || who.name || '—')}${who.org && who.name && who.name !== who.org.name ? `<div class="muted">${esc(who.name)}</div>` : ''}${who.listed_by && who.listed_by !== who.name ? `<div class="muted">Listed by ${esc(who.listed_by)}</div>` : ''}${safeUrl(who.profile_url) ? `<div>${srcLink(who.profile_url, 'Profile')}</div>` : ''}`)}
+      ${item('Organisation website', web && safeUrl(web) ? srcLink(web, host0(web) || web) : '')}
+      ${item('Fetched', o.fetched_at ? `<span title="${esc(fmtDateTime(o.fetched_at))}">${esc(fmtDateTime(o.fetched_at))}</span>` : '')}
+      ${item('Closes', o.closes_at ? esc(fmtDate(o.closes_at)) : 'No deadline on the listing')}
+      ${item('Created', row?.created_at ? esc(fmtDate(row.created_at)) : '')}
+      ${item('Platform tags', (o.platform_tags || []).length ? `<div class="op-tagrow">${o.platform_tags.map((t) => `<span class="op-tag">${esc(t)}</span>`).join('')}</div>` : '')}
+      ${item('Cited domains', (cited.domains || []).length ? `<div class="op-tagrow">${cited.domains.map((dm) => `<span class="op-tag mono">${esc(dm)}</span>`).join('')}</div>${(cited.urls || []).length ? `<details class="disclose op-cited"><summary>${plural(cited.urls.length, 'cited link')}</summary><ul>${cited.urls.map((u) => `<li>${link(u, u.replace(/^https?:\/\/(www\.)?/, ''))}</li>`).join('')}</ul></details>` : ''}` : '')}
+      ${item('Cited organisations', (cited.orgs || []).length ? `<div class="op-tagrow">${cited.orgs.map((t) => `<span class="op-tag">${esc(t)}</span>`).join('')}</div>` : '')}
+      ${item('Interventions matched', Object.keys(x.interventions || {}).length ? `<div class="op-tagrow">${Object.entries(x.interventions).map(([k, v]) => `<span class="op-tag" title="${esc((v.hits || []).join(', '))}">${esc(state.library?.interventionById?.[k]?.name || k)} <b>${fit100(v.score)}</b></span>`).join('')}</div><div class="op-small faint" style="margin-top:4px">Tool inference from words in the listing</div>` : '')}
+      ${item('ID', `<span class="op-id"><code>${esc(x.id)}</code><button type="button" class="btn ghost sm icon" id="op-copy" aria-label="Copy ID" title="Copy ID">${COPY_ICON}</button></span>`)}
+    </dl></div>
+  </section>`;
+}
+
+function tocHtml(x) {
+  const R = x.research || {};
+  const t = R.claims?.tally || {};
+  const claimsN = (x.opportunity.claims || []).filter((c) => c.text).length;
+  const items = [
+    ['op-gate-h', 'Quality gate', x.gate.passed ? '<span class="op-toc-v pass">Pass</span>' : '<span class="op-toc-v fail">Fail</span>'],
+    ['op-fit-h', 'Fit', `<span class="op-toc-v">${fit100(x.fit.score)}</span>`],
+    ['op-claims-h', 'Claims and records', `<span class="op-toc-v">${num(claimsN)}</span>`],
+    ['op-res-h', 'Tool research', R.ran_at ? `<span class="op-toc-v">${num(Object.values(t).reduce((a, b) => a + b, 0))} checked</span>` : '<span class="op-toc-v faint">Not run</span>'],
+    ['op-rel-h', 'Reliability', `<span class="op-toc-v">${num((x.reliability || []).length)}</span>`],
+  ];
+  return `<nav class="card op-toc" aria-label="On this page"><div class="overline">On this page</div><ol>${items.map(([id, l, v]) => `<li><button type="button" data-goto="${id}"><span>${esc(l)}</span>${v}</button></li>`).join('')}</ol></nav>`;
+}
+
+// ---------- navigation list ----------
+function navFor(id, query, pipe) {
+  let ids = null, label = 'Pipeline', back = href('pipeline'), from = query.from || null;
+  if (from) {
+    try {
+      const n = JSON.parse(sessionStorage.getItem('thesismap.pipeline.nav') || 'null');
+      if (n && n.view === from && n.ids.includes(id)) { ids = n.ids; label = n.label; back = `#/pipeline${n.query ? `?${n.query}` : ''}`; }
+    } catch { /* storage unavailable */ }
+  }
+  if (!ids && pipe) {
+    const rows = pipe.rows;
+    const short = rows.filter((r) => r.shortlist_rank).sort((a, b) => a.shortlist_rank - b.shortlist_rank).map((r) => r.id);
+    if (short.includes(id)) { ids = short; label = 'Shortlist'; back = href('pipeline', null, { view: 'shortlist' }); }
+    else { ids = rows.map((r) => r.id); label = 'All close matches'; back = href('pipeline', null, { view: 'all' }); }
+    if (!ids.includes(id)) ids = null;
+    from = null;
+  }
+  const i = ids ? ids.indexOf(id) : -1;
+  return { ids: ids || [], label: `Back to ${label === 'Pipeline' ? 'pipeline' : label.toLowerCase()}`, back, from, pos: i >= 0 ? i + 1 : null, prev: i > 0 ? ids[i - 1] : null, next: i >= 0 && i < ids.length - 1 ? ids[i + 1] : null };
+}
+
+// ---------- render ----------
+export async function render(host, { id, query = {} } = {}) {
+  if (!id) { navigate('pipeline', null, null, { replace: true }); return; }
+  let x;
+  try { x = await getOpportunity(id); } catch (e) {
+    host.innerHTML = `<div class="op-bar"><a class="op-back" href="#/pipeline">${icon('arrowLeft')}<span>Back to pipeline</span></a></div><div class="card">${emptyState({ ic: e.status === 404 ? 'search' : 'warn', title: e.status === 404 ? 'No such option' : 'This option could not load', body: e.status === 404 ? 'It may have closed or been removed since the data was fetched, or the link is wrong.' : esc(e.message), actions: '<a class="btn primary" href="#/pipeline">Open the pipeline</a>' })}</div>`;
+    setCrumbLeaf(e.status === 404 ? 'Not found' : 'Error');
+    return;
+  }
+  let pipe = null;
+  try { pipe = await getPipeline(); } catch { pipe = null; }
+  const row = pipe?.rows.find((r) => r.id === id) || null;
+  const nav = navFor(id, query, pipe);
+  const title = x.opportunity.title;
+  setCrumbLeaf(title);
+  document.title = `${title} · ThesisMap`;
+
+  let runLocal = polls.has(id);
+  host.innerHTML = `
+    ${headerHtml(x, nav, row)}
+    ${!x.close_match ? `<div class="callout info op-banner">${icon('info')}<div>This option is <b>not a close match</b> for your thesis: its fit is below the threshold of ${fit100(x.fit_threshold)}. It is shown because you opened it directly.</div></div>` : ''}
+    ${x.opportunity.private ? `<div class="callout private op-banner">${icon('lock')}<div><b>Your data · local.</b> This application came from your own uploads. It is ranked with the same gate and fit, and never leaves this machine.</div></div>` : ''}
+    <div class="op-grid">
+      <div class="op-main">
+        ${gateHtml(x)}
+        ${fitHtml(x)}
+        ${claimsHtml(x)}
+        <div id="op-research-slot">${researchHtml(x, runLocal)}</div>
+        ${reliabilityHtml(x)}
+      </div>
+      <div class="op-decide-slot" id="op-decide-slot">${decideHtml(x)}</div>
+      <aside class="op-side" aria-label="Details">${tocHtml(x)}${metaHtml(x, row)}</aside>
+    </div>`;
+
+  // ----- wiring -----
+  const wireMore = (root) => $$('.op-more', root).forEach((b) => b.addEventListener('click', () => {
+    const t = b.previousElementSibling; const open = t.classList.toggle('open');
+    b.textContent = open ? 'Show less' : 'Show all'; b.setAttribute('aria-expanded', String(open));
+  }));
+  wireMore(host);
+
+  let elapsedTimer = null;
+  function wireResearch() {
+    const slot = $('#op-research-slot', host);
+    wireMore(slot);
+    const tabs = $$('[data-rt]', slot);
+    const pick = (t) => { tabs.forEach((b) => { const on = b === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; $(`#op-rp-${b.dataset.rt}`, slot).hidden = !on; }); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(t));
+      t.addEventListener('keydown', (e) => {
+        let n = null;
+        if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (n) { e.preventDefault(); n.focus(); pick(n); }
+      });
+    });
+    $('#op-run', slot)?.addEventListener('click', startResearch);
+    clearInterval(elapsedTimer);
+    const el = $('#op-elapsed', slot);
+    if (el) elapsedTimer = setInterval(() => { el.textContent = elapsed(Date.now() - Number(el.dataset.start)); }, 1000);
+  }
+  function drawResearch(run) { $('#op-research-slot', host).innerHTML = researchHtml(x, run); wireResearch(); }
+
+  async function startResearch() {
+    const b = $('#op-run', host);
+    if (b) { b.disabled = true; b.innerHTML = `${icon('refresh')}Starting…`; }
+    try {
+      const r = await api(`/api/research/${encodeURIComponent(id)}`, { method: 'POST' });
+      setResearchStart(id, Date.now());
+      x.research = { ...(x.research || {}), state: r.state || 'queued' };
+      runLocal = true;
+      drawResearch(true);
+      pollResearch(id, title);
+      toast('Research started. It runs in the background; you can keep working.', { kind: 'info' });
+    } catch (e) {
+      toast(`Research could not start: ${e.message}`, { kind: 'error' });
+      drawResearch(false);
+    }
+  }
+  wireResearch();
+  // A run started earlier (here or elsewhere) is still going: resume watching it.
+  if (['queued', 'running'].includes(x.research?.state)) { if (!researchStart(id)) setResearchStart(id, Date.now()); pollResearch(id, title); }
+
+  mounted = {
+    id,
+    onProgress: (r) => { if (r.state !== x.research?.state) { x.research = { ...(x.research || {}), state: r.state }; const lab = $('.op-run-title b', host); if (lab) lab.textContent = r.state === 'queued' ? 'Queued for research' : 'Researching this option'; } },
+    onResearch: async () => {
+      runLocal = false;
+      const y = window.scrollY;
+      try { x = await getOpportunity(id); } catch { /* keep the old item */ }
+      drawResearch(false);
+      // Research can change the gate (claims supported by tool research count as track record): refresh it too.
+      const g = $('.op-gate', host); if (g) { g.outerHTML = gateHtml(x); }
+      window.scrollTo(0, y);
+      $('#op-research', host)?.classList.add('op-flash');
+    },
+  };
+
+  // decision
+  function wireDecide() {
+    const slot = $('#op-decide-slot', host);
+    const form = $('#op-decform', slot);
+    let choice = latestDecision(id)?.decision || null;
+    const save = $('.op-save', form);
+    const segs = $$('[data-d]', form);
+    const sync = () => { segs.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.d === choice))); save.disabled = !choice; save.textContent = choice ? `Record: ${DEC_LABEL[choice]}` : 'Record decision'; };
+    segs.forEach((b, i) => {
+      b.addEventListener('click', () => { choice = b.dataset.d; sync(); });
+      b.addEventListener('keydown', (e) => {
+        let n = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = segs[(i + 1) % segs.length];
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = segs[(i - 1 + segs.length) % segs.length];
+        if (n) { e.preventDefault(); n.focus(); choice = n.dataset.d; sync(); }
+      });
+    });
+    sync();
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!choice) return;
+      const raw = form.amount.value.trim();
+      const amount = raw ? parseAmount(raw) : null;
+      if (raw && amount == null) { toast('Amount not understood. Try 40k, 40000 or $1.2m.', { kind: 'error' }); form.amount.focus(); return; }
+      save.disabled = true; save.textContent = 'Saving…';
+      try {
+        await decide(id, choice, amount, form.note.value.trim());
+        toast(`Recorded: ${DEC_LABEL[choice]}${amount ? ` ${money(amount)}` : ''} for “${title}”`);
+        slot.innerHTML = decideHtml(x);
+        $('#op-fact-dec dd', host).innerHTML = decisionFact(latestDecision(id));
+        wireDecide();
+        $('.op-save', slot)?.focus();
+      } catch (err) {
+        toast(`Could not record the decision: ${err.message}`, { kind: 'error' });
+        sync();
+      }
+    });
+  }
+  wireDecide();
+
+  $$('[data-goto]', host).forEach((b) => b.addEventListener('click', () => {
+    const h = document.getElementById(b.dataset.goto);
+    const sec = h?.closest('section');
+    if (!sec) return;
+    sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    sec.setAttribute('tabindex', '-1'); sec.focus({ preventScroll: true });
+  }));
+  $('#op-copy', host)?.addEventListener('click', async () => { toast((await copyText(id)) ? 'ID copied' : 'Could not copy the ID', { kind: 'info' }); });
+
+  // j / k between options
+  const onKey = (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const a = document.activeElement;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(a?.tagName) || a?.isContentEditable || document.querySelector('.palette')) return;
+    const to = e.key === 'j' ? nav.next : e.key === 'k' ? nav.prev : null;
+    if (to) { e.preventDefault(); navigate('pipeline', to, nav.from ? { from: nav.from } : null); }
+  };
+  document.addEventListener('keydown', onKey);
+
+  return () => { document.removeEventListener('keydown', onKey); clearInterval(elapsedTimer); if (mounted?.id === id) mounted = null; };
+}
