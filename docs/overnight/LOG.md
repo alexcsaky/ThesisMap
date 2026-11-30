@@ -80,3 +80,4 @@
 - 03:41 Review five, part two: with the reliability API not connected, an option's reliability block is one honest line ("Not connected, so nothing here was checked… Anthropic, Redwood Research, MATS and 3 more") with the list folded, instead of six "Not checked" rows; Gaps shows library text in British English ("adviser").
 - 03:42 Gaps: the heading reads "Why this kind of work is a gap" and says plainly that the step itself is covered by 56 gate-passing options doing other kinds of work, so the gap no longer looks like a contradiction.
 - 03:45 Map opens on the funder's goal, so it shows the paths from their own words rather than every edge at once (an explicit node in the link still wins); ui-check's second map shot now traces option 3 back to the funder's words.
+- 03:46 Toasts appear at the bottom centre (above the phone decision bar where it shows), so a "Recorded" toast no longer covers the decision history.

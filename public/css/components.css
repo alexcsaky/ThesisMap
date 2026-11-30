@@ -200,7 +200,7 @@ a.kpi:hover .go { opacity: 1; }
 .timeline .node.accent { border-color: var(--accent); background: var(--accent-soft); }
 
 /* ---------- toast ---------- */
-.toasts { position: fixed; right: 20px; bottom: 20px; z-index: 80; display: grid; gap: 8px; width: min(380px, calc(100vw - 32px)); }
+.toasts { position: fixed; left: 50%; transform: translateX(-50%); bottom: 20px; z-index: 80; display: grid; gap: 8px; width: min(380px, calc(100vw - 32px)); }
 .toast { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: var(--r-2); background: var(--ink); color: var(--bg); box-shadow: var(--shadow-3); font-size: 13px; animation: toast-in .2s var(--ease); }
 .toast svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }
 .toast.out { animation: toast-out .18s ease forwards; }
@@ -290,3 +290,4 @@ details.disclose[open] > summary::before { transform: rotate(45deg); }
 .tabs.fade-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent); }
 .tabs.fade-l.fade-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
 .cov-note { margin-bottom: 16px; }
+@media (max-width: 760px) { body:has(.op-sticky:not([hidden])) .toasts { bottom: 84px; } }
