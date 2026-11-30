@@ -1,0 +1,25 @@
+/* custody view styles (09 Custody) */
+.custody .asset .nm .st { flex: none; }
+.custody .asset .ds + .ds { margin-top: 6px; }
+.custody .asset .ds .st { vertical-align: 0; }
+.cu-state { display: inline-flex; align-items: baseline; gap: 6px; font: 600 11px/1.3 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+.cu-state.on { color: var(--pass); }
+.cu-uploads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule-strong); }
+.cu-upload { padding: 16px 24px 8px 0; }
+.cu-upload + .cu-upload { padding-left: 24px; border-left: 1px solid var(--rule); }
+.cu-upload h3 { font-size: 18px; margin-bottom: 6px; }
+.cu-upload p.small { color: var(--ink-2); }
+.cu-upload code { word-break: break-word; }
+.cu-file { position: relative; }
+.cu-file:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.cu-msg { margin-top: 8px; color: var(--ink-2); min-height: 1.5em; }
+.cu-intro { max-width: 72ch; color: var(--ink-2); }
+.cu-endpoints { border-top: 1px solid var(--rule-strong); max-width: 960px; }
+.cu-endpoints .endpoint:first-child { border-top: 0; }
+.cu-endpoints .endpoint .d code { font-size: 11.5px; }
+.cu-future { margin-top: var(--s5); max-width: 960px; }
+@media (max-width: 900px) {
+  .cu-uploads { grid-template-columns: 1fr; }
+  .cu-upload, .cu-upload + .cu-upload { padding: 16px 0 8px; border-left: 0; }
+  .cu-upload + .cu-upload { border-top: 1px solid var(--rule); }
+}

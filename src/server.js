@@ -20,6 +20,7 @@ import { loadAllResearch, enqueueResearch, researchState } from './research/runn
 import { draftRfp } from './research/gaps.js';
 import { buildPortfolio } from './portfolio.js';
 import { evaluationSummary, blindSetCsv, importRatings } from './evaluation.js';
+import { evidenceOf } from './minutes.js';
 
 const PORT = Number(process.env.PORT || 3000);
 const PUB = join(ROOT, 'public');
@@ -97,7 +98,7 @@ function results(s) {
 }
 
 // ---------- HTTP plumbing ----------
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.csv': 'text/csv' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.csv': 'text/csv', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.png': 'image/png', '.webm': 'video/webm' };
 function send(res, code, body, type = 'application/json') {
   res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' });
   res.end(type === 'application/json' ? JSON.stringify(body) : body);
@@ -157,8 +158,12 @@ route('POST', '/api/sessions/:id/decision', async (req, p) => {
   const b = await body(req);
   const shown = s.shown.at(-1)?.items || [];
   const item = shown.find((x) => x.id === b.opportunity_id);
-  const opp = allOpportunities().find((o) => o.id === b.opportunity_id);
-  s.decisions.push({ at: new Date().toISOString(), opportunity_id: b.opportunity_id, title: opp?.title || b.opportunity_id, decision: b.decision, amount: b.amount || null, note: b.note || '', tool_rank: item?.rank ?? null, gate_passed: item?.gate_passed ?? null, fallback: item?.fallback ?? null, in_shortlist: !!item });
+  const opps = allOpportunities();
+  const opp = opps.find((o) => o.id === b.opportunity_id);
+  // State of the evidence when the decision was taken (additive field, for the minutes).
+  let evidence = null;
+  try { if (opp) { const ranked = rank(opps, funderFor(s), reliabilityAdapter); const r = ranked.shortlist.find((x) => x.id === opp.id) || ranked.all.find((x) => x.id === opp.id); evidence = evidenceOf(r || { opportunity: opp }, publicOpportunities().generated_at); } } catch { evidence = null; }
+  s.decisions.push({ at: new Date().toISOString(), opportunity_id: b.opportunity_id, title: opp?.title || b.opportunity_id, decision: b.decision, amount: b.amount || null, note: b.note || '', tool_rank: item?.rank ?? null, gate_passed: item?.gate_passed ?? null, fallback: item?.fallback ?? null, in_shortlist: !!item, evidence });
   s.events.push({ at: new Date().toISOString(), type: 'decision', decision: b.decision, opportunity_id: b.opportunity_id });
   return saveSession(s);
 });

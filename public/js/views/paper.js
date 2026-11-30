@@ -1,0 +1,263 @@
+// 04 Committee paper: one page per opportunity, designed to print on A4. Diligence (the gate) and alignment
+// (fit) are separate sections and never combined. Every representation carries its status and a footnoted source.
+import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL } from '../util.js';
+import { state, findItem, decisionFor, decide, parseAmount, rankOf, loadResults, emit } from '../state.js';
+import { verifiedCount, statedCount } from './pipeline.js';
+
+let el = null;
+let currentId = null;
+const runs = {}; // research runs in progress, by opportunity id: { started, state, timer }
+
+export function render(root, params) {
+  el = root;
+  currentId = params[0] || state.results?.shortlist[0]?.id || null;
+  if (!state.results) {
+    el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 04 · Committee paper</div><h1>Committee paper</h1></div></div>${state.resultsError ? `<div class="banner fail">${esc(state.resultsError)}</div>` : skeleton(10)}`;
+    if (!state.resultsError) loadResults();
+    return;
+  }
+  paint();
+}
+export function update(what) {
+  if (!el || !document.body.contains(el)) return false;
+  if (what === 'decision' || what === 'results' || what === 'research') { if (state.results) paint(); return true; }
+  return false;
+}
+
+// ---------- footnotes ----------
+function notes() {
+  const list = [];
+  const ref = (url, label) => {
+    if (!safeUrl(url)) return '';
+    let i = list.findIndex((n) => n.url === url);
+    if (i < 0) { list.push({ url, label: label || host(url) }); i = list.length - 1; }
+    return `<a class="fn" href="#fn-${i + 1}" aria-label="Note ${i + 1}">${i + 1}</a>`;
+  };
+  const html = () => (list.length ? `<ol class="notes">${list.map((n, i) => `<li id="fn-${i + 1}">${esc(n.label)}: ${link(n.url, n.url)}</li>`).join('')}</ol>` : '');
+  return { ref, html };
+}
+
+const sec = (no, id, title, plain, body) => `<section class="doc-sec" id="${id}"><h3><span class="no">${no}</span>${esc(title)}${plain ? `<span class="plain">${esc(plain)}</span>` : ''}</h3>${body}</section>`;
+
+function beliefsFor(template) {
+  const R = state.results;
+  const ids = R.map.edges.filter((e) => e.to === `t:${template}` && e.from.startsWith('b:')).map((e) => e.from.slice(2));
+  return state.session.statements.filter((s) => ids.includes(s.id));
+}
+const POS = { agree: 'concurs with the consensus view', partly: 'partly dissents', depart: 'dissents from the consensus view', reject_framing: 'rejects the framing', emphasised: 'stresses this step', unanswered: 'took no position' };
+
+function alignmentHtml(x) {
+  const f = x.fit;
+  const s = state.session;
+  if (!f.paths.length) return '<p class="empty-line">No step in the mandate\'s threat models matched this opportunity.</p>';
+  const seenT = new Set(), seenB = new Set();
+  const paths = f.paths.slice(0, 3).map((p) => {
+    const reason = s.statements.find((st) => st.kind === 'crux_reason' && st.ref?.template === p.template && st.ref?.step === p.step);
+    const stance = s.statements.find((st) => st.kind === 'crux' && st.ref?.template === p.template && st.ref?.step === p.step);
+    let belief = '';
+    if (!seenT.has(p.template)) {
+      seenT.add(p.template);
+      const b = beliefsFor(p.template).find((st) => !seenB.has(st.id));
+      if (b) seenB.add(b.id);
+      if (b) belief = `<blockquote class="words sm">${esc(b.text)}<cite>The mandate, ${b.kind === 'goal' ? 'objectives' : 'beliefs'} · verbatim</cite></blockquote>`;
+    }
+    return `<div class="align-path">
+      ${belief}
+      <div class="chain"><span class="tmn">${esc(p.template_name)}</span><span class="arr">→</span><span class="stp">${esc(p.step_label)}</span><span class="arr">→</span><span class="ivn">${esc(p.intervention_name)}</span><span class="muted num" style="margin-left:auto">path ${Math.round(p.contrib * 100)}</span></div>
+      <div class="small" style="margin-top:4px">On this step the funder ${esc(POS[p.step_state] || p.step_state)}.${p.evidence.length ? ` Words in the listing: ${p.evidence.map((w) => `<span class="quote">“${esc(w)}”</span>`).join(', ')}.` : ''}</div>
+      ${p.structure ? `<div class="small muted" style="margin-top:4px">Structured reading of the application (${Math.round(p.structure.mean * 100)}%${p.structure.spread != null ? ` ± ${Math.round(p.structure.spread * 50)}` : ''}): <span class="quote">“${esc(p.structure.span || '')}”</span> ${claimedMark()}</div>` : ''}
+      ${stance && stance.ref?.choice !== 'same' ? `<blockquote class="words sm" style="margin-top:8px">${esc(stance.text)}<cite>The funder's position on this step · verbatim</cite></blockquote>` : ''}
+      ${reason ? `<blockquote class="words sm">${esc(reason.text)}<cite>The funder's reasoning · verbatim</cite></blockquote>` : ''}
+    </div>`;
+  }).join('');
+  return `<p class="small" style="margin-bottom:10px"><b class="num" style="font-size:15px">${Math.round(f.score * 100)}</b> out of 100, from the threat models and steps below and the ticket size. ${esc(f.size_reason)}</p>${paths}`;
+}
+
+function repsHtml(x, fn) {
+  const o = x.opportunity;
+  const s = o.signals || {};
+  const rec = [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])];
+  const rows = [];
+  const row = (a, b, c) => `<tr><td data-l="Representation">${a}</td><td data-l="Status">${b}</td><td data-l="Source">${c}</td></tr>`;
+  for (const v of rec) rows.push(row(`${esc(v.text)}${v.verified_by ? `<span class="sub">${esc(v.verified_by)}</span>` : ''}`, statusMark(v.status), `Platform record${fn.ref(v.source_url, 'Platform record')}`));
+  for (const c of (o.claims || []).filter((c) => c.text)) rows.push(row(`<b>${esc(c.label)}.</b> ${esc(c.text)}`, claimedMark(), `Application${fn.ref(c.source_url, `Application on ${o.source_label}`)}`));
+  const R = x.research;
+  for (const c of R?.claims?.claims || []) {
+    rows.push(row(`<span class="quote">“${esc(c.span)}”</span><span class="sub">${esc(c.reason)} (${esc(c.method)})</span>`, `${claimedMark()}<div style="margin-top:4px">${verdictMark(c.verdict)}</div>`, `Tool research${(c.evidence || []).map((e) => fn.ref(e.url, `${e.tool}: ${e.detail}`)).join('')}`));
+  }
+  if (!rows.length) return '<p class="empty-line">No representations recorded.</p>';
+  return `<p class="plain">Platform records are <b>verified</b>. Everything the applicant wrote is <b>claimed by applicant</b>. Tool research reports what public evidence it found; it is never called verified.</p>
+    <div class="table-wrap"><table class="ledger reps stack"><thead><tr><th>Representation</th><th>Status</th><th>Source</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+}
+
+function risksOf(x) {
+  const out = [];
+  const g = x.gate;
+  for (const c of g.checks.filter((c) => c.result === 'fail' || c.result === 'unknown')) out.push(`<b>Diligence ${c.result === 'fail' ? 'failed' : 'could not decide'}: ${esc(c.label)}.</b> ${esc(c.reason)}`);
+  if (x.fallback) out.push('<b>Possibly low quality, but the only close match.</b> Nothing that fits the mandate passed diligence.');
+  if (g.little_public_record) out.push('<b>Little public record.</b> No organisation or cited bodies could be checked by an external reliability service.');
+  const t = x.research?.claims?.tally;
+  if (t?.contradicted) out.push(`<b>${t.contradicted} claim${t.contradicted > 1 ? 's' : ''} contradicted</b> by tool research.`);
+  if (t && (t['not found'] || t['could not check'])) out.push(`${(t['not found'] || 0) + (t['could not check'] || 0)} of the applicant's checkable claims were not found or could not be checked.`);
+  const d = x.research?.delivery;
+  if (d && /poor|not delivered|no report/i.test(`${d.status} ${d.summary}`)) out.push(`<b>Past delivery:</b> ${esc(d.summary)}`);
+  const b = x.research?.review?.budget;
+  if (b?.percentile != null && b.percentile >= 75) out.push(`Ask sits at the ${b.percentile}th percentile of comparable public grants.`);
+  if (x.fit.size_fit != null && x.fit.size_fit < 1) out.push(`Ticket size: ${esc(x.fit.size_reason)}`);
+  const pf = state.results.portfolio?.items?.find((i) => i.id === x.id);
+  if (pf?.others_likely?.level && pf.others_likely.level !== 'low') out.push(`Additionality: others are ${esc(pf.others_likely.level)}ly likely to fund this (${esc(pf.others_likely.reasons.join('; '))}).`);
+  if (!x.research?.ran_at) out.push('No tool research has been run on this application yet.');
+  return out;
+}
+
+function changeHtml(x) {
+  const R = state.results;
+  const s = state.session;
+  const pf = R.portfolio;
+  const inAlloc = pf?.items?.some((i) => i.id === x.id);
+  const lines = [];
+  if (inAlloc) {
+    for (const sc of pf.scenarios) {
+      const d = sc.drops.find((dr) => dr.id === x.id);
+      lines.push(`<li>${esc(sc.label)}: ${d ? `<b style="color:var(--fail)">weakens</b>, alignment ${Math.round(d.from * 100)} → ${Math.round(d.to * 100)}` : '<span style="color:var(--pass)">holds</span>'}.</li>`);
+    }
+  }
+  const tmpl = new Set(x.fit.paths.map((p) => p.template));
+  const minds = s.statements.filter((st) => st.kind === 'crux_reason' && tmpl.has(st.ref?.template));
+  return `${inAlloc ? `<p class="small">This opportunity is in the proposed allocation. Re-scored with each of the funder's beliefs reversed:</p><ul class="risk-list">${lines.join('')}</ul>` : '<p class="small">Not in the proposed allocation, so no scenario was run on it. See section 05 for scenario analysis.</p>'}
+    ${minds.length ? `<p class="small" style="margin-top:12px">In the funder's own words, what would change their mind on the steps this opportunity addresses:</p>${minds.map((m) => `<blockquote class="words sm">${esc(m.text)}<cite>Verbatim, from the challenge</cite></blockquote>`).join('')}` : ''}`;
+}
+
+function researchHtml(x) {
+  const R = x.research;
+  const run = runs[x.id];
+  const llm = state.status?.llm?.enabled;
+  let head;
+  if (run && (run.state === 'queued' || run.state === 'running')) {
+    const secs = Math.round((Date.now() - run.started) / 1000);
+    head = `<div class="research-wait" role="status"><span class="ring" aria-hidden="true"></span><div><b>Research agents at work</b> · ${esc(run.state)} · <span class="num" id="r-elapsed">${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}</span> elapsed
+      <div class="muted small">${llm ? 'With Claude on this takes about two minutes and costs about $1.80.' : 'Without Claude this uses public APIs and rules only, and usually takes well under a minute.'} You can leave this page; the results are saved.</div>
+      <ul class="agents"><li>Claims: extracts each checkable claim and looks for public evidence</li><li>Delivery: links the applicant to earlier funded projects and their reports</li><li>Structure: reads the theory of change into threat-model steps</li><li>Review: the ask against comparable grants, prior work, plan specificity</li></ul></div></div>`;
+  } else {
+    head = `<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap" class="no-print"><span class="small">${R?.ran_at ? `Research ran ${esc(dateTime(R.ran_at))} ${R.llm ? `with ${esc(R.llm)}` : 'without Claude (public APIs and rules only)'}.` : 'Not researched yet.'}${run?.state === 'error' ? ' <b style="color:var(--fail)">The last run failed.</b>' : ''}</span>
+      <button class="btn sm" type="button" id="run-research">${R?.ran_at ? 'Re-run research' : 'Run research'}</button></div>`;
+  }
+  if (!R?.ran_at) return head;
+  const d = R.delivery, rv = R.review, st = R.structure;
+  return `${head}
+    <dl class="facts" style="margin-top:12px">
+      ${R.claims ? `<dt>Claims checked</dt><dd>${Object.entries(R.claims.tally || {}).map(([k, v]) => `${v} ${esc(VERDICT_LABEL[k] || k)}`).join(' · ')} <span class="muted">(${esc(R.claims.method || '')})</span></dd>` : ''}
+      ${d ? `<dt>Past delivery</dt><dd>${esc(d.summary)} ${d.profile_url ? link(d.profile_url, 'Manifund profile') : ''}${(d.past || []).map((p) => `<div class="small">${link(p.url, p.title)} · ${esc(p.created)} · <b>${esc(p.label)}</b>${p.comparison ? ` · promises against report: ${esc(p.comparison.verdict)}` : ''}</div>`).join('')}</dd>` : ''}
+      ${rv?.budget ? `<dt>Ask against comparable grants</dt><dd>${esc(rv.budget.note || '')}</dd>` : ''}
+      ${rv?.prior_art ? `<dt>Prior work</dt><dd>${esc(rv.prior_art.note || '')}${(rv.prior_art.similar_listings || []).slice(0, 3).map((l) => `<div class="small">Similar listing: ${link(l.url, l.title)}</div>`).join('')}${(rv.prior_art.similar_papers || []).slice(0, 3).map((pp) => `<div class="small">Similar paper: ${link(pp.url, `${pp.title} (${pp.year})`)}</div>`).join('')}</dd>` : ''}
+      ${rv?.specificity ? `<dt>Plan specificity</dt><dd>${rv.specificity.score}/5 (rule-based) · ${rv.specificity.milestones} milestone mentions, ${rv.specificity.numbers} quantities, ${rv.specificity.success_criteria ? 'states success criteria' : 'no success criteria'}</dd>` : ''}
+      ${rv?.overall_median != null ? `<dt>Reviewer panel</dt><dd>median ${rv.overall_median}/5</dd>` : ''}
+      ${st?.steps?.length ? `<dt>Theory of change</dt><dd>${st.steps.slice(0, 4).map((x2) => `<div class="small"><span class="quote">“${esc(x2.span)}”</span>${x2.maps_to.slice(0, 1).map((m) => ` → ${esc(m.label)}, ${Math.round(m.confidence * 100)}%`).join('')}</div>`).join('')}<div class="muted small">${esc(st.method)}</div></dd>` : ''}
+    </dl>`;
+}
+
+function decisionHtml(x) {
+  const all = (state.session.decisions || []).filter((d) => d.opportunity_id === x.id);
+  const last = all.at(-1);
+  return `<div class="decision-block no-print-controls">
+    <div class="kicker">Committee decision</div>
+    <div class="opts no-print" role="group" aria-label="Decision">
+      <button class="btn${last?.decision === 'fund' ? ' sel' : ''}" type="button" data-decide="fund">Fund</button>
+      <button class="btn${last?.decision === 'maybe' ? ' sel' : ''}" type="button" data-decide="maybe">Hold for discussion</button>
+      <button class="btn${last?.decision === 'pass' ? ' sel' : ''}" type="button" data-decide="pass">Decline</button>
+    </div>
+    <div class="fields no-print"><label class="sr" for="dec-amount">Amount</label><input id="dec-amount" inputmode="numeric" placeholder="Amount, e.g. 40k" value="${last?.amount ? esc(String(last.amount)) : ''}">
+      <label class="sr" for="dec-note">Reason</label><input id="dec-note" placeholder="Reason, in your words (recorded verbatim)"></div>
+    <div class="record">${all.length ? all.map((d) => `<div>Minuted ${esc(dateTime(d.at))}: <span class="decided-tag ${esc(d.decision)}">${esc(d.decision)}</span>${d.amount ? ` <b class="num">${money(d.amount)}</b>` : ''}${d.note ? ` · <span class="quote">“${esc(d.note)}”</span>` : ''}</div>`).join('') : 'No decision minuted yet. Each decision is minuted with the state of the evidence at that moment.'}</div>
+  </div>`;
+}
+
+function paint() {
+  const R = state.results;
+  const x = findItem(currentId);
+  el.className = 'view wide';
+  if (!x) {
+    el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 04 · Committee paper</div><h1>Paper not found</h1><p class="lede">This opportunity is not in the current pipeline. It may have closed since the data was fetched.</p></div><div class="actions"><a class="btn" href="#/pipeline">Back to the pipeline</a></div></div>`;
+    return;
+  }
+  const o = x.opportunity;
+  const g = x.gate;
+  const rank = rankOf(x.id);
+  const list = R.shortlist;
+  const idx = list.findIndex((y) => y.id === x.id);
+  const prev = idx > 0 ? list[idx - 1] : null, next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
+  const last = decisionFor(x.id);
+  const fn = notes();
+  const nPass = g.checks.filter((c) => c.result === 'pass').length, nApp = g.checks.filter((c) => c.result !== 'n/a').length;
+  const risks = risksOf(x);
+  const reps = repsHtml(x, fn);
+  const head = `
+    <div class="doc-kicker"><span>Committee paper${rank ? ` · ${rank} of ${list.length} in the pipeline` : ' · declined at diligence'}</span><span>Prepared ${esc(dateOnly(new Date().toISOString()))} · data as of ${esc(dateOnly(R.data_as_of))}</span></div>
+    <h2 class="doc-title">${esc(o.title)}</h2>
+    <div class="doc-meta"><span>${esc(o.who?.org?.name || o.who?.name || 'Applicant not named')}${o.who?.org ? '' : o.who?.kind ? ` (${esc(o.who.kind)})` : ''}</span><span>Listed on ${o.private ? privMark() : link(o.source_url, o.source_label)}${(o.also_listed || []).map((a) => `, also ${link(a.url, a.source)}`).join('')}</span><span class="num">Ask ${money(o.amount?.min)}${o.amount?.ideal && o.amount.ideal !== o.amount.min ? ` to ${money(o.amount.ideal)}` : ''}</span>${o.closes_at ? `<span>Closes ${esc(dateOnly(o.closes_at))}</span>` : ''}</div>
+    <div class="status-strip">
+      <div><div class="k">Diligence</div><div class="v ${g.passed ? 'pass' : 'fail'}">${g.passed ? 'Passed' : 'Failed'}</div><div class="s">${nPass} of ${nApp} applicable checks pass</div></div>
+      <div><div class="k">Mandate alignment</div><div class="v">${Math.round(x.fit.score * 100)}<span class="muted" style="font-weight:400;font-size:12px"> / 100</span></div><div class="s">Scored separately from diligence</div></div>
+      <div><div class="k">Representations</div><div class="v">${verifiedCount(o)} verified</div><div class="s">against ${statedCount(o)} stated by the applicant</div></div>
+      <div><div class="k">Decision</div><div class="v">${last ? `<span class="decided-tag ${esc(last.decision)}" style="font-size:13px">${esc(last.decision)}</span>${last.amount ? ` ${money(last.amount)}` : ''}` : '<span class="muted" style="font-weight:500">Open</span>'}</div><div class="s">${last ? `Minuted ${esc(timeOnly(last.at))}` : 'Not yet decided'}</div></div>
+    </div>
+    ${x.fallback ? '<div class="banner fail"><b>Possibly low quality, but the only close match.</b> This opportunity failed diligence; it is shown because nothing that fits the mandate passed.</div>' : ''}`;
+  const body = `
+    ${sec('1', 'p-summary', 'Summary', 'What is proposed, in the applicant\'s words', `<div class="doc-body"><p>${esc(o.what)} ${claimedMark()}</p></div>
+      <p class="small">The tool does not recommend. It reports: this opportunity ${g.passed ? 'passes' : '<b>fails</b>'} diligence and ${rank ? `ranks ${rank} of ${list.length} on alignment with the mandate among those that pass` : 'is shown only because it is close to the mandate'}. The decision is the committee's.</p>
+      ${(o.platform_tags || []).length ? `<p class="plain">Platform tags: ${o.platform_tags.map(esc).join(', ')}</p>` : ''}`)}
+    ${sec('2', 'p-diligence', 'Due diligence', 'The quality gate: pass or fail, check by check', `<ul class="checklist">${g.checks.map((c) => `<li>${CHECK_MARK[c.result] || ''}<div><span class="lab">${esc(c.label)}.</span> <span class="why">${esc(c.reason)}</span></div></li>`).join('')}</ul>
+      <p class="plain" style="margin-top:8px">An opportunity passes only if no applicable check fails. A good idea from a team that cannot use the money well is not fundable, so diligence is a gate, not a weight. Thresholds are in <code>config/ranking.json</code>.</p>
+      ${(x.reliability || []).length ? `<p class="small">External reliability: ${x.reliability.map((r) => `${esc(r.name)} (${esc(r.role)}): ${esc(r.status === 'complete' ? r.label : r.status === 'little_public_record' ? 'little public record' : r.label)}`).join('; ')}</p>` : ''}`)}
+    ${sec('3', 'p-alignment', 'Alignment with the mandate', 'From the funder\'s words to this opportunity', alignmentHtml(x))}
+    ${sec('4', 'p-reps', 'Representations', 'What is stated, against what is verified or supported', reps)}
+    ${sec('5', 'p-risks', 'Risks', 'Drawn from diligence and the research record', risks.length ? `<ul class="risk-list">${risks.map((r) => `<li>${r}</li>`).join('')}</ul>` : '<p class="empty-line">No risk flags from diligence or research.</p>')}
+    ${sec('6', 'p-change', 'What would change the view', 'Scenario results and the funder\'s own tests', changeHtml(x))}
+    ${sec('7', 'p-research', 'Research record', 'Tool research: evidence found, never called verified', researchHtml(x))}
+    ${sec('8', 'p-decision', 'Decision', 'Minuted with the evidence as it stands', decisionHtml(x))}
+    <section class="doc-sec" id="p-notes"><h3><span class="no">§</span>Notes and sources</h3>${fn.html() || '<p class="empty-line">No sources.</p>'}
+      <p class="plain" style="margin-top:8px">Listing fetched ${esc(dateTime(o.fetched_at))} from ${o.source_url ? link(o.source_url, o.source_label) : esc(o.source_label)}.</p></section>
+    <div class="signoff print-only"><div>Committee chair</div><div>Date</div></div>`;
+  el.innerHTML = `<div class="paper-wrap">
+    <article class="sheet paper" aria-label="Committee paper">${head}${body}</article>
+    <aside class="paper-side no-print" aria-label="Paper tools">
+      <div class="box"><h4>This paper</h4><div style="display:grid;gap:6px"><button class="btn sm" type="button" id="print-paper">Print or save as PDF (A4)</button><a class="btn sm" href="#/pipeline">Back to the pipeline</a></div></div>
+      <div class="box"><h4>Contents</h4><div style="display:grid;gap:3px">${[['p-summary', '1 Summary'], ['p-diligence', '2 Due diligence'], ['p-alignment', '3 Alignment'], ['p-reps', '4 Representations'], ['p-risks', '5 Risks'], ['p-change', '6 What would change the view'], ['p-research', '7 Research record'], ['p-decision', '8 Decision']].map(([id, t]) => `<a href="#${id}" data-jump="${id}">${esc(t)}</a>`).join('')}</div></div>
+      <div class="box"><h4>Pipeline</h4>${prev ? `<a href="#/paper/${encodeURIComponent(prev.id)}">← ${esc(prev.opportunity.title.slice(0, 60))}</a><br>` : ''}${next ? `<a href="#/paper/${encodeURIComponent(next.id)}">${esc(next.opportunity.title.slice(0, 60))} →</a>` : ''}${!prev && !next ? '<span class="muted">Only paper.</span>' : ''}</div>
+    </aside></div>`;
+  $('#print-paper').addEventListener('click', () => window.print());
+  $$('[data-jump]', el).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  $$('.fn', el).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.getAttribute('href').slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+  $$('[data-decide]', el).forEach((b) => b.addEventListener('click', async () => {
+    const amount = parseAmount($('#dec-amount').value);
+    const note = $('#dec-note').value.trim();
+    b.disabled = true;
+    try { await decide(x.id, b.dataset.decide, amount, note); toast(`Minuted: ${b.dataset.decide}${amount ? ` ${money(amount)}` : ''}.`); }
+    catch (e) { toast(e.message); b.disabled = false; }
+  }));
+  $('#run-research')?.addEventListener('click', () => startResearch(x.id));
+}
+
+async function startResearch(id) {
+  try {
+    const r = await api(`/api/research/${encodeURIComponent(id)}`, { method: 'POST' });
+    runs[id] = { started: Date.now(), state: r.state || 'queued' };
+  } catch (e) { toast(e.message); return; }
+  paint();
+  const tick = setInterval(() => {
+    const e = $('#r-elapsed');
+    if (e && runs[id]) { const s = Math.round((Date.now() - runs[id].started) / 1000); e.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+  }, 1000);
+  const poll = setInterval(async () => {
+    let r;
+    try { r = await api(`/api/research/${encodeURIComponent(id)}`); } catch { return; }
+    runs[id].state = r.state;
+    if (r.state === 'done' || r.state === 'error') {
+      clearInterval(poll); clearInterval(tick);
+      const it = findItem(id);
+      if (it && r.ran_at) it.research = r;
+      toast(r.state === 'done' ? 'Research finished; the paper is updated.' : 'Research failed. The previous record is kept.');
+      emit('research');
+    }
+  }, 4000);
+}

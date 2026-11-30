@@ -1,0 +1,269 @@
+// 01 Mandate: the interview on the left, and the mandate document assembling itself on the right.
+// The funder's statements are quoted verbatim; anything the tool inferred is labelled "Tool inference".
+import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, toast } from '../util.js';
+import { state, reply, templateName } from '../state.js';
+
+let el = null;
+const seen = new Set();
+let firstPaint = true;
+
+const STAGE_NAME = { goal: 'Objectives', worry: 'Beliefs', worry_more: 'Beliefs', confirm: 'Threat models', crux: 'Challenge', past: 'Lessons', grant_size: 'Ticket size', budget: 'Budget', constraints: 'Constraints', summary: 'Review', first_read: 'Pre-commitment', results: 'Signed' };
+
+export function render(root) {
+  el = root;
+  firstPaint = true;
+  el.className = 'view wide';
+  el.innerHTML = `<div class="mandate-grid">
+    <section class="interview" aria-label="Mandate interview">
+      <div class="interview-head"><div><div class="kicker">Section 01 · Drawing up the mandate</div><h1>Interview</h1></div><span class="plain" id="stage-name"></span></div>
+      <div class="steps" id="steps" aria-hidden="true"></div>
+      <div class="step-label" id="step-label"></div>
+      <div class="thread" id="thread" aria-live="polite" aria-relevant="additions"></div>
+      <form class="composer" id="composer" autocomplete="off">
+        <div class="chips" id="chips"></div>
+        <div class="compose-row" id="compose-row">
+          <label class="sr" for="input">Your reply</label>
+          <textarea id="input" rows="3" placeholder="Answer in your own words…"></textarea>
+          <button type="submit" class="btn primary" id="send">Send</button>
+        </div>
+        <div class="compose-note" id="compose-note">Any question can be skipped. Your words are stored exactly as you write them.</div>
+      </form>
+    </section>
+    <section class="mandate-doc" aria-label="Mandate document"><article class="sheet" id="mdoc"></article></section>
+  </div>`;
+  $('#composer').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#input').value.trim(); if (t) send({ text: t }); });
+  $('#input').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#composer').requestSubmit(); } });
+  paint();
+}
+
+export function update(what) {
+  if (!el || !document.body.contains(el) || !$('#thread')) return false;
+  if (what === 'busy') { $('#send') && ($('#send').disabled = state.busy); $$('#chips button').forEach((b) => { b.disabled = state.busy; }); return true; }
+  if (what === 'statuses') { paintThread(); return true; }
+  if (what === 'decision' || what === 'demo') return true;
+  paint();
+  return true;
+}
+
+async function send(input) {
+  try {
+    await reply(input);
+    $('#input') && ($('#input').value = '');
+  } catch (e) { toast(e.message); }
+}
+
+const lastTool = () => [...state.session.turns].reverse().find((t) => t.role === 'tool');
+
+function paint() {
+  const s = state.session;
+  if (!s) return;
+  const lt = lastTool();
+  const p = lt?.progress || { step: 11, of: 11 };
+  const done = s.stage === 'results';
+  $('#steps').innerHTML = Array.from({ length: p.of }, (_, i) => `<i class="${i + 1 < p.step || done ? 'done' : i + 1 === p.step ? 'now' : ''}"></i>`).join('');
+  $('#step-label').innerHTML = done ? '<span>Interview complete · mandate signed</span>' : `<span>Step ${p.step} of ${p.of}${lt.card?.type === 'crux' ? ` · challenge ${lt.card.n} of ${lt.card.of}` : ''}</span><span>${esc(STAGE_NAME[s.stage] || '')}</span>`;
+  $('#stage-name').textContent = s.persona ? 'Demo funder (fictional)' : '';
+  paintThread();
+  paintComposer();
+  paintDoc();
+  firstPaint = false;
+}
+
+// ---------- interview thread ----------
+function paintThread() {
+  const s = state.session;
+  const lt = lastTool();
+  const thread = $('#thread');
+  thread.innerHTML = s.turns.map((t) => turnHtml(t, t === lt)).join('') + (s.stage === 'results' ? completeHtml() : '');
+  wireConfirm();
+  thread.scrollTop = thread.scrollHeight;
+}
+
+function turnHtml(t, live) {
+  if (t.role === 'funder') return `<div class="turn funder"><div class="who">${state.session.persona ? 'Demo funder' : 'You'} · ${esc(timeOnly(t.at))}</div><div class="txt">${esc(t.text)}</div></div>`;
+  let h = `<div class="turn tool"><div class="who">ThesisMap</div><div class="txt">${esc(t.text)}</div>`;
+  if (t.card?.type === 'crux') {
+    const c = t.card;
+    h += `<div class="crux-card"><div class="ch"><span>Consensus view · ${esc(c.template_name)}</span><span>Step: ${esc(c.step_label)}</span></div>
+      <div class="cb"><div class="consensus">${esc(c.standard_view)}</div>
+      <div class="src">Who argues it: ${c.source ? link(c.source.url, `${c.source.title}${c.source.author ? `, ${c.source.author}` : ''}`) : 'threat-model library'}</div>
+      <div class="q"><b>The crux.</b> ${esc(c.question)}</div></div></div>`;
+    if (t.followup) h += `<span class="hint">${esc(t.followup)}</span>`;
+  }
+  if (t.departure && t.sub === 'challenge') {
+    h += `<div class="challenge"><span class="lab">Challenge · the counter-position</span><div class="alt">“${esc(t.departure.view)}”</div>
+      ${t.departure.source ? `<div class="small">Who argues this: ${link(t.departure.source, t.departure.source_title || t.departure.source)}</div>` : ''}</div>`;
+  }
+  if (t.card?.type === 'template_confirm') h += confirmHtml(t, live);
+  if (t.card?.type === 'summary' && live) h += summaryHtml();
+  if (t.hint) h += `<span class="hint">${esc(t.hint)}</span>`;
+  return h + '</div>';
+}
+
+function confirmHtml(t, live) {
+  return `<div class="tm-card"><div class="infer" style="border:0;border-bottom:1px dashed var(--rule-2);border-radius:0"><span class="infer-label">Tool inference</span>Matched against the threat-model library. Mark each one; the words of yours each rests on are shown.</div>
+    ${t.card.options.map((o) => `<div class="tm-opt" data-id="${esc(o.id)}">
+      <div class="nm"><span>${esc(o.name)}</span><span class="plain num">match ${Math.round(o.score * 100)}%</span></div>
+      <div class="ol">${esc(o.one_line || '')}</div>
+      <div class="ph">${o.phrases.length ? `Your words: ${o.phrases.map((p) => `<span class="quote">“${esc(p)}”</span>`).join(', ')}` : '<span class="muted">No direct overlap with your words.</span>'}</div>
+      ${o.why ? `<div class="ol">Why (model): ${esc(o.why)}</div>` : ''}
+      ${live ? `<div class="seg" role="group" aria-label="Does ${esc(o.name)} fit?">${['fits', 'partly', 'no'].map((v) => `<button type="button" data-v="${v}" aria-pressed="${state.statuses[o.id] === v}">${{ fits: 'Fits', partly: 'Partly', no: 'Does not fit' }[v]}</button>`).join('')}</div>` : ''}
+    </div>`).join('')}
+    ${live ? '<div class="tm-opt" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="confirm-go">Continue</button><button type="button" class="btn" id="confirm-own">None fit: use my own chain</button></div>' : ''}</div>`;
+}
+
+function wireConfirm() {
+  $$('#thread .tm-opt[data-id]').forEach((row) => {
+    $$('.seg button', row).forEach((b) => b.addEventListener('click', () => {
+      state.statuses[row.dataset.id] = b.dataset.v;
+      $$('.seg button', row).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+  });
+  $('#confirm-go')?.addEventListener('click', () => send({ statuses: state.statuses }));
+  $('#confirm-own')?.addEventListener('click', () => send({ choice: 'own_chain', statuses: state.statuses }));
+}
+
+function summaryHtml() {
+  const s = state.session;
+  const q = (k) => s.statements.filter((x) => x.kind === k).map((x) => `<blockquote class="words sm">${esc(x.text)}</blockquote>`).join('');
+  const m = s.funder.money;
+  const c = s.funder.constraints || {};
+  return `<div class="crux-card"><div class="ch"><span>What I heard</span><span>The full draft is in the mandate</span></div><div class="cb">
+    <div class="kicker" style="margin-bottom:6px">You want to change</div>${q('goal') || '<p class="empty-line">Not stated.</p>'}
+    <div class="kicker" style="margin:10px 0 6px">How it goes wrong, in your words</div>${q('worry') || '<p class="empty-line">Not stated.</p>'}
+    <div class="infer"><span class="infer-label">Tool inferences</span>
+      ${s.funder.templates.map((t) => `${esc(templateName(t.id))}: <b>${esc(t.status.replace('_', ' '))}</b>`).join(' · ')}<br>
+      Typical grant ${money(m.typical_grant?.best)} (range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)}); total budget ${money(m.total_budget)}<br>
+      Filters: ${esc((c.applied || []).join('; ') || 'none')}</div></div></div>`;
+}
+
+function completeHtml() {
+  return `<div class="turn tool"><div class="who">Next</div><div class="txt">The mandate is signed and the pre-commitment record is sealed. The diligence sections are now open.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a class="btn primary" href="#/pipeline">Open the pipeline</a><a class="btn" href="#/precommit">Pre-commitment record</a></div></div>`;
+}
+
+// ---------- composer ----------
+function paintComposer() {
+  const s = state.session;
+  const lt = lastTool();
+  const hideRow = s.stage === 'confirm' || s.stage === 'results';
+  $('#compose-row').classList.toggle('hidden', hideRow);
+  $('#composer').classList.toggle('hidden', s.stage === 'results');
+  const chips = $('#chips');
+  chips.innerHTML = s.stage === 'confirm' ? '' : (lt?.chips || []).map((c) => `<button type="button" class="btn sm" data-choice="${esc(c.choice)}">${esc(c.label)}</button>`).join('');
+  $$('button', chips).forEach((b) => b.addEventListener('click', () => send({ choice: b.dataset.choice, text: $('#input').value })));
+  const fr = s.stage === 'first_read';
+  $('#input').placeholder = fr ? 'What would you fund today, and roughly how much?' : s.stage === 'summary' ? 'Correct anything that is wrong or missing…' : 'Answer in your own words…';
+  $('#compose-note').innerHTML = fr
+    ? '<b>This will be sealed.</b> Your answer is time-stamped before any recommendation is shown, and cannot be edited afterwards.'
+    : 'Any question can be skipped. Your words are stored exactly as you write them.';
+  $('#send').textContent = fr ? 'Seal and record' : 'Send';
+  $('#send').disabled = state.busy;
+  if (!firstPaint && !state.demo && !hideRow && window.matchMedia('(min-width: 1181px)').matches) $('#input').focus({ preventScroll: true });
+}
+
+// ---------- the mandate document ----------
+const VERDICT = { same: ['concur', 'Concurs with consensus'], partly: ['dissent', 'Noted dissent, in part'], differs: ['dissent', 'Noted dissent'], reject: ['reject', 'Rejects the framing'], skip: ['skip', 'Not answered'], emphasise: ['concur', 'Concurs, with emphasis'] };
+const TSTATUS = { confirmed: ['concur', 'Adopted'], partly: ['dissent', 'Adopted in part'], rejected: ['reject', 'Not adopted'], inferred_unconfirmed: ['skip', 'Inferred, not confirmed'] };
+
+function words(kind, empty = 'To be stated in the interview.') {
+  const list = state.session.statements.filter((x) => x.kind === kind);
+  if (!list.length) return `<p class="empty-line">${esc(empty)}</p>`;
+  return list.map((x) => `<blockquote class="words ${fresh(x.id)}">${esc(x.text)}<cite>Stated ${esc(timeOnly(x.at))} · verbatim</cite></blockquote>`).join('');
+}
+function fresh(id) {
+  if (seen.has(id)) return '';
+  seen.add(id);
+  return firstPaint ? '' : 'm-entry';
+}
+
+function positionsHtml() {
+  const s = state.session;
+  const cards = s.turns.filter((t) => t.card?.type === 'crux');
+  if (!cards.length) return '<p class="empty-line">Where the mandate departs from the consensus view on a step, it is recorded here with the source, as a noted dissent or as agreement.</p>';
+  return cards.map((t) => {
+    const c = t.card;
+    const ref = (x) => x.ref?.template === c.template && x.ref?.step === c.step;
+    const stance = s.statements.find((x) => x.kind === 'crux' && ref(x));
+    const reason = s.statements.find((x) => x.kind === 'crux_reason' && ref(x));
+    const challenge = s.turns.find((x) => x.sub === 'challenge' && x.ref?.template === c.template && x.ref?.step === c.step);
+    const v = stance ? VERDICT[stance.ref?.choice] || ['dissent', stance.ref?.choice ? `Recorded: ${stance.ref.choice}` : 'Recorded in own words'] : ['skip', 'Under challenge now'];
+    return `<div class="position ${stance ? fresh(stance.id) : ''}">
+      <div class="ph"><span class="step">${esc(c.step_label)}</span><span class="verdict ${v[0]}">${esc(v[1])}</span></div>
+      <div class="tm">${esc(c.template_name)} · challenge ${c.n} of ${c.of}</div>
+      <div class="cons"><b>Consensus view.</b> ${esc(c.standard_view)} ${c.source ? `<span class="muted">Source: ${link(c.source.url, c.source.author || c.source.title)}</span>` : ''}</div>
+      ${stance ? `<blockquote class="words sm">${esc(stance.text)}<cite>The funder's position · verbatim</cite></blockquote>` : ''}
+      ${challenge ? `<div class="cons"><b>Counter-position put to the funder.</b> <span class="quote">“${esc(challenge.departure.view)}”</span> ${challenge.departure.source ? `<span class="muted">Source: ${link(challenge.departure.source, challenge.departure.source_title || 'link')}</span>` : ''}</div>` : ''}
+      ${reason ? `<blockquote class="words sm ${fresh(reason.id)}">${esc(reason.text)}<cite>Reasoning, and what would change the funder's mind · verbatim</cite></blockquote>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function templatesHtml() {
+  const s = state.session;
+  if (s.funder.templates.length) {
+    return `<div class="infer"><span class="infer-label">Tool inference, marked by the funder</span>${s.funder.templates.map((t) => {
+      const v = TSTATUS[t.status] || ['skip', t.status];
+      const lib = state.library?.templateById?.[t.id];
+      return `<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--rule)"><span><b>${esc(templateName(t.id))}</b>${lib?.one_line ? `<br><span class="small">${esc(lib.one_line)}</span>` : ''}</span><span class="verdict ${v[0]}" style="align-self:start">${esc(v[1])}</span></div>`;
+    }).join('')}</div>`;
+  }
+  const inf = s.inferences.filter((i) => i.kind === 'template_match');
+  if (inf.length) return `<div class="infer"><span class="infer-label">Tool inference, awaiting the funder</span>${inf.map((i) => `<div>${esc(i.text)}</div>`).join('')}</div>`;
+  return '<p class="empty-line">Matched to the threat-model library once the beliefs are stated.</p>';
+}
+
+function moneyHtml() {
+  const s = state.session;
+  const m = s.funder.money;
+  const has = s.statements.some((x) => x.kind === 'grant_size' || x.kind === 'budget');
+  if (!has) return '<p class="empty-line">Ticket size and annual budget, in the funder\'s words.</p>';
+  return `${words('grant_size', 'No ticket size given.')}${words('budget', 'No budget given.')}
+    <div class="infer"><span class="infer-label">Tool inference</span>Typical ticket <b class="num">${money(m.typical_grant?.best)}</b> (range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)}) · annual budget <b class="num">${money(m.total_budget)}</b></div>`;
+}
+
+function constraintsHtml() {
+  const s = state.session;
+  const c = s.funder.constraints || {};
+  if (!s.statements.some((x) => x.kind === 'constraints')) {
+    if (['summary', 'first_read', 'results'].includes(s.stage)) return '<p class="empty-line">No constraints stated.</p>';
+    return '<p class="empty-line">Exclusions and must-haves, in the funder\'s words.</p>';
+  }
+  return `${words('constraints')}${(c.applied || []).length || (c.not_applied || []).length ? `<div class="infer"><span class="infer-label">Tool inference</span>Applied as filters: ${esc((c.applied || []).join('; ') || 'none')}${c.not_applied?.length ? `<br>Noted, not machine-applied: ${c.not_applied.map((x) => `<span class="quote">“${esc(x)}”</span>`).join(', ')}` : ''}</div>` : ''}`;
+}
+
+function sealHtml() {
+  const fr = state.session.first_read;
+  if (!fr) return '<div class="seal pending"><p class="empty-line" style="margin:0;max-width:44ch">What the funder would fund today, recorded and sealed before any recommendation is shown.</p></div>';
+  return `<div class="seal ${fresh('first_read')}"><blockquote class="words" style="border:0;padding:0;margin:0;max-width:52ch">${esc(fr.text)}</blockquote>
+    <div class="stamp">Sealed ${esc(dateOnly(fr.at))} at ${esc(timeOnly(fr.at))} · before any recommendation was shown · cannot be edited</div></div>`;
+}
+
+function paintDoc() {
+  const s = state.session;
+  const signed = !!s.first_read;
+  const corr = s.statements.filter((x) => x.kind === 'correction');
+  const sec = (no, title, plain, body) => `<section class="doc-sec"><h3><span class="no">${no}</span>${esc(title)}<span class="plain">${esc(plain)}</span></h3>${body}</section>`;
+  $('#mdoc').innerHTML = `
+    <div class="doc-kicker"><span>Investment mandate · Giving policy statement</span><span>${signed ? `Signed ${esc(dateTime(s.first_read.at))}` : 'Draft · assembling from the interview'}</span></div>
+    <h2 class="doc-title">${s.persona ? 'Mandate of the demo funder' : 'The funder\'s mandate'}</h2>
+    <div class="doc-meta"><span>Ref. ${esc(s.id)}</span><span>Opened ${esc(dateTime(s.created_at))}</span>${s.persona ? '<span>Fictional funder, for demonstration</span>' : ''}<span>Quoted verbatim; tool inferences labelled</span></div>
+    ${signed ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px" class="no-print"><button class="btn sm" type="button" id="print-mandate">Print or save as PDF</button><a class="btn sm" href="/api/sessions/${esc(s.id)}/export" download="thesismap-mandate-${esc(s.id)}.json">Export record (JSON)</a></div>` : ''}
+    <div class="doc-body">
+    ${sec('1', 'Objectives', 'What the giving should change', words('goal'))}
+    ${sec('2', 'Beliefs', 'How it goes wrong, in the funder\'s words', words('worry'))}
+    ${sec('3', 'Threat models adopted', 'Library matches the funder confirmed', templatesHtml())}
+    ${sec('4', 'Challenges to the consensus view', 'Concurrence and noted dissent, with sources', positionsHtml())}
+    ${sec('5', 'Lessons from past grants', 'Glad and regretted', words('past_grants', 'What separates a grant the funder is glad of from one they regret.'))}
+    ${sec('6', 'Ticket size and budget', 'Per grant and per year', moneyHtml())}
+    ${sec('7', 'Constraints', 'Exclusions and must-haves', constraintsHtml())}
+    ${corr.length ? sec('7a', 'Corrections', 'Made by the funder on review', words('correction')) : ''}
+    ${sec('8', 'Pre-commitment record', 'The first read, sealed', sealHtml())}
+    </div>
+    ${signed ? '<div class="signoff"><div>Funder</div><div>Date</div></div>' : ''}`;
+  $('#print-mandate')?.addEventListener('click', () => window.print());
+  if (state.demo && !firstPaint) {
+    const n = $$('#mdoc .m-entry').pop();
+    if (n && window.matchMedia('(min-width: 1181px)').matches) n.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+}

@@ -1,0 +1,52 @@
+// Shared helpers. All applicant and funder text is untrusted: every interpolation goes through esc(),
+// every link through link()/safeUrl() (http and https only, opened with noopener noreferrer).
+export const $ = (s, el = document) => el.querySelector(s);
+export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : null);
+export const link = (u, text, cls = '') => (safeUrl(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer"${cls ? ` class="${cls}"` : ''}>${esc(text)}</a>` : esc(text));
+export const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+export const money = (n) => (n == null || isNaN(n) ? '—' : n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}m` : n >= 1e3 ? `$${Math.round(n / 1e3)}k` : `$${Math.round(n)}`);
+export const moneyFull = (n) => (n == null || isNaN(n) ? '—' : `$${Math.round(n).toLocaleString('en-GB')}`);
+export const pct = (x) => (x == null || isNaN(x) ? '—' : `${Math.round(x * 100)}%`);
+export const score = (x) => (x == null || isNaN(x) ? '—' : String(Math.round(x * 100)));
+export const dateTime = (iso) => (iso ? new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—');
+export const dateOnly = (iso) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
+export const timeOnly = (iso) => (iso ? new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—');
+export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+export const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } },
+  del(k) { try { localStorage.removeItem(k); } catch { /* storage unavailable */ } },
+};
+
+export async function api(path, opts = {}) {
+  const res = await fetch(path, { headers: { 'content-type': 'application/json' }, ...opts, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(data.error || `HTTP ${res.status}`); e.status = res.status; throw e; }
+  return data;
+}
+
+let toastTimer = null;
+export function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+export const skeleton = (n = 5) => `<div class="skeleton" aria-busy="true" aria-label="Loading">${'<i></i>'.repeat(n)}</div>`;
+
+// ---------- claim statuses (never merge: "verified" is for platform records only) ----------
+export const VERDICT_LABEL = { supported: 'supported by tool research', 'partly supported': 'partly supported', contradicted: 'contradicted', 'not found': 'not found', 'could not check': 'could not check' };
+const VERDICT_CLASS = { supported: 'researched', 'partly supported': 'partly', contradicted: 'contradicted', 'not found': 'unchecked', 'could not check': 'unchecked' };
+export const verdictMark = (v) => `<span class="st ${VERDICT_CLASS[v] || 'unchecked'}" title="Tool research verdict. Never the same as verified.">${esc(VERDICT_LABEL[v] || v)}</span>`;
+export const claimedMark = () => '<span class="st claimed" title="Written by the applicant; not checked by the platform">claimed by applicant</span>';
+export const statusMark = (status) => (status === 'verified' ? '<span class="st verified" title="Platform record">verified</span>' : status === 'claimed by applicant' ? claimedMark() : `<span class="st src">${esc(status)}</span>`);
+export const privMark = () => '<span class="st priv" title="Held only on this machine">your data · local</span>';
+
+export const CHECK_MARK = { pass: '<span class="mark-pass" aria-label="pass">✓</span>', fail: '<span class="mark-fail" aria-label="fail">✕</span>', unknown: '<span class="mark-unknown" aria-label="unknown">?</span>', 'n/a': '<span class="mark-na" aria-label="not applicable">–</span>' };
+export function pips(checks) {
+  return `<span class="pips" aria-hidden="true">${checks.map((c) => `<i class="${{ pass: 'p', fail: 'f', unknown: 'u' }[c.result] || 'n'}"></i>`).join('')}</span>`;
+}

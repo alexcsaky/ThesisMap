@@ -1,0 +1,25 @@
+// Minutes: the state of the evidence on an option at the moment it was shown or decided.
+// Stored with each decision (field `evidence`) so the audit trail says what the funder knew when they chose.
+// Additive only: older decisions without `evidence` remain valid.
+
+/** Compact evidence snapshot for a ranked item (as returned by rank(), before slimming). */
+export function evidenceOf(r, dataAsOf = null) {
+  if (!r) return null;
+  const o = r.opportunity || {};
+  const checks = r.gate?.checks || [];
+  const count = (res) => checks.filter((c) => c.result === res).length;
+  const s = o.signals || {};
+  const verified = [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].filter((v) => v.status === 'verified').length;
+  const R = o._research || null;
+  return {
+    gate_passed: !!r.gate?.passed,
+    gate_checks: { pass: count('pass'), fail: count('fail'), unknown: count('unknown'), not_applicable: count('n/a') },
+    failed_checks: checks.filter((c) => c.result === 'fail' || c.result === 'unknown').map((c) => c.label),
+    fit: typeof r.fit?.score === 'number' ? +r.fit.score.toFixed(3) : null,
+    fallback: !!r.fallback,
+    verified_records: verified,
+    applicant_claims: (o.claims || []).filter((c) => c.text).length,
+    research: R?.ran_at ? { ran_at: R.ran_at, with_claude: !!R.llm?.enabled, tally: R.claims?.tally || null } : null,
+    data_as_of: dataAsOf,
+  };
+}

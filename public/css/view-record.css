@@ -1,0 +1,41 @@
+/* record view styles (08 Track record) */
+.rec-intro { max-width: 72ch; color: var(--ink-2); }
+.rec-sig { max-width: 880px; }
+.rec-signote { display: block; margin-top: 6px; }
+.rec-chart { margin: 0 0 var(--s4); max-width: 920px; }
+.rec-row { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) 128px; gap: 16px; align-items: center; padding: 5px 0; }
+.rec-row:hover .rec-lab { color: var(--ink); }
+.rec-lab { font-size: 13px; color: var(--ink-2); }
+.rec-val { font-size: 12.5px; text-align: right; white-space: nowrap; }
+.rec-val b { font-weight: 600; color: var(--ink); }
+.rec-axis { border-bottom: 1px solid var(--rule-2); padding-bottom: 8px; }
+.rec-ticks { position: relative; height: 14px; }
+.rec-ticks span { position: absolute; top: 0; transform: translateX(-50%); font-size: 10.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.rec-ticks span:first-child { transform: none; }
+.rec-ticks span:last-child { transform: translateX(-100%); }
+.rec-chart-sec { font: 600 10px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding: 14px 0 4px; border-top: 1px solid var(--rule); margin-top: 4px; }
+.rec-axis + .rec-chart-sec { border-top: 0; margin-top: 0; }
+.rec-chart .ci { background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--rule) calc(25% - 1px) 25%); background-size: 100% 100%; }
+.rec-chart figcaption { margin-top: 10px; }
+.rec-details { margin: var(--s4) 0; max-width: 920px; }
+.rec-details > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-2); padding: 6px 0; }
+.rec-details > summary:hover { color: var(--ink); }
+.rec-details .table-wrap { margin-top: 8px; }
+.rec-lims { margin: 6px 0 0; padding-left: 20px; font-size: 12.5px; color: var(--ink-2); max-width: 80ch; }
+.rec-lims li { margin-bottom: 6px; }
+.rec-counts, .rec-rule { max-width: 90ch; }
+.rec-ov { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.rec-ov-table th[scope="row"] { font: 400 13px/1.35 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink-2); background: none; border-bottom: 1px solid var(--rule); white-space: normal; vertical-align: top; }
+.rec-notes .kicker { margin-bottom: 10px; }
+.rec-blind-actions { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 4px 0 var(--s4); }
+.rec-file { position: relative; }
+.rec-file:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+#ratings-msg:empty { display: none; }
+@media (max-width: 900px) {
+  .rec-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .rec-row .ci { grid-column: 1 / -1; grid-row: 2; }
+  .rec-axis .rec-lab, .rec-axis .rec-val { display: none; }
+  .rec-axis .rec-ticks { grid-column: 1 / -1; }
+  .rec-ov { grid-template-columns: 1fr; gap: 24px; }
+}
+.rec-ov-table tr:last-child th[scope="row"] { border-bottom: 0; }

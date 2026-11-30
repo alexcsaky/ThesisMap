@@ -1,0 +1,85 @@
+// Application state and every call to the JSON API. Views read from `state` and call these actions.
+import { api, store } from './util.js';
+
+export const state = {
+  session: null, results: null, library: null, status: null, config: null,
+  demo: false, statuses: {}, resultsError: null, busy: false,
+};
+
+const listeners = new Set();
+export const onChange = (fn) => listeners.add(fn);
+export const emit = (what) => listeners.forEach((fn) => fn(what));
+
+export async function loadStatus() { state.status = await api('/api/status'); emit('status'); return state.status; }
+export async function loadLibrary() {
+  const lib = await api('/api/library');
+  state.library = { ...lib, templateById: Object.fromEntries(lib.templates.map((t) => [t.id, t])) };
+  return state.library;
+}
+export async function loadConfig() { try { state.config = await api('/api/config'); } catch { state.config = null; } return state.config; }
+
+export async function startSession(persona = null) {
+  state.results = null; state.statuses = {}; state.resultsError = null;
+  state.session = await api('/api/sessions', { method: 'POST', body: { persona } });
+  store.set('thesismap.session', state.session.id);
+  emit('session');
+  return state.session;
+}
+
+export async function resumeSession(id) {
+  try { state.session = await api(`/api/sessions/${encodeURIComponent(id)}`); }
+  catch { return null; }
+  state.results = null; state.resultsError = null;
+  store.set('thesismap.session', id);
+  emit('session');
+  if (state.session.first_read) await loadResults();
+  return state.session;
+}
+
+export async function reply(input) {
+  if (!state.session || state.busy) return;
+  state.busy = true; emit('busy');
+  try {
+    state.session = await api(`/api/sessions/${state.session.id}/reply`, { method: 'POST', body: input });
+  } finally { state.busy = false; }
+  emit('session');
+  if (state.session.first_read && !state.results) await loadResults();
+}
+
+export async function loadResults() {
+  if (!state.session?.first_read) return null;
+  try {
+    state.results = await api(`/api/sessions/${state.session.id}/results`);
+    state.session = await api(`/api/sessions/${state.session.id}`);
+    state.resultsError = null;
+  } catch (e) { state.resultsError = e.message; }
+  emit('results');
+  return state.results;
+}
+
+export async function decide(opportunityId, decision, amount, note) {
+  state.session = await api(`/api/sessions/${state.session.id}/decision`, { method: 'POST', body: { opportunity_id: opportunityId, decision, amount, note } });
+  emit('decision');
+}
+
+// ---------- lookups ----------
+export const hasFirstRead = () => !!state.session?.first_read;
+export const allItems = () => (state.results ? [...state.results.shortlist, ...state.results.gate_failed_close] : []);
+export const findItem = (id) => allItems().find((x) => x.id === id) || null;
+export const decisionFor = (id) => [...(state.session?.decisions || [])].reverse().find((d) => d.opportunity_id === id) || null;
+export const templateName = (id) => (id === 'own-chain' ? 'Your own chain' : state.library?.templateById?.[id]?.name || id);
+export function stepLabel(templateId, stepId) {
+  const t = state.library?.templateById?.[templateId] || state.results?.templates?.find((x) => x.id === templateId);
+  return t?.steps?.find((s) => s.id === stepId)?.label || stepId;
+}
+export function rankOf(id) {
+  const i = state.results?.shortlist.findIndex((x) => x.id === id);
+  return i >= 0 ? i + 1 : null;
+}
+export function parseAmount(raw) {
+  const m = String(raw || '').match(/([\d.,]+)\s*(k|m)?/i);
+  if (!m) return null;
+  const n = parseFloat(m[1].replace(/,/g, ''));
+  if (isNaN(n)) return null;
+  return n * (m[2]?.toLowerCase() === 'k' ? 1e3 : m[2]?.toLowerCase() === 'm' ? 1e6 : 1);
+}
