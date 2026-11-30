@@ -2,11 +2,11 @@ name: Deploy to Modal
 
 on:
   push:
-    branches: [ccr-e2e99024-aueulw, main]
+    branches: [ccr-e2e99024-aueulw, main, 'claude/overnight-*']
   workflow_dispatch:
 
 concurrency:
-  group: modal-deploy
+  group: modal-deploy-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
