@@ -95,6 +95,14 @@ function paint() {
     <div><div class="k">${sc ? 'Exposed in this scenario' : 'Largest step exposure'}</div><div class="v">${sc ? money(exposed) : topStep ? pct(topStep[1] / pf.allocated) : '—'}</div><div class="s">${sc ? `${pct(exposed / Math.max(1, pf.allocated))} of the proposed allocation weakens` : topStep ? esc(stepKeyLabel(topStep[0]).step) : ''}</div></div>
   </div>
   ${bar}
+  ${(() => {
+    const latest = new Map();
+    for (const d of state.session.decisions || []) latest.set(d.opportunity_id, d);
+    const funded = [...latest.values()].filter((d) => d.decision === 'fund');
+    const total = funded.reduce((a, d) => a + (d.amount || 0), 0);
+    const inProp = funded.filter((d) => items.some((i) => i.id === d.opportunity_id)).length;
+    return `<p class="small committed">${funded.length ? `<b>Committed by the committee:</b> <span class="num">${money(total)}</span> in ${plural(funded.length, 'fund decision')} (${inProp} within the proposal), leaving <span class="num">${money(pf.budget - total)}</span> of the budget uncommitted. <a href="#/minutes">See the minutes</a>.` : '<b>Committed by the committee:</b> nothing yet. Fund decisions taken on the committee papers are counted here against the budget.'}</p>`;
+  })()}
   <section class="sec" style="margin-top:32px"><div class="sec-head"><span class="no">1</span><h2>Scenario analysis</h2><span class="aside">If a belief in the mandate is wrong, which grants still hold?</span></div>
     <div class="two-col even">
       <div><div class="scen-picker" role="group" aria-label="Scenarios">${pf.scenarios.map((s, k) => `<button type="button" data-k="${k}" aria-pressed="${pick === k}"><span><span class="muted num">S${k + 1}</span> ${esc(s.label)}</span><span class="h">${s.holds} of ${s.of} hold<span class="holds-bar" aria-hidden="true">${Array.from({ length: s.of }, (_, j) => `<i class="${j < s.holds ? '' : 'x'}"></i>`).join('')}</span></span></button>`).join('') || '<p class="empty-line">The mandate took no positions on the challenges, so there is nothing to stress-test.</p>'}</div>
