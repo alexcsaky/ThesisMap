@@ -154,6 +154,12 @@ export function layout(p) {
       put({ id: 'firstread', kind: 'firstread', band: 'options', x: B.options.x, y: 0, w: B.options.w, h, lines, rows, cmp });
       oy = h + 28;
     }
+    if (results.fallback_used) {
+      const lines = wrapText('No option that fits passed the quality gate. The places below are the closest fits: possibly low quality, but the only close matches. Read each gate result before relying on any of them.', '500 12.5px "Inter Variable", sans-serif', B.options.w - 40);
+      const h = 40 + lines.length * 17 + 14;
+      put({ id: 'fallback', kind: 'warn', band: 'options', x: B.options.x, y: oy, w: B.options.w, h, lines });
+      oy += h + 20;
+    }
     const items = [];
     const shortlist = results.shortlist || [];
     shortlist.forEach((r, i) => items.push({ r, rank: i + 1, failedList: false }));

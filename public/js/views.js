@@ -5,7 +5,7 @@ let A = {};
 export function initViews(actions) { A = actions; }
 
 function shell(id, kicker, title, intro, body) {
-  return `<div class="rp-bar"><div><div class="sh-k">${esc(kicker)}</div><h2 class="rp-title" id="rp-title">${esc(title)}</h2></div>
+  return `<div class="rp-bar"><div><div class="sh-k">${esc(kicker)}</div><h2 class="rp-title" id="rp-title" tabindex="-1">${esc(title)}</h2></div>
     <button type="button" class="icon-btn" id="rp-close" aria-label="Close and return to the map" title="Back to the map (Esc)"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
     <div class="rp-scroll" data-view="${id}">${intro ? `<p class="rp-intro">${intro}</p>` : ''}${body}</div>`;
 }
@@ -14,7 +14,7 @@ function mount(html) {
   el.innerHTML = html;
   el.dataset.open = 'true';
   $('#rp-close').addEventListener('click', () => A.closeRail());
-  $('#rp-title').focus?.();
+  $('#rp-title').focus({ preventScroll: true });
   return el;
 }
 

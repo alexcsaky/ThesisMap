@@ -49,6 +49,10 @@ export function renderDock(state) {
     <div class="dock-body" id="dock-body">${body}</div>
     ${showTranscript ? '' : composer}`;
   $('#dock-tx').addEventListener('click', () => { showTranscript = !showTranscript; renderDock(state); });
+  const lead = $('#dock-body .q-lead');
+  if (lead) { lead.id = 'q-lead'; lead.tabIndex = -1; }
+  const inp = $('#input');
+  if (inp && lead) inp.setAttribute('aria-describedby', 'q-lead');
   if (showTranscript) { const b = $('#dock-body'); b.scrollTop = b.scrollHeight; return; }
   wire(state, q);
 }
@@ -87,7 +91,7 @@ function questionHtml(s, q, lt, state) {
         <p class="mk-one">${esc(o.one_line || '')}</p>
         <p class="mk-ph">${o.phrases.length ? `Rests on your words: ${o.phrases.map((p) => `<q>${esc(p)}</q>`).join(' ')}` : 'No direct overlap with your words.'}</p>
         ${o.why ? `<p class="mk-why">Why (model): ${esc(o.why)}</p>` : ''}
-        <div class="seg" role="radiogroup" aria-label="Does ${esc(o.name)} fit your view?">${[['fits', 'Fits'], ['partly', 'Partly'], ['no', 'Does not fit']].map(([v, l]) => `<button type="button" role="radio" data-v="${v}" aria-checked="${state.statuses[o.id] === v}">${l}</button>`).join('')}</div>
+        <div class="seg" role="group" aria-label="Does ${esc(o.name)} fit your view?">${[['fits', 'Fits'], ['partly', 'Partly'], ['no', 'Does not fit']].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${state.statuses[o.id] === v}">${l}</button>`).join('')}</div>
       </li>`).join('')}</ul>
       <div class="mk-actions"><button type="button" class="primary" id="confirm-go">Continue with these marks</button><button type="button" class="ghost" id="confirm-own">None fit: use my own chain</button></div>`;
   }
@@ -139,7 +143,7 @@ function wire(state, q) {
   if (q?.card?.type === 'template_confirm') {
     $$('.mark').forEach((li) => $$('.seg button', li).forEach((b) => b.addEventListener('click', () => {
       state.statuses[li.dataset.id] = b.dataset.v;
-      $$('.seg button', li).forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      $$('.seg button', li).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       actions.marks();
     })));
     $('#confirm-go')?.addEventListener('click', () => actions.send({ statuses: state.statuses }));
@@ -152,5 +156,9 @@ function wire(state, q) {
 }
 
 export function closeTranscript() { showTranscript = false; }
-export function focusInput() { const i = $('#input'); if (i && !matchMedia('(max-width: 760px)').matches) i.focus({ preventScroll: true }); }
+export function focusInput() {
+  const i = $('#input');
+  if (i && !matchMedia('(max-width: 760px)').matches) i.focus({ preventScroll: true });
+  else if (!i || document.activeElement === document.body) $('#q-lead')?.focus({ preventScroll: true });
+}
 export { KIND_LABEL };

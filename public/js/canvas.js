@@ -23,7 +23,7 @@ export function initCanvas(host) {
       <rect class="ground" x="-5000" y="-5000" width="12000" height="12000" fill="url(#dots)"/>
       <g id="vp"><g id="bands"></g><g id="links"></g><g id="nodes"></g></g>
     </svg>
-    <div class="band-heads" id="band-heads" aria-hidden="true"></div>
+    <div class="band-heads" id="band-heads"></div>
     <div class="zoom" role="group" aria-label="Zoom">
       <button type="button" data-z="in" aria-label="Zoom in" title="Zoom in (+)">+</button>
       <button type="button" data-z="out" aria-label="Zoom out" title="Zoom out (−)">−</button>
@@ -63,12 +63,14 @@ export function render(L, ctx) {
     if (!rec) {
       const g = document.createElementNS(NS, 'g');
       g.dataset.id = n.id;
-      if (n.kind !== 'heading') { g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); }
-      g.addEventListener('click', (e) => { e.stopPropagation(); emit('node', n.id, e); });
-      g.addEventListener('keydown', (e) => nodeKey(e, n.id));
-      g.addEventListener('pointerenter', () => hover(n.id));
-      g.addEventListener('pointerleave', () => hover(null));
-      g.addEventListener('focus', () => { if (g.matches(':focus-visible')) ensureVisible(n.id); });
+      if (n.kind === 'heading') { g.setAttribute('role', 'heading'); g.setAttribute('aria-level', '3'); } else {
+        g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
+        g.addEventListener('click', (e) => { e.stopPropagation(); emit('node', n.id, e); });
+        g.addEventListener('keydown', (e) => nodeKey(e, n.id));
+        g.addEventListener('pointerenter', () => hover(n.id));
+        g.addEventListener('pointerleave', () => hover(null));
+        g.addEventListener('focus', () => { if (g.matches(':focus-visible')) ensureVisible(n.id); });
+      }
       S.gNodes.appendChild(g);
       rec = { el: g, html: '' };
       S.nodeEls.set(n.id, rec);
@@ -97,7 +99,7 @@ export function render(L, ctx) {
     }
     rec.el.setAttribute('class', nodeClass(n, ctx) + ['enter', 'landing', 'just-set'].filter((c) => rec.el.classList.contains(c)).map((c) => ` ${c}`).join(''));
     rec.el.setAttribute('aria-label', ariaFor(n, ctx));
-    if (ctx.selected === n.id) rec.el.setAttribute('aria-pressed', 'true'); else rec.el.removeAttribute('aria-pressed');
+    if (n.kind !== 'heading') rec.el.setAttribute('aria-pressed', String(ctx.selected === n.id));
   }
   for (const [id, rec] of S.nodeEls) {
     if (seen.has(id)) continue;
@@ -281,6 +283,10 @@ function nodeHtml(n, ctx) {
         ${alloc && !d ? (() => { const t = `${money(alloc).toUpperCase()} PROPOSED`; const tw = t.length * 6.2 + 14; return `<g class="alloc-pill" transform="translate(${w - tw - 8},-9)"><rect width="${tw}" height="18" rx="9"/><text x="${tw / 2}" y="12.5" text-anchor="middle">${esc(t)}</text></g>`; })() : ''}
         <text class="o-sub" x="44" y="${rowY + 22}"><tspan class="gate-word ${n.passed ? 'pass' : 'fail'}">${gateWord}</tspan><tspan class="o-ask"> · asks ${esc(sm.ask)}</tspan>${tags.map((t) => `<tspan> · </tspan>${t}`).join('')}</text>${flagRow}`;
     }
+    case 'warn':
+      return `<rect class="card" width="${w}" height="${h}" rx="10"/><rect class="bar" width="5" height="${h}" rx="2"/>
+        <text class="wn-k" x="20" y="24">QUALITY GATE · FALLBACK</text>
+        <text class="wn-t" x="20" y="46">${tspans(n.lines, 20, 17)}</text>`;
     case 'terminal': {
       const bits = [`${n.count} option${n.count === 1 ? '' : 's'}`];
       if (n.failedGroup) bits.push('shown for contrast; routes on hover');
@@ -335,6 +341,7 @@ function ariaFor(n, ctx) {
       return `${n.rank ? `Option ${n.rank}` : 'Close fit outside the shortlist'}: ${n.r.opportunity.title}. Quality gate: ${n.passed ? 'passed' : 'failed'}. Fit ${pct(n.r.fit.score)}. Ask ${sm.ask}. ${sm.verified} verified records, ${sm.supported} claims supported by tool research, ${sm.claimed} only claimed. Open details.`;
     }
     case 'gap': return `Gap: ${n.g.title}. ${n.g.step_label}. Open the plan.`;
+    case 'warn': return n.lines.join(' ');
     case 'terminal': return `Options via the step ${n.lines.join(' ')}: ${n.count} options, ${n.passing} pass the gate${n.gapHere ? ', and empty ground' : ''}. Select to light their routes.`;
     case 'firstread': return `Your first read, sealed: ${n.cmp.first_read.text}. Open the comparison.`;
     case 'sealed': return `Funding options are sealed until you record your first read. ${ctx.openCount || ''} open asks considered.`;
@@ -448,7 +455,7 @@ function applyView() {
     heads.innerHTML = BANDS.map((b) => {
       const left = x + b.x * k, width = b.w * k;
       const sub = S.ctx.bandCounts?.[b.id] || b.sub;
-      return width < 70 ? '' : `<div class="bh" style="left:${left.toFixed(1)}px;width:${width.toFixed(1)}px"><span class="bh-t"><span class="bh-n">${b.n}</span>${esc(b.title)}</span>${width > 150 ? `<span class="bh-s">${esc(sub)}</span>` : ''}</div>`;
+      return `<h2 class="bh${width < 70 ? ' sr' : ''}" style="left:${left.toFixed(1)}px;width:${width.toFixed(1)}px"><span class="bh-t"><span class="bh-n" aria-hidden="true">${b.n}</span>${esc(b.title)}</span>${width > 150 ? `<span class="bh-s">${esc(sub)}</span>` : ''}</h2>`;
     }).join('');
   }
   drawMini();
@@ -641,7 +648,9 @@ function drawMini() {
   const { x, y, k } = S.view;
   const vis = { x: -x / k, y: -y / k, w: r.width / k, h: r.height / k };
   const covers = vis.x <= E.x + 10 && vis.y <= E.y + 50 && vis.x + vis.w >= E.x + E.w - 10 && vis.y + vis.h >= E.y + E.h - 10;
-  mm.hidden = !S.miniOn || r.width < 700 || document.querySelector('#railpanel[data-open="true"]') !== null || document.body.dataset.stage !== 'results';
+  // shown when asked for, or automatically once the user has zoomed in and sees less than a third of the map
+  const zoomedIn = S.userMoved && (vis.w * vis.h) / (E.w * E.h) < 0.33;
+  mm.hidden = !(S.miniOn || zoomedIn) || r.width < 700 || document.querySelector('#railpanel[data-open="true"]') !== null || document.body.dataset.stage !== 'results';
   if (mm.hidden) return;
   const W = 168, s = W / E.w, H = Math.min(150, E.h * s);
   const svg = $('#mini-svg', mm);

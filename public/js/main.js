@@ -103,6 +103,7 @@ function renderTop() {
   const st = state.status;
   if (st) {
     $('#topstat').innerHTML = `<span class="dot ${st.llm.enabled ? 'on' : 'off'}" aria-hidden="true"></span><span>${st.data.count} open asks · ${esc(new Date(st.data.generated_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))} · Claude ${st.llm.enabled ? 'on' : 'off'}</span>`;
+    $('#topstat').setAttribute('aria-label', `${st.data.count} open asks, data from ${new Date(st.data.generated_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}, Claude ${st.llm.enabled ? 'on' : 'off'}. Open data and connections`);
     $('#topstat').title = `Data fetched ${new Date(st.data.generated_at).toLocaleString('en-GB')}. Claude assist ${st.llm.enabled ? 'on' : 'off (deterministic matcher)'}. Reliability API ${st.reliability.configured ? 'connected' : 'not connected'}. Private stack: ${st.private.applications} applications, ${st.private.talent} people (local only).`;
   }
   $('#session-label').textContent = s ? (s.persona ? 'Fictional demo funder' : `Session ${s.id}`) : '';
@@ -129,7 +130,8 @@ function renderLegend() {
       <li><span class="lg-fork" aria-hidden="true"><svg viewBox="0 0 26 26" width="18" height="18"><path d="M8 1v24" stroke="currentColor" stroke-dasharray="2 3" fill="none"/><path d="M8 1v6c0 3 7 3 7 6s-7 3-7 6v6" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></span>You depart: the route forks</li>
       ${pre ? '' : `<li><span class="lg-gate pass" aria-hidden="true">✓</span>Passes the quality gate</li>
       <li><span class="lg-gate fail" aria-hidden="true">✕</span>Fails the quality gate</li>
-      <li><span class="lg-gap" aria-hidden="true"></span>Empty ground (a gap)</li>`}
+      <li><span class="lg-gap" aria-hidden="true"></span>Empty ground (a gap)</li>
+      <li><span class="lg-ev" aria-hidden="true"><i class="v"></i><i class="s"></i><i class="c"></i></span>Evidence: verified, supported by tool research, only claimed</li>`}
     </ul>${pre ? '' : `<p class="lg-lens">${esc(LEGENDS[state.lens])}</p>`}</details>`;
   $('details', el).addEventListener('toggle', (e) => store.set(`thesismap.legend.${pre ? 'pre' : 'post'}`, e.target.open ? 'open' : 'closed'));
 }
@@ -155,6 +157,13 @@ function renderWhatIf() {
 function refreshPanel() {
   const p = state.panel;
   if (!p) return;
+  // rebuilding the panel must not drop keyboard focus: remember what had it and put it back
+  const a = document.activeElement;
+  const key = a && a.closest?.('#panel') ? (a.dataset.decide ? `[data-decide="${a.dataset.decide}"]` : a.id ? `#${CSS.escape(a.id)}` : a.dataset.oid ? `[data-oid="${CSS.escape(a.dataset.oid)}"]` : '#pn-close') : null;
+  refreshPanelInner(p);
+  if (key) ($(`#panel ${key}`) || $('#pn-close'))?.focus({ preventScroll: true });
+}
+function refreshPanelInner(p) {
   if (p.mode === 'shortlist') { P.openPanel(P.shortlistHtml(state), { label: 'Shortlist' }); P.wireShortlist(state); return; }
   const L = state.lastL;
   if (p.kind === 'option') {
@@ -181,17 +190,31 @@ function refreshPanel() {
   P.openPanel(r[0], { label: `${p.kind} details` });
   r[1]?.();
 }
+function rememberOpener() {
+  const a = document.activeElement;
+  if (a && a !== document.body && !a.closest('#panel')) state.opener = a;
+}
+function restoreFocus(fallbackId) {
+  const o = state.opener;
+  state.opener = null;
+  if (o && o.isConnected && o.offsetParent !== null) { o.focus({ preventScroll: true }); return; }
+  if (o && o.isConnected && o.closest?.('svg')) { o.focus({ preventScroll: true }); return; }
+  if (fallbackId) focusNodeEl(fallbackId);
+}
 function openSheet(kind, id, opts = {}) {
+  rememberOpener();
   state.panel = { mode: 'sheet', kind, id, ...opts };
   refreshPanel();
   if (!opts.noFocus) $('#pn-close')?.focus({ preventScroll: true });
   document.body.dataset.panel = 'open';
 }
-function openShortlist() {
+function openShortlist({ focus = true } = {}) {
+  if (!state.panel) rememberOpener();
   state.panel = { mode: 'shortlist' };
   refreshPanel();
   document.body.dataset.panel = 'open';
   $('#btn-shortlist').setAttribute('aria-expanded', 'true');
+  if (focus) ($('.sl-row') || $('#pn-close'))?.focus({ preventScroll: true });
 }
 function closePanel() {
   const wasOption = state.panel?.kind === 'option' ? `o:${state.panel.id}` : null;
@@ -200,7 +223,7 @@ function closePanel() {
   document.body.dataset.panel = 'closed';
   $('#btn-shortlist').setAttribute('aria-expanded', 'false');
   if (state.selected) { state.selected = null; state.filter = null; draw(); }
-  if (wasOption) focusNodeEl(wasOption);
+  restoreFocus(wasOption);
 }
 
 // ------------------------------------------------------------------ actions
@@ -229,6 +252,7 @@ const actions = {
     await loadLive();
     const landing = state.landing;
     renderDock(state);
+    announce();
     const f = cruxFocus();
     draw({ frame: { bandsTo: 'steps', focus: f ? `s:${f.template}:${f.step}` : landing || null } });
     if (from && landing && newest?.text === typed && !isPhone()) flyIntoMap(typed, from, landing);
@@ -263,6 +287,13 @@ const actions = {
   privateChanged() { if (state.results) loadResults({ quiet: true }); },
   node: onNode,
 };
+
+// Screen readers: say the new question once it arrives.
+function announce() {
+  const q = $('#q-lead');
+  const live = $('#announce');
+  if (q && live) { live.textContent = ''; setTimeout(() => { live.textContent = q.textContent; }, 60); }
+}
 
 // Moment one: the answer leaves the question box and settles onto the map in the funder's own words.
 function flyIntoMap(text, from, nodeId) {
@@ -354,6 +385,7 @@ async function applyWhatIf() {
 
 // ------------------------------------------------------------------ rail panels
 function openRail(which) {
+  if ($('#railpanel').dataset.open !== 'true') rememberOpener();
   $$('.rail-btn').forEach((b) => b.setAttribute('aria-current', String(b.dataset.rail === which)));
   document.body.dataset.rail = which;
   const p = which === 'log' ? openLog(state) : which === 'data' ? openData(state) : which === 'eval' ? openEval(state) : null;
@@ -369,6 +401,7 @@ function closeRail() {
   document.body.dataset.rail = 'map';
   $$('.rail-btn').forEach((b) => b.setAttribute('aria-current', String(b.dataset.rail === 'map')));
   if (was && was !== 'map' && state.lastL) autoFrame({ all: !!state.view, bandsTo: state.view ? null : 'steps' });
+  if (was && was !== 'map') restoreFocus();
 }
 
 // ------------------------------------------------------------------ data loading
