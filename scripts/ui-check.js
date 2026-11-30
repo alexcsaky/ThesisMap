@@ -172,7 +172,7 @@ async function runViews(page, cur, ctxName, first, sessionId) {
   await step('paper', async () => {
     // The demo script's paper: the best-evidenced opportunity (most verified records, no small-ask waiver).
     const id = await page.evaluate(() => {
-      const v = (o) => ['prior_grants', 'platform_funding', 'endorsements'].flatMap((k) => o.signals?.[k] || []).filter((x) => x.status === 'verified').length;
+      const v = (o) => ['prior_grants', 'platform_funding', 'endorsements'].flatMap((k) => o.signals?.[k] || []).filter((x) => x.status === 'verified' && x.kind !== 'origin').length;
       const waived = (g) => g.checks.some((c) => c.id === 'track' && c.result === 'pass' && !(g.verified_signals || []).length);
       const list = window.thesismap.state.results?.shortlist || [];
       return ([...list].filter((x) => x.gate.passed && !waived(x.gate)).sort((a, b) => v(b.opportunity) - v(a.opportunity))[0] || list[0])?.id;
