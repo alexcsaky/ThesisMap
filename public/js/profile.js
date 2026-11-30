@@ -19,7 +19,7 @@ export function decisionsFor(s) {
 
 export function profilesHtml(list, s) {
   notes = [];
-  return list.map((x, i) => profileHtml(x, i, s)).join('');
+  return list.map((x, i) => profileHtml(x, i, s, { prev: list[i - 1], next: list[i + 1] })).join('');
 }
 
 function addNote(o) { notes.push({ ...o, n: notes.length + 1 }); return notes.length; }
@@ -108,7 +108,8 @@ function profileHtml(x, i, s, opts = {}) {
       ${checked ? `<p class="label">Checked by tool research <span class="faint">(${R.llm ? `with ${esc(R.llm)}` : 'public records and rules, without Claude'}, ${esc(fmtDate(R.ran_at))})</span></p><ul class="claim-list">${checked}</ul>` : ''}
       ${researchExtras(R)}
     </div>
-    ${lastNote >= firstNote ? `<ol class="notes" start="${firstNote}" aria-label="Notes">${notes.slice(firstNote - 1, lastNote).map((nt) => `<li id="note-${nt.n}">${noteLine(nt)}</li>`).join('')}</ol>` : ''}`;
+    ${lastNote >= firstNote ? `<ol class="notes" start="${firstNote}" aria-label="Notes">${notes.slice(firstNote - 1, lastNote).map((nt) => `<li id="note-${nt.n}">${noteLine(nt)}</li>`).join('')}</ol>` : ''}
+    ${opts.prev || opts.next ? `<nav class="pr-nav screen-only" aria-label="Profiles">${opts.prev ? `<a href="#${anchorOf(opts.prev.id)}" class="pr-prev"><span class="label">Previous · 6.${i}</span>${esc(opts.prev.opportunity.title)}</a>` : '<span></span>'}${opts.next ? `<a href="#${anchorOf(opts.next.id)}" class="pr-next"><span class="label">Next · 6.${i + 2}</span>${esc(opts.next.opportunity.title)}</a>` : `<a href="#s7" class="pr-next"><span class="label">Next</span>7 · A possible allocation</a>`}</nav>` : ''}`;
 
   const margin = opts.noMargin ? '' : `<div class="m-sticky">
     <div class="m-evidence" aria-live="polite"></div>
