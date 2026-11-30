@@ -1,6 +1,6 @@
 // 04 Comparison: two to four opportunities side by side, as a tear sheet. Diligence and fit stay in separate
 // groups; representations keep their statuses; nothing is combined into a single score.
-import { $, esc, link, money, pct, dateOnly, skeleton, checkState, gateLabel, CHECK_MARK, VERDICT_LABEL, decisionName } from '../util.js';
+import { $, esc, link, money, pct, dateOnly, skeleton, checkState, gateLabel, CHECK_MARK, VERDICT_LABEL, decisionName , reasonText } from '../util.js';
 import { state, findItem, fetchItem, loadResults, rankOf, decisionFor } from '../state.js';
 import { verifiedCount, statedCount } from './pipeline.js';
 
@@ -51,7 +51,7 @@ export function render(el, params) {
       ${row('Ask', items.map((x) => `<span class="num">${money(x.opportunity.amount?.min)}${x.opportunity.amount?.ideal && x.opportunity.amount.ideal !== x.opportunity.amount.min ? ` to ${money(x.opportunity.amount.ideal)}` : ''}</span>${x.opportunity.closes_at ? `<span class="sub">closes ${esc(dateOnly(x.opportunity.closes_at))}</span>` : ''}`))}
       ${grp('Due diligence')}
       ${row('Result', items.map((x) => { const g = gateLabel(x.gate); return `<span class="st ${g.cls}">${esc(g.short)}</span>`; }))}
-      ${checkIds.map(([id, label]) => row(label, items.map((x) => { const c = x.gate.checks.find((k) => k.id === id); if (!c) return '<span class="muted">—</span>'; const st = checkState(c, x.gate); return `<span style="display:inline-flex;gap:6px;align-items:flex-start">${CHECK_MARK[st] || ''}<span class="small">${esc(c.reason)}</span></span>`; }))).join('')}
+      ${checkIds.map(([id, label]) => row(label, items.map((x) => { const c = x.gate.checks.find((k) => k.id === id); if (!c) return '<span class="muted">—</span>'; const st = checkState(c, x.gate); return `<span style="display:inline-flex;gap:6px;align-items:flex-start">${CHECK_MARK[st] || ''}<span class="small">${esc(reasonText(c))}</span></span>`; }))).join('')}
       ${grp('Fit to the mandate')}
       ${row('Mandate fit', items.map((x, i) => `<span class="score${fitBest[i] ? ' best' : ''}">${fits[i]}</span> <span class="muted">/ 100</span>`))}
       ${row('Strongest path', items.map((x) => { const p = x.fit.paths[0]; return p ? `${esc(p.step_label)}<span class="sub">${esc(p.template_name)} · ${esc(p.intervention_name)}</span>` : '<span class="muted">none</span>'; }))}

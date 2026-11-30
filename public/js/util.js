@@ -99,3 +99,7 @@ export const errText = (e) => (/fetch|network|load failed/i.test(String(e?.messa
 
 // Scenario labels come from the engine; "Your own chain" is a name, but mid-sentence it reads lower-case.
 export const scenarioLabel = (l) => String(l || '').replace(/\bIf Your own chain\b/g, 'If your own chain');
+
+// Gate reasons come from the engine. When a track-record signal is a claim supported by tool research, it is a
+// research finding, not a verified record, so the reason is shown as "track-record signals" (display only).
+export const reasonText = (c) => (/tool research/i.test(c.reason || '') ? String(c.reason).replace(/(\d+) verified signal(s?):/, '$1 track-record signal$2 (verified records or research findings):') : c.reason);
