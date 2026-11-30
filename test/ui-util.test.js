@@ -42,3 +42,20 @@ test('a cited reference alone is told apart from support, and scenario labels ke
   assert.equal(scenarioLabel(l), l);
   assert.equal(scenarioLabel('If Scheming / deceptive alignment is not a real risk'), 'If Scheming / deceptive alignment is not a real risk');
 });
+
+test('the funder\'s stance on a step: amendment only when it is their latest word', async () => {
+  const { state, stanceOn } = await import('../public/js/state.js');
+  const st = (kind, choice, step = 's1') => ({ kind, text: kind, ref: { template: 't', step, choice } });
+  const session = (steps, statements) => ({ funder: { templates: [{ id: 't', status: 'confirmed', steps }] }, statements });
+  state.session = session({ s1: 'agree' }, [st('crux', 'differs'), st('crux_amendment', 'accept')]);
+  assert.equal(stanceOn('t', 's1'), 'amended');
+  // A later challenge on the same step reopened it: the dissent stands.
+  state.session = session({ s1: 'depart' }, [st('crux', 'differs'), st('crux_amendment', 'accept'), st('crux', 'differs')]);
+  assert.equal(stanceOn('t', 's1'), 'depart');
+  // Free text the tool read as agreement is not a plain concurrence.
+  state.session = session({ s1: 'agree' }, [st('crux', null)]);
+  assert.equal(stanceOn('t', 's1'), 'own_words');
+  state.session = session({ s1: 'agree' }, [st('crux', 'same')]);
+  assert.equal(stanceOn('t', 's1'), 'agree');
+  state.session = null;
+});

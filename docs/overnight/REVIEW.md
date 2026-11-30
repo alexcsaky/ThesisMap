@@ -12,7 +12,7 @@ ThesisMap presented as the paperwork of a serious investment committee: the inte
 git checkout claude/overnight-b-committee
 npm install
 npm start            # http://localhost:3000
-npm test             # 41 tests
+npm test             # 42 tests
 npm run ui-check     # demo funder end to end, every screen; desktop, laptop (1024) and phone, light and dark (about 25 s)
 node scripts/walkthrough.js   # records docs/overnight/walkthrough.webm at real pace
 ```
@@ -50,7 +50,7 @@ No key is needed. Press **Play demo** in the left rail to watch the fictional fu
 - New read-only endpoints: `GET /api/opportunities` (search every open opportunity) and `GET /api/sessions/:id/opportunities/:oppId` (one opportunity ranked against that mandate, with its sensitivity). In `src/lookup.js`; test `test/lookup.test.js`.
 - `src/server.js`: MIME types for `.woff2`, `.png`, `.webm`, `.txt`, `.md`; text responses gzipped when the client accepts it (results 467 KB → 76 KB, for poor wifi; transparent to browsers and to `curl --compressed`, unchanged for clients that do not ask).
 - `src/csv.js`: CSV cells that would run as spreadsheet formulas are neutralised (see Waiting on Alex 2).
-- Documented in `docs/integration.md`. `npm test`: 41 tests (29 before), all passing, including the display helpers that name diligence results (`test/ui-util.test.js`). Existing response shapes are unchanged.
+- Documented in `docs/integration.md`. `npm test`: 42 tests (29 before), all passing, including the display helpers that name diligence results (`test/ui-util.test.js`). Existing response shapes are unchanged.
 
 ## Known issues
 
