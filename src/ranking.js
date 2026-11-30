@@ -62,7 +62,7 @@ export function gate(o, cfg, reliability) {
   if (signals.length < g.min_verified_track_record_signals && smallAsk) {
     checks.push({ id: 'track', label: 'Verified track record', result: 'pass', reason: `Little public record, but the minimum ask (${money(ask)}) is at or below ${money(g.small_ask_without_record_usd)}, where first-time teams are given a chance (see the back-test).`, evidence: [] });
   } else checks.push(signals.length >= g.min_verified_track_record_signals
-    ? { id: 'track', label: 'Verified track record', result: 'pass', reason: `${signals.length} verified signal${signals.length > 1 ? 's' : ''}: ${signals.slice(0, 3).map((x) => x.kind).join(', ')}.`, evidence: signals }
+    ? { id: 'track', label: 'Verified track record', result: 'pass', reason: `${signals.length} track-record signal${signals.length > 1 ? 's' : ''}: ${signals.slice(0, 3).map((x) => x.kind).join(', ')}${signals.some((x) => /tool research/.test(x.kind)) ? ' (tool research counts here but is not a verification)' : ''}.`, evidence: signals }
     : { id: 'track', label: 'Verified track record', result: g.unknown_is === 'pass' ? 'unknown' : 'fail', reason: 'Little public record: no verified prior grants, platform funding or endorsements found. Claims in the application are unverified.', evidence: [] });
 
   // 4. Reliability (external API, optional)
