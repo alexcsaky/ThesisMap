@@ -109,7 +109,7 @@ function backtestHtml(b) {
       ${(() => {
         const sf = b.by_gate_within_ask?.['<10k']?.fail;
         if (!sf?.n) return '';
-        return `<div class="callout warn ev-honest">${icon('warn')}<div><b>Scored without the small-ask exception.</b> The live gate lets first asks under $10k through without a record, labelled "passes by exception". Here those grants count as fails, and they delivered ${num(sf.delivered)} of ${num(sf.n)} (${esc(rate(sf))}), close to the ${esc(pct(base))} base rate. So read an exception pass as the base rate, not the ${esc(rate(pg))} of a pass on a record.</div></div>`;
+        return `<div class="callout warn ev-honest">${icon('warn')}<div><b>Scored without the small-ask exception.</b> The live gate lets first asks of $10k or less through without a record, labelled "passes by exception". Here such grants count as fails; those under $10k delivered ${num(sf.delivered)} of ${num(sf.n)} (${esc(rate(sf))}), close to the ${esc(pct(base))} base rate. So read an exception pass as the base rate, not the ${esc(rate(pg))} of a pass on a record.</div></div>`;
       })()}
       <h3 class="ev-h3">Delivery rate by group</h3>
       <p class="ev-cap">Share of funded grants that posted a final report or progress update, with 95% confidence intervals. The dashed line is the base rate.</p>

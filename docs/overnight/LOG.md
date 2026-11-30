@@ -106,3 +106,4 @@
 - 05:00 Audit of everything drawn in the style of the funder's words: all of it is their text (statements, first read, notes, constraint residue). The thesis panel's money lines now quote the statement each figure was last read from, as the summary card does, and a corrected figure arrives highlighted.
 - 05:01 Library keyword chips carry screen-reader text ("library keyword, not your exact words"), not only a hover title. Full ui-check with axe-core clean.
 - 05:05 Welcome: the note under the two buttons is small and muted again (the hero paragraph style had overridden it).
+- 05:07 Evaluation: the small-ask callout states the rule as "$10k or less" (it said "under $10k"), and that the back-test figure is for the fails under $10k.
