@@ -166,11 +166,11 @@ const TALLY = [
 ];
 const SHORT = { supported: 'supported', 'partly supported': 'partly', contradicted: 'contradicted', 'not found': 'not found', 'could not check': 'unchecked' };
 // Tool research as one segmented mini-bar (colour per verdict) and one line of words; the full breakdown is in the title.
-function tallyPills(t) {
+function tallyPills(t, citedOnly = 0) {
   if (!t) return '';
   const total = TALLY.reduce((a, [k]) => a + (t[k] || 0), 0);
   if (!total) return '';
-  const full = TALLY.filter(([k]) => t[k]).map(([k, , l]) => `${t[k]} ${l}`).join(', ');
+  const full = TALLY.filter(([k]) => t[k]).map(([k, , l]) => `${t[k]} ${l}`).join(', ') + (citedOnly ? `; ${citedOnly} of the partly supported rest only on work the applicant cites` : '');
   const bar = TALLY.filter(([k]) => t[k]).map(([k, cls]) => `<i class="pl-seg ${cls}" style="flex-grow:${t[k]}"></i>`).join('');
   const lead = [['supported', 'supported'], ['partly supported', 'partly'], ['contradicted', 'contradicted']].filter(([k]) => t[k]).map(([k, w]) => `${num(t[k])} ${w}`);
   const words = lead.length ? `${lead.join(' · ')} of ${total}` : `0 supported of ${total}`;
@@ -214,7 +214,7 @@ function rowHtml(r, view, from, now, sel = null) {
     <td class="c-ask num" data-label="Ask"><span class="pl-ask" title="${esc(r.ask_ideal && r.ask_ideal !== r.ask_min ? `Minimum ${money(r.ask_min)}, ideal ${money(r.ask_ideal)}` : 'Ask')}">${askText(r)}</span><span class="pl-ask-close pl-sub">${r.closes_at ? `closes ${esc(fmtShortDate(r.closes_at))}` : 'no deadline'}</span></td>
     <td class="c-claims" data-label="Claims and research">
       <div class="pl-claims">${r.verified_signals ? `<span class="pl-ver" title="Verified platform records: prior grants, money moved, endorsements">${icon('check')}${num(r.verified_signals)} verified</span>` : '<span class="pl-sub" title="No verified prior grants, platform funding or endorsements">0 verified</span>'}</div>
-      <div class="pl-tally">${research ? tallyPills(research.tally) || '<span class="pl-sub">No checkable claims</span>' : '<span class="pl-sub">Not researched</span>'}</div>
+      <div class="pl-tally">${research ? tallyPills(research.tally, research.cited_only) || '<span class="pl-sub">No checkable claims</span>' : '<span class="pl-sub">Not researched</span>'}</div>
     </td>
     <td class="c-closes" data-label="Closes">${closesCell(r, now)}</td>
     <td class="c-decision" data-label="Decision">${decisionBadge(r.decision)}</td>
