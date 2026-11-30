@@ -296,7 +296,7 @@ function s4(r) {
   return passage(`<p class="lede">The map traces every option back to your words: your statements, the threat models they resemble, the steps of each argument, and the open options that address those steps. <span class="screen-only wide-only">Select any node to trace its paths and list the profiles it leads to.</span><span class="screen-only narrow-only">On a small screen the map is set as an outline: each threat model, its steps, and the options that address them.</span></p>`, '', 'tight') +
     `<figure class="figure wide map-fig" id="fig-1">
       <div class="map-wrap" id="map-figure" tabindex="-1"></div>
-      <figcaption><span class="fig-n">Figure 1.</span> From your words to open funding options. ${n.belief || 0} statements, ${n.template || 0} threat models, ${n.step || 0} steps and the top ${n.option || 0} options. Your words are quoted exactly; steps you dispute are dashed; options drawn hollow failed the quality gate. The numbers under each step are the options that address it; select any node to draw its paths.</figcaption>
+      <figcaption><span class="fig-n">Figure 1.</span> From your words to open funding options. ${n.belief || 0} statements, ${n.template || 0} threat models, ${n.step || 0} steps and the top ${n.option || 0} options. Your words are quoted exactly; steps you dispute are dashed; options drawn hollow failed the quality gate. The numbers under each step are the options that address it<span class="screen-only">; select any node to draw its paths</span>.</figcaption>
       <div class="map-trace" id="map-trace" aria-live="polite"></div>
     </figure>`;
 }
