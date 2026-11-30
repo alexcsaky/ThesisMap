@@ -99,8 +99,8 @@ function page(ov, res, pl) {
   <section class="card ov-fresh">
     <div class="card-head"><h2>Data freshness</h2><span class="sub">Listings fetched ${esc(fmtDateTime(ov.data_as_of))}</span></div>
     <div class="card-body ov-fresh-grid">
-      ${fresh('Listed in the 14 days before the fetch', f.listed_last_14_days_before_fetch, 'of your close matches are new', 'clock')}
-      ${fresh('Closing in the next 14 days', f.closing_next_14_days, 'close matches have a deadline soon', 'flag', href('pipeline', null, { view: 'look' }))}
+      ${fresh('Listed in the 14 days before the fetch', f.listed_last_14_days_before_fetch, 'of your close matches are new', 'clock', href('pipeline', null, { view: 'all', sort: 'listed', dir: 'desc' }))}
+      ${fresh('Closing in the next 14 days', f.closing_next_14_days, 'close matches have a deadline soon', 'flag', href('pipeline', null, { view: 'all', sort: 'closes', dir: 'asc' }))}
       ${fresh('Closed since the fetch', f.closed_since_fetch, 'deadlines have passed; check before funding', 'warn')}
       ${fresh('Researched by the tool', f.researched, `of ${num(c.close_matches)} close matches${f.researched_with_claude ? ` · ${f.researched_with_claude} with Claude` : ' · rule-based, without Claude'}`, 'sparkle')}
     </div>

@@ -108,6 +108,7 @@ const SORTS = {
   ask: (r) => r.ask_min ?? -1,
   claims: (r) => r.claims + r.verified_signals * 100,
   closes: (r) => (r.closes_at ? Date.parse(r.closes_at) : Infinity),
+  listed: (r) => (r.created_at ? Date.parse(r.created_at) : 0),
   decision: (r) => (r.decision ? DECISION_ORDER[r.decision.decision] * 1e13 + Date.parse(r.decision.at || 0) / 1 : -1),
 };
 function sortRows(rows, key, dir) {
@@ -124,7 +125,7 @@ function sortRows(rows, key, dir) {
   return k.map((x) => x.r);
 }
 
-const MSORT = [['rank:asc', 'Shortlist rank'], ['fit:desc', 'Fit, highest first'], ['gate:desc', 'Gate, passing first'], ['ask:asc', 'Ask, smallest first'], ['ask:desc', 'Ask, largest first'], ['closes:asc', 'Closing soonest'], ['claims:desc', 'Most claims and records'], ['decision:desc', 'Decision'], ['title:asc', 'Title, A to Z']];
+const MSORT = [['rank:asc', 'Shortlist rank'], ['fit:desc', 'Fit, highest first'], ['gate:desc', 'Gate, passing first'], ['ask:asc', 'Ask, smallest first'], ['ask:desc', 'Ask, largest first'], ['closes:asc', 'Closing soonest'], ['listed:desc', 'Newest listings'], ['claims:desc', 'Most claims and records'], ['decision:desc', 'Decision'], ['title:asc', 'Title, A to Z']];
 
 // ---------- cells ----------
 const COLS = [
