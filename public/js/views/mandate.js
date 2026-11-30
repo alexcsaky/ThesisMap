@@ -319,7 +319,7 @@ function docHtml(pack) {
     ${sec('5', 'Lessons from past grants', 'Glad and regretted', words('past_grants', 'What separates a grant the funder is glad of from one they regret.'))}
     ${sec('6', 'Ticket size and budget', 'Per grant and per year', moneyHtml())}
     ${sec('7', 'Constraints', 'Exclusions and must-haves', constraintsHtml())}
-    ${corr.length ? sec('7a', 'Corrections', 'Made by the funder on review', words('correction')) : ''}
+    ${corr.length ? sec('7a', 'Amendments', 'Corrections the funder made on review, verbatim', words('correction')) : ''}
     ${sec('8', 'Pre-commitment record', 'The first read, sealed', sealHtml())}
     </div>
     ${signed ? `<p class="plain" style="margin-top:28px;padding-top:8px;border-top:1px solid var(--rule-strong)">Adopted by the funder when the first read was sealed, ${esc(dateOnly(s.first_read.at))} at ${esc(timeOnly(s.first_read.at))}. Every quotation above is verbatim; every inference is labelled.</p>` : ''}`;
