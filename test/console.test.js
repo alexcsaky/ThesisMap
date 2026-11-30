@@ -68,3 +68,23 @@ test('pipeline scope=all covers every open listing and flags close matches', asy
   assert.equal(all.filter((x) => x.close_match).length, r.counts.close_matches);
   for (const x of all) assert.ok(Array.isArray(x.interventions));
 });
+
+test('a thesis can be named over HTTP, and the name is listed', async () => {
+  const { spawn } = await import('node:child_process');
+  const { mkdtempSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const port = 3900 + Math.floor(Math.random() * 90);
+  const env = { ...process.env, PORT: String(port), THESISMAP_STATE_DIR: mkdtempSync(join(tmpdir(), 'tm-name-')) };
+  delete env.THESISMAP_ANTHROPIC_API_KEY; delete env.ANTHROPIC_API_KEY;
+  const child = spawn(process.execPath, ['src/server.js'], { env, stdio: 'ignore' });
+  const base = `http://localhost:${port}`;
+  try {
+    for (let i = 0; i < 60; i++) { try { if ((await fetch(`${base}/api/status`)).ok) break; } catch { /* starting */ } await new Promise((r) => setTimeout(r, 100)); }
+    const s = await (await fetch(`${base}/api/sessions`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).json();
+    const r = await (await fetch(`${base}/api/sessions/${s.id}/name`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: '  Q1   loss-of-control round ' }) })).json();
+    assert.equal(r.name, 'Q1 loss-of-control round');
+    const list = await (await fetch(`${base}/api/sessions`)).json();
+    assert.equal(list.find((x) => x.id === s.id).name, 'Q1 loss-of-control round');
+  } finally { child.kill(); }
+});

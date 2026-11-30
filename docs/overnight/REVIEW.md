@@ -30,7 +30,9 @@ No build step and no framework: plain ES modules in `public/js/`, CSS in `public
 - `GET /api/research/:id` gains a `progress` field (current stage and stages done) so the two-minute research wait shows real progress. `src/research/runner.js` reports stages; nothing else in the research path changed.
 - `src/server.js` serves `.woff2`, `.txt`, `.md`, `.webm` and `.png` with the right types, and gzips text responses over 2 KB when the browser accepts it (the results payload drops from about 450 KB to 75 KB).
 - One wording fix in `src/ranking.js`: the track-record reason said "N verified signals" even when one was a claim supported by tool research, which broke the rule that tool research is never called verified. It now says "track-record signals" and notes when tool research counts.
-- `npm test`: 33 tests, all pass.
+- `GET /api/sessions/:id/pipeline?scope=all` lists every open listing, not just close matches (the "All open listings" view).
+- `POST /api/sessions/:id/name` gives a thesis a label (trimmed, at most 80 characters, logged as a `renamed` event); `GET /api/sessions` includes it. The funder's statements are not touched.
+- `npm test`: 35 tests, all pass.
 
 ## Known issues
 

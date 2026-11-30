@@ -11,7 +11,7 @@ export async function thesisReport() {
   const r = await getResults();
   const L = [];
   const words = (k) => s.statements.filter((x) => x.kind === k);
-  L.push(`# Funding thesis${s.persona ? ' (demo persona, a fictional funder)' : ''}`, '');
+  L.push(`# ${s.name || 'Funding thesis'}${s.persona ? ' (demo persona, a fictional funder)' : ''}`, '');
   L.push(`Prepared with ThesisMap on ${fmtDateTime(new Date())}. Listings fetched ${fmtDateTime(r.data_as_of)} from Manifund and grantmaking.ai. Listings are self-reported: only platform records are called verified, and tool research is never called verified.`, '');
 
   L.push('## In the funder\'s words', '');

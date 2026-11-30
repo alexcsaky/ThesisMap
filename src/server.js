@@ -147,7 +147,17 @@ route('GET', '/api/status', () => {
 route('GET', '/api/library', () => loadLibrary());
 route('GET', '/api/config', () => rankingConfig());
 route('POST', '/api/sessions', async (req) => { const b = await body(req); return saveSession(newSession({ persona: b.persona || null })); });
-route('GET', '/api/sessions', () => listSessions().map((s) => ({ id: s.id, created_at: s.created_at, stage: s.stage, persona: s.persona, decisions: s.decisions.length })).sort((a, b) => b.created_at.localeCompare(a.created_at)));
+route('GET', '/api/sessions', () => listSessions().map((s) => ({ id: s.id, created_at: s.created_at, stage: s.stage, persona: s.persona, decisions: s.decisions.length, name: s.name || null })).sort((a, b) => b.created_at.localeCompare(a.created_at)));
+// Additive: a label for a thesis, so a team can tell its theses apart. The funder's statements are untouched.
+route('POST', '/api/sessions/:id/name', async (req, p) => {
+  const s = loadSession(p.id);
+  if (!s) return { error: 'not found', _code: 404 };
+  const b = await body(req);
+  const name = String(b.name || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  s.name = name || null;
+  s.events.push({ at: new Date().toISOString(), type: 'renamed', name: s.name });
+  return saveSession(s);
+});
 route('GET', '/api/sessions/:id', (req, p) => loadSession(p.id) || { error: 'not found', _code: 404 });
 route('POST', '/api/sessions/:id/reply', async (req, p) => {
   const s = loadSession(p.id);

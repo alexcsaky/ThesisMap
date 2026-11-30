@@ -209,7 +209,7 @@ export function renderSidebar() {
   // thesis switcher
   if (s) {
     $('#thesis-avatar').textContent = s.persona ? 'D' : 'T';
-    $('#thesis-t1').textContent = s.persona ? 'Demo persona' : 'Your thesis';
+    $('#thesis-t1').textContent = s.name || (s.persona ? 'Demo persona' : 'Your thesis');
     $('#thesis-t2').textContent = `${unlocked ? 'First read locked' : STAGE_LABEL[s.stage] || s.stage} · ${new Date(s.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`;
   }
   // system status
@@ -249,12 +249,31 @@ async function toggleThesisMenu(ev) {
   menu.innerHTML = '<div class="skel line"></div><div class="skel line"></div>';
   let sessions = [];
   try { sessions = await api('/api/sessions'); } catch { sessions = []; }
-  menu.innerHTML = `<div class="pop-label">Recent theses</div>${sessions.slice(0, 6).map((x) => `<button role="menuitem" class="pop-item${x.id === state.session?.id ? ' current' : ''}" data-open="${esc(x.id)}"><span class="thesis-avatar sm">${x.persona ? 'D' : 'T'}</span><span><span class="t1">${x.persona ? 'Demo persona' : 'Thesis'} <span class="faint">${esc(x.id.slice(0, 6))}</span></span><span class="t2">${esc(STAGE_LABEL[x.stage] || x.stage)} · ${esc(fmtDateTime(x.created_at))}${x.decisions ? ` · ${x.decisions} decisions` : ''}</span></span></button>`).join('') || '<div class="pop-label">None yet</div>'}
-    <div class="pop-sep"></div><button role="menuitem" class="pop-item" data-new>${icon('plus')}<span class="t1">New thesis</span></button><a role="menuitem" class="pop-item" href="#/decisions">${icon('decisions')}<span class="t1">All theses and decisions</span></a>`;
+  menu.innerHTML = `<div class="pop-label">Recent theses</div>${sessions.slice(0, 6).map((x) => `<button role="menuitem" class="pop-item${x.id === state.session?.id ? ' current' : ''}" data-open="${esc(x.id)}"><span class="thesis-avatar sm">${x.persona ? 'D' : 'T'}</span><span><span class="t1">${esc(x.name || (x.persona ? 'Demo persona' : 'Thesis'))} <span class="faint">${esc(x.id.slice(0, 6))}</span></span><span class="t2">${esc(STAGE_LABEL[x.stage] || x.stage)} · ${esc(fmtDateTime(x.created_at))}${x.decisions ? ` · ${x.decisions} decisions` : ''}</span></span></button>`).join('') || '<div class="pop-label">None yet</div>'}
+    <div class="pop-sep"></div>${state.session ? `<button role="menuitem" class="pop-item" data-rename>${icon('thesis')}<span class="t1">Name this thesis</span></button>` : ''}<button role="menuitem" class="pop-item" data-new>${icon('plus')}<span class="t1">New thesis</span></button><a role="menuitem" class="pop-item" href="#/decisions">${icon('decisions')}<span class="t1">All theses and decisions</span></a>`;
   $$('[data-open]', menu).forEach((b) => b.addEventListener('click', async () => { closeThesisMenu(); await openSession(b.dataset.open); navigate(hasFirstRead() ? 'overview' : 'thesis'); }));
   $('[data-new]', menu).addEventListener('click', async () => { closeThesisMenu(); await newThesis(); });
+  $('[data-rename]', menu)?.addEventListener('click', (e) => { e.stopPropagation(); renameThesis(menu); });
   setTimeout(() => document.addEventListener('click', closeThesisMenu, { once: true }), 0);
   menu.querySelector('.pop-item')?.focus();
+}
+function renameThesis(menu) {
+  const cur = state.session?.name || '';
+  menu.innerHTML = `<form class="pop-rename"><label class="pop-label" for="thesis-name">Name this thesis</label><input class="input" id="thesis-name" maxlength="80" value="${esc(cur)}" placeholder="e.g. Q1 loss-of-control round" autocomplete="off"><div class="pop-rename-a"><button type="button" class="btn sm ghost" data-cancel>Cancel</button><button class="btn sm primary">Save</button></div><p class="pop-note">A label for you and your team. Your statements are not changed.</p></form>`;
+  const f = $('form', menu), inp = $('#thesis-name', menu);
+  menu.addEventListener('click', (e) => e.stopPropagation(), { once: true });
+  inp.focus(); inp.select();
+  $('[data-cancel]', menu).addEventListener('click', closeThesisMenu);
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      const s = await api(`/api/sessions/${state.session.id}/name`, { method: 'POST', body: { name: inp.value } });
+      state.session.name = s.name;
+      renderSidebar();
+      closeThesisMenu();
+      toast(s.name ? `Thesis named “${s.name}”` : 'Thesis name cleared');
+    } catch (err) { toast(err.message, { kind: 'error' }); }
+  });
 }
 function closeThesisMenu() { $('#thesis-menu')?.classList.add('hidden'); $('#thesis-switch')?.setAttribute('aria-expanded', 'false'); }
 

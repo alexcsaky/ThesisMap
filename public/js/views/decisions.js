@@ -180,7 +180,7 @@ function thesesHtml(list, cur) {
   return `<div class="card dl-theses"><div class="table-wrap"><table class="table dl-table">
     <thead><tr><th>Thesis</th><th>Started</th><th>Stage</th><th class="num">Decisions</th><th><span class="sr-only">Actions</span></th></tr></thead>
     <tbody>${list.map((x, i) => `<tr class="${x.id === cur ? 'is-current' : ''}${i >= LIST_CAP && x.id !== cur ? ' dl-extra' : ''}">
-      <td data-label="Thesis"><div class="dl-th"><span class="thesis-avatar sm">${x.persona ? 'D' : 'T'}</span><span><span class="title-cell">${x.persona ? 'Demo persona' : 'Thesis'}</span> <span class="dl-mono faint">${esc(x.id)}</span>${x.id === cur ? ' <span class="badge accent">Open now</span>' : ''}${x.persona ? ' <span class="badge outline square">Demo</span>' : ''}</span></div></td>
+      <td data-label="Thesis"><div class="dl-th"><span class="thesis-avatar sm">${x.persona ? 'D' : 'T'}</span><span><span class="title-cell">${esc(x.name || (x.persona ? 'Demo persona' : 'Thesis'))}</span> <span class="dl-mono faint">${esc(x.id)}</span>${x.id === cur ? ' <span class="badge accent">Open now</span>' : ''}${x.persona ? ' <span class="badge outline square">Demo</span>' : ''}</span></div></td>
       <td data-label="Started"><span title="${esc(fmtDateTime(x.created_at))}">${esc(fmtDateTime(x.created_at))}</span></td>
       <td data-label="Stage">${x.stage === 'results' ? `<span class="dl-stage done">${icon('lock')}First read locked</span>` : `<span class="dl-stage">${esc(STAGE_LABEL[x.stage] || x.stage)}</span>`}</td>
       <td data-label="Decisions" class="num">${x.decisions ? num(x.decisions) : '<span class="faint">0</span>'}</td>
