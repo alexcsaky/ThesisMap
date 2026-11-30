@@ -139,3 +139,14 @@
   .app.is-collapsed .popover { width: 280px; left: 0; right: auto; }
 }
 @media (max-width: 900px) { .collapse-btn { display: none; } }
+
+/* print: the content only, on white, for decision memos and committee packs */
+@media print {
+  :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --shadow-1: none; --shadow-2: none; }
+  .sidebar, .topbar, .toasts, .scrim, .op-bar, .op-decide, .op-toc, .pl-filters, .pl-bulk, .th-composer, .btn, .collapse-btn { display: none !important; }
+  .app { display: block; background: none; }
+  .content { padding: 0; max-width: none; }
+  .card { break-inside: avoid; box-shadow: none; }
+  a { color: inherit; }
+  .view { animation: none; }
+}
