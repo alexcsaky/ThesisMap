@@ -167,7 +167,7 @@ function currentHtml(s) {
   let body = '';
   const kick = { goal: 'To begin', worry: 'The story', worry_more: 'The story, continued', confirm: 'Tool inference', crux: 'A crux', past: 'A lesson', grant_size: 'Money', budget: 'Money', constraints: 'Limits', summary: 'Read back', first_read: 'Before you read the brief' }[s.stage] || '';
   if (t.card?.type === 'crux') {
-    body = `<p class="kicker acc">${esc(kick)} · ${t.card.n} of ${t.card.of}</p><p class="iv-lede">${ty(t.text.replace(/: this step is usually argued as follows\.$/, '.'))}</p>${cruxAside(t, true)}`;
+    body = `<p class="kicker acc">${esc(kick)} · ${t.card.n} of ${t.card.of}</p><p class="iv-lede">A step on which informed people disagree. Here is how it is usually argued.</p>${cruxAside(t, true)}`;
   } else if (t.departure && t.sub === 'challenge') {
     body = `<p class="kicker acc">A considered reply</p><p class="iv-lede">That differs from the usual argument.</p>${departureAside(t)}<h2 class="iv-qbig">${ty(challengeQuestion(t.text))}</h2>`;
   } else if (t.card?.type === 'template_confirm') {
