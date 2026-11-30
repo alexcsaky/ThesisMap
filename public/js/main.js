@@ -1,7 +1,7 @@
 // ThesisMap Atlas: boot and orchestration. No framework, no build step.
 import { $, $$, esc, money, pct, api, store, toast, on, sleep, clock, DISPUTED } from './util.js';
 import { layout, connected } from './layout.js';
-import { initCanvas, render as renderCanvas, autoFrame, ensureVisible, setHover, highlight, focusNodeEl } from './canvas.js';
+import { initCanvas, render as renderCanvas, autoFrame, revealFrame, ensureVisible, setHover, highlight, focusNodeEl } from './canvas.js';
 import { initDock, renderDock, closeTranscript, focusInput } from './dock.js';
 import * as P from './panel.js';
 import { initViews, openLog, openData, openEval } from './views.js';
@@ -110,7 +110,8 @@ const LEGENDS = {
 function renderLegend() {
   const el = $('#legend');
   const pre = !state.view;
-  el.innerHTML = `<details ${store.get('thesismap.legend') === 'closed' ? '' : 'open'}><summary>Key</summary>
+  const pref = store.get(`thesismap.legend.${pre ? 'pre' : 'post'}`);
+  el.innerHTML = `<details ${pref === 'open' || (pref == null && pre) ? 'open' : ''}><summary>Key</summary>
     <ul class="lg">
       <li><span class="lg-word" aria-hidden="true">“</span>Your words, verbatim</li>
       <li><span class="lg-inf" aria-hidden="true"></span>Tool inference (dashed)</li>
@@ -119,7 +120,7 @@ function renderLegend() {
       <li><span class="lg-gate fail" aria-hidden="true">✕</span>Fails the quality gate</li>
       <li><span class="lg-gap" aria-hidden="true"></span>Empty ground (a gap)</li>`}
     </ul>${pre ? '' : `<p class="lg-lens">${esc(LEGENDS[state.lens])}</p>`}</details>`;
-  $('details', el).addEventListener('toggle', (e) => store.set('thesismap.legend', e.target.open ? 'open' : 'closed'));
+  $('details', el).addEventListener('toggle', (e) => store.set(`thesismap.legend.${pre ? 'pre' : 'post'}`, e.target.open ? 'open' : 'closed'));
 }
 
 function renderWhatIf() {
@@ -265,6 +266,7 @@ function onNode(id) {
   const kind = { word: 'word', template: 'template', step: 'step', gap: 'gap', firstread: 'firstread' }[n.kind];
   if (kind) openSheet(kind, id);
   draw();
+  if (!isPhone()) setTimeout(() => ensureVisible(id), 60);
 }
 
 async function runResearch(id) {
@@ -308,17 +310,19 @@ async function applyWhatIf() {
 function openRail(which) {
   $$('.rail-btn').forEach((b) => b.setAttribute('aria-current', String(b.dataset.rail === which)));
   document.body.dataset.rail = which;
-  if (which === 'log') openLog(state);
-  else if (which === 'data') openData(state);
-  else if (which === 'eval') openEval(state);
-  else closeRail();
+  const p = which === 'log' ? openLog(state) : which === 'data' ? openData(state) : which === 'eval' ? openEval(state) : null;
+  if (!p) { closeRail(); return; }
+  // keep the map in view beside the panel
+  Promise.resolve(p).then(() => setTimeout(() => autoFrame({ all: true, overview: true }), 340));
 }
 function closeRail() {
   const el = $('#railpanel');
   el.dataset.open = 'false';
   el.innerHTML = '';
+  const was = document.body.dataset.rail;
   document.body.dataset.rail = 'map';
   $$('.rail-btn').forEach((b) => b.setAttribute('aria-current', String(b.dataset.rail === 'map')));
+  if (was && was !== 'map' && state.lastL) autoFrame({ all: !!state.view, bandsTo: state.view ? null : 'steps' });
 }
 
 // ------------------------------------------------------------------ data loading
@@ -333,10 +337,10 @@ async function loadResults({ reveal = false, quiet = false } = {}) {
   if (state.flips.length) await applyWhatIf();
   closeTranscript();
   renderDock(state);
-  draw({ frame: { all: true } });
+  if (reveal && !isPhone()) { draw(); requestAnimationFrame(() => revealFrame()); } else draw({ frame: { all: true } });
   if (reveal) {
     toast(`${state.results.shortlist.length} open options shortlisted from ${state.results.counts.total}. ${state.results.counts.passing_close} of ${state.results.counts.close_matches} close matches pass the quality gate.`, 'ok', 6000);
-    if (!isPhone() && innerWidth > 1100) setTimeout(() => { if (!state.panel) openShortlist(); draw({ frame: { all: true } }); }, 1400);
+    if (!isPhone() && innerWidth > 1100) setTimeout(() => { if (!state.panel) openShortlist(); draw({ frame: { all: true } }); }, 4200);
   }
 }
 async function startSession(persona = null) {
@@ -395,6 +399,8 @@ async function playDemo() {
   document.body.dataset.demo = 'done';
 }
 
+function V_alloc(n) { return state.view?.portfolio?.items?.some((i) => i.id === n.r.id); }
+
 // ------------------------------------------------------------------ boot
 function applyTheme(t) {
   if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
@@ -422,6 +428,12 @@ function wire() {
     if (state.lens === 'money') openSheet('portfolio', 'portfolio', { noFocus: true });
     else if (state.panel?.kind === 'portfolio') openShortlist();
     draw();
+    // point the camera at what the lens is about
+    const L = state.lastL;
+    const target = state.lens === 'gaps' ? L?.nodes.find((n) => n.kind === 'gap')
+      : state.lens === 'money' ? L?.nodes.find((n) => n.kind === 'option' && V_alloc(n))
+      : state.lens === 'decisions' ? L?.nodes.find((n) => n.kind === 'option' && state.decisions[n.r.id]) : null;
+    if (target && !isPhone()) setTimeout(() => ensureVisible(target.id, { centre: true }), 80);
   }));
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;

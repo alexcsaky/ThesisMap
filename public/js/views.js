@@ -110,7 +110,8 @@ export async function openEval() {
   const row = (label, g) => `<tr><td>${esc(label)}</td><td class="num">${rate(g)}</td><td class="barcell">${bar(g, base)}</td></tr>`;
   $('#railpanel .rp-scroll').innerHTML = `
   <section class="rp-sec"><h3>Back-test of the quality gate</h3>
-    ${b ? `<p>Historical Manifund AI safety projects. Outcome: ${esc(b.label_rule)}</p>
+    ${b ? `<p>Would the gate have picked the grants that went on to deliver? Historical Manifund AI safety grants, with the gate run on the signals available when each project started.</p>
+    <details class="rule"><summary>How delivery is measured</summary><p>${esc(b.label_rule)}</p></details>
     ${base != null ? `<p class="lead-stat"><span class="stat-n">${Math.round(base * 100)}%</span> of funded grants with a known outcome delivered a report (${b.counts.delivered} of ${b.counts.delivered + b.counts.no_report}). Read the rates below against this base rate, marked as a line on each bar.</p>` : ''}
     <table class="tbl"><thead><tr><th>Group</th><th class="num">Delivered a report</th><th class="barcell">Rate with 95% interval</th></tr></thead><tbody>
       ${row('Gate passes (signals as of the project start)', b.by_gate?.pass)}${row('Gate fails', b.by_gate?.fail)}${row('Any verified prior signal', b.by_prior_signal?.yes)}${row('No verified prior signal', b.by_prior_signal?.no)}

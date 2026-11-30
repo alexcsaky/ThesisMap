@@ -34,6 +34,13 @@ function watch(page, label) {
   page.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('/what-if')) problems.push(`[${label}] HTTP ${r.status()}: ${r.url()}`); });
 }
 async function ready(page) { await page.waitForSelector('body[data-ready="true"]', { timeout: 20000 }); await page.waitForTimeout(900); }
+// Click a map node that is on screen (the canvas pans by transform, so off-screen nodes are not clickable).
+async function clickVisible(page, sel) {
+  const vp = page.viewportSize();
+  const i = await page.$$eval(sel, (els, vp) => els.findIndex((el) => { const b = el.getBoundingClientRect(); return b.width && b.left >= 70 && b.right <= vp.width && b.top >= 60 && b.bottom <= vp.height - 60; }), vp);
+  if (i < 0) throw new Error(`no visible ${sel}`);
+  await page.locator(sel).nth(i).click();
+}
 async function shot(page, name) { await page.screenshot({ path: path.join(OUT, `${name}.png`) }); }
 async function noSideways(page, label) {
   const vw = page.viewportSize().width;
@@ -82,14 +89,16 @@ async function demoRun(browser) {
   await shot(page, 'demo-d-first-read');
   await page.waitForSelector('body[data-demo="done"]', { timeout: 120000 });
   await page.waitForSelector('.node.option', { timeout: 20000 });
-  await page.waitForTimeout(2600);
-  await shot(page, 'demo-e-reveal');
+  await page.waitForTimeout(1500);
+  await shot(page, 'demo-e1-reveal-overview');
+  await page.waitForTimeout(3600);
+  await shot(page, 'demo-e2-reveal');
   log(`demo: persona finished in ${Math.round((Date.now() - t0) / 1000)} s`);
   const nOpt = await page.locator('.node.option').count();
   if (nOpt < 3) problems.push(`[demo] only ${nOpt} options on the map`);
   if (!(await page.locator('.node.firstread').count())) problems.push('[demo] first read not on the map');
   // open the top option from the map
-  await page.locator('.node.option.pass').first().click();
+  await clickVisible(page, '.node.option.pass');
   await page.waitForSelector('.opt-sheet');
   const order = await page.$$eval('.opt-sheet .sec h3', (hs) => hs.map((h) => h.textContent));
   if (!/Quality gate/.test(order[0] || '') || !/Fit/.test(order[1] || '')) problems.push(`[demo] gate must come before fit: ${order.slice(0, 2)}`);
@@ -106,9 +115,10 @@ async function demoRun(browser) {
   await page.waitForTimeout(300);
   await shot(page, 'demo-g-shortlist');
   // a disputed step: flip the crux
-  const disputed = page.locator('.node.step.disputed').first();
-  if (await disputed.count()) {
-    await disputed.click();
+  if (await page.locator('.node.step.disputed').count()) {
+    await page.click('.zoom [data-z="fit"]');
+    await page.waitForTimeout(900);
+    await clickVisible(page, '.node.step.disputed');
     await page.waitForSelector('#flip-btn');
     await page.click('#flip-btn');
     await page.waitForSelector('#whatif:not([hidden])', { timeout: 15000 });
@@ -124,8 +134,7 @@ async function demoRun(browser) {
   }
   await page.click('.lens-btn[data-lens="routes"]');
   // a gap
-  const gap = page.locator('.node.gap').first();
-  if (await gap.count()) { await gap.click(); await page.waitForSelector('.gap-sheet'); await shot(page, 'demo-j-gap'); }
+  if (await page.locator('.node.gap').count()) { await page.click('.zoom [data-z="fit"]'); await page.waitForTimeout(900); await clickVisible(page, '.node.gap'); await page.waitForSelector('.gap-sheet'); await shot(page, 'demo-j-gap'); }
   await page.keyboard.press('Escape');
   // rail panels
   await page.click('#btn-log');
@@ -191,8 +200,7 @@ async function stageShots(browser, resultsId) {
     await page.waitForTimeout(1800);
     await shot(page, `08-reveal-${c.tag}`);
     await noSideways(page, `${c.tag} results`);
-    const opt = c.isMobile ? page.locator('.mv-opt.pass').first() : page.locator('.node.option.pass').first();
-    await opt.click();
+    if (c.isMobile) await page.locator('.mv-opt.pass').first().click(); else await clickVisible(page, '.node.option.pass');
     await page.waitForSelector('.opt-sheet');
     await page.waitForTimeout(500);
     await shot(page, `09-option-${c.tag}`);
@@ -214,8 +222,9 @@ async function stageShots(browser, resultsId) {
       await page.waitForTimeout(700);
       await shot(page, `13-gaps-${c.tag}`);
       await page.click('.lens-btn[data-lens="routes"]');
-      const step = page.locator('.node.step.disputed').first();
-      await step.click();
+      await page.click('.zoom [data-z="fit"]');
+      await page.waitForTimeout(900);
+      await clickVisible(page, '.node.step.disputed');
       await page.waitForSelector('.step-sheet');
       await page.waitForTimeout(500);
       await shot(page, `14-step-crux-${c.tag}`);

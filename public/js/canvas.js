@@ -42,6 +42,8 @@ export function initCanvas(host) {
     else zoomAt(z === 'in' ? 1.25 : 0.8);
   }));
   $('#minimap', host).addEventListener('pointerdown', miniJump);
+  // The canvas pans by transform only. Focus or scrollIntoView must never scroll its clipped container.
+  for (const el of [host, host.parentElement]) el.addEventListener('scroll', () => { if (el.scrollTop || el.scrollLeft) { el.scrollTop = 0; el.scrollLeft = 0; } });
   new ResizeObserver(() => { applyView(); }).observe(host);
 }
 
@@ -117,7 +119,7 @@ export function render(L, ctx) {
     if (l.kind === 'addresses') {
       el.style.setProperty('--w', (0.6 + 2.6 * Math.max(0, Math.min(1, l.weight)) ** 2).toFixed(2));
       const alloc = ctx.alloc?.[l.to.slice(2)];
-      el.style.setProperty('--aw', alloc ? (2 + 10 * Math.sqrt(alloc / (ctx.allocMax || alloc))).toFixed(2) : '0.8');
+      el.style.setProperty('--aw', alloc ? (1.4 + 5 * Math.sqrt(alloc / (ctx.allocMax || alloc))).toFixed(2) : '0.8');
     }
   }
   for (const [id, el] of S.linkEls) {
@@ -166,7 +168,7 @@ function nodeClass(n, ctx) {
 
 function linkClass(l, ctx) {
   const c = ['link', `l-${l.kind}`];
-  if (l.kind === 'addresses') { c.push(l.passed ? 'pass' : 'fail'); if (ctx.alloc?.[l.to.slice(2)]) c.push('alloc'); }
+  if (l.kind === 'addresses') { c.push(l.passed ? 'pass' : 'fail'); c.push(l.primary ? 'primary' : 'secondary'); if (ctx.alloc?.[l.to.slice(2)]) c.push('alloc'); }
   return c.join(' ');
 }
 
@@ -259,7 +261,7 @@ function nodeHtml(n, ctx) {
         <text class="o-num" x="128" y="${rowY}">${pct(fit)}</text>
         <text class="o-k" x="156" y="${rowY}">EVIDENCE</text>
         <g class="evm">${seg(sm.verified, 'v', 214)}${seg(sm.supported, 's', 214 + w1)}${seg(sm.claimed, 'c', 214 + w1 + w2)}</g>
-        ${alloc ? `<text class="o-alloc" x="${w - 12}" y="${rowY}" text-anchor="end">${money(alloc)} proposed</text>` : ''}
+        ${alloc && !d ? (() => { const t = `${money(alloc).toUpperCase()} PROPOSED`; const tw = t.length * 6.2 + 14; return `<g class="alloc-pill" transform="translate(${w - tw - 8},-9)"><rect width="${tw}" height="18" rx="9"/><text x="${tw / 2}" y="12.5" text-anchor="middle">${esc(t)}</text></g>`; })() : ''}
         <text class="o-sub" x="44" y="${rowY + 20}"><tspan class="gate-word ${n.passed ? 'pass' : 'fail'}">${gateWord}</tspan><tspan class="o-ask"> · asks ${esc(sm.ask)}</tspan><tspan class="o-src"> · ${esc(o.private ? 'private upload' : o.source_label)}</tspan>${tags.map((t) => `<tspan> · </tspan>${t}`).join('')}</text>`;
     }
     case 'gap': {
@@ -477,13 +479,14 @@ function wirePanZoom() {
   };
   el.addEventListener('pointerup', up);
   el.addEventListener('pointercancel', up);
-  el.addEventListener('keydown', (e) => {
-    if (e.target.closest('input,textarea')) return;
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest?.('input,textarea,select,[contenteditable],#panel,#railpanel,#dock') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (matchMedia('(max-width: 760px)').matches) return;
     const k = e.key;
     if (k === '+' || k === '=') { zoomAt(1.2); e.preventDefault(); }
     else if (k === '-' || k === '_') { zoomAt(1 / 1.2); e.preventDefault(); }
     else if (k === '0') { autoFrame({ all: true }); e.preventDefault(); }
-    else if (e.target === el && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(k)) {
+    else if ((e.target === el || e.target === document.body) && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(k)) {
       const s = 60;
       panBy(k === 'ArrowLeft' ? s : k === 'ArrowRight' ? -s : 0, k === 'ArrowUp' ? s : k === 'ArrowDown' ? -s : 0);
       e.preventDefault();
@@ -496,7 +499,7 @@ function nodeKey(e, id) {
   const n = S.L?.byId[id];
   if (!n) return;
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); emit('node', id, e); return; }
-  const focusNode = (nid) => { const rec = S.nodeEls.get(nid); if (rec) { rec.el.focus(); ensureVisible(nid); } };
+  const focusNode = (nid) => { const rec = S.nodeEls.get(nid); if (rec) { rec.el.focus({ preventScroll: true }); ensureVisible(nid); } };
   const inBand = S.L.nodes.filter((m) => m.band === n.band && m.kind !== 'heading').sort((a, b) => a.y - b.y);
   const i = inBand.indexOf(n);
   if (e.key === 'ArrowDown' && inBand[i + 1]) { e.preventDefault(); focusNode(inBand[i + 1].id); }
@@ -529,6 +532,8 @@ function insets() {
     const d = dock.getBoundingClientRect();
     if (d.left > r.left + r.width / 2) ins.right = Math.max(ins.right, r.right - d.left + 16);
   }
+  const rp = document.querySelector('#railpanel[data-open="true"]');
+  if (rp && rp.offsetWidth < r.width * 0.75) ins.left = Math.max(ins.left, rp.offsetWidth + 16);
   const panel = document.querySelector('#panel[data-open="true"]');
   if (panel && panel.offsetWidth < r.width * 0.8) ins.right = Math.max(ins.right, panel.offsetWidth + 16);
   return { ...ins, w: r.width, h: r.height };
@@ -552,7 +557,13 @@ function animateView(target) {
 }
 
 /** Frame the map. all: fit everything; focus: a node id to keep in view; bandsTo: rightmost band to include. */
-export function autoFrame({ all = false, focus = null, bandsTo = null, minK = 0.56 } = {}) {
+/** The reveal: show the whole map while the options arrive, then ease into a readable view of its top. */
+export function revealFrame() {
+  autoFrame({ all: true, overview: true, floor: 0.2 });
+  if (reducedMotion()) { autoFrame({ all: true }); return; }
+  setTimeout(() => autoFrame({ all: true }), 2600);
+}
+export function autoFrame({ all = false, focus = null, bandsTo = null, minK = 0.56, overview = false, floor = 0.3 } = {}) {
   if (!S.L) return;
   const I = insets();
   const aw = Math.max(200, I.w - I.left - I.right), ah = Math.max(200, I.h - I.top - I.bottom);
@@ -570,7 +581,8 @@ export function autoFrame({ all = false, focus = null, bandsTo = null, minK = 0.
     const visH = ah / k;
     cy = f ? Math.min(Math.max(f.y + f.h / 2, y0 + visH / 2), y1 - visH / 2) : y0 + visH / 2;
   }
-  if (all && k < 0.5) { k = Math.min(kW, 0.78); cy = y0 + ah / k / 2; }
+  if (all && k < 0.5 && !overview) { k = Math.min(kW, 0.78); cy = y0 + ah / k / 2; }
+  if (overview && k < floor) { k = Math.min(kW, floor + 0.12); cy = y0 + ah / k / 2; }
   const cx = (x0 + x1) / 2;
   S.userMoved = false;
   animateView({ k, x: I.left + aw / 2 - cx * k, y: I.top + ah / 2 - cy * k });
@@ -598,15 +610,19 @@ function drawMini() {
   const { x, y, k } = S.view;
   const vis = { x: -x / k, y: -y / k, w: r.width / k, h: r.height / k };
   const covers = vis.x <= E.x + 10 && vis.y <= E.y + 50 && vis.x + vis.w >= E.x + E.w - 10 && vis.y + vis.h >= E.y + E.h - 10;
-  mm.hidden = covers || r.width < 700 || document.body.dataset.panel === 'open';
+  mm.hidden = covers || r.width < 700 || document.querySelector('#railpanel[data-open="true"]') !== null;
   if (mm.hidden) return;
   const W = 168, s = W / E.w, H = Math.min(150, E.h * s);
   const svg = $('#mini-svg', mm);
   svg.setAttribute('viewBox', `${E.x} ${E.y} ${E.w} ${E.h}`);
   svg.setAttribute('width', W); svg.setAttribute('height', H);
   svg.setAttribute('preserveAspectRatio', 'xMidYMin meet');
-  svg.innerHTML = S.L.nodes.filter((n) => n.kind !== 'heading').map((n) => `<rect class="mm-${n.kind}" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8"/>`).join('')
-    + `<rect class="mm-view" x="${vis.x}" y="${vis.y}" width="${vis.w}" height="${vis.h}" rx="10"/>`;
+  const fill = (n) => (n.kind === 'template' || n.kind === 'step' ? tmColour(n.template) : n.kind === 'option' ? (n.passed ? 'var(--pass)' : 'var(--fail)') : null);
+  svg.innerHTML = BANDS.map((b) => `<rect class="mm-band" x="${b.x - 16}" y="${E.y + 30}" width="${b.w + 32}" height="${E.h - 40}" rx="24"/>`).join('')
+    + S.L.nodes.filter((n) => n.kind !== 'heading').map((n) => (n.kind === 'step'
+      ? `<circle cx="${n.x + 16}" cy="${n.y + 22}" r="14" style="fill:${fill(n)}"/>`
+      : `<rect class="mm-${n.kind}" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="14"${fill(n) ? ` style="fill:${fill(n)}"` : ''}/>`)).join('')
+    + `<rect class="mm-view" x="${vis.x}" y="${vis.y}" width="${vis.w}" height="${vis.h}" rx="16"/>`;
 }
 function miniJump(e) {
   const svg = $('#mini-svg', S.host);
