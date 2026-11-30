@@ -490,7 +490,11 @@ export async function render(host, { query = {} } = {}) {
     const base = p.rows.filter(inView[viewId]);
     const filtered = applyFilters(base, filters, p);
     shown = sortRows(filtered, sortKey, sortDir);
-    $('#pl-viewdesc', host).innerHTML = `${icon('info')}<span>${esc(VIEW[viewId].desc)}</span>`;
+    // On the shortlist, say how many pass on a record and how many by exception, with one-click ways to see them apart.
+    const sl = viewId === 'shortlist' && !activeCustom ? p.rows.filter(inView.shortlist) : [];
+    const excN = sl.filter((r) => isGateException(r.gate)).length;
+    const split = excN ? ` <span class="pl-split">${num(sl.length - excN)} pass on a record, ${num(excN)} by exception (small first asks with little public record): <a href="${esc(href('pipeline', null, { view: 'shortlist', sort: 'gate', dir: 'desc' }))}">record first</a> · <a href="${esc(href('pipeline', null, { view: 'shortlist', gate: 'record' }))}">only on a record</a></span>` : '';
+    $('#pl-viewdesc', host).innerHTML = `${icon('info')}<span>${esc(VIEW[viewId].desc)}${split}</span>`;
     drawTabs();
     $('#pl-panel', host).setAttribute('aria-labelledby', `pl-tab-${viewId}`);
     $$('th[data-sort]', host).forEach((th) => {
