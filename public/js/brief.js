@@ -89,6 +89,9 @@ export async function renderBrief(main, id) {
   try { state.session = ctx.s = await api(`/api/sessions/${encodeURIComponent(id)}`); } catch { /* keep */ }
 
   $('#twomin').innerHTML = twoMinutes(ctx.s, r);
+  const top = r.shortlist[0];
+  const pf = r.portfolio;
+  $('#tp-find').innerHTML = top ? `<span class="label">The finding</span> ${r.fallback_used ? 'No option that fits passed the quality gate; the closest fit' : 'The strongest fit that passes the quality gate'} is <a href="#${profileAnchor(top)}">${esc(top.opportunity.title)}</a>.${pf?.status === 'ok' ? ` One allocation: ${words(pf.items.length)} grants, ${money(pf.allocated)} of ${money(pf.budget)}.` : ''}` : '';
   fillSec('s4', s4(r));
   renderMap($('#map-figure'), r.map, ctx.s);
   fillSec('s3', s3(ctx.s));
@@ -139,6 +142,7 @@ function titlePage(s) {
       <div><dt>Drawn from</dt><dd>${st ? `${st.data.count} open funding asks on Manifund and grantmaking.ai, fetched ${esc(fmtDate(st.data.generated_at))}` : 'public funding listings'}</dd></div>
       <div><dt>Budget</dt><dd>${s.funder.money.total_budget ? `${money(s.funder.money.total_budget)} this year` : 'Not stated'}${s.funder.money.typical_grant?.best ? `; typical grant ${money(s.funder.money.typical_grant.best)}` : ''}</dd></div>
     </dl>
+    <p class="tp-find" id="tp-find"></p>
     <p class="tp-rev sans" id="tp-status">No decisions recorded yet.</p>
     <dl hidden>
     </dl>
@@ -195,10 +199,11 @@ function s1(s) {
 let shownInf = new Set();
 function marginInferences(s, sts) {
   const ids = new Set(sts.map((x) => x.id));
-  const inf = s.inferences.filter((i) => (i.basis || []).some((b) => ids.has(b)) && !shownInf.has(i.text) && shownInf.add(i.text));
+  const rejected = new Set(s.funder.templates.filter((t) => t.status === 'rejected').map((t) => t.id));
+  const inf = s.inferences.filter((i) => i.kind !== 'reasoning_check' && (i.basis || []).some((b) => ids.has(b)) && !shownInf.has(i.text) && shownInf.add(i.text));
   const money1 = sts.some((x) => x.kind === 'grant_size' || x.kind === 'budget');
   const m = s.funder.money;
-  const out = inf.map((i) => `<div class="inference"><span class="label">${esc(i.label)}</span>${ty(i.text)}${i.phrases?.length ? ` <span class="faint">On: ${i.phrases.map((p) => q(p)).join(', ')}.</span>` : ''}</div>`);
+  const out = inf.map((i) => `<div class="inference${rejected.has(i.template) ? ' rejected' : ''}"><span class="label">${esc(i.label)}${rejected.has(i.template) ? ' · you said this does not fit' : ''}</span><span class="inf-t">${ty(i.text)}</span>${i.phrases?.length ? ` <span class="faint">On: ${i.phrases.map((p) => q(p)).join(', ')}.</span>` : ''}</div>`);
   if (money1 && !inf.length && sts[0].kind === 'grant_size') out.push(`<div class="inference"><span class="label">Tool inference</span>Read as a typical grant of ${money(m.typical_grant?.best)}, range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)}.</div>`);
   if (money1 && !inf.length && sts[0].kind === 'budget') out.push(`<div class="inference"><span class="label">Tool inference</span>Read as a total budget of ${money(m.total_budget)}.</div>`);
   if (!inf.length && sts[0].kind === 'constraints') { const c = s.funder.constraints || {}; out.push(`<div class="inference"><span class="label">Tool inference</span>Filters applied: ${esc((c.applied || []).join('; ') || 'none')}.${c.not_applied?.length ? ` Noted but not applied by machine: ${c.not_applied.map((x) => q(x)).join(', ')}.` : ''}</div>`); }
@@ -273,10 +278,10 @@ function s3(s) {
         <div class="dep-col"><p class="label">The standard view</p><p>${ty(it.crux?.standard_view || it.step?.description || '')} ${stdSrc ? refs.cite(stdSrc) : ''}</p></div>
         <div class="dep-col yours"><p class="label">Your stance</p>${it.sts.map((x) => `<blockquote class="pull small"><p>${q(x.text)}</p></blockquote>`).join('') || `<p>${esc(STATE_WORD[it.pos])}</p>`}</div>
       </div>
-      ${it.dep ? `<p class="dep-follow"><span class="label">What follows</span> ${ty(it.dep.implication || '')}</p>` : ''}
+      ${it.dep ? `<p class="dep-follow"><span class="label">If that challenge is right</span> ${ty(it.dep.implication || '')}</p>` : ''}
       ${optionsForStep(it.t.id, it.step?.id)}`,
       `<div class="m-note"><span class="label">Your position</span><span aria-hidden="true">${STATE_MARK[it.pos] || ''}</span> ${esc(cap(STATE_WORD[it.pos] || it.pos))}.</div>
-       ${it.dep ? `<div class="m-note"><span class="label">A known version of your position</span>${ty(it.dep.view)} ${depSrc ? refs.cite(depSrc) : ''}</div>` : ''}
+       ${it.dep ? `<div class="m-note"><span class="label">A known challenge to the standard view</span>${ty(it.dep.view)} ${depSrc ? refs.cite(depSrc) : ''}</div>` : ''}
        <div class="inference"><span class="label">How the tool uses this</span>Options addressing this step are weighted ${weight != null ? `×${weight}` : 'down'} rather than ×1 when ranked for fit.</div>`);
   }).join('');
 }
@@ -296,7 +301,7 @@ function s4(r) {
   return passage(`<p class="lede">The map traces every option back to your words: your statements, the threat models they resemble, the steps of each argument, and the open options that address those steps. <span class="screen-only wide-only">Select any node to trace its paths and list the profiles it leads to.</span><span class="screen-only narrow-only">On a small screen the map is set as an outline: each threat model, its steps, and the options that address them.</span></p>`, '', 'tight') +
     `<figure class="figure wide map-fig" id="fig-1">
       <div class="map-wrap" id="map-figure" tabindex="-1"></div>
-      <figcaption><span class="fig-n">Figure 1.</span> From your words to open funding options. ${n.belief || 0} statements, ${n.template || 0} threat models, ${n.step || 0} steps and the top ${n.option || 0} options. Your words are quoted exactly; steps you dispute are dashed; options drawn hollow failed the quality gate. The numbers under each step are the options that address it<span class="screen-only">; select any node to draw its paths</span>.</figcaption>
+      <figcaption><span class="fig-n">Figure 1.</span> From your words to open funding options. ${n.belief || 0} statements, ${n.template || 0} threat models, ${n.step || 0} steps and the top ${n.option || 0} options (the map shows the top ${n.option || 0} of the ${r.shortlist.length} profiled). Your words are quoted exactly; steps you dispute are dashed; options drawn hollow failed the quality gate. The numbers under each step are the options that address it<span class="screen-only">; select any node to draw its paths</span>.</figcaption>
       <div class="map-trace" id="map-trace" aria-live="polite"></div>
     </figure>`;
 }
@@ -399,7 +404,7 @@ export function refreshDecisions() {
   const lastAt = ds.length ? ds[ds.length - 1].at : null;
   const tps = $('#tp-status');
   if (tps) tps.textContent = latest.size ? `Revised ${fmtDateTime(lastAt)}: ${latest.size} option${latest.size > 1 ? 's' : ''} decided so far.` : 'No decisions recorded yet.';
-  $('#bb-dec').innerHTML = latest.size ? `<b>${counts.fund}</b> fund · <b>${counts.maybe}</b> maybe · <b>${counts.pass}</b> pass${committed ? ` · ${money(committed)}` : ''} · <a href="#appendix">log</a>` : 'No decisions yet';
+  $('#bb-dec').innerHTML = latest.size ? `<b>${latest.size}</b> decided${committed ? ` · <b>${money(committed)}</b>${budget ? ` of ${money(budget)}` : ''}` : ''}<span class="bb-x"> · ${counts.fund} fund, ${counts.maybe} maybe, ${counts.pass} pass</span>${committed ? ` · ${money(committed)}` : ''} · <a href="#appendix">log</a>` : 'No decisions yet';
   $('#rail-decisions').innerHTML = `<p class="kicker">Decisions so far</p>${latest.size ? `<p class="rd-line"><b>${counts.fund}</b> fund · <b>${counts.maybe}</b> maybe · <b>${counts.pass}</b> pass</p>
     ${committed ? `<p class="rd-line">${money(committed)} committed${budget ? ` of ${money(budget)}` : ''}</p><div class="rd-bar" aria-hidden="true"><span style="width:${Math.min(100, Math.round((100 * committed) / (budget || committed)))}%"></span></div>` : ''}
     <a href="#appendix" class="small sans">The decision log</a>` : '<p class="rd-line faint">None yet. Decide in the margin of any profile.</p>'}`;

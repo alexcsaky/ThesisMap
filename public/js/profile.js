@@ -1,6 +1,6 @@
 // Shortlist profiles (section 6) and their living margin: evidence for a note, tool research, decisions.
 // Order inside a profile is fixed: quality gate first, then fit, then the applicant's claims with status marks.
-import { $, $$, esc, link, money, api, fmtDate, fmtShort, fmtTime, fmtDateTime, q, mark, CHECK, CHECK_LABEL, toast, safeUrl } from './util.js';
+import { $, $$, esc, link, money, api, fmtDate, fmtShort, fmtTime, fmtDateTime, q, qLinked, mark, CHECK, CHECK_LABEL, toast, safeUrl } from './util.js';
 import { state, tname } from './state.js';
 
 const VERDICT_KIND = { supported: 'supported', 'partly supported': 'partly supported', contradicted: 'contradicted', 'not found': 'not found', 'could not check': 'could not check' };
@@ -46,18 +46,19 @@ function profileHtml(x, i, s, opts = {}) {
   const norm = (t) => String(t || '').replace(/\s+/g, ' ').trim().toLowerCase();
   const claims = (o.claims || []).filter((c) => c.text && c.field !== 'oneLiner' && norm(c.text) !== norm(o.what)).map((c) => {
     const n = addNote({ kind: 'claim', text: c.text, label: c.label, status: 'claimed', source_url: c.source_url, fetched_at: o.fetched_at, optId: x.id, title: o.title });
-    return `<li class="cl-claimed"><span class="cl-head">${mark('claimed')} <span class="cl-label">${esc(c.label)}</span>${ref(n)}</span><blockquote class="applicant"><p>${q(c.text)}</p></blockquote></li>`;
+    return `<li class="cl-claimed"><span class="cl-head">${mark('claimed')} <span class="cl-label">${esc(c.label)}</span>${ref(n)}</span><blockquote class="applicant"><p>${qLinked(c.text)}</p></blockquote></li>`;
   }).join('');
   const R = x.research;
   const checkedItems = (R?.claims?.claims || []).map((c) => {
     const n = addNote({ kind: 'research', text: c.span, status: VERDICT_KIND[c.verdict] || c.verdict, reason: c.reason, method: c.method, evidence: c.evidence || [], fetched_at: R.ran_at, optId: x.id, title: o.title, llm: R.llm });
-    return { verdict: c.verdict, html: `<li>${mark(VERDICT_KIND[c.verdict] || c.verdict)}${ref(n)}<span class="cl-on">On the applicant's claim</span> <span class="cl-quote">${q(c.span)}</span></li>` };
+    return { verdict: c.verdict, html: `<li>${mark(VERDICT_KIND[c.verdict] || c.verdict)}${ref(n)}<span class="cl-on">On the applicant's claim</span> <span class="cl-quote">${qLinked(c.span)}</span></li>` };
   });
   const decided = checkedItems.filter((c) => c.verdict !== 'could not check');
   const unchecked = checkedItems.filter((c) => c.verdict === 'could not check');
   const checked = decided.map((c) => c.html).join('') + (unchecked.length ? `<li class="cl-unchecked"><details><summary>${mark('could not check')} <span class="cl-on">${unchecked.length === 1 ? 'One claim' : `${unchecked.length} claims`} could not be checked against a public record</span></summary><ul class="claim-list inner">${unchecked.map((c) => c.html).join('')}</ul></details></li>` : '');
   const lastNote = notes.length;
   const verifiedCount = verified.filter((v) => v.status === 'verified').length;
+  const waived = g.checks.some((c) => c.id === 'track' && c.result === 'pass' && /^little public record/i.test(c.reason || ''));
   const supportedCount = (R?.claims?.claims || []).filter((c) => c.verdict === 'supported' || c.verdict === 'partly supported').length;
 
   // Fit: the paths to the funder's threat models, and the applicant's own sentence the match rests on.
@@ -75,8 +76,8 @@ function profileHtml(x, i, s, opts = {}) {
       <p class="pr-kicker kicker"><span class="acc">6.${i + 1}</span> · ${sourceTag} ${failedOpt ? '<span class="tag accent">failed the gate</span>' : ''}</p>
       <h3 class="pr-title">${link(o.source_url, o.title)}</h3>
       <p class="glance" aria-label="At a glance">
-        <span class="gl gl-gate ${g.passed ? 'ok' : 'no'}"><span class="gl-k">Gate</span> ${g.passed ? '✓ passed' : '✗ failed'}</span>
-        <span class="gl"><span class="gl-k">Fit</span> <span class="num">${Math.round(f.score * 100)}</span>/100</span>
+        <span class="gl gl-gate ${g.passed ? (waived ? 'waived' : 'ok') : 'no'}"><span class="gl-k">Gate</span> ${g.passed ? (waived ? '✓ passed, track record waived for a small ask' : '✓ passed') : '✗ failed'}</span>
+        <span class="gl"><span class="gl-k">Fit</span> <span class="num">${Math.round(f.score * 100)}</span>/100 <span class="faint">${f.paths.some((p) => p.structure) ? 'read from the application' : 'by keyword rules'}</span></span>
         <span class="gl"><span class="gl-k">Asks</span> <span class="num">${amount}</span> <span class="faint">(platform field)</span></span>
         <span class="gl"><span class="gl-k">Beyond the applicant's word</span> ${verifiedCount ? `${verifiedCount} verified record${verifiedCount > 1 ? 's' : ''}` : 'no verified record'}${supportedCount ? `, ${supportedCount} claim${supportedCount > 1 ? 's' : ''} supported by tool research` : ''}</span>
       </p>

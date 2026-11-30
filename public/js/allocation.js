@@ -29,6 +29,7 @@ export function allocationHtml(pf, s, r) {
     <div class="bars" role="img" aria-label="Allocation of ${money(pf.budget)}: ${pf.items.map((it) => `${it.title} ${money(it.amount)}`).join('; ')}; unallocated ${money(pf.remaining)}">${bars}
       <div class="bar-row remainder"><span class="bar-label"><span></span><span class="bl-t">Not allocated</span></span><span class="bar-track"><span class="bar" style="--p:${remW.toFixed(4)}"></span><span class="bar-val num">${money(pf.remaining)}</span></span></div>
     </div>
+    <p class="bar-total sans"><b>${pf.items.length} grants · ${money(pf.allocated)}</b> of ${money(pf.budget)} · ${money(pf.remaining)} not allocated, left for what the shortlist does not cover (<a href="#s8">section 8</a>). Listed in the order they were chosen.</p>
     <figcaption><span class="fig-n">Figure 2.</span> One way to spend ${money(pf.budget)} (${esc(pf.budget_source)}): ${pf.items.length} grants from options that pass the gate, drawn to one scale: the longest bar is the largest amount. Decisions you record in the margin are marked on the bars.</figcaption>
   </figure>`;
 

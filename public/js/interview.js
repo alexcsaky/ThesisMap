@@ -134,10 +134,10 @@ function departureAside(t) {
   const d = t.departure;
   const m = t.text.match(/^(.*?)(A known version of that position is:)\s*"?(.*?)"?\s*(\.|$)(.*)$/s);
   return `<aside class="crux depart" aria-label="A considered reply">
-    <p class="kicker">A known version of your position</p>
+    <p class="kicker">A known challenge to the standard view</p>
     <p class="crux-view">${ty(d.view)}</p>
     ${d.source ? `<p class="crux-src"><span class="label">Who argues it</span> ${link(d.source, d.source_title || d.source)}</p>` : ''}
-    ${d.implication ? `<p class="crux-q"><span class="label">What follows</span> ${ty(d.implication)}</p>` : ''}
+    ${d.implication ? `<p class="crux-q"><span class="label">If that challenge is right</span> ${ty(d.implication)}</p>` : ''}
     ${!m ? `<p class="iv-q">${esc(t.text)}</p>` : ''}
   </aside>`;
 }
@@ -170,7 +170,7 @@ function currentHtml(s) {
   if (t.card?.type === 'crux') {
     body = `<p class="kicker acc">${esc(kick)} · ${t.card.n} of ${t.card.of}</p><p class="iv-lede">A step on which informed people disagree. Here is how it is usually argued.</p>${cruxAside(t, true)}`;
   } else if (t.departure && t.sub === 'challenge') {
-    body = `<p class="kicker acc">A considered reply</p><p class="iv-lede">That differs from the usual argument.</p>${departureAside(t)}<h2 class="iv-qbig">${ty(challengeQuestion(t.text))}</h2>`;
+    body = `<p class="kicker acc">A considered reply</p><p class="iv-lede">You depart from the standard argument here. Others have challenged it too; their case is below, so you can say how yours differs.</p>${departureAside(t)}<h2 class="iv-qbig">${ty(challengeQuestion(t.text))}</h2>`;
   } else if (t.card?.type === 'template_confirm') {
     body = `<p class="kicker acc">${esc(kick)}</p><h2 class="iv-qbig">Which of these fit how you think it goes wrong?</h2>${confirmHtml(t)}`;
   } else if (t.card?.type === 'summary') {
@@ -241,7 +241,8 @@ function summaryHtml(s) {
 
 function inferencesHtml(s) {
   if (!s.inferences.length) return '<p class="faint small sans">None yet. They appear here as the tool reads your answers.</p>';
-  return s.inferences.map((i) => `<div class="inference side-inf">${ty(i.text)}${i.phrases?.length ? `<br><span class="faint">On your words: ${i.phrases.map((p) => q(p)).join(', ')}</span>` : ''}</div>`).join('');
+  const rejected = new Set(s.funder.templates.filter((t) => t.status === 'rejected').map((t) => t.id));
+  return s.inferences.filter((i) => i.kind !== 'reasoning_check').map((i) => `<div class="inference side-inf${rejected.has(i.template) && i.kind === 'template_match' ? ' rejected' : ''}">${rejected.has(i.template) && i.kind === 'template_match' ? '<span class="rej">You said this does not fit.</span> ' : ''}<span class="inf-t">${ty(i.text)}</span>${i.phrases?.length ? `<br><span class="faint">On your words: ${i.phrases.map((p) => q(p)).join(', ')}</span>` : ''}</div>`).join('');
 }
 
 // ---------- events ----------

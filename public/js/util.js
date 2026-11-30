@@ -19,6 +19,8 @@ export const fmtTime = (d) => (d ? new Date(d).toLocaleTimeString('en-GB', { hou
 export const fmtDateTime = (d) => (d ? `${fmtDate(d)}, ${fmtTime(d)}` : '—');
 // Curly quotes around verbatim text (the text itself is never changed).
 export const q = (s) => `“${esc(s)}”`;
+// Verbatim applicant text in quotation marks, with any http(s) URL inside it set as a short, safe link.
+export const qLinked = (s) => `“${String(s ?? '').split(/(https?:\/\/[^\s<>"')\]]+)/g).map((part, i) => (i % 2 && safeUrl(part) ? `<a class="inline-url" href="${esc(part)}" target="_blank" rel="noopener noreferrer" title="${esc(part)}">${esc(part.replace(/^https?:\/\/(www\.)?/, '').slice(0, 32))}${part.replace(/^https?:\/\/(www\.)?/, '').length > 32 ? '…' : ''}</a>` : esc(part))).join('')}”`;
 export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 export const words = (n) => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n] ?? String(n);
 export const cap = (s) => String(s || '').charAt(0).toUpperCase() + String(s || '').slice(1);

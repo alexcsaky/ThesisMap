@@ -161,7 +161,9 @@ function select(id) {
   el.dataset.sel = id;
   el.classList.add('tracing');
   $$('.node', el).forEach((g) => { g.classList.toggle('on', c.nodes.has(g.dataset.id)); g.classList.toggle('sel', g.dataset.id === id); g.setAttribute('aria-pressed', String(g.dataset.id === id)); });
-  $$('path.edge', el).forEach((p) => p.classList.toggle('on', c.edges.has(Number(p.dataset.i))));
+  const node0 = map.nodes.find((n) => n.id === id);
+  const broad = node0.kind === 'belief' || node0.kind === 'template';
+  $$('path.edge', el).forEach((p) => p.classList.toggle('on', c.edges.has(Number(p.dataset.i)) && !(broad && p.classList.contains('addresses'))));
   const node = map.nodes.find((n) => n.id === id);
   const opts = map.nodes.filter((n) => n.kind === 'option' && c.nodes.has(n.id)).sort((a, b) => a.rank - b.rank);
   const trace = $('#map-trace');

@@ -106,28 +106,30 @@ async function main() {
     const briefId = briefUrl.split('/brief/')[1];
     log('demo persona reached the brief', briefId);
 
-    // Interact: trace the map, open evidence, record a decision, open a gap plan.
+    // Interact as the demo script does: trace a disputed step on the map, then open the evidence and decide
+    // on the first profile with a verified record.
     await scrollTo(page, '#s4');
-    await page.click('.map-svg .node.belief');
+    await page.click(await page.$('.map-svg .node.step.st-depart') ? '.map-svg .node.step.st-depart' : '.map-svg .node.belief');
     await page.waitForSelector('#map-trace .trace-list, #map-trace p');
     await scrollTo(page, '#fig-1', -80);
     await shot(page, '09b-brief-4-map-traced-desktop-light');
     if (VIDEO) await page.waitForTimeout(2500);
-    await scrollTo(page, '.profile');
-    await page.click('.profile .fn-ref');
-    await page.waitForSelector('.profile .evidence-card');
+    const P = `#${await page.evaluate(() => ([...document.querySelectorAll('.profile')].find((x) => x.querySelector('.claim-list .m-verified')) || document.querySelector('.profile')).id)}`;
+    await scrollTo(page, P);
+    await page.click(`${P} .pr-block.claims .fn-ref`);
+    await page.waitForSelector(`${P} .evidence-card`);
     if (VIDEO) await page.waitForTimeout(2500);
-    await page.fill('.profile .dec-amt', '40k');
-    await page.fill('.profile .dec-why', 'Small, concrete and close to what I care about.');
-    await page.click('.profile [data-decide="fund"]');
-    await page.waitForSelector('.profile .dec-now');
+    await page.fill(`${P} .dec-amt`, '40k');
+    await page.fill(`${P} .dec-why`, 'Small, concrete and close to what I care about.');
+    await page.click(`${P} [data-decide="fund"]`);
+    await page.waitForSelector(`${P} .dec-now`);
     if (!(await page.evaluate(() => document.activeElement?.classList.contains('dec-now')))) problems.push('focus not placed on the recorded decision');
     // Keyboard: Escape closes the evidence card and returns focus to its note number.
-    await page.focus('.profile .fn-ref');
+    await page.focus(`${P} .fn-ref`);
     await page.keyboard.press('Enter');
-    await page.waitForSelector('.profile .evidence-card');
+    await page.waitForSelector(`${P} .evidence-card`);
     await page.keyboard.press('Escape');
-    if (await page.$('.profile .evidence-card')) problems.push('Escape did not close the evidence card');
+    if (await page.$(`${P} .evidence-card`)) problems.push('Escape did not close the evidence card');
     if (!(await page.evaluate(() => document.activeElement?.classList.contains('fn-ref')))) problems.push('focus not returned to the note number');
     const second = await page.$$('.profile');
     if (second[1]) { await second[1].scrollIntoViewIfNeeded(); await (await second[1].$('[data-decide="maybe"]')).click(); await page.waitForSelector(`#${await second[1].getAttribute('id')} .dec-now`); }
@@ -166,7 +168,7 @@ async function main() {
       const pdfDir = join(SHOTS, 'pdf');
       mkdirSync(pdfDir, { recursive: true });
       for (const f of readdirSync(pdfDir)) unlinkSync(join(pdfDir, f));
-      execFileSync('pdftoppm', ['-png', '-r', '60', '-l', '40', pdf, join(pdfDir, 'page')]);
+      execFileSync('pdftoppm', ['-png', '-r', '60', '-l', '120', pdf, join(pdfDir, 'page')]);
       log('PDF', `${Math.round(statSync(pdf).size / 1024)} KB`, `${readdirSync(pdfDir).length} pages rendered`);
     } catch (e) { log('PDF rendered to file; page images skipped:', e.message); }
     await ctx.close();

@@ -23,7 +23,7 @@ a.cite, .fn-ref { color: var(--accent); }
 
 /* Title page fills the first page */
 .brief { padding: 0; max-width: none; }
-.titlepage { min-height: 225mm; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 8mm; border-bottom: 1.5pt solid #111; break-after: page; max-width: none; }
+.titlepage { min-height: 225mm; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 8mm; border-bottom: 0; break-after: page; max-width: none; }
 .tp-kicker { margin-bottom: auto; }
 .tp-title { font-size: 46pt; }
 .tp-sub { font-size: 13pt; }
@@ -140,3 +140,5 @@ blockquote.applicant p { -webkit-line-clamp: 3; font-size: 9pt; }
 .cl-unchecked details > ul { display: none; }
 blockquote.applicant p { font-size: 9.5pt; }
 .more-people { display: none !important; }
+
+.brief-bar, #colophon { display: none !important; }

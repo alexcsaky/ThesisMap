@@ -2,7 +2,7 @@
 .brief { max-width: 90rem; margin: 0 auto; padding: 0 1.5rem 4rem; }
 
 /* ---------- title page ---------- */
-.titlepage { max-width: 62rem; margin: 0 auto; padding: 5.5rem 0 4.5rem; border-bottom: 1px solid var(--ink); position: relative; }
+.titlepage { max-width: 62rem; margin: 0 auto; padding: 3.2rem 0 3.5rem; border-bottom: 1px solid var(--ink); position: relative; }
 .tp-kicker { margin-bottom: 2.2rem; }
 .tp-title { font-size: clamp(2.6rem, 6.4vw, 4.6rem); font-weight: 600; letter-spacing: -.028em; line-height: .98; margin-bottom: 1.1rem; }
 .tp-sub { font-size: var(--fs-l); line-height: 1.4; color: var(--ink-2); max-width: 38rem; margin-bottom: 3rem; }
@@ -501,3 +501,13 @@ a.xref:hover { text-decoration: underline; }
 .dec-say { font-family: var(--sans); font-size: var(--fs-s); }
 
 .more-people summary { cursor: pointer; color: var(--ink-2); margin: -.4rem 0 .8rem; }
+
+.inference.rejected { opacity: .7; }
+.inference.rejected .inf-t, .inference.rejected .inf-t + .faint, .inference.rejected .inf-t ~ br + .faint { text-decoration: line-through; text-decoration-color: var(--ink-3); }
+.gl-gate.waived { color: var(--unknown); font-weight: 600; }
+a.inline-url { font-family: var(--sans); font-style: normal; font-size: .85em; }
+@media (max-width: 640px) { .bb-x { display: none; } }
+
+.tp-find { font-size: var(--fs-m); margin: 1.4rem 0 0; max-width: 46rem; line-height: 1.5; }
+.tp-find .label { margin-right: .5rem; color: var(--accent); }
+.bar-total { font-size: var(--fs-s); color: var(--ink-2); border-top: 1px solid var(--ink); padding-top: .5rem; margin: .7rem 0 0; }
