@@ -231,7 +231,7 @@ function cruxHtml(c, t) {
     <div class="crux-top"><span class="overline">Standard argument</span><span class="faint xs">Crux ${esc(c.n)} of ${esc(c.of)}</span></div>
     <div class="crux-where">${esc(c.template_name)} <span class="faint">›</span> ${esc(c.step_label)}</div>
     <p class="crux-view">${esc(c.standard_view)}</p>
-    <div class="crux-src">${icon('book')}<span><span class="muted">Who argues this:</span> ${src ? `${link(src.url, src.title)}${src.author ? ` <span class="muted">· ${esc(src.author)}</span>` : ''}` : '<span class="muted">ThesisMap library</span>'}</span></div>
+    <div class="crux-src">${icon('book')}<span><span class="muted">Who argues this:</span> ${src ? `${link(src.url, String(src.title || '').replace(/^New report:\s*/i, ''))}${src.author ? ` <span class="muted">· ${esc(src.author)}</span>` : ''}` : '<span class="muted">ThesisMap library</span>'}</span></div>
     <div class="crux-q"><span class="overline">The crux</span><p>${esc(c.question)}</p></div>
   </div>${t.followup ? `<p class="tool-text follow">${esc(t.followup)}</p>` : ''}`;
 }
@@ -242,7 +242,7 @@ function pushbackHtml(t) {
   const opener = /^Noted that you reject/.test(t.text) ? t.text.replace(/\s*How would you frame[^]*$/, '') : 'That differs from the standard argument.';
   return `<p class="tool-text">${esc(opener)}</p>
   <div class="th-card pushback-card">
-    <div class="crux-top"><span class="pb-label">${icon('flag')}Pushback</span><span class="faint xs">A known version of your position</span></div>
+    <div class="crux-top"><span class="pb-label">${icon('flag')}Pushback</span><span class="faint xs">A published view that departs here</span></div>
     <blockquote class="pb-view">${esc(d.view)}</blockquote>
     ${d.implication ? `<p class="pb-impl"><span class="muted">If that is close to yours, it would mean:</span> ${esc(d.implication)}</p>` : ''}
     ${d.source ? `<div class="crux-src">${icon('book')}<span><span class="muted">Who argues this:</span> ${link(d.source, d.source_title || (() => { try { return new URL(d.source).hostname.replace(/^www\./, ''); } catch { return d.source; } })())}${d.source_author ? ` <span class="muted">· ${esc(d.source_author)}</span>` : ''}</span></div>` : ''}

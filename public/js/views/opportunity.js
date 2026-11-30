@@ -44,7 +44,8 @@ const host0 = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); }
 const askText = (a) => (a?.min == null ? (a?.ideal != null ? money(a.ideal) : '—') : a.ideal && a.ideal !== a.min ? `${money(a.min)}–${money(a.ideal)}` : money(a.min));
 /** Applicant text that may be long: clamp it, with a real button to show all. */
 function longText(text, lines = 3, min = 240) {
-  const t = String(text || '');
+  // Mirrored listings start with a link line ("grantmaking.ai link: <https://...> ---"); the source link is beside it already.
+  const t = String(text || '').replace(/^\s*[a-z.]+ link:\s*<?https?:\/\/\S+?>?\s*-{3,}\s*/i, '');
   if (t.length <= min) return `<span class="op-text">${esc(t)}</span>`;
   return `<span class="op-text op-clamp" style="--lines:${lines}">${esc(t)}</span><button type="button" class="link-btn op-more" aria-expanded="false">Show all</button>`;
 }

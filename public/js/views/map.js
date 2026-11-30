@@ -1,7 +1,7 @@
 // Map: the funder's own words -> threat models (tool inference) -> steps (with their stance) -> options.
 // Nodes are HTML buttons laid out in four columns; edges are drawn in an SVG layer measured from the DOM,
 // so text stays crisp at any width. Selecting a node highlights its paths and fills the linked panel.
-import { $, $$, esc, fmtDateTime, plural, emptyState, fitMeter, gateBadge, gateBadgeFor, gateDots, privateBadge, srcLink, stanceLabel } from '../util.js';
+import { $, $$, esc, fmtDateTime, plural, emptyState, fitMeter, gateBadge, gateBadgeFor, gateDots, privateBadge, srcLink, stanceLabel, isGateException } from '../util.js';
 import { icon } from '../icons.js';
 import { getResults, templateName, state } from '../api.js';
 import { href } from '../shell.js';
@@ -358,7 +358,7 @@ export async function render(host, { query }) {
     const fit = it ? it.fit.score : n.fit;
     body = `${n.fallback ? `<div class="callout warn">${icon('warn')}<div><b>Possibly low quality, but the only close match.</b> Nothing that fits passed the quality gate.</div></div>` : ''}
       ${n.private ? `<div class="mp-meta">${privateBadge()}</div>` : ''}
-      <div class="mp-sec"><h3>Quality gate</h3><div class="mp-gate">${it ? gateBadgeFor(it.gate) : gateBadge(passed)}${checks.length ? `${gateDots(checks)}<span class="mp-sub">${passing} of ${checks.length} checks pass</span>` : ''}</div>
+      <div class="mp-sec"><h3>Quality gate</h3><div class="mp-gate">${it ? gateBadgeFor(it.gate) : gateBadge(passed)}${checks.length ? `${gateDots(checks)}<span class="mp-sub">${esc((() => { const exc = it && isGateException(it.gate) ? 1 : 0; const n = (r) => checks.filter((x) => x.result === r).length; return [n('pass') - exc && `${n('pass') - exc} passed`, exc && `${exc} by exception`, n('fail') && `${n('fail')} failed`, n('unknown') && `${n('unknown')} unknown`, n('n/a') && `${n('n/a')} not applicable`].filter(Boolean).join(' · '); })())}</span>` : ''}</div>
         ${checks.filter((x) => x.result !== 'pass').slice(0, 3).map((x) => `<div class="mp-check">${icon(x.result === 'fail' ? 'x' : 'question')}<span><b>${esc(x.label)}</b> ${esc(x.reason || '')}</span></div>`).join('')}</div>
       <div class="mp-sec"><h3>Fit to your threat models</h3><div class="mp-fit">${fitMeter(fit)}<span class="mp-sub">0 to 100, scored separately from the gate</span></div></div>
       ${paths.length ? `<div class="mp-sec"><h3>Paths to this option</h3><ul class="mp-list">${paths.map(({ e, s }) => `<li class="mp-step">${stanceGlyph(s.state)}<span><button class="link-btn" type="button" data-go="${esc(s.id)}">${esc(s.text)}</button><span class="mp-sub">${esc(templateName(s.template))}${e.intervention ? ` · via ${esc(e.intervention)}` : ''}</span></span></li>`).join('')}</ul></div>` : ''}
