@@ -85,4 +85,12 @@ The persona takes about 65 seconds on its own (75 with Claude on), so the two mi
 
 ## Decisions waiting on Alex
 
-See "Waiting on Alex" in `docs/STATUS.md`; the items specific to this version are listed there under "Version A".
+The full list, with the default chosen for each, is under "Waiting on Alex" in `docs/STATUS.md` ("Version A"). The ones that matter most for this version:
+
+- **Pick a version** (A1). Nothing here is on `main`; merging `claude/overnight-a-console` brings the front end in `public/` and the additive engine changes above.
+- **Exception passes on the shortlist** (A6). 8 of the persona's 15 shortlisted options pass by exception. Keep, cap or interleave them, or stop size fit rewarding asks far below the typical grant.
+- **What counts as a record** (A10). A gate pass can rest on tool research alone (two rule-based matches of one cited paper); consider de-duplicating by reference and a separate "passes on tool research" state.
+- **Unmarked threat models** (A9). One the funder does not mark still counts at weight 0.5; require a mark, or lower the weight.
+- **Step weights and direction** (A10). A departure counts 0.4× whichever way the funder's reason points.
+- **Money parsing** (A8, A9). Ranges with a typical figure, and corrections, are often misread; the summary card shows what was read so the funder can correct it.
+- **Claude in the hosted demo** (Waiting on Alex 2). A conversation costs a few cents; "Run research" about $1.80 per option. Set `THESISMAP_SPEND_CAP_USD` before visitors use it.
