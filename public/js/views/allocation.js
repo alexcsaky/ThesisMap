@@ -89,8 +89,9 @@ function paint() {
 
   const limits = [
     ['Number of grants', `at most ${cfg.max_items ?? '—'}`, `${items.length}`],
-    ['Concentration on one step', cfg.diversity_decay != null ? `each further grant on the same step is worth ×${cfg.diversity_decay}` : '—', `largest: ${topStep ? `${money(topStep[1])} (${pct(topStep[1] / pf.allocated)}) on ${esc(stepKeyLabel(topStep[0]).step)}` : '—'}; at most ${maxPerStep} grants on one step`],
+    ['Concentration on one step', cfg.diversity_decay != null ? `each further grant on the same step is worth ×${cfg.diversity_decay}` : '—', `largest: ${topStep ? `${money(topStep[1])} (${pct(topStep[1] / pf.allocated)}) on “${esc(stepKeyLabel(topStep[0]).step)}”` : '—'}; at most ${maxPerStep} grants on one step`],
     ['Single position', `ticket near the typical grant (${money(fund.money?.typical_grant?.best)})`, largest ? `largest ${money(largest.amount)}, ${pct(largest.amount / pf.budget)} of the budget` : '—'],
+    ...(pf === state.results.portfolio_waiver_capped ? [['Small-ask waiver', `a grant that passed only by the waiver is sized at most ${money(state.config?.gate?.small_ask_without_record_usd)}`, (() => { const w = pf.items.filter((i) => { const it = state.results.shortlist.find((y) => y.id === i.id); return it && gateLabel(it.gate).cls === 'unknown'; }); return w.length ? `${plural(w.length, 'grant')}, largest ${money(Math.max(...w.map((i) => i.amount)))}` : 'none in the proposal'; })()]] : []),
     ['Maximum ask', fund.constraints?.max_ask_usd ? money(fund.constraints.max_ask_usd) : 'none set', 'applied before diligence'],
     ['Others likely to fund', cfg.others_fund_discount != null ? `value discounted by up to ${pct(cfg.others_fund_discount)}` : '—', `${items.filter((i) => i.others_likely.level !== 'low').length} of ${items.length} grants are medium or high`],
     ['Scenario test', cfg.robustness_drop != null ? `a grant "holds" if its fit falls by less than ${pct(cfg.robustness_drop)}` : '—', `${pf.scenarios.length} scenarios`],
@@ -149,7 +150,7 @@ function paint() {
     <div class="table-wrap"><table class="ledger stack"><thead><tr><th>#</th><th>Grant</th><th class="r">Amount</th><th class="r">Of budget</th><th class="r">Mandate fit</th><th>Others likely to fund</th>${sc ? '<th>In this scenario</th>' : ''}<th>Decision</th></tr></thead>
     <tbody>${rows}</tbody><tfoot><tr><td></td><td>Total proposed</td><td class="r num">${money(pf.allocated)}</td><td class="r num">${pct(pf.allocated / pf.budget)}</td><td colspan="${sc ? 4 : 3}"></td></tr></tfoot></table></div></section>
   <div class="two-col sec">
-    <section><div class="sec-head"><span class="no">3</span><h2>Exposure</h2><span class="aside">By threat model and step</span></div><div class="exposure">${exposure}</div><p class="plain" style="margin-top:8px">Amounts are rounded to the nearest $1k for display; totals are summed before rounding, so a column can differ from its rounded parts by $1k.</p></section>
+    <section><div class="sec-head"><span class="no">3</span><h2>Exposure</h2><span class="aside">By threat model and step, on each grant's strongest path</span></div><div class="exposure">${exposure}</div><p class="plain" style="margin-top:8px">Amounts are rounded to the nearest $1k for display; totals are summed before rounding, so a column can differ from its rounded parts by $1k.</p></section>
     <section><div class="sec-head"><span class="no">4</span><h2>Limits applied</h2></div>
       <div class="table-wrap"><table class="ledger stack"><thead><tr><th>Limit</th><th>Setting</th><th>Observed</th></tr></thead><tbody>${limits.map((l) => `<tr><td data-l="Limit"><b>${l[0]}</b></td><td data-l="Setting">${l[1]}</td><td data-l="Observed">${l[2]}</td></tr>`).join('')}</tbody></table></div>
       <p class="plain" style="margin-top:8px">${esc(pf.method)} Settings live in <code>config/ranking.json</code>.</p></section>
