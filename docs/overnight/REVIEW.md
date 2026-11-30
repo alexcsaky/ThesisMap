@@ -1,6 +1,6 @@
 # Version B: Committee — review
 
-**Live preview:** https://alexcsaky--thesismap-b-web.modal.run (password-protected, the same password as the live demo). It is deployed by the coordinating session from this branch's latest push and refreshed hourly; this branch itself does not change `deploy/` or `.github/`. Checked at 01:43 and 05:16 PST: answers HTTP 401 without the password, so it is up.
+**Live preview:** https://alexcsaky--thesismap-b-web.modal.run (password-protected, the same password as the live demo). It is deployed by the coordinating session from this branch's latest push and refreshed hourly; this branch itself does not change `deploy/` or `.github/`. Checked at 01:43, 05:16 and every ten minutes from 05:30 to 06:30 PST: answers HTTP 401 without the password, so it is up.
 
 ## What this version is
 
@@ -40,7 +40,7 @@ No key is needed. Press **Play demo** in the left rail to watch the fictional fu
 ## Screenshots and walkthrough
 
 - `docs/overnight/shots/`: every screen in demo order (`01-mandate` to `10-pack`, with `03b` the mandate map, `04b` a minuted decision, `04c` the comparison, `05b` a scenario), each at desktop 1440×900 light and dark, laptop 1024×768 and phone 390×844 light and dark; `-full` files are whole pages. `04d-paper-one-page.pdf` is the one-page A4 summary as printed. All are written by `npm run ui-check` from the demo funder.
-- `docs/overnight/walkthrough.webm`: the demo funder at real pace through the whole flow (about 2 minutes 25 seconds, 1440×900), recorded by `node scripts/walkthrough.js`.
+- `docs/overnight/walkthrough.webm`: the demo funder at real pace through the whole flow (2 minutes 24 seconds, 1440×900, 14.9 MB; recorded at 06:33 PST from the final code), recorded by `node scripts/walkthrough.js`.
 
 ## What changed in the engine (additive only)
 
