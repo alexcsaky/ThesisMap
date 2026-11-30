@@ -25,7 +25,7 @@ jobs:
       - run: modal deploy deploy/modal_app.py
 
   # Run from the coordination branch only: deploys each overnight version to its own preview app
-  # (thesismap-a, -b, -c1, -c2), using this branch's deploy script, without touching those branches or main.
+  # (thesismap-<variant>), using this branch's deploy script, without touching those branches or main.
   previews:
     if: github.ref_name == 'claude/relaxed-noether-44kkke'
     runs-on: ubuntu-latest
@@ -33,10 +33,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { branch: claude/overnight-a-console, variant: a }
-          - { branch: claude/overnight-b-committee, variant: b }
-          - { branch: claude/overnight-c1-atlas, variant: c1 }
-          - { branch: claude/overnight-c2-brief, variant: c2 }
+          # Polish pass on A and C1 (30 Nov, daytime). The four overnight previews (thesismap-a, -b, -c1, -c2)
+          # stay deployed as they were at 07:11 PST and are not redeployed by this job any more.
+          - { branch: claude/polish-a-console, variant: a-polish }
+          - { branch: claude/polish-c1-atlas, variant: c1-polish }
     env:
       MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
       MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
