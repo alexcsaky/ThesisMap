@@ -90,7 +90,8 @@ function repsHtml(x, fn) {
   for (const c of (o.claims || []).filter((c) => hasText(c.text))) rows.push(row(`<b>${esc(c.label)}.</b> ${esc(unmd(c.text))}`, claimedMark(), `Application${fn.ref(c.source_url, `Application on ${o.source_label}`)}`, nClaim++ < 1));
   const R = x.research;
   const RANK = { contradicted: 0, supported: 1, 'partly supported': 2, 'not found': 3, 'could not check': 4 };
-  const best = [...(R?.claims?.claims || [])].sort((a, b) => (RANK[a.verdict] ?? 5) + (refOnly(a) ? 1.5 : 0) - ((RANK[b.verdict] ?? 5) + (refOnly(b) ? 1.5 : 0)))[0];
+  const cost = (c) => (RANK[c.verdict] ?? 5) + (refOnly(c) ? 1.5 : 0) + (/https?:\/\//.test(c.span || '') ? 1 : 0) + Math.min(1, String(c.span || '').length / 400);
+  const best = [...(R?.claims?.claims || [])].sort((a, b) => cost(a) - cost(b))[0];
   for (const c of R?.claims?.claims || []) {
     // A lookup that failed (for example GitHub refusing an unauthenticated request) is not a source: it is named
     // as a gap in the checking, and only lookups that answered are footnoted.
@@ -99,7 +100,7 @@ function repsHtml(x, fn) {
     const empty = [...new Set((c.evidence || []).filter((e) => e.ok !== false && e.none).map((e) => e.tool))];
     const failed = [...new Set((c.evidence || []).filter((e) => e.ok === false).map((e) => e.tool))];
     const isLink = /^https?:\/\/\S+$/.test(String(c.span).trim());
-    rows.push(row(`${isLink ? `<span class="muted">Link cited:</span> ${link(c.span.trim(), c.span.trim().replace(/^https?:\/\//, ''))}` : `<span class="quote">“${esc(unmd(c.span))}”</span>`}<span class="sub">${esc(c.reason)} <span class="muted">Checked by ${esc(method(c.method))}.</span>${empty.length ? ` <span class="muted">Searched ${esc(empty.join(', '))}: nothing matching found.</span>` : ''}${failed.length ? ` <span class="muted">Not checked: ${esc(failed.join(', '))} could not be reached from this server.</span>` : ''}</span>`, `${claimedMark()}<div style="margin-top:4px">${verdictMark(c.verdict)}</div>${refOnly(c) ? '<span class="sub">reference only: not tied to the applicant</span>' : ''}`, `Tool research${[...new Set(ok.map((e) => fn.ref(e.url, `${e.tool}: ${e.detail}`)))].join('') || '<span class="sub muted">no source to cite</span>'}`, c === best));
+    rows.push(row(`${isLink ? `<span class="muted">Link cited:</span> ${link(c.span.trim(), c.span.trim().replace(/^https?:\/\//, ''))}` : `<span class="quote">“${esc(unmd(c.span))}”</span>`}<span class="sub">${esc(c.reason)} <span class="muted">Checked by ${esc(method(c.method))}.</span>${empty.length ? ` <span class="muted">Searched ${esc(empty.join(', '))}: nothing matching found.</span>` : ''}${failed.length ? ` <span class="muted">Not checked: ${esc(failed.join(', '))} could not be reached from this server.</span>` : ''}</span>`, `${claimedMark()}<div style="margin-top:4px">${verdictMark(c.verdict)}</div>${refOnly(c) ? '<span class="sub">reference only: not tied to the applicant</span>' : ''}`, `Application<span class="sub">checked by tool research${[...new Set(ok.map((e) => fn.ref(e.url, `${e.tool}: ${e.detail}`)))].join('') || ': no source to cite'}</span>`, c === best));
   }
   if (!rows.length) return '<p class="empty-line">No representations recorded.</p>';
   const t = R?.claims?.tally || {};
@@ -197,7 +198,7 @@ function researchHtml(x, pack = false) {
       ${rv?.prior_art ? `<dt>Prior work</dt><dd>${esc(tidy(rv.prior_art.note || ''))}${[...new Map((rv.prior_art.similar_listings || []).filter((l) => !/^manifund funding goal$/i.test(String(l.title || '').trim())).map((l) => [l.url, l])).values()].slice(0, 3).map((l) => `<div class="small">Similar listing: ${link(l.url, l.title)}</div>`).join('')}${(rv.prior_art.similar_papers || []).slice(0, 3).map((pp) => `<div class="small">Similar paper: ${link(pp.url, `${pp.title} (${pp.year})`)}</div>`).join('')}</dd>` : ''}
       ${rv?.specificity ? `<dt>Plan specificity</dt><dd>${rv.specificity.score} of 5 on a rule-based count · ${plural(rv.specificity.milestones, 'milestone mention')}, ${plural(rv.specificity.numbers, 'quantity', 'quantities')}, ${rv.specificity.success_criteria ? 'states success criteria' : 'no success criteria'}</dd>` : ''}
       ${rv?.overall_median != null ? `<dt>Reviewer panel</dt><dd>median ${rv.overall_median}/5</dd>` : ''}
-      ${st?.steps?.length ? `<dt>Theory of change</dt><dd>${st.steps.every((x2) => (x2.maps_to[0]?.confidence ?? 0) < 0.5) ? '<div class="small muted">No sentence reads onto a threat-model step with 50% confidence or more.</div>' : ''}${[...new Map(st.steps.filter((x2) => (x2.maps_to[0]?.confidence ?? 0) >= 0.5).map((x2) => [x2.span, x2])).values()].slice(0, 3).map((x2) => `<div class="small" style="margin-bottom:4px"><span class="quote">“${esc(unmd(x2.span))}”</span>${x2.maps_to.slice(0, 1).map((m) => ` <span class="muted">reads as</span> ${esc(m.label)}${/rule|keyword/i.test(st.method || '') ? ' <span class="muted">(keyword match)</span>' : ` <span class="muted">(confidence ${Math.round(m.confidence * 100)}%)</span>`}`).join('')}</div>`).join('')}<div class="muted small">Method: ${esc(st.method)}</div></dd>` : ''}
+      ${st?.steps?.length ? `<dt>Theory of change</dt><dd>${st.steps.every((x2) => (x2.maps_to[0]?.confidence ?? 0) < 0.5) ? '<div class="small muted">No sentence reads onto a threat-model step with 50% confidence or more.</div>' : ''}${[...new Map(st.steps.filter((x2) => (x2.maps_to[0]?.confidence ?? 0) >= 0.5).map((x2) => [x2.span, x2])).values()].slice(0, 3).map((x2) => `<div class="small" style="margin-bottom:4px"><span class="quote">“${esc(unmd(x2.span))}”</span>${x2.maps_to.slice(0, 1).map((m) => ` <span class="muted">reads as</span> ${esc(m.label)}${outsideMandate(m) ? ' <span class="muted">(a threat model outside the mandate)</span>' : ''}${/rule|keyword/i.test(st.method || '') ? ' <span class="muted">(keyword match)</span>' : ` <span class="muted">(confidence ${Math.round(m.confidence * 100)}%)</span>`}`).join('')}</div>`).join('')}<div class="muted small">Method: ${esc(st.method)}</div></dd>` : ''}
     </dl>`;
 }
 
@@ -301,7 +302,8 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
         return `<p class="small">External reliability: ${rel.map((r) => `${esc(r.name)} (${esc(r.role)}): ${esc(lab(r))}`).join('; ')}</p>`;
       })()}`)}
     ${sec('3', id('p-alignment'), 'Fit to the mandate', 'From the funder\'s words to this opportunity', alignmentHtml(x) + briefScenarios(x))}
-    ${sec('4', id('p-reps'), 'Representations', 'What is claimed, against what is verified or supported', `${reps}<p class="brief-note">One-page summary: a sample of the representations. Risks, what would change the view, the research record and the numbered sources are in the full paper.</p>`)}
+    ${sec('4', id('p-reps'), 'Representations', 'What is claimed, against what is verified or supported', `${reps}<p class="brief-note">One-page summary: a sample of the representations and the main risks. The full list, what would change the view, the research record and the numbered sources are in the full paper.</p>`)}
+    ${risks.length ? `<div class="brief-only small brief-risks" style="margin-top:8px"><b>Main risks.</b> ${risks.slice(0, 2).map((r) => r.replace(/<\/?b>/g, '')).join(' ')}${risks.length > 2 ? ` (${risks.length - 2} more in the full paper.)` : ''}</div>` : ''}
     ${sec('5', id('p-risks'), 'Risks', 'Drawn from diligence and the research record', risks.length ? `<ul class="risk-list">${risks.map((r) => `<li>${r}</li>`).join('')}</ul>` : '<p class="empty-line">No risk flags from diligence or research.</p>')}
     ${sec('6', id('p-change'), 'What would change the view', 'Scenario results and the funder\'s own tests', changeHtml(x))}
     ${sec('7', id('p-research'), 'Research record', 'Tool research: evidence found, never called verified', researchHtml(x, pack))}
@@ -409,4 +411,12 @@ function sameProject(v, o) {
   const n = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const title = n(o.title);
   return title.length > 12 && v.kind !== 'origin' && n(v.text).includes(title);
+}
+
+// A theory-of-change reading points at a step of some threat model; say so when that model is not in the mandate.
+function outsideMandate(m) {
+  const tid = m.template;
+  if (!tid) return false;
+  const ft = state.session?.funder?.templates?.find((t) => t.id === tid);
+  return !ft || ft.status === 'rejected';
 }

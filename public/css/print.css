@@ -112,3 +112,5 @@ table.pipe tbody tr { cursor: auto; }
 .tor { break-inside: auto !important; break-before: auto; }
 .tor h2 { break-after: avoid; }
 .tor details:not([open]) { display: none; }
+:is(body.print-brief, .pack-brief) .paper .brief-risks { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+:is(body.print-brief, .pack-brief) .paper .decision-block { padding: 6pt 10pt !important; margin-top: 4pt !important; } :is(body.print-brief, .pack-brief) .paper .signoff { margin-top: 8pt !important; } :is(body.print-brief, .pack-brief) .paper .doc-sec { margin-top: 6pt; }
