@@ -1,6 +1,6 @@
 // Shortlist profiles (section 6) and their living margin: evidence for a note, tool research, decisions.
 // Order inside a profile is fixed: quality gate first, then fit, then the applicant's claims with status marks.
-import { $, $$, esc, link, money, api, fmtDate, fmtDateTime, q, mark, CHECK, CHECK_LABEL, toast, safeUrl } from './util.js';
+import { $, $$, esc, link, money, api, fmtDate, fmtShort, fmtTime, fmtDateTime, q, mark, CHECK, CHECK_LABEL, toast, safeUrl } from './util.js';
 import { state, tname } from './state.js';
 
 const VERDICT_KIND = { supported: 'supported', 'partly supported': 'partly supported', contradicted: 'contradicted', 'not found': 'not found', 'could not check': 'could not check' };
@@ -166,7 +166,7 @@ function relHtml(x) {
 function decideHtml(x, s) {
   const d = decisionsFor(s).get(x.id);
   return `<p class="label">Your decision</p>
-    ${d ? `<p class="dec-now" tabindex="-1"><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span>${d.amount ? ` <b class="num">${money(d.amount)}</b>` : ''}<span class="faint small sans"> · ${esc(fmtDateTime(d.at))}</span>${d.note ? `<br><span class="small">${q(d.note)}</span>` : ''}</p>` : ''}
+    ${d ? `<p class="dec-now" tabindex="-1"><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span>${d.amount ? ` <b class="num">${money(d.amount)}</b>` : ''}<span class="faint small sans"> · ${esc(fmtShort(d.at))}, ${esc(fmtTime(d.at))}</span>${d.note ? `<br><span class="small">${q(d.note)}</span>` : ''}</p>` : ''}
     <div class="dec-btns" role="group" aria-label="Decide on this option">
       ${['fund', 'maybe', 'pass'].map((v) => `<button type="button" class="btn small" data-decide="${v}" aria-pressed="${d?.decision === v}">${{ fund: 'Fund', maybe: 'Maybe', pass: 'Pass' }[v]}</button>`).join('')}
     </div>
@@ -260,18 +260,34 @@ function independentHtml(optId) {
   const tally = t ? Object.entries(t).filter(([, v]) => v).map(([k, v]) => `${v} ${k}`).join(', ') : null;
   return `<p class="small sans"><b>Independent evidence for this application.</b> ${recs ? `${recs} verified platform record${recs > 1 ? 's' : ''}` : 'No verified platform record'}; ${tally ? `tool research on its checkable claims: ${esc(tally)}` : 'no tool research yet'}.</p>`;
 }
+function sourceName(u) {
+  try {
+    const h = new URL(u).hostname.replace(/^www\./, '');
+    return { 'app.grantmaking.ai': 'grantmaking.ai listing', 'grantmaking.ai': 'grantmaking.ai', 'manifund.org': 'Manifund', 'github.com': 'GitHub', 'arxiv.org': 'arXiv', 'doi.org': 'DOI record', 'openalex.org': 'OpenAlex', 'api.crossref.org': 'Crossref' }[h] || h;
+  } catch { return 'source'; }
+}
+const VERDICT_LEAD = {
+  verified: 'Verified: a platform record, not the applicant’s own statement.',
+  claimed: 'Claimed by the applicant. ThesisMap has not checked this text: it is a claim, not a fact.',
+  supported: 'Supported by tool research: public evidence was found. Weaker than a platform record; open the source.',
+  'partly supported': 'Partly supported by tool research: some of it matches public evidence, some does not.',
+  contradicted: 'Contradicted: public evidence disagrees with the claim.',
+  'not found': 'Not found: the tool searched public records and found nothing either way.',
+  'could not check': 'Could not check: no public record covers this kind of claim, or the source could not be reached.',
+};
 function evidenceHtml(nt) {
-  const ev = (nt.evidence || []).map((e) => `<li>${esc(e.tool)}: ${esc(e.detail)} ${link(e.url, 'source')}</li>`).join('');
+  const ev = (nt.evidence || []).map((e) => `<li><b>${esc(e.tool)}</b>: ${esc(e.detail)}${safeUrl(e.url) ? ` · ${link(e.url, sourceName(e.url))}` : ''}</li>`).join('');
+  const quote = nt.text.length > 200 ? `${nt.text.slice(0, 197).replace(/\s+\S*$/, '')}…` : nt.text;
   return `<div class="evidence-card" tabindex="-1">
-    <p class="label">Note ${nt.n} · evidence</p>
+    <p class="label">Note ${nt.n}</p>
     <p class="ev-status">${mark(nt.status)}</p>
-    <p class="ev-text">${q(nt.text.length > 200 ? `${nt.text.slice(0, 197).replace(/\s+\S*$/, '')}…` : nt.text)}</p>
-    ${nt.kind === 'claim' ? `<p class="small sans"><b>Where it comes from.</b> The applicant's own listing${nt.label ? ` (${esc(nt.label.replace(/ \(excerpt\)/, '').toLowerCase())})` : ''}. ThesisMap has not checked this text itself: it is a claim, not a fact.</p>${independentHtml(nt.optId)}` : ''}
-    ${nt.kind === 'record' ? `<p class="small sans muted">${nt.status === 'verified' ? `A platform record${nt.verified_by ? ` (${esc(nt.verified_by)})` : ''}: money moved or a grant recorded by a third party, not the applicant's own statement.` : 'Reported, not verified.'}</p>` : ''}
-    ${nt.kind === 'research' ? `<p class="small sans">${esc(nt.reason || '')}</p><p class="faint small sans">Method: ${esc(nt.method || 'rules')}. Tool research is weaker than a platform record; open the source.</p>` : ''}
+    <p class="ev-lead">${esc(VERDICT_LEAD[nt.status] || '')}</p>
+    ${nt.kind === 'research' && nt.reason ? `<p class="small sans"><b>What was checked.</b> ${esc(nt.reason)} <span class="faint">(${esc(nt.method || 'rules')})</span></p>` : ''}
     ${ev ? `<ul class="ev-list small sans">${ev}</ul>` : ''}
-    <p class="small sans">${nt.source_url ? `Source: ${link(nt.source_url, hostOf(nt.source_url))}` : ''}${nt.fetched_at ? `<br><span class="faint">${nt.kind === 'research' ? 'Researched' : 'Fetched'} ${esc(fmtDateTime(nt.fetched_at))}</span>` : ''}</p>
-    <button type="button" class="btn quiet small ev-close">Close</button>
+    ${nt.kind === 'claim' ? independentHtml(nt.optId) : ''}
+    <p class="ev-text"><span class="label">${nt.kind === 'record' ? 'The record' : 'The applicant’s words'}</span>${q(quote)}</p>
+    <p class="small sans ev-src">${nt.source_url ? `${link(nt.source_url, sourceName(nt.source_url) + (nt.label ? `, ${nt.label.replace(/ \(excerpt\)/, '').toLowerCase()}` : ''))}` : ''}${nt.fetched_at ? `${nt.source_url ? ' · ' : ''}<span class="faint">${nt.kind === 'research' ? 'researched' : 'fetched'} ${esc(fmtDate(nt.fetched_at))}</span>` : ''}</p>
+    <button type="button" class="btn quiet small ev-close">Close <span class="faint">(Esc)</span></button>
   </div>`;
 }
 function openEvidence(n) {

@@ -60,3 +60,7 @@ table.conn td:first-child { min-width: 11rem; }
 .older summary { cursor: pointer; color: var(--ink-2); }
 .older-list { columns: 3; column-gap: 2rem; padding-left: 1.1rem; margin: .5rem 0 0; }
 @media (max-width: 640px) { .older-list { columns: 1; } }
+
+.tech-note { margin-top: 1.4rem; border-top: 1px solid var(--rule); padding-top: .7rem; }
+.tech-note summary { cursor: pointer; color: var(--ink-2); }
+.shelf-empty { margin: 0 0 2rem; }

@@ -31,8 +31,7 @@ export async function renderShelf(main) {
       <p class="doc-dek">Each interview produces a brief, dated and kept here with your decisions. Open one to read it, decide in its margin, or save it as a PDF.</p>
       <p class="sans small"><button type="button" class="btn primary" id="shelf-new">Begin a new brief</button> <button type="button" class="btn" id="shelf-demo">Watch the demo persona</button></p>
     </header>
-    <section aria-labelledby="sh-ready"><h2 class="doc-h2" id="sh-ready">Finished briefs <span class="faint num">${real.length}</span></h2>
-      ${real.length ? `<ol class="shelf-list">${real.map(card).join('')}</ol>` : '<p class="muted">None yet. A brief is produced once the interview is complete and your note is sealed.</p>'}</section>
+    ${real.length ? `<section aria-labelledby="sh-ready"><h2 class="doc-h2" id="sh-ready">Your briefs <span class="faint num">${real.length}</span></h2><ol class="shelf-list">${real.map(card).join('')}</ol></section>` : '<p class="muted shelf-empty">No briefs of your own yet. A brief is produced once the interview is complete and your note is sealed.</p>'}
     ${demo.length ? `<section aria-labelledby="sh-demo"><h2 class="doc-h2" id="sh-demo">The demo persona <span class="faint num">${demo.length} ${demo.length === 1 ? 'run' : 'runs'}</span></h2>
       <p class="small muted">A fictional funder played through the real interview. The latest run is shown${demo.length > 1 ? '; earlier runs are folded away' : ''}.</p>
       <ol class="shelf-list">${card(demo[0])}</ol>

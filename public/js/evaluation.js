@@ -9,6 +9,8 @@ function rateRow(label, g, base) {
   return `<tr><td>${esc(label)}</td><td class="num r">${g?.n ?? 0}</td><td class="num r">${g?.delivered ?? 0}</td><td class="num r"><b>${pctOf(g)}</b></td><td class="num r faint">${ci(g)}</td><td class="rate-cell"><span class="rate-track"><span class="rate-ci" style="left:${g?.ci ? g.ci[0] * 100 : 0}%;width:${g?.ci ? (g.ci[1] - g.ci[0]) * 100 : 0}%"></span>${base != null ? `<span class="rate-base" style="left:${base}%"></span>` : ''}<span class="rate-dot" style="left:${(g?.rate || 0) * 100}%"></span></span></td></tr>`;
 }
 
+const askBand = (k) => String(k).replace(/^<\s*(\d+)k$/, 'under $$$1k').replace(/^(\d+)-(\d+)k$/, '$$$1k–$$$2k').replace(/^(\d+)k\+$/, '$$$1k or more');
+
 export async function renderEvaluation(main) {
   main.innerHTML = '<div class="companion view-in"><div class="ph"><span class="ph-note">Reading the evaluation results…</span><i></i><i></i><i></i></div></div>';
   const e = await api('/api/eval');
@@ -29,7 +31,7 @@ export async function renderEvaluation(main) {
         ${rateRow('The gate would have failed', b.by_gate?.fail, base)}
         ${rateRow('Any verified prior signal', b.by_prior_signal?.yes, base)}
         ${rateRow('No verified prior signal', b.by_prior_signal?.no, base)}
-        ${Object.entries(b.by_ask || {}).filter(([, v]) => v?.n).map(([k, v]) => rateRow(`Minimum ask ${k}`, v, base)).join('')}
+        ${Object.entries(b.by_ask || {}).filter(([, v]) => v?.n).map(([k, v]) => rateRow(`Minimum ask ${askBand(k)}`, v, base)).join('')}
       </tbody></table></div>
       <figcaption><span class="fig-n">Table 1.</span> Delivery rate by group: the dot is the rate, the bar its 95% interval, the dashed line the base rate of ${base}%. ${pv?.by_gate != null ? `Gate pass against fail: Fisher p = ${pv.by_gate}, not statistically significant; read as indicative.` : ''} Run ${esc(fmtDateTime(b.generated_at))}.</figcaption></figure>
       <p class="small muted">${esc(b.label_rule)}</p>

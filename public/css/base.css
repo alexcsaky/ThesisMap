@@ -137,8 +137,9 @@ input[type="file"] { font-family: var(--sans); font-size: var(--fs-s); max-width
 .m-verified { color: var(--pass); }
 .m-claimed .glyph { color: var(--ink-2); }
 .m-supported .glyph, .m-supported { color: var(--tool); }
-.m-partly .glyph { color: var(--unknown); }
+.m-partly .glyph, .m-partly { color: var(--tool); }
 .m-contradicted .glyph, .m-contradicted { color: var(--fail); }
+.m-claimed, .m-notfound, .m-unchecked { color: var(--ink-2); }
 .m-notfound .glyph, .m-unchecked .glyph { color: var(--ink-3); }
 
 .tag { display: inline-block; font-family: var(--sans); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .04em; padding: .08rem .45rem; border: 1px solid var(--rule-2); border-radius: 2px; color: var(--ink-2); white-space: nowrap; }

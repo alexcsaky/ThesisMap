@@ -43,12 +43,14 @@ export function allocationHtml(pf, s, r) {
 
   // Figure 3: the stress test.
   const sc = pf.scenarios || [];
-  const fig3 = sc.length ? `<figure class="figure fig-stress" id="fig-3">
+  const exposed = sc.filter((x) => x.holds < x.of);
+  const steady = sc.filter((x) => x.holds === x.of);
+  const fig3 = exposed.length ? `<figure class="figure fig-stress" id="fig-3">
     <div class="stress" role="table" aria-label="Stress test: grants that still hold if each view is wrong">
-      ${sc.map((x) => `<div class="st-row" role="row"><span class="st-label" role="rowheader">${ty(x.label)}</span><span class="st-track" role="cell" aria-label="${x.holds} of ${x.of} hold"><span class="st-area"><span class="st-bar" style="width:${((100 * x.holds) / Math.max(1, x.of)).toFixed(1)}%"></span></span><span class="st-val num">${x.holds} of ${x.of} hold</span></span>${x.drops.length ? `<span class="st-drops small sans faint">Weaker: ${x.drops.slice(0, 3).map((d) => esc(d.title)).join('; ')}${x.drops.length > 3 ? `; and ${x.drops.length - 3} more` : ''}</span>` : ''}</div>`).join('')}
+      ${exposed.map((x) => `<div class="st-row" role="row"><span class="st-label" role="rowheader">${ty(x.label)}</span><span class="st-track" role="cell" aria-label="${x.holds} of ${x.of} hold"><span class="st-area"><span class="st-bar" style="width:${((100 * x.holds) / Math.max(1, x.of)).toFixed(1)}%"></span></span><span class="st-val num">${x.holds} of ${x.of} hold</span></span>${x.drops.length ? `<span class="st-drops small sans faint">Weaker: ${x.drops.slice(0, 3).map((d) => esc(d.title)).join('; ')}${x.drops.length > 3 ? `; and ${x.drops.length - 3} more` : ''}</span>` : ''}</div>`).join('')}
     </div>
-    <figcaption><span class="fig-n">Figure 3.</span> If you are wrong. For each threat model and each crux position, how many of the ${pf.items.length} grants keep their fit if that view turns out to be mistaken.</figcaption>
-  </figure>` : '<p class="muted">You took no positions on cruxes, so there is nothing to stress-test.</p>';
+    <figcaption><span class="fig-n">Figure 3.</span> If you are wrong. The views on which this allocation depends: for each, how many of the ${pf.items.length} grants keep their fit if that view turns out to be mistaken.${steady.length ? ` Every grant keeps its fit if you are wrong about any of the other ${words(steady.length)}: ${steady.map((x) => ty(x.label.replace(/^If (you are wrong about )?/, '').replace(/ is not a real risk$/, ' being a real risk'))).join('; ')}.` : ''}</figcaption>
+  </figure>` : sc.length ? `<p>Every grant keeps its fit whichever single view turns out to be wrong.</p>` : '<p class="muted">You took no positions on cruxes, so there is nothing to stress-test.</p>';
 
   const spread = Object.entries(pf.spread || {}).sort((a, b) => b[1] - a[1]);
   return passage(`<p class="lede">This is one way to spend your budget, worked out from options that pass the gate. It spreads money across the steps you care about, discounts options other funders are likely to back anyway, and tests which grants still hold if one of your views is wrong. It is a starting point for your judgement, not a recommendation to fund.</p>`,

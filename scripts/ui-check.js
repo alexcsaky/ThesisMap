@@ -209,11 +209,12 @@ async function main() {
       await shot(p, `04-brief-title-page-${tag}`); await noSideways(p, `brief ${tag}`);
       const secs = [['#twomin', '05-brief-two-minutes'], ['#s1', '06-brief-1-your-words'], ['#s2', '07-brief-2-threat-models'], ['#s3', '08-brief-3-departures'], ['#s4', '09-brief-4-map'], ['#s5', '10-brief-5-first-read'], ['#s6', '11-brief-6-shortlist'], ['.profile', '12-brief-6-profile'], ['#s7', '13-brief-7-allocation'], ['#fig-3', '14-brief-7-stress-test'], ['#s8', '15-brief-8-gaps'], ['#s9', '16-brief-9-method'], ['#appendix', '17-brief-appendix']];
       for (const [sel, name] of secs) { await scrollTo(p, sel); await shot(p, `${name}-${tag}`); }
-      // The evidence moment: open a note in the margin of the first profile.
-      await scrollTo(p, '.profile', -70);
-      await p.click('.profile .fn-ref');
-      await p.waitForSelector('.profile .evidence-card');
-      if (dev === 'desktop') await scrollTo(p, '.profile .pr-block.claims', -120);
+      // The evidence moment: open the note on a verified record (the demo uses the first profile that has one).
+      const pid = await p.evaluate(() => ([...document.querySelectorAll('.profile')].find((x) => x.querySelector('.claim-list .m-verified')) || document.querySelector('.profile')).id);
+      await scrollTo(p, `#${pid}`, -70);
+      await p.click(`#${pid} .pr-block.claims .fn-ref`);
+      await p.waitForSelector(`#${pid} .evidence-card`);
+      if (dev === 'desktop') await scrollTo(p, `#${pid} .pr-block.claims`, -120);
       await p.waitForTimeout(250);
       await shot(p, `18-brief-evidence-in-margin-${tag}`);
       for (const [path, name, wait] of [['/shelf', '19-shelf', '.shelf-list'], ['/data', '20-data-and-connections', '.endpoints'], ['/evaluation', '21-evaluation', '.doc-sec']]) {

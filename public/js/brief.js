@@ -1,6 +1,6 @@
 // The brief: "Your giving thesis", a typeset document assembled from the funder's own words and the real data.
 // Sections render as their data arrives; a section waiting for data shows a placeholder, never a half-built page.
-import { $, $$, esc, ty, link, money, moneyFull, api, store, fmtDate, fmtDateTime, fmtTime, q, words, plural, cap, pct, labelTables, MARKS, glyph } from './util.js';
+import { $, $$, esc, ty, link, money, moneyFull, api, store, fmtDate, fmtShort, fmtDateTime, fmtTime, q, words, plural, cap, pct, labelTables, MARKS, glyph } from './util.js';
 import { state, tname } from './state.js';
 import { renderMap } from './map.js';
 import { profilesHtml, failedHtml, wireProfiles, decisionsFor } from './profile.js';
@@ -137,7 +137,10 @@ function titlePage(s) {
       <div><dt>Prepared for</dt><dd>${who}</dd></div>
       <div><dt>Dated</dt><dd>${esc(fmtDate(new Date()))}</dd></div>
       <div><dt>Drawn from</dt><dd>${st ? `${st.data.count} open funding asks on Manifund and grantmaking.ai, fetched ${esc(fmtDate(st.data.generated_at))}` : 'public funding listings'}</dd></div>
-      <div><dt>Your decisions</dt><dd id="tp-status">None recorded yet</dd></div>
+      <div><dt>Budget</dt><dd>${s.funder.money.total_budget ? `${money(s.funder.money.total_budget)} this year` : 'Not stated'}${s.funder.money.typical_grant?.best ? `; typical grant ${money(s.funder.money.typical_grant.best)}` : ''}</dd></div>
+    </dl>
+    <p class="tp-rev sans" id="tp-status">No decisions recorded yet.</p>
+    <dl hidden>
     </dl>
   </header>`;
 }
@@ -290,7 +293,7 @@ function optionsForStep(tid, sid) {
 // ---------- 4. The map ----------
 function s4(r) {
   const n = r.map.nodes.reduce((a, x) => ((a[x.kind] = (a[x.kind] || 0) + 1), a), {});
-  return passage(`<p class="lede">The map traces every option back to your words: your statements, the threat models they resemble, the steps of each argument, and the open options that address those steps. <span class="screen-only">Select any node to trace its paths and list the profiles it leads to.</span></p>`, '', 'tight') +
+  return passage(`<p class="lede">The map traces every option back to your words: your statements, the threat models they resemble, the steps of each argument, and the open options that address those steps. <span class="screen-only wide-only">Select any node to trace its paths and list the profiles it leads to.</span><span class="screen-only narrow-only">On a small screen the map is set as an outline: each threat model, its steps, and the options that address them.</span></p>`, '', 'tight') +
     `<figure class="figure wide map-fig" id="fig-1">
       <div class="map-wrap" id="map-figure" tabindex="-1"></div>
       <figcaption><span class="fig-n">Figure 1.</span> From your words to open funding options. ${n.belief || 0} statements, ${n.template || 0} threat models, ${n.step || 0} steps and the top ${n.option || 0} options. Your words are quoted exactly; steps you dispute are dashed; options drawn hollow failed the quality gate. Thicker lines are stronger matches.</figcaption>
@@ -375,7 +378,7 @@ function s9(s, r, config, ev) {
       ${r.portfolio?.method ? `<h3 class="sub">The allocation</h3><p>${formula(r.portfolio.method)}</p>` : ''}
       <h3 class="sub">Where the data came from</h3>
       <p>Listings come from the official, documented public APIs of Manifund ${dataCites[0]} and grantmaking.ai ${dataCites[1]}, fetched ${esc(fmtDateTime(st?.data?.generated_at))}. ${st?.data?.count ?? ''} open asks after merging duplicates. Everything an applicant writes is treated as a claim; only platform records (money moved, third-party grants with a source, named public endorsements) are marked verified. Tool research uses public APIs first and is never called verified. Gap evidence searches OpenAlex ${dataCites[2]}.</p>`,
-    `<div class="m-note"><span class="label">Live settings</span>Every weight and threshold lives in <code>config/ranking.json</code> and is re-read on each request.</div>
+    `<div class="m-note"><span class="label">Settings</span>Every weight and threshold above is a setting your administrator can change; the next brief uses the new values.</div>
      <div class="m-note"><span class="label">Claude</span>${st?.llm?.enabled ? 'On for this brief.' : 'Off for this brief: every step used public records and deterministic rules.'}</div>`);
   const backtest = b ? passage(`<h3 class="sub">Does the gate predict delivery? A back-test</h3>
       <p>${b.counts.delivered + b.counts.no_report} historical Manifund AI safety grants with a known outcome. Of those the gate would have passed, ${rate(b.by_gate?.pass)} delivered a report (${b.by_gate?.pass?.delivered} of ${b.by_gate?.pass?.n}); of those it would have failed, ${rate(b.by_gate?.fail)} (${b.by_gate?.fail?.delivered} of ${b.by_gate?.fail?.n}). The base rate is ${Math.round((100 * b.counts.delivered) / Math.max(1, b.counts.delivered + b.counts.no_report))}%. ${pv?.by_gate != null ? `The difference is not statistically significant (Fisher p = ${pv.by_gate}); read it as indicative.` : ''} Delivery here means posting a report, a proxy, not proof of quality.</p>`,
@@ -395,17 +398,17 @@ export function refreshDecisions() {
   const budget = s.funder.money.total_budget;
   const lastAt = ds.length ? ds[ds.length - 1].at : null;
   const tps = $('#tp-status');
-  if (tps) tps.textContent = latest.size ? `${latest.size} option${latest.size > 1 ? 's' : ''} decided; last revised ${fmtDateTime(lastAt)}` : 'None recorded yet';
+  if (tps) tps.textContent = latest.size ? `Revised ${fmtDateTime(lastAt)}: ${latest.size} option${latest.size > 1 ? 's' : ''} decided so far.` : 'No decisions recorded yet.';
   $('#bb-dec').innerHTML = latest.size ? `<b>${counts.fund}</b> fund · <b>${counts.maybe}</b> maybe · <b>${counts.pass}</b> pass${committed ? ` · ${money(committed)}` : ''} · <a href="#appendix">log</a>` : 'No decisions yet';
   $('#rail-decisions').innerHTML = `<p class="kicker">Decisions so far</p>${latest.size ? `<p class="rd-line"><b>${counts.fund}</b> fund · <b>${counts.maybe}</b> maybe · <b>${counts.pass}</b> pass</p>
     ${committed ? `<p class="rd-line">${money(committed)} committed${budget ? ` of ${money(budget)}` : ''}</p><div class="rd-bar" aria-hidden="true"><span style="width:${Math.min(100, Math.round((100 * committed) / (budget || committed)))}%"></span></div>` : ''}
     <a href="#appendix" class="small sans">The decision log</a>` : '<p class="rd-line faint">None yet. Decide in the margin of any profile.</p>'}`;
   // Appendix
-  const rows = ds.map((d) => `<tr><td class="num">${esc(fmtDateTime(d.at))}</td><td>${esc(d.title)}</td><td><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span></td><td class="num">${d.amount ? money(d.amount) : '—'}</td><td>${d.tool_rank ?? '—'}</td><td>${d.gate_passed == null ? '—' : d.gate_passed ? 'passed' : 'failed'}</td><td>${d.note ? q(d.note) : ''}</td></tr>`).join('');
+  const rows = ds.map((d) => `<tr><td class="num">${esc(fmtShort(d.at))}, ${esc(fmtTime(d.at))}</td><td>${esc(d.title)}</td><td><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span></td><td class="num">${d.amount ? money(d.amount) : '—'}</td><td>${d.tool_rank ?? '—'}</td><td>${d.gate_passed == null ? '—' : d.gate_passed ? 'passed' : 'failed'}</td><td>${d.note ? q(d.note) : ''}</td></tr>`).join('');
   fillSec('appendix', passage(`<p class="lede">Every decision is recorded with the time, the tool's rank and gate result at that moment, and your reason in your own words. Later decisions on the same option supersede earlier ones in the allocation; all are kept here.</p>
     <div class="table-wrap"><table class="data"><thead><tr><th>When</th><th>Option</th><th>Decision</th><th>Amount</th><th>Tool rank</th><th>Gate</th><th>Your reason</th></tr></thead><tbody>${rows || '<tr><td colspan="7" class="faint">No decisions yet.</td></tr>'}</tbody></table></div>
     <p class="export-links sans small"><a href="/api/sessions/${esc(s.id)}/export" download="thesismap-${esc(s.id)}.json" data-export="json">Export this brief's decision log (JSON)</a> · <a href="/api/log/export?format=csv" download="thesismap-log.csv" data-export="csv">All decisions on this machine (CSV)</a></p>`,
-    `<div class="m-note"><span class="label">Stored locally</span>The log lives in <code>data/local/sessions/</code> on this machine. The JSON export includes your words, the sealed note, what was shown and what you chose.</div>`));
+    `<div class="m-note"><span class="label">Stored locally</span>The log is kept on the machine that runs ThesisMap, not sent anywhere. The JSON export includes your words, the sealed note, what was shown and what you chose.</div>`));
   if (ctx?.r) { fillSec('s7', allocationHtml(ctx.r.portfolio, s, ctx.r)); wireAllocation($('#s7')); }
 }
 

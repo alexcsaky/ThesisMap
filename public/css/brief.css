@@ -6,8 +6,8 @@
 .tp-kicker { margin-bottom: 2.2rem; }
 .tp-title { font-size: clamp(2.6rem, 6.4vw, 4.6rem); font-weight: 600; letter-spacing: -.028em; line-height: .98; margin-bottom: 1.1rem; }
 .tp-sub { font-size: var(--fs-l); line-height: 1.4; color: var(--ink-2); max-width: 38rem; margin-bottom: 3rem; }
-.epigraph { margin: 0 0 3.2rem; padding: 0 0 0 1.6rem; border-left: 3px solid var(--accent); max-width: 44rem; }
-.epigraph p { font-size: clamp(1.4rem, 2.6vw, 1.95rem); font-style: italic; line-height: 1.32; font-weight: 400; letter-spacing: -.005em; margin: 0 0 .7rem; text-indent: -.4em; }
+.epigraph { margin: 0 0 3.2rem; padding: 0 0 0 1.6rem; border-left: 3px solid var(--accent); max-width: 40rem; }
+.epigraph p { font-size: clamp(1.3rem, 2.2vw, 1.6rem); font-style: italic; line-height: 1.32; font-weight: 400; letter-spacing: -.005em; margin: 0 0 .7rem; text-indent: -.4em; }
 @supports (hanging-punctuation: first) { .epigraph p { text-indent: 0; } }
 .epigraph footer { font-family: var(--sans); font-size: var(--fs-s); color: var(--ink-2); }
 .epigraph footer::before { content: '— '; }
@@ -209,7 +209,8 @@ table.data tr.has-dec td:first-child { box-shadow: inset 3px 0 0 var(--accent); 
 @keyframes arrive { 0% { background: var(--sel); } 100% { background: transparent; } }
 .pr-kicker { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-bottom: .5rem; }
 .pr-title { font-size: var(--fs-2xl); line-height: 1.15; letter-spacing: -.012em; margin-bottom: .6rem; }
-.pr-title a { text-decoration-color: var(--rule); }
+.pr-title a { text-decoration: none; }
+.pr-title a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
 .pr-what { font-size: var(--fs-l); line-height: 1.45; color: var(--ink-2); font-style: italic; }
 .pr-what .mark { font-style: normal; vertical-align: .1em; }
 .pr-meta { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: .6rem 0 1.2rem; font-family: var(--sans); font-size: var(--fs-s); }
@@ -247,7 +248,8 @@ table.data tr.has-dec td:first-child { box-shadow: inset 3px 0 0 var(--accent); 
 .extras { padding-left: 1rem; color: var(--ink-2); }
 sup.fn { line-height: 0; margin-left: .12em; }
 .fn-ref { font-family: var(--sans); font-size: .7rem; font-weight: 600; text-decoration: none; color: var(--accent); padding: 0 .22em; border-radius: 2px; border: 1px solid transparent; }
-.fn-ref:hover, .fn-ref.active { background: var(--accent); color: var(--paper); }
+.fn-ref:hover { text-decoration: underline; }
+.fn-ref.active { box-shadow: inset 0 -2px 0 var(--accent); color: var(--ink); }
 .notes { font-family: var(--sans); font-size: var(--fs-xs); line-height: 1.5; color: var(--ink-2); margin: 1.2rem 0 0; padding: .6rem 0 0 1.6rem; border-top: 1px solid var(--rule); }
 .notes li { margin-bottom: .2rem; overflow-wrap: anywhere; }
 .notes li:target { background: var(--sel); }
@@ -445,3 +447,14 @@ a.xref:hover { text-decoration: underline; }
   .passage > .margin { border-left: 0; padding-left: 0; }
   .passage > .margin > .m-note:first-child { border-top: 1px solid var(--rule); }
 }
+
+.ev-lead { font-family: var(--sans); font-size: var(--fs-s); color: var(--ink); line-height: 1.45; margin: .1rem 0 .5rem; }
+.ev-text .label { display: block; margin-bottom: .15rem; }
+.ev-src { margin-top: .4rem; }
+
+.ev-text .label { font-style: normal; }
+.tp-rev { font-size: var(--fs-xs); color: var(--ink-3); margin: .9rem 0 0; letter-spacing: .02em; }
+.dec-btns .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.bar-label { padding-left: 1.3rem; text-indent: -1.3rem; }
+.narrow-only { display: none; }
+@media (max-width: 760px) { .wide-only { display: none; } .narrow-only { display: inline; } }

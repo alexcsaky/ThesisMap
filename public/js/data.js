@@ -20,8 +20,8 @@ export async function renderData(main) {
       <div class="table-wrap"><table class="data conn"><thead><tr><th>Source</th><th>Status</th><th>What it provides</th><th>As of</th></tr></thead><tbody>
         <tr><td><b>Manifund</b><br>${link(src.manifund?.docs || 'https://manifund.org/docs', 'API documentation')}</td><td><span class="st on">Connected</span><br><span class="faint small">public API</span></td><td>${src.manifund?.count ?? 0} open AI safety proposals; money moved on the platform (verified)</td><td class="num">${esc(fmtDateTime(s.data.generated_at))}</td></tr>
         <tr><td><b>grantmaking.ai</b><br>${link(src.grantmaking_ai?.docs || 'https://app.grantmaking.ai/resources/api', 'API documentation')}</td><td><span class="st on">Connected</span><br><span class="faint small">public API</span></td><td>${src.grantmaking_ai?.count ?? 0} open funding asks, with third-party grant records (verified, with source links)</td><td class="num">${esc(fmtDateTime(s.data.generated_at))}</td></tr>
-        <tr><td><b>Reliability API</b></td><td><span class="st ${s.reliability.configured ? 'on' : 'off'}">${s.reliability.configured ? 'Connected' : 'Not connected'}</span></td><td>${esc(s.reliability.note)}</td><td>—</td></tr>
-        <tr><td><b>Claude</b></td><td><span class="st ${s.llm.enabled ? 'on' : 'off'}">${s.llm.enabled ? 'On' : 'Off'}</span></td><td>${esc(s.llm.enabled ? `Reads free-text answers and runs web research (${s.llm.model || ''})` : s.llm.reason || 'Deterministic rules and public records only')}</td><td>—</td></tr>
+        <tr><td><b>Reliability API</b></td><td><span class="st ${s.reliability.configured ? 'on' : 'off'}">${s.reliability.configured ? 'Connected' : 'Not connected'}</span></td><td>${s.reliability.configured ? esc(s.reliability.note) : 'Checks the organisations behind each application against an external reliability service. Not connected on this server.'}</td><td>—</td></tr>
+        <tr><td><b>Claude</b></td><td><span class="st ${s.llm.enabled ? 'on' : 'off'}">${s.llm.enabled ? 'On' : 'Off'}</span></td><td>${s.llm.enabled ? `Reads free-text answers and runs web research (${esc(s.llm.model || '')})` : 'Off on this server: every step uses public records and fixed rules.'}</td><td>—</td></tr>
         <tr><td><b>Your application stack</b> <span class="tag local">your data · local</span></td><td><span class="st ${s.private.applications ? 'on' : 'off'}">${s.private.applications} loaded</span></td><td>Your own applications, ranked alongside public ones</td><td>—</td></tr>
         <tr><td><b>Your talent pool</b> <span class="tag local">your data · local</span></td><td><span class="st ${s.private.talent ? 'on' : 'off'}">${s.private.talent} loaded</span></td><td>People matched to gaps in your brief</td><td>—</td></tr>
         <tr><td><b>Other funders' stacks</b></td><td><span class="st off">Not built</span></td><td>Each funder connects their own stack through the same endpoints, so the network can surface more options</td><td>—</td></tr>
@@ -48,6 +48,9 @@ export async function renderData(main) {
         <div><dt><span class="verb">POST</span> <code>${esc(origin)}/api/v1/rank</code></dt><dd>Quality gate, then fit, over public listings and your own records. Body: <code>{"funder": {…}, "opportunities": [your records], "include_public": true}</code></dd></div>
         <div><dt><span class="verb">GET</span> <code>${esc(origin)}/api/log/export?format=csv</code></dt><dd>Every decision recorded on this machine.</dd></div>
       </dl>
+      <details class="tech-note"><summary class="sans small">Technical note for whoever runs this server</summary>
+        <p class="small">Claude is switched on with <code>THESISMAP_ANTHROPIC_API_KEY</code>; the reliability service with <code>RELIABILITY_API_URL</code> and <code>RELIABILITY_API_KEY</code>. Private uploads and decision logs are stored in <code>data/local/</code>, which is never committed. Gate and fit settings are in <code>config/ranking.json</code>.</p>
+      </details>
     </section>
   </div>`;
   labelTables(main);

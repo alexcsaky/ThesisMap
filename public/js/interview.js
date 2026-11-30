@@ -213,7 +213,7 @@ function confirmHtml(t) {
   return `<div class="tm-confirm">
     <div class="inference"><span class="label">Tool inference</span>Your account sounds closest to these standard threat models. Each shows the words of yours it rests on. Mark each one; you can reject any of them.</div>
     ${t.card.options.map((o) => `<div class="tm-opt" data-id="${esc(o.id)}">
-      <div class="tm-head"><h3>${esc(o.name)}</h3><span class="tm-score sans" title="How closely your words match this model">match ${Math.round(o.score * 100)}%</span></div>
+      <div class="tm-head"><h3>${esc(o.name)}</h3><span class="tm-score sans" title="Match score ${Math.round(o.score * 100)}%">${o.score >= 0.75 ? 'close match' : o.score >= 0.5 ? 'partial match' : 'loose match'} to your words</span></div>
       <p class="tm-line">${ty(o.one_line || '')}</p>
       <p class="tm-words">${o.phrases.length ? `<span class="label">Rests on your words</span> ${o.phrases.map((p) => `<mark class="phrase">${q(p)}</mark>`).join(' ')}` : '<span class="faint">No direct overlap with your words.</span>'}</p>
       ${o.why ? `<p class="tm-why"><span class="label">Why (model)</span> ${esc(o.why)}</p>` : ''}
