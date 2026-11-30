@@ -347,6 +347,8 @@ function item(key, html, cls = '') {
   return `<div class="tp-item ${cls}${isNew && seen.size > 1 ? ' arrive' : ''}" data-key="${esc(key)}">${html}</div>`;
 }
 function statementsOf(s, kind) { return s.statements.filter((x) => x.kind === kind); }
+// The statement a money figure was last read from (a correction, once there is one), using the money inferences' basis.
+function moneyFrom(s, re) { const inf = (s.inferences || []).filter((x) => x.kind === 'money' && re.test(x.text || '')).at(-1); const id = inf?.basis?.[0]; return id ? s.statements.find((x) => x.id === id) : null; }
 function wordsItem(st) { return item(`st:${st.id}`, `<div class="quote words">${esc(st.text)}</div><div class="tp-meta">${esc(fmtTime(st.at))}</div>`); }
 const pending = (text) => `<div class="tp-pending">${esc(text)}</div>`;
 // Filters the tool inferred from the funder's words, each removable by the funder (logged, words untouched).
@@ -399,8 +401,8 @@ function drawPanel(s) {
   let money_ = '';
   // The listings are in US dollars and amounts are compared as numbers; say so when the funder wrote another currency.
   const fx = [gs, bd].filter(Boolean).map((x) => x.text).join(' ').match(/[£€]|\b(gbp|eur|pounds?|euros?)\b/i);
-  if (gs) money_ += item(`gs:${gs.id}`, `<div class="mo-row"><span class="mo-k">Per grant</span><span class="mo-v">${money(m.typical_grant?.best)}</span></div><div class="mo-sub muted xs">Range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)} · read from <span class="quote-inline">${esc(gs.text)}</span></div>`);
-  if (bd) money_ += item(`bd:${bd.id}`, `<div class="mo-row"><span class="mo-k">Budget this year</span><span class="mo-v">${money(m.total_budget)}</span></div><div class="mo-sub muted xs">Read from <span class="quote-inline">${esc(bd.text)}</span></div>`);
+  if (gs) money_ += item(`gs:${gs.id}:${m.typical_grant?.best}:${m.typical_grant?.low}:${m.typical_grant?.high}`, `<div class="mo-row"><span class="mo-k">Per grant</span><span class="mo-v">${money(m.typical_grant?.best)}</span></div><div class="mo-sub muted xs">Range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)} · read from <span class="quote-inline">${esc((moneyFrom(s, /typical grant/i) || gs).text)}</span></div>`);
+  if (bd) money_ += item(`bd:${bd.id}:${m.total_budget}`, `<div class="mo-row"><span class="mo-k">Budget this year</span><span class="mo-v">${money(m.total_budget)}</span></div><div class="mo-sub muted xs">Read from <span class="quote-inline">${esc((moneyFrom(s, /budget/i) || bd).text)}</span></div>`);
   if (fx && (gs || bd)) money_ += `<div class="cx-inf mo-fx"><span class="inference-label">${icon('info')}Tool inference</span> You wrote amounts in ${/£|gbp|pound/i.test(fx[0]) ? 'pounds' : 'euros'}. Listings are in US dollars, and the figures above are your numbers read as dollars, with no conversion.</div>`;
   if (!cs && filterItems(s).length) money_ += item(`cs:none:${filtersInForce(s).join('|')}`, `<div class="mo-row"><span class="mo-k">Constraints</span></div>${filterListHtml(s, 'Applied as filters, from your corrections')}`);
   if (cs) money_ += item(`cs:${cs.id}:${filtersInForce(s).join('|')}`, `<div class="mo-row"><span class="mo-k">Constraints</span></div><div class="quote words">${esc(cs.text)}</div>${filterItems(s).length ? filterListHtml(s, 'Applied as filters') : ''}${(c.not_applied || []).length ? `<div class="mo-sub muted xs">Noted but not machine-applied: ${c.not_applied.map((x) => `<span class="quote-inline">${esc(x)}</span>`).join(' ')}. To leave out a kind of work, use the Kind of work filter in the Pipeline.</div>` : ''}`);
@@ -442,10 +444,8 @@ function summaryHtml(s) {
   const c = s.funder.constraints || {};
   const STATUS = { confirmed: 'fits', partly: 'partly fits', rejected: "doesn't fit", own: 'your own chain', inferred_unconfirmed: 'suggested by the tool, not marked by you' };
   // Money is easy to misread from free text, so the figures read are shown first, with the words they were read from.
-  // Cite the statement each figure was last read from (a correction, once there is one), using the money inferences' basis.
-  const moneyFrom = (re) => { const inf = (s.inferences || []).filter((x) => x.kind === 'money' && re.test(x.text || '')).at(-1); const id = inf?.basis?.[0]; return id ? s.statements.find((x) => x.id === id) : null; };
-  const gsSt = moneyFrom(/typical grant/i) || s.statements.filter((x) => x.kind === 'grant_size').at(-1);
-  const bdSt = moneyFrom(/budget/i) || s.statements.filter((x) => x.kind === 'budget').at(-1);
+  const gsSt = moneyFrom(s, /typical grant/i) || s.statements.filter((x) => x.kind === 'grant_size').at(-1);
+  const bdSt = moneyFrom(s, /budget/i) || s.statements.filter((x) => x.kind === 'budget').at(-1);
   const moneyCheck = (m.typical_grant?.best || m.total_budget) ? `<div class="sum-money" role="note">${icon('info')}<div><b>Check these figures before going on.</b> I read a typical grant of <b>${money(m.typical_grant?.best)}</b> (range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)})${gsSt ? ` from <span class="quote-inline">${esc(gsSt.text)}</span>` : ''}, and a budget of <b>${money(m.total_budget)}</b>${bdSt ? ` from <span class="quote-inline">${esc(bdSt.text)}</span>` : ''}. If either is wrong, type the right figure, for example “typical grant 30k”.</div></div>` : '';
   return `${moneyCheck}<div class="sum-grid">
     <div><div class="overline">You want to change</div>${q('goal')}</div>
