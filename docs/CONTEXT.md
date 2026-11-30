@@ -12,39 +12,36 @@ ThesisMap is a decision tool for AI safety grantmakers. A short conversation dra
 - Hosted demo: https://alexcsaky--thesismap-web.modal.run, password-protected (HTTP Basic, any user name). **Every push to `main` redeploys it** through `.github/workflows/deploy.yml`, restarting the one container. Do not push half-finished UI to `main` close to a demo; work on a branch.
 - Run locally: `npm install`, `npm start`, open http://localhost:3000. No key is needed; without `THESISMAP_ANTHROPIC_API_KEY` every step uses the deterministic paths. `npm test` runs 29 tests in a few seconds (none of them touch `public/`).
 
-## The front end as it stands
+## The front end as it stands (C1 Atlas, branch `claude/overnight-c1-atlas`)
 
-Three files, no framework, no build step, no dependencies. The server (`src/server.js`) serves `public/` as static files and sends `cache-control: no-store`, so a browser refresh always shows the latest edit.
+The map is the whole interface: one SVG canvas with four bands (the funder's words, threat models, steps, funding options). The conversation is docked to it, and everything else opens in panels beside it. There is no framework, no build step and no runtime dependency. The fonts are vendored in `public/vendor/` (see its README). The server sends `cache-control: no-store` for everything except `/vendor/`.
 
-| File | Size | What it holds |
-|---|---|---|
-| `public/index.html` | 92 lines | The shell: header with five buttons, status bar, and five `<section class="view">` containers. Only the chat and results views have markup; the other three are filled by JS. |
-| `public/app.js` | 575 lines | Everything else. One ES module, a single `state` object, HTML built as template strings and assigned with `innerHTML`, events wired after each render. |
-| `public/styles.css` | 181 lines | One stylesheet. Colour and type tokens on `:root`, with a dark theme under `prefers-color-scheme`. Breakpoints at 1000px and 600px. |
+| File | What it holds |
+|---|---|
+| `public/index.html` | The shell: the quiet rail, the top bar (lenses, budget meter, Transcript, Shortlist), the stage (`#canvas`, `#mobile`, `#dock`, `#panel`, `#railpanel`, `#whatif`, `#routestrip`, `#intro`). |
+| `public/styles.css` | Tokens for the day and night charts on `:root` (also `[data-theme]`), then every component. Serif (Newsreader) is used only for the funder's own words and the wordmark. |
+| `public/js/main.js` | State, data loading, orchestration, panels, lenses, what-if, research polling, the demo persona. |
+| `public/js/layout.js` | A deterministic layout of the four bands: positions depend only on the data, so nothing jumps. It groups options by the station they mainly serve, with three per route and a "+N more" place. |
+| `public/js/canvas.js` | The SVG renderer. Nodes are keyed by id and tween to new positions. Also pan and zoom (pointer, wheel, pinch, keyboard), the minimap, band headers, and keyboard movement between nodes. |
+| `public/js/dock.js` | The question dock, rendered from the last tool turn: crux fork card, pushback, template marks, summary, sealed first read. |
+| `public/js/panel.js` | The right panel: shortlist, and sheets for an option (gate before fit), step (crux and what-if), threat model, word, gap, first read, and the portfolio, evidence, gaps and decisions lenses. |
+| `public/js/views.js` | Rail panels: decision log, data and connections, evaluation. |
+| `public/js/mobile.js` | Under 760 px: a guided vertical version of the same layout, where each station names its destination. |
+| `public/js/util.js` | `esc`, `safeUrl`, `link`, `api`, text measuring and wrapping, labels. |
+| `scripts/ui-check.js` | Plays the persona through the UI to an exported log, then shoots every stage and view at 1440×900 and 390×844 in light and dark (`npm run ui-check`). It fails on any console error, failed request or sideways scroll. |
+| `scripts/walkthrough.js` | Records `docs/overnight/walkthrough.webm`. |
 
-`public/sample-applications.csv` and `sample-talent.csv` are made-up example uploads linked from the data view.
-
-### Views (`show(view)` toggles `.hidden` on `#view-*`)
-
-| View | Opened by | Rendered by | API |
-|---|---|---|---|
-| `chat` | page load, "New session" | `renderChat`, `renderTurn`, `renderWords`, `summaryHtml` | `POST /api/sessions`, `POST /api/sessions/:id/reply` |
-| `results` | "See results" at the end of the chat | `renderResults` → `renderCompare`, `renderMap`, `renderList`/`optHtml`, `researchHtml`, `renderGaps`, `renderPortfolio` | `GET /api/sessions/:id/results`, `POST …/decision`, `POST /api/research/:id`, `POST …/rfp`, `GET /api/reliability/:id` |
-| `data` | "Your data & connections" | `openData` | `POST`/`DELETE /api/private/applications`, `/api/private/talent` |
-| `log` | "Decision log" | `openLog`, `resume` | `GET /api/sessions`, `GET /api/log/export` |
-| `eval` | "Evaluation" | `openEval` | `GET /api/eval`, `GET /api/eval/blind-set`, `POST /api/eval/ratings` |
-
-The status bar (`renderStatus`, `GET /api/status`) shows data freshness, whether Claude is on, whether the Reliability API is connected, and the size of the private stack.
+Two read-only endpoints were added for this front end (`src/atlas.js`): `GET /api/sessions/:id/live-map` (the map during the conversation, with candidate threat models flagged as inferences) and `GET /api/sessions/:id/what-if?flip=templateId:stepId` (the results re-ranked with a crux flipped; nothing saved).
 
 ### How the conversation is driven
 
-The server owns the conversation. `src/elicitation.js` is a state machine; the client posts `{ text }`, `{ choice }` or `{ statuses }` to `/reply` and re-renders the whole session it gets back. Each turn in `session.turns` has `role` (`tool` or `funder`), `text`, and optionally `card` (`crux`, `template_confirm`, `summary`), `chips` (quick-reply buttons), `hint`, `followup` and `departure`. To change what is asked or in what order, change `src/elicitation.js` (rules A1 to A15 in `docs/elicitation-research.md`), not the client. To change how a turn looks, change `renderTurn`.
-
-"Demo persona" (`playDemo`) types a fictional funder's scripted answers through the same `/reply` endpoint, using `GET /api/sessions/:id/persona-next`; the pacing constants are in `playDemo`.
+The server owns the conversation. `src/elicitation.js` is a state machine. The client posts `{ text }`, `{ choice }` or `{ statuses }` to `/reply` and re-renders the session it gets back. To change what is asked, change `src/elicitation.js`. To change how a turn looks, change `questionHtml` in `public/js/dock.js`. After each reply the client fetches `/live-map`, so the map grows as the funder answers. The demo persona (`playDemo` in `main.js`) types the scripted answers through the same endpoint.
 
 ### Results payload (what `GET …/results` returns, built in `src/results.js`)
 
-`comparison` (first read against the tool), `map` (nodes and edges in four columns: beliefs, threat models, steps, options), `shortlist` and `gate_failed_close` (each item has `opportunity`, `gate.checks[]`, `fit.score`, `fit.paths[]`, `reliability[]`, research results), `fallback_used`, `gaps`, `portfolio`. The map is hand-drawn SVG (`renderMap`: stacked nodes, cubic edges); selecting a node filters the shortlist (`selectNode`, `connected`, `clearFilter`).
+- `comparison`, `map` (beliefs, threat models and steps; the client builds the option places itself from `shortlist` and `gate_failed_close`), `shortlist` and `gate_failed_close`.
+- Each item in those two lists has `opportunity`, `gate.checks[]`, `fit.score`, `fit.paths[]`, `reliability[]` and its research results.
+- Also `fallback_used`, `gaps`, `portfolio` and `templates`.
 
 ## What the interface must keep (these are the product, not decoration)
 
@@ -68,13 +65,10 @@ All applicant and funder text is untrusted. Everything interpolated into HTML go
 
 ## Known rough edges in the UI (fair game)
 
-- `app.js` is one long file with inline `style=""` attributes in places and whole-view re-renders, so the chat loses scroll position and focus on each reply unless handled.
-- The results view is long: comparison, map, shortlist, failed list, portfolio and gaps on one scrolling page. The shortlist column scrolls independently on wide screens.
-- Option cards are dense (gate checks, fit paths, claims, research, decision controls); research detail sits inside `<details>`.
-- The map can get tall with many options; it has keyboard support (Enter or Space on a node) but no zoom or pan.
-- The data, log and evaluation views are plain tables and forms.
-- "Run research" on an option takes about two minutes with Claude on and costs about $1.80; there is only a simple waiting state.
-- There are no front-end tests. The flow was checked by hand in a browser at desktop and phone widths, in light and dark themes.
+- The map is SVG with manual text wrapping (`wrapText` measures with the loaded fonts). Option titles are clamped to two lines on the map; the funder's words never are.
+- Long sessions make a tall words band; the camera follows the newest answer, and the minimap appears once you zoom in.
+- "Run research" takes about two minutes with Claude on and about $1.80; the sheet shows a deliberate waiting state and the option pulses on the map.
+- `scripts/ui-check.js` is the front-end test; there are no unit tests for `public/`.
 
 ## Constraints on how to change it
 

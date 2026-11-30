@@ -214,7 +214,7 @@ function nodeHtml(n, ctx) {
     case 'template': {
       const t = n.data;
       const sub = {
-        candidate: `Tool inference · match ${pct(t.score)}%`, confirmed: 'You said it fits', partly: 'You said it partly fits',
+        candidate: t.score > 0 ? `Tool inference · match ${pct(t.score)}%` : 'Tool inference · no overlap with your words', confirmed: 'You said it fits', partly: 'You said it partly fits',
         inferred_unconfirmed: 'Tool inference · unmarked', rejected: 'You said it does not fit',
       }[t.status] || t.status;
       const label = t.template === 'own-chain' ? 'Your own chain' : sub;
