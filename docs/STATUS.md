@@ -1,6 +1,6 @@
 # Status
 
-> **Branch `claude/overnight-a-console` (Version A, "Console"), overnight 29–30 Nov 2026.** A rebuilt front end in the manner of a SaaS dashboard: left navigation, Overview, Thesis (conversation with a live thesis panel), Pipeline with a detail page per opportunity, Map, Portfolio, Gaps, Decisions, Evaluation, and Data and connections, plus a command palette. Plain ES modules in `public/js/`, CSS in `public/css/`, fonts vendored in `public/vendor/`; no build step, no framework. Engine changes are additive only: `src/console.js` and three read-only endpoints (`GET /api/sessions/:id/pipeline`, `/overview`, `/opportunities/:oid`), with tests in `test/console.test.js`. Run `node scripts/ui-check.js` to play the demo persona end to end and save screenshots to `docs/overnight/shots/`. See `docs/overnight/REVIEW.md` for the hand-over.
+> **Branch `claude/overnight-a-console` (Version A, "Console"), overnight 29–30 Nov 2026.** A rebuilt front end in the manner of a SaaS dashboard: left navigation, Overview, Thesis (conversation with a live thesis panel), Pipeline with a detail page per opportunity, Map, Portfolio, Gaps, Decisions, Evaluation, and Data and connections, plus a command palette. Plain ES modules in `public/js/`, CSS in `public/css/`, fonts vendored in `public/vendor/`; no build step, no framework. Engine changes are additive only: `src/console.js` and three read-only endpoints (`GET /api/sessions/:id/pipeline`, `/overview`, `/opportunities/:oid`), thesis naming (`POST /api/sessions/:id/name`), research progress, a few added fields (`others_likely`, `best.evidence`, a pushback's `source_author`) and 400 answers for callers' mistakes, all tested in `test/console.test.js` (36 tests in all). Run `node scripts/ui-check.js` to play the demo persona end to end and save screenshots to `docs/overnight/shots/`. See `docs/overnight/REVIEW.md` for the hand-over.
 
 Last updated: 30 Nov 2026, session 4 (Claude Code cloud session): `main` created as the trunk from the fully merged working branches, and `docs/CONTEXT.md` added as the hand-over for UI, UX and front-end work by another model. Session 3 was the first test of every Claude path with a real key; session 2 added the research agents, portfolio and evaluation.
 
@@ -106,7 +106,7 @@ Defaults were chosen for each of these so work could carry on.
 Defaults were chosen so work could carry on.
 
 - **A1. Pick a version.** This branch is one of several overnight versions; nothing here is on `main`. To ship it, merge `claude/overnight-a-console` (front end in `public/`, additive engine changes listed in `docs/overnight/REVIEW.md`).
-- **A2. The `src/ranking.js` wording fix** (track-record reason no longer says "verified" when a signal comes from tool research) is the only change to existing engine output. It is a string change; keep it whichever front end you choose.
+- **A2. Changes to existing engine output** are few and small; keep them whichever front end you choose. The `src/ranking.js` track-record reason no longer says "verified" when a signal comes from tool research. The server now answers a body that is not valid JSON, and `/api/v1/match` without a `statements` array, with 400 and a plain reason (was 500, and all-zero matches), and error bodies no longer echo the internal `_code` field.
 - **A3. Build step.** Default: none. Fourteen ES modules load without bundling; on a slow connection a bundle would save a few round trips. Not worth it for the demo.
 - **A4. Saved pipeline views** are stored in the browser. Default: fine for one grantmaker per machine; a shared team would want them on the server.
 - **A5. Fonts.** Inter, Source Serif 4 (italic, for the funder's words) and JetBrains Mono are vendored under the SIL Open Font License; about 340 KB.
@@ -116,9 +116,10 @@ Defaults were chosen so work could carry on.
   - "Nothing over £150k" and "no lab-funded orgs" were recorded but not applied as filters.
   - Size fit gives full marks to asks far below the typical grant (a $5k ask against a $40k typical grant scores 100), which helps tiny asks reach the top of the shortlist.
   - The goal statement does not feed into fit, so a goal about audits and compute governance did not pull those options forward.
-- **A6. Engine findings from the overnight usability test** (a tester with their own thesis on concentration of power, Claude off). None changed here, because the engine stays shared between versions; each is a candidate for the next engine session:
-  - No concentration-of-power threat model in the library, so that funder's main worry matched nothing above 28%. The Console now says so plainly at the threat-model step and points to "use my own chain".
-  - "£25k to £100k, typically about £40k" was read as dollars, and the typical figure was missed; a typed correction then changed the range unexpectedly (`parseGrantSize` in `src/elicitation.js`).
-  - "Nothing over £150k" and "no lab-funded orgs" were recorded but not applied as filters.
-  - Size fit gives full marks to asks far below the typical grant (a $5k ask against a $40k typical grant scores 100), which helps tiny asks reach the top of the shortlist.
-  - The goal statement does not feed into fit, so a goal about audits and compute governance did not pull those options forward.
+- **A7. Engine findings from the overnight rehearsal** (a reviewer playing someone who builds automated grantmaking software). Not changed here, for the same reason:
+  - Keyword matches decide "Addresses" (an animal-welfare purchase study sits on a scheming step). The Console now shows the keywords under each Pipeline row; Claude tagging would fix the cause.
+  - "Partly supported" is often earned by a public record of a paper the applicant cites that does not name the applicant.
+  - A claim that is only a GitHub link is marked "No checkable reference in the claim".
+  - The back-test scores the gate without the small-ask exception; the Console says so, and that those grants delivered at about the base rate (22 of 38). A back-test run with the exception would settle it.
+  - `/api/v1/match` misses close paraphrases ("deceive their developers to avoid being shut down" scores 0) and gives no "no match" signal for worries outside the library.
+  - A private upload's gate reason says "(platform field)".
