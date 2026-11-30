@@ -28,7 +28,7 @@ No build step and no framework: plain ES modules in `public/js/`, CSS in `public
 
 - `src/console.js` and three read-only endpoints: `GET /api/sessions/:id/pipeline` (every close match as a compact row), `/overview` (the Overview's figures), `/opportunities/:oid` (one option in full). Tests in `test/console.test.js`.
 - `GET /api/research/:id` gains a `progress` field (current stage and stages done) so the two-minute research wait shows real progress. `src/research/runner.js` reports stages; nothing else in the research path changed.
-- `src/server.js` serves `.woff2`, `.txt`, `.md`, `.webm` and `.png` with the right types.
+- `src/server.js` serves `.woff2`, `.txt`, `.md`, `.webm` and `.png` with the right types, and gzips text responses over 2 KB when the browser accepts it (the results payload drops from about 450 KB to 75 KB).
 - One wording fix in `src/ranking.js`: the track-record reason said "N verified signals" even when one was a claim supported by tool research, which broke the rule that tool research is never called verified. It now says "track-record signals" and notes when tool research counts.
 - `npm test`: 32 tests, all pass.
 

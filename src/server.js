@@ -2,6 +2,7 @@
 // Run: npm start  (PORT defaults to 3000)
 import { createServer } from 'node:http';
 import { createHash, timingSafeEqual } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 import { readFileSync, statSync, existsSync } from 'node:fs';
 import { join, extname, normalize } from 'node:path';
 import { ROOT } from './cache.js';
@@ -100,8 +101,17 @@ function results(s) {
 // ---------- HTTP plumbing ----------
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.csv': 'text/csv', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.webm': 'video/webm', '.png': 'image/png' };
 function send(res, code, body, type = 'application/json') {
-  res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' });
-  res.end(type === 'application/json' ? JSON.stringify(body) : body);
+  let payload = type === 'application/json' ? JSON.stringify(body) : body;
+  const headers = { 'content-type': type, 'cache-control': 'no-store' };
+  // Compress text responses when the client accepts it (results payloads are a few hundred KB; demos may run on poor wifi).
+  const accepts = /\bgzip\b/.test(res.req?.headers?.['accept-encoding'] || '');
+  if (accepts && !/woff2|png|webm/.test(type) && Buffer.byteLength(payload) > 2048) {
+    payload = gzipSync(payload);
+    headers['content-encoding'] = 'gzip';
+    headers.vary = 'accept-encoding';
+  }
+  res.writeHead(code, headers);
+  res.end(payload);
 }
 async function body(req) {
   let data = '';
