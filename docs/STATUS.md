@@ -1,8 +1,16 @@
 # Status
 
-Last updated: 30 Nov 2026, session 4 (Claude Code cloud session): `main` created as the trunk from the fully merged working branches, and `docs/CONTEXT.md` added as the hand-over for UI, UX and front-end work by another model. Session 3 was the first test of every Claude path with a real key; session 2 added the research agents, portfolio and evaluation.
+Last updated: 30 Nov 2026, 03:10 PST, overnight session C1 "Atlas" (branch `claude/overnight-c1-atlas`, Claude Code cloud session). This branch is one of several overnight front-end versions; its review notes are in `docs/overnight/REVIEW.md`, its design in `docs/overnight/DESIGN.md` and its log in `docs/overnight/LOG.md`. Nothing here has been pushed to `main`.
 
 - **Branches (30 Nov)**: `main` now holds everything; `ccr-e2e99024-aueulw` and `ccr-claude-key-test` are fully contained in it and can be deleted. The deploy workflow runs on pushes to `main` (and still to `ccr-e2e99024-aueulw`).
+
+## This branch: C1 Atlas (overnight, 30 Nov 2026)
+
+- **Front end rebuilt map-first.** `public/app.js` is replaced by ES modules in `public/js/`: one pannable SVG canvas with four bands (the funder's words, threat models, steps, funding options). The conversation is docked to it. Option, step, threat-model, gap and first-read sheets open beside it, with a synchronised shortlist, five lenses (routes, money, evidence, gaps, decisions), a what-if crux flip, and a guided vertical layout on phones. Fonts (Inter, Newsreader) are vendored under `public/vendor/`. There is still no framework and no build step.
+- **Engine changes, additive only:** `src/atlas.js` with `GET /api/sessions/:id/live-map` and `GET /api/sessions/:id/what-if`. Decisions may also carry `what_if`, and `/rfp` may name a gap by `template` and `step`. There are MIME types for fonts, and a cache header on `/vendor/`. `npm test`: 33 pass (4 new). No changes to `config/` or `data/`. Details are in `docs/integration.md`.
+- **Checks:** `npm run ui-check` plays the persona through the UI to an exported decision log. It then screenshots every stage and view at 1440×900 and 390×844 in light and dark, including an own-chain session, and fails on any console error, failed request or sideways scroll. It passes at every commit. `scripts/walkthrough.js` records a 1440×900 video of the demo.
+- **Reviews during the night:** three independent design reviews of the screenshots, one accessibility audit (axe-core plus keyboard), and one rendering-safety and bug review. Their findings were acted on (see `docs/overnight/LOG.md`). Contrast of every text and badge colour pair is at least 4.5:1 in both themes.
+- **Local residue:** the UI check and the reviews create sessions in `data/local/sessions/` (git-ignored). The log panel lists sessions abandoned at the first question as a count. Clear the folder before a live demo on this machine if you want an empty log.
 
 ## Current facts
 
@@ -65,7 +73,9 @@ Last updated: 30 Nov 2026, session 4 (Claude Code cloud session): `main` created
 | Measured: this Claude Code session's usage report at 23:36 UTC on 29 Nov (sessions 1 and 2 ran in the same session) | **$40.25** |
 | Modal hosting | small continuous charge while `min_containers=1`; see `docs/deploy.md` |
 | Claude Code session 4 (branch tidy-up and context doc) | roughly $2 to $4, estimated; not measured |
-| **Running total** | **about $62 to $74** (measured $40.25 + $9.10, plus the session 3 and 4 estimates), plus hosting |
+| Claude Code overnight session C1 Atlas (30 Nov, 00:00 to 07:00 PST: one long session plus about seven review and audit subagents of 85k to 220k tokens each) | roughly $40 to $80, estimated from token volume at Opus list prices; not measured |
+| Anthropic API calls made by the app in the C1 session | $0 so far (developed with the key unset) |
+| **Running total** | **about $102 to $154** (measured $40.25 + $9.10, plus the session 3, 4 and C1 estimates), plus hosting |
 
 ## In progress
 
@@ -79,6 +89,14 @@ Nothing half-done. Next steps, in priority order:
 6. Some gap-evidence queries still return loosely related papers; tighten them as they are spotted (the UI says "check relevance").
 
 ## Waiting on Alex
+
+**From the C1 Atlas overnight session** (defaults chosen, work carried on):
+
+- A. **Which front end to ship.** This branch replaces `public/` entirely. Default: leave `main` untouched. Merging the branch would change the hosted demo on the next deploy.
+- B. **Stale local sessions.** The UI check creates demo and empty sessions in `data/local/sessions/`. Default: left in place (git-ignored); the log hides empty ones. Clear the folder before a demo on this machine if you prefer a clean log.
+- C. **Build step.** Not needed: the canvas is plain SVG and ES modules. No framework was added.
+- D. **Decisions made during a what-if preview** now carry a `what_if` field. The evaluation module does not use it yet. Decide whether overrides made under a preview should count in the override analysis (default: counted as before).
+
 
 **To go live on Modal (about 5 minutes, steps in `docs/deploy.md`):** add GitHub repository secrets `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET`; create the Modal secret `thesismap` with `THESISMAP_PASSWORD` and `THESISMAP_ANTHROPIC_API_KEY`; then run the "Deploy to Modal" workflow.
 
