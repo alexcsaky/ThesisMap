@@ -310,7 +310,7 @@ function nodeHtml(n, ctx) {
       const bits = [`${n.count} option${n.count === 1 ? '' : 's'}`];
       if (n.failedGroup) bits.push('shown for contrast; routes on hover');
       else if (n.count) bits.push(`${n.passing} pass${n.passing === 1 ? 'es' : ''} the gate`);
-      if (n.gapHere) bits.push('and a gap');
+      if (n.gapHere) bits.push(n.gapCount > 1 ? `and ${n.gapCount} gaps` : 'and a gap');
       return `<rect class="x-hit" width="${w}" height="${h}" rx="8"/>
         ${n.failedGroup ? '<circle class="x-dot fail" cx="0" cy="17" r="5.5"/>' : `<circle class="x-dot" cx="0" cy="17" r="5.5" style="stroke:${tmColour(n.template)}"/>`}
         <text class="x-label" x="14" y="21">${tspans(n.lines, 14, 16)}</text>

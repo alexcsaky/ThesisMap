@@ -239,7 +239,7 @@ export function layout(p) {
       const label = sid === 'failed' ? 'Close fits that failed the quality gate' : step ? `Via “${step.own ? step.data.description || step.data.text : step.data.text}”` : 'Other options';
       const tlines = step?.own ? wrapText(label, '650 12px "Inter Variable", sans-serif', B.options.w - 24) : clampLines(wrapText(label, '650 12px "Inter Variable", sans-serif', B.options.w - 24), 2);
       const th = 14 + tlines.length * 16 + 18;
-      const tn = put({ id: `x:${sid}`, kind: 'terminal', band: 'options', x: B.options.x, y: top, w: B.options.w, h: th, lines: tlines, sid, template: step?.template, count: opts.length, passing, gapHere, failedGroup: sid === 'failed' });
+      const tn = put({ id: `x:${sid}`, kind: 'terminal', band: 'options', x: B.options.x, y: top, w: B.options.w, h: th, lines: tlines, sid, template: step?.template, count: opts.length, passing, gapHere, gapCount: all.filter((e) => e.kind === 'gap').length, failedGroup: sid === 'failed' });
       if (step) links.push({ id: `${sid}>${tn.id}`, kind: 'bundle', from: sid, to: tn.id, template: step.template, count: opts.length, passing, gapHere });
       let y = top + th + 8;
       for (const e of list) {
@@ -252,7 +252,7 @@ export function layout(p) {
           for (const pth of e.paths) links.push({ id: `${pth.sid}>${n.id}`, kind: 'addresses', from: pth.sid, to: n.id, weight: pth.w, passed: r.gate.passed, template: byId[pth.sid].template, intervention: pth.pth.intervention_name, primary: pth === e.best });
         } else {
           const g = e.g;
-          const n = put({ id: `g:${g.template}:${g.step}`, kind: 'gap', band: 'options', x: B.options.x + 14, y, w: B.options.w - 14, h: e.h, lines: e.lines, g, gapIndex: results.gaps.indexOf(g), group: tn.id });
+          const n = put({ id: `g:${g.template}:${g.step}:${results.gaps.indexOf(g)}`, kind: 'gap', band: 'options', x: B.options.x + 14, y, w: B.options.w - 14, h: e.h, lines: e.lines, g, gapIndex: results.gaps.indexOf(g), group: tn.id });
           links.push({ id: `${e.sid}>${n.id}`, kind: 'gap', from: e.sid, to: n.id, template: byId[e.sid].template });
         }
         y += e.h + 8;

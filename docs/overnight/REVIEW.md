@@ -1,6 +1,6 @@
 # C1 Atlas: review notes for Alex
 
-Branch `claude/overnight-c1-atlas`. Draft written at 01:50 PST; final version at hand-over.
+Branch `claude/overnight-c1-atlas`. Final, 30 Nov 2026, 06:20 PST.
 
 ## What this version is
 
@@ -14,6 +14,12 @@ npm install
 npm start            # http://localhost:3000, no key needed
 npm run ui-check     # optional: plays the demo persona through the UI, saves screenshots (about 4 minutes)
 ```
+
+## What to look at first
+
+- `docs/overnight/walkthrough.webm`: the demo persona at 1440×900, 104 s, recorded by `npm run walkthrough`.
+- `docs/overnight/shots/`: every stage and view, desktop and phone, light and dark, in demo order (index in `shots/README.md`).
+- `docs/overnight/DESIGN.md` (point of view, layout, type, colour, the three moments) and `docs/overnight/LOG.md` (every cycle, with the independent reviews and what was done about them).
 
 ## Two-minute demo script
 
