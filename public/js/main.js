@@ -90,14 +90,11 @@ function renderRail() {
   const st = state.status;
   const theme = document.documentElement.dataset.theme || 'auto';
   $('#rail-foot').innerHTML = st ? `
-    <div class="row"><span class="dot on"></span><span>${st.data.count} open opportunities · Manifund ${st.data.sources?.manifund?.count ?? 0}, grantmaking.ai ${st.data.sources?.grantmaking_ai?.count ?? 0}</span></div>
-    <div class="row"><span class="dot"></span><span>Data fetched ${esc(dateTime(st.data.generated_at))}</span></div>
-    <div class="row"><span class="dot ${st.llm.enabled ? 'on' : ''}"></span><span title="${esc(st.llm.reason || st.llm.model || '')}">Claude ${st.llm.enabled ? 'on' : 'off · deterministic rules'}</span></div>
-    <div class="row"><span class="dot ${st.reliability.configured ? 'on' : ''}"></span><span title="${esc(st.reliability.note)}">Reliability API ${st.reliability.configured ? 'connected' : 'not connected'}</span></div>
-    <div class="row"><span class="dot ${st.private.applications || st.private.talent ? 'on' : ''}"></span><span>Private stack: ${st.private.applications} applications, ${st.private.talent} people · local</span></div>
+    <div class="row"><span class="dot on"></span><span title="Manifund ${st.data.sources?.manifund?.count ?? 0}, grantmaking.ai ${st.data.sources?.grantmaking_ai?.count ?? 0}"><b class="num">${st.data.count}</b> open opportunities · data ${esc(new Date(st.data.generated_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}</span></div>
+    <div class="row svc"><span title="${esc(st.llm.reason || st.llm.model || '')}"><span class="dot ${st.llm.enabled ? 'on' : ''}"></span> Claude ${st.llm.enabled ? 'on' : 'off'}</span><span title="${esc(st.reliability.note)}"><span class="dot ${st.reliability.configured ? 'on' : ''}"></span> Reliability ${st.reliability.configured ? 'on' : 'off'}</span><a href="#/custody" title="Private stack, held on this machine: ${st.private.applications} applications, ${st.private.talent} people"><span class="dot ${st.private.applications || st.private.talent ? 'on' : ''}"></span> Private ${st.private.applications + st.private.talent}</a></div>
     <div class="theme-switch" role="group" aria-label="Theme">${['auto', 'light', 'dark'].map((t) => `<button type="button" data-theme="${t}" aria-pressed="${theme === t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>` : '';
   $$('#rail-foot [data-theme]').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.theme)));
-  $('#btn-demo').textContent = state.demo ? 'Stop demo' : 'Play demo funder';
+  $('#btn-demo').textContent = state.demo ? 'Stop demo' : 'Play demo';
 }
 
 function setTheme(t) {

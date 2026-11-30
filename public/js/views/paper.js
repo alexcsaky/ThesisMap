@@ -168,7 +168,7 @@ function decisionHtml(x) {
       <button class="btn${last?.decision === 'maybe' ? ' sel' : ''}" type="button" data-decide="maybe">Hold for discussion</button>
       <button class="btn${last?.decision === 'pass' ? ' sel' : ''}" type="button" data-decide="pass">Decline</button>
     </div>
-    <div class="fields no-print"><label class="sr" for="dec-amount">Amount</label><input id="dec-amount" inputmode="numeric" placeholder="Amount, e.g. 40k" value="${last?.amount ? esc(String(last.amount)) : ''}">
+    <div class="fields no-print"><label class="sr" for="dec-amount">Amount</label><input id="dec-amount" inputmode="numeric" placeholder="Amount, e.g. 40k" value="${last?.amount ? esc(Math.round(last.amount).toLocaleString('en-GB')) : ''}">
       <label class="sr" for="dec-note">Reason</label><input id="dec-note" placeholder="Reason, in your words (recorded verbatim)"></div>
     <div class="record">${all.length ? all.map((d) => `<div>Minuted ${esc(dateTime(d.at))}: <span class="decided-tag ${esc(d.decision)}">${esc(d.decision)}</span>${d.amount ? ` <b class="num">${money(d.amount)}</b>` : ''}${d.note ? ` · <span class="quote">“${esc(d.note)}”</span>` : ''}</div>`).join('') : 'No decision minuted yet. Each decision is minuted with the state of the evidence at that moment.'}</div>
   </div>`;

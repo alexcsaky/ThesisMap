@@ -171,7 +171,8 @@ async function runViews(page, cur, ctxName, first, sessionId) {
     await page.click('[data-decide="fund"]');
     await page.waitForFunction(() => window.thesismap.state.session.decisions.length >= 1, null, { timeout: 10_000 });
     await page.idle();
-    await shoot(page, ctxName, '04', 'paper');
+    await page.waitForTimeout(3400); // let the confirmation toast clear
+    await shoot(page, ctxName, '04b', 'paper-decision');
   });
   await step('allocation', async () => { ph.allocation = await visit(page, cur, ctxName, '05', 'allocation', '#/allocation'); });
   await step('allocation-scenario', () => optionalClick(page, cur, ctxName, '05b', 'allocation-scenario', '.scen-picker button', ph.allocation));
