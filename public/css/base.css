@@ -45,6 +45,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 [hidden] { display: none !important; }
 
-p a:not(.btn), li a:not(.btn):not(.pop-item) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
-p a:not(.btn):hover, li a:not(.btn):hover { text-decoration-color: currentColor; }
+p a:not(.btn) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+p a:not(.btn):hover { text-decoration-color: currentColor; }
 .sr-only:focus { position: fixed; top: 8px; left: 8px; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; white-space: normal; padding: 8px 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--accent); border-radius: 6px; z-index: 1000; }
