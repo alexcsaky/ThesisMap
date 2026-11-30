@@ -15,6 +15,9 @@ export function evidenceOf(r, dataAsOf = null) {
     gate_passed: !!r.gate?.passed,
     gate_checks: { pass: count('pass'), fail: count('fail'), unknown: count('unknown'), not_applicable: count('n/a') },
     failed_checks: checks.filter((c) => c.result === 'fail' || c.result === 'unknown').map((c) => c.label),
+    // A track-record check passed without any verified signal (the small-ask rule): a waiver, not a verified record.
+    waived_checks: checks.filter((c) => c.id === 'track' && c.result === 'pass' && !(r.gate?.verified_signals || []).length).map((c) => c.label),
+    min_ask: o.amount?.min ?? o.amount?.ideal ?? null,
     fit: typeof r.fit?.score === 'number' ? +r.fit.score.toFixed(3) : null,
     fallback: !!r.fallback,
     verified_records: verified,

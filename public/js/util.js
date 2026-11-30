@@ -80,3 +80,12 @@ export function jumpTo(id) {
   if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
   t.focus({ preventScroll: true });
 }
+
+// Diligence result in one vocabulary: passed, passed with waiver (small-ask rule, nothing verified), failed.
+export function gateLabel(gate) {
+  if (!gate.passed) return { text: 'Failed', short: 'failed', cls: 'fail' };
+  return checkCounts(gate).waived ? { text: 'Passed with waiver', short: 'passed with waiver', cls: 'unknown' } : { text: 'Passed', short: 'passed', cls: 'pass' };
+}
+// Research methods in plain language.
+export const METHOD = { rules: 'pattern rules', llm: 'Claude', 'llm+web': 'Claude with web search', 'llm+keywords': 'Claude and keywords', web: 'web search', none: 'not run' };
+export const method = (m) => METHOD[m] || String(m || '').replace(/_/g, ' ');

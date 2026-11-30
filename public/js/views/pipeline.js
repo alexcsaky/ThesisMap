@@ -1,6 +1,6 @@
 // 03 Pipeline: the funnel from every open opportunity to the shortlist, a dense sortable table, and the
 // alignment map from the funder's own words to options. Diligence (the gate) and alignment (fit) stay separate.
-import { $, $$, esc, link, money, dateOnly, dateTime, pips, plural, skeleton, checkSummary, api } from '../util.js';
+import { $, $$, esc, link, money, dateOnly, dateTime, pips, plural, skeleton, checkSummary, api, gateLabel } from '../util.js';
 import { state, decisionFor, loadResults } from '../state.js';
 
 let el = null;
@@ -66,8 +66,8 @@ function tableHtml(list, failed = false) {
         <td data-l="Opportunity"><a class="t-title" href="#/paper/${encodeURIComponent(x.id)}">${esc(o.title)}</a>
           <span class="sub">${esc(o.who?.org?.name || o.who?.name || 'Applicant not named')} · ${o.private ? '<span class="st priv">your data · local</span>' : esc(o.source_label)}${x.fallback ? ' · <b style="color:var(--fail)">possibly low quality, but the only close match</b>' : ''}</span></td>
         <td data-l="Ask" class="r num nowrap">${money(o.amount?.min)}${o.amount?.ideal && o.amount.ideal !== o.amount.min ? `<span class="sub">to ${money(o.amount.ideal)}</span>` : ''}</td>
-        <td data-l="Diligence"><span class="dili">${pips(g.checks, g)} <span class="st ${g.passed ? 'pass' : 'fail'}">${g.passed ? 'passed' : 'failed'}</span></span><span class="sub">${esc(checkSummary(g))}${g.little_public_record ? ' · little public record' : ''}</span></td>
-        <td data-l="Mandate fit" class="r"><span class="score">${Math.round(x.fit.score * 100)}</span><span class="meter" aria-hidden="true"><i style="width:${Math.min(100, Math.round(x.fit.score * 100))}%"></i></span>${top ? `<span class="sub">${esc(top.step_label)}</span>` : ''}</td>
+        <td data-l="Diligence"><span class="dili">${pips(g.checks, g)} <span class="st ${gateLabel(g).cls}">${gateLabel(g).short}</span></span><span class="sub">${esc(checkSummary(g))}${g.little_public_record ? ' · little public record' : ''}</span></td>
+        <td data-l="Mandate fit" class="r"><span class="score">${Math.round(x.fit.score * 100)}</span><span class="meter" aria-hidden="true"><i style="width:${Math.min(100, Math.round(x.fit.score * 100))}%"></i></span>${top ? `<span class="sub">Step: ${esc(top.step_label)}</span>` : ''}</td>
         <td data-l="Representations"><span class="num">${verifiedCount(o)} verified · ${statedCount(o)} stated</span><span class="sub">${!t ? 'not researched' : [t.supported ? `${t.supported} supported by research` : '', t['partly supported'] ? `${t['partly supported']} partly` : '', t.contradicted ? `<b style="color:var(--fail)">${t.contradicted} contradicted</b>` : ''].filter(Boolean).join(', ') || 'research could not confirm any claim'}</span></td>
         <td data-l="Closes" class="num nowrap">${o.closes_at ? esc(dateOnly(o.closes_at)) : '<span class="muted">no deadline</span>'}</td>
         <td data-l="Decision">${d ? `<span class="decided-tag ${esc(d.decision)}">${esc(d.decision)}</span>${d.amount ? `<span class="sub num">${money(d.amount)}</span>` : ''}` : '<span class="muted">—</span>'}</td>
@@ -95,7 +95,7 @@ function paint() {
     <div><div class="k">Screened</div><div class="v">${c.total}</div><div class="l">open opportunities considered</div></div>
     <div><div class="k">Within constraints</div><div class="v">${c.total - c.excluded}</div><div class="l">${c.excluded ? `${c.excluded} excluded by your constraints` : (state.session.funder.constraints?.applied || []).length ? `<span title="${esc(state.session.funder.constraints.applied.join('; '))}">none excluded by your ${state.session.funder.constraints.applied.length === 1 ? 'constraint' : `${state.session.funder.constraints.applied.length} constraints`}</span>` : 'no constraints set'}</div></div>
     <div><div class="k">Close to mandate</div><div class="v">${c.close_matches}</div><div class="l">mandate fit ${thr != null ? `${Math.round(thr * 100)} or more` : 'above the threshold'}</div></div>
-    <div><div class="k">Pass diligence</div><div class="v">${c.passing_close}</div><div class="l">of the close matches pass every check</div></div>
+    <div><div class="k">Pass diligence</div><div class="v">${c.passing_close}</div><div class="l">of the close matches pass diligence${R.shortlist.some((x) => gateLabel(x.gate).cls === 'unknown') ? ', some by the small-ask waiver' : ''}</div></div>
     <div><div class="k">In pipeline</div><div class="v">${R.shortlist.length}</div><div class="l">${R.fallback_used ? 'closest fits, flagged' : 'best aligned of those passing'}</div></div>
     <div><div class="k">Decided</div><div class="v">${decidedIds.size}</div><div class="l">${decidedIds.size ? 'recorded in the minutes' : 'decisions are taken on each paper'}</div></div>
   </div>
@@ -105,7 +105,7 @@ function paint() {
     <button type="button" data-tab="map" aria-pressed="${tab === 'map'}">Mandate map</button>
   </div>
   ${filter ? `<div class="banner info" style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><span>Showing opportunities connected to ${esc(filter.label)}.</span><button class="btn sm" type="button" id="fclear">Show the whole pipeline</button></div>` : ''}
-  ${tab === 'map' ? `<p class="plain" style="margin-bottom:10px">From the funder's own words, through the threat models and their steps, to the opportunities. The top ${state.results.map.nodes.filter((n) => n.kind === 'option').length} of the pipeline are drawn. Select any box to filter the pipeline. <b>Dashed steps</b> are where the mandate departs from the consensus view; <b>dashed red options</b> failed diligence.</p><div class="map-box" id="map" tabindex="0" role="region" aria-label="Mandate map; scrolls sideways on small screens"></div><div style="height:24px"></div>` : ''}
+  ${tab === 'map' ? `<p class="plain" style="margin-bottom:10px">From the funder's own words, through the threat models and their steps, to the opportunities. The top ${state.results.map.nodes.filter((n) => n.kind === 'option').length} of the pipeline are drawn. Select any box to filter the pipeline. <b>Dashed steps</b> are where the mandate departs from the consensus view${R.map.nodes.some((n) => n.kind === 'option' && (n.fallback || !n.passed)) ? '; <b>dashed red options</b> failed diligence' : ''}.</p><div class="map-box" id="map" tabindex="0" role="region" aria-label="Mandate map; scrolls sideways on small screens"></div><div style="height:24px"></div>` : ''}
   <div class="stages" role="group" aria-label="Committee stage">${STAGES.map(([k, t]) => `<button type="button" data-stage="${k}" aria-pressed="${stage === k}"><span>${esc(t)}</span><b class="num">${stageCount[k]}</b></button>`).join('')}</div>
   <div class="sec-head" style="margin-top:${tab === 'map' ? 8 : 0}px"><span class="no">A</span><h2>In the pipeline</h2><span class="aside">${plural(list.length, 'opportunity', 'opportunities')}${filter ? ' (filtered)' : ''} · sorted by ${esc({ rank: 'rank', title: 'name', ask: 'ask', dili: 'diligence', fit: 'mandate fit', reps: 'representations', closes: 'closing date' }[sort.key])}</span></div>
   ${tableHtml(list)}
@@ -171,7 +171,9 @@ function drawMap(map) {
   const COLS = [{ x: 8, w: 236, title: "The funder's words" }, { x: 290, w: 170, title: 'Threat models' }, { x: 506, w: 196, title: 'Steps' }, { x: 748, w: 252, title: 'Opportunities' }];
   const maxLines = [16, 3, 3, 3], chars = [38, 25, 29, 38];
   const ys = [36, 36, 36, 36], pos = {};
-  for (const n of [...map.nodes].sort((a, b) => a.col - b.col)) {
+  // Words with no path to a threat model (for example a bare "It doesn't differ.") add nothing to the map.
+  const linked = new Set(map.edges.flatMap((e) => [e.from, e.to]));
+  for (const n of [...map.nodes].filter((x) => x.kind !== 'belief' || linked.has(x.id)).sort((a, b) => a.col - b.col)) {
     const c = n.col;
     const label = n.kind === 'belief' ? `“${n.text}”` : n.kind === 'option' ? `${n.rank}. ${n.text}` : n.text;
     let lines = wrap(label, chars[c]);

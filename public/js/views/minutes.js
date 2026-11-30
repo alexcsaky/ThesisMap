@@ -92,9 +92,11 @@ function evidenceHtml(d) {
       <li class="muted">Full evidence snapshot not recorded for this decision (taken before snapshots were kept).</li></ul>`;
   }
   const g = ev.gate_checks || {};
-  const counts = [`${g.pass ?? 0} pass`, `${g.fail ?? 0} fail`, `${g.unknown ?? 0} unknown`].concat(g.not_applicable ? [`${g.not_applicable} n/a`] : []).join(' · ');
+  const w = (ev.waived_checks || []).length;
+  const counts = [`${(g.pass ?? 0) - w} pass`].concat(w ? [`${w} waived (small ask)`] : [], g.fail ? [`${g.fail} fail`] : [], g.unknown ? [`${g.unknown} unknown`] : []).join(' · ');
   return `<ul class="min-ev-list">
-    <li>${ev.gate_passed ? '<span class="st pass">diligence passed</span>' : '<span class="st fail">diligence failed</span>'} <span class="muted tnum">${esc(counts)}</span></li>
+    <li>${ev.gate_passed ? (w ? '<span class="st unknown">diligence passed with waiver</span>' : '<span class="st pass">diligence passed</span>') : '<span class="st fail">diligence failed</span>'} <span class="muted tnum">${esc(counts)}</span></li>
+    ${w && ev.min_ask && d.amount && d.amount > ev.min_ask ? `<li style="color:var(--caution)">Diligence tested the minimum ask, ${esc(moneyFull(ev.min_ask))}; the decision is for ${esc(moneyFull(d.amount))}.</li>` : ''}
     ${ev.failed_checks?.length ? `<li><span class="muted">Not passed:</span> ${esc(ev.failed_checks.join('; '))}</li>` : ''}
     <li class="tnum">Fit ${ev.fit != null ? Math.round(ev.fit * 100) : '—'} <span class="muted">· ${esc(rank)}</span></li>
     <li class="tnum">${plural(ev.verified_records ?? 0, 'verified record')} · ${plural(ev.applicant_claims ?? 0, 'applicant claim')}</li>

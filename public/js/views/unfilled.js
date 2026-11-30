@@ -46,13 +46,13 @@ function paint() {
   ${gaps.length ? gaps.map((g, i) => `
   <article class="tor" aria-labelledby="gap-${i}">
     <div>
-      <div class="ref">Unfilled mandate ${i + 1} · ${esc(g.template_name)} · ${esc(g.step_label)}</div>
+      <div class="ref">Unfilled mandate ${i + 1} · missing kind of work: ${esc(g.intervention_name.toLowerCase())} · on the step “${esc(g.step_label)}” (${esc(g.template_name)})</div>
       <h2 id="gap-${i}">${esc(g.title)}</h2>
       <p class="doc-body" style="font-size:15px">${esc(g.what)}</p>
       <p class="small"><b>Why it is unfilled.</b> ${esc(g.why_gap)}${(() => { const n = state.results.shortlist.filter((x) => x.fit.paths.some((p) => p.template === g.template && p.step === g.step)).length; return n ? ` The pipeline does hold ${n} ${n === 1 ? 'opportunity' : 'opportunities'} on this step through other kinds of work; what is missing is ${esc(g.intervention_name.toLowerCase())}.` : ''; })()}</p>
       <div class="kicker" style="margin:14px 0 4px">Draft terms of reference</div>
       <ol>${g.first_steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
-      <dl class="facts"><dt>Indicative cost</dt><dd>${esc(g.cost)}</dd><dt>Who could do it</dt><dd>${esc(g.profile)}</dd><dt>Supply now</dt><dd class="num">${g.supply_passing} open options pass diligence (${g.supply_any} including those that fail)</dd></dl>
+      <dl class="facts"><dt>Indicative cost</dt><dd>${esc(g.cost)}</dd><dt>Who could do it</dt><dd>${esc(g.profile)}</dd><dt>Supply now</dt><dd class="num">${g.supply_passing} open ${g.supply_passing === 1 ? 'option passes' : 'options pass'} diligence; ${g.supply_any} in all, counting those that fail</dd></dl>
       <div style="margin-top:14px" class="no-print"><button class="btn sm" type="button" data-rfp="${i}" aria-describedby="gap-${i}">${drafts[i] ? 'Redraft the request for proposals' : 'Draft a request for proposals'}</button></div>
       ${drafts[i] ? `<pre class="rfp"><b>${esc(drafts[i].title)}</b>\n\n${esc(drafts[i].body).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}</pre><p class="plain" style="margin-top:4px">${esc(drafts[i].method)}. A draft for the committee to edit.</p>` : ''}
     </div>
@@ -60,8 +60,8 @@ function paint() {
       <div class="kicker" style="margin-bottom:6px">Is it really a gap?</div>
       <p><span class="verdict ${LEVEL[g.gap_level] || 'skip'}">${esc(g.gap_level || 'not checked')}</span></p>
       <p class="small">${esc(g.evidence_note || '')}</p>
-      ${g.literature ? `${(g.literature.top_papers || []).map((p) => `<div class="small" style="padding:4px 0">${link(p.url, `${p.title} (${p.year})`)} <span class="muted">· paper matching the search, check relevance</span></div>`).join('')}
-        ${g.literature.recent_grants?.n ? `<p class="small" style="margin-top:8px">${g.literature.recent_grants.n} recent public grants of this kind, ${money(g.literature.recent_grants.total_usd)} in total, for example: ${g.literature.recent_grants.examples.slice(0, 3).map((x) => `${link(x.url, x.name)} (${esc(x.funder)}, ${money(x.amount)})`).join('; ')}.</p>` : ''}
+      ${g.literature ? `${(g.literature.top_papers || []).length ? `<details class="small"><summary>${g.literature.top_papers.length} ${g.literature.top_papers.length === 1 ? 'paper matches' : 'papers match'} the literature search (keyword match: check relevance)</summary>${g.literature.top_papers.map((p) => `<div style="padding:4px 0">${link(p.url, `${p.title} (${p.year})`)}</div>`).join('')}</details>` : ''}
+        ${g.literature.recent_grants?.n ? (() => { const ex = (g.literature.recent_grants.examples || []).filter((x) => (x.amount || 0) >= 1000 && !/^manifund user [0-9a-f]+$/i.test(String(x.funder || '').trim())); return `<p class="small" style="margin-top:8px">${g.literature.recent_grants.n} recent public grants matched the same search, ${money(g.literature.recent_grants.total_usd)} in total${ex.length ? `, for example: ${ex.slice(0, 3).map((x) => `${link(x.url, x.name)} (${esc(x.funder)}, ${money(x.amount)})`).join('; ')}` : ''}.${ex.length < (g.literature.recent_grants.examples || []).length ? ' <span class="muted">Grants under $1k and from anonymous accounts are not listed.</span>' : ''}</p>`; })() : ''}
         ${g.literature.search_url ? `<p class="plain">${link(g.literature.search_url, 'The literature search on OpenAlex')}</p>` : ''}` : ''}
       <div class="kicker" style="margin:16px 0 6px">People and groups to consider</div>
       <p class="plain">Suggestions from public, professional sources for you to check. No contact details.</p>

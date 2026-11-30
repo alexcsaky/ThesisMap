@@ -1,7 +1,7 @@
 // 05 Allocation: one way to spend the budget, built only from opportunities that passed diligence, with the limits
 // applied, exposure by threat model and step, others likely to fund, and scenario analysis for each belief.
 // Worded as a starting point for the committee, never as a recommendation to fund.
-import { $, $$, esc, money, pct, skeleton, plural } from '../util.js';
+import { $, $$, esc, money, pct, skeleton, plural, gateLabel } from '../util.js';
 import { state, loadResults, templateName, stepLabel, decisionFor } from '../state.js';
 
 let el = null;
@@ -22,6 +22,7 @@ export function update(what) {
   return false;
 }
 
+const kmoney = (n) => (n >= 1e3 && n < 1e6 ? `$${(n / 1e3).toFixed(1).replace(/\.0$/, '')}k` : money(n));
 const stepKeyLabel = (key) => { const [t, s] = key.split(':'); return { template: templateName(t), step: stepLabel(t, s) }; };
 
 function paint() {
@@ -58,7 +59,7 @@ function paint() {
   const maxPerStep = Math.max(...Object.values(items.reduce((a, i) => { a[i.step] = (a[i.step] || 0) + 1; return a; }, {})));
 
   const bar = `<div class="budget-bar" role="img" aria-label="Allocation of ${money(pf.budget)}: ${money(pf.allocated)} proposed across ${items.length} grants, ${money(pf.remaining)} unallocated">${items.map((i) => `<span style="width:${(100 * i.amount) / pf.budget}%" class="${sc ? (weak.has(i.id) ? 'weak' : '') : ''}" title="${esc(i.title)}: ${money(i.amount)}${weak.has(i.id) ? ' · weakens in this scenario' : ''}"></span>`).join('')}</div>
-    <div class="legend"><span><i style="background:var(--accent)"></i>Proposed grants (${money(pf.allocated)}), alternately shaded, one segment each</span>${sc ? `<span><i style="background:var(--fail)"></i>Weakens if this belief is wrong (${money(exposed)})</span>` : ''}<span><i style="background:repeating-linear-gradient(-45deg,transparent 0 3px,var(--rule-2) 3px 4px);border:1px solid var(--rule-2)"></i>Unallocated (${money(pf.remaining)})</span></div>`;
+    <div class="legend"><span><i style="background:var(--accent)"></i>Proposed grants (${money(pf.allocated)}), alternately shaded, one segment each</span>${sc ? `<span><i style="background:var(--fail)"></i>Weakens if this belief is wrong (${money(exposed)})</span>` : ''}<span><i style="background:repeating-linear-gradient(-45deg,transparent 0 3px,var(--rule-2) 3px 4px);border:1px solid var(--rule-2)"></i>Outside the proposal (${money(pf.remaining)})</span></div>`;
 
   const rows = items.map((i, n) => {
     const d = weak.get(i.id);
@@ -67,7 +68,7 @@ function paint() {
     return `<tr class="${d ? 'weak' : ''}">
       <td data-l="#"><span class="rank">${n + 1}</span></td>
       <td data-l="Grant"><a class="t-title" href="#/paper/${encodeURIComponent(i.id)}">${esc(i.title)}</a><span class="sub">${esc(k.template)} · ${esc(k.step)}</span></td>
-      <td data-l="Amount" class="r num nowrap">${money(i.amount)}${i.co_funding_needed ? '<span class="sub">co-funding needed</span>' : ''}</td>
+      <td data-l="Amount" class="r num nowrap">${money(i.amount)}${i.co_funding_needed ? '<span class="sub">co-funding needed</span>' : ''}${(() => { const it = state.results.shortlist.find((y) => y.id === i.id); const min = it?.opportunity.amount?.min; return it && gateLabel(it.gate).cls === 'unknown' && min && i.amount > min ? `<span class="sub" style="color:var(--caution)">diligence waived at ${money(min)}</span>` : ''; })()}</td>
       <td data-l="Of budget" class="r num">${pct(i.amount / pf.budget)}</td>
       <td data-l="Mandate fit" class="r num">${Math.round(i.fit * 100)}</td>
       <td data-l="Others likely to fund">${esc(i.others_likely.level)}${i.others_likely.reasons.length ? `<span class="sub">${esc(i.others_likely.reasons.join('; '))}</span>` : ''}</td>
@@ -77,8 +78,8 @@ function paint() {
   }).join('');
 
   const exposure = Object.entries(byTemplate).sort((a, b) => b[1] - a[1]).map(([t, amt]) => `
-    <div class="exp-row"><div class="lab"><b>${esc(templateName(t))}</b><span class="num">${money(amt)} · ${pct(amt / pf.allocated)}</span></div><div class="bar" aria-hidden="true"><i style="width:${(100 * amt) / pf.allocated}%"></i></div>
-    ${Object.entries(byStep).filter(([k]) => k.startsWith(`${t}:`)).sort((a, b) => b[1] - a[1]).map(([k, a]) => `<div class="lab" style="margin:6px 0 0 12px;color:var(--ink-2)"><span>${esc(stepKeyLabel(k).step)}</span><span class="num">${money(a)}</span></div>`).join('')}</div>`).join('');
+    <div class="exp-row"><div class="lab"><b>${esc(templateName(t))}</b><span class="num">${kmoney(amt)} · ${pct(amt / pf.allocated)}</span></div><div class="bar" aria-hidden="true"><i style="width:${(100 * amt) / pf.allocated}%"></i></div>
+    ${Object.entries(byStep).filter(([k]) => k.startsWith(`${t}:`)).sort((a, b) => b[1] - a[1]).map(([k, a]) => `<div class="lab" style="margin:6px 0 0 12px;color:var(--ink-2)"><span>${esc(stepKeyLabel(k).step)}</span><span class="num">${kmoney(a)}</span></div>`).join('')}</div>`).join('');
 
   const limits = [
     ['Number of grants', `at most ${cfg.max_items ?? '—'}`, `${items.length}`],
@@ -96,7 +97,7 @@ function paint() {
   <div class="kpis">
     <div><div class="k">Budget</div><div class="v">${money(pf.budget)}</div><div class="s">${esc(pf.budget_source)}</div></div>
     <div><div class="k">Proposed</div><div class="v">${money(pf.allocated)}</div><div class="s">${pct(pf.allocated / pf.budget)} of budget, ${plural(items.length, 'grant')}</div></div>
-    <div><div class="k">Unallocated</div><div class="v">${money(pf.remaining)}</div><div class="s">left for the committee to place</div></div>
+    <div><div class="k">Outside the proposal</div><div class="v">${money(pf.remaining)}</div><div class="s">left for the committee to place</div></div>
     <div><div class="k">${sc ? 'Exposed in this scenario' : 'Largest step exposure'}</div><div class="v">${sc ? money(exposed) : topStep ? pct(topStep[1] / pf.allocated) : '—'}</div><div class="s">${sc ? `${pct(exposed / Math.max(1, pf.allocated))} of the proposed allocation weakens` : topStep ? esc(stepKeyLabel(topStep[0]).step) : ''}</div></div>
   </div>
   ${bar}
@@ -106,11 +107,17 @@ function paint() {
     const funded = [...latest.values()].filter((d) => d.decision === 'fund');
     const total = funded.reduce((a, d) => a + (d.amount || 0), 0);
     const inProp = funded.filter((d) => items.some((i) => i.id === d.opportunity_id)).length;
-    return `<p class="small committed">${funded.length ? `<b>Committed by the committee:</b> <span class="num">${money(total)}</span> in ${plural(funded.length, 'fund decision')} (${inProp} within the proposal), leaving <span class="num">${money(pf.budget - total)}</span> of the budget uncommitted. <a href="#/minutes">See the minutes</a>.` : '<b>Committed by the committee:</b> nothing yet. Fund decisions taken on the committee papers are counted here against the budget.'}</p>`;
+    return `<p class="small committed">${funded.length ? `<b>Committed by the committee:</b> <span class="num">${money(total)}</span> in ${plural(funded.length, 'fund decision')} (${inProp} within the proposal), so <span class="num">${money(pf.budget - total)}</span> of the ${money(pf.budget)} budget is not yet committed. <a href="#/minutes">See the minutes</a>.` : '<b>Committed by the committee:</b> nothing yet. Fund decisions taken on the committee papers are counted here against the budget.'}</p>`;
   })()}
   <section class="sec" style="margin-top:32px"><div class="sec-head"><span class="no">1</span><h2>Scenario analysis</h2><span class="aside">If a belief in the mandate is wrong, which grants still hold?</span></div>
     <div class="two-col even">
       <div><div class="scen-picker" role="group" aria-label="Scenarios">${pf.scenarios.map((s, k) => `<button type="button" data-k="${k}" aria-pressed="${pick === k}"><span><span class="muted num">S${k + 1}</span> ${esc(s.label)}</span><span class="h">${s.holds} of ${s.of} hold<span class="holds-bar" aria-hidden="true">${Array.from({ length: s.of }, (_, j) => `<i class="${j < s.holds ? '' : 'x'}"></i>`).join('')}</span></span></button>`).join('') || '<p class="empty-line">The mandate took no positions on the challenges, so there is nothing to stress-test.</p>'}</div>
+        ${(() => {
+          const quiet = pf.scenarios.map((s2, k) => ({ k, s2 })).filter(({ s2 }) => !s2.drops.length);
+          if (!quiet.length || quiet.length === pf.scenarios.length) return '';
+          const worst = Math.min(0, ...quiet.flatMap(({ s2 }) => (s2.changes || []).map((c) => Math.round(c.to * 100) - Math.round(c.from * 100))));
+          return `<p class="small" style="margin-top:10px"><b>${quiet.map(({ k }) => `S${k + 1}`).join(', ')}:</b> every grant holds${worst < 0 ? `; the largest fall in fit is ${-worst} points` : ''}. Only ${pf.scenarios.length - quiet.length === 1 ? 'one belief carries' : `${pf.scenarios.length - quiet.length} beliefs carry`} real exposure.</p>`;
+        })()}
         ${pick != null ? '<button class="quiet" type="button" id="clear-scen" style="margin-top:8px">Clear the scenario</button>' : '<p class="plain" style="margin-top:8px">Choose a scenario to see it on the allocation below.</p>'}</div>
       <div>${sc ? `<div class="banner ${sc.drops.length ? 'fail' : 'info'}" style="margin-top:0"><b>${esc(sc.label)}:</b> ${sc.holds} of ${sc.of} grants hold. ${sc.drops.length ? `${money(exposed)} (${pct(exposed / Math.max(1, pf.allocated))} of the proposed allocation) sits in grants whose fit falls by ${pct(cfg.robustness_drop ?? 0.3)} or more.` : 'Nothing in the allocation depends on this belief.'}</div>` : ''}
         <div class="kicker" style="margin-bottom:8px">Stress-test grid</div>${matrix}<p class="plain" style="margin-top:6px">Change in mandate fit (out of 100) with that belief reversed. <b style="color:var(--fail)">Red</b>: falls by ${pct(cfg.robustness_drop ?? 0.3)} or more, so the grant weakens; anything smaller holds. A grant that also serves another threat model in the mandate barely moves when one is dropped; a reversed dissent can raise fit.</p></div>

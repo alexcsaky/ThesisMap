@@ -294,7 +294,7 @@ function docHtml(pack) {
     ${corr.length ? sec('7a', 'Corrections', 'Made by the funder on review', words('correction')) : ''}
     ${sec('8', 'Pre-commitment record', 'The first read, sealed', sealHtml())}
     </div>
-    ${signed ? '<div class="signoff"><div>Funder</div><div>Date</div></div>' : ''}`;
+    ${signed ? `<div class="signoff"><div>Funder · first read sealed electronically ${esc(dateOnly(s.first_read.at))} at ${esc(timeOnly(s.first_read.at))}</div><div>Countersigned for the committee</div></div>` : ''}`;
 }
 function paintDocScroll() {
   if (state.demo && !firstPaint) {

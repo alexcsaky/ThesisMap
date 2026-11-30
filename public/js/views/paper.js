@@ -1,6 +1,6 @@
 // 04 Committee paper: one page per opportunity, designed to print on A4. Diligence (the gate) and alignment
 // (fit) are separate sections and never combined. Every representation carries its status and a footnoted source.
-import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo, unmd, hasText } from '../util.js';
+import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo, unmd, hasText, gateLabel, method } from '../util.js';
 import { state, findItem, fetchItem, decisionFor, decide, parseAmount, rankOf, loadResults, emit } from '../state.js';
 import { verifiedCount, statedCount } from './pipeline.js';
 
@@ -83,7 +83,7 @@ function repsHtml(x, fn) {
   for (const c of (o.claims || []).filter((c) => hasText(c.text))) rows.push(row(`<b>${esc(c.label)}.</b> ${esc(unmd(c.text))}`, claimedMark(), `Application${fn.ref(c.source_url, `Application on ${o.source_label}`)}`));
   const R = x.research;
   for (const c of R?.claims?.claims || []) {
-    rows.push(row(`<span class="quote">“${esc(unmd(c.span))}”</span><span class="sub">${esc(c.reason)} (${esc(c.method)})</span>`, `${claimedMark()}<div style="margin-top:4px">${verdictMark(c.verdict)}</div>`, `Tool research${[...new Set((c.evidence || []).map((e) => fn.ref(e.url, `${e.tool}: ${e.detail}`)))].join('')}`));
+    rows.push(row(`<span class="quote">“${esc(unmd(c.span))}”</span><span class="sub">${esc(c.reason)} <span class="muted">Checked by ${esc(method(c.method))}.</span></span>`, `${claimedMark()}<div style="margin-top:4px">${verdictMark(c.verdict)}</div>`, `Tool research${[...new Set((c.evidence || []).map((e) => fn.ref(e.url, `${e.tool}: ${e.detail}`)))].join('')}`));
   }
   if (!rows.length) return '<p class="empty-line">No representations recorded.</p>';
   return `<p class="plain">Platform records are <b>verified</b>. Everything the applicant wrote is <b>claimed by applicant</b>. Tool research reports what public evidence it found; it is never called verified.</p>
@@ -91,10 +91,19 @@ function repsHtml(x, fn) {
 }
 
 function risksOf(x) {
+  const o = x.opportunity;
   const out = [];
   const g = x.gate;
   for (const c of g.checks.filter((c) => c.result === 'fail' || c.result === 'unknown')) out.push(`<b>Diligence ${c.result === 'fail' ? 'failed' : 'could not decide'}: ${esc(c.label)}.</b> ${esc(c.reason)}`);
-  if (g.checks.some((c) => checkState(c, g) === 'waived')) out.push('<b>No verified track record.</b> The track-record check was waived because the minimum ask is small; nothing about this team has been verified.');
+  if (g.checks.some((c) => checkState(c, g) === 'waived')) {
+    out.push('<b>No verified track record.</b> The track-record check was waived because the minimum ask is small; nothing about this team has been verified.');
+    const min = o.amount?.min ?? o.amount?.ideal;
+    const limit = state.config?.gate?.small_ask_without_record_usd;
+    const pfAmt = state.results.portfolio?.items?.find((i) => i.id === x.id)?.amount;
+    const decAmt = decisionFor(x.id)?.amount;
+    const big = Math.max(pfAmt || 0, decAmt || 0);
+    if (min && big > min) out.push(`<b>Diligence tested the minimum ask (${money(min)}), not the amount on the table.</b> ${pfAmt ? `The proposed allocation is ${money(pfAmt)}` : ''}${pfAmt && decAmt ? ' and ' : ''}${decAmt ? `the minuted decision is ${money(decAmt)}` : ''}${limit && big > limit ? `; at that size the small-ask waiver (up to ${money(limit)}) would not apply` : ''}.`);
+  }
   if (x.fallback) out.push('<b>Possibly low quality, but the only close match.</b> Nothing that fits the mandate passed diligence.');
   if (g.little_public_record) out.push('<b>Little public record.</b> No organisation or cited bodies could be checked by an external reliability service.');
   const t = x.research?.claims?.tally;
@@ -121,7 +130,8 @@ function changeHtml(x) {
     for (const sc of pf.scenarios) {
       const d = sc.drops.find((dr) => dr.id === x.id);
       const c = sc.changes?.find((ch) => ch.id === x.id) || d;
-      lines.push(`<li>${esc(sc.label)}: ${d ? '<b style="color:var(--fail)">weakens</b>' : '<span style="color:var(--pass)">holds</span>'}${c ? `, fit <span class="num">${Math.round(c.from * 100)} → ${Math.round(c.to * 100)}</span>` : ''}.</li>`);
+      const up = c && Math.round(c.to * 100) > Math.round(c.from * 100);
+      lines.push(`<li>${esc(sc.label)}: ${d ? '<b style="color:var(--fail)">weakens</b>' : '<span style="color:var(--pass)">holds</span>'}${c ? `, fit <span class="num">${Math.round(c.from * 100)} → ${Math.round(c.to * 100)}</span>` : ''}${up ? ' <span class="muted">(rises: with that belief reversed, a step the mandate discounted counts for more)</span>' : ''}.</li>`);
     }
   }
   const tmpl = new Set(x.fit.paths.map((p) => p.template));
@@ -219,6 +229,7 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
   const o = x.opportunity;
   const g = x.gate;
   const rank = rankOf(x.id);
+  void o;
   const list = R.shortlist;
   const last = decisionFor(x.id);
   const fn = notes(prefix);
@@ -230,7 +241,7 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
     <${pack ? 'h2' : 'h1'} class="doc-title" tabindex="-1">${esc(o.title)}</${pack ? 'h2' : 'h1'}>
     <div class="doc-meta"><span>${esc(o.who?.org?.name || o.who?.name || 'Applicant not named')}${o.who?.org ? '' : o.who?.kind ? ` (${esc(o.who.kind)})` : ''}</span><span>Listed on ${o.private ? privMark() : link(o.source_url, o.source_label)}${(o.also_listed || []).map((a) => `, also ${link(a.url, a.source)}`).join('')}</span><span class="num">Ask ${money(o.amount?.min)}${o.amount?.ideal && o.amount.ideal !== o.amount.min ? ` to ${money(o.amount.ideal)}` : ''}</span>${o.closes_at ? `<span>Closes ${esc(dateOnly(o.closes_at))}</span>` : ''}</div>
     <div class="status-strip">
-      <div><div class="k">Diligence</div><div class="v ${g.passed ? 'pass' : 'fail'}">${g.passed ? 'Passed' : 'Failed'}</div><div class="s">${esc(checkSummary(g))}</div></div>
+      <div><div class="k">Diligence</div><div class="v ${gateLabel(g).cls}">${gateLabel(g).text}</div><div class="s">${esc(checkSummary(g))}</div></div>
       <div><div class="k">Mandate fit</div><div class="v">${Math.round(x.fit.score * 100)}<span class="muted" style="font-weight:400;font-size:12px"> / 100</span></div><div class="s">Scored separately from diligence</div></div>
       <div><div class="k">Representations</div><div class="v">${verifiedCount(o)} verified</div><div class="s">against ${statedCount(o)} stated by the applicant</div></div>
       <div><div class="k">Decision</div><div class="v">${last ? `<span class="decided-tag ${esc(last.decision)}" style="font-size:13px">${esc(last.decision)}</span>${last.amount ? ` ${money(last.amount)}` : ''}` : '<span class="muted" style="font-weight:500">Open</span>'}</div><div class="s">${last ? `Minuted ${esc(timeOnly(last.at))}` : 'Not yet decided'}</div></div>

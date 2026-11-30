@@ -10,7 +10,7 @@ test('evidenceOf summarises gate, fit, records, claims and research', () => {
       signals: { prior_grants: [{ status: 'verified' }], platform_funding: [{ status: 'claimed by applicant' }], endorsements: [{ status: 'verified' }] },
       _research: { ran_at: '2026-11-29T00:00:00Z', llm: { enabled: false }, claims: { tally: { supported: 1 } } },
     },
-    gate: { passed: false, checks: [{ label: 'Ask is specified', result: 'pass' }, { label: 'Verified track record', result: 'fail' }, { label: 'External reliability check', result: 'n/a' }] },
+    gate: { passed: false, verified_signals: [], checks: [{ label: 'Ask is specified', result: 'pass' }, { label: 'Verified track record', result: 'fail' }, { label: 'External reliability check', result: 'n/a' }] },
     fit: { score: 0.81234 },
   };
   const e = evidenceOf(r, '2026-11-30T00:00:00Z');
@@ -23,5 +23,9 @@ test('evidenceOf summarises gate, fit, records, claims and research', () => {
   assert.equal(e.research.tally.supported, 1);
   assert.equal(e.research.with_claude, false);
   assert.equal(e.data_as_of, '2026-11-30T00:00:00Z');
+  assert.deepEqual(e.waived_checks, []);
+  const waived = evidenceOf({ opportunity: { amount: { min: 5000 } }, gate: { passed: true, verified_signals: [], checks: [{ id: 'track', label: 'Verified track record', result: 'pass' }] }, fit: { score: 0.5 } });
+  assert.deepEqual(waived.waived_checks, ['Verified track record']);
+  assert.equal(waived.min_ask, 5000);
   assert.equal(evidenceOf(null), null);
 });

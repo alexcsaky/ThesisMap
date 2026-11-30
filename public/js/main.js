@@ -78,7 +78,7 @@ function renderRail() {
     const locked = x.sealed && !sealedOK;
     const cur = current.id === x.id ? ' aria-current="page"' : '';
     let sub = '';
-    if (x.id === 'paper' && !locked && state.results && (current.id === 'paper' || current.id === 'pipeline')) {
+    if (x.id === 'paper' && !locked && state.results && current.id === 'paper') {
       sub = `<div class="nav-sub">${state.results.shortlist.slice(0, 15).map((it, i) => {
         const d = decisionFor(it.id);
         const c = current.id === 'paper' && current.params[0] === it.id ? ' aria-current="page"' : '';

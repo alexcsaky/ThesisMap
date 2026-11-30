@@ -305,7 +305,7 @@ dl.facts dd { margin: 0; }
 .verdict.reject { color: var(--fail); background: var(--fail-wash); }
 .verdict.skip { color: var(--ink-3); background: var(--neutral-wash); }
 .seal { margin-top: 10px; border: 1.5px solid var(--ink); padding: 16px 104px 16px 18px; position: relative; background: var(--sheet); }
-.seal::after { content: 'SEALED'; position: absolute; top: 12px; right: 14px; font: 700 10px/1 var(--sans); letter-spacing: .2em; color: var(--accent); border: 1.5px solid var(--accent); padding: 4px 6px 3px; transform: rotate(-4deg); }
+.seal::after { content: 'SEALED'; position: absolute; top: 12px; right: 14px; font: 700 10px/1 var(--sans); letter-spacing: .2em; color: var(--accent); border: 1.5px solid var(--accent); padding: 4px 6px 3px; }
 .seal .stamp { font: 500 11.5px/1.4 var(--sans); color: var(--ink-3); margin-top: 8px; font-variant-numeric: tabular-nums; }
 .seal.pending { border-style: dashed; border-color: var(--rule-2); }
 .seal.pending::after { content: 'NOT YET RECORDED'; color: var(--ink-3); border-color: var(--rule-2); transform: none; }
