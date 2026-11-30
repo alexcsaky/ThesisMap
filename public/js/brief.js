@@ -272,7 +272,7 @@ function s3(s) {
 // ---------- 4. The map ----------
 function s4(r) {
   const n = r.map.nodes.reduce((a, x) => ((a[x.kind] = (a[x.kind] || 0) + 1), a), {});
-  return passage(`<p class="lede">The map traces every option back to your words: your statements, the threat models they resemble, the steps of each argument, and the open options that address those steps. Select any node to trace its paths and list the profiles it leads to.</p>`, '', 'tight') +
+  return passage(`<p class="lede">The map traces every option back to your words: your statements, the threat models they resemble, the steps of each argument, and the open options that address those steps. <span class="screen-only">Select any node to trace its paths and list the profiles it leads to.</span></p>`, '', 'tight') +
     `<figure class="figure wide map-fig" id="fig-1">
       <div class="map-wrap" id="map-figure" tabindex="-1"></div>
       <figcaption><span class="fig-n">Figure 1.</span> From your words to open funding options. ${n.belief || 0} statements, ${n.template || 0} threat models, ${n.step || 0} steps and the top ${n.option || 0} options. Your words are quoted exactly; steps you dispute are dashed; options drawn hollow failed the quality gate. Thicker lines are stronger matches.</figcaption>
@@ -316,9 +316,23 @@ function s6(r) {
       <span class="mark m-contradicted"><span class="glyph" aria-hidden="true">✕</span><span class="lbl">contradicted</span></span>
       <span class="mark m-notfound"><span class="glyph" aria-hidden="true">∅</span><span class="lbl">not found</span></span>
       <span class="mark m-unchecked"><span class="glyph" aria-hidden="true">?</span><span class="lbl">could not check</span></span>
-    </div>`, `<div class="m-note"><span class="label">Using the margin</span>Select a note number to open its evidence here. Record a decision on any option (fund, maybe or pass) and it appears in the allocation and in the appendix.</div>`);
+    </div>`, `<div class="m-note screen-only"><span class="label">Using the margin</span>Select a note number to open its evidence here. Record a decision on any option (fund, maybe or pass) and it appears in the allocation and in the appendix.</div>`);
   const fb = r.fallback_used ? `<div class="warn-box fallback-warn" role="note"><strong>No option that fits passed the quality gate.</strong>These are the closest fits, flagged: possibly low quality, but the only close match. Read each gate result before relying on any of them.</div>` : '';
-  return intro + fb + profilesHtml(r.shortlist, ctx.s) + failedHtml(r.gate_failed_close);
+  return intro + fb + profilesHtml(r.shortlist, ctx.s) + restTable(r.shortlist.slice(5)) + failedHtml(r.gate_failed_close);
+}
+
+// Print edition: options 6 onwards as one line each (the full profiles stay on screen).
+function restTable(rest) {
+  if (!rest.length) return '';
+  const row = (x, i) => {
+    const o = x.opportunity, sig = o.signals || {};
+    const ver = [...(sig.prior_grants || []), ...(sig.platform_funding || []), ...(sig.endorsements || [])].filter((v) => v.status === 'verified').length;
+    const t = x.research?.claims?.tally || {};
+    return `<tr><td class="num">6.${i + 6}</td><td>${link(o.source_url, o.title)}<br><span class="faint small">${esc(o.source_label)}${x.fit.paths[0] ? ` · ${esc(x.fit.paths[0].step_label)}` : ''}</span></td><td class="num r">${money(o.amount?.min)}</td><td>${x.gate.passed ? '✓ passed' : '✗ failed'}</td><td class="num r">${Math.round(x.fit.score * 100)}</td><td>${ver} verified · ${(t.supported || 0) + (t['partly supported'] || 0)} supported by tool research</td></tr>`;
+  };
+  return `<div class="print-only print-rest"><h3 class="sub">Options 6.6 to 6.${rest.length + 5}, in brief</h3>
+    <p class="small">The full profiles, with every claim, status mark and source, are in the brief on screen.</p>
+    <table class="data"><thead><tr><th>#</th><th>Option and the step it addresses</th><th class="r">Asks from</th><th>Quality gate</th><th class="r">Fit</th><th>Evidence beyond the applicant's word</th></tr></thead><tbody>${rest.map(row).join('')}</tbody></table></div>`;
 }
 
 // ---------- 9. Method and sources ----------

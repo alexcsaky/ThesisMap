@@ -107,7 +107,7 @@ function profileHtml(x, i, s, opts = {}) {
     <div class="m-research">${researchMargin(x)}</div>
     ${relHtml(x)}
   </div>`;
-  return `<article class="profile${failedOpt ? ' is-failed' : ''}${x.fallback ? ' is-fallback' : ''}" id="${anchor}" data-id="${esc(x.id)}" tabindex="-1">
+  return `<article class="profile${i >= 5 ? ' rest' : ''}${failedOpt ? ' is-failed' : ''}${x.fallback ? ' is-fallback' : ''}" id="${anchor}" data-id="${esc(x.id)}" tabindex="-1">
     <div class="passage"><div class="text">${text}</div><aside class="margin" aria-label="Margin for ${esc(o.title)}">${margin}</aside></div>
   </article>`;
 }

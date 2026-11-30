@@ -92,3 +92,17 @@ details > summary { list-style: none; }
 .interview { padding: 0; }
 .iv-grid { display: block; }
 .iv-current { display: none; }
+
+/* Print edition */
+.screen-only { display: none !important; }
+.print-only { display: block !important; }
+.print-note { font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; color: var(--ink-2); border-top: 1pt solid #111; border-bottom: 1px solid var(--rule); padding: 5pt 0; margin: 18pt 0 0; break-after: avoid; }
+.pull p, .epigraph p, .sealed blockquote p { text-indent: 0 !important; }
+.contents-block a { border-bottom: 0; }
+blockquote.applicant p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+.profile.rest { display: none !important; }
+.print-rest { break-before: page; }
+.people li:nth-child(n+4) { display: none; }
+.notes { font-size: 7pt; }
+.cl-unchecked details > ul { display: none; }
+blockquote.applicant p { font-size: 9.5pt; }
