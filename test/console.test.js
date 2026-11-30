@@ -45,3 +45,9 @@ test('overview figures add up and reflect decisions', async () => {
   assert.equal(o.money.budget, s.funder.money.total_budget);
   assert.equal(o.money.shortlist_min_ask, r.shortlist.reduce((a, x) => a + (x.opportunity.amount?.min || 0), 0));
 });
+
+test('research progress is null for an idle option (additive field)', async () => {
+  const { researchProgress, researchState } = await import('../src/research/runner.js');
+  assert.equal(researchProgress('no-such-id'), null);
+  assert.equal(researchState('no-such-id'), 'not run');
+});

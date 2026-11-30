@@ -55,15 +55,16 @@ export async function fullText(o) {
   return o.text || '';
 }
 
-export async function researchOpportunity(o, allOpps, { parts = ['claims', 'delivery', 'structure', 'review'] } = {}) {
+export async function researchOpportunity(o, allOpps, { parts = ['claims', 'delivery', 'structure', 'review'], onStage = null } = {}) {
   const started = Date.now();
   const before = { ...usage };
+  onStage?.('text');
   const text = await fullText(o);
   const ctx = { lead_name: o.who?.lead_name || (o.who?.org ? null : o.who?.name), org_name: o.who?.org?.name || null };
   const ivs = o._ivs || classifyOpportunity(o);
   const prev = loadResearch(o.id) || {};
   const out = { claims: null, delivery: null, structure: null, review: null, ...prev, id: o.id, title: o.title, source_url: o.source_url, ran_at: new Date().toISOString(), llm: llmStatus(), text_chars: text.length, parts_run: parts };
-  const step = async (name, fn) => { try { out[name] = await fn(); } catch (e) { out[name] = { error: e.message }; } };
+  const step = async (name, fn) => { onStage?.(name); try { out[name] = await fn(); } catch (e) { out[name] = { error: e.message }; } };
   if (parts.includes('claims')) await step('claims', () => checkClaims(text, ctx));
   if (parts.includes('delivery')) await step('delivery', () => checkDelivery(o));
   if (parts.includes('structure')) await step('structure', () => readStructure(text));
@@ -78,11 +79,15 @@ export async function researchOpportunity(o, allOpps, { parts = ['claims', 'deli
 // ---------- background queue for the server ----------
 const queue = [];
 const state = new Map(); // id -> 'queued' | 'running' | 'done' | 'error'
+const progress = new Map(); // id -> { stage, stages_done[], started_at } while queued or running (additive, for the UI)
 let running = false;
 export function researchState(id) { return state.get(id) || (loadResearch(id) ? 'done' : 'not run'); }
+/** Which stage a queued or running job is on: text, claims, delivery, structure, review. Null when idle. */
+export function researchProgress(id) { const p = progress.get(id); return p && ['queued', 'running'].includes(state.get(id)) ? { ...p, stages_done: [...p.stages_done], position: state.get(id) === 'queued' ? queue.findIndex((x) => x.id === id) + 1 : 0 } : null; }
 export function enqueueResearch(o, allOpps) {
   if (['queued', 'running'].includes(state.get(o.id))) return state.get(o.id);
   state.set(o.id, 'queued');
+  progress.set(o.id, { stage: 'queued', stages_done: [], started_at: null, queued_at: new Date().toISOString() });
   queue.push(o);
   pump(allOpps);
   return 'queued';
@@ -93,7 +98,11 @@ async function pump(allOpps) {
   while (queue.length) {
     const o = queue.shift();
     state.set(o.id, 'running');
-    try { await researchOpportunity(o, allOpps); state.set(o.id, 'done'); } catch (e) { console.warn('[research]', o.id, e.message); state.set(o.id, 'error'); }
+    const pr = progress.get(o.id) || { stages_done: [] };
+    pr.started_at = new Date().toISOString();
+    const onStage = (st) => { if (pr.stage && pr.stage !== 'queued' && !pr.stages_done.includes(pr.stage)) pr.stages_done.push(pr.stage); pr.stage = st; };
+    progress.set(o.id, pr);
+    try { await researchOpportunity(o, allOpps, { onStage }); state.set(o.id, 'done'); } catch (e) { console.warn('[research]', o.id, e.message); state.set(o.id, 'error'); }
   }
   running = false;
 }

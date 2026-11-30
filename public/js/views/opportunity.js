@@ -209,14 +209,28 @@ function researchHtml(x, run) {
   </section>`;
 }
 
+const STAGE_NAMES = { text: 'Reading the full application', claims: 'Checking claims', delivery: 'Looking up past delivery', structure: 'Reading the theory of change', review: 'Gathering review evidence' };
+function stageClass(p, k) { if (!p) return ''; if (p.stages_done?.includes(k)) return 'is-done'; return p.stage === k ? 'is-current' : ''; }
+function stageNote(p) {
+  if (!p) return 'Waiting for the server to report progress.';
+  if (p.stage === 'queued') return p.position > 1 ? `Queued behind ${p.position - 1} other run${p.position > 2 ? 's' : ''}.` : 'Queued: starts in a moment.';
+  return `Now: ${STAGE_NAMES[p.stage] || p.stage}. ${(p.stages_done || []).filter((k) => k !== 'text').length} of 4 stages done.`;
+}
+function markStages(host, p) {
+  const ol = host.querySelector('.op-stages');
+  if (!ol || !p) return;
+  ol.classList.add('has-progress');
+  ol.querySelectorAll('li').forEach((li, i) => { const k = li.dataset.stage; li.className = stageClass(p, k); const n = li.querySelector('.n'); const done = p.stages_done?.includes(k); if (n && (done ? !n.querySelector('svg') : n.querySelector('svg'))) n.innerHTML = done ? icon('check') : String(i + 1); });
+  const f = host.querySelector('#op-run-foot'); if (f) f.firstChild.textContent = `${stageNote(p)} `;
+}
 function runningPanel(x, R) {
   const started = researchStart(x.id) || Date.now();
   const claude = state.status?.llm?.enabled;
   const stages = [
-    ['Claims checked against public APIs', 'Each checkable claim (papers, code, grants, organisations) looked up at the source.'],
-    ['Past delivery', 'Earlier funded projects by the same people, and whether they reported back.'],
-    ['Structured reading', 'The theory of change read into steps of the threat models.'],
-    ['Review evidence', 'Budget against comparable grants, prior work, plan specificity' + (claude ? ', reviewer panel.' : '.')],
+    ['claims', 'Claims checked against public APIs', 'Each checkable claim (papers, code, grants, organisations) looked up at the source.'],
+    ['delivery', 'Past delivery', 'Earlier funded projects by the same people, and whether they reported back.'],
+    ['structure', 'Structured reading', 'The theory of change read into steps of the threat models.'],
+    ['review', 'Review evidence', 'Budget against comparable grants, prior work, plan specificity' + (claude ? ', reviewer panel.' : '.')],
   ];
   return `<div class="op-run" role="status" aria-live="polite">
     <div class="op-run-top">
@@ -225,8 +239,8 @@ function runningPanel(x, R) {
       <div class="op-run-time"><span class="k">Elapsed</span><span class="v" id="op-elapsed" data-start="${started}">${elapsed(Date.now() - started)}</span><span class="k">${claude ? 'about 2 min with Claude' : 'usually about a minute'}</span></div>
     </div>
     <div class="op-run-bar" aria-hidden="true"><span></span></div>
-    <ol class="op-stages">${stages.map(([t, d], i) => `<li style="--i:${i}"><span class="n">${i + 1}</span><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('')}</ol>
-    <p class="op-run-foot">The server reports only queued, running and done, so stages are listed rather than ticked off. Results replace this panel when the run finishes${x.research?.ran_at ? '; the previous results stay on record until then' : ''}.</p>
+    <ol class="op-stages${R.progress ? ' has-progress' : ''}">${stages.map(([k, t, d], i) => `<li style="--i:${i}" data-stage="${k}" class="${stageClass(R.progress, k)}"><span class="n">${R.progress?.stages_done?.includes(k) ? icon('check') : i + 1}</span><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('')}</ol>
+    <p class="op-run-foot" id="op-run-foot">${esc(stageNote(R.progress))} Results replace this panel when the run finishes${x.research?.ran_at ? '; the previous results stay on record until then' : ''}.</p>
   </div>`;
 }
 
@@ -482,7 +496,7 @@ export async function render(host, { id, query = {} } = {}) {
 
   mounted = {
     id,
-    onProgress: (r) => { if (r.state !== x.research?.state) { x.research = { ...(x.research || {}), state: r.state }; const lab = $('.op-run-title b', host); if (lab) lab.textContent = r.state === 'queued' ? 'Queued for research' : 'Researching this option'; } },
+    onProgress: (r) => { markStages(host, r.progress); if (r.state !== x.research?.state) { x.research = { ...(x.research || {}), state: r.state }; const lab = $('.op-run-title b', host); if (lab) lab.textContent = r.state === 'queued' ? 'Queued for research' : 'Researching this option'; } },
     onResearch: async () => {
       runLocal = false;
       const y = window.scrollY;

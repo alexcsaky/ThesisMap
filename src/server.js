@@ -16,7 +16,7 @@ import { uploadApplications, uploadTalent, privateOpportunities, toOpportunity }
 import { reliabilityAdapter, statusesFor, request as requestReliability, configured as reliabilityConfigured, subjectsFor } from './reliability.js';
 import { llmStatus } from './llm.js';
 import { runPersona, personaInput, PERSONA } from './persona.js';
-import { loadAllResearch, enqueueResearch, researchState } from './research/runner.js';
+import { loadAllResearch, enqueueResearch, researchState, researchProgress } from './research/runner.js';
 import { draftRfp } from './research/gaps.js';
 import { buildPortfolio } from './portfolio.js';
 import { evaluationSummary, blindSetCsv, importRatings } from './evaluation.js';
@@ -51,8 +51,8 @@ function allOpportunities() {
 // What the card shows from research (kept compact).
 function researchView(o) {
   const r = o._research;
-  if (!r) return { state: researchState(o.id) };
-  return { state: researchState(o.id), ran_at: r.ran_at, llm: r.llm?.enabled ? r.llm.worker_model || r.llm.model : null, claims: r.claims, delivery: r.delivery, structure: r.structure, review: r.review };
+  if (!r) return { state: researchState(o.id), progress: researchProgress(o.id) };
+  return { state: researchState(o.id), progress: researchProgress(o.id), ran_at: r.ran_at, llm: r.llm?.enabled ? r.llm.worker_model || r.llm.model : null, claims: r.claims, delivery: r.delivery, structure: r.structure, review: r.review };
 }
 
 function funderFor(s) {

@@ -380,3 +380,12 @@
   .op-run-bar span { animation: none; left: 0; width: 100%; opacity: .5; }
   .op-stages li { animation: none; }
 }
+
+/* research progress reported by the server */
+.op-stages.has-progress li { animation: none; opacity: .62; transition: opacity .3s, border-color .3s; }
+.op-stages.has-progress li.is-current { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.op-stages.has-progress li.is-done { opacity: 1; }
+.op-stages li.is-done .n { background: var(--accent); color: var(--on-accent); }
+.op-stages li .n svg { width: 12px; height: 12px; }
+.op-stages li.is-current .n { animation: op-pulse 1.6s ease-in-out infinite; }
+@keyframes op-pulse { 50% { box-shadow: 0 0 0 4px var(--accent-soft); } }
