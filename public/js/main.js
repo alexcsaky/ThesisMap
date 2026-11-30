@@ -5,7 +5,7 @@ import { store } from './util.js';
 
 mountShell();
 (async () => {
-  await Promise.all([loadStatus().catch((e) => console.error(e)), loadLibrary().catch((e) => console.error(e))]);
+  await Promise.all([loadStatus().catch((e) => console.warn('status unavailable', e)), loadLibrary().catch((e) => console.warn('library unavailable', e))]);
   const id = store.get('thesismap.session');
   if (id) { try { await openSession(id); } catch { store.del('thesismap.session'); } }
   void state;

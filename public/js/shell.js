@@ -155,7 +155,7 @@ export function mountShell() {
   $('#search-btn').addEventListener('click', () => openPalette());
   $('#theme-btn').addEventListener('click', toggleTheme);
   $('#demo-btn').addEventListener('click', async () => { if (state.demo) { const { stopDemo } = await import('./demo.js'); stopDemo(); } else startDemo(); });
-  $('#sys-refresh').addEventListener('click', async () => { await loadStatus(); toast('Status refreshed'); });
+  $('#sys-refresh').addEventListener('click', async () => { try { await loadStatus(); toast('Status refreshed'); } catch { toast('Status unavailable', { kind: 'error' }); } });
   $('#sys-btn').addEventListener('click', toggleSys);
   $('#thesis-switch').addEventListener('click', toggleThesisMenu);
   $('#help-btn').addEventListener('click', () => { closeSys(); openHelp(); });

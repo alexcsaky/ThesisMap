@@ -21,6 +21,8 @@ const { chromium } = require('playwright');
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ONLY = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7);
 const SHOTS = process.env.SHOTS_DIR || null;
+// HTTP_PASSWORD: the hosted app's Basic-auth password (any user name), for a BASE behind THESISMAP_PASSWORD.
+const CREDS = process.env.HTTP_PASSWORD ? { httpCredentials: { username: 'alex', password: process.env.HTTP_PASSWORD } } : {};
 const problems = [];
 let CUR = '';
 const log = (...a) => console.log(...a);
@@ -250,7 +252,7 @@ async function newAndResume(page, label, base, oldId) {
     for (const [key, f] of Object.entries(FUNDERS)) {
       if (ONLY && ONLY !== key) continue;
       log(`\n${f.name}`);
-      const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, acceptDownloads: true });
+      const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, acceptDownloads: true, ...CREDS });
       await ctx.addInitScript(() => { try { if (!sessionStorage.getItem('ht')) { localStorage.clear(); sessionStorage.setItem('ht', '1'); } } catch { /* storage */ } });
       const page = await ctx.newPage();
       watch(page, key);
@@ -270,7 +272,7 @@ async function newAndResume(page, label, base, oldId) {
       await ctx.close();
     }
     // Opening the app with sessions already in the state directory: the last one is resumed.
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, ...CREDS });
     const page = await ctx.newPage(); watch(page, 'returning');
     await page.goto(`${srv.base}/#/decisions`); await settle(page, 600);
     const n = await page.locator('#view [data-open], #view [data-resume]').count();

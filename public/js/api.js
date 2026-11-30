@@ -27,6 +27,10 @@ export const hasFirstRead = () => !!state.session?.first_read;
 export const sid = () => state.session?.id;
 
 export async function loadStatus() { state.status = await api('/api/status'); emit('status'); return state.status; }
+/** Status for screens that only decorate with it: never throws. If /api/status fails, a screen still renders, with
+ *  figures shown as "—" and `unavailable: true` so it can say so in one line. */
+export const STATUS_UNAVAILABLE = Object.freeze({ unavailable: true, data: { count: null, sources: {}, generated_at: null, listings_fetched_at: null }, llm: { enabled: false }, reliability: { configured: false, note: 'Status unavailable' }, library: { templates: null, interventions: null }, private: { applications: 0, talent: 0 } });
+export async function loadStatusSafe() { try { return state.status || (await loadStatus()); } catch (e) { console.warn('status unavailable', e); return STATUS_UNAVAILABLE; } }
 export async function loadLibrary() {
   if (state.library) return state.library;
   const lib = await api('/api/library');

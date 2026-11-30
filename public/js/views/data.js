@@ -1,7 +1,7 @@
 // Data and connections: what is connected, private uploads that stay on this machine, and the integration endpoints.
 import { $, $$, esc, link, num, fmtDateTime, relTime, plural, privateBadge, copyText } from '../util.js';
 import { icon } from '../icons.js';
-import { api, state, loadStatus, loadLibrary } from '../api.js';
+import { api, state, loadStatus, STATUS_UNAVAILABLE, loadLibrary } from '../api.js';
 import { toast } from '../shell.js';
 
 const PREVIEW_LINES = 40;
@@ -21,6 +21,7 @@ function connCard({ mono, cls = '', name, kind, pill, tip = '', rows = [], setup
   </article>`;
 }
 function connectionsHtml(st) {
+  const down = st.unavailable ? `<p class="callout warn" role="status">${icon('warn')}Status unavailable: reload to try again</p>` : '';
   const src = st.data.sources || {};
   const fAt = st.data.listings_fetched_at || st.data.generated_at;
   const fetched = fAt ? `<span title="${esc(st.data.generated_at && st.data.generated_at !== fAt ? `Data file built ${fmtDateTime(st.data.generated_at)}` : fmtDateTime(fAt))}">${esc(relTime(fAt))}</span>` : '—';
@@ -49,7 +50,7 @@ function connectionsHtml(st) {
   const group = (title, list, cls = '', after = '') => `<div class="dc-group ${cls}"><div class="dc-group-h"><h3>${esc(title)}</h3></div><div class="dc-conns-row">${list.join('')}</div>${after}</div>`;
   const merged = st.data.count != null && (mf.count || 0) + (gm.count || 0) !== st.data.count
     ? `<p class="dc-merged" title="Listings that appear on both platforms are merged into one option">${icon('layers')}${num(st.data.count)} open after merging duplicates</p>` : '';
-  return group('Sources', cards.slice(0, 2), '', merged) + group('Services', [cards[3], cards[2], cards[6]], 'is-optional');
+  return down + group('Sources', cards.slice(0, 2), '', merged) + group('Services', [cards[3], cards[2], cards[6]], 'is-optional');
 }
 
 // ---------- private uploads ----------
@@ -246,7 +247,7 @@ function settingsHtml(cfg) {
 }
 
 export async function render(host) {
-  const [st, , cfg] = await Promise.all([loadStatus(), loadLibrary().catch(() => null), api('/api/config').catch(() => null)]);
+  const [st, , cfg] = await Promise.all([loadStatus().catch(() => STATUS_UNAVAILABLE), loadLibrary().catch(() => null), api('/api/config').catch(() => null)]);
   const origin = location.origin;
   const eps = endpoints();
   host.innerHTML = `
@@ -279,7 +280,7 @@ export async function render(host) {
 
 function wireSlots(host) {
   const refresh = async () => {
-    const st = await loadStatus();
+    let st; try { st = await loadStatus(); } catch { st = STATUS_UNAVAILABLE; }
     state.results = null; state.pipeline = null; state.overview = null; // re-rank with the private stack next time
     $('#dc-conns', host).innerHTML = connectionsHtml(st);
     $$('#dc-conns [data-jump]', host).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jumpTo($('#dc-uploads', host)); }));

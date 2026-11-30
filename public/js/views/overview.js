@@ -2,7 +2,7 @@
 // Every figure comes from /api/sessions/:id/overview, /results or /api/status; each tile links to the list behind it.
 import { esc, money, num, plural, fmtDateTime, fmtDate, relTime, gateBadge, fitMeter, stanceLabel, DECISION, emptyState, coverageNote } from '../util.js';
 import { icon } from '../icons.js';
-import { api, state, hasFirstRead, getOverview, getResults, getPipeline, loadStatus, listingsFetchedAt } from '../api.js';
+import { api, state, hasFirstRead, getOverview, getResults, getPipeline, loadStatus, loadStatusSafe, listingsFetchedAt } from '../api.js';
 import { href, startDemo, newThesis, STAGE_LABEL, toast } from '../shell.js';
 
 export async function render(host) {
@@ -224,6 +224,7 @@ function fresh(label, n, sub, ic, to = null) {
 
 // Listings appear on both platforms; the open count has duplicates merged, so say so.
 function dupNote(st) {
+  if (!st?.data || st.unavailable) return 'Duplicates merged';
   const m = st.data.sources?.manifund?.count ?? 0, g = st.data.sources?.grantmaking_ai?.count ?? 0;
   const dup = m + g - st.data.count;
   return `Manifund ${num(m)} and grantmaking.ai ${num(g)}${dup > 0 ? `, ${num(dup)} listed on both counted once` : ''}`;
@@ -231,7 +232,7 @@ function dupNote(st) {
 
 // ---------- before a first read ----------
 async function renderWelcome(host) {
-  const st = state.status || (await loadStatus());
+  const st = await loadStatusSafe();
   const lib = state.library;
   const s = state.session;
   const inProgress = s && !s.first_read && s.turns?.some((t) => t.role === 'funder');
