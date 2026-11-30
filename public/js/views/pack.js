@@ -39,6 +39,21 @@ export function render(el) {
     <div class="doc-kicker"><span>Board pack</span><span>Prepared ${esc(dateTime(new Date().toISOString()))}</span></div>
     <h2 class="doc-title pack-title">Board pack for ${esc(funder)}</h2>
     <div class="doc-meta"><span>Ref. ${esc(s.id)}</span><span>Mandate signed ${esc(dateTime(s.first_read.at))}</span><span>Listings as of ${esc(dateTime(R.data_as_of))}</span></div>
+    ${(() => {
+      const latest = new Map();
+      for (const d of s.decisions || []) latest.set(d.opportunity_id, d);
+      const fundedAmt = [...latest.values()].filter((d) => d.decision === 'fund').reduce((a, d) => a + (d.amount || 0), 0);
+      const nDec = latest.size;
+      let worst = null;
+      if (pf) for (const sc of pf.scenarios) { const ex = pf.items.filter((i) => sc.drops.some((d) => d.id === i.id)).reduce((a, i) => a + i.amount, 0); if (!worst || ex > worst.ex) worst = { sc, ex }; }
+      const cells = [
+        ['Budget', pf ? money(pf.budget) : '—', pf ? pf.budget_source : 'no budget given'],
+        ['Proposed', pf ? money(pf.allocated) : '—', pf ? `${pf.items.length} grants that passed diligence` : ''],
+        ['Committed', money(fundedAmt), `${nDec} ${nDec === 1 ? 'decision' : 'decisions'} minuted`],
+        ['Most exposed belief', worst && worst.ex ? money(worst.ex) : '—', worst && worst.ex ? worst.sc.label.replace(/^If /, 'if ') : 'no belief moves the allocation'],
+      ];
+      return `<div class="kpis" style="margin-top:28px">${cells.map(([k, v, sub]) => `<div><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div><div class="s">${esc(sub)}</div></div>`).join('')}</div>`;
+    })()}
     <ol class="pack-toc">${parts.map(([id, t], i) => `<li><a href="#${id}" data-jump="${id}"><span class="no">${i + 1}</span>${esc(t)}</a></li>`).join('')}</ol>
     <p class="small" style="max-width:62ch">Every figure in this pack comes from public listings on Manifund and grantmaking.ai, the threat-model library, and the funder's own words, which are quoted verbatim. Diligence (the quality gate) and fit to the mandate are always reported separately. The allocation and the terms of reference are starting points for the committee, not recommendations to fund.</p>
     <div class="signoff"><div>Prepared by ThesisMap</div><div>Received by the committee</div></div>
