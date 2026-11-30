@@ -4,14 +4,19 @@
   "description": "Decision tool for AI safety grantmakers: beliefs and budget in, sourced funding options out.",
   "type": "module",
   "private": true,
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node src/server.js",
     "ingest": "node scripts/ingest.js",
     "ingest:sources": "node scripts/ingest-sources.js",
     "test": "node --test test/*.test.js",
     "ui-check": "node scripts/ui-check.js",
-    "walkthrough": "node scripts/walkthrough.js"
+    "walkthrough": "node scripts/walkthrough.js",
+    "hand-test": "node scripts/hand-test.js",
+    "hosted-check": "node scripts/hosted-check.js",
+    "word-count": "node scripts/word-count.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0"

@@ -508,7 +508,9 @@ async function reloadOnResults(page, f) {
 // ------------------------------------------------------------------ run one funder
 async function runFunder(browser, F, i) {
   const f = F.name;
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: i === 2 ? 'dark' : 'light', acceptDownloads: true });
+  // hosted conditions: HTTP Basic auth when THESISMAP_PASSWORD is set (any user name)
+  const auth = process.env.THESISMAP_PASSWORD ? { httpCredentials: { username: 'alex', password: process.env.THESISMAP_PASSWORD } } : {};
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: i === 2 ? 'dark' : 'light', acceptDownloads: true, ...auth });
   const page = await ctx.newPage();
   page.setDefaultTimeout(8000);
   watch(page, f);

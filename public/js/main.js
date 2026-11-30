@@ -332,7 +332,7 @@ const actions = {
   },
   runResearch, toggleFlip,
   openRail, closeRail,
-  async resume(id) { await resume(id); },
+  async resume(id) { try { await resume(id); $('#booting').hidden = true; } catch { toast('That session could not load. Try again.', 'error'); } },
   filterOptions(ids, label) {
     state.selected = null;
     state.filter = { ids: new Set(ids.map((i) => `o:${i}`)), label, plain: true };
@@ -489,8 +489,13 @@ async function loadLive() {
 }
 async function loadResults({ reveal = false, quiet = false } = {}) {
   try { state.results = await api(`/api/sessions/${state.session.id}/results`); }
-  catch (e) { if (!quiet) toast(e.message, 'error'); return; }
-  state.session = await api(`/api/sessions/${state.session.id}`);
+  catch (e) {
+    // keep the map of the argument on screen and say what to do, rather than an empty canvas
+    if (!quiet) toast('The results could not load. Reload to try again.', 'error', 8000);
+    if (!state.results) { await loadLive(); renderDock(state); draw({ frame: { all: true } }); }
+    return;
+  }
+  try { state.session = await api(`/api/sessions/${state.session.id}`); } catch { /* keep the copy we have */ }
   rebuildDecisions();
   if (state.flips.length) await applyWhatIf();
   closeTranscript();
@@ -522,7 +527,12 @@ function setUrl(id) {
 async function resume(id) {
   stopPollers();
   const open = store.get(`thesismap.open.${id}`);
-  try { state.session = await api(`/api/sessions/${id}`); } catch { toast('Session not found: started a new one', 'info'); return startSession(); }
+  try { state.session = await api(`/api/sessions/${id}`); } catch (e) {
+    if (e.status === 404) { toast('Session not found: started a new one', 'info'); return startSession(); }
+    $('#booting').textContent = 'Your session could not load. Reload the page.';
+    $('#booting').classList.add('err');
+    throw e;
+  }
   store.set('thesismap.session', id);
   setUrl(id);
   state.results = null; state.whatIf = null; state.flips = []; state.selected = null; state.filter = null; state.statuses = {};
@@ -666,10 +676,15 @@ function wire() {
     $('#booting').classList.add('err');
     return;
   }
-  const lib = await api('/api/library');
+  // the library only names things (threat-model names, authors); without it the map still works
+  let lib = { templates: [], interventions: [] };
+  try { lib = await api('/api/library'); } catch { toast('Some names could not load. Reload to try again.', 'error', 6000); }
   state.library = { ...lib, templateById: Object.fromEntries(lib.templates.map((t) => [t.id, t])), interventionById: Object.fromEntries((lib.interventions || []).map((i) => [i.id, i])) };
   const id = new URLSearchParams(location.search).get('session') || store.get('thesismap.session');
-  if (id) await resume(id); else await startSession();
+  try { if (id) await resume(id); else await startSession(); } catch (e) {
+    if (!$('#booting').classList.contains('err')) { $('#booting').textContent = 'Could not start. Reload the page.'; $('#booting').classList.add('err'); }
+    return;
+  }
   document.body.dataset.ready = 'true';
   $('#booting').hidden = true;
 })();
