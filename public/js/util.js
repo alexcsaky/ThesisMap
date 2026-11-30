@@ -53,6 +53,10 @@ export const verdictBadge = (v) => { const x = VERDICT[v] || { label: v, cls: 'n
 export const claimedBadge = () => '<span class="badge claimed">claimed by applicant</span>';
 export const verifiedBadge = (label = 'verified') => `<span class="badge verified">${icon('check')}${esc(label)}</span>`;
 export const privateBadge = () => `<span class="badge private">${icon('lock')}your data · local</span>`;
+/** A pass that rests on the small-ask rule: no record behind the track-record check. */
+export const isGateException = (g) => !!g && g.passed && !!g.little_public_record && (g.checks || []).some((c) => c.id === 'track' && c.result === 'pass' && !(c.evidence || []).length);
+/** Gate badge from a full gate object: pass, pass by exception (amber, no green tick) or fail. */
+export const gateBadgeFor = (g, short = false) => (isGateException(g) ? `<span class="badge warn" title="Passes by exception: a small first ask with no verified record">${icon('minus')}${short ? 'Exception' : 'Passes by exception'}</span>` : g?.passed ? `<span class="badge pass">${icon('check')}${short ? 'Pass' : 'Passes gate'}</span>` : `<span class="badge fail">${icon('x')}${short ? 'Fail' : 'Fails gate'}</span>`);
 export const gateBadge = (passed) => (passed ? `<span class="badge pass">${icon('check')}Passes gate</span>` : `<span class="badge fail">${icon('x')}Fails gate</span>`);
 export const CHECK_ICON = { pass: 'check', fail: 'x', unknown: 'question', 'n/a': 'minus' };
 export const checkCls = (r) => (r === 'n/a' ? 'na' : r);

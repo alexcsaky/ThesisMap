@@ -343,7 +343,7 @@ async function paletteItems() {
     (state.results?.gaps || []).forEach((g, i) => items.push({ group: 'Gaps', label: g.title, ic: 'gaps', hint: g.template_name, run: () => navigate('gaps', null, { i }) }));
     try {
       const p = await getPipeline();
-      for (const r of [...p.rows].sort((a, b) => (b.close_match ? 1 : 0) - (a.close_match ? 1 : 0))) items.push({ group: 'Opportunities', label: r.title, ic: r.gate.passed ? 'shieldCheck' : 'shield', hint: `${r.gate.passed ? 'Passes gate' : 'Fails gate'} · fit ${Math.round(r.fit.score * 100)} · ${money(r.ask_min)}`, run: () => navigate('pipeline', r.id) });
+      for (const r of [...p.rows].sort((a, b) => (b.close_match ? 1 : 0) - (a.close_match ? 1 : 0))) items.push({ group: 'Opportunities', label: r.title, ic: r.gate.passed ? 'shieldCheck' : 'shield', hint: `${r.gate.passed ? (r.gate.little_public_record && r.gate.checks.some((c) => c.id === 'track' && c.result === 'pass') ? 'Passes by exception' : 'Passes gate') : 'Fails gate'} · fit ${Math.round(r.fit.score * 100)} · ${money(r.ask_min)}`, run: () => navigate('pipeline', r.id) });
     } catch { /* pipeline unavailable */ }
   }
   return items;

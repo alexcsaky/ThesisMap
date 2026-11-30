@@ -199,7 +199,7 @@ function rowHtml(r, view, from, now, sel = null) {
     </td>
     <td class="c-gate" data-label="Quality gate">
       <div class="pl-gate" title="${esc(gateTitle)}">
-        ${(() => { const exc = g.passed && g.little_public_record && g.checks.some((c) => c.id === 'track' && c.result === 'pass'); return `<span class="pl-verdict ${exc ? 'exc' : g.passed ? 'pass' : 'fail'}" title="${exc ? 'Passes by exception: a small first ask with no verified record' : ''}">${icon(g.passed ? 'check' : 'x')}${exc ? 'Exception' : g.passed ? 'Pass' : 'Fail'}</span>`; })()}
+        ${(() => { const exc = g.passed && g.little_public_record && g.checks.some((c) => c.id === 'track' && c.result === 'pass'); return `<span class="pl-verdict ${exc ? 'exc' : g.passed ? 'pass' : 'fail'}" title="${exc ? 'Passes by exception: a small first ask with no verified record' : ''}">${icon(exc ? 'minus' : g.passed ? 'check' : 'x')}${exc ? 'Exception' : g.passed ? 'Pass' : 'Fail'}</span>`; })()}
         ${gateDots(g.checks.map((c) => (c.id === 'track' && c.result === 'pass' && g.little_public_record ? { ...c, result: 'unknown' } : c)))}
       </div>
       ${r.fallback ? '<span class="badge warn sm pl-fb" title="Possibly low quality, but the only close match">Fallback</span>' : g.little_public_record ? '<span class="pl-sub pl-lpr" title="No verified prior grants, platform funding or endorsements found">Little public record</span>' : ''}
@@ -293,7 +293,7 @@ async function openCompare(ids) {
   catch (e) { $('.drawer-body', d).innerHTML = emptyState({ ic: 'warn', title: 'Could not load the comparison', body: esc(e.message) }); return; }
   const cols = items.map((x) => x);
   const exception = (x) => x.gate.passed && x.gate.little_public_record && x.gate.checks.some((c) => c.id === 'track' && c.result === 'pass');
-  const verdict = (x) => (exception(x) ? `<span class="badge warn">${icon('check')}By exception</span>` : x.gate.passed ? `<span class="badge pass">${icon('check')}Passes</span>` : `<span class="badge fail">${icon('x')}Fails</span>`);
+  const verdict = (x) => (exception(x) ? `<span class="badge warn">${icon('minus')}By exception</span>` : x.gate.passed ? `<span class="badge pass">${icon('check')}Passes</span>` : `<span class="badge fail">${icon('x')}Fails</span>`);
   const checkIc = (r) => ({ pass: 'check', fail: 'x', unknown: 'question', 'n/a': 'minus' }[r] || 'minus');
   const checkIds = [...new Set(cols.flatMap((x) => x.gate.checks.map((c) => c.id)))];
   const checkLabel = (id) => cols.flatMap((x) => x.gate.checks).find((c) => c.id === id)?.label || id;

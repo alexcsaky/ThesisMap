@@ -1,5 +1,5 @@
 // Portfolio: a starting point for spreading the budget over gate-passing options. Not a recommendation to fund.
-import { $, $$, esc, money, moneyFull, pct, plural, emptyState, fitMeter, gateBadge, srcLink, fit100 } from '../util.js';
+import { $, $$, esc, money, moneyFull, pct, plural, emptyState, fitMeter, gateBadge, gateBadgeFor, isGateException, srcLink, fit100 } from '../util.js';
 import { icon } from '../icons.js';
 import { getResults, templateName, state } from '../api.js';
 import { href } from '../shell.js';
@@ -65,7 +65,7 @@ export async function render(host) {
     </div>
 
     <section class="card pf-alloc" aria-labelledby="pf-alloc-h">
-      <div class="card-head"><h2 id="pf-alloc-h">Allocation against your budget</h2><span class="sub">Every grant here passes the quality gate</span></div>
+      <div class="card-head"><h2 id="pf-alloc-h">Allocation against your budget</h2><span class="sub">${(() => { const n = items.filter((it) => isGateException(it.gate)).length; return n ? `Every grant here passes the quality gate, ${n} by exception (small first asks with no record)` : 'Every grant here passes the quality gate'; })()}</span></div>
       <div class="card-body">
         <div class="pf-bar-wrap">
           <div class="pf-bar" role="list" aria-label="Budget of ${esc(moneyFull(B))}: ${esc(moneyFull(pf.allocated))} allocated across ${items.length} grants, ${esc(moneyFull(pf.remaining))} unallocated">
@@ -84,7 +84,7 @@ export async function render(host) {
             <td class="num pf-rank">${it.rank ?? '—'}</td>
             <td class="pf-opt"><a class="title-cell" href="${href('pipeline', it.id)}">${esc(it.title)}</a>${latest.has(it.id) ? ` <span class="badge accent sm" title="You have recorded a decision on this option">You: ${esc({ fund: 'Fund', maybe: 'Maybe', pass: 'Pass' }[latest.get(it.id).decision] || latest.get(it.id).decision)}${latest.get(it.id).amount ? ` ${esc(money(latest.get(it.id).amount))}` : ''}</span>` : ''}
               <div class="sub-cell pf-opt-sub"><span class="truncate" title="${esc(`${it.where.template}: ${it.where.step}`)}">${esc(it.where.step)}</span>${srcLink(it.source_url, it.sourceLabel)}</div></td>
-            <td class="pf-gate">${it.gate ? (it.gate.passed ? '<span class="faint" title="Passes the quality gate">Passes</span>' : gateBadge(false)) : '<span class="badge neutral">Not in this ranking</span>'}</td>
+            <td class="pf-gate">${it.gate ? (isGateException(it.gate) ? gateBadgeFor(it.gate, true) : it.gate.passed ? '<span class="faint" title="Passes the quality gate">Passes</span>' : gateBadge(false)) : '<span class="badge neutral">Not in this ranking</span>'}</td>
             <td class="pf-fit">${fitMeter(it.fit)}</td>
             <td class="pf-others">${othersHtml(it.others_likely)}</td>
             <td class="num pf-amt"><span class="pf-amt-v">${esc(moneyFull(it.amount))}</span>${it.co_funding_needed ? '<span class="badge outline pf-co" title="The minimum ask is above twice your typical grant, so this amount needs other funders alongside you">Co-funding needed</span>' : ''}<span class="pf-amt-s">${esc(pct(share(it.amount)))} of budget</span></td>

@@ -1,7 +1,7 @@
 // Opportunity detail: one option fully accounted for. Gate first (every check and reason), then fit (score and paths),
 // then every claim with its status and source, tool research, reliability. Decision controls and metadata on the side.
 import { $, $$, esc, safeUrl, link, srcLink, money, num, pct, fit100, fmtDate, fmtDateTime, relTime, plural, emptyState,
-  verdictBadge, claimedBadge, verifiedBadge, privateBadge, gateBadge, CHECK_ICON, checkCls, stanceLabel, copyText, parseAmount } from '../util.js';
+  verdictBadge, claimedBadge, verifiedBadge, privateBadge, gateBadge, gateBadgeFor, CHECK_ICON, checkCls, stanceLabel, copyText, parseAmount } from '../util.js';
 import { icon } from '../icons.js';
 import { api, state, getOpportunity, getPipeline, decide, latestDecision, templateName } from '../api.js';
 import { href, navigate, toast, setCrumbLeaf } from '../shell.js';
@@ -90,7 +90,7 @@ function headerHtml(x, nav, row) {
       ${o.what ? `<div class="op-what">${claimedBadge()}<p>${esc(o.what)}</p></div>` : ''}
     </div>
     <dl class="op-facts">
-      <div class="f-gate"><dt>Quality gate</dt><dd>${isException(x) ? `<span class="badge warn">${icon('check')}Passes by exception</span>` : gateBadge(x.gate.passed)}<span class="op-fsub">${gateSummary(x)}</span></dd></div>
+      <div class="f-gate"><dt>Quality gate</dt><dd>${gateBadgeFor(x.gate)}<span class="op-fsub">${gateSummary(x)}</span></dd></div>
       <div class="f-fit"><dt>Fit</dt><dd><span class="op-big">${fit100(x.fit.score)}</span><span class="op-of">/100</span>${meter(x.fit.score, 'Fit')}</dd></div>
       <div><dt>Ask</dt><dd><span class="op-big sm">${askText(o.amount)}</span><span class="op-fsub">${o.amount?.ideal && o.amount.ideal !== o.amount.min ? 'minimum to ideal' : 'minimum'}</span></dd></div>
       <div><dt>Closes</dt><dd><span class="op-big sm">${c ? esc(fmtDate(c)) : 'No deadline'}</span>${c ? `<span class="op-fsub">${esc(c < Date.now() ? 'closed' : relTime(c))}</span>` : '<span class="op-fsub">open listing</span>'}</dd></div>
@@ -181,7 +181,7 @@ function gateHtml(x) {
     </div></li>`;
   }).join('');
   return `<section class="card op-sec op-gate ${g.passed ? 'is-pass' : 'is-fail'}" aria-labelledby="op-gate-h">
-    <div class="card-head"><span class="op-secic">${icon(g.passed ? 'shieldCheck' : 'shield')}</span><div class="op-sechead"><h2 id="op-gate-h">Quality gate</h2><span class="sub">Checked before fit. A good idea from a team that cannot use the money well is not fundable.</span></div><span class="op-right">${isException(x) ? `<span class="badge warn">${icon('check')}Passes by exception</span>` : gateBadge(g.passed)}</span></div>
+    <div class="card-head"><span class="op-secic">${icon(g.passed ? 'shieldCheck' : 'shield')}</span><div class="op-sechead"><h2 id="op-gate-h">Quality gate</h2><span class="sub">Checked before fit. A good idea from a team that cannot use the money well is not fundable.</span></div><span class="op-right">${gateBadgeFor(g)}</span></div>
     <div class="card-body">
       ${x.fallback ? `<div class="callout warn op-callout">${icon('warn')}<div><b>Possibly low quality, but the only close match:</b> this option failed the quality gate. It is shown because nothing that fits passed.</div></div>` : ''}
       ${g.little_public_record ? `<div class="callout warn op-callout">${icon('warn')}<div><b>Little public record.</b> No verified prior grants, platform funding or endorsements were found, so everything below is the applicant’s own account. Read the claims and their sources yourself.</div></div>` : ''}

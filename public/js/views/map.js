@@ -1,7 +1,7 @@
 // Map: the funder's own words -> threat models (tool inference) -> steps (with their stance) -> options.
 // Nodes are HTML buttons laid out in four columns; edges are drawn in an SVG layer measured from the DOM,
 // so text stays crisp at any width. Selecting a node highlights its paths and fills the linked panel.
-import { $, $$, esc, fmtDateTime, plural, emptyState, fitMeter, gateBadge, gateDots, privateBadge, srcLink, stanceLabel } from '../util.js';
+import { $, $$, esc, fmtDateTime, plural, emptyState, fitMeter, gateBadge, gateBadgeFor, gateDots, privateBadge, srcLink, stanceLabel } from '../util.js';
 import { icon } from '../icons.js';
 import { getResults, templateName } from '../api.js';
 import { href } from '../shell.js';
@@ -271,7 +271,7 @@ export async function render(host, { query }) {
       ${opts.map((n) => {
         const it = items.get(n.id.slice(2));
         const passed = it ? it.gate.passed : n.passed;
-        return `<tr><td class="num mp-rank">${esc(n.rank)}</td><td class="mp-title"><a href="${href('pipeline', n.id.slice(2))}">${esc(n.text)}</a>${n.fallback ? '<div class="mp-flag"><span class="badge warn mvsq">Fallback</span></div>' : ''}${n.private ? `<div class="mp-flag">${privateBadge()}</div>` : ''}</td><td>${passed ? `<span class="badge pass mvsq" title="Passes the quality gate">${icon('check')}Pass</span>` : `<span class="badge fail mvsq" title="Fails the quality gate">${icon('x')}Fail</span>`}</td><td>${fitMeter(it ? it.fit.score : n.fit)}</td></tr>`;
+        return `<tr><td class="num mp-rank">${esc(n.rank)}</td><td class="mp-title"><a href="${href('pipeline', n.id.slice(2))}">${esc(n.text)}</a>${n.fallback ? '<div class="mp-flag"><span class="badge warn mvsq">Fallback</span></div>' : ''}${n.private ? `<div class="mp-flag">${privateBadge()}</div>` : ''}</td><td>${it ? gateBadgeFor(it.gate, true) : passed ? `<span class="badge pass mvsq" title="Passes the quality gate">${icon('check')}Pass</span>` : `<span class="badge fail mvsq" title="Fails the quality gate">${icon('x')}Fail</span>`}</td><td>${fitMeter(it ? it.fit.score : n.fit)}</td></tr>`;
       }).join('')}</tbody></table></div>`;
   }
   const panelHead = (overline, title, titleCls = '') => `<div class="mp-head"><div class="mp-titles"><div class="overline">${overline}</div>${title ? `<h2 class="${titleCls}">${title}</h2>` : ''}</div><button class="btn sm ghost icon" type="button" data-clear aria-label="Clear selection (Esc)" title="Clear selection (Esc)">${icon('x')}</button></div>`;
@@ -356,7 +356,7 @@ export async function render(host, { query }) {
     const fit = it ? it.fit.score : n.fit;
     body = `${n.fallback ? `<div class="callout warn">${icon('warn')}<div><b>Possibly low quality, but the only close match.</b> Nothing that fits passed the quality gate.</div></div>` : ''}
       ${n.private ? `<div class="mp-meta">${privateBadge()}</div>` : ''}
-      <div class="mp-sec"><h3>Quality gate</h3><div class="mp-gate">${gateBadge(passed)}${checks.length ? `${gateDots(checks)}<span class="mp-sub">${passing} of ${checks.length} checks pass</span>` : ''}</div>
+      <div class="mp-sec"><h3>Quality gate</h3><div class="mp-gate">${it ? gateBadgeFor(it.gate) : gateBadge(passed)}${checks.length ? `${gateDots(checks)}<span class="mp-sub">${passing} of ${checks.length} checks pass</span>` : ''}</div>
         ${checks.filter((x) => x.result !== 'pass').slice(0, 3).map((x) => `<div class="mp-check">${icon(x.result === 'fail' ? 'x' : 'question')}<span><b>${esc(x.label)}</b> ${esc(x.reason || '')}</span></div>`).join('')}</div>
       <div class="mp-sec"><h3>Fit to your threat models</h3><div class="mp-fit">${fitMeter(fit)}<span class="mp-sub">0 to 100, scored separately from the gate</span></div></div>
       ${paths.length ? `<div class="mp-sec"><h3>Paths to this option</h3><ul class="mp-list">${paths.map(({ e, s }) => `<li class="mp-step">${stanceGlyph(s.state)}<span><button class="link-btn" type="button" data-go="${esc(s.id)}">${esc(s.text)}</button><span class="mp-sub">${esc(templateName(s.template))}${e.intervention ? ` · via ${esc(e.intervention)}` : ''}</span></span></li>`).join('')}</ul></div>` : ''}
