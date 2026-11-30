@@ -302,7 +302,7 @@ function docHtml(pack) {
   const corr = s.statements.filter((x) => x.kind === 'correction');
   const sec = (no, title, plain, body) => `<section class="doc-sec"><h3><span class="no">${no}</span>${esc(title)}<span class="plain">${esc(plain)}</span></h3>${body}</section>`;
   return `
-    <div class="doc-kicker"><span>Investment mandate · Giving policy statement</span><span>${signed ? `Signed ${esc(dateTime(s.first_read.at))}` : 'Draft · assembling from the interview'}</span></div>
+    <div class="doc-kicker"><span>Investment mandate · Giving policy statement</span><span>${signed ? `Signed ${esc(dateTime(s.first_read.at))}` : 'Draft'}</span></div>
     <h2 class="doc-title">${s.persona ? 'Mandate of the demo funder' : 'The funder\'s mandate'}</h2>
     <div class="doc-meta"><span>Ref. ${esc(s.id)}</span><span>Opened ${esc(dateTime(s.created_at))}</span>${s.persona ? '<span>Fictional funder: scripted answers replayed at speed, so the times are compressed</span>' : ''}<span>Quoted verbatim; tool inferences labelled</span></div>
     ${signed && !pack ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px" class="no-print"><button class="btn sm" type="button" id="print-mandate">Print or save as PDF</button><a class="btn sm" href="/api/sessions/${esc(s.id)}/export" download="thesismap-mandate-${esc(s.id)}.json">Export record (JSON)</a></div>` : ''}
