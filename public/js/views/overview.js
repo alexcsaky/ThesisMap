@@ -40,7 +40,14 @@ function cruxImpact(s, cfg) {
   </div>`;
 }
 
-const gateKey = (sp) => `<span class="ov-gkey"><span class="rec">${icon('check')}${num(sp.rec)} pass on record</span><span class="exc">${icon('minus')}${num(sp.exc)} pass by exception</span></span>${sp.fail != null ? `<span class="ov-gfail">${icon('x')}${num(sp.fail)} fail</span>` : ''}`;
+// The three terms a first-time viewer meets on the funnel, each defined once on hover or tap (dotted underline).
+const DEFS = {
+  'Close matches': 'Open asks whose fit to your thesis is above the close-match threshold.',
+  'Pass gate': 'Pass the quality gate: a specified ask, in proportion to verified funding, and a track record. Checked before fit.',
+  'by exception': 'A small first ask (up to the exception cap) passes the track-record check without a verified record. Always marked, never silent.',
+};
+const term = (t, shown = t) => `<span class="ov-term" title="${esc(DEFS[t])}">${esc(shown)}</span>`;
+const gateKey = (sp) => `<span class="ov-gkey"><span class="rec">${icon('check')}${num(sp.rec)} pass on record</span><span class="exc">${icon('minus')}${num(sp.exc)} pass ${term('by exception')}</span></span>${sp.fail != null ? `<span class="ov-gfail">${icon('x')}${num(sp.fail)} fail</span>` : ''}`;
 
 function page(ov, res, pl, cfg) {
   const c = ov.counts;
@@ -73,7 +80,7 @@ function page(ov, res, pl, cfg) {
 
   <section class="ov-funnel" aria-label="From open asks to your shortlist">
     ${funnel.map((x, i) => `<a class="kpi ov-step${x.hero ? ' is-hero' : ''}" href="${x.to}" title="${esc(x.title)}">
-      <span class="label">${icon(x.ic)}${esc(x.label)}${x.fallback ? ' <span class="badge warn">Fallback</span>' : ''}</span>
+      <span class="label">${icon(x.ic)}${DEFS[x.label] ? term(x.label) : esc(x.label)}${x.fallback ? ' <span class="badge warn">Fallback</span>' : ''}</span>
       <span class="figure">${num(x.value)}</span>
       ${x.split ? `<span class="ov-gsplit" role="img" aria-label="${esc(x.title)}"><i class="rec" style="flex-grow:${x.split.rec}"></i><i class="exc" style="flex-grow:${x.split.exc}"></i></span>${gateKey(x.split)}` : ''}
       ${i < funnel.length - 1 ? `<span class="ov-arrow" aria-hidden="true">${icon('chevronRight')}</span>` : ''}

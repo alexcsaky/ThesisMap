@@ -134,6 +134,8 @@ function verdictEl(x, small = false) {
   const v = gateVerdict(x);
   return `<button type="button" class="op-verdict ${v.cls}${small ? ' sm' : ''}" data-open="op-det-gate" title="${esc(v.why)}" aria-label="${esc(`${v.word}. ${v.why}`)}">${icon(v.ic)}<span>${esc(small ? v.short : v.word)}</span></button>`;
 }
+// An optional service that is not set up is not a fault: say so, rather than read like something broken.
+const checkWhy = (c) => (c.id === 'reliability' && c.result === 'n/a' && /not connected/i.test(c.reason || '') ? 'Optional service, not connected yet' : c.reason || '');
 const isExcCheck = (x, c) => c.id === 'track' && c.result === 'pass' && !(c.evidence || []).length && (c.by_exception || /little public record/i.test(c.reason || ''));
 function gateMarks(x) {
   return `<ul class="op-marks" aria-label="Gate checks">${x.gate.checks.map((c) => {
@@ -141,7 +143,7 @@ function gateMarks(x) {
     const tool = c.id === 'track' && c.result === 'pass' && trackToolOnly(x);
     const cls = exc ? 'exc' : tool ? 'tool' : checkCls(c.result);
     const word = exc ? 'Passed by exception' : tool ? 'Passed on tool research' : STATUS_WORD[c.result] || c.result;
-    return `<li><button type="button" class="op-mark ${cls}" data-open="op-det-gate" data-check="${esc(c.id)}" title="${esc(`${checkName(c)}. ${word}: ${c.reason || ''}`)}" aria-label="${esc(`${checkName(c)}: ${word}`)}"><span class="ic" aria-hidden="true">${c.result === 'n/a' && !exc ? '' : icon(exc ? 'minus' : tool ? 'search' : CHECK_ICON[c.result] || 'minus')}</span>${esc(CHECK_SHORT[c.id] || checkName(c))}${c.result === 'n/a' ? '<span class="op-na">n/a</span>' : ''}</button></li>`;
+    return `<li><button type="button" class="op-mark ${cls}" data-open="op-det-gate" data-check="${esc(c.id)}" title="${esc(`${checkName(c)}. ${word}: ${checkWhy(c)}`)}" aria-label="${esc(`${checkName(c)}: ${word}`)}"><span class="ic" aria-hidden="true">${c.result === 'n/a' && !exc ? '' : icon(exc ? 'minus' : tool ? 'search' : CHECK_ICON[c.result] || 'minus')}</span>${esc(CHECK_SHORT[c.id] || checkName(c))}${c.result === 'n/a' ? '<span class="op-na">n/a</span>' : ''}</button></li>`;
   }).join('')}</ul>`;
 }
 
@@ -270,7 +272,7 @@ function gateDet(x) {
     const ev = (c.evidence || []).map((e) => `<li><span class="op-evkind${/tool research/i.test(`${e.kind} ${e.verified_by || ''}`) ? ' tool' : ''}">${esc(e.kind)}</span><span class="op-evtext" data-content>${esc(unescapeMd(e.text))}</span><span class="op-evsrc">${e.verified_by ? `<span class="faint">${esc(e.verified_by)}</span>` : ''}${srcLink(e.source_url)}</span></li>`).join('');
     return `<li class="${cls}" id="op-ck-${esc(c.id)}" tabindex="-1"><span class="ic" aria-hidden="true">${icon(exc ? 'minus' : CHECK_ICON[c.result] || 'minus')}</span><div>
       <div class="op-checkhead"><span class="lbl">${esc(checkName(c))}</span><span class="op-checkres ${exc ? 'unknown' : checkCls(c.result)}">${esc(word)}</span></div>
-      <div class="why">${esc(c.reason)}${c.source_url ? ` ${srcLink(c.source_url)}` : ''}</div>
+      <div class="why">${esc(checkWhy(c))}${c.source_url ? ` ${srcLink(c.source_url)}` : ''}</div>
       ${exc ? `<div class="op-exc-note">${icon('info')}<span>A chance given by rule, not a record checked.</span></div>` : ''}
       ${c.id === 'absorb' && ownFundingOnly && /largest verified funding/i.test(c.reason || '') ? `<div class="op-exc-note">${icon('info')}<span>That funding is for this same project.</span></div>` : ''}
       ${ev ? `<ul class="op-evlist" aria-label="Evidence">${ev}</ul>` : ''}
@@ -470,7 +472,7 @@ function decideHtml(x) {
       <label class="field"><span class="op-flabel">Amount <span class="faint" title="Ask${typical ? ` · your typical grant ${esc(money(typical))}` : ''}">ask ${esc(askText(x.opportunity.amount))}</span></span><span class="op-amt"><span class="cur">$</span><input class="input" name="amount" inputmode="decimal" autocomplete="off" placeholder="${ph ? esc(`e.g. ${ph >= 1000 ? String(Math.round(ph / 1000)) + 'k' : String(ph)}`) : 'e.g. 40k'}" value="${d?.amount ? esc(Number(d.amount).toLocaleString('en-GB')) : ''}"></span></label>
       ${exc ? '<p class="op-excnote" id="op-excnote" role="status" hidden></p>' : ''}
       <label class="field"><span>Why <span class="faint">optional</span></span><textarea class="textarea" name="note" rows="2" placeholder="What tipped it"></textarea></label>
-      <button type="submit" class="btn primary op-save" disabled>Record decision</button>
+      <button type="submit" class="btn primary op-save" disabled>Choose Fund, Maybe or Pass</button>
     </form>
   </section>`;
 }
@@ -700,7 +702,7 @@ export async function render(host, { id, query = {} } = {}) {
       segs.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.d === choice)));
       const saved = !dirty && choice && latestDecision(id)?.decision === choice;
       save.disabled = !choice || saved;
-      save.textContent = saved ? `Recorded: ${DEC_LABEL[choice]}` : choice ? `Record: ${DEC_LABEL[choice]}` : 'Record decision';
+      save.textContent = saved ? `Recorded: ${DEC_LABEL[choice]}` : choice ? `Record: ${DEC_LABEL[choice]}` : 'Choose Fund, Maybe or Pass';
     };
     const touch = () => { dirty = true; sync(); };
     form.amount.addEventListener('input', touch);

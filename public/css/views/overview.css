@@ -238,3 +238,5 @@ a.ov-dec-fig:hover { border-color: var(--accent-line); text-decoration: none; }
 .ov-brow { grid-template-columns: minmax(0, 150px) minmax(0, 1fr) 92px; }
 .ov-chip { max-width: min(420px, 100%); min-width: 0; }
 .ov-chip .truncate { min-width: 0; }
+/* A term defined on hover: dotted underline (the tile itself is the link). */
+.ov-term { text-decoration: underline dotted; text-decoration-color: currentColor; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: help; }

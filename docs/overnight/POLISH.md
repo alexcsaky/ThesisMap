@@ -223,6 +223,92 @@ On the preview host every file has a modification time of zero. The opportunitie
 
   Without the guards, the Overview and Data died. With them, all ten screens render. It passes with Claude off, and with Claude on (`THESISMAP_SPEND_CAP_USD=5`).
 
+## Guided demo
+
+Alex's request after testing the polish: "It currently moves very fast with lots of writing. We want it to move fast, but it's unclear what exactly the user should be looking at so maybe we could like dim/highlight the parts of the page that matter and have clear, concise tooltips pop up saying what's going on."
+
+**Play demo persona** (the welcome screen's button, or ▷ in the top bar) is now a guided run of eleven beats and a closing "Your turn".
+
+- **Spotlight.** On each beat the page dims except one region, which keeps full contrast and gets an accent edge.
+- **Caption.** A short caption sits beside the region, never over it.
+- **Between beats.** The conversation steps run quickly and quietly. The light lifts while they run, and the last caption stays faintly until the next beat.
+- **Outside the demo**, nothing is dimmed or captioned.
+- **Scope.** Everything is the real product on real data: each answer goes through the same reply endpoint, and the funnel caption is computed from the Overview's own counts.
+
+| # | Region lit | Caption |
+|---|---|---|
+| 1 | the funder's first answer in the conversation | A funder says, in their own words, what they want to change. |
+| 2 | the Goal section of "Your thesis" | Their words are kept exactly as written, never paraphrased. |
+| 3 | the threat-model card | The tool matches threat models, labelled as its own inference. |
+| 4 | the first crux card (standard view, source, crux) | At each crux: the standard argument, and who makes it. |
+| 5 | the pushback card (published view, source) | They disagree. The tool pushes back with a published view. |
+| 6 | the locked first read | Before any recommendation, they say what they would fund. Locked. |
+| 7 | the funnel on the Overview | 311 open asks: 148 fit their thesis, 117 pass the quality gate. (from live counts) |
+| 8 | "First read and tool" | Their first read, set against the tool's shortlist. |
+| 9 | Gate checks on shortlist option 3, opened | One shortlisted option: the quality gate, check by check, with reasons. |
+| 10 | the Fit block | Fit to their thesis is scored separately, after the gate. |
+| 11 | Claims and records, opened | Every claim shows its status, verified or claimed, and its source. |
+| 12 | (dimming lifted) | **Your turn**: Start a thesis · Explore this one |
+
+**Controls** are a small bar at the foot of the screen: back, play or pause, next, beat dots, **Auto** / **Step**, and leave.
+
+| Key | Auto | Step |
+|---|---|---|
+| Space | pause and resume | next beat |
+| → | next beat | next beat |
+| ← | previous beat | previous beat |
+| Esc | leave the demo, keep the thesis | leave the demo, keep the thesis |
+
+- **Step mode** waits on every beat until Next.
+- **Back** re-shows earlier beats, across screens, without undoing any answer. Next walks forward again until the demo continues.
+- **Pace mode** (Auto or Step) is remembered between visits. Default: Auto.
+- **Keyboard focus** starts on the controls. There is no focus trap; captions are announced politely to screen readers; reduced motion is respected.
+
+**Pace and placement.**
+
+- **Event-driven.** A beat starts when its region has rendered, never on a timer, so slow replies hold the demo instead of running ahead.
+- **Dwell.** Each caption stays for max(3.6 s, 2 s + 0.4 s a word).
+- **Waiting.** A quiet spinner in the bar shows while a reply is outstanding. If something fails, the demo stops with one line and hands control back.
+- **Scroll.** The lit region scrolls clear of the sticky top bar, and the hole never takes in the top bar or the control bar.
+- **Caption placement.** The caption goes beside the region, then below, then above, then in the free strip beside it. Only failing all of those is the hole cut short above a docked caption. On a phone, the region scrolls to the top and the caption is a sheet above the bar.
+
+**Evidence.**
+
+- **Length.** 75 s on Auto at presentation pace with Claude off: `docs/overnight/walkthrough.webm`, recorded from the guided demo.
+- **Frames.** One frame per beat at 1440×900 and 1280×720, light and dark: `docs/overnight/demo-frames/` (`npm run demo-frames`). Each beat is checked for:
+  - the caption does not intersect the lit region;
+  - the lit region takes in neither the top bar nor the control bar;
+  - what the beat names (for example the funnel's tile labels, the gate rows down to "Not applicable", the claims' badges) is on screen, uncovered and lit.
+  
+  This passes at 1440×900, 1366×768, 1280×720 and 390×844.
+- **Slow replies.** `SLOW_MS=4000` holds every reply for 4 s: a 90 s run, with every beat in order and correctly lit.
+- **Hosted conditions** (`npm run hosted-check`: password, empty state, data at mtime 0): the guided demo passes with Claude off, and with Claude on (31 s at the check's pace, against 22 s with Claude off, so the beats waited for Claude).
+- **Keyboard only, in Step mode:**
+  - Enter on the demo button starts it, with focus landing on the controls;
+  - the demo holds on beat 1 for six seconds;
+  - → and Space advance;
+  - ← twice from the Overview re-shows the Thesis's "Locked" beat;
+  - Esc leaves and keeps the thesis;
+  - the mode is remembered.
+- **Blind read.** A fresh agent saw only the 24 frames (1440 light, 1280 dark), in order. It said what the product does, and listed the four things that make it different:
+  - the funder's words kept verbatim;
+  - pushback with a cited source;
+  - a quality gate and fit scored separately;
+  - a status and a source on every claim.
+  
+  It flagged three things, all now fixed:
+  - the funnel caption said "gate first, then fit" while the tiles show fit before the gate (the caption now states the counts in the tiles' order);
+  - the jump to one option (now "One shortlisted option");
+  - "verified or claimed" while tool-research statuses were also on screen (the caption now reads "its status, verified or claimed, and its source").
+
+## Three changes that would help most
+
+1. **Define the three terms a newcomer trips on** ("close match", "quality gate", "pass by exception") where they first appear. *Done:* the Overview funnel shows them with a dotted underline and a one-line definition on hover. Both blind readers stumbled on "exception".
+2. **Let the disabled decision button say what is missing.** *Done:* it reads "Choose Fund, Maybe or Pass" until a choice is made, then "Record: Fund".
+3. **Stop an optional service reading as broken.** *Done:* the reliability check that is not set up now reads "Optional service, not connected yet", not "Reliability API not connected".
+
+Larger, listed and not started: a short guided first run over the funder's own thesis (the same beats, on their data) after they lock their first read.
+
 ## What is left
 
 - The tool's questions on the Thesis screen are long (server text; STATUS.md P1).

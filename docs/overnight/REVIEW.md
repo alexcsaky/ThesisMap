@@ -14,7 +14,8 @@ npm install
 npm start            # http://localhost:3000, no key needed
 npm run ui-check     # plays the demo persona end to end, then three typed-in funders; screenshots to docs/overnight/shots/
 npm run word-count   # interface words per screen (show, don't tell)
-npm run hosted-check # as on the preview host: password, empty state, data files at mtime 0, persona and a typed-in funder
+npm run hosted-check # as on the preview host: password, empty state, data files at mtime 0, the guided demo and a typed-in funder
+npm run demo-frames  # one frame per guided-demo beat (1440x900 and 1280x720, light and dark), with geometry checks
 ```
 
 `npm run ui-check` (about 50 seconds; `--quick` for the desktop pass only) starts its own server on a temporary state, plays the demo persona, records a decision, exports the log, and then visits every screen at desktop and phone width in light and dark. It fails on any console error, failed request, server error, request to another origin, or sideways scroll on a 390 px phone; it checks the pushback cites a source, the first read locks, the funder's words appear verbatim, the skip link keeps the route, and that markup in a private application renders as plain text. With `AXE=/path/to/axe.min.js` it also runs axe-core (WCAG 2.1 AA) on every screen. `npm run walkthrough` records the demo as `docs/overnight/walkthrough.webm`. Both are committed as of the hand-over (51 screenshots named in demo order; an 11.6 MB recording). To re-check without changing the committed screenshots, run `SHOTS_DIR=/tmp/shots npm run ui-check`.
@@ -25,9 +26,39 @@ No build step and no framework: plain ES modules in `public/js/`, CSS in `public
 
 > Updated 30 Nov 2026 for the polish (`claude/polish-a-console`): labels below are the new ones. See `docs/overnight/POLISH.md`.
 
+### Guided demo (start here)
+
+Press **Play demo persona** on the welcome screen (or ▷ in the top bar). The fictional funder answers through the real conversation, and the story is told in eleven beats. On each beat the page dims except one region, with a short caption beside it:
+
+1. their words;
+2. kept verbatim;
+3. threat models as tool inference;
+4. a crux with its source;
+5. pushback with a published view;
+6. the first read, locked;
+7. the funnel;
+8. the first read against the tool;
+9. one shortlisted option's gate, check by check;
+10. fit, scored separately;
+11. every claim with a status and a source.
+
+It ends on **Your turn** (Start a thesis · Explore this one). The run takes about 75 seconds on Auto.
+
+Talking over it live, switch the bar at the foot to **Step**: the demo then waits on each beat.
+
+| Key | Auto | Step |
+|---|---|---|
+| Space | pause and resume | next beat |
+| → / ← | next / previous beat | next / previous beat |
+| Esc | leave the demo, keep the thesis | same |
+
+Back re-shows earlier beats, even on another screen, without undoing anything. The mode is remembered between visits. With Claude on, replies take longer, and each beat waits for its region (the spinner in the bar shows a reply is coming).
+
+After **Explore this one**, the steps below show the rest by hand.
+
 The persona takes about 65 seconds on its own (75 with Claude on), so the two minutes cover the three strongest moments; the rest follows if there is time. Checked tonight by following this script literally on a fresh server.
 
-1. **Overview, before a thesis** (0:00). One line, two buttons and three figures: 311 open asks, 6 threat models, 19 intervention types. Click **Play demo persona** (or the ▷ icon in the top bar, tooltip "Play demo").
+1. **Overview, before a thesis** (0:00). One line, two buttons and three figures: 311 open asks, 6 threat models, 19 intervention types. Click **Play demo persona** (or the ▷ icon in the top bar, tooltip "Play demo") for the guided run above; the rest of this script is for walking through by hand.
 2. **Thesis** (0:10 to 1:15). The fictional funder answers in their own words. **Moment one:** each answer lands in the **Your thesis** panel on the right, word for word in serif italic, under one-word headings (Goal, Worry, Cruxes, Money, First read); matched threat models carry a dashed **Tool inference** tag and a "% match". At each crux a card shows **Standard view**, the source (book icon, link, author) and the **Crux** question; when the funder departs, a **Pushback** card shows a published view that departs from the standard argument, "If you're right:" and its source (the persona meets two: the first cites Belrose and Pope; the second, on "Strong incentives to deploy autonomous agents", has no source in the library yet, and the card says so). The first read is its own step: a lock note "Locked once sent", the primary button **Lock first read**, pressed twice ("Confirm lock"), then the composer turns into "First read locked" with **See results**.
 3. **Overview after the lock** (1:15). **Moment three:** a small **Locked** mark beside the title, and the funnel counts up: 311 **Open asks** → 148 **Close matches** → 117 **Pass gate** ("✓ 53 on record · – 64 by exception", with "× 31 fail" apart) → 15 **Shortlisted**. **Asks against budget** draws each total against a labelled $400k budget line, over-budget hatched amber with ⚠ +$20k. **Close matches by step** shows where the funder's positions reshape the ranking as Tool inference chips ("Differs · Model games training… · Weight ×0.4"; the sentence is on hover). **First read and tool** keeps the funder's words verbatim, then Both / Tool adds / Only you.
 4. **An opportunity** (1:35). Press **Open shortlist** (top right), then option 3 (a surrogate base model for interpretability: a verified platform record and tool research on ten claims). **Moment two:** the page is one screen. Under the title, three blocks read in five seconds: **Gate** ("Passes gate" in green with a shield; each check a mark: Ask, Size, Track record, Reliability, reason on hover), **Fit** (88/100, the path it rests on, "In your first read"), **Claims** in two rows named after their sections: Claims and records (verified · claimed by applicant) and Tool research (supported by tool research 1, partly supported 7, not found 1, could not check 1; a badge opens Tool research filtered to it). Everything else is in sections that open on demand, each with its count: **Gate checks** (every check and its reason), **Fit** (the arithmetic and paths), **Claims and records** (every claim with its status and source link), **Tool research**, **Delivery record**, **Theory of change**, **Review evidence**, **Others likely to fund**, **Reliability**, **History**, **Listing details**. Open **Gate checks** to show the proportion check: its $50k of verified funding is money already given to this same project, not an earlier grant; say so before anyone asks.
