@@ -126,7 +126,7 @@ export const passage = (text, margin = '', cls = '') => `<div class="passage ${c
 // ---------- title page ----------
 function titlePage(s) {
   const goal = s.statements.find((x) => x.kind === 'goal');
-  const who = ctx.persona ? `${esc(ctx.persona.name)}${/fictional/i.test(ctx.persona.name) ? '' : ' <span class="tag demo">fictional</span>'}` : 'you';
+  const who = ctx.persona ? `${esc(ctx.persona.name)}${/fictional/i.test(ctx.persona.name) ? '' : ' <span class="tag demo">fictional</span>'}` : 'You';
   const st = state.status;
   return `<header class="titlepage">
     <p class="tp-kicker kicker"><span class="acc">ThesisMap</span> · A briefing for one funder</p>
