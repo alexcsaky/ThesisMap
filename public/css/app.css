@@ -566,3 +566,6 @@ table.pipe tbody tr { cursor: pointer; }
   .mandate-grid.pane-interview .mandate-doc, .mandate-grid.pane-doc .interview { display: none; }
 }
 @media (max-width: 900px) { .pane-switch { top: 52px; } }
+.reps td:nth-child(3) { white-space: nowrap; }
+.paper-side .box a[href^="#/paper/"] { display: block; margin-bottom: 8px; }
+@media (max-width: 900px) { .reps td:nth-child(3) { white-space: normal; } }
