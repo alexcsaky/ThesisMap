@@ -106,7 +106,12 @@ export const scenarioLabel = (l) => String(l || '').replace(/\bIf Your own chain
 
 // Gate reasons come from the engine. When a track-record signal is a claim supported by tool research, it is a
 // research finding, not a verified record, so the reason is shown as "track-record signals" (display only).
-export const reasonText = (c) => (/tool research/i.test(c.reason || '') ? String(c.reason).replace(/(\d+) verified signal(s?):/, '$1 track-record signal$2 (verified records or research findings):') : c.reason);
+export const reasonText = (c) => {
+  if (!/tool research/i.test(c.reason || '')) return c.reason;
+  const ev = c.evidence || [];
+  if (ev.length && ev.every((x) => /tool research/i.test(x.kind || ''))) return String(c.reason).replace(/(\d+) verified signals?:.*$/, (m, n) => `${n} research finding${n === '1' ? '' : 's'}, no verified record: ${n === '1' ? 'a claim' : 'claims'} in the application supported by tool research (see Representations).`);
+  return String(c.reason).replace(/(\d+) verified signal(s?):/, '$1 track-record signal$2 (verified records or research findings):');
+};
 
 // Engine notes in plain English (display only): ordinals and (s) plurals.
 const ord = (n) => { const v = n % 100; return `${n}${v >= 11 && v <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th')}`; };
