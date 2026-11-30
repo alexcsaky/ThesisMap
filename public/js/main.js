@@ -11,8 +11,9 @@ import * as unfilled from './views/unfilled.js';
 import * as minutes from './views/minutes.js';
 import * as record from './views/record.js';
 import * as custody from './views/custody.js';
+import * as pack from './views/pack.js';
 
-const VIEWS = { mandate, precommit, pipeline, paper, allocation, unfilled, minutes, record, custody };
+const VIEWS = { mandate, precommit, pipeline, paper, allocation, unfilled, minutes, record, custody, pack };
 const NAV = [
   { group: 'Mandate' },
   { n: '01', id: 'mandate', t: 'Mandate', d: 'Your giving policy, in your words' },
@@ -27,6 +28,7 @@ const NAV = [
   { n: '07', id: 'minutes', t: 'Minutes', d: 'Decisions and the audit trail' },
   { n: '08', id: 'record', t: 'Track record', d: 'How well the tool has judged' },
   { n: '09', id: 'custody', t: 'Custody', d: 'Your data and connections' },
+  { n: '10', id: 'pack', t: 'Board pack', d: 'The whole record as one document', sealed: true },
 ];
 export const navMeta = (id) => NAV.find((x) => x.id === id);
 

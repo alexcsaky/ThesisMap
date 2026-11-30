@@ -39,7 +39,7 @@ const ALL_CTX = [
 const CTX = opt('--only') ? ALL_CTX.filter((c) => c.name === opt('--only')) : ALL_CTX;
 if (!CTX.length) { console.error(`--only must be one of ${ALL_CTX.map((c) => c.name).join(', ')}`); process.exit(2); }
 const ROWS = [['01', 'mandate'], ['02', 'precommit'], ['03', 'pipeline'], ['03b', 'pipeline-map'], ['04', 'paper'], ['05', 'allocation'],
-  ['05b', 'allocation-scenario'], ['06', 'unfilled'], ['07', 'minutes'], ['07', 'export'], ['08', 'record'], ['09', 'custody']];
+  ['05b', 'allocation-scenario'], ['06', 'unfilled'], ['07', 'minutes'], ['07', 'export'], ['08', 'record'], ['09', 'custody'], ['10', 'pack']];
 const table = new Map(ROWS.map(([, v]) => [v, {}])); // view -> { ctx: { status, reasons[] } }
 const mark = (ctx, view, status, reason) => {
   const c = (table.get(view)[ctx] ||= { status: 'ok', reasons: [] });
@@ -193,6 +193,7 @@ async function runViews(page, cur, ctxName, first, sessionId) {
   });
   await step('record', async () => { await visit(page, cur, ctxName, '08', 'record', '#/record'); });
   await step('custody', async () => { await visit(page, cur, ctxName, '09', 'custody', '#/custody'); });
+  await step('pack', async () => { await visit(page, cur, ctxName, '10', 'pack', '#/pack'); });
 }
 
 const ctxOptions = (c, extra = {}) => ({ viewport: c.viewport, colorScheme: c.colorScheme, deviceScaleFactor: 1, isMobile: !!c.isMobile, hasTouch: !!c.hasTouch, ...extra });

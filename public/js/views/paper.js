@@ -25,19 +25,19 @@ export function update(what) {
 }
 
 // ---------- footnotes ----------
-function notes() {
+function notes(prefix = '') {
   const list = [];
   const ref = (url, label) => {
     if (!safeUrl(url)) return '';
     let i = list.findIndex((n) => n.url === url);
     if (i < 0) { list.push({ url, label: label || host(url) }); i = list.length - 1; }
-    return `<a class="fn" href="#fn-${i + 1}" aria-label="Note ${i + 1}">${i + 1}</a>`;
+    return `<a class="fn" href="#${prefix}fn-${i + 1}" aria-label="Note ${i + 1}">${i + 1}</a>`;
   };
-  const html = () => (list.length ? `<ol class="notes">${list.map((n, i) => `<li id="fn-${i + 1}">${esc(n.label)}: ${link(n.url, n.url)}</li>`).join('')}</ol>` : '');
+  const html = () => (list.length ? `<ol class="notes">${list.map((n, i) => `<li id="${prefix}fn-${i + 1}">${esc(n.label)}: ${link(n.url, n.url)}</li>`).join('')}</ol>` : '');
   return { ref, html };
 }
 
-const sec = (no, id, title, plain, body) => `<section class="doc-sec" id="${id}"><h3><span class="no">${no}</span>${esc(title)}${plain ? `<span class="plain">${esc(plain)}</span>` : ''}</h3>${body}</section>`;
+const sec = (no, id, title, plain, body) => `<section class="doc-sec"${id ? ` id="${id}"` : ''}><h3><span class="no">${no}</span>${esc(title)}${plain ? `<span class="plain">${esc(plain)}</span>` : ''}</h3>${body}</section>`;
 
 function beliefsFor(template) {
   const R = state.results;
@@ -130,12 +130,13 @@ function changeHtml(x) {
     ${minds.length ? `<p class="small" style="margin-top:12px">In the funder's own words, what would change their mind on the steps this opportunity addresses:</p>${minds.map((m) => `<blockquote class="words sm">${esc(m.text)}<cite>Verbatim, from the challenge</cite></blockquote>`).join('')}` : ''}`;
 }
 
-function researchHtml(x) {
+function researchHtml(x, pack = false) {
   const R = x.research;
   const run = runs[x.id];
   const llm = state.status?.llm?.enabled;
   let head;
-  if (run && (run.state === 'queued' || run.state === 'running')) {
+  if (pack) head = `<p class="small">${R?.ran_at ? `Research ran ${esc(dateTime(R.ran_at))} ${R.llm ? `with ${esc(R.llm)}` : 'without Claude (public APIs and rules only)'}.` : 'Not researched yet.'}</p>`;
+  else if (run && (run.state === 'queued' || run.state === 'running')) {
     const secs = Math.round((Date.now() - run.started) / 1000);
     head = `<div class="research-wait" role="status"><span class="ring" aria-hidden="true"></span><div><b>Research agents at work</b> · <span id="r-state">${esc(run.state)}</span> · <span class="num" id="r-elapsed">${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}</span> elapsed
       <div class="muted small">${llm ? 'With Claude on this takes about two minutes and costs about $1.80.' : 'Without Claude it uses public APIs and rules only; how long it takes depends on those services.'} You can leave this page; the results are saved.</div>
@@ -158,18 +159,18 @@ function researchHtml(x) {
     </dl>`;
 }
 
-function decisionHtml(x) {
+function decisionHtml(x, pack = false) {
   const all = (state.session.decisions || []).filter((d) => d.opportunity_id === x.id);
   const last = all.at(-1);
-  return `<div class="decision-block no-print-controls">
+  return `<div class="decision-block">
     <div class="kicker">Committee decision</div>
-    <div class="opts no-print" role="group" aria-label="Decision">
+    ${pack ? '' : `<div class="opts no-print" role="group" aria-label="Decision">
       <button class="btn${last?.decision === 'fund' ? ' sel' : ''}" type="button" data-decide="fund">Fund</button>
       <button class="btn${last?.decision === 'maybe' ? ' sel' : ''}" type="button" data-decide="maybe">Hold for discussion</button>
       <button class="btn${last?.decision === 'pass' ? ' sel' : ''}" type="button" data-decide="pass">Decline</button>
     </div>
     <div class="fields no-print"><label class="sr" for="dec-amount">Amount</label><input id="dec-amount" inputmode="numeric" placeholder="Amount, e.g. 40k" value="${last?.amount ? esc(Math.round(last.amount).toLocaleString('en-GB')) : ''}">
-      <label class="sr" for="dec-note">Reason</label><input id="dec-note" placeholder="Reason, in your words (recorded verbatim)"></div>
+      <label class="sr" for="dec-note">Reason</label><input id="dec-note" placeholder="Reason, in your words (recorded verbatim)"></div>`}
     <div class="record">${all.length ? all.map((d) => `<div>Minuted ${esc(dateTime(d.at))}: <span class="decided-tag ${esc(d.decision)}">${esc(d.decision)}</span>${d.amount ? ` <b class="num">${money(d.amount)}</b>` : ''}${d.note ? ` · <span class="quote">“${esc(d.note)}”</span>` : ''}</div>`).join('') : 'No decision minuted yet. Each decision is minuted with the state of the evidence at that moment.'}</div>
   </div>`;
 }
@@ -182,14 +183,29 @@ function paint() {
     el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 04 · Committee paper</div><h1>Paper not found</h1><p class="lede">This opportunity is not in the current pipeline. It may have closed since the data was fetched.</p></div><div class="actions"><a class="btn" href="#/pipeline">Back to the pipeline</a></div></div>`;
     return;
   }
+  const list = R.shortlist;
+  const idx = list.findIndex((y) => y.id === x.id);
+  const prev = idx > 0 ? list[idx - 1] : null, next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
+  el.innerHTML = `<div class="paper-wrap">
+    <article class="sheet paper" aria-label="Committee paper">${paperDoc(x)}</article>
+    <aside class="paper-side no-print" aria-label="Paper tools">
+      <div class="box"><h4>This paper</h4><div style="display:grid;gap:6px"><button class="btn sm" type="button" id="print-paper">Print or save as PDF (A4)</button><a class="btn sm" href="#/pack">Board pack with all papers</a><a class="btn sm" href="#/pipeline">Back to the pipeline</a></div></div>
+      <div class="box"><h4>Contents</h4><div style="display:grid;gap:3px">${[['p-summary', '1 Summary'], ['p-diligence', '2 Due diligence'], ['p-alignment', '3 Fit to the mandate'], ['p-reps', '4 Representations'], ['p-risks', '5 Risks'], ['p-change', '6 What would change the view'], ['p-research', '7 Research record'], ['p-decision', '8 Decision']].map(([id, t]) => `<a href="#${id}" data-jump="${id}">${esc(t)}</a>`).join('')}</div></div>
+      <div class="box"><h4>Pipeline</h4>${prev ? `<a href="#/paper/${encodeURIComponent(prev.id)}">← ${esc(prev.opportunity.title)}</a><br>` : ''}${next ? `<a href="#/paper/${encodeURIComponent(next.id)}">${esc(next.opportunity.title)} →</a>` : ''}${!prev && !next ? '<span class="muted">Only paper.</span>' : ''}</div>
+    </aside></div>`;
+  wire(x);
+}
+
+/** The committee paper as an HTML string. pack: no controls, ids prefixed so several papers can share a page. */
+export function paperDoc(x, { pack = false, prefix = '' } = {}) {
+  const R = state.results;
   const o = x.opportunity;
   const g = x.gate;
   const rank = rankOf(x.id);
   const list = R.shortlist;
-  const idx = list.findIndex((y) => y.id === x.id);
-  const prev = idx > 0 ? list[idx - 1] : null, next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
   const last = decisionFor(x.id);
-  const fn = notes();
+  const fn = notes(prefix);
+  const id = (k) => (pack ? '' : k);
   const risks = risksOf(x);
   const reps = repsHtml(x, fn);
   const head = `
@@ -204,28 +220,25 @@ function paint() {
     </div>
     ${x.fallback ? '<div class="banner fail"><b>Possibly low quality, but the only close match.</b> This opportunity failed diligence; it is shown because nothing that fits the mandate passed.</div>' : ''}`;
   const body = `
-    ${sec('1', 'p-summary', 'Summary', 'What is proposed, in the applicant\'s words', `<div class="doc-body"><p>${esc(o.what)} ${claimedMark()}</p></div>
+    ${sec('1', id('p-summary'), 'Summary', 'What is proposed, in the applicant\'s words', `<div class="doc-body"><p>${esc(o.what)} ${claimedMark()}</p></div>
       <p class="small">The tool does not recommend. It reports: this opportunity ${g.passed ? 'passes' : '<b>fails</b>'} diligence and ${rank ? `ranks ${rank} of ${list.length} on fit to the mandate among those that pass` : 'is shown only because it is close to the mandate'}. The decision is the committee's.</p>
       ${(o.platform_tags || []).length ? `<p class="plain">Platform tags: ${o.platform_tags.map(esc).join(', ')}</p>` : ''}`)}
-    ${sec('2', 'p-diligence', 'Due diligence', 'The quality gate: pass or fail, check by check', `<ul class="checklist">${g.checks.map((c) => { const st = checkState(c, g); return `<li>${CHECK_MARK[st] || ''}<div><span class="lab">${esc(c.label)}.</span>${st === 'waived' ? '<span class="waived-tag">waived: small ask</span>' : ''} <span class="why">${esc(c.reason)}</span></div></li>`; }).join('')}</ul>
+    ${sec('2', id('p-diligence'), 'Due diligence', 'The quality gate: pass or fail, check by check', `<ul class="checklist">${g.checks.map((c) => { const st = checkState(c, g); return `<li>${CHECK_MARK[st] || ''}<div><span class="lab">${esc(c.label)}.</span>${st === 'waived' ? '<span class="waived-tag">waived: small ask</span>' : ''} <span class="why">${esc(c.reason)}</span></div></li>`; }).join('')}</ul>
       <p class="plain" style="margin-top:8px">An opportunity passes only if no applicable check fails. A good idea from a team that cannot use the money well is not fundable, so diligence is a gate, not a weight. Thresholds are in <code>config/ranking.json</code>.</p>
       ${(x.reliability || []).length ? `<p class="small">External reliability: ${x.reliability.map((r) => `${esc(r.name)} (${esc(r.role)}): ${esc(r.status === 'complete' ? r.label : r.status === 'little_public_record' ? 'little public record' : r.label)}`).join('; ')}</p>` : ''}`)}
-    ${sec('3', 'p-alignment', 'Fit to the mandate', 'From the funder\'s words to this opportunity', alignmentHtml(x))}
-    ${sec('4', 'p-reps', 'Representations', 'What is stated, against what is verified or supported', reps)}
-    ${sec('5', 'p-risks', 'Risks', 'Drawn from diligence and the research record', risks.length ? `<ul class="risk-list">${risks.map((r) => `<li>${r}</li>`).join('')}</ul>` : '<p class="empty-line">No risk flags from diligence or research.</p>')}
-    ${sec('6', 'p-change', 'What would change the view', 'Scenario results and the funder\'s own tests', changeHtml(x))}
-    ${sec('7', 'p-research', 'Research record', 'Tool research: evidence found, never called verified', researchHtml(x))}
-    ${sec('8', 'p-decision', 'Decision', 'Minuted with the evidence as it stands', decisionHtml(x))}
-    <section class="doc-sec" id="p-notes"><h3><span class="no">§</span>Notes and sources</h3>${fn.html() || '<p class="empty-line">No sources.</p>'}
+    ${sec('3', id('p-alignment'), 'Fit to the mandate', 'From the funder\'s words to this opportunity', alignmentHtml(x))}
+    ${sec('4', id('p-reps'), 'Representations', 'What is stated, against what is verified or supported', reps)}
+    ${sec('5', id('p-risks'), 'Risks', 'Drawn from diligence and the research record', risks.length ? `<ul class="risk-list">${risks.map((r) => `<li>${r}</li>`).join('')}</ul>` : '<p class="empty-line">No risk flags from diligence or research.</p>')}
+    ${sec('6', id('p-change'), 'What would change the view', 'Scenario results and the funder\'s own tests', changeHtml(x))}
+    ${sec('7', id('p-research'), 'Research record', 'Tool research: evidence found, never called verified', researchHtml(x, pack))}
+    ${sec('8', id('p-decision'), 'Decision', 'Minuted with the evidence as it stands', decisionHtml(x, pack))}
+    <section class="doc-sec"${pack ? '' : ' id="p-notes"'}><h3><span class="no">§</span>Notes and sources</h3>${fn.html() || '<p class="empty-line">No sources.</p>'}
       <p class="plain" style="margin-top:8px">Listing fetched ${esc(dateTime(o.fetched_at))} from ${o.source_url ? link(o.source_url, o.source_label) : esc(o.source_label)}.</p></section>
-    <div class="signoff print-only"><div>Committee chair</div><div>Date</div></div>`;
-  el.innerHTML = `<div class="paper-wrap">
-    <article class="sheet paper" aria-label="Committee paper">${head}${body}</article>
-    <aside class="paper-side no-print" aria-label="Paper tools">
-      <div class="box"><h4>This paper</h4><div style="display:grid;gap:6px"><button class="btn sm" type="button" id="print-paper">Print or save as PDF (A4)</button><a class="btn sm" href="#/pipeline">Back to the pipeline</a></div></div>
-      <div class="box"><h4>Contents</h4><div style="display:grid;gap:3px">${[['p-summary', '1 Summary'], ['p-diligence', '2 Due diligence'], ['p-alignment', '3 Fit to the mandate'], ['p-reps', '4 Representations'], ['p-risks', '5 Risks'], ['p-change', '6 What would change the view'], ['p-research', '7 Research record'], ['p-decision', '8 Decision']].map(([id, t]) => `<a href="#${id}" data-jump="${id}">${esc(t)}</a>`).join('')}</div></div>
-      <div class="box"><h4>Pipeline</h4>${prev ? `<a href="#/paper/${encodeURIComponent(prev.id)}">← ${esc(prev.opportunity.title)}</a><br>` : ''}${next ? `<a href="#/paper/${encodeURIComponent(next.id)}">${esc(next.opportunity.title)} →</a>` : ''}${!prev && !next ? '<span class="muted">Only paper.</span>' : ''}</div>
-    </aside></div>`;
+    <div class="signoff ${pack ? '' : 'print-only'}"><div>Committee chair</div><div>Date</div></div>`;
+  return head + body;
+}
+
+function wire(x) {
   $('#print-paper').addEventListener('click', () => window.print());
   $$('[data-jump]', el).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
   $$('.fn', el).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.getAttribute('href').slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));

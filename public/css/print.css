@@ -50,3 +50,9 @@ a { color: inherit; text-decoration: none; }
 .funnel.six { grid-template-columns: repeat(6, 1fr) !important; }
 .kpis { grid-template-columns: repeat(4, 1fr) !important; }
 .doc-kicker, .doc-meta { font-size: 7.5pt; }
+
+/* Board pack: one part per page. */
+.pack { display: block !important; }
+.pack-sheet { break-before: page; margin: 0 !important; }
+.pack-sheet.pack-cover { break-before: auto; }
+#pk-papers { display: block !important; }

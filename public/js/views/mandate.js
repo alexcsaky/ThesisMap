@@ -191,6 +191,7 @@ function words(kind, empty = 'To be stated in the interview.') {
   return list.map((x) => `<blockquote class="words ${fresh(x.id)}">${esc(x.text)}<cite>Stated ${esc(timeOnly(x.at))} · verbatim</cite></blockquote>`).join('');
 }
 function fresh(rawId) {
+  if (packMode) return '';
   const id = `${state.session.id}:${rawId}`;
   if (seen.has(id)) return '';
   seen.add(id);
@@ -260,15 +261,27 @@ function sealHtml() {
 }
 
 function paintDoc() {
+  $('#mdoc').innerHTML = mandateDoc();
+  $('#print-mandate')?.addEventListener('click', () => window.print());
+  paintDocScroll();
+}
+
+/** The mandate as an HTML string (also used by the board pack, with pack: true for no controls or animation). */
+let packMode = false;
+export function mandateDoc({ pack = false } = {}) {
+  packMode = pack;
+  try { return docHtml(pack); } finally { packMode = false; }
+}
+function docHtml(pack) {
   const s = state.session;
   const signed = !!s.first_read;
   const corr = s.statements.filter((x) => x.kind === 'correction');
   const sec = (no, title, plain, body) => `<section class="doc-sec"><h3><span class="no">${no}</span>${esc(title)}<span class="plain">${esc(plain)}</span></h3>${body}</section>`;
-  $('#mdoc').innerHTML = `
+  return `
     <div class="doc-kicker"><span>Investment mandate · Giving policy statement</span><span>${signed ? `Signed ${esc(dateTime(s.first_read.at))}` : 'Draft · assembling from the interview'}</span></div>
     <h2 class="doc-title">${s.persona ? 'Mandate of the demo funder' : 'The funder\'s mandate'}</h2>
     <div class="doc-meta"><span>Ref. ${esc(s.id)}</span><span>Opened ${esc(dateTime(s.created_at))}</span>${s.persona ? '<span>Fictional funder: scripted answers replayed at speed, so the times are compressed</span>' : ''}<span>Quoted verbatim; tool inferences labelled</span></div>
-    ${signed ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px" class="no-print"><button class="btn sm" type="button" id="print-mandate">Print or save as PDF</button><a class="btn sm" href="/api/sessions/${esc(s.id)}/export" download="thesismap-mandate-${esc(s.id)}.json">Export record (JSON)</a></div>` : ''}
+    ${signed && !pack ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px" class="no-print"><button class="btn sm" type="button" id="print-mandate">Print or save as PDF</button><a class="btn sm" href="/api/sessions/${esc(s.id)}/export" download="thesismap-mandate-${esc(s.id)}.json">Export record (JSON)</a></div>` : ''}
     <div class="doc-body">
     ${sec('1', 'Objectives', 'What the giving should change', words('goal'))}
     ${sec('2', 'Beliefs', 'How it goes wrong, in the funder\'s words', words('worry'))}
@@ -281,7 +294,8 @@ function paintDoc() {
     ${sec('8', 'Pre-commitment record', 'The first read, sealed', sealHtml())}
     </div>
     ${signed ? '<div class="signoff"><div>Funder</div><div>Date</div></div>' : ''}`;
-  $('#print-mandate')?.addEventListener('click', () => window.print());
+}
+function paintDocScroll() {
   if (state.demo && !firstPaint) {
     const n = $$('#mdoc .m-entry').pop();
     if (n && window.matchMedia('(min-width: 1181px)').matches) {

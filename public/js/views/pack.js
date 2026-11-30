@@ -1,0 +1,88 @@
+// 10 Board pack: the mandate, the pre-commitment, the pipeline, the proposed allocation with its scenario test,
+// a committee paper for every opportunity decided or allocated, and the minutes, as one document that prints on
+// A4 with a page break between parts. Everything is drawn from the same session and results as the other screens.
+import { $, esc, money, pct, dateTime, dateOnly, timeOnly, skeleton, checkSummary } from '../util.js';
+import { state, loadResults, decisionFor, rankOf, templateName, stepLabel } from '../state.js';
+import { mandateDoc } from './mandate.js';
+import { paperDoc } from './paper.js';
+
+export function render(el) {
+  el.className = 'view wide';
+  if (!state.results) {
+    el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 10 · Record</div><h1>Board pack</h1></div></div>${state.resultsError ? `<div class="banner fail">${esc(state.resultsError)}</div>` : skeleton(8)}`;
+    if (!state.resultsError) loadResults();
+    return;
+  }
+  const R = state.results;
+  const s = state.session;
+  const pf = R.portfolio?.status === 'ok' ? R.portfolio : null;
+  const decided = new Set((s.decisions || []).map((d) => d.opportunity_id));
+  const allocated = new Set((pf?.items || []).map((i) => i.id));
+  const all = [...R.shortlist, ...R.gate_failed_close];
+  const papers = all.filter((x) => decided.has(x.id) || allocated.has(x.id));
+  const funder = s.persona ? 'the demo funder (fictional)' : 'the funder';
+  const parts = [['pk-mandate', 'Mandate'], ['pk-pre', 'Pre-commitment record and attribution'], ['pk-pipe', 'Pipeline under diligence'], ['pk-alloc', 'Proposed allocation and scenario analysis'], ['pk-papers', `Committee papers (${papers.length})`], ['pk-minutes', 'Minutes']];
+
+  const cover = `<article class="sheet pack-sheet pack-cover">
+    <div class="doc-kicker"><span>Board pack</span><span>Prepared ${esc(dateTime(new Date().toISOString()))}</span></div>
+    <h2 class="doc-title" style="font-size:40px;margin-top:48px">Board pack for ${esc(funder)}</h2>
+    <div class="doc-meta"><span>Ref. ${esc(s.id)}</span><span>Mandate signed ${esc(dateTime(s.first_read.at))}</span><span>Listings as of ${esc(dateTime(R.data_as_of))}</span></div>
+    <ol class="pack-toc">${parts.map(([id, t], i) => `<li><a href="#${id}" data-jump="${id}"><span class="no">${i + 1}</span>${esc(t)}</a></li>`).join('')}</ol>
+    <p class="small" style="max-width:62ch">Every figure in this pack comes from public listings on Manifund and grantmaking.ai, the threat-model library, and the funder's own words, which are quoted verbatim. Diligence (the quality gate) and fit to the mandate are always reported separately. The allocation and the terms of reference are starting points for the committee, not recommendations to fund.</p>
+    <div class="signoff"><div>Prepared by ThesisMap</div><div>Received by the committee</div></div>
+  </article>`;
+
+  const c = R.comparison;
+  const pre = `<article class="sheet pack-sheet" id="pk-pre"><div class="doc-kicker"><span>Part 2</span><span>Pre-commitment</span></div>
+    <h2 class="doc-title">Pre-commitment record and attribution</h2>
+    <div class="seal" style="margin-top:16px"><blockquote class="words" style="border:0;padding:0;margin:0">${esc(s.first_read.text)}</blockquote>
+      <div class="stamp">Sealed ${esc(dateOnly(s.first_read.at))} at ${esc(timeOnly(s.first_read.at))} · before any recommendation was shown · locked</div></div>
+    ${c?.amount_note ? `<p class="small" style="margin-top:10px">${esc(c.amount_note)}</p>` : ''}
+    <div class="table-wrap" style="margin-top:16px"><table class="ledger"><thead><tr><th>Kind of work</th><th>Attribution</th><th class="r">In the pipeline</th><th>Note</th></tr></thead><tbody>
+      ${[...(c?.agree || []).map((x) => [x.name, 'In both', x.tool_options, '']), ...(c?.tool_only || []).map((x) => [x.name, 'Tool only', x.tool_options, x.why]), ...(c?.funder_only || []).map((x) => [x.name, 'First read only', 0, x.why])].map((r) => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="r num">${r[2] || '—'}</td><td class="small">${esc(r[3] || '')}</td></tr>`).join('')}
+    </tbody></table></div></article>`;
+
+  const cnt = R.counts;
+  const pipe = `<article class="sheet pack-sheet" id="pk-pipe"><div class="doc-kicker"><span>Part 3</span><span>Diligence</span></div>
+    <h2 class="doc-title">Pipeline under diligence</h2>
+    <p class="small">${cnt.total} open opportunities screened; ${cnt.close_matches} close to the mandate; ${cnt.passing_close} of those pass every diligence check; the ${R.shortlist.length} best fits form the pipeline.${R.fallback_used ? ' <b>No option that fits passed diligence: these are the closest fits, flagged as possibly low quality, but the only close matches.</b>' : ''}</p>
+    <div class="table-wrap"><table class="ledger"><thead><tr><th>#</th><th>Opportunity</th><th class="r">Ask</th><th>Diligence</th><th class="r">Mandate fit</th><th>Decision</th></tr></thead><tbody>
+      ${R.shortlist.map((x, i) => { const d = decisionFor(x.id); return `<tr><td class="num">${i + 1}</td><td>${esc(x.opportunity.title)}<span class="sub">${esc(x.opportunity.source_label)}</span></td><td class="r num nowrap">${money(x.opportunity.amount?.min)}</td><td>${x.gate.passed ? 'Passed' : '<b>Failed</b>'}<span class="sub">${esc(checkSummary(x.gate))}</span></td><td class="r num">${Math.round(x.fit.score * 100)}</td><td>${d ? `<span class="decided-tag ${esc(d.decision)}">${esc(d.decision)}</span>${d.amount ? ` ${money(d.amount)}` : ''}` : '—'}</td></tr>`; }).join('')}
+    </tbody></table></div></article>`;
+
+  const alloc = pf ? `<article class="sheet pack-sheet" id="pk-alloc"><div class="doc-kicker"><span>Part 4</span><span>Allocation · a starting point, not a recommendation to fund</span></div>
+    <h2 class="doc-title">Proposed allocation and scenario analysis</h2>
+    <p class="small">Budget ${money(pf.budget)} (${esc(pf.budget_source)}); ${money(pf.allocated)} proposed across ${pf.items.length} grants that passed diligence; ${money(pf.remaining)} unallocated.</p>
+    <div class="table-wrap"><table class="ledger"><thead><tr><th>#</th><th>Grant</th><th>Threat model · step</th><th class="r">Amount</th><th class="r">Of budget</th><th class="r">Fit</th><th>Others likely to fund</th></tr></thead><tbody>
+      ${pf.items.map((i, n) => { const [t, st] = i.step.split(':'); return `<tr><td class="num">${n + 1}</td><td>${esc(i.title)}</td><td class="small">${esc(templateName(t))} · ${esc(stepLabel(t, st))}</td><td class="r num">${money(i.amount)}</td><td class="r num">${pct(i.amount / pf.budget)}</td><td class="r num">${Math.round(i.fit * 100)}</td><td>${esc(i.others_likely.level)}</td></tr>`; }).join('')}
+    </tbody><tfoot><tr><td></td><td>Total proposed</td><td></td><td class="r num">${money(pf.allocated)}</td><td class="r num">${pct(pf.allocated / pf.budget)}</td><td colspan="2"></td></tr></tfoot></table></div>
+    <h3 style="font-size:17px;margin:22px 0 8px">If a belief in the mandate is wrong</h3>
+    <div class="table-wrap"><table class="ledger"><thead><tr><th>Scenario</th><th class="r">Grants that hold</th><th class="r">Allocation that weakens</th></tr></thead><tbody>
+      ${pf.scenarios.map((sc) => { const ex = pf.items.filter((i) => sc.drops.some((d) => d.id === i.id)).reduce((a, i) => a + i.amount, 0); return `<tr><td>${esc(sc.label)}</td><td class="r num">${sc.holds} of ${sc.of}</td><td class="r num">${ex ? `${money(ex)} (${pct(ex / Math.max(1, pf.allocated))})` : '—'}</td></tr>`; }).join('')}
+    </tbody></table></div>
+    <p class="plain" style="margin-top:8px">${esc(pf.method)}</p></article>` : '';
+
+  const decs = s.decisions || [];
+  const minutes = `<article class="sheet pack-sheet" id="pk-minutes"><div class="doc-kicker"><span>Part 6</span><span>Minutes</span></div>
+    <h2 class="doc-title">Minutes</h2>
+    ${decs.length ? `<div class="table-wrap"><table class="ledger"><thead><tr><th>Minute</th><th>Time</th><th>Opportunity</th><th>Decision</th><th class="r">Amount</th><th>Reason, verbatim</th><th>Evidence at the time</th></tr></thead><tbody>
+      ${decs.map((d, i) => { const e = d.evidence; return `<tr><td class="num">${i + 1}</td><td class="num nowrap">${esc(dateTime(d.at))}</td><td>${esc(d.title)}</td><td><span class="decided-tag ${esc(d.decision)}">${esc(d.decision)}</span></td><td class="r num">${d.amount ? money(d.amount) : '—'}</td><td>${d.note ? `<span class="quote">“${esc(d.note)}”</span>` : '<span class="muted">none given</span>'}</td><td class="small">${e ? `Diligence ${e.gate_passed ? 'passed' : 'failed'} · fit ${e.fit != null ? Math.round(e.fit * 100) : '—'} · ${e.verified_records} verified, ${e.applicant_claims} claimed${e.research ? ' · researched' : ''}` : `Diligence ${d.gate_passed ? 'passed' : d.gate_passed === false ? 'failed' : '—'} · rank ${d.tool_rank ?? '—'}`}</td></tr>`; }).join('')}
+    </tbody></table></div>` : '<p class="empty-line">No decisions minuted yet.</p>'}
+    <div class="signoff"><div>Committee chair</div><div>Date</div></div></article>`;
+
+  el.innerHTML = `<div class="page-head no-print"><div><div class="kicker">Section 10 · Record</div><h1>Board pack</h1>
+      <p class="lede">The whole record as one document for the committee: the signed mandate, the sealed first read, the pipeline, the proposed allocation with its scenario test, a committee paper for every opportunity decided or allocated, and the minutes. Prints on A4, one part per page.</p>
+      <div class="meta"><span>${papers.length} committee papers: every opportunity with a minuted decision or in the proposed allocation</span></div></div>
+    <div class="actions"><button class="btn primary" type="button" id="print-pack">Print or save as PDF</button></div></div>
+  <div class="pack">
+    ${cover}
+    <article class="sheet pack-sheet" id="pk-mandate">${mandateDoc({ pack: true })}</article>
+    ${pre}${pipe}${alloc}
+    <div id="pk-papers">${papers.map((x, i) => `<article class="sheet pack-sheet paper">${paperDoc(x, { pack: true, prefix: `p${i}-` }).replace('<span>Committee paper', `<span>Part 5.${i + 1} · Committee paper`)}</article>`).join('') || '<article class="sheet pack-sheet"><p class="empty-line">No committee papers: nothing has been decided or allocated yet.</p></article>'}</div>
+    ${minutes}
+  </div>`;
+  $('#print-pack').addEventListener('click', () => window.print());
+  el.querySelectorAll('[data-jump]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  el.querySelectorAll('.pack .fn').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.getAttribute('href').slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+  void rankOf;
+}
