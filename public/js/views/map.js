@@ -1,7 +1,7 @@
 // Map: the funder's own words -> threat models (tool inference) -> steps (with their stance) -> options.
 // Nodes are HTML buttons laid out in four columns; edges are drawn in an SVG layer measured from the DOM,
 // so text stays crisp at any width. Selecting a node highlights its paths and fills the linked panel.
-import { $, $$, esc, fmtDateTime, plural, emptyState, fitMeter, gateBadge, gateBadgeFor, gateDots, privateBadge, srcLink, stanceLabel, isGateException, phraseChip } from '../util.js';
+import { $, $$, esc, fmtDateTime, plural, emptyState, fitMeter, gateBadge, gateBadgeFor, gateDots, privateBadge, srcLink, stanceLabel, isGateException, phraseChip, fitBest } from '../util.js';
 import { icon } from '../icons.js';
 import { getResults, templateName, state } from '../api.js';
 import { href } from '../shell.js';
@@ -39,7 +39,7 @@ export async function render(host, { query }) {
   const nodes = map.nodes;
   const edges = map.edges;
   // Each option's strongest path (the one its fit rests on): drawn firmer than its other paths, so a trace reads clearly.
-  const bestStep = new Map([...(r?.shortlist || []), ...(r?.gate_failed_close || [])].map((x) => { const p = x.fit?.paths?.[0]; return [`o:${x.id}`, p ? `s:${p.template}:${p.step}` : null]; }));
+  const bestStep = new Map([...(r?.shortlist || []), ...(r?.gate_failed_close || [])].map((x) => { const p = fitBest(x.fit); return [`o:${x.id}`, p ? `s:${p.template}:${p.step}` : null]; }));
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const items = new Map([...(r?.shortlist || []), ...(r?.gate_failed_close || [])].map((x) => [x.id, x]));
   const cols = COLS.map((c, i) => ({ ...c, nodes: nodes.filter((n) => n.col === i) }));

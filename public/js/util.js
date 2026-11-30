@@ -135,3 +135,10 @@ export function phraseChip(p, said) {
     ? `<span class="quote-inline">${esc(p)}</span>`
     : `<span class="tool-kw" title="A keyword from the threat-model library, matched loosely to your words; not your exact words">${esc(p)}<span class="sr-only"> (library keyword, not your exact words)</span></span>`;
 }
+
+/** The path an option's fit rests on: the best path of the threat model with the highest weighted score, as in the
+ *  fit arithmetic (src/console.js bestPath does the same for Pipeline rows). Falls back to the first path. */
+export function fitBest(fit) {
+  const pt = (fit?.per_template || []).filter((x) => x.best?.template).sort((a, b) => b.weight * b.tfit - a.weight * a.tfit)[0];
+  return pt?.best || fit?.paths?.[0] || null;
+}

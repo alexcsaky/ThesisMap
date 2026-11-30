@@ -16,7 +16,10 @@ function researchTally(r) {
 }
 
 function bestPath(r) {
-  const p = r.fit.paths?.[0];
+  // The path the fit rests on: the best path of the threat model with the highest weighted score (as in the fit
+  // arithmetic), not simply the highest unweighted path, so "Addresses" and the fit explanation agree.
+  const pt = (r.fit.per_template || []).filter((x) => x.best?.template).sort((a, b) => b.weight * b.tfit - a.weight * a.tfit)[0];
+  const p = pt?.best || r.fit.paths?.[0];
   return p ? { template: p.template, template_name: p.template_name, step: p.step, step_label: p.step_label, step_state: p.step_state, intervention: p.intervention, intervention_name: p.intervention_name, evidence: (p.evidence || []).slice(0, 4) } : null;
 }
 

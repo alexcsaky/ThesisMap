@@ -1,6 +1,6 @@
 // Thesis report: one Markdown document for a funding committee. Built from the session, the results and the pipeline
 // rows the app already has; the funder's words are quoted verbatim and the tool's inferences are labelled.
-import { money, fmtDate, fmtDateTime, stanceLabel, isGateException } from './util.js';
+import { money, fmtDate, fmtDateTime, stanceLabel, isGateException, fitBest } from './util.js';
 import { state, getResults, templateName, listingsFetchedAt, filtersInForce } from './api.js';
 
 const q = (t) => String(t || '').split('\n').map((l) => `> ${l}`).join('\n');
@@ -59,7 +59,7 @@ export async function thesisReport() {
     const a = o.amount || {};
     const ask = a.min == null ? '—' : a.ideal && a.ideal !== a.min ? `${money(a.min)}–${money(a.ideal)}` : money(a.min);
     const gate = isGateException(x.gate) ? 'passes by exception' : x.gate.passed ? 'passes' : 'fails';
-    const best = x.fit.paths?.[0];
+    const best = fitBest(x.fit);
     const d = latest.get(x.id);
     const cell = (t) => String(t || '').replace(/\|/g, '/').replace(/\n/g, ' ');
     L.push(`| ${i + 1} | [${cell(o.title)}](${o.source_url}) | ${gate} | ${pct(x.fit.score)} | ${ask} | ${cell(best ? `${best.step_label} (${best.template_name})` : '')} | ${d ? `${d.decision}${d.amount ? ` ${money(d.amount)}` : ''}` : ''} |`);
