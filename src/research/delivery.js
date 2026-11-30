@@ -4,7 +4,7 @@
 // final report; without it, the outcome is labelled from the presence and timing of reports.
 import { manifundUser, manifundComments, manifundProject } from './tools.js';
 import { fetchCached } from '../cache.js';
-import { jsonCall, llmStatus } from '../llm.js';
+import { jsonCall, llmStatus, matchQuote } from '../llm.js';
 import { excerpt } from '../records.js';
 
 const OVERDUE_MONTHS = 9;
@@ -38,7 +38,7 @@ async function judgeDelivery(proposal, report) {
   const r = await jsonCall('Compare what a grantee promised in their funding proposal with what their own final report or updates say was done. List the main promised outputs (at most 6). For each, quote the report sentence that bears on it (exact substring, or empty if none). Self-reports are claims: judge what the report says was done, not whether it is true.',
     `PROPOSAL:\n${proposal.slice(0, 12000)}\n\nREPORTS (final report and progress updates):\n${report.slice(0, 12000)}`, schema, { worker: true });
   if (!r) return null;
-  r.promised = r.promised.map((p) => ({ ...p, report_quote: p.report_quote && report.includes(p.report_quote) ? p.report_quote : '' }));
+  r.promised = r.promised.map((p) => ({ ...p, report_quote: matchQuote(report, p.report_quote) || '' }));
   return r;
 }
 

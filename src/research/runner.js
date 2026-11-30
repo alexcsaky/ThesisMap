@@ -9,7 +9,7 @@ import { checkDelivery } from './delivery.js';
 import { readStructure } from './structure.js';
 import { runPanel } from './review.js';
 import { classifyOpportunity } from '../classify.js';
-import { llmStatus, usage } from '../llm.js';
+import { llmStatus, usage, costUsd } from '../llm.js';
 
 // Committed results live in data/research. When hosted (THESISMAP_STATE_DIR), new runs are written to the
 // persistent state directory and override the committed copy.
@@ -70,6 +70,7 @@ export async function researchOpportunity(o, allOpps, { parts = ['claims', 'deli
   if (parts.includes('review')) await step('review', () => runPanel(o, text, ivs, allOpps));
   out.seconds = Math.round((Date.now() - started) / 1000);
   out.llm_usage = { calls: usage.calls - before.calls, input_tokens: usage.input_tokens - before.input_tokens, output_tokens: usage.output_tokens - before.output_tokens, web_searches: usage.web_searches - before.web_searches };
+  out.llm_usage.cost_usd_list = costUsd(out.llm_usage);
   writeFileSync(fileFor(o.id), JSON.stringify(out, null, 1));
   return out;
 }

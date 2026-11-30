@@ -47,4 +47,7 @@ def web():
     if not os.environ.get("THESISMAP_PASSWORD"):
         raise RuntimeError("Set THESISMAP_PASSWORD in the Modal secret 'thesismap' before exposing ThesisMap.")
     env = {**os.environ, "PORT": "3000", "THESISMAP_STATE_DIR": "/state"}
+    # Claude spend guard per container process (estimated at list prices). "Run research" costs about $1.80
+    # per application. Override by adding THESISMAP_SPEND_CAP_USD to the Modal secret.
+    env.setdefault("THESISMAP_SPEND_CAP_USD", "25")
     subprocess.Popen(["node", "src/server.js"], cwd="/app", env=env)

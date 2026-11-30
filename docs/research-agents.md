@@ -58,4 +58,6 @@ Greedy allocation within the budget (stated, or 10 × typical grant): value = fi
 - `THESISMAP_ANTHROPIC_API_KEY` (or `ANTHROPIC_API_KEY`): turns on Claude for extraction, judging, structured reading, the panel, delivery comparison and RFPs. `THESISMAP_WORKER_MODEL` sets the model for bulk per-application work (default: the main model).
 - `S2_API_KEY`: use Semantic Scholar for title search (anonymous access is rate-limited from shared cloud IPs; OpenAlex is used otherwise).
 - `GITHUB_TOKEN`: higher GitHub rate limit.
-- Cost per application with Claude has not been measured yet: run `node scripts/research.js --limit 5` with a key and read `llm_usage` in each result before running all applications.
+- `THESISMAP_SPEND_CAP_USD`: estimated spend (list prices) after which Claude is switched off for the rest of the process and the deterministic paths take over. Checked before each call, so concurrent calls can overshoot by a few calls.
+- Measured cost (30 Nov 2026, `claude-opus-5-5` for everything): $1.55 to $2.03 per application, mean $1.80, 85 to 134 seconds. About 70% is input tokens, mostly search results inside web research. Each result's `llm_usage` records calls, tokens, searches and `cost_usd_list`. See `docs/STATUS.md` for the five-application test and what it found.
+- Quotes from Claude are matched with `matchQuote` (`src/llm.js`): it tolerates Markdown escapes, whitespace and curly quotes, and always stores the original substring, so what is shown stays verbatim.

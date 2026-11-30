@@ -145,7 +145,8 @@ function normalise(a, project, org, grants, endorsers) {
     fetched_at: fetchedAt,
     created_at: a.createdAt,
     closes_at: a.closesAt,
-    title: a.title,
+    // Some asks imported from Manifund carry the generic title "Manifund funding goal"; use the project's name instead.
+    title: /^\s*manifund funding goal\s*$/i.test(a.title || '') ? (a.project?.name && !/^\s*manifund funding goal\s*$/i.test(a.project.name) ? a.project.name : project?.name || a.oneLiner?.slice(0, 90) || a.title) : a.title,
     what: excerpt(a.oneLiner, 320) || firstSentences(a.summary, 2),
     who: {
       name: org?.name || endorsers.lead || a.project?.name || a.title,

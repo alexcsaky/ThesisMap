@@ -2,152 +2,70 @@
  "claims": {
   "claims": [
    {
-    "span": "Our report “Safe Transformative AI via a Windfall Clause (https://arxiv.org/abs/2108.09404)” shows how a Windfall Clause can be used to de\\-escalate dangerous competition dynamics even when the situation is uncertain and there is incomplete information\\.",
-    "type": "publication",
+    "span": "Our main project is the software platform behind the Intelligence Rising workshops, run by Dr\\. Shahar Avin and his team at Technology Strategy Roleplay\\.",
+    "type": "code",
+    "what_would_verify": "Confirmation from Technology Strategy Roleplay / Shahar Avin that Modeling Cooperation built the Intelligence Rising software.",
     "refs": {
-     "arxiv": [
-      "2108.09404"
-     ],
+     "arxiv": [],
      "dois": [],
      "github": [],
-     "titles": [
-      "Safe Transformative AI via a Windfall Clause (https://arxiv.org/abs/2108.09404)"
-     ],
+     "titles": [],
      "urls": [],
      "orgs": []
     },
-    "extracted_by": "rules",
+    "extracted_by": "llm",
     "verdict": "partly supported",
-    "reason": "A public record matches the work cited, but it does not clearly name the applicant.",
-    "method": "rules",
+    "reason": "Independent sources (CSER, the Intelligence Rising site, and a speaker bio) confirm that Intelligence Rising is run by Dr. Shahar Avin and Technology Strategy Roleplay. The claim that Modeling Cooperation builds the platform behind it comes only from the applicant's own website, EA Forum post and Manifund page. I found no independent source confirming that relationship, though my search ended early when the search limit was reached.",
+    "method": "llm+web",
     "evidence": [
      {
-      "tool": "arXiv",
-      "url": "https://arxiv.org/abs/2108.09404",
+      "tool": "Web search (Claude)",
+      "url": "https://www.modelingcooperation.com/simulation-platform",
       "ok": true,
-      "unknown": false,
-      "detail": "arXiv 2108.09404: \"Safe Transformative AI via a Windfall Clause\" (2021-08-20); authors Paolo Bova, Jonas Emanuel Müller, Benjamin Harack",
-      "author_match": false
-     }
-    ]
-   },
-   {
-    "span": "We also build and maintain several interactive tools that let researchers and policymakers explore AI competition models directly, including the Safety\\-Performance Tradeoff web app (https://spt.modelingcooperation.com/), developed with Professor Robert Trager\\.",
-    "type": "education",
-    "refs": {
-     "arxiv": [],
-     "dois": [],
-     "github": [],
-     "titles": [],
-     "urls": [
-      "https://spt.modelingcooperation.com/"
-     ],
-     "orgs": []
-    },
-    "extracted_by": "rules",
-    "verdict": "partly supported",
-    "reason": "The page the claim cites exists; its content was not checked.",
-    "method": "rules",
-    "evidence": [
+      "detail": "Scenario simulation platform"
+     },
      {
-      "tool": "Cited page",
-      "url": "https://spt.modelingcooperation.com/",
+      "tool": "Web search (Claude)",
+      "url": "https://www.modelingcooperation.com/",
       "ok": true,
-      "detail": "Page resolves: \"SPT Model—Exploring Safety Insights in AI Competition\"",
-      "weak": true
+      "detail": "Home"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://forum.effectivealtruism.org/posts/fhw9gth9oBEBnWy6R/modeling-ai-competition-dynamics-for-better-governance",
+      "ok": true,
+      "detail": "Modeling AI competition dynamics for better governance — EA Forum"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://manifund.org/projects/modeling-ai-competition-dynamics-for-better-governance",
+      "ok": true,
+      "detail": "Modeling AI competition dynamics for better governance"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.cser.ac.uk/work/intelligence-rising/",
+      "ok": true,
+      "detail": "Intelligence Rising - CSER"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.intelligencerising.org/about",
+      "ok": true,
+      "detail": "About — Intelligence Rising"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://sxswlondon.com/speakers/shahar-avin-62f2ee24",
+      "ok": true,
+      "detail": "Shahar Avin"
      }
     ]
-   },
-   {
-    "span": "We would work with organizations that have the audiences and facilitation capacity to put the tool into use, similarly to how we’ve worked with Technology Strategy Roleplay previously\\.",
-    "type": "employment",
-    "refs": {
-     "arxiv": [],
-     "dois": [],
-     "github": [],
-     "titles": [],
-     "urls": [],
-     "orgs": []
-    },
-    "extracted_by": "rules",
-    "verdict": "could not check",
-    "reason": "No public API covers this kind of claim; needs web research.",
-    "method": "rules",
-    "evidence": []
-   },
-   {
-    "span": "Paolo Bova is a PhD candidate in computer science at Teesside University, where his thesis examines how early warning systems can de\\-escalate AI competition dynamics\\.",
-    "type": "education",
-    "refs": {
-     "arxiv": [],
-     "dois": [],
-     "github": [],
-     "titles": [],
-     "urls": [],
-     "orgs": []
-    },
-    "extracted_by": "rules",
-    "verdict": "could not check",
-    "reason": "No public API covers this kind of claim; needs web research.",
-    "method": "rules",
-    "evidence": []
-   },
-   {
-    "span": "She worked for and was on the board of the animal welfare organization Sentience Politics and co\\-led local groups working on farmed animal welfare\\.",
-    "type": "employment",
-    "refs": {
-     "arxiv": [],
-     "dois": [],
-     "github": [],
-     "titles": [],
-     "urls": [],
-     "orgs": []
-    },
-    "extracted_by": "rules",
-    "verdict": "could not check",
-    "reason": "No public API covers this kind of claim; needs web research.",
-    "method": "rules",
-    "evidence": []
-   },
-   {
-    "span": "Siobhan Ballan leads our partnerships and fundraising work, having previously worked at Sentience Politics and Animal Charity Evaluators\\.",
-    "type": "employment",
-    "refs": {
-     "arxiv": [],
-     "dois": [],
-     "github": [],
-     "titles": [],
-     "urls": [],
-     "orgs": []
-    },
-    "extracted_by": "rules",
-    "verdict": "could not check",
-    "reason": "No public API covers this kind of claim; needs web research.",
-    "method": "rules",
-    "evidence": []
-   },
-   {
-    "span": "Our research network includes a DPhil candidate in international relations at the AI Governance Initiative at the University of Oxford, and leading researchers including Professor Robert Trager and Dr\\.",
-    "type": "education",
-    "refs": {
-     "arxiv": [],
-     "dois": [],
-     "github": [],
-     "titles": [],
-     "urls": [],
-     "orgs": [
-      "University of Oxford"
-     ]
-    },
-    "extracted_by": "rules",
-    "verdict": "could not check",
-    "reason": "No public API covers this kind of claim; needs web research.",
-    "method": "rules",
-    "evidence": []
    },
    {
     "span": "Around 800 participants have taken part since 2022, of which about 200 have experienced our software\\.",
     "type": "traction",
+    "what_would_verify": "Workshop attendance records from Technology Strategy Roleplay.",
     "refs": {
      "arxiv": [],
      "dois": [],
@@ -156,32 +74,23 @@
      "urls": [],
      "orgs": []
     },
-    "extracted_by": "rules",
-    "verdict": "could not check",
-    "reason": "No public API covers this kind of claim; needs web research.",
-    "method": "rules",
-    "evidence": []
-   },
-   {
-    "span": "Our repositories are accessible to other researchers, and our tools have been used by PhD researchers studying AI competition\\.",
-    "type": "education",
-    "refs": {
-     "arxiv": [],
-     "dois": [],
-     "github": [],
-     "titles": [],
-     "urls": [],
-     "orgs": []
-    },
-    "extracted_by": "rules",
-    "verdict": "could not check",
-    "reason": "No public API covers this kind of claim; needs web research.",
-    "method": "rules",
-    "evidence": []
+    "extracted_by": "llm",
+    "verdict": "not found",
+    "reason": "The only source I could retrieve is an EA Forum post written by Modeling Cooperation itself. It confirms the organisation builds the software platform behind the Intelligence Rising workshops, but in the part I read it gives no figures, and I found no independent source for ~800 participants since 2022 or ~200 software users. The search tool hit its usage limit after one query, so the check was incomplete and a fuller search might still turn up these numbers.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://forum.effectivealtruism.org/posts/fhw9gth9oBEBnWy6R/modeling-ai-competition-dynamics-for-better-governance",
+      "ok": true,
+      "detail": "Modeling AI competition dynamics for better governance — EA Forum"
+     }
+    ]
    },
    {
     "span": "We have raised nearly $600k over the past seven years for our other work, from funders such as SFF and Foresight Institute\\.",
     "type": "prior_funding",
+    "what_would_verify": "SFF and Foresight grant records; Trace funding record page.",
     "refs": {
      "arxiv": [],
      "dois": [],
@@ -190,10 +99,10 @@
      "urls": [],
      "orgs": []
     },
-    "extracted_by": "rules",
-    "verdict": "supported",
-    "reason": "A public record matches the claim and names the applicant (or is the cited repository).",
-    "method": "rules",
+    "extracted_by": "llm",
+    "verdict": "partly supported",
+    "reason": "Independent SFF records show three grants to Modeling Cooperation (2021, 2022, 2025) totalling $232k. That confirms SFF as a funder over the period, but it accounts for well under the claimed ~$600k. No evidence was provided for Foresight Institute funding or for the overall total.",
+    "method": "llm",
     "evidence": [
      {
       "tool": "grantmaking.ai grants database",
@@ -217,16 +126,272 @@
       "grant": true
      }
     ]
+   },
+   {
+    "span": "Our report “[Safe Transformative AI via a Windfall Clause](https://arxiv.org/abs/2108.09404)”",
+    "type": "publication",
+    "what_would_verify": "arXiv 2108.09404 author list includes team members.",
+    "refs": {
+     "arxiv": [
+      "2108.09404"
+     ],
+     "dois": [],
+     "github": [],
+     "titles": [
+      "[Safe Transformative AI via a Windfall Clause](https://arxiv.org/abs/2108.09404)"
+     ],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "partly supported",
+    "reason": "The arXiv record confirms that the report exists under this title and link. It lists the authors as Paolo Bova, Jonas Emanuel Müller and Benjamin Harack. The evidence does not show any tie between these authors and Modeling Cooperation, so it does not confirm the paper is 'our' report.",
+    "method": "llm",
+    "evidence": [
+     {
+      "tool": "arXiv",
+      "url": "https://arxiv.org/abs/2108.09404",
+      "ok": true,
+      "unknown": false,
+      "detail": "arXiv 2108.09404: \"Safe Transformative AI via a Windfall Clause\" (2021-08-20); authors Paolo Bova, Jonas Emanuel Müller, Benjamin Harack",
+      "author_match": false
+     }
+    ]
+   },
+   {
+    "span": "He previously chaired the board of Animal Charity Evaluators",
+    "type": "employment",
+    "what_would_verify": "ACE board history pages or annual reports listing Jonas Müller as chair.",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "not found",
+    "reason": "I couldn't find any public source saying that a member of Modeling Cooperation (whose public team includes Jonas Emanuel Müller, Paolo Bova and Tanja Rüegg) ever chaired the board of Animal Charity Evaluators. The board chairs I did find are Jacy Reese Anthis (earlier), and Ravi Mulani and Veronica Diaz Carrai (recent tax filings), and none of them is linked to Modeling Cooperation. My search tool hit its usage limit before I could run a search on the named team members directly, so I couldn't rule the claim out.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://forum.effectivealtruism.org/posts/fhw9gth9oBEBnWy6R/modeling-ai-competition-dynamics-for-better-governance",
+      "ok": true,
+      "detail": "Modeling AI competition dynamics for better governance — EA Forum"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://manifund.org/projects/modeling-ai-competition-dynamics-for-better-governance",
+      "ok": true,
+      "detail": "Modeling AI competition dynamics for better governance"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://projects.propublica.org/nonprofits/organizations/364684978",
+      "ok": true,
+      "detail": "Animal Charity Evaluators - Nonprofit Explorer - ProPublica"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://en.wikipedia.org/wiki/Jacy_Reese_Anthis",
+      "ok": true,
+      "detail": "Jacy Reese Anthis"
+     }
+    ]
+   },
+   {
+    "span": "He is currently on the advisory board of CaML\\.",
+    "type": "employment",
+    "what_would_verify": "CaML website advisory board listing.",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "supported",
+    "reason": "CaML's own project page on Manifund names 'Jonas Müller (Modeling Cooperation, former ACE board chair)' as a member of its advisory board. CaML is the organisation in question and is independent of the applicant. I'm assuming the 'he' in the claim is Jonas Müller. I couldn't check whether he is still on the board because I couldn't confirm CaML's current team page or the date of the Manifund page before my search limit ran out.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://manifund.org/projects/caml---agi-alignment-to-nonhumans-1nu9bv7z5i2",
+      "ok": true,
+      "detail": "CaML - AGI alignment to nonhumans"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.compassionml.com/team",
+      "ok": true,
+      "detail": "Who We Are — CaML"
+     }
+    ]
+   },
+   {
+    "span": "Paolo Bova is a PhD candidate in computer science at Teesside University",
+    "type": "education",
+    "what_would_verify": "Teesside University enrollment or profile page.",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "supported",
+    "reason": "Independent peer-reviewed publications (ISAL 2023 and 2025 proceedings at MIT Press, AAAI/ACM AIES 2025) list Paolo Bova at Teesside University's School of Computing, Engineering and Digital Technologies, in The Anh Han's group. Third-party academic profiles (alphaXiv, ResearchGate, Google Scholar) describe him as a computer science PhD student there since October 2022. These profiles are probably self-reported and the papers show his affiliation rather than his degree status, but all the sources agree and nothing contradicts the claim.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://direct.mit.edu/isal/proceedings/isal2023/35/122/116902",
+      "ok": true,
+      "detail": "A tale of two Regulatory Markets: the role of institutional incentives in supporting sustainable Regulatory Markets for future AI systems"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://direct.mit.edu/isal/proceedings/isal2025/37/90/134023?guestAccessKey=",
+      "ok": true,
+      "detail": "Can Media Act as a Soft Regulator of Safe AI Development? A Game Theoretical Analysis"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://ojs.aaai.org/index.php/AIES/article/view/36768",
+      "ok": true,
+      "detail": "On Forecasting Lags in AI Risk Evaluation"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.alphaxiv.org/@paolo-bova",
+      "ok": true,
+      "detail": "Paolo Bova on alphaXiv"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.researchgate.net/profile/Paolo-Bova",
+      "ok": true,
+      "detail": "Paolo BOVA"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://scholar.google.com/citations?hl=en&user=rU1Ql14AAAAJ",
+      "ok": true,
+      "detail": "Paolo Bova - Google Scholar"
+     }
+    ]
+   },
+   {
+    "span": "He holds a bachelor’s in economics from Trinity College Cambridge\\.",
+    "type": "education",
+    "what_would_verify": "Cambridge degree records or alumni listing.",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "not found",
+    "reason": "Public sources such as Modeling Cooperation's EA Forum posts name the team (Jonas Emanuel Müller, Paolo Bova, Tanja Rüegg), but the claim doesn't say which person 'he' is, and I found nothing that confirms or contradicts any of them holding an economics bachelor's from Trinity College Cambridge. My search tool hit its usage limit before I could check each team member individually, so this result is incomplete.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://forum.effectivealtruism.org/posts/fhw9gth9oBEBnWy6R/modeling-ai-competition-dynamics-for-better-governance",
+      "ok": true,
+      "detail": "Modeling AI competition dynamics for better governance — EA Forum"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://forum.effectivealtruism.org/users/modeling-cooperation",
+      "ok": true,
+      "detail": "Modeling Cooperation — EA Forum"
+     }
+    ]
+   },
+   {
+    "span": "including the [Safety\\-Performance Tradeoff web app](https://spt.modelingcooperation.com/), developed with Professor Robert Trager\\.",
+    "type": "code",
+    "what_would_verify": "Live web app at the URL and acknowledgment from Robert Trager.",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [
+      "https://spt.modelingcooperation.com/"
+     ],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "partly supported",
+    "reason": "The cited page resolves and shows the SPT Model web app on the applicant's own domain, so the app exists and the applicant made it. Nothing in the evidence confirms that it was developed with Professor Robert Trager, and no independent source corroborates the collaboration.",
+    "method": "llm",
+    "evidence": [
+     {
+      "tool": "Cited page",
+      "url": "https://spt.modelingcooperation.com/",
+      "ok": true,
+      "detail": "Page resolves: \"SPT Model—Exploring Safety Insights in AI Competition\"",
+      "weak": true
+     }
+    ]
+   },
+   {
+    "span": "She worked for and was on the board of the animal welfare organization Sentience Politics",
+    "type": "employment",
+    "what_would_verify": "Sentience Politics staff/board records naming Tanja Rüegg.",
+    "refs": {
+     "arxiv": [],
+     "dois": [],
+     "github": [],
+     "titles": [],
+     "urls": [],
+     "orgs": []
+    },
+    "extracted_by": "llm",
+    "verdict": "not found",
+    "reason": "I couldn't work out who \"she\" is. The Modeling Cooperation homepage I found doesn't name its team, and my search tool hit its usage limit before I could look further. Sources on Sentience Politics confirm it is an animal welfare organisation with staff and a board of directors, and they name several past staff and board members. But I couldn't link any of them to Modeling Cooperation, so the claim is unconfirmed either way.",
+    "method": "llm+web",
+    "evidence": [
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://www.modelingcooperation.com/",
+      "ok": true,
+      "detail": "Home"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://orgwatch.issarice.com/?organization=Sentience+Politics",
+      "ok": true,
+      "detail": "Sentience Politics - Org Watch"
+     },
+     {
+      "tool": "Web search (Claude)",
+      "url": "https://ea-foundation.org/blog/update-on-the-future-of-sentience-politics/",
+      "ok": true,
+      "detail": "Update on the future of Sentience Politics"
+     }
+    ]
    }
   ],
   "tally": {
-   "supported": 1,
-   "partly supported": 2,
+   "supported": 2,
+   "partly supported": 4,
    "contradicted": 0,
-   "not found": 0,
-   "could not check": 7
+   "not found": 4,
+   "could not check": 0
   },
-  "method": "pattern rules + public APIs"
+  "method": "claude + public APIs"
  },
  "delivery": {
   "status": "too early to tell",
@@ -247,103 +412,51 @@
     "label": "in progress",
     "updates": 1,
     "final_report": null,
-    "comparison": null
+    "comparison": {
+     "promised": [
+      {
+       "promise": "Maintain and host the Intelligence Rising web application with ongoing support for TSR",
+       "status": "delivered",
+       "report_quote": "Over the past six months, we’ve maintained and improved the _Intelligence Rising_ platform."
+      },
+      {
+       "promise": "Standardise and automate workshop facilitation to reduce operational burden",
+       "status": "delivered",
+       "report_quote": "A redesigned admin interface allowing facilitators to customise individual games, including editing technology and policy descriptions during workshops."
+      },
+      {
+       "promise": "Dynamic team creation during the workshop game",
+       "status": "not mentioned",
+       "report_quote": ""
+      },
+      {
+       "promise": "Additional dice mechanics for the dice roller",
+       "status": "not mentioned",
+       "report_quote": ""
+      },
+      {
+       "promise": "Improvements to how policies affect the game state",
+       "status": "partly",
+       "report_quote": "Facilitators can also override research and policy activation requirements directly."
+      },
+      {
+       "promise": "Facilitator onboarding improvements through web tour and interface updates",
+       "status": "partly",
+       "report_quote": "We prioritised usability improvements over some of the features originally outlined in our proposal."
+      }
+     ],
+     "verdict": "mostly delivered",
+     "reason": "The update reports platform maintenance and several usability and facilitation improvements. It openly says some of the originally proposed features were deprioritised. Dynamic teams, dice mechanics and the onboarding web tour are not reported as done."
+    }
    }
   ],
-  "method": "Manifund MCP; outcome from presence and timing of reports"
+  "method": "Manifund MCP + Claude comparison of promises and reports"
  },
  "structure": {
-  "steps": [
-   {
-    "span": "We also build and maintain several interactive tools that let researchers and policymakers explore AI competition models directly, including the [Safety\\-Performance Tradeoff web app](https://spt.modelingcooperation.com/), developed with Professor Robert Trager\\.",
-    "maps_to": [
-     {
-      "template": "power-seeking",
-      "step": "s2",
-      "label": "Strong incentives to deploy autonomous agents",
-      "confidence": 0.61
-     }
-    ]
-   },
-   {
-    "span": "Modeling Cooperation seeks funding to develop an interactive simulation of how transformative AI could affect farmed animals and how decisions by labs, governments, and animal advocates might change those outcomes\\.",
-    "maps_to": [
-     {
-      "template": "gradual-disempowerment",
-      "step": "s2",
-      "label": "Competition drives ever-greater delegation",
-      "confidence": 0.45
-     }
-    ]
-   },
-   {
-    "span": "Software development \\- $25,000: Build the simulation \\(wages, AI coding agent subscriptions, API costs\\), including how it works and how people interact with it\\.",
-    "maps_to": [
-     {
-      "template": "power-seeking",
-      "step": "s1",
-      "label": "Capable, strategically aware agents are built",
-      "confidence": 0.45
-     }
-    ]
-   },
-   {
-    "span": "Testing and improvements \\- $5,000: Test the software and make improvements based on feedback\\.",
-    "maps_to": [
-     {
-      "template": "automated-ai-rnd",
-      "step": "s2",
-      "label": "Feedback loop accelerates progress",
-      "confidence": 0.45
-     }
-    ]
-   },
-   {
-    "span": "Our upcoming research collaboration with [AIWI](https://aiwi.org/) assesses the consequences of revealing secret information about AI risks and how to make such disclosures of early warnings more credible\\.",
-    "maps_to": [
-     {
-      "template": "scheming",
-      "step": "s6",
-      "label": "Model defects when opportunity arises",
-      "confidence": 0.4
-     }
-    ]
-   }
-  ],
-  "step_support": {
-   "gradual-disempowerment:s2": {
-    "mean": 0.45,
-    "spread": null,
-    "span": "Modeling Cooperation seeks funding to develop an interactive simulation of how transformative AI could affect farmed animals and how decisions by labs, governments, and animal advocates might change those outcomes\\.",
-    "runs": 1
-   },
-   "power-seeking:s1": {
-    "mean": 0.45,
-    "spread": null,
-    "span": "Software development \\- $25,000: Build the simulation \\(wages, AI coding agent subscriptions, API costs\\), including how it works and how people interact with it\\.",
-    "runs": 1
-   },
-   "automated-ai-rnd:s2": {
-    "mean": 0.45,
-    "spread": null,
-    "span": "Testing and improvements \\- $5,000: Test the software and make improvements based on feedback\\.",
-    "runs": 1
-   },
-   "power-seeking:s2": {
-    "mean": 0.61,
-    "spread": null,
-    "span": "We also build and maintain several interactive tools that let researchers and policymakers explore AI competition models directly, including the [Safety\\-Performance Tradeoff web app](https://spt.modelingcooperation.com/), developed with Professor Robert Trager\\.",
-    "runs": 1
-   },
-   "scheming:s6": {
-    "mean": 0.4,
-    "spread": null,
-    "span": "Our upcoming research collaboration with [AIWI](https://aiwi.org/) assesses the consequences of revealing secret information about AI risks and how to make such disclosures of early warnings more credible\\.",
-    "runs": 1
-   }
-  },
-  "method": "sentence-to-step matching (rules)",
-  "runs": 1
+  "steps": [],
+  "step_support": {},
+  "method": "Claude, 3 independent readings in shuffled order (mean and spread)",
+  "runs": 3
  },
  "review": {
   "budget": {
@@ -393,26 +506,193 @@
    "budget_lines": 5,
    "success_criteria": true
   },
-  "panel": null,
-  "criteria": null,
-  "overall_median": null,
-  "method": "evidence only (no Claude reviewers without a key)"
+  "panel": [
+   {
+    "reviewer": "grantmaker",
+    "scores": [
+     {
+      "criterion": "specificity_and_feasibility",
+      "score": 3,
+      "reason": "Clear deliverable (demo software) and success criteria, but no milestones or timeline breakdown within six months; the team has relevant software experience, which makes delivery plausible.",
+      "quote": ""
+     },
+     {
+      "criterion": "budget_fits_scope",
+      "score": 4,
+      "reason": "$50k over six months for a prototype is modest and itemized sensibly, with most of the money going to development. The tool's $500 minimum figure is odd, but the request itself is reasonable.",
+      "quote": ""
+     },
+     {
+      "criterion": "novelty_given_prior_work",
+      "score": 3,
+      "reason": "Sentient Futures already ran a tabletop version. The added value of software is acknowledged but uncertain, and 3 similar listings exist.",
+      "quote": ""
+     },
+     {
+      "criterion": "theory_of_change",
+      "score": 2,
+      "reason": "Impact depends on unidentified partners deploying the tool to decision-makers. The path from a demo to changed outcomes for animals is speculative, and the applicants admit demand is not guaranteed.",
+      "quote": ""
+     }
+    ]
+   },
+   {
+    "reviewer": "methods",
+    "scores": [
+     {
+      "criterion": "specificity_and_feasibility",
+      "score": 3,
+      "reason": "Clear deliverable (a working demo) and reasonable success benchmarks, but no milestones or timeline breakdown within the six months, and the scenario scope is left vague ('a set of actors, decisions'). The team's prior software experience makes the plan plausible.",
+      "quote": ""
+     },
+     {
+      "criterion": "budget_fits_scope",
+      "score": 4,
+      "reason": "The $50k over six months is itemized into five sensible lines that sum correctly, and it is modest for software plus scenario design. The $500 minimum noted by tools is unexplained, and $15k for scenario design given that existing work is being reused is somewhat high.",
+      "quote": ""
+     },
+     {
+      "criterion": "novelty_given_prior_work",
+      "score": 3,
+      "reason": "The applicants acknowledge that Sentient Futures already ran an AGI × animals wargame, and the tools found 3 similar listings. The novelty lies mainly in digitizing an existing tabletop exercise, and the claimed advantages are asserted rather than demonstrated.",
+      "quote": ""
+     },
+     {
+      "criterion": "theory_of_change",
+      "score": 2,
+      "reason": "Impact depends on unnamed partners later adopting the tool and on workshops changing decision-makers' behavior, and none of this is funded or secured. The adoption criterion is weak (one organization expressing interest), and there is no plan to measure whether play actually changes minds or decisions.",
+      "quote": ""
+     }
+    ]
+   },
+   {
+    "reviewer": "sceptic",
+    "scores": [
+     {
+      "criterion": "specificity_and_feasibility",
+      "score": 3,
+      "reason": "Deliverable (working demo software) is concrete and the team plausibly has relevant platform experience, but no milestones or timeline breakdown within six months, and success criteria like 'meaningful decisions' are vague.",
+      "quote": ""
+     },
+     {
+      "criterion": "budget_fits_scope",
+      "score": 3,
+      "reason": "$50k for six months of prototype dev plus scenario design is reasonable, near typical grant sizes. But $15k for scenario design that largely reviews existing Sentient Futures work seems generous, and the reuse of existing platform should lower dev cost.",
+      "quote": ""
+     },
+     {
+      "criterion": "novelty_given_prior_work",
+      "score": 2,
+      "reason": "Sentient Futures already ran an AGI × animals wargame; the applicants admit the main addition is software. Three similar open listings exist. The incremental value of digitizing an existing tabletop is unproven.",
+      "quote": ""
+     },
+     {
+      "criterion": "theory_of_change",
+      "score": 2,
+      "reason": "Impact depends on unidentified partners later adopting and facilitating the tool with policymakers; the applicants explicitly don't run workshops and can't guarantee deployment. The chain from demo to changed decisions for farmed animals is long and speculative. The adoption benchmark of 'expressing interest' is weak.",
+      "quote": ""
+     }
+    ]
+   }
+  ],
+  "criteria": {
+   "specificity_and_feasibility": {
+    "median": 3,
+    "min": 3,
+    "max": 3,
+    "notes": [
+     {
+      "reason": "Clear deliverable (demo software) and success criteria, but no milestones or timeline breakdown within six months; the team has relevant software experience, which makes delivery plausible.",
+      "quote": ""
+     },
+     {
+      "reason": "Clear deliverable (a working demo) and reasonable success benchmarks, but no milestones or timeline breakdown within the six months, and the scenario scope is left vague ('a set of actors, decisions'). The team's prior software experience makes the plan plausible.",
+      "quote": ""
+     },
+     {
+      "reason": "Deliverable (working demo software) is concrete and the team plausibly has relevant platform experience, but no milestones or timeline breakdown within six months, and success criteria like 'meaningful decisions' are vague.",
+      "quote": ""
+     }
+    ]
+   },
+   "budget_fits_scope": {
+    "median": 4,
+    "min": 3,
+    "max": 4,
+    "notes": [
+     {
+      "reason": "$50k over six months for a prototype is modest and itemized sensibly, with most of the money going to development. The tool's $500 minimum figure is odd, but the request itself is reasonable.",
+      "quote": ""
+     },
+     {
+      "reason": "The $50k over six months is itemized into five sensible lines that sum correctly, and it is modest for software plus scenario design. The $500 minimum noted by tools is unexplained, and $15k for scenario design given that existing work is being reused is somewhat high.",
+      "quote": ""
+     },
+     {
+      "reason": "$50k for six months of prototype dev plus scenario design is reasonable, near typical grant sizes. But $15k for scenario design that largely reviews existing Sentient Futures work seems generous, and the reuse of existing platform should lower dev cost.",
+      "quote": ""
+     }
+    ]
+   },
+   "novelty_given_prior_work": {
+    "median": 3,
+    "min": 2,
+    "max": 3,
+    "notes": [
+     {
+      "reason": "Sentient Futures already ran a tabletop version. The added value of software is acknowledged but uncertain, and 3 similar listings exist.",
+      "quote": ""
+     },
+     {
+      "reason": "The applicants acknowledge that Sentient Futures already ran an AGI × animals wargame, and the tools found 3 similar listings. The novelty lies mainly in digitizing an existing tabletop exercise, and the claimed advantages are asserted rather than demonstrated.",
+      "quote": ""
+     },
+     {
+      "reason": "Sentient Futures already ran an AGI × animals wargame; the applicants admit the main addition is software. Three similar open listings exist. The incremental value of digitizing an existing tabletop is unproven.",
+      "quote": ""
+     }
+    ]
+   },
+   "theory_of_change": {
+    "median": 2,
+    "min": 2,
+    "max": 2,
+    "notes": [
+     {
+      "reason": "Impact depends on unidentified partners deploying the tool to decision-makers. The path from a demo to changed outcomes for animals is speculative, and the applicants admit demand is not guaranteed.",
+      "quote": ""
+     },
+     {
+      "reason": "Impact depends on unnamed partners later adopting the tool and on workshops changing decision-makers' behavior, and none of this is funded or secured. The adoption criterion is weak (one organization expressing interest), and there is no plan to measure whether play actually changes minds or decisions.",
+      "quote": ""
+     },
+     {
+      "reason": "Impact depends on unidentified partners later adopting and facilitating the tool with policymakers; the applicants explicitly don't run workshops and can't guarantee deployment. The chain from demo to changed decisions for farmed animals is long and speculative. The adoption benchmark of 'expressing interest' is weak.",
+      "quote": ""
+     }
+    ]
+   }
+  },
+  "overall_median": 3,
+  "method": "3 Claude reviewers with different briefs, shuffled order; median and range"
  },
  "id": "grantmaking:33b81b03-643d-4e0d-b2a3-65c22a48d3eb",
  "title": "Manifund funding goal",
  "source_url": "https://app.grantmaking.ai/projects/4cc90b0f-8cda-4d75-99f3-59d51f08a7fe",
- "ran_at": "2026-11-29T03:18:06.635Z",
+ "ran_at": "2026-11-29T23:54:04.735Z",
  "llm": {
-  "enabled": false,
-  "reason": "No THESISMAP_ANTHROPIC_API_KEY: research agents use evidence tools and deterministic rules only"
+  "enabled": true,
+  "model": "claude-opus-5-5",
+  "worker_model": "claude-opus-5-5"
  },
  "text_chars": 9387,
- "seconds": 1,
+ "seconds": 87,
  "llm_usage": {
-  "calls": 0,
-  "input_tokens": 0,
-  "output_tokens": 0,
-  "web_searches": 0
+  "calls": 18,
+  "input_tokens": 344547,
+  "output_tokens": 13466,
+  "web_searches": 27,
+  "cost_usd_list": 1.9175
  },
  "parts_run": [
   "claims",

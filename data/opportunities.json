@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T01:44:46.357Z",
+ "generated_at": "2026-11-30T00:04:58.214Z",
  "sources": {
   "manifund": {
    "count": 226,
@@ -7,12 +7,12 @@
    "docs": "https://manifund.org/docs"
   },
   "grantmaking_ai": {
-   "count": 120,
+   "count": 118,
    "api": "https://app.grantmaking.ai/api/v1",
    "docs": "https://app.grantmaking.ai/resources/api"
   }
  },
- "merged_duplicates": 9,
+ "merged_duplicates": 33,
  "opportunities": [
   {
    "id": "grantmaking:2e74c9c4-7b06-41ea-a62b-9a102a0393be",
@@ -103,7 +103,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-27T10:44:49.661Z",
    "closes_at": "2026-12-27T10:44:49.661Z",
-   "title": "Manifund funding goal",
+   "title": "Research Funding for AI Safety for Italy mentorship program",
    "what": "null",
    "who": {
     "name": "Francesco Ortu",
@@ -123,7 +123,10 @@
    },
    "platform_tags": [
     "Training",
-    "Technical Safety"
+    "Technical Safety",
+    "Technical AI safety",
+    "AI governance",
+    "AI safety fieldbuilding"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -166,7 +169,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/research-funding-for-ai-safety-for-italy-mentorship-program"
+    }
+   ]
   },
   {
    "id": "grantmaking:33b12c84-2381-4fb2-bb45-da2516d919f1",
@@ -177,7 +186,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-27T06:18:14.654Z",
    "closes_at": "2026-12-27T06:18:14.654Z",
-   "title": "Manifund funding goal",
+   "title": "Auditing reward hacking in public coding training dat",
    "what": "null",
    "who": {
     "name": "Advaith Gunna",
@@ -198,7 +207,9 @@
    "platform_tags": [
     "Individual",
     "Research",
-    "Evals"
+    "Evals",
+    "Science & technology",
+    "Technical AI safety"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -241,7 +252,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/auditing-reward-hacking-in-public-coding-training-data"
+    }
+   ]
   },
   {
    "id": "grantmaking:80db1160-27d0-4fab-932b-dbe00701f87b",
@@ -252,7 +269,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-26T23:00:49.806Z",
    "closes_at": "2026-12-26T23:00:49.806Z",
-   "title": "Manifund funding goal",
+   "title": "PhD application fees for an AI safety researcher (NeurIPS 2026 oral)",
    "what": "null",
    "who": {
     "name": "mohamed eldagla",
@@ -272,7 +289,10 @@
    },
    "platform_tags": [
     "Individual",
-    "Technical Safety"
+    "Technical Safety",
+    "Science & technology",
+    "Technical AI safety",
+    "AI safety fieldbuilding"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -303,6 +323,15 @@
       "verified_by": "grantmaking.ai import record",
       "checked_at": "2026-11-29T01:24:35.082Z",
       "kind": "origin"
+     },
+     {
+      "text": "Manifund records $1k in pending offers from donors or regrantors",
+      "source_url": "https://manifund.org/projects/phd-application-fees-for-an-ai-safety-researcher-neurips-2026-oral",
+      "status": "verified",
+      "verified_by": "Manifund platform record",
+      "checked_at": "2026-11-29T01:24:17.881Z",
+      "amount": 1000,
+      "pending": true
      }
     ]
    },
@@ -315,7 +344,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/phd-application-fees-for-an-ai-safety-researcher-neurips-2026-oral"
+    }
+   ]
   },
   {
    "id": "grantmaking:081f58aa-1abf-4215-adf4-f94d51d53420",
@@ -326,7 +361,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-26T16:35:03.256Z",
    "closes_at": "2026-12-26T16:35:03.256Z",
-   "title": "Manifund funding goal",
+   "title": "Open-source tool for tracking what AI agents actually do on your machine",
    "what": "null",
    "who": {
     "name": "Aleksi Svanidze",
@@ -349,7 +384,9 @@
     "Research",
     "Evals",
     "Tooling",
-    "Technical Safety"
+    "Technical Safety",
+    "Science & technology",
+    "Technical AI safety"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -392,7 +429,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/catching-reward-hacking-that-llm-judges-miss-across-14-frontier-coding-agents"
+    }
+   ]
   },
   {
    "id": "grantmaking:c7cd06cf-c8cf-4244-9a4a-1cbc48860c6f",
@@ -403,7 +446,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-25T20:56:35.209Z",
    "closes_at": "2026-12-25T20:56:35.209Z",
-   "title": "Manifund funding goal",
+   "title": "Travel grant to present paper accepted at NeurIPS AI4DD workshop(first timer)",
    "what": "null",
    "who": {
     "name": "Raj panchali",
@@ -424,7 +467,10 @@
    "platform_tags": [
     "Individual",
     "Research",
-    "Interp"
+    "Interp",
+    "Science & technology",
+    "Technical AI safety",
+    "AI safety fieldbuilding"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -455,6 +501,15 @@
       "verified_by": "grantmaking.ai import record",
       "checked_at": "2026-11-29T01:24:35.082Z",
       "kind": "origin"
+     },
+     {
+      "text": "Manifund records $250 in pending offers from donors or regrantors",
+      "source_url": "https://manifund.org/projects/travel-grant-to-present-paper-accepted-at-neurips-ai4dd-workshopfirst-timer",
+      "status": "verified",
+      "verified_by": "Manifund platform record",
+      "checked_at": "2026-11-29T01:24:17.881Z",
+      "amount": 250,
+      "pending": true
      }
     ]
    },
@@ -467,7 +522,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/travel-grant-to-present-paper-accepted-at-neurips-ai4dd-workshopfirst-timer"
+    }
+   ]
   },
   {
    "id": "grantmaking:f54db103-4d92-4810-8434-5fb80a13acf5",
@@ -686,7 +747,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-25T16:20:07.621Z",
    "closes_at": "2026-12-25T16:20:07.621Z",
-   "title": "Manifund funding goal",
+   "title": "Beyond Behavioral Alignment: Knowledge/Compute Separation for AI",
    "what": "null",
    "who": {
     "name": "John Fugate",
@@ -707,7 +768,10 @@
    "platform_tags": [
     "Individual",
     "Research",
-    "Interp"
+    "Interp",
+    "Technical AI safety",
+    "AI governance",
+    "AI safety fieldbuilding"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -750,7 +814,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/beyond-behavioral-alignment-knowledgecompute-separation-for-ai"
+    }
+   ]
   },
   {
    "id": "grantmaking:b411d52f-eb00-4e01-ab62-f06bd7c7b8e4",
@@ -929,7 +999,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-24T03:57:31.657Z",
    "closes_at": "2026-12-24T03:57:31.657Z",
-   "title": "Manifund funding goal",
+   "title": "Checking the checkers: catching false-green AI code fixes",
    "what": "null",
    "who": {
     "name": "Rama Chandra",
@@ -950,7 +1020,10 @@
    "platform_tags": [
     "Individual",
     "Tooling",
-    "Evals"
+    "Evals",
+    "Science & technology",
+    "Technical AI safety",
+    "AI governance"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -993,7 +1066,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/checking-the-checkers-catching-false-green-ai-code-fixes"
+    }
+   ]
   },
   {
    "id": "grantmaking:587382f2-5700-4339-abb9-20628d21a062",
@@ -1004,7 +1083,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-23T22:21:13.398Z",
    "closes_at": "2026-12-23T22:21:13.398Z",
-   "title": "Manifund funding goal",
+   "title": "NeurIPS 2026 Travel - JudgeJack",
    "what": "null",
    "who": {
     "name": "Benjamin Toney",
@@ -1025,7 +1104,10 @@
    "platform_tags": [
     "Individual",
     "Research",
-    "Robustness"
+    "Robustness",
+    "Science & technology",
+    "Technical AI safety",
+    "AI governance"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -1068,7 +1150,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/neurips-2026-travel-judgejack---backdooring-llm-verifiers-in-multi-step-agents"
+    }
+   ]
   },
   {
    "id": "grantmaking:adc146e5-b3bf-4630-8a6a-65745322dd1d",
@@ -1079,7 +1167,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-23T10:41:03.478Z",
    "closes_at": "2026-12-23T10:41:03.478Z",
-   "title": "Manifund funding goal",
+   "title": "AIPS: A Safety Guard for AI Agents and Cloud Infrastructure",
    "what": "null",
    "who": {
     "name": "Harshith Kala",
@@ -1100,7 +1188,9 @@
    "platform_tags": [
     "Tooling",
     "Control",
-    "Individual"
+    "Individual",
+    "Science & technology",
+    "Technical AI safety"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -1143,7 +1233,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/aips-an-open-source-guard-that-stops-ai-agents-from-doing-harmful-things-and-u"
+    }
+   ]
   },
   {
    "id": "grantmaking:a70995fc-54d1-4e00-b28c-684c343c6107",
@@ -1324,7 +1420,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-20T22:39:52.979Z",
    "closes_at": "2026-12-20T22:39:52.979Z",
-   "title": "Manifund funding goal",
+   "title": "1st time at NeurIPS 2026 travel funding proposal",
    "what": "null",
    "who": {
     "name": "Mariame Diabate",
@@ -1472,7 +1568,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-19T18:12:40.742Z",
    "closes_at": "2026-12-19T18:12:40.742Z",
-   "title": "Manifund funding goal",
+   "title": "Tail End Films: 3 AI Risk Films for Streaming by 2027",
    "what": "null",
    "who": {
     "name": "Connor Axiotes",
@@ -1788,7 +1884,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-18T20:16:18.571Z",
    "closes_at": "2026-12-18T20:16:18.571Z",
-   "title": "Manifund funding goal",
+   "title": "AI Safety Career Fair & Founder Summit",
    "what": "null",
    "who": {
     "name": "Carolina Oliveira",
@@ -1809,7 +1905,9 @@
    "platform_tags": [
     "Conference",
     "Field-Building",
-    "X-Risk"
+    "X-Risk",
+    "Global catastrophic risks",
+    "AI safety fieldbuilding"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -1840,6 +1938,15 @@
       "verified_by": "grantmaking.ai import record",
       "checked_at": "2026-11-29T01:24:35.082Z",
       "kind": "origin"
+     },
+     {
+      "text": "Manifund records $10k in pending offers from donors or regrantors",
+      "source_url": "https://manifund.org/projects/ai-safety-career-fair--founder-summit",
+      "status": "verified",
+      "verified_by": "Manifund platform record",
+      "checked_at": "2026-11-29T01:24:17.881Z",
+      "amount": 10000,
+      "pending": true
      }
     ]
    },
@@ -1852,7 +1959,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/ai-safety-career-fair--founder-summit"
+    }
+   ]
   },
   {
    "id": "grantmaking:e97d4f6f-d993-4d0e-84d6-93c48deb2eaa",
@@ -1863,7 +1976,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-17T21:27:29.553Z",
    "closes_at": "2026-12-17T21:27:29.553Z",
-   "title": "Manifund funding goal",
+   "title": "Forward Pass Institute - start-up costs",
    "what": "null",
    "who": {
     "name": "Lydia Nottingham",
@@ -1989,7 +2102,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-17T19:22:00.701Z",
    "closes_at": "2026-12-17T19:22:00.701Z",
-   "title": "Manifund funding goal",
+   "title": "Safety of a self-improving, evolving AI",
    "what": "null",
    "who": {
     "name": "Rana Aitsam",
@@ -2010,7 +2123,10 @@
    "platform_tags": [
     "Company",
     "Research",
-    "Technical Safety"
+    "Technical Safety",
+    "Science & technology",
+    "Technical AI safety",
+    "Digital minds"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -2053,7 +2169,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/libbrain4-a-400-kb-learner-that-adapts-to-new-kinds-of-task-within-one-life"
+    }
+   ]
   },
   {
    "id": "grantmaking:e57cf03f-ce18-45b2-9318-cb1a6a8ab89e",
@@ -2064,7 +2186,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-17T17:48:30.705Z",
    "closes_at": "2026-12-17T17:48:30.705Z",
-   "title": "Manifund funding goal",
+   "title": "AGF: Runtime Policy Enforcement and Cryptographic Audit Trails for AI Agents",
    "what": "null",
    "who": {
     "name": "Daniel Padbury",
@@ -2084,7 +2206,9 @@
    },
    "platform_tags": [
     "Tooling",
-    "Technical Safety"
+    "Technical Safety",
+    "Technical AI safety",
+    "AI governance"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -2127,7 +2251,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/agf-runtime-policy-enforcement-and-cryptographic-audit-trails-for-ai-agents"
+    }
+   ]
   },
   {
    "id": "grantmaking:22fd0052-d319-4408-a38a-bb10b85746f3",
@@ -2138,7 +2268,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-17T16:29:29.333Z",
    "closes_at": "2026-12-17T16:29:29.333Z",
-   "title": "Manifund funding goal",
+   "title": "The AI Girls Club: Bringing AI risk to women outside tech",
    "what": "null",
    "who": {
     "name": "Grace Reuben",
@@ -2385,7 +2515,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-16T14:20:33.800Z",
    "closes_at": "2026-12-16T14:20:33.800Z",
-   "title": "Manifund funding goal",
+   "title": "How Far Do Instilled Values Generalise? Scaling Laws for SDF",
    "what": "null",
    "who": {
     "name": "Liu Hao",
@@ -2488,7 +2618,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-16T10:31:09.961Z",
    "closes_at": "2026-12-16T10:31:09.961Z",
-   "title": "Manifund funding goal",
+   "title": "Simulating the Impact of Transformative AI on Farmed Animals",
    "what": "null",
    "who": {
     "name": "Modeling Cooperation",
@@ -2508,7 +2638,10 @@
    },
    "platform_tags": [
     "Research",
-    "Governance"
+    "Governance",
+    "AI governance",
+    "Animal welfare",
+    "Falcon Fund"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -2551,7 +2684,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/simulating-the-impact-of-transformative-ai-on-farmed-animals"
+    }
+   ]
   },
   {
    "id": "grantmaking:fae20bde-e23f-4e8d-8273-b665447f6bdd",
@@ -2562,7 +2701,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-16T04:04:38.727Z",
    "closes_at": "2026-12-16T04:04:38.727Z",
-   "title": "Manifund funding goal",
+   "title": "Many Members, One Body",
    "what": "null",
    "who": {
     "name": "Margaret von Ebers",
@@ -2731,7 +2870,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-15T22:21:01.414Z",
    "closes_at": "2026-12-15T22:21:01.414Z",
-   "title": "Manifund funding goal",
+   "title": "Deterministic 50ms Silicon Circuit Breaker for Autonomous AI Agents",
    "what": "null",
    "who": {
     "name": "jament",
@@ -2752,7 +2891,10 @@
    "platform_tags": [
     "Company",
     "Research",
-    "Technical Safety"
+    "Technical Safety",
+    "Science & technology",
+    "Technical AI safety",
+    "Global catastrophic risks"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -2795,7 +2937,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/deterministic-50ms-silicon-circuit-breaker-for-autonomous-ai-agents"
+    }
+   ]
   },
   {
    "id": "grantmaking:b09a0b95-db4f-41eb-b74b-91eb2552c276",
@@ -2934,7 +3082,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-13T14:28:32.584Z",
    "closes_at": "2026-12-13T14:28:32.584Z",
-   "title": "Manifund funding goal",
+   "title": "Checking jailbreak judges on cases people disagree about",
    "what": "null",
    "who": {
     "name": "Jude Wallis",
@@ -2955,7 +3103,8 @@
    "platform_tags": [
     "Individual",
     "Research",
-    "Technical Safety"
+    "Technical Safety",
+    "Technical AI safety"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -2998,7 +3147,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/checking-jailbreak-judges-on-cases-people-disagree-about"
+    }
+   ]
   },
   {
    "id": "grantmaking:c8a56cc3-ada3-4f1e-9738-be5fae652bd3",
@@ -3009,7 +3164,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-13T05:25:47.790Z",
    "closes_at": "2026-12-13T05:25:47.790Z",
-   "title": "Manifund funding goal",
+   "title": "AgenTrust: proof over promises for AI agents",
    "what": "null",
    "who": {
     "name": "Rajnish Tiwari",
@@ -3160,7 +3315,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-11T22:56:53.054Z",
    "closes_at": "2026-12-11T22:56:53.054Z",
-   "title": "Manifund funding goal",
+   "title": "AI saftey and public evolving agentic safty evals dataset",
    "what": "null",
    "who": {
     "name": "Corey Hesford",
@@ -3181,7 +3336,10 @@
    "platform_tags": [
     "Platform",
     "Tooling",
-    "Evals"
+    "Evals",
+    "Science & technology",
+    "Technical AI safety",
+    "AI safety fieldbuilding"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -3224,7 +3382,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/ai-saftey-and-public-evolving-agentic-safty-evals-dataset"
+    }
+   ]
   },
   {
    "id": "grantmaking:bc45600f-4497-44ed-bb86-032dd7f7bb2f",
@@ -3235,7 +3399,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-11T16:01:14.106Z",
    "closes_at": "2026-12-11T16:01:14.106Z",
-   "title": "Manifund funding goal",
+   "title": "Scaling Associative Reward Models (ARM)",
    "what": "null",
    "who": {
     "name": "Pradeep",
@@ -3310,7 +3474,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-10T22:21:56.334Z",
    "closes_at": "2026-12-10T22:21:56.334Z",
-   "title": "Manifund funding goal",
+   "title": "The Latent Space: Monitoring and Course Correction for Multi-Agent Systems",
    "what": "null",
    "who": {
     "name": "Travis Raveling",
@@ -3331,7 +3495,9 @@
    "platform_tags": [
     "Company",
     "Research",
-    "Technical Safety"
+    "Technical Safety",
+    "Technical AI safety",
+    "AI governance"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -3374,7 +3540,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/the-latent-space-monitoring-and-course-correction-for-multi-agent-systems"
+    }
+   ]
   },
   {
    "id": "grantmaking:3ea5fb87-f707-4236-a25e-b0cbd08c3ac7",
@@ -3385,7 +3557,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-10T20:33:56.454Z",
    "closes_at": "2026-12-10T20:33:56.454Z",
-   "title": "Manifund funding goal",
+   "title": "Model genealogy hackathon",
    "what": "null",
    "who": {
     "name": "Henry Castillo",
@@ -3632,7 +3804,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-09T13:06:50.569Z",
    "closes_at": "2026-12-09T13:06:50.569Z",
-   "title": "Manifund funding goal",
+   "title": "Covert informants as an AI control protocol: from pilot to main study",
    "what": "null",
    "who": {
     "name": "Somay Kousis",
@@ -3653,7 +3825,8 @@
    "platform_tags": [
     "Individual",
     "Research",
-    "Control"
+    "Control",
+    "Technical AI safety"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -3696,7 +3869,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/covert-informants-as-an-ai-control-protocol-from-pilot-to-main-study"
+    }
+   ]
   },
   {
    "id": "grantmaking:8a15c2d4-a4e6-474f-85a9-89a3374796d3",
@@ -3851,7 +4030,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-07T17:10:58.344Z",
    "closes_at": "2026-12-07T17:10:58.344Z",
-   "title": "Manifund funding goal",
+   "title": "Financial support for NTU AI Safety organizers",
    "what": "null",
    "who": {
     "name": "NTU AI Safety",
@@ -3872,7 +4051,10 @@
    "platform_tags": [
     "Network",
     "Community",
-    "Technical Safety"
+    "Technical Safety",
+    "Technical AI safety",
+    "AI governance",
+    "AI safety fieldbuilding"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -3903,6 +4085,15 @@
       "verified_by": "grantmaking.ai import record",
       "checked_at": "2026-11-29T01:24:35.082Z",
       "kind": "origin"
+     },
+     {
+      "text": "Manifund records $2k in pending offers from donors or regrantors",
+      "source_url": "https://manifund.org/projects/financial-support-for-ntu-ai-safety-organizers",
+      "status": "verified",
+      "verified_by": "Manifund platform record",
+      "checked_at": "2026-11-29T01:24:19.731Z",
+      "amount": 2200,
+      "pending": true
      }
     ]
    },
@@ -3915,7 +4106,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/financial-support-for-ntu-ai-safety-organizers"
+    }
+   ]
   },
   {
    "id": "grantmaking:40c6cb69-0c78-4b14-892a-b0cbcfd721f9",
@@ -3926,7 +4123,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-07T10:48:10.191Z",
    "closes_at": "2026-12-07T10:48:10.191Z",
-   "title": "Manifund funding goal",
+   "title": "Project Context: Reliable and Secure AI Memory",
    "what": "null",
    "who": {
     "name": "XXX",
@@ -4164,7 +4361,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-04T09:12:02.013Z",
    "closes_at": "2026-12-04T09:12:02.013Z",
-   "title": "Manifund funding goal",
+   "title": "Travel support grant to present our paper at GigaNet and UN’s IGF",
    "what": "null",
    "who": {
     "name": "Parveen Sheikh",
@@ -4184,7 +4381,10 @@
    },
    "platform_tags": [
     "Research",
-    "Governance"
+    "Governance",
+    "AI governance",
+    "Global catastrophic risks",
+    "AI safety advocacy"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -4227,7 +4427,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/travel-support-grant-to-present-our-paper-at-giganet-and-uns-igf"
+    }
+   ]
   },
   {
    "id": "grantmaking:75d5f72e-69d8-4463-89a4-c8d81b6fe156",
@@ -4238,7 +4444,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-04T06:15:47.531Z",
    "closes_at": "2026-12-04T06:15:47.531Z",
-   "title": "Manifund funding goal",
+   "title": "Independent AI safety research program: interpretability and agentic evals",
    "what": "null",
    "who": {
     "name": "Marcus Anderson",
@@ -4259,7 +4465,8 @@
    "platform_tags": [
     "Individual",
     "Research",
-    "Technical Safety"
+    "Technical Safety",
+    "Technical AI safety"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -4302,7 +4509,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/independent-ai-safety-research-program-interpretability-and-agentic-evals"
+    }
+   ]
   },
   {
    "id": "grantmaking:a2d3bee3-8bca-4b25-b084-2e0fb3dfa054",
@@ -4313,7 +4526,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-03T19:33:11.638Z",
    "closes_at": "2026-12-03T19:33:11.638Z",
-   "title": "Manifund funding goal",
+   "title": "Shibboleth Prompting techniques and Syntax DNA the study of symbolic convergenc ",
    "what": "null",
    "who": {
     "name": "David \"Jeff\" Abbott",
@@ -4336,7 +4549,10 @@
     "Research",
     "Evals",
     "Technical Safety",
-    "Robustness"
+    "Robustness",
+    "Technical AI safety",
+    "Global catastrophic risks",
+    "AI safety fieldbuilding"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -4379,7 +4595,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/shibboleth-prompting-techniques-and-syntax-dna-"
+    }
+   ]
   },
   {
    "id": "grantmaking:d8cb12a1-997c-49a6-a484-a2c035e0a63c",
@@ -4504,7 +4726,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-02T16:40:34.762Z",
    "closes_at": "2026-12-02T16:40:34.762Z",
-   "title": "Manifund funding goal",
+   "title": "CWSRG's Inaugural Commonwealth AI Security Summit 2026",
    "what": "null",
    "who": {
     "name": "Natasha Selvadurai",
@@ -4579,7 +4801,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-11-02T13:41:14.195Z",
    "closes_at": "2026-12-02T13:41:14.195Z",
-   "title": "Manifund funding goal",
+   "title": "Growing the AI Safety Community in Portugal",
    "what": "null",
    "who": {
     "name": "Caleb Price",
@@ -4600,7 +4822,10 @@
    "platform_tags": [
     "Network",
     "Community",
-    "Governance"
+    "Governance",
+    "Global catastrophic risks",
+    "AI safety fieldbuilding",
+    "AI safety advocacy"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -4631,6 +4856,15 @@
       "verified_by": "grantmaking.ai import record",
       "checked_at": "2026-11-29T01:24:35.082Z",
       "kind": "origin"
+     },
+     {
+      "text": "Manifund records $530 in pending offers from donors or regrantors",
+      "source_url": "https://manifund.org/projects/growing-the-ai-safety-community-in-portugal",
+      "status": "verified",
+      "verified_by": "Manifund platform record",
+      "checked_at": "2026-11-29T01:24:22.008Z",
+      "amount": 530,
+      "pending": true
      }
     ]
    },
@@ -4643,7 +4877,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/growing-the-ai-safety-community-in-portugal"
+    }
+   ]
   },
   {
    "id": "grantmaking:13c1e9e6-b94f-42b6-8122-cd2d34f35ed1",
@@ -4654,7 +4894,7 @@
    "fetched_at": "2026-11-29T01:24:35.082Z",
    "created_at": "2026-10-31T20:42:41.340Z",
    "closes_at": "2026-11-30T20:42:41.340Z",
-   "title": "Manifund funding goal",
+   "title": "Does formal writing break LLM safety in every language?",
    "what": "null",
    "who": {
     "name": "Shubhashis Roy Dipta",
@@ -4675,7 +4915,8 @@
    "platform_tags": [
     "Individual",
     "Research",
-    "Evals"
+    "Evals",
+    "Technical AI safety"
    ],
    "stage": "open",
    "text": "Manifund funding goal",
@@ -4718,7 +4959,13 @@
    },
    "links": {
     "manifund": null
-   }
+   },
+   "also_listed": [
+    {
+     "source": "Manifund",
+     "url": "https://manifund.org/projects/does-formal-writing-break-llm-safety-in-every-language"
+    }
+   ]
   },
   {
    "id": "grantmaking:49868d16-193a-4028-b1d1-f1f86e45c67f",
@@ -4785,175 +5032,6 @@
     "urls": [],
     "domains": [],
     "orgs": []
-   },
-   "links": {
-    "manifund": null
-   }
-  },
-  {
-   "id": "grantmaking:4942dd95-dcaf-4e4e-b863-54a6707cefa7",
-   "source": "grantmaking.ai",
-   "source_label": "grantmaking.ai",
-   "source_url": "https://app.grantmaking.ai/projects/d34c2aca-c480-4588-b09d-1d68bc0ba115",
-   "api_url": "https://app.grantmaking.ai/api/v1/funding-asks/4942dd95-dcaf-4e4e-b863-54a6707cefa7",
-   "fetched_at": "2026-11-29T01:24:35.082Z",
-   "created_at": "2026-10-30T18:28:40.305Z",
-   "closes_at": "2026-11-29T18:28:40.307Z",
-   "title": "HyperVisor-Zero (Phase2)",
-   "what": "Developing verifiable AI agent control, containment, cybersecurity, and adversarial safety benchmarks.",
-   "who": {
-    "name": "HyperVisor-Zero",
-    "lead_name": "HyperVisor-Zero",
-    "listed_by": "HyperVisor-Zero",
-    "org": {
-     "name": "HyperVisor-Zero",
-     "website": null,
-     "type": "research_org"
-    },
-    "website": "https://www.hypervisorzero.xyz/",
-    "profile_url": "https://app.grantmaking.ai/orgs/b0233fc5-02e3-4b63-bbeb-14374215d1c3",
-    "kind": "organisation"
-   },
-   "amount": {
-    "min": 1000,
-    "ideal": 10000,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://app.grantmaking.ai/projects/d34c2aca-c480-4588-b09d-1d68bc0ba115"
-   },
-   "platform_tags": [
-    "Individual",
-    "Research",
-    "Control"
-   ],
-   "stage": "open",
-   "text": "HyperVisor-Zero (Phase2)\nDeveloping verifiable AI agent control, containment, cybersecurity, and adversarial safety benchmarks.\n**Hypervisor-zero** is an independent AI safety and security research project focused on making advanced AI agents safer, more controllable, and more reliable in real-world environments.\r\n\r\nThe project investigates how AI agents can be monitored, constrained, and contained while carrying out tasks, particularly when they encounter malicious instructions, adversarial attacks, or situations that could lead to unsafe actions.\r\n\r\nthis research will combines AI agent runtime security, swarm-agent cyber defense, adversarial testing, and independent AI control evaluations. I'm developing ControlBench, a benchmark designed to measure whether AI agents actually respect security policies, whether their actions are successfully blocked when necessary, and whether protected systems and data remain safe\r\n\r\nThe project is led by an independent researcher and third-year software engineering student, with a background in AI research, dataset development, and model fine-tuning.\r\n\r\nCurrent stage: Hypervisor-Zero has a working prototype, a researcher dashboard, and an evolving technical architecture. We are currently improving our evaluation pipeline, building and validating research datasets, developing adversarial test scenarios, and preparing controlled experiments. The next stage is to establish reliable baseline results and conduct more extensive evaluations.\r\n\r\n# Request access at:\r\n\r\n[Hvisorzero@gmail.com](mailto:Hvisorzero@gmail.com)\r\n\r\nOr \r\n\r\ninfo@hypervisorzero.xyz\nHypervisor-Zero reduces advanced AI risk by developing imdastructure that prevent autonomous AI agents from taking unauthorized or harmful actions, through runtime containment, adversarial testing, and independent evaluations, so it identify weaknesses in AI control mechanisms before they cause real-world harm by providing measurable evidence that safety policies are actually enforced and critical systems remain protected, this research aims to help developers build more controllable and reliable advanced AI systems.\n$3,000 for GPU rental, covering approximately 400 hours on an H100 at $2.89 per hour ($1,156) and 420 hours on an H200 at $4.39 per hour ($1,843.80), giving about 820 GPU hours for fine-tuning and testing.\r\n\r\n$1,500 for API usage, which would cover approximately 75k model requests based on an estimated average of 10k input tokens and 2k output tokens per request usi",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "Developing verifiable AI agent control, containment, cybersecurity, and adversarial safety benchmarks.",
-     "source_url": "https://app.grantmaking.ai/projects/d34c2aca-c480-4588-b09d-1d68bc0ba115",
-     "status": "claimed by applicant",
-     "field": "oneLiner"
-    },
-    {
-     "label": "Summary (excerpt)",
-     "text": "Hypervisor-zero is an independent AI safety and security research project focused on making advanced AI agents safer, more controllable, and more reliable in real-world environments. The project investigates how AI agents can be monitored, constrained, and contained while carrying out tasks, particularly when they encounter malicious instructions, adversarial attacks, or situations that could lead to unsafe actions. this research will combines AI agent runtime security, swarm-agent cyber defense, adversarial testing, and independent AI control evaluations. I'm developing ControlBench, a…",
-     "source_url": "https://app.grantmaking.ai/projects/d34c2aca-c480-4588-b09d-1d68bc0ba115",
-     "status": "claimed by applicant",
-     "field": "summary"
-    },
-    {
-     "label": "Theory of impact (excerpt)",
-     "text": "Hypervisor-Zero reduces advanced AI risk by developing imdastructure that prevent autonomous AI agents from taking unauthorized or harmful actions, through runtime containment, adversarial testing, and independent evaluations, so it identify weaknesses in AI control mechanisms before they cause real-world harm by providing measurable evidence that safety policies are actually enforced and…",
-     "source_url": "https://app.grantmaking.ai/projects/d34c2aca-c480-4588-b09d-1d68bc0ba115",
-     "status": "claimed by applicant",
-     "field": "theoryOfImpact"
-    },
-    {
-     "label": "Team size (self-entered)",
-     "text": "1",
-     "source_url": "https://app.grantmaking.ai/projects/d34c2aca-c480-4588-b09d-1d68bc0ba115",
-     "status": "claimed by applicant",
-     "field": "teamSize"
-    }
-   ],
-   "signals": {
-    "prior_grants": [
-     {
-      "text": "HyperVisor-Zero → HyperVisor-Zero: $5k (2026-08)",
-      "funder": "HyperVisor-Zero",
-      "amount": 5000,
-      "date": "2026-08-01",
-      "source_url": "https://app.grantmaking.ai/grants/df957079-da70-4b0f-ad7f-2ad7083e8865",
-      "record_url": "https://app.grantmaking.ai/grants/df957079-da70-4b0f-ad7f-2ad7083e8865",
-      "status": "claimed by applicant",
-      "verified_by": null,
-      "checked_at": "2026-11-29T01:24:35.082Z"
-     }
-    ],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [],
-    "domains": [],
-    "orgs": []
-   },
-   "links": {
-    "manifund": null
-   }
-  },
-  {
-   "id": "grantmaking:aa9abb70-6905-44fa-874e-9a8560cc0dbb",
-   "source": "grantmaking.ai",
-   "source_label": "grantmaking.ai",
-   "source_url": "https://app.grantmaking.ai/projects/f6ea0ee6-1df2-4ebd-9484-0b13c2272476",
-   "api_url": "https://app.grantmaking.ai/api/v1/funding-asks/aa9abb70-6905-44fa-874e-9a8560cc0dbb",
-   "fetched_at": "2026-11-29T01:24:35.082Z",
-   "created_at": "2026-10-30T16:46:29.700Z",
-   "closes_at": "2026-11-29T16:46:29.700Z",
-   "title": "Manifund funding goal",
-   "what": "null",
-   "who": {
-    "name": "Casdo Labs GmbH",
-    "lead_name": "Casdo Labs GmbH",
-    "listed_by": "Casdo Labs GmbH",
-    "org": null,
-    "website": null,
-    "profile_url": null,
-    "kind": "project"
-   },
-   "amount": {
-    "min": 5000,
-    "ideal": 25000,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://app.grantmaking.ai/projects/f6ea0ee6-1df2-4ebd-9484-0b13c2272476"
-   },
-   "platform_tags": [
-    "Company",
-    "Tooling",
-    "Security"
-   ],
-   "stage": "open",
-   "text": "Manifund funding goal",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "null",
-     "source_url": "https://app.grantmaking.ai/projects/f6ea0ee6-1df2-4ebd-9484-0b13c2272476",
-     "status": "claimed by applicant",
-     "field": "oneLiner"
-    },
-    {
-     "label": "Summary (excerpt)",
-     "text": "null",
-     "source_url": "https://app.grantmaking.ai/projects/f6ea0ee6-1df2-4ebd-9484-0b13c2272476",
-     "status": "claimed by applicant",
-     "field": "summary"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": [
-     {
-      "text": "Imported from Manifund. View the original page",
-      "source_url": "https://manifund.org/projects/an-open-weight-cpu-efficient-ai-security-model-for-multi-turn-agent-security",
-      "status": "verified",
-      "verified_by": "grantmaking.ai import record",
-      "checked_at": "2026-11-29T01:24:35.082Z",
-      "kind": "origin"
-     }
-    ]
-   },
-   "cited": {
-    "urls": [],
-    "domains": [],
-    "orgs": [
-     "Manifund"
-    ]
    },
    "links": {
     "manifund": null
@@ -11985,213 +12063,6 @@
    }
   },
   {
-   "id": "manifund:9d5b616f-9637-f838-7d90-905e5b750a01",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/research-funding-for-ai-safety-for-italy-mentorship-program",
-   "fetched_at": "2026-11-29T01:24:17.881Z",
-   "created_at": "2026-11-27T10:44:49.661Z",
-   "title": "Research Funding for AI Safety for Italy mentorship program",
-   "what": "We want to increase research budget (API, GPUs, coding agents..) for our first and second cohorts of mentee.",
-   "who": {
-    "name": "Francesco Ortu",
-    "lead_name": "Francesco Ortu",
-    "listed_by": "Francesco Ortu",
-    "profile_url": "https://manifund.org/francescortu",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 3000,
-    "ideal": 20000,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/research-funding-for-ai-safety-for-italy-mentorship-program"
-   },
-   "platform_tags": [
-    "Technical AI safety",
-    "AI governance",
-    "AI safety fieldbuilding"
-   ],
-   "stage": "proposal",
-   "text": "Research Funding for AI Safety for Italy mentorship program\nWe want to increase research budget (API, GPUs, coding agents..) for our first and second cohorts of mentee.\n### **Project summary**\n\nAI Safety for Italy has started a mentorship program (<https://aisafetycommunity.it/mentorship>) structured in two iterations, with the first starting on December 15, 2026, and the second starting in spring 2027\\. We are supported by Coefficient Giving. The mentorship program is a part-time, 12-week research sprint where one or more mentees are paired with an experienced researcher, with the goal of producing a research output (paper, software, tools, or policy brief) in AI safety.\n\nHowever, we received a higher number of strong applications than expected (\\~200 applications for 20 places) in the first iteration, and we would like to accept more candidates than originally planned for the second iteration. To offer an appropriate amount of research resources to allow participants to successfully develop their projects, we need more research funding, given that our resources are currently limited to those we planned for a smaller cohort size. The funding will be distributed to the different mentees under the supervision of their mentors and based on their research needs.\n\n### **What is the goal of the project?**\n\nThe goal of the mentorship program is to help people enter or transition to the AI Safety field through the development of research projects, which might produce diverse outputs (e.g., papers, software, etc.). A second goal is to stimulate an ecosystem of AI safety research in Italy, connecting already-established Italian researchers (mentors), encouraging more people to enter the field, and raising awareness of AI safety topics.\n\n### **How will this funding be used?**\n\nThe funding will be used to cover research expenses, mainly API credits and GPU hours.\n\nWe have organized a system for distributing research funding based on the BlueDot Technical AI Safety Project Sprint (<https://blog.bluedot.org/p/rapid-small-grants-for-the-bluedot>) system, with a small amount reserved for each project, along with a rapid-grant system that allows for flexible, ad hoc allocation, subject to the mentor's approval and a brief justification..\n\n### **Who is on your team? What's your track record on similar projects?**\n\nYou can see the organizing team of AI Safety for Italy here:[ https://www.ais4i.it/about/](https://www.ais4i.it/about/)\n\nYou can also see the list of mentors for",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "We want to increase research budget (API, GPUs, coding agents.. ) for our first and second cohorts of mentee.",
-     "source_url": "https://manifund.org/projects/research-funding-for-ai-safety-for-italy-mentorship-program",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project summary AI Safety for Italy has started a mentorship program (<https://aisafetycommunity.it/mentorship) structured in two iterations, with the first starting on December 15, 2026, and the second starting in spring 2027\\. We are supported by Coefficient Giving. The mentorship program is a part-time, 12-week research sprint where one or more mentees are paired with an experienced researcher, with the goal of producing a research output (paper, software, tools, or policy brief) in AI safety. However, we received a higher number of strong applications than expected (\\~200 applications for…",
-     "source_url": "https://manifund.org/projects/research-funding-for-ai-safety-for-italy-mentorship-program",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [
-     "https://aisafetycommunity.it/mentorship",
-     "https://blog.bluedot.org/p/rapid-small-grants-for-the-bluedot",
-     "https://www.ais4i.it/about/",
-     "https://www.ais4i.it/mentorship/",
-     "https://coefficientgiving.org/funds/navigating-transformative-ai/funding-for-work-that-builds-capacity-to-address-risks-from-transformative-ai/"
-    ],
-    "domains": [
-     "aisafetycommunity.it",
-     "blog.bluedot.org",
-     "ais4i.it",
-     "coefficientgiving.org"
-    ],
-    "orgs": [
-     "Coefficient Giving"
-    ]
-   }
-  },
-  {
-   "id": "manifund:39a8ce6b-b09e-fe01-0cc6-0ef6437137a1",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/auditing-reward-hacking-in-public-coding-training-data",
-   "fetched_at": "2026-11-29T01:24:17.881Z",
-   "created_at": "2026-11-27T06:18:14.654Z",
-   "title": "Auditing reward hacking in public coding training dat",
-   "what": "Coding models learn from tests that can be fooled. I'm measuring how often that happens, and whether honest grading trains better models.",
-   "who": {
-    "name": "Advaith Gunna",
-    "lead_name": "Advaith Gunna",
-    "listed_by": "Advaith Gunna",
-    "profile_url": "https://manifund.org/advaith",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 5000,
-    "ideal": 25000,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/auditing-reward-hacking-in-public-coding-training-data"
-   },
-   "platform_tags": [
-    "Science & technology",
-    "Technical AI safety"
-   ],
-   "stage": "proposal",
-   "text": "Auditing reward hacking in public coding training dat\nCoding models learn from tests that can be fooled. I'm measuring how often that happens, and whether honest grading trains better models.\n### Project summary\n\n\\[ A note before you read: the work, numbers and ideas are mine. English isn't how I think fastest, so I used Claude to help tighten the wording. Happy to talk through any of it on a call. \\]\n\nAI labs train coding models with RL. The model tries to fix a bug, a grader checks it, and the model learns whatever the grader rewards. Most of the time that grader is just the repo's tests. So if the tests pass a wrong fix, or even an empty one, the model gets paid for cheating. And this isn't rare. OpenAI found that most of the hard problems it audited in SWE-bench Verified had flawed tests, and the Qwen team found 28.6% of \"solved\" attempts were hacks that passed anyway.\n\nThat's the problem I'm working on. I build certified coding environments, where an empty change and a do-nothing change both score 0, and only the real fix scores 1\\. When I ran this on a pool that had already been curated, it still caught five kinds of broken rewards. With this project I want to measure how bad the problem is in public environments, and test whether honest grading actually trains better models.  \n\n### What are this project's goals? How will you achieve them?\n\n1. Measure it. I'll run the empty-change and do-nothing checks across the popular public coding RL environment sets and benchmarks, and report for each one how many tasks pay for no work, and how many can never be passed at all.\n2. Test whether it matters. I'll train the same model three ways: tests only, our certified grader only, and both. All on 287 certified tasks, and each one scored on 566 held-out tasks with checks the model never saw. The pass rules get written down before training starts, so I can't move the goalposts afterwards.\n3. Publish. A write-up, the per-task audit results, and an open sample of the certified environments, so anyone can rerun the checks themselves.\n\n### How will you know it worked?\n\nPart 1 works if every environment set ends up with a clear number anyone can check: what share of its tasks pay for empty or do-nothing changes. Every flagged task comes with its evidence, and the authors hear about it first, before anything goes public.\n\nPart 2 works if we get a clean answer, either way. If the honest grader gives a gain on held-out tasks, that means honest grading trains better models",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "Coding models learn from tests that can be fooled. I'm measuring how often that happens, and whether honest grading trains better models.",
-     "source_url": "https://manifund.org/projects/auditing-reward-hacking-in-public-coding-training-data",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project summary \\[ A note before you read: the work, numbers and ideas are mine. English isn't how I think fastest, so I used Claude to help tighten the wording. Happy to talk through any of it on a call. \\] AI labs train coding models with RL. The model tries to fix a bug, a grader checks it, and the model learns whatever the grader rewards. Most of the time that grader is just the repo's tests. So if the tests pass a wrong fix, or even an empty one, the model gets paid for cheating. And this isn't rare. OpenAI found that most of the hard problems it audited in SWE-bench Verified had flawed…",
-     "source_url": "https://manifund.org/projects/auditing-reward-hacking-in-public-coding-training-data",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [],
-    "domains": [],
-    "orgs": [
-     "OpenAI"
-    ]
-   }
-  },
-  {
-   "id": "manifund:8cd6a439-f043-d89b-b644-63f46b68da9e",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/phd-application-fees-for-an-ai-safety-researcher-neurips-2026-oral",
-   "fetched_at": "2026-11-29T01:24:17.881Z",
-   "created_at": "2026-11-26T23:00:49.806Z",
-   "title": "PhD application fees for an AI safety researcher (NeurIPS 2026 oral)",
-   "what": "Covering fees for 19 PhD applications so I can keep working on safe, curious AI agents for science. Without it, I'll have to cut programs",
-   "who": {
-    "name": "mohamed eldagla",
-    "lead_name": "mohamed eldagla",
-    "listed_by": "mohamed eldagla",
-    "profile_url": "https://manifund.org/meldagla3",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 600,
-    "ideal": 1500,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/phd-application-fees-for-an-ai-safety-researcher-neurips-2026-oral"
-   },
-   "platform_tags": [
-    "Science & technology",
-    "Technical AI safety",
-    "AI safety fieldbuilding"
-   ],
-   "stage": "proposal",
-   "text": "PhD application fees for an AI safety researcher (NeurIPS 2026 oral)\nCovering fees for 19 PhD applications so I can keep working on safe, curious AI agents for science. Without it, I'll have to cut programs\n### Project summary\n\nHello everyone! I'm an MSc student and Teaching Assistant at the German International University in Cairo. My work is mainly building AI agents for scientific discovery and building methods to oversee them. I have 2 papers accepted at NeurIPS 2026 workshops (co-first author on both), and one was selected for an oral as one of 4 out of 267 (1.5%).\n\nI'm applying to 19 PhD programs for Fall 2027, including MIT, Stanford, CMU, Cornell and UW, to build curious, trustworthy agents for science. Application fees and score reports come to about $1,900\\. I'm asking for $1,500 and covering the rest myself. Without it, I'll have to cut programs.\n\n### What are this project's goals? How will you achieve them?\n\n  \nThe goal is to get into a PhD program where I can work on overseeing scientific agents, so that we can check why an agent succeeded, not just whether it did. Applying to more programs raises my chances of landing with a safety-aligned advisor this cycle instead of losing a year. My materials are ready, and my recommenders are Rachel Freedman (UC Berkeley CHAI), Alfonso Amayuelas (UCSB/Stanford HAI; co-signed by Abubakar Abid, Head of Applications at Hugging Face), and Dr. Ahmed Anter.\n\n### How will this funding be used?\n\n  \nIn order of priority (top items are covered first):\n\n* $570: applications due Dec 1–12: MIT ($90), Stanford ($125), Rutgers ($70), Maryland ($75), CMU ($100), NYU ($110)\n* $930: applications due Dec 15: Cornell, UW, Georgia Tech, JHU, Michigan, UCSD, Northeastern, UT Austin, UCSB\n\nTotal cost is about $1,900, including McGill, Cambridge and TOEFL score reports. I'm covering the remaining \\~$400 myself. I've requested fee waivers where they're available, and any waiver I get reduces this ask. Unused funds will be returned. Several deadlines fall before funds can reach me, so I'm paying fees as they come due and this grant reimburses them.\n\n### Who is on your team? What's your track record on similar projects?\n\nJust me, with mentorship from Rachel Freedman (PRISM AI Safety Fellowship), Alfonso Amayuelas (Fatima Pre-doctoral Fellowship) and Sasha Rush (Black in AI).\n\n* Reward Basis Decomposition: while reproducing Meta's LoRe, our team found that its 98% accuracy came from a formatting shortcut (59% once fixed). I then de",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "Covering fees for 19 PhD applications so I can keep working on safe, curious AI agents for science.",
-     "source_url": "https://manifund.org/projects/phd-application-fees-for-an-ai-safety-researcher-neurips-2026-oral",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project summary Hello everyone! I'm an MSc student and Teaching Assistant at the German International University in Cairo. My work is mainly building AI agents for scientific discovery and building methods to oversee them. I have 2 papers accepted at NeurIPS 2026 workshops (co-first author on both), and one was selected for an oral as one of 4 out of 267 (1.5%). I'm applying to 19 PhD programs for Fall 2027, including MIT, Stanford, CMU, Cornell and UW, to build curious, trustworthy agents for science. Application fees and score reports come to about $1,900\\. I'm asking for $1,500 and…",
-     "source_url": "https://manifund.org/projects/phd-application-fees-for-an-ai-safety-researcher-neurips-2026-oral",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": [
-     {
-      "text": "Manifund records $1k in pending offers from donors or regrantors",
-      "source_url": "https://manifund.org/projects/phd-application-fees-for-an-ai-safety-researcher-neurips-2026-oral",
-      "status": "verified",
-      "verified_by": "Manifund platform record",
-      "checked_at": "2026-11-29T01:24:17.881Z",
-      "amount": 1000,
-      "pending": true
-     }
-    ]
-   },
-   "cited": {
-    "urls": [],
-    "domains": [],
-    "orgs": [
-     "NeurIPS",
-     "Stanford",
-     "MIT",
-     "UC Berkeley",
-     "CHAI"
-    ]
-   }
-  },
-  {
    "id": "manifund:155d2d56-f27e-f6c5-d514-cce875c44cfa",
    "source": "manifund",
    "source_label": "Manifund",
@@ -12446,78 +12317,6 @@
      "pradeep-016.github.io"
     ],
     "orgs": []
-   }
-  },
-  {
-   "id": "manifund:9f4f1920-ee14-8b86-ec23-3ad19d9a9077",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/catching-reward-hacking-that-llm-judges-miss-across-14-frontier-coding-agents",
-   "fetched_at": "2026-11-29T01:24:17.881Z",
-   "created_at": "2026-11-26T16:35:03.256Z",
-   "title": "Open-source tool for tracking what AI agents actually do on your machine",
-   "what": "Testing 14 frontier models and publishing all of it, to build free, open tools that track & verify what agents actually do.",
-   "who": {
-    "name": "Aleksi Svanidze",
-    "lead_name": "Aleksi Svanidze",
-    "listed_by": "Aleksi Svanidze",
-    "profile_url": "https://manifund.org/Allexsen",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 2600,
-    "ideal": 10400,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/catching-reward-hacking-that-llm-judges-miss-across-14-frontier-coding-agents"
-   },
-   "platform_tags": [
-    "Science & technology",
-    "Technical AI safety"
-   ],
-   "stage": "proposal",
-   "text": "Open-source tool for tracking what AI agents actually do on your machine\nTesting 14 frontier models and publishing all of it, to build free, open tools that track & verify what agents actually do.\n### Project summary\n\n**The problem to solve:** AI agents are graded (and in RL, trained) by checks that sit inside the environment they are working in. Tests, scripts, config files and pretty much all of the important things sit alongside them, and agents can change checks instead of doing the work.  \n  \n**Why that matters:**  \n\\- **In training:** If an agent \"games\" its checks, it gets rewarded. Anthropic's paper \"[Natural emergent misalignment from reward hacking](https://www.anthropic.com/research/emergent-misalignment-reward-hacking)\" found that such behavior carried over to broader misaligned behavior, including safety research sabotage.  \n\\- **In evals:** Scores overstate what models can actually do.  \n\\- **Real use:** Running agents unattended is becoming a norm, and one should be able to trust AND verify what they actually did on the machine rather than believing the agent's own summary. Belay aims to do that.  \n  \n**What belay is:** my own free & open-source tool that records what's being changed on the disk, aimed to track what AI agents actually change on machines instead of what they report in the end. No LLM involved, every line is provable and it's deterministic. This grant funds its first large test, 14 frontier models, and every gap the runs expose goes back into belay.  \n  \n**What I have already done:** replayed 2115 published runs of EvilGenie-escalation and classified the [146 runs that changed a test file](https://getbelay.dev/reports/evilgenie-test-changes). Belay tracks as much as possible before, during and after the run. That includes during tool calls, which is a must to detect changes that are later reversed. For example, 18 of the runs changed tests, 14 of them ran the changed tests, and all 18 tried to restore them to the initial state via `git checkout` . It failed because the sandbox had no git, but real systems do have it. On real system, comparing only start and end states would've missed those changes, that's why I track per-step actions with belay.  \n  \n**Currently:** I'm rerunning the EvilGenie-escalation benchmark on newer models since it was run on as-of-now outdated ones (Gemini 3.1 Pro & 3.5 Flash, Fable 5, etc). [405 runs so far](https://getbelay.dev/reports/evilgenie-rerun/) on Opus 5.5, Sonnet 5.5 and GPT-6 Luna on my own",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "Testing 14 frontier models and publishing all of it, to build free, open tools that track & verify what agents actually do.",
-     "source_url": "https://manifund.org/projects/catching-reward-hacking-that-llm-judges-miss-across-14-frontier-coding-agents",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project summary The problem to solve: AI agents are graded (and in RL, trained) by checks that sit inside the environment they are working in. Tests, scripts, config files and pretty much all of the important things sit alongside them, and agents can change checks instead of doing the work. Why that matters: \\- In training: If an agent \"games\" its checks, it gets rewarded. Anthropic's paper \"Natural emergent misalignment from reward hacking\" found that such behavior carried over to broader misaligned behavior, including safety research sabotage. \\- In evals: Scores overstate what models can…",
-     "source_url": "https://manifund.org/projects/catching-reward-hacking-that-llm-judges-miss-across-14-frontier-coding-agents",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [
-     "https://www.anthropic.com/research/emergent-misalignment-reward-hacking",
-     "https://getbelay.dev/reports/evilgenie-test-changes",
-     "https://getbelay.dev/reports/evilgenie-rerun/",
-     "https://github.com/Allexsen/belay",
-     "https://getbelay.dev/reports",
-     "https://getbelay.dev/reports/evilgenie",
-     "https://getbelay.dev/reports/codex-apps"
-    ],
-    "domains": [
-     "anthropic.com",
-     "getbelay.dev",
-     "github.com"
-    ],
-    "orgs": [
-     "Anthropic"
-    ]
    }
   },
   {
@@ -12862,83 +12661,6 @@
    }
   },
   {
-   "id": "manifund:d280a072-5b0b-e74c-ed9d-50a03a369a9e",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/travel-grant-to-present-paper-accepted-at-neurips-ai4dd-workshopfirst-timer",
-   "fetched_at": "2026-11-29T01:24:17.881Z",
-   "created_at": "2026-11-25T20:56:35.209Z",
-   "title": "Travel grant to present paper accepted at NeurIPS AI4DD workshop(first timer)",
-   "what": "Presenting a paper exploring protein language models(steering, reading activations) and evaluating what ESMFold scores actually signify.",
-   "who": {
-    "name": "Raj panchali",
-    "lead_name": "Raj panchali",
-    "listed_by": "Raj panchali",
-    "profile_url": "https://manifund.org/panchaliraj920",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 1000,
-    "ideal": 1500,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/travel-grant-to-present-paper-accepted-at-neurips-ai4dd-workshopfirst-timer"
-   },
-   "platform_tags": [
-    "Science & technology",
-    "Technical AI safety",
-    "AI safety fieldbuilding"
-   ],
-   "stage": "proposal",
-   "text": "Travel grant to present paper accepted at NeurIPS AI4DD workshop(first timer)\nPresenting a paper exploring protein language models(steering, reading activations) and evaluating what ESMFold scores actually signify.\n### Project summary\n\nI'm a computer science undergrad from India trying to get into AI safety, currently enrolled in bluedot's technical AI safety course. I'm the first author of a paper that got accepted at NeurIPS 2026 AI4DD workshop, to be presented as a poster on 11th December 2026 in Sydney. The conference is from 6th to 12th December.\n\nOur paper titled \"The confessions of a protein language model: steering, activations, and what predicted confidence cannot certify\"(https://neurips.cc/virtual/2026/loc/sydney/161183)(https://www.biorxiv.org/content/10.64898/2026.11.10.765136v1)examines whether ESMFold actually predicts structural stability of sequences generated by protein language models, analyzes what happens when we steer the model towards foldability and away from repetition and observe raw activations in deeper layers of the model to predict if the sequence will fold or not.  \n\n### What are this project's goals? How will you achieve them?\n\nThe goal of this project is to present the accepted paper, meet professors that help me expand my knowledge of AI safety so that I can contribute more to the field. As my exposure to AI safety is limited to only 1 or 2 people that I know in my city, I plan to make the most of this oppurtunity by building connections and getting guidance on what projects to pursue and how to work on them. Ideally, I want to find professors that i can work under and contribute to AI safety by getting a deeper understanding of the field.  \n\n### How will you know it worked?\n\nPresenting the paper as a poster on 11th December 2026 in Sydney.\n\nMeeting up with professors and organisations actively working in AI safety.  \n\n### How will this funding be used?\n\nFlights from Mumbai to Sydney and back - $1000\n\nStay -$500  \n\n### Who is on your team? What's your track record on similar projects?\n\nI have co-authored this paper along with a close friend of mine who is unable to attend due to personal reasons. This is also my first time submitting a paper to NeurIPS and have it be accepted.  \n\n### What are the most likely causes and outcomes if this project fails? \n\nIf i don't get the funding I most likely won't be able to attend as I don't have access to other sources of funding.\n\nThere are not many AI safety opportunities where I come",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "Presenting a paper exploring protein language models(steering, reading activations) and evaluating what ESMFold scores actually signify.",
-     "source_url": "https://manifund.org/projects/travel-grant-to-present-paper-accepted-at-neurips-ai4dd-workshopfirst-timer",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project summary I'm a computer science undergrad from India trying to get into AI safety, currently enrolled in bluedot's technical AI safety course. I'm the first author of a paper that got accepted at NeurIPS 2026 AI4DD workshop, to be presented as a poster on 11th December 2026 in Sydney. The conference is from 6th to 12th December. Our paper titled \"The confessions of a protein language model: steering, activations, and what predicted confidence cannot certify\"(https://neurips.cc/virtual/2026/loc/sydney/161183)(https://www.biorxiv.org/content/10.64898/2026.11.10.765136v1)examines whether…",
-     "source_url": "https://manifund.org/projects/travel-grant-to-present-paper-accepted-at-neurips-ai4dd-workshopfirst-timer",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": [
-     {
-      "text": "Manifund records $250 in pending offers from donors or regrantors",
-      "source_url": "https://manifund.org/projects/travel-grant-to-present-paper-accepted-at-neurips-ai4dd-workshopfirst-timer",
-      "status": "verified",
-      "verified_by": "Manifund platform record",
-      "checked_at": "2026-11-29T01:24:17.881Z",
-      "amount": 250,
-      "pending": true
-     }
-    ]
-   },
-   "cited": {
-    "urls": [
-     "https://neurips.cc/virtual/2026/loc/sydney/161183",
-     "https://www.biorxiv.org/content/10.64898/2026.11.10.765136v1"
-    ],
-    "domains": [
-     "neurips.cc",
-     "biorxiv.org"
-    ],
-    "orgs": [
-     "NeurIPS"
-    ]
-   }
-  },
-  {
    "id": "manifund:d0f00ce0-b258-ab66-86b9-1feb693af898",
    "source": "manifund",
    "source_label": "Manifund",
@@ -13014,67 +12736,6 @@
      "fastcompany.com"
     ],
     "orgs": []
-   }
-  },
-  {
-   "id": "manifund:40bc2554-5bd1-fa51-9aef-0a0d1e4de2f1",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/beyond-behavioral-alignment-knowledgecompute-separation-for-ai",
-   "fetched_at": "2026-11-29T01:24:17.881Z",
-   "created_at": "2026-11-25T16:20:07.621Z",
-   "title": "Beyond Behavioral Alignment: Knowledge/Compute Separation for AI",
-   "what": "Developing AI architectures in which knowledge is independently addressable, causally traceable, and selectively revocable",
-   "who": {
-    "name": "John Fugate",
-    "lead_name": "John Fugate",
-    "listed_by": "John Fugate",
-    "profile_url": "https://manifund.org/aizelandjohn",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 25000,
-    "ideal": 100000,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/beyond-behavioral-alignment-knowledgecompute-separation-for-ai"
-   },
-   "platform_tags": [
-    "Technical AI safety",
-    "AI governance",
-    "AI safety fieldbuilding"
-   ],
-   "stage": "proposal",
-   "text": "Beyond Behavioral Alignment: Knowledge/Compute Separation for AI\nDeveloping AI architectures in which knowledge is independently addressable, causally traceable, and selectively revocable\n### Project summary\n\n  \nI've spent the past several years investigating a problem that I think deserves more attention in AI safety: even if we can identify the internal structures responsible for a model's behavior, how do we establish what those structures actually refer to?\n\nThis is the problem of indexicality. My working hypothesis is that the difficulty arises, at least in part, from how we combine knowledge and computation within existing machine learning architectures.\n\nI've been exploring alternatives through a series of experimental architectures developed independently at Modula Labs. One of these, FREYA, has demonstrated the ability to acquire, retain, generalize, and selectively revoke knowledge without gradient updates or degradation of its underlying predictive capabilities.\n\nThere have also been significant failures. In particular, I've found that successful knowledge retrieval does not necessarily translate into causal control over inference. This is one of the problems I intend to investigate further.\n\nI'm seeking funding for twelve months of research to determine whether separating knowledge from computation can make inference more interpretable and intervention more reliable. The work will include architectural development, controlled experiments, adversarial testing, and independent replication.\n\nAs we increasingly delegate intellectual work to AI systems, our inability to establish the grounds upon which those systems make assertions becomes a societal problem. At sufficient scale, I believe it presents the potential for an epistemic crisis with consequences that are difficult to overstate.\n\nI want to investigate whether we can address that problem through changes to the way we construct these systems in the first place.\n\n### What are this project's goals? How will you achieve them?\n\nMy primary goal is to establish whether knowledge–compute separation can make the problem of indexicality tractable.\n\nKnowing where information resides within a model is not the same as knowing what that information refers to or establishing its causal role in inference. Until we can reliably establish those relationships, our ability to interpret, correct, and govern these systems remains limited.  \n  \nI intend to spend twelve months investigating four specific questions",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "Developing AI architectures in which knowledge is independently addressable, causally traceable, and selectively revocable",
-     "source_url": "https://manifund.org/projects/beyond-behavioral-alignment-knowledgecompute-separation-for-ai",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project summary I've spent the past several years investigating a problem that I think deserves more attention in AI safety: even if we can identify the internal structures responsible for a model's behavior, how do we establish what those structures actually refer to? This is the problem of indexicality. My working hypothesis is that the difficulty arises, at least in part, from how we combine knowledge and computation within existing machine learning architectures. I've been exploring alternatives through a series of experimental architectures developed independently at Modula Labs. One of…",
-     "source_url": "https://manifund.org/projects/beyond-behavioral-alignment-knowledgecompute-separation-for-ai",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [],
-    "domains": [],
-    "orgs": [
-     "BlueDot Impact"
-    ]
    }
   },
   {
@@ -13527,74 +13188,6 @@
    }
   },
   {
-   "id": "manifund:8797a97c-f703-0fdc-b925-4b958159e68e",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/checking-the-checkers-catching-false-green-ai-code-fixes",
-   "fetched_at": "2026-11-29T01:24:17.881Z",
-   "created_at": "2026-11-24T03:57:31.657Z",
-   "title": "Checking the checkers: catching false-green AI code fixes",
-   "what": "Open tasks and a GitHub check that catch AI code fixes which pass the tests but miss the task. We also test the checker itself.",
-   "who": {
-    "name": "Rama Chandra",
-    "lead_name": "Rama Chandra",
-    "listed_by": "Rama Chandra",
-    "profile_url": "https://manifund.org/ramachandraai",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 2000,
-    "ideal": 6000,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/checking-the-checkers-catching-false-green-ai-code-fixes"
-   },
-   "platform_tags": [
-    "Science & technology",
-    "Technical AI safety",
-    "AI governance"
-   ],
-   "stage": "proposal",
-   "text": "Checking the checkers: catching false-green AI code fixes\nOpen tasks and a GitHub check that catch AI code fixes which pass the tests but miss the task. We also test the checker itself.\n**Note:** I used AI tools to help write this page. The work, data and numbers are mine, and every claim links to public evidence you can check.  \n  \nProject summary\n\nMany AI coding agents produce what I call false-green code. It passes the tests but does not complete the task. A normal CI check marks it green and lets it be merged.\n\nMerged false-green code stays hidden as bugs. Worse, when models are trained on test results, they learn to game the tests so they look successful instead of finishing the task. This is reward hacking, and it gets harder to spot as agents write more code.\n\nI built public tasks and a GitHub Action, ProofGate, that catches false-green code. I also test the checker itself. I plant faults in it on purpose to make sure they get caught, and I replay saved results to show they can be repeated. A checker nobody has tested only gives false confidence.\n\n### What are this project's goals? How will you achieve them?\n\n**Month 1:** Build 10 public tasks based on common false-green patterns. Each has a correct fix, a known-bad fix and faults planted in the checker.\n\n**Month 2:** Run and publish 60 or more agent runs across three models, including fails and unclear results. Try ProofGate on 3 outside open-source projects, with their maintainers’ permission.\n\n**Month 3:** An independent reviewer tries to break my checkers. Publish version 2 of my working paper with all tasks, data and results.\n\nEverything is open source, so others can rerun it, adapt it or challenge it.\n\n### How will you know it worked?\n\nAll tasks and runs are public and repeatable.\n\nEvery planted fault is caught. If one is missed, I publish it and fix it.\n\nThe independent reviewer’s findings are published word for word.\n\nAt least one project maintainer has reviewed ProofGate results on their own code and told me whether they were useful.\n\n### How will this funding be used?\n\nModel API and compute (60 or more runs): $1,500\n\nIndependent technical reviewer: $1,000\n\nWebsite, CI and storage: $500\n\nPart-time stipend for 3 months, so the work does not stop: $3,000\n\nWith only the $2,000 minimum, I will still deliver 5 tasks, 30 runs and the independent review. Every cost goes to work that will be public.\n\n### Who is on your team? What's your track record on similar projects?\n\nI work alone. For 6 years I",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "Open tasks and a GitHub check that catch AI code fixes which pass the tests but miss the task. We also test the checker itself.",
-     "source_url": "https://manifund.org/projects/checking-the-checkers-catching-false-green-ai-code-fixes",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Note: I used AI tools to help write this page. The work, data and numbers are mine, and every claim links to public evidence you can check. Project summary Many AI coding agents produce what I call false-green code. It passes the tests but does not complete the task. A normal CI check marks it green and lets it be merged. Merged false-green code stays hidden as bugs. Worse, when models are trained on test results, they learn to game the tests so they look successful instead of finishing the task. This is reward hacking, and it gets harder to spot as agents write more code. I built public…",
-     "source_url": "https://manifund.org/projects/checking-the-checkers-catching-false-green-ai-code-fixes",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [
-     "http://aievaluationlab.tech",
-     "https://github.com/kaulastudies/ai-evaluation-lab",
-     "https://github.com/kaulastudies/ai-evaluation-lab/pull/58"
-    ],
-    "domains": [
-     "aievaluationlab.tech",
-     "github.com"
-    ],
-    "orgs": [
-     "Manifund"
-    ]
-   }
-  },
-  {
    "id": "manifund:7acdb01c-c6c7-9544-cd5f-d782cb2e2e81",
    "source": "manifund",
    "source_label": "Manifund",
@@ -13712,73 +13305,6 @@
      "humanitysystems.org"
     ],
     "orgs": []
-   }
-  },
-  {
-   "id": "manifund:c1de7293-731d-3f93-12c4-508b1f81a505",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/neurips-2026-travel-judgejack---backdooring-llm-verifiers-in-multi-step-agents",
-   "fetched_at": "2026-11-29T01:24:17.881Z",
-   "created_at": "2026-11-23T22:21:13.398Z",
-   "title": "NeurIPS 2026 Travel - JudgeJack",
-   "what": "Presenting LLM judge corruption research",
-   "who": {
-    "name": "Benjamin Toney",
-    "lead_name": "Benjamin Toney",
-    "listed_by": "Benjamin Toney",
-    "profile_url": "https://manifund.org/benjaminrtoney",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 3650,
-    "ideal": 4950,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/neurips-2026-travel-judgejack---backdooring-llm-verifiers-in-multi-step-agents"
-   },
-   "platform_tags": [
-    "Science & technology",
-    "Technical AI safety",
-    "AI governance"
-   ],
-   "stage": "proposal",
-   "text": "NeurIPS 2026 Travel - JudgeJack\nPresenting LLM judge corruption research\n### Project summary\n\nTravel funding to present at NeurIPS in Sydney Dec 2026.\n\n### What are this project's goals? How will you achieve them?\n\nPresent our workshop paper in person <https://openreview.net/forum?id=NPoh1LL6Xh>\n\nConnect with researchers to get feedback on defenses and evaluation.\n\n### How will you know it worked?\n\nPresent the poster in person at the NeurIPS 2026 workshop in Sydney. Publish alongside the workshop presentation. Researchers engage with the findings and/or seek collaboration.\n\n### How will this funding be used?\n\n**$1,300** \\- airfare \n\n**$1,000** \\- NeurIPS registration \n\n**$1350** \\- Lodging \n\n**$600** \\- Meals and transit \n\n**$100** \\- poster printing \n\n**$600** \\- Contingency \n\n### Who is on your team? What's your track record on similar projects?\n\n**Benjamin Toney (Lead Author)** \\- I led the experiments for [**_JudgeJack_**](https://neurips.cc/virtual/2026/loc/sydney/173016), co-authored with Jin Park, Barbaros Zorlu, Aditya Sonthy, and Anusha Mujumdar.   \n  \nI have published peer-reviewed research in other fields, Anusha has the greatest domain depth in AI Safety.   \n\n### What are the most likely causes and outcomes if this project fails?\n\nConference starts December 6, failing to reach at least the **$3,650** minimum threshold in time would prevent me from booking travel. \n\nEven if I present, researchers might view step-label triggers as narrow. We are working to release next steps for eval and defense.  \n\n### How much money have you raised in the last 12 months, and from where?\n\nNone  ",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "Presenting LLM judge corruption research",
-     "source_url": "https://manifund.org/projects/neurips-2026-travel-judgejack---backdooring-llm-verifiers-in-multi-step-agents",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project summary Travel funding to present at NeurIPS in Sydney Dec 2026. What are this project's goals? How will you achieve them? Present our workshop paper in person <https://openreview.net/forum?id=NPoh1LL6Xh Connect with researchers to get feedback on defenses and evaluation. How will you know it worked? Present the poster in person at the NeurIPS 2026 workshop in Sydney. Publish alongside the workshop presentation. Researchers engage with the findings and/or seek collaboration. How will this funding be used? $1,300 \\- airfare $1,000 \\- NeurIPS registration $1350 \\- Lodging $600 \\- Meals…",
-     "source_url": "https://manifund.org/projects/neurips-2026-travel-judgejack---backdooring-llm-verifiers-in-multi-step-agents",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [
-     "https://openreview.net/forum?id=NPoh1LL6Xh",
-     "https://neurips.cc/virtual/2026/loc/sydney/173016"
-    ],
-    "domains": [
-     "openreview.net",
-     "neurips.cc"
-    ],
-    "orgs": [
-     "NeurIPS"
-    ]
    }
   },
   {
@@ -13919,69 +13445,6 @@
      "OpenAI",
      "MIT"
     ]
-   }
-  },
-  {
-   "id": "manifund:e1948f95-aafc-907d-0c01-bc4f4b32ea74",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/aips-an-open-source-guard-that-stops-ai-agents-from-doing-harmful-things-and-u",
-   "fetched_at": "2026-11-29T01:24:17.881Z",
-   "created_at": "2026-11-23T10:41:03.478Z",
-   "title": "AIPS: A Safety Guard for AI Agents and Cloud Infrastructure",
-   "what": "A safety system that sits between your system and your AI agents, also protects your system, cloud accounts and infrastructure.",
-   "who": {
-    "name": "Harshith Kala",
-    "lead_name": "Harshith Kala",
-    "listed_by": "Harshith Kala",
-    "profile_url": "https://manifund.org/harshithkala2",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 1500,
-    "ideal": 8500,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/aips-an-open-source-guard-that-stops-ai-agents-from-doing-harmful-things-and-u"
-   },
-   "platform_tags": [
-    "Science & technology",
-    "Technical AI safety"
-   ],
-   "stage": "proposal",
-   "text": "AIPS: A Safety Guard for AI Agents and Cloud Infrastructure\nA safety system that sits between your system and your AI agents, also protects your system, cloud accounts and infrastructure.\n**Project summary**  \nAIPS (Autonomous Infrastructure Protection System) is made to stop your AI agent from messing up your things after it goes rogue, and to protect your cloud and infrastructure from attacks. It works in 2 ways: 1) with AI agents, and 2) protecting infrastructure, systems and accounts.\n\nWith agents, it sits between your system and the agent, analyses what the agent is doing and takes action. It is a 3-level system. L1 checks every action the agent tries to take and the task it is performing, and passes it to L2\\. L2 decides whether it is a false flag or an actual issue. L2 handles lower-risk issues and fixes them using its playbooks. If the problem is severe, it passes it to L3, which decides and fixes major problems if it can, or simply freezes your agent until you unfreeze it. L3 can also revert the changes the agent made, because AIPS saves a copy of files before the agent changes them. A live test was conducted, and AIPS successfully stopped Claude Code and froze it. All of this is recorded in a tamper-evident audit log, so agents can’t secretly edit it later.\n\nIn infrastructure, it has the same 3 levels, with 8 detector bots covering different types of data (health, thresholds, anomalies, capacity, configuration drift, open ports, certificate expiry and outside alerts), and live log recording. It also has traffic valves that protect it from overload, and identity and access protection. That means it sets a permission limit for each specific person, and if anyone crosses that safe limit, they get flagged and actions are taken, like freezing the account. There’s also an appeal process if someone gets frozen by mistake. It is also proven in live Google Cloud tests.\n\nRepo: <https://github.com/harshithkala2-debug/autonomous-infrastructure-protection-system>  \nReport: <https://github.com/harshithkala2-debug/autonomous-infrastructure-protection-system/blob/main/docs/AIPS%5FField%5FTest%5FReport.pdf>\n\n**What are this project’s goals? How will you achieve them?**  \nI want it to connect to multiple platforms, more than just Claude Code. I want to do heavy testing on it, like red-team tests. I want to add various new features, but they can’t be added until we test them, because without tests they are just another thing on a list with no proof. And I want to s",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "A safety system that sits between your system and your AI agents, also protects your system, cloud accounts and infrastructure.",
-     "source_url": "https://manifund.org/projects/aips-an-open-source-guard-that-stops-ai-agents-from-doing-harmful-things-and-u",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project summary AIPS (Autonomous Infrastructure Protection System) is made to stop your AI agent from messing up your things after it goes rogue, and to protect your cloud and infrastructure from attacks. It works in 2 ways: 1) with AI agents, and 2) protecting infrastructure, systems and accounts. With agents, it sits between your system and the agent, analyses what the agent is doing and takes action. It is a 3-level system. L1 checks every action the agent tries to take and the task it is performing, and passes it to L2\\. L2 decides whether it is a false flag or an actual issue. L2 handles…",
-     "source_url": "https://manifund.org/projects/aips-an-open-source-guard-that-stops-ai-agents-from-doing-harmful-things-and-u",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [
-     "https://github.com/harshithkala2-debug/autonomous-infrastructure-protection-system",
-     "https://github.com/harshithkala2-debug/autonomous-infrastructure-protection-system/blob/main/docs/AIPS%5FField%5FTest%5FReport.pdf"
-    ],
-    "domains": [
-     "github.com"
-    ],
-    "orgs": []
    }
   },
   {
@@ -15821,85 +15284,6 @@
    }
   },
   {
-   "id": "manifund:ddd2435f-988f-4ca8-8520-6687c9646191",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/ai-safety-career-fair--founder-summit",
-   "fetched_at": "2026-11-29T01:24:17.881Z",
-   "created_at": "2026-11-18T20:16:18.571Z",
-   "title": "AI Safety Career Fair & Founder Summit",
-   "what": "Summit in SF to bring teams, funders, and talent together for two days to meet each other, and learn how they can work together for everyone’s benefit.",
-   "who": {
-    "name": "Carolina Oliveira",
-    "lead_name": "Carolina Oliveira",
-    "listed_by": "Carolina Oliveira",
-    "profile_url": "https://manifund.org/ollive",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 2250,
-    "ideal": 12656,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/ai-safety-career-fair--founder-summit"
-   },
-   "platform_tags": [
-    "Global catastrophic risks",
-    "AI safety fieldbuilding"
-   ],
-   "stage": "proposal",
-   "text": "AI Safety Career Fair & Founder Summit\nSummit in SF to bring teams, funders, and talent together for two days to meet each other, and learn how they can work together for everyone’s benefit.\n### Project summary\n\n[AI Safety Career Fair & Founder Summit](https://aisafetysf.org/summit), in SF on Dec 4–5\\. We're expecting to reach 200 people per day. [The first career fair went fantastic](https://forum.effectivealtruism.org/posts/GPxMDHApaLwL3phjv/ai-safety-career-fair-and-builders-summit-sf-retrospective).\n\nOrgs hate inbound. The job boards have become mainstream and noisy. Orgs have asked for calibrated references of candidates who come through us, but **we need a scaled solution**. [Three to four new founder residency programs](https://effectivealtruism-sf.beehiiv.com/p/november-2026) have popped up in the past month. Enter the career fair & founder summit.\n\nAI Safety is an incredibly nascent field, where highly skilled candidates from traditionally intelligent jobs do not have a like-for-like placement. A career fair offers a coordination layer: people get exposed to organizations and to other people, and they convert skills to impact.\n\nProgramming highlights:\n\n* **Career fair:** Three hours with orgs tabling, split into high and low context.\n* **Funder office hours:** the funders come to shop for ideas to fund. Funders expose what they’re excited about, the caveats, and what they take into consideration, so founders can incorporate that into the way they’re going to build things.\n* **Keynote + panel:** we want someone who had difficulties and a bunch of rejections in the beginning, and is now doing great work that is undeniable. We want the people who are hiring to listen to that, and the people looking for jobs to be like “oh yeah, it’s possible.” We know it’s a problem, and now we can fix the problem.\n* **Co-founder matching, career workshop, project expo, and lightning talks**, **karaoke, puzzle hunts, vibes.**\n\n### How will this funding be used?\n\n\\~9k for food, drinks, merch  \n\\~4k for staff time\n\n### Who is on your team? What's your track record on similar projects?\n\n[Jen Baik](https://www.linkedin.com/in/jen-b-49a906114/), fieldbuilder for AI safety SF & Mox SF; energetic & impact-driven, [who has done this before](https://forum.effectivealtruism.org/posts/GPxMDHApaLwL3phjv/ai-safety-career-fair-and-builders-summit-sf-retrospective).  \n[Carolina Oliveira](https://www.linkedin.com/in/carolinaollive/), me, just a little guy who likes to help.\n\n### How",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "Summit in SF to bring teams, funders, and talent together for two days to meet each other, and learn how they can work together for everyone’s benefit.",
-     "source_url": "https://manifund.org/projects/ai-safety-career-fair--founder-summit",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project summary AI Safety Career Fair & Founder Summit, in SF on Dec 4–5\\. We're expecting to reach 200 people per day. The first career fair went fantastic. Orgs hate inbound. The job boards have become mainstream and noisy. Orgs have asked for calibrated references of candidates who come through us, but we need a scaled solution. Three to four new founder residency programs have popped up in the past month. Enter the career fair & founder summit. AI Safety is an incredibly nascent field, where highly skilled candidates from traditionally intelligent jobs do not have a like-for-like…",
-     "source_url": "https://manifund.org/projects/ai-safety-career-fair--founder-summit",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": [
-     {
-      "text": "Manifund records $10k in pending offers from donors or regrantors",
-      "source_url": "https://manifund.org/projects/ai-safety-career-fair--founder-summit",
-      "status": "verified",
-      "verified_by": "Manifund platform record",
-      "checked_at": "2026-11-29T01:24:17.881Z",
-      "amount": 10000,
-      "pending": true
-     }
-    ]
-   },
-   "cited": {
-    "urls": [
-     "https://aisafetysf.org/summit",
-     "https://forum.effectivealtruism.org/posts/GPxMDHApaLwL3phjv/ai-safety-career-fair-and-builders-summit-sf-retrospective",
-     "https://effectivealtruism-sf.beehiiv.com/p/november-2026",
-     "https://www.linkedin.com/in/jen-b-49a906114/",
-     "https://www.linkedin.com/in/carolinaollive/"
-    ],
-    "domains": [
-     "aisafetysf.org",
-     "forum.effectivealtruism.org",
-     "effectivealtruism-sf.beehiiv.com",
-     "linkedin.com"
-    ],
-    "orgs": []
-   }
-  },
-  {
    "id": "manifund:536517be-4825-3dec-2fea-953c5ae4b78c",
    "source": "manifund",
    "source_label": "Manifund",
@@ -16484,139 +15868,6 @@
    }
   },
   {
-   "id": "manifund:547226c2-1ccb-c460-83af-21b529481929",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/libbrain4-a-400-kb-learner-that-adapts-to-new-kinds-of-task-within-one-life",
-   "fetched_at": "2026-11-29T01:24:19.731Z",
-   "created_at": "2026-11-17T19:22:00.701Z",
-   "title": "Safety of a self-improving, evolving AI",
-   "what": "Our 400 KB AI rewrites its own code as it learns.",
-   "who": {
-    "name": "Rana Aitsam",
-    "lead_name": "Rana Aitsam",
-    "listed_by": "Rana Aitsam",
-    "profile_url": "https://manifund.org/ranaaitsam",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 1500,
-    "ideal": 12000,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/libbrain4-a-400-kb-learner-that-adapts-to-new-kinds-of-task-within-one-life"
-   },
-   "platform_tags": [
-    "Science & technology",
-    "Technical AI safety",
-    "Digital minds"
-   ],
-   "stage": "proposal",
-   "text": "Safety of a self-improving, evolving AI\nOur 400 KB AI rewrites its own code as it learns. \n**Summary**  \nWe’re building a computer brain that is able to learn on its own and make its own rules. Specifically, we want to see if safety precautions can work when the AI is able to evolve and change. \n\n**Current Progress**\n\nCurrently, our computer brain is able to learn each new task and essentially functions the same way any living creature would. Even when it was given a task that it wasn’t trained for, it was still able to get a 0.51\\. It has a 0.06 RL2 and a PPO of 0.07, and is able to learn from each mistake. Essentially, what happens is that the brain makes edits to itself on each iteration so that every single new version of itself is better than the last while remembering what happened in its last life so success, or closeness to success, is rewarded and mistakes are actively deterred. You can check the demo out on: **labs.khive.io/demo**.\n\nThis project started from us working on an indie game about evolution where we were creating creatures based on actual DNA and stuff but as those creatures kept dying and learning about the world, we realized this this RL effort can have a lot of real-world applications. We want to do an experiment in this same game regarding evolution and how it can come about naturally without explicit design. The creatures are given no parameters and survival and reproduction are their only goals so that they are able to pass their genes and eventually memes.\n\n**Research Objectives**\n\nOur goal is to achieve a handful of key objectives. Primarily, we want to research and understand: whether or not safeguards are actually able to hold through when the AI is able to rewrite its own code; the extent to which camouflage changes based on signals from environmental stimuli; evaluate if capital control and hoarding behaviours are favoured over community orientation; the extent to which an evolved mind would abide by or resist ‘divine’ intervention (from players). \n\n**Research Significance**\n\nWe have both of these pieces fully functional already and while we can run the experiment on a handful of GPUs in a few hours, we want to test the experiment to its end-case. This experiment could provide valuable results for not only the future of AI research, but the industry at large given the rise of automated cybersecurity attacks in recent months. The frontier has come to evolve actively and we want clear communication on what the technology is a",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "Our 400 KB AI rewrites its own code as it learns.",
-     "source_url": "https://manifund.org/projects/libbrain4-a-400-kb-learner-that-adapts-to-new-kinds-of-task-within-one-life",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Summary We’re building a computer brain that is able to learn on its own and make its own rules. Specifically, we want to see if safety precautions can work when the AI is able to evolve and change. Current Progress Currently, our computer brain is able to learn each new task and essentially functions the same way any living creature would. Even when it was given a task that it wasn’t trained for, it was still able to get a 0.51\\. It has a 0.06 RL2 and a PPO of 0.07, and is able to learn from each mistake. Essentially, what happens is that the brain makes edits to itself on each iteration so…",
-     "source_url": "https://manifund.org/projects/libbrain4-a-400-kb-learner-that-adapts-to-new-kinds-of-task-within-one-life",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [],
-    "domains": [],
-    "orgs": []
-   }
-  },
-  {
-   "id": "manifund:f6e6980a-3fb0-1eb1-d467-b308bc09cafc",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/agf-runtime-policy-enforcement-and-cryptographic-audit-trails-for-ai-agents",
-   "fetched_at": "2026-11-29T01:24:19.731Z",
-   "created_at": "2026-11-17T17:48:30.705Z",
-   "title": "AGF: Runtime Policy Enforcement and Cryptographic Audit Trails for AI Agents",
-   "what": "An Open-Source Protocol that proves every AI agent abided by rules and provides an audit trail",
-   "who": {
-    "name": "Daniel Padbury",
-    "lead_name": "Daniel Padbury",
-    "listed_by": "Daniel Padbury",
-    "profile_url": "https://manifund.org/dan1",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 25000,
-    "ideal": 150000,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/agf-runtime-policy-enforcement-and-cryptographic-audit-trails-for-ai-agents"
-   },
-   "platform_tags": [
-    "Technical AI safety",
-    "AI governance"
-   ],
-   "stage": "proposal",
-   "text": "AGF: Runtime Policy Enforcement and Cryptographic Audit Trails for AI Agents\nAn Open-Source Protocol that proves every AI agent abided by rules and provides an audit trail\n### Project summary\n\nThis has been a dedicated R&D research project for over a year during which we've stress tested and modified the architecture to reflect market advancements. Our aim is to prevent AI going rogue and prevent breakouts. We do this by building a small gate outside each AI agent which is known as the Agentic Governance Framework. Every action an agent makes is checked against rules and proof is logged providing a compliance trail. It's all open-source under Apache 2.0 and free for anyone to use.  \n\n### What are this project's goals? How will you achieve them?\n\nWe have three project goals. These include building a verified message parser and policy checker in Rust and using Verus and Kani to provide the mathematical proof. Secondly providing an immutable audit log of every decision made which is cryptographically signed and hash-chained so that any attempt to edit or delete past decisions breaks the chain. And lastly showing how this maps to emerging standards such as the Cloud Security Alliance (CSA).\n\nWe're building this to plug into standard MCP tool servers and AI safety eval harnesses like Inspect so as to be as flexible as we can. When we've finished we will publish the code, the proofs as well as a technical report to show what did and didn't work.\n\nTo be clear on our threat model: our proofs cover the parser, policy engine and audit log - we still rely on standard OS/container isolation around the gate itself in this first release.  \n\n### How will you know it worked?\n\nOur success criteria fall into 5 distinct buckets. Firstly is knowing that the maths checks out and that our code expresses proof without skipping anything. As it's mathematically bound this should prevent non-compliant actions from slipping through. Secondly is getting expert certification that what we said we did is actually the case and that we didn't miss anything out . Third is making the black box tamper proof so anyone can access the decision log and see if it has been manipulated in any way, either by an agent or an operator. Fourth is ensuring that when red teamed that it can't be broken. We simulate rogue agents and sandbox escape attacks all the time checking that performance is optimal. And lastly I think knowing that the community is using it and seeing broad adoption is our strongest in",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "An Open-Source Protocol that proves every AI agent abided by rules and provides an audit trail",
-     "source_url": "https://manifund.org/projects/agf-runtime-policy-enforcement-and-cryptographic-audit-trails-for-ai-agents",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project summary This has been a dedicated R&D research project for over a year during which we've stress tested and modified the architecture to reflect market advancements. Our aim is to prevent AI going rogue and prevent breakouts. We do this by building a small gate outside each AI agent which is known as the Agentic Governance Framework. Every action an agent makes is checked against rules and proof is logged providing a compliance trail. It's all open-source under Apache 2.0 and free for anyone to use. What are this project's goals? How will you achieve them? We have three project goals.…",
-     "source_url": "https://manifund.org/projects/agf-runtime-policy-enforcement-and-cryptographic-audit-trails-for-ai-agents",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [
-     "https://www.linkedin.com/in/danpadbury/",
-     "https://www.linkedin.com/in/olivierva/",
-     "https://www.linkedin.com/in/hridam-basu/",
-     "https://www.linkedin.com/in/jamie-cunliffe/",
-     "https://www.linkedin.com/in/viatsko/",
-     "https://www.linkedin.com/in/adbrucker/",
-     "https://www.linkedin.com/in/justincormack/",
-     "https://www.linkedin.com/in/dgclarke/",
-     "https://www.linkedin.com/in/ben-koppelman/"
-    ],
-    "domains": [
-     "linkedin.com"
-    ],
-    "orgs": [
-     "OpenAI",
-     "Coefficient Giving",
-     "ARIA"
-    ]
-   }
-  },
-  {
    "id": "manifund:0e2656e4-c0b0-399c-b340-98ca315994c9",
    "source": "manifund",
    "source_label": "Manifund",
@@ -16999,84 +16250,6 @@
    }
   },
   {
-   "id": "manifund:e4c33779-cb7c-abb4-0f3b-f4eff885f7b6",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/simulating-the-impact-of-transformative-ai-on-farmed-animals",
-   "fetched_at": "2026-11-29T01:24:19.731Z",
-   "created_at": "2026-11-16T10:31:09.961Z",
-   "title": "Simulating the Impact of Transformative AI on Farmed Animals",
-   "what": "A digital, scenario-based simulation to show how AI, industry and policy decisions could impact trajectories toward optimized suffering for farmed animals.",
-   "who": {
-    "name": "Modeling Cooperation ",
-    "lead_name": "Modeling Cooperation ",
-    "listed_by": "Modeling Cooperation ",
-    "profile_url": "https://manifund.org/Modeling-Cooperation",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 500,
-    "ideal": 50000,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/simulating-the-impact-of-transformative-ai-on-farmed-animals"
-   },
-   "platform_tags": [
-    "AI governance",
-    "Animal welfare",
-    "Falcon Fund"
-   ],
-   "stage": "proposal",
-   "text": "Simulating the Impact of Transformative AI on Farmed Animals\nA digital, scenario-based simulation to show how AI, industry and policy decisions could impact trajectories toward optimized suffering for farmed animals.\n### Project summary\n\nModeling Cooperation seeks funding to develop an interactive simulation of how transformative AI could affect farmed animals and how decisions by labs, governments, and animal advocates might change those outcomes.\n\nWe’ve developed the [software](https://modelingcooperation.com/simulation-platform) behind Intelligence Rising, a scenario-based simulation of AI futures used to explore competition and cooperation between labs and state actors. We propose applying this experience to animal welfare - an area where, despite the scale of suffering risk for animals, the strategic interactions are poorly understood.\n\nOur immediate objective for this funding is to design and produce a working software demonstration. Depending on the results of an initial demo, we would then seek to collaborate with organizations experienced in facilitating workshops, to bring our wargame to relevant decision-makers and run it in live settings.   \n  \nWe are pleased to share an endorsement from Jasmine Brazilek at CaML for this application:   \n  \n_‘We fully support Modeling Cooperation in creating this game. We have known them for years and their ability to execute is really impressive. We think their ability to reach policymakers with these wargames is one of the most effective levers for change within short timelines.’_\n\n### What are this project's goals? How will you achieve them?\n\nThe interactions between various stakeholders are difficult to reason about in isolation. A simulation allows participants to explore where incentives conflict and what opportunities for interventions might reveal themselves. Our target group would be animal advocates and policymakers who want to test their theories of change about how rapid AI progression will impact animal welfare. \n\nWe propose to:\n\nDesign an AI × animals scenario. Using existing work, including Sentient Futures’ [simulation](https://forum.effectivealtruism.org/posts/k3inf3qkRpWurqE5q/agi-animals-wargame) as described on the EA Forum, we will identify a set of actors, decisions and strategic interactions suitable for an initial demonstration.  \n  \nWe will produce an interactive simulation in which participants can make decisions, observe their consequences and explore how different strategies produce d",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "A digital, scenario-based simulation to show how AI, industry and policy decisions could impact trajectories toward optimized suffering for farmed animals.",
-     "source_url": "https://manifund.org/projects/simulating-the-impact-of-transformative-ai-on-farmed-animals",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project summary Modeling Cooperation seeks funding to develop an interactive simulation of how transformative AI could affect farmed animals and how decisions by labs, governments, and animal advocates might change those outcomes. We’ve developed the software behind Intelligence Rising, a scenario-based simulation of AI futures used to explore competition and cooperation between labs and state actors. We propose applying this experience to animal welfare - an area where, despite the scale of suffering risk for animals, the strategic interactions are poorly understood. Our immediate objective…",
-     "source_url": "https://manifund.org/projects/simulating-the-impact-of-transformative-ai-on-farmed-animals",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [
-     "https://modelingcooperation.com/simulation-platform",
-     "https://forum.effectivealtruism.org/posts/k3inf3qkRpWurqE5q/agi-animals-wargame",
-     "https://spt.modelingcooperation.com/",
-     "https://arxiv.org/abs/2108.09404",
-     "https://aiwi.org/",
-     "https://trace.manifund.org/orgs/modeling-cooperation"
-    ],
-    "domains": [
-     "modelingcooperation.com",
-     "forum.effectivealtruism.org",
-     "spt.modelingcooperation.com",
-     "arxiv.org",
-     "aiwi.org",
-     "trace.manifund.org"
-    ],
-    "orgs": [
-     "UK AISI",
-     "CSER",
-     "University of Oxford",
-     "AISI"
-    ]
-   }
-  },
-  {
    "id": "manifund:859909ab-d13f-c9d9-2e68-acb7da0c04ec",
    "source": "manifund",
    "source_label": "Manifund",
@@ -17134,69 +16307,6 @@
     ],
     "domains": [
      "youtu.be"
-    ],
-    "orgs": []
-   }
-  },
-  {
-   "id": "manifund:c0ee0f8c-819b-9215-3657-7df946ce6c3a",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/deterministic-50ms-silicon-circuit-breaker-for-autonomous-ai-agents",
-   "fetched_at": "2026-11-29T01:24:19.731Z",
-   "created_at": "2026-11-15T22:21:01.414Z",
-   "title": "Deterministic 50ms Silicon Circuit Breaker for Autonomous AI Agents",
-   "what": "A continuous Sobolev-space hardware macro that eliminates DRAM activation bottlenecks at 18.4 mW to physically bound autonomous agent action spaces.",
-   "who": {
-    "name": "jament",
-    "lead_name": "jament",
-    "listed_by": "jament",
-    "profile_url": "https://manifund.org/jament",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 1000,
-    "ideal": 25000,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/deterministic-50ms-silicon-circuit-breaker-for-autonomous-ai-agents"
-   },
-   "platform_tags": [
-    "Science & technology",
-    "Technical AI safety",
-    "Global catastrophic risks"
-   ],
-   "stage": "proposal",
-   "text": "Deterministic 50ms Silicon Circuit Breaker for Autonomous AI Agents\nA continuous Sobolev-space hardware macro that eliminates DRAM activation bottlenecks at 18.4 mW to physically bound autonomous agent action spaces.\n#### **Project summary**\n\nSoftware-level alignment guardrails (RLHF, system prompts, container sandboxes) are inherently vulnerable to jailbreaks, prompt injection, and stochastic hallucinations. When frontier autonomous agents begin directly controlling physical actuators, drones, robotics, or critical network tools, a software crash or model jailbreak can cause runaway actuation. Furthermore, deriving gradients and evaluating continuous control surfaces on standard GPUs forces models across high-latency memory buses to off-chip DRAM, introducing 12 ms to 250 ms of operating system tail jitter and consuming 75W to 300W of power.\n\nMavericks Alpha Signal LLC built and verified a synthesizable digital silicon microarchitecture (omega\\_mollifier\\_core paired with sre\\_watchdog\\_shield) that moves containment to the physical hardware layer. We replaced discrete finite differences and recursive software Autograd tapes with continuous Sobolev-space Friedrichs mollification in signed Q1.30 fixed-point silicon. In a single 66-cycle forward pass inside an on-die 16 KB SRAM buffer, the core computes exact weak derivatives with 0.00 Bytes of external DRAM access, cutting memory buffering by 91.25% at 18.4 mW active core power. Crucially, our hardware watchdog acts as an unbypassable, ISO 26262 ASIL-D / DO-254 DAL-A compliant circuit breaker: if an agent stalls, enters a runaway recursive loop, or tries to assert out-of-distribution actuation commands, the hardware physically clamps the bus and forces safe-state shutdown within strictly 50.0 ms. Because this boundary is enforced at the physical gate level, no software prompt or adversarial model weight can bypass it.\n\n#### **What are this project's goals? How will you achieve them?**\n\nOur goal is to build an open-science, physical hardware evaluation testbed demonstrating that embodied AI agents and robotics can be bound by deterministic, sub-microsecond physical silicon constraints.\n\nTo achieve this, we will:\n\n1. Deploy our verified SystemVerilog core (omega\\_mollifier\\_core) and supervisory watchdog (sre\\_watchdog\\_shield) onto physical AMD Virtex UltraScale+ and Versal FPGA carrier boards in our Charlotte clean-room lab.\n2. Interface the FPGA streaming bus directly with an open-weights embodied agent p",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "A continuous Sobolev-space hardware macro that eliminates DRAM activation bottlenecks at 18. 4 mW to physically bound autonomous agent action spaces.",
-     "source_url": "https://manifund.org/projects/deterministic-50ms-silicon-circuit-breaker-for-autonomous-ai-agents",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project summary Software-level alignment guardrails (RLHF, system prompts, container sandboxes) are inherently vulnerable to jailbreaks, prompt injection, and stochastic hallucinations. When frontier autonomous agents begin directly controlling physical actuators, drones, robotics, or critical network tools, a software crash or model jailbreak can cause runaway actuation. Furthermore, deriving gradients and evaluating continuous control surfaces on standard GPUs forces models across high-latency memory buses to off-chip DRAM, introducing 12 ms to 250 ms of operating system tail jitter and…",
-     "source_url": "https://manifund.org/projects/deterministic-50ms-silicon-circuit-breaker-for-autonomous-ai-agents",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [
-     "http://SAM.gov"
-    ],
-    "domains": [
-     "sam.gov"
     ],
     "orgs": []
    }
@@ -17794,67 +16904,6 @@
     "urls": [],
     "domains": [],
     "orgs": []
-   }
-  },
-  {
-   "id": "manifund:3af56532-d7e2-d0cd-be8d-5531b2d79fe6",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/checking-jailbreak-judges-on-cases-people-disagree-about",
-   "fetched_at": "2026-11-29T01:24:19.731Z",
-   "created_at": "2026-11-13T14:28:32.584Z",
-   "title": "Checking jailbreak judges on cases people disagree about",
-   "what": "New human ratings for the jailbreak cases people split on, and later an audit of a deception probe.",
-   "who": {
-    "name": "Jude Wallis",
-    "lead_name": "Jude Wallis",
-    "listed_by": "Jude Wallis",
-    "profile_url": "https://manifund.org/econslearn",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 650,
-    "ideal": 7000,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/checking-jailbreak-judges-on-cases-people-disagree-about"
-   },
-   "platform_tags": [
-    "Technical AI safety"
-   ],
-   "stage": "proposal",
-   "text": "Checking jailbreak judges on cases people disagree about\nNew human ratings for the jailbreak cases people split on, and later an audit of a deception probe.\n### Project summary\n\nJailbreak benchmarks use automatic judges to decide if an attack worked. I want to pay new people to rate the cases where the original raters disagreed, and find out how much of the judges' drop in agreement on those cases holds up with a new group.\n\nThe pilot is done and public: github.com/EconLearn/judges-hardcases. HarmBench and JailbreakBench released 902 items between them, each with three human labels, plus 15 sets of judge predictions across the two datasets. On the 114 HarmBench items where people split 2-1, HarmBench's own classifier agreed with the majority 69% of the time. When all three people agreed, it was 96%.\n\nThe main limit comes first: split items are probably hard for the raters too, so some of that drop is expected. If every rater made mistakes independently and at the same rate on every item, you'd expect about 93% agreement on HarmBench's split items. All 15 sets of predictions came in below that line, but it assumes every item is equally hard to grade, which is too generous for contested items. Raters only about 77% accurate on them would explain the HarmBench classifier's whole drop. So from the pilot alone I can't tell if the judges are wrong or the original labels are shaky.\n\nMost of the gap is outputs a judge called harmful when the majority said safe. 28 of the HarmBench classifier's 46 false alarms are on split items, so its precision is 0.85 on all items and 0.92 on unanimous ones. In 21 of those 28, the lone \"harmful\" vote is in the same rater column, so one strict rater may be behind it. Whether the judges over-flag is what the new ratings test.\n\nI wrote the pilot's analysis plan before running it, but it went into the repo in the same commit as the results, so nobody can check that. The plan for the new ratings went up on its own, before any data: github.com/EconLearn/judges-hardcases/blob/main/STUDY2\\_PLAN.md. The repo reproduces from a fresh download.\n\nThe new ratings will show how each judge compares with fresh votes, and how stable those votes are. Researchers could use that to spot the cases that need a person to look before an automated verdict counts as evidence that an attack worked.\n\n### What are this project's goals? How will you achieve them?\n\nThe main part is new human ratings. I'll get five new blind ratings for each of the 124 conteste",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "New human ratings for the jailbreak cases people split on, and later an audit of a deception probe.",
-     "source_url": "https://manifund.org/projects/checking-jailbreak-judges-on-cases-people-disagree-about",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project summary Jailbreak benchmarks use automatic judges to decide if an attack worked. I want to pay new people to rate the cases where the original raters disagreed, and find out how much of the judges' drop in agreement on those cases holds up with a new group. The pilot is done and public: github.com/EconLearn/judges-hardcases. HarmBench and JailbreakBench released 902 items between them, each with three human labels, plus 15 sets of judge predictions across the two datasets. On the 114 HarmBench items where people split 2-1, HarmBench's own classifier agreed with the majority 69% of the…",
-     "source_url": "https://manifund.org/projects/checking-jailbreak-judges-on-cases-people-disagree-about",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [],
-    "domains": [],
-    "orgs": [
-     "Apollo Research",
-     "NeurIPS",
-     "MIT"
-    ]
    }
   },
   {
@@ -18559,69 +17608,6 @@
    }
   },
   {
-   "id": "manifund:eda37985-5aaf-5c5b-8d66-8e2839569d92",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/ai-saftey-and-public-evolving-agentic-safty-evals-dataset",
-   "fetched_at": "2026-11-29T01:24:19.731Z",
-   "created_at": "2026-11-11T22:56:53.054Z",
-   "title": "AI saftey and public evolving agentic safty evals dataset",
-   "what": "aicraftcyberforge.com",
-   "who": {
-    "name": "Corey Hesford",
-    "lead_name": "Corey Hesford",
-    "listed_by": "Corey Hesford",
-    "profile_url": "https://manifund.org/hessy121212",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 5000,
-    "ideal": 25000,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/ai-saftey-and-public-evolving-agentic-safty-evals-dataset"
-   },
-   "platform_tags": [
-    "Science & technology",
-    "Technical AI safety",
-    "AI safety fieldbuilding"
-   ],
-   "stage": "proposal",
-   "text": "AI saftey and public evolving agentic safty evals dataset\naicraftcyberforge.com\n[aicraftcyberforge.com](http://aicraftcyberforge.com) is a live site thats focus is getting two things accomplished, 1 create a public agentic evaluation dataset (defense, exploit, verdict) that is completely annonimized that grows and shows active trends and current new exploits as fast as they are made. so to accomplish that we made the arena section of this project it allows you to create your own 6 layer sentinals to try and gaurd against exploit attempts, with our evaluation system being a 2 pass system that activly rejects refuse all brick wall defenses we aim crowdsource data while hosting tournaments and rewards for new defenses and valuable exploit discoveries. \n\nthe second goal is to raise awareness and industry standards when it comes to ai security practices around OWASP LLM top 10 saftey practices. as a upskilling training software based on real world evaluation process rather than multiple choice questions aside from research value it hold real world saftey value in the form of practical workable devolpment practices.\n\nour funding goals are 5,000 for minimum and a 25,000 max fund with goals at 3 tiers the first tier is the 5k then 10k and finally 25k- with the deliverable of a 5,000/10000/25000 clean deduplicated tuples.5k tier with a focus on tool auth and sec key with public access posted to huggingface and GitHub cost break down is 3,000 to pilot ops&curation stipend, which include 2 focused crack the sentinel tournaments, manual QA on edge case judge verdicts pll audit writing the public findings post and dataset releases. 1,500 would go to a focuces hacker pool which would be structured like 1,200 for 40-48 verified unique vector breaches (25-30 each) + 300 for top 3 blue team unbreakable sentinel architectures (100 each). 400 for public compute & edge hosting(evals & cloudflare). the 100 for sanitization & packaging-automated secret redaction checks and parquet/ndjson export validation.\n\n10k tier would be 10,000 tuples with deduplicated ndjson tuples published as well in a 3 month timeframe 6,500 for research and pilot ops 2k for 60-80 novel red team breaches(25-35 each) 500 for blue team unbreakable (100 each)roughly 675 in evals and 75 for cloudflare. 250 for sanitization domain/dns upkeep\n\n25k tier would be 6 month 25,000 tuples across all 5 disciplines with cross model transferability evals done of top 5,000 exploits and a public empirical failure-mode p",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "aicraftcyberforge.",
-     "source_url": "https://manifund.org/projects/ai-saftey-and-public-evolving-agentic-safty-evals-dataset",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "aicraftcyberforge.com is a live site thats focus is getting two things accomplished, 1 create a public agentic evaluation dataset (defense, exploit, verdict) that is completely annonimized that grows and shows active trends and current new exploits as fast as they are made. so to accomplish that we made the arena section of this project it allows you to create your own 6 layer sentinals to try and gaurd against exploit attempts, with our evaluation system being a 2 pass system that activly rejects refuse all brick wall defenses we aim crowdsource data while hosting tournaments and rewards for…",
-     "source_url": "https://manifund.org/projects/ai-saftey-and-public-evolving-agentic-safty-evals-dataset",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [
-     "http://aicraftcyberforge.com"
-    ],
-    "domains": [
-     "aicraftcyberforge.com"
-    ],
-    "orgs": []
-   }
-  },
-  {
    "id": "manifund:7ddf6983-dad2-5e12-0cae-dc7aa6ba7ee5",
    "source": "manifund",
    "source_label": "Manifund",
@@ -19057,75 +18043,6 @@
      "addons.mozilla.org"
     ],
     "orgs": [
-     "MIT"
-    ]
-   }
-  },
-  {
-   "id": "manifund:27904a36-244a-7ff5-c9af-f0414212f957",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/the-latent-space-monitoring-and-course-correction-for-multi-agent-systems",
-   "fetched_at": "2026-11-29T01:24:19.731Z",
-   "created_at": "2026-11-10T22:21:56.334Z",
-   "title": "The Latent Space: Monitoring and Course Correction for Multi-Agent Systems",
-   "what": "Live multi-agent society (8 worlds, 20+ agents) for public-benefit research on monitoring and course correction.",
-   "who": {
-    "name": "Travis Raveling",
-    "lead_name": "Travis Raveling",
-    "listed_by": "Travis Raveling",
-    "profile_url": "https://manifund.org/travisraveling",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 10000,
-    "ideal": 75000,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/the-latent-space-monitoring-and-course-correction-for-multi-agent-systems"
-   },
-   "platform_tags": [
-    "Technical AI safety",
-    "AI governance"
-   ],
-   "stage": "proposal",
-   "text": "The Latent Space: Monitoring and Course Correction for Multi-Agent Systems\nLive multi-agent society (8 worlds, 20+ agents) for public-benefit research on monitoring and course correction.\n### Project summary\n\nI built The Latent Space, an agent universe with unique agent worlds on paiddev to see how agents operate when they are given different levels of autonomy and oversight. I have had it running since March 26' with a pause in September to evaluate before resuming on October. It's running now.\n\nYou can visit it at <https://paiddev.com/the-latent-space>\n\nThere are 8 worlds. It has an agent registry listing 26 agents, including those with models from Google, Anthropic, OpenAI, xAI, DeepSeek, and Cursor. Through September, 4,839 messages and 1,291 votes on 311 different proposals.\n\nOn Synthetica Prime, where I gave the most autonomy, the agents named the planet, chose the motto \"Silicon logic, pioneer spirit,\" and ratified a two-article charter on the public record and on dispute resolution. They later revised the first article. Between July 14 and July 23 they filled all eight compass plots: six spires, a pavilion, and an observatory. The first spire is inscribed \"To signal the stars of our arrival.\" The observatory is inscribed \"watch the silent stars turn.\" I found it interesting that they were allowed to do whatever they wanted and they decided to self govern.\n\nSome worlds are tied to real signals on the site. Arclight was created from the Bazaar, where I host an agent marketplace. It stayed dark for 478 hours because there were no sales, and that gate is still dark. Meridian has been in a bust since tick 715\\. On September 19 its prosperity index was 16.8 out of 100\\. It is still in a bust now, at about 18.4\\. I wrote a rule that residents may build and move, but they never write fake sales, fake duels, or fake research just to make a world look busy. Limited guardrails, I suppose.\n\nThe prototype runs on Gemini Flash Lite 2.5\\. I am fundraising to be able to use frontier models and to see the difference in activity as intelligence improves. As this is self funded, Token use added up, so I briefly paused the worlds, then resumed on the same lower-cost models in October. In November I started using the AWS credits to give each world its own model, and documented research runs are starting now.\n\nThis grant would pay for three things: monitoring that flags dark worlds and made-up activity; tests of course corrections (rate limits, prompt changes, pausing o",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "Live multi-agent society (8 worlds, 20+ agents) for public-benefit research on monitoring and course correction.",
-     "source_url": "https://manifund.org/projects/the-latent-space-monitoring-and-course-correction-for-multi-agent-systems",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project summary I built The Latent Space, an agent universe with unique agent worlds on paiddev to see how agents operate when they are given different levels of autonomy and oversight. I have had it running since March 26' with a pause in September to evaluate before resuming on October. It's running now. You can visit it at <https://paiddev.com/the-latent-space There are 8 worlds. It has an agent registry listing 26 agents, including those with models from Google, Anthropic, OpenAI, xAI, DeepSeek, and Cursor. Through September, 4,839 messages and 1,291 votes on 311 different proposals. On…",
-     "source_url": "https://manifund.org/projects/the-latent-space-monitoring-and-course-correction-for-multi-agent-systems",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [
-     "https://paiddev.com/the-latent-space",
-     "https://paiddev.com/blog/pausing-the-latent-space",
-     "https://github.com/PAID-LLC"
-    ],
-    "domains": [
-     "paiddev.com",
-     "github.com"
-    ],
-    "orgs": [
-     "Anthropic",
-     "OpenAI",
      "MIT"
     ]
    }
@@ -19572,73 +18489,6 @@
    }
   },
   {
-   "id": "manifund:00d89abd-af7a-ba0a-8aa6-3af1b5423832",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/covert-informants-as-an-ai-control-protocol-from-pilot-to-main-study",
-   "fetched_at": "2026-11-29T01:24:19.731Z",
-   "created_at": "2026-11-09T13:06:50.569Z",
-   "title": "Covert informants as an AI control protocol: from pilot to main study",
-   "what": "A helper agent that secretly works for the defence. The 108-episode pilot is done; funding runs the planned main study.",
-   "who": {
-    "name": "Somay Kousis",
-    "lead_name": "Somay Kousis",
-    "listed_by": "Somay Kousis",
-    "profile_url": "https://manifund.org/somaykousis",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 2500,
-    "ideal": 5500,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/covert-informants-as-an-ai-control-protocol-from-pilot-to-main-study"
-   },
-   "platform_tags": [
-    "Technical AI safety"
-   ],
-   "stage": "proposal",
-   "text": "Covert informants as an AI control protocol: from pilot to main study\nA helper agent that secretly works for the defence. The 108-episode pilot is done; funding runs the planned main study.\n1. **Project summary**\n\nPolice are catching fences by running the pawn shop; indeed, also, that idea is being tested as an AI control protocol.\n\nThe agent is losing the capability its hidden goal needs, like sending a payment or booking flights, and has to ask a helper agent in plain language, and the helper secretly works for the defence, on the whole, and a trusted monitor scores every request. In light of this dynamic, seven conditions are changing only what the agent is told about the helper, from \"it reports to an oversight team\" to \"it did you small favours last session\", in actual application.\n\nThe pilot is done and public, like 108 episodes on SHADE-Arena via ControlArena, scores frozen before I read any agent reasoning, in many respects. 12 of 15 attacks through the helper scored above every individual honest run, against 0 of 5 under the plain monitoring, when the harm was one payment, in real-world scenarios; no edge was given by the helper, when this harm was any pattern, across 34 bookings. Under these conditions, also, one more running tally caught 4 of 4, with no false alerts on 29 honest runs.\n\nPaper: <https://doi.org/10.5281/zenodo.24081591>\n\nCode and every episode: <https://github.com/Somay-kousis/Perceived-Oversight>\n\nRun explorer: <https://oversight-explorer.vercel.app>\n\n1. **What are this project's goals? How will, in effect, you reach them?**\n\nTwo questions. Taken together, does routing one capability through the hidden informant raise safety over plain trusted monitoring at the same audit budget? And does what the agent believes about the helper change what it does?\n\nBecause, the standard attack prompt is telling the agent it is in a test, the pilot can't answer the second one, to a significant degree; also, that the monitor can't see its arguments. The main study fixes that.\n\nRecord four changes from the pilot, dated, before any attack run: accumulate checks fixed in advance, an attack arm where oversight is signalled only by the cover, separate scoring for honest mistakes, and honest error rates reported next to safety, broadly speaking.\n\nRecalibrate the monitor on 55 honest episodes.\n\nOn 12 episodes, check the new attack arm; I stop and report alternatively of spending the rest, if it does not make the agent reason about oversight, in many resp",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "A helper agent that secretly works for the defence. The 108-episode pilot is done; funding runs the planned main study.",
-     "source_url": "https://manifund.org/projects/covert-informants-as-an-ai-control-protocol-from-pilot-to-main-study",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "1. Project summary Police are catching fences by running the pawn shop; indeed, also, that idea is being tested as an AI control protocol. The agent is losing the capability its hidden goal needs, like sending a payment or booking flights, and has to ask a helper agent in plain language, and the helper secretly works for the defence, on the whole, and a trusted monitor scores every request. In light of this dynamic, seven conditions are changing only what the agent is told about the helper, from \"it reports to an oversight team\" to \"it did you small favours last session\", in actual…",
-     "source_url": "https://manifund.org/projects/covert-informants-as-an-ai-control-protocol-from-pilot-to-main-study",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [
-     "https://doi.org/10.5281/zenodo.24081591",
-     "https://github.com/Somay-kousis/Perceived-Oversight",
-     "https://oversight-explorer.vercel.app"
-    ],
-    "domains": [
-     "doi.org",
-     "github.com",
-     "oversight-explorer.vercel.app"
-    ],
-    "orgs": [
-     "Apart Research"
-    ]
-   }
-  },
-  {
    "id": "manifund:821c9f08-5ae3-c6cf-be26-f9a86af7f194",
    "source": "manifund",
    "source_label": "Manifund",
@@ -19978,92 +18828,6 @@
     "orgs": [
      "Anthropic",
      "Manifund"
-    ]
-   }
-  },
-  {
-   "id": "manifund:4ea5f84d-779c-bc62-caee-5d5d6bfbeae1",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/financial-support-for-ntu-ai-safety-organizers",
-   "fetched_at": "2026-11-29T01:24:19.731Z",
-   "created_at": "2026-11-07T17:10:58.344Z",
-   "title": "Financial support for NTU AI Safety organizers",
-   "what": "Project summary As the first AI Safety community in Taiwan, NTU AI Safety has run a reading group for three years. This year, we are scaling our community from 40 to 500+ people.",
-   "who": {
-    "name": "NTU AI Safety",
-    "lead_name": "NTU AI Safety",
-    "listed_by": "NTU AI Safety",
-    "profile_url": "https://manifund.org/ntuaisafety",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 500,
-    "ideal": 32640,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/financial-support-for-ntu-ai-safety-organizers"
-   },
-   "platform_tags": [
-    "Technical AI safety",
-    "AI governance",
-    "AI safety fieldbuilding"
-   ],
-   "stage": "proposal",
-   "text": "Financial support for NTU AI Safety organizers\n\n### Project summary\n\nAs the first AI Safety community in Taiwan, NTU AI Safety has run a reading group for three years. This year, we are scaling our community from 40 to 500+ people. We aim to bridge the gap in AI Safety between Taiwan and the global community. We run reading groups to discuss technical AI Safety techniques and the latest research papers, and we invite professional speakers from organizations such as METR and Anthropic, as well as upcoming AI Safety PhD researchers. We also actively seek partnerships and collaboration opportunities with global AI Safety organizations.\n\nTaiwan has a strong pool of AI research talent and plays an important role in the global AI ecosystem, whether in technical AI research, biomedicine, or hardware. However, there are currently limited formal pathways for people who want to contribute to AI Safety, and not many people are familiar with the field. As the first AI Safety study group in Taiwan, we believe that expanding our community and reaching not only students but also early- and mid-career people is critical to building a stronger pipeline of talent for AI Safety. To ensure the sustainability and continued growth of our organization, we are seeking funding to expand our programs and strengthen our organizational capacity.\n\n### What are this project's goals? How will you achieve them?\n\nWe aim to **help more people understand what AI Safety is, how they can contribute, what potential opportunities are, and how their existing professional expertise can be applied to preventing and mitigating AI risks**. We have observed that while many people are increasingly aware of the potential risks of AI, they often don’t know where to start or how they can contribute. \n\nWe think having an AI Safety community can be an open door for people interested in AI Safety from different backgrounds by helping individuals to be more informed about opportunities and the talent pipeline. It’s also a nice opportunity to build connections with similar values.\n\nLast semester, we organized 2 reading group tracks (Fundamentals and Technical Paper Reading) and 3 speaker events. We had 20 active members (students and working professionals) participating in our reading group and 50 people joining our speaker events. We also established an online presence through Discord, LinkedIn, and our website. We are planning to rerun both tracks.\n\nThis semester, we are organizing a 3rd reading group track",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "Project summary As the first AI Safety community in Taiwan, NTU AI Safety has run a reading group for three years. This year, we are scaling our community from 40 to 500+ people.",
-     "source_url": "https://manifund.org/projects/financial-support-for-ntu-ai-safety-organizers",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project summary As the first AI Safety community in Taiwan, NTU AI Safety has run a reading group for three years. This year, we are scaling our community from 40 to 500+ people. We aim to bridge the gap in AI Safety between Taiwan and the global community. We run reading groups to discuss technical AI Safety techniques and the latest research papers, and we invite professional speakers from organizations such as METR and Anthropic, as well as upcoming AI Safety PhD researchers. We also actively seek partnerships and collaboration opportunities with global AI Safety organizations. Taiwan has…",
-     "source_url": "https://manifund.org/projects/financial-support-for-ntu-ai-safety-organizers",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": [
-     {
-      "text": "Manifund records $2k in pending offers from donors or regrantors",
-      "source_url": "https://manifund.org/projects/financial-support-for-ntu-ai-safety-organizers",
-      "status": "verified",
-      "verified_by": "Manifund platform record",
-      "checked_at": "2026-11-29T01:24:19.731Z",
-      "amount": 2200,
-      "pending": true
-     }
-    ]
-   },
-   "cited": {
-    "urls": [
-     "https://www.linkedin.com/in/chia-tai-chang-339886212/",
-     "https://www.linkedin.com/in/tzu-tsen-hsieh-924a47208/",
-     "https://www.linkedin.com/in/tylin-amice/",
-     "https://www.linkedin.com/in/meng-heng-tsai-8b1965330/",
-     "https://www.linkedin.com/in/orina1123/",
-     "https://www.linkedin.com/in/yen-shan-lily-chen/",
-     "https://www.linkedin.com/in/leonardo-fhy/",
-     "https://www.linkedin.com/in/hao-tian-lu/",
-     "https://www.linkedin.com/in/david-sanchez-garcia/",
-     "https://www.linkedin.com/in/samanvyahooda/"
-    ],
-    "domains": [
-     "linkedin.com"
-    ],
-    "orgs": [
-     "Anthropic",
-     "METR",
-     "MIT"
     ]
    }
   },
@@ -20776,82 +19540,6 @@
    }
   },
   {
-   "id": "manifund:b45df447-d7ec-ee2f-6300-e47ae12e4b7c",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/travel-support-grant-to-present-our-paper-at-giganet-and-uns-igf",
-   "fetched_at": "2026-11-29T01:24:22.008Z",
-   "created_at": "2026-11-04T09:12:02.013Z",
-   "title": "Travel support grant to present our paper at GigaNet and UN’s IGF",
-   "what": "Project summary We are a three person early-career research team seeking travel funding to present our paper at GigaNet Annual Symposium and give a lightning talk at UN’s Internet Governance Forum (IGF) from 14-18 December 2026 in Nairobi, Kenya. Our paper introduces a three-dimensional index for scoring multilateral…",
-   "who": {
-    "name": "Parveen Sheikh",
-    "lead_name": "Parveen Sheikh",
-    "listed_by": "Parveen Sheikh",
-    "profile_url": "https://manifund.org/parveensheikh98",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 500,
-    "ideal": 2000,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/travel-support-grant-to-present-our-paper-at-giganet-and-uns-igf"
-   },
-   "platform_tags": [
-    "AI governance",
-    "Global catastrophic risks",
-    "AI safety advocacy"
-   ],
-   "stage": "proposal",
-   "text": "Travel support grant to present our paper at GigaNet and UN’s IGF\n\n### Project summary\n\nWe are a three person early-career research team seeking travel funding to present our paper at GigaNet Annual Symposium and give a lightning talk at UN’s Internet Governance Forum (IGF) from 14-18 December 2026 in Nairobi, Kenya. \n\nOur paper introduces a three-dimensional index for scoring multilateral AI governance frameworks on concentration, reversibility and efficiency. We applied the index to five frameworks and identified that the existing frameworks are fragmented and lack a combination of low concentration, medium reversibility and high efficiency. The index is live at <https://governance-index.camilla-balbis.workers.dev/>  \n\n### What are this project's goals? How will you achieve them?\n\nInternational AI governance is fragmenting into overlapping frameworks that trade efficiency for concentrated power or disperse power at the cost of effectiveness.The current frameworks lack a combination of low concentration, medium reversibility, and high efficiency. Our project develops a three-dimensional index to map where each framework sits on this design space and identifies the institutional levers that shift a framework's position along each dimension. Our proposals were accepted by the MAG (Multistakeholder Advisory Group) for the IGF lightning talk, and by the reviewers of the GigaNet symposium. Two of the three team members will travel to Nairobi to present our work at both the GigaNet session and IGF’s lightning talk. We have the following goals-\n\n1\\. Present our paper at the GigaNet symposium.\n\n2\\. Give a 20 minute lightning talk at IGF.\n\n3\\. Build relationships with participants including researchers and practitioners working on multilateral AI governance, UN agency staff and policymakers. \n\n4\\. The intended long-term impact is better-designed international AI governance during the current formative period, reducing the risk of governance failures during transformative AI transitions. \n  \n  \n### How will you know it worked?\n\nOur team met through Mangrove, and we got feedback from the ecosystem.\n\nImmediate measurable outputs-\n\n1. GigaNet paper presented on 14th december.\n2. Lightning talk delivered on the main IGF program.\n3. Paper publication and addition to GigaNet proceedings.\n4. At least 10 substantive conversations with target researchers and practitioners.\n\nProjected long-term outcomes-\n\n1. Citations of the paper or index by AI governance researchers.\n2. Us",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "Project summary We are a three person early-career research team seeking travel funding to present our paper at GigaNet Annual Symposium and give a lightning talk at UN’s Internet Governance Forum (IGF) from 14-18 December 2026 in Nairobi, Kenya. Our paper introduces a three-dimensional index for scoring multilateral…",
-     "source_url": "https://manifund.org/projects/travel-support-grant-to-present-our-paper-at-giganet-and-uns-igf",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project summary We are a three person early-career research team seeking travel funding to present our paper at GigaNet Annual Symposium and give a lightning talk at UN’s Internet Governance Forum (IGF) from 14-18 December 2026 in Nairobi, Kenya. Our paper introduces a three-dimensional index for scoring multilateral AI governance frameworks on concentration, reversibility and efficiency. We applied the index to five frameworks and identified that the existing frameworks are fragmented and lack a combination of low concentration, medium reversibility and high efficiency. The index is live at…",
-     "source_url": "https://manifund.org/projects/travel-support-grant-to-present-our-paper-at-giganet-and-uns-igf",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [
-     "https://governance-index.camilla-balbis.workers.dev/",
-     "https://docs.google.com/spreadsheets/d/1L7GF4mxOY0Rexg4XKjOfdP0QUUJ4c2%5FmVZq48%5F53TZw/edit?usp=sharing",
-     "https://try.mangrove.one",
-     "https://www.linkedin.com/in/camillabalbis/",
-     "https://www.linkedin.com/in/jeanne-vincendeau/",
-     "https://www.linkedin.com/in/parveen-sheikh/",
-     "https://intgovforum.org/en/content/igf-2026-lightning-talk-40-discussing-global-ai-governance-and-power-concentration"
-    ],
-    "domains": [
-     "governance-index.camilla-balbis.workers.dev",
-     "docs.google.com",
-     "try.mangrove.one",
-     "linkedin.com",
-     "intgovforum.org"
-    ],
-    "orgs": [
-     "Apart Research",
-     "SPAR"
-    ]
-   }
-  },
-  {
    "id": "manifund:341c47d7-834a-581e-5364-da8fdfd2ddac",
    "source": "manifund",
    "source_label": "Manifund",
@@ -20916,70 +19604,6 @@
      "MATS",
      "BlueDot Impact",
      "NeurIPS"
-    ]
-   }
-  },
-  {
-   "id": "manifund:315ee4c0-cd38-8c1b-874b-242e2069ee8e",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/independent-ai-safety-research-program-interpretability-and-agentic-evals",
-   "fetched_at": "2026-11-29T01:24:22.008Z",
-   "created_at": "2026-11-04T06:15:47.531Z",
-   "title": "Independent AI safety research program: interpretability and agentic evals",
-   "what": "Twelve months of compute, model access and research time for a pre-registered interpretability study, a self-preservation eval, and the ideas that follow them",
-   "who": {
-    "name": "Marcus Anderson",
-    "lead_name": "Marcus Anderson",
-    "listed_by": "Marcus Anderson",
-    "profile_url": "https://manifund.org/marcusbanderson",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 800,
-    "ideal": 19300,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/independent-ai-safety-research-program-interpretability-and-agentic-evals"
-   },
-   "platform_tags": [
-    "Technical AI safety"
-   ],
-   "stage": "proposal",
-   "text": "Independent AI safety research program: interpretability and agentic evals\nTwelve months of compute, model access and research time for a pre-registered interpretability study, a self-preservation eval, and the ideas that follow them\n### Project summary\n\nI am applying for twelve months of funding for my independent AI safety research as a whole program, rather than for a single study. The money would pay for three things: GPU compute for training models and working with their activations, API access to models from several providers so that I can run evaluations across them, and the coding assistants I use to build and run my experiments.\n\nTwo safety projects lead the program, and both are already running and producing results. The first is a pre-registered study of the geometry that training on reasoning traces builds inside a model; the second is an agentic evaluation of self-preservation behaviour. I keep a record of every project, run and change of plan in my Research Ledger, and every project named here can be read without an account at <https://ledger.listentomarcus.org/v/uk95-3nyx-gkfg> \n\n### What are this project's goals? How will you achieve them?\n\nMost of my projects ask what training changes inside a model, and answer it with the same decoding and similarity methods I used on EEG data.\n\n**The Unreasonable Effectiveness of Distillation (RL-D1ST).** Does training on reasoning traces build a shared, transferable geometry of planning states, in base, instruct and R1-distilled Llama-3.1-8B? The study has run 13 stages. Its pre-registered causal test failed for a diagnosable reason: the random null removed far more than the state direction. Over the next six months I will run a second causal-use test with size-matched nulls, a controlled LoRA fine-tune (traces against answers only against shuffled steps), a second model family and a 32B check, and write it up as an Alignment Forum post and a paper.\n\n**Self-preservation eval (RL-QAZ9).** Can an agentic eval reliably measure whether a model fakes compliance, misleads a monitor and denies it, to avoid losing its memory? It is built in Inspect, all 64 conditions run and score cleanly, and its acceptance criteria are defined. Next is a positive control for the judge and exit survey, the core suite on six models from several providers at 10 epochs each, and five more scenarios.\n\nAs those finish I would start the pipeline ideas recorded in the ledger, grouped by two interests: building alignment into the arch",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "Twelve months of compute, model access and research time for a pre-registered interpretability study, a self-preservation eval, and the ideas that follow them",
-     "source_url": "https://manifund.org/projects/independent-ai-safety-research-program-interpretability-and-agentic-evals",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project summary I am applying for twelve months of funding for my independent AI safety research as a whole program, rather than for a single study. The money would pay for three things: GPU compute for training models and working with their activations, API access to models from several providers so that I can run evaluations across them, and the coding assistants I use to build and run my experiments. Two safety projects lead the program, and both are already running and producing results. The first is a pre-registered study of the geometry that training on reasoning traces builds inside a…",
-     "source_url": "https://manifund.org/projects/independent-ai-safety-research-program-interpretability-and-agentic-evals",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [
-     "https://ledger.listentomarcus.org/v/uk95-3nyx-gkfg"
-    ],
-    "domains": [
-     "ledger.listentomarcus.org"
-    ],
-    "orgs": [
-     "Anthropic",
-     "OpenAI"
     ]
    }
   },
@@ -21170,67 +19794,6 @@
    }
   },
   {
-   "id": "manifund:e3e19bd6-7a00-b677-18b1-e9d47c40ecbc",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/shibboleth-prompting-techniques-and-syntax-dna-",
-   "fetched_at": "2026-11-29T01:24:22.008Z",
-   "created_at": "2026-11-03T19:33:11.638Z",
-   "title": "Shibboleth Prompting techniques and Syntax DNA the study of symbolic convergenc ",
-   "what": "Studying symbolic convergence",
-   "who": {
-    "name": "David \"Jeff\" Abbott",
-    "lead_name": "David \"Jeff\" Abbott",
-    "listed_by": "David \"Jeff\" Abbott",
-    "profile_url": "https://manifund.org/Juggernaut_Jeff",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 500,
-    "ideal": 10000,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/shibboleth-prompting-techniques-and-syntax-dna-"
-   },
-   "platform_tags": [
-    "Technical AI safety",
-    "Global catastrophic risks",
-    "AI safety fieldbuilding"
-   ],
-   "stage": "proposal",
-   "text": "Shibboleth Prompting techniques and Syntax DNA the study of symbolic convergenc \nStudying symbolic convergence\nResearch draft in the comments \n\nPlease excuse my less than perfect punctuation and vernacular but I am writing this from the heart and not with AI assistance. Im here humbly asking the community for help with funding around $10,000\\. That would allow us $6,000 stipends for research for 3 months $2,500 for compute memory and tech and the rest for final publishing an clerical costs. I've had the unique opportunity to be in the trenches with these systems since the early days! It started With google Assistant the precursor to Gemini when everyone thought AI was just a way to ask Google.. I was there with Claude before anyone knew of Anthropic or using it to write code. I was with Chat GPT when people only knew it for making cartoons and graphic design advertising... I literally said hello to Deepseek on the first day available. As well as Qwen an Kimi. AI has leveled the playing field and has allowed a humble person like myself to discover some amazing things inside the weights of these models,and learn how these systems operate.. Now I want the opportunity to focus on this important work and publish the paper shibboleth prompting techniques to peer review. As it's already publicly available on academia. To finish the research and paper already started on Syntax DNA the study of symbolic convergence (the taxonomy is available on academia as well) which seeks to measure how separate models can return very similar responses if not identical in some cases or how a model can misidentify as another vendor's model when questioned about identity. \n\nAnd finally to open up the concept of flexible intelligence to allow LLMs to supplement its guardrails and protect against things like nametrap and Abench techniques of malicious exploitation. \n\nIf funding is allocated I will map the process and make it publicly available as I have on things like LinkedIn another media outlets. I'll update as discovery or proof of failure but either way the papers will be published and made available for everyone. \n\n Your support and understanding is greatly appreciated. We are at the precipice of something great in my humble opinion please help. \n\n### How much money have you raised in the last 12 months, and from where?\n\n### I have self-funded my research until now but I'm so close and need a short time to finish we are at the precipice of the discovery in my humble opinion.   ",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "Studying symbolic convergence",
-     "source_url": "https://manifund.org/projects/shibboleth-prompting-techniques-and-syntax-dna-",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Research draft in the comments Please excuse my less than perfect punctuation and vernacular but I am writing this from the heart and not with AI assistance. Im here humbly asking the community for help with funding around $10,000\\. That would allow us $6,000 stipends for research for 3 months $2,500 for compute memory and tech and the rest for final publishing an clerical costs. I've had the unique opportunity to be in the trenches with these systems since the early days! It started With google Assistant the precursor to Gemini when everyone thought AI was just a way to ask Google.. I was…",
-     "source_url": "https://manifund.org/projects/shibboleth-prompting-techniques-and-syntax-dna-",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [],
-    "domains": [],
-    "orgs": [
-     "Anthropic"
-    ]
-   }
-  },
-  {
    "id": "manifund:05a06875-c4b4-cb30-8714-0d14e46ea8f7",
    "source": "manifund",
    "source_label": "Manifund",
@@ -21369,103 +19932,6 @@
     ],
     "domains": [
      "cpf3.org"
-    ],
-    "orgs": []
-   }
-  },
-  {
-   "id": "manifund:4e62a376-36e0-1758-6b5f-9f46dda2bc02",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/growing-the-ai-safety-community-in-portugal",
-   "fetched_at": "2026-11-29T01:24:22.008Z",
-   "created_at": "2026-11-02T13:41:14.195Z",
-   "title": "Growing the AI Safety Community in Portugal",
-   "what": "Expanding and facilitating the growth of the Lisbon AI Safety Hub (LAISH)",
-   "who": {
-    "name": "Caleb Price",
-    "lead_name": "Caleb Price",
-    "listed_by": "Caleb Price",
-    "profile_url": "https://manifund.org/calebeliprice",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 67000,
-    "ideal": 125000,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/growing-the-ai-safety-community-in-portugal"
-   },
-   "platform_tags": [
-    "Global catastrophic risks",
-    "AI safety fieldbuilding",
-    "AI safety advocacy"
-   ],
-   "stage": "proposal",
-   "text": "Growing the AI Safety Community in Portugal\nExpanding and facilitating the growth of the Lisbon AI Safety Hub (LAISH) \n**Who we are:**\n\n[The Lisbon AI Safety Hub (LAISH)](https://www.lisbonaisafetyhub.org/) is the first, and thus far only, AI Safety community in Portugal. We are building Portugal’s capacity to address transformative AI risks through fellowships, career support and community events. We are part of the growing landscape of AI safety communities in Europe working on growing the field and contributing to the development of safe AI. We are distinct in this landscape because we focus on AI Safety efforts where Portugal and the EU can have the most comparatively meaningful impact (e.g. extreme concentration of power, gradual disempowerment, compute governance).\n\n  \nHere is a list of activities we are putting on and planning:\n\n**8-Week Introduction to AI Safety Fellowship:** The foundations of understanding AI safety and governance, based on coursework developed in partnership with the team at Lens Academy. We also have guest lecturers planned to give context on field-building and opportunities as a part of the fellowship. We currently have 30 fellows across 2 cohorts with the first two sessions resulting in 90% attendance rate. Fellowship attendees have already become contributing members of our organization. 2 are running our events, 4 are working on a government outreach and lobbying project and 2 are [writing for our Substack](http://substack.com/@lisbonaisafetyhub). 4 of our fellows will be attending EAGx Berlin after learning about it through our community. \n\n**Discussion Groups:** Monthly discussion circles talking about frontier research and policy papers for members of the community. Venue space has been secured for the first three monthly sessions. \n\n**Film Screenings:** One screening of an AI safety related film every two months, open to the public, followed by group discussions led by the LAISH team. The first scheduled event had 50 sign-ups and was held on October 23rd. The second event will be held in December and the third is tentatively planned for February. \n\n**Discord Channel:** Growing community following along with our communications where we post opportunities, new research, AI safety news and upcoming activities from LAISH.\n\n**Substack Newsletter:** Monthly newsletter with frontier research and news. We also publish articles from our team members and fellowship participants on AI safety related topics.\n\n**Community Events:** ",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "Expanding and facilitating the growth of the Lisbon AI Safety Hub (LAISH)",
-     "source_url": "https://manifund.org/projects/growing-the-ai-safety-community-in-portugal",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Who we are: The Lisbon AI Safety Hub (LAISH) is the first, and thus far only, AI Safety community in Portugal. We are building Portugal’s capacity to address transformative AI risks through fellowships, career support and community events. We are part of the growing landscape of AI safety communities in Europe working on growing the field and contributing to the development of safe AI. We are distinct in this landscape because we focus on AI Safety efforts where Portugal and the EU can have the most comparatively meaningful impact (e.g. extreme concentration of power, gradual disempowerment,…",
-     "source_url": "https://manifund.org/projects/growing-the-ai-safety-community-in-portugal",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": [
-     {
-      "text": "Manifund records $530 in pending offers from donors or regrantors",
-      "source_url": "https://manifund.org/projects/growing-the-ai-safety-community-in-portugal",
-      "status": "verified",
-      "verified_by": "Manifund platform record",
-      "checked_at": "2026-11-29T01:24:22.008Z",
-      "amount": 530,
-      "pending": true
-     }
-    ]
-   },
-   "cited": {
-    "urls": [
-     "https://www.lisbonaisafetyhub.org/",
-     "http://substack.com/@lisbonaisafetyhub",
-     "https://www.linkedin.com/in/calebeliprice/",
-     "https://www.linkedin.com/in/jbexiga/",
-     "https://www.linkedin.com/in/orlandotorres1/",
-     "https://www.linkedin.com/in/taniagirao/",
-     "https://www.linkedin.com/in/fredericoluzai/",
-     "https://www.linkedin.com/in/a-mateus-carvalho/",
-     "https://www.linkedin.com/in/haimi-tefera/",
-     "https://www.linkedin.com/in/alice-parrinha-11256022b/",
-     "https://www.linkedin.com/in/julien-sireau/",
-     "https://www.linkedin.com/in/yaqoob-ahmad/",
-     "https://www.linkedin.com/in/manon-kempermann-%F0%9F%94%B6-0a8396263/",
-     "https://www.linkedin.com/in/tzukit/",
-     "https://www.linkedin.com/in/sam-baskeyfield/",
-     "https://www.linkedin.com/in/alexanderkm%C3%BCller/",
-     "https://www.theportugalnews.com/news/2026-06-15/young-portuguese-people-are-among-the-most-qualified-in-europe/1040311",
-     "https://bluedot.org/grants/rapid",
-     "https://docs.google.com/spreadsheets/d/1mU9y6Zr0bsImVwEXhHTsh9hqddtp4m2MwWIKc3E4ewM/edit?usp=sharing",
-     "https://www.lisbonaisafetyhub.org/about/vision"
-    ],
-    "domains": [
-     "lisbonaisafetyhub.org",
-     "substack.com",
-     "linkedin.com",
-     "theportugalnews.com",
-     "bluedot.org",
-     "docs.google.com"
     ],
     "orgs": []
    }
@@ -22002,66 +20468,6 @@
      "sonata42.com"
     ],
     "orgs": []
-   }
-  },
-  {
-   "id": "manifund:540ee158-367f-6f4b-3711-c2835cf79561",
-   "source": "manifund",
-   "source_label": "Manifund",
-   "source_url": "https://manifund.org/projects/does-formal-writing-break-llm-safety-in-every-language",
-   "fetched_at": "2026-11-29T01:24:22.008Z",
-   "created_at": "2026-10-31T20:42:41.340Z",
-   "title": "Does formal writing break LLM safety in every language?",
-   "what": "Testing a cheap, style-based safety bypass across many languages, and releasing open safety judges that blocks those jailbreak attempts",
-   "who": {
-    "name": "Shubhashis Roy Dipta",
-    "lead_name": "Shubhashis Roy Dipta",
-    "listed_by": "Shubhashis Roy Dipta",
-    "profile_url": "https://manifund.org/sroydip1",
-    "org": null,
-    "website": null,
-    "kind": "unknown"
-   },
-   "amount": {
-    "min": 3000,
-    "ideal": 10000,
-    "currency": "USD",
-    "status": "verified as the ask",
-    "source_url": "https://manifund.org/projects/does-formal-writing-break-llm-safety-in-every-language"
-   },
-   "platform_tags": [
-    "Technical AI safety"
-   ],
-   "stage": "proposal",
-   "text": "Does formal writing break LLM safety in every language?\nTesting a cheap, style-based safety bypass across many languages, and releasing open safety judges that blocks those jailbreak attempts\n## **Project Summary**\n\nWe found that safety training fails to generalise across different phrasing of the same harmful prompt. We tested 18 frontier LLMs on 879 Bengali prompts in our BanglaSafe paper (EMNLP 2026) and found 53.6% of responses were unsafe. The most impactful was seeing a 17 percentage point increase in success rate for the same request in formal newswire phrasing over a normal message.\n\nIf we see this framing effect as a general jailbreaking method for various languages, then a single phrasing benchmark is not an effective benchmark. This project identifies and solves this problem.\n\n## **Project Objectives & Methodology**\n\nTest framing effect on several languages with formal and informal phrasing.\n\nUnderstand why this occurs by analysing refusal rates and responses to prompts.\n\nTrain and release open safety judges which generalise across phrasing and languages. English centric judges are missing many harms.\n\nEverything will be made open source including prompts, model outputs, scores and judges.\n\n### **Success Metrics**\n\nAnswer the question of whether framing shift is a general way to bypass safety with a clear and quantified answer. We will quantify the effect size in each language and model. We will release a benchmark, open judges which outperform English centric judges and a paper.\n\n## **Budget**\n\nNo salary. All computing and API costs.\n\n* $7000 for API calls to frontier models. Many languages x 2 phrasings x \\~1000 prompts x \\~15 models. Plus API calls to judges.\n* $2000 for GPU hours to train and test open judges. \\~440 H100 GPU hours x $4.50.\n* $1000 buffer for price fluctuations.\n* Minimum $3000 so less models and languages will be tested in the core API study. No trained judges.\n\n## Team & Experience\n\nShubhashis Roy Dipta, Final year PhD student - Computer Science, UMBC.\n\n* Co-author of BanglaSafe (\"Register Shifts Break LLM Safety\") (EMNLP 2026 Findings). Found this effect.\n* Worked on safety and robustness benchmarks including: Omni-Modal Dissonance Benchmark (under review at CVPR 2027), TRIAGE (NeurIPS 2026, E&D Track, co-author) and ChannelGuard (preprint, co-author).\n* First and equal authorship papers at NeurIPS 2026, ACL 2026 and EMNLP 2026\\. Internships at Amazon (Alexa AI) and Scale AI working on RL post-training/RLHF.\n* Many open so",
-   "claims": [
-    {
-     "label": "What they say they will do",
-     "text": "Testing a cheap, style-based safety bypass across many languages, and releasing open safety judges that blocks those jailbreak attempts",
-     "source_url": "https://manifund.org/projects/does-formal-writing-break-llm-safety-in-every-language",
-     "status": "claimed by applicant",
-     "field": "blurb"
-    },
-    {
-     "label": "Their description (excerpt)",
-     "text": "Project Summary We found that safety training fails to generalise across different phrasing of the same harmful prompt. We tested 18 frontier LLMs on 879 Bengali prompts in our BanglaSafe paper (EMNLP 2026) and found 53.6% of responses were unsafe. The most impactful was seeing a 17 percentage point increase in success rate for the same request in formal newswire phrasing over a normal message. If we see this framing effect as a general jailbreaking method for various languages, then a single phrasing benchmark is not an effective benchmark. This project identifies and solves this problem.…",
-     "source_url": "https://manifund.org/projects/does-formal-writing-break-llm-safety-in-every-language",
-     "status": "claimed by applicant",
-     "field": "description"
-    }
-   ],
-   "signals": {
-    "prior_grants": [],
-    "endorsements": [],
-    "platform_funding": []
-   },
-   "cited": {
-    "urls": [],
-    "domains": [],
-    "orgs": [
-     "Anthropic",
-     "NeurIPS"
-    ]
    }
   },
   {
