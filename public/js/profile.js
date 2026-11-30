@@ -56,6 +56,8 @@ function profileHtml(x, i, s, opts = {}) {
   const unchecked = checkedItems.filter((c) => c.verdict === 'could not check');
   const checked = decided.map((c) => c.html).join('') + (unchecked.length ? `<li class="cl-unchecked"><details><summary>${mark('could not check')} <span class="cl-on">${unchecked.length === 1 ? 'One claim' : `${unchecked.length} claims`} could not be checked against a public record</span></summary><ul class="claim-list inner">${unchecked.map((c) => c.html).join('')}</ul></details></li>` : '');
   const lastNote = notes.length;
+  const verifiedCount = verified.filter((v) => v.status === 'verified').length;
+  const supportedCount = (R?.claims?.claims || []).filter((c) => c.verdict === 'supported' || c.verdict === 'partly supported').length;
 
   // Fit: the paths to the funder's threat models, and the applicant's own sentence the match rests on.
   const paths = f.paths.slice(0, 3).map((p) => `<li><span class="path-head">Addresses <b>${esc(p.step_label)}</b> (${esc(p.template_name)}) through ${esc(p.intervention_name.toLowerCase())}.${state.stepRefs[`${p.template}:${p.step}`] ? ` <a class="xref" href="#${state.stepRefs[`${p.template}:${p.step}`].id}">${esc(state.stepRefs[`${p.template}:${p.step}`].label)}</a>` : ''}</span>
@@ -71,10 +73,15 @@ function profileHtml(x, i, s, opts = {}) {
     <header class="pr-head">
       <p class="pr-kicker kicker"><span class="acc">6.${i + 1}</span> · ${sourceTag} ${failedOpt ? '<span class="tag accent">failed the gate</span>' : ''}</p>
       <h3 class="pr-title">${link(o.source_url, o.title)}</h3>
+      <p class="glance" aria-label="At a glance">
+        <span class="gl gl-gate ${g.passed ? 'ok' : 'no'}"><span class="gl-k">Gate</span> ${g.passed ? '✓ passed' : '✗ failed'}</span>
+        <span class="gl"><span class="gl-k">Fit</span> <span class="num">${Math.round(f.score * 100)}</span>/100</span>
+        <span class="gl"><span class="gl-k">Asks</span> <span class="num">${amount}</span> <span class="faint">(platform field)</span></span>
+        <span class="gl"><span class="gl-k">Beyond the applicant's word</span> ${verifiedCount ? `${verifiedCount} verified record${verifiedCount > 1 ? 's' : ''}` : 'no verified record'}${supportedCount ? `, ${supportedCount} claim${supportedCount > 1 ? 's' : ''} supported by tool research` : ''}</span>
+      </p>
       <p class="pr-what">${mark('claimed', { short: true })} ${esc(o.what || '')}</p>
       <dl class="pr-meta">
         <div><dt>${o.who?.org ? 'Organisation' : 'Listed by'}</dt><dd>${esc(who)}</dd></div>
-        <div><dt>Asks</dt><dd class="num">${amount} <span class="faint">(platform field)</span></dd></div>
         ${o.closes_at ? `<div><dt>Closes</dt><dd>${esc(fmtDate(o.closes_at))}</dd></div>` : ''}
         ${(o.also_listed || []).length ? `<div><dt>Also on</dt><dd>${o.also_listed.map((a) => link(a.url, a.source)).join(', ')}</dd></div>` : ''}
       </dl>
