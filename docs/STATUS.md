@@ -2,6 +2,15 @@
 
 Last updated: 30 Nov 2026, session 4 (Claude Code cloud session): `main` created as the trunk from the fully merged working branches, and `docs/CONTEXT.md` added as the hand-over for UI, UX and front-end work by another model. Session 3 was the first test of every Claude path with a real key; session 2 added the research agents, portfolio and evaluation.
 
+## Overnight build, Version C2 "The Brief" (branch `claude/overnight-c2-brief`, 30 Nov 2026, 00:00–07:00 PST)
+
+This branch replaces the front end with a document: the interview becomes the opening pages of a typeset brief, *Your giving thesis*, with nine numbered sections, a living margin (evidence, research, decisions) and a print edition. The engine is unchanged except for additive pieces. See `docs/overnight/REVIEW.md` (how to run, demo script, known issues), `docs/overnight/DESIGN.md` and `docs/overnight/LOG.md`.
+
+- **Front end**: `public/index.html`, `public/css/*.css` (base, interview, brief, companion, print, fonts), `public/js/*.js` (ES modules: app, state, util, interview, brief, profile, map, allocation, gaps, shelf, data, evaluation). The old `public/app.js` and `public/styles.css` are gone. No build step, no framework.
+- **Fonts** (vendored, OFL): Source Serif 4, IBM Plex Sans, IBM Plex Mono in `public/vendor/fonts/` (see `public/vendor/README.md`).
+- **Engine (additive only)**: `GET /api/sessions` rows gain `opening` (the funder's goal statement, verbatim), `first_read_at`, `templates` and `updated_at` (`src/shelf.js`, tested in `test/shelf.test.js`); the static server knows `.woff2`, `.png`, `.txt` and `.md`. `npm test`: 31 tests.
+- **UI check**: `node scripts/ui-check.js` (about 70 s) plays the persona end to end, visits every view, fails on console errors, failed requests or sideways scrolling, and saves screenshots (desktop and phone, light and dark) plus a PDF of the brief. `--quick` for desktop light only, `--video` for the walkthrough.
+
 - **Branches (30 Nov)**: `main` now holds everything; `ccr-e2e99024-aueulw` and `ccr-claude-key-test` are fully contained in it and can be deleted. The deploy workflow runs on pushes to `main` (and still to `ccr-e2e99024-aueulw`).
 
 ## Current facts
