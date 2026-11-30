@@ -155,6 +155,13 @@ async function main() {
     await glide('#fig-3', 3000);
     await glide('#s8', 2500);
     await glide('#appendix', 2500);
+    // Contents links and back navigation must scroll, not rebuild the document.
+    await page.evaluate(() => { document.querySelector('#doc').dataset.keep = '1'; });
+    await page.click('.rail-toc a[data-sec="s2"]');
+    await page.waitForTimeout(300);
+    await page.goBack();
+    await page.waitForTimeout(300);
+    if (!(await page.evaluate(() => document.querySelector('#doc')?.dataset.keep === '1'))) problems.push('following a contents link rebuilt the brief');
     const appendixRows = await page.$$eval('#appendix table.data tbody tr', (r) => r.length);
     if (appendixRows < 2) problems.push(`appendix shows ${appendixRows} decision rows, expected 2`);
     const railText = await page.textContent('#rail-decisions');

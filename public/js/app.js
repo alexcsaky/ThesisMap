@@ -12,12 +12,20 @@ const main = $('#main');
 export function navigate(path, { replace = false, hash = '' } = {}) {
   const url = path + (hash ? `#${hash}` : '');
   if (replace) history.replaceState({}, '', url); else history.pushState({}, '', url);
-  return route();
+  return route({ force: true });
 }
 window.__navigate = navigate;
 
-async function route() {
+let lastPath = null;
+async function route({ force = false } = {}) {
   const path = location.pathname.replace(/\/+$/, '') || '/';
+  // A change of #fragment only (contents links, notes, back to an anchor) scrolls; it never rebuilds the page.
+  if (!force && path === lastPath) {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h) document.getElementById(h)?.scrollIntoView();
+    return;
+  }
+  lastPath = path;
   const [, a, b] = path.split('/');
   $$('.mast-nav [data-route]').forEach((el) => { if (el.dataset.route === a) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
   document.body.dataset.view = a || 'home';
@@ -56,7 +64,7 @@ document.addEventListener('click', (e) => {
   if (state.demo && !u.pathname.startsWith('/interview')) stopDemo();
   navigate(u.pathname, { hash: u.hash.slice(1) });
 });
-window.addEventListener('popstate', route);
+window.addEventListener('popstate', () => route());
 
 $('#btn-new').addEventListener('click', () => { stopDemo(); newInterview(); });
 $('#btn-demo').addEventListener('click', () => playDemo());
