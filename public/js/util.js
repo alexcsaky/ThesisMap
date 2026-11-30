@@ -70,7 +70,7 @@ export function toast(msg) {
 
 // Typeset tool and library text (never the funder’s or an applicant’s words): straight quotes become curly.
 export const curly = (s) => String(s ?? '').replace(/ - /g, ' – ').replace(/(^|[\s(\[—–-])"(?=\S)/g, '$1“').replace(/"/g, '”').replace(/(^|[\s(\[—–-])'(?=\S)/g, '$1‘').replace(/'/g, '’');
-export const ty = (s) => esc(curly(s));
+export const ty = (s) => esc(curly(String(s ?? '').replace(/^Your account resembles/, 'Your view resembles')));
 
 // On a phone, data tables stack into labelled rows: copy each column heading onto its cells.
 export function labelTables(root) {

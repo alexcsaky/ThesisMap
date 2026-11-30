@@ -181,7 +181,7 @@ function twoMinutes(s, r) {
       ${[[r.counts.total, 'open funding asks on Manifund and grantmaking.ai, read against your threat models'], [r.counts.close_matches, 'address a step in the way you think AI goes wrong'], [r.counts.passing_close, `of those pass the quality gate; ${r.counts.close_matches - r.counts.passing_close} do not, and the closest of those are listed with their reasons at the end of section 6`], [r.shortlist.length, 'are profiled in this brief, best fit first']].map(([n, cap], i) => `<div class="fn-row"><span class="fn-num num">${n}</span><span class="fn-body"><span class="fn-bar" style="--p:${(n / Math.max(1, r.counts.total)).toFixed(4)}"></span><span class="fn-cap">${esc(cap)}</span></span></div>`).join('')}
     </figure>
     <ul class="tm-points">
-      <li>Your account rests on ${words(kept.length)} standard threat model${kept.length === 1 ? '' : 's'}: ${kept.map((t) => `<b>${esc(tname(t.id))}</b>${t.status === 'partly' ? ' (in part)' : ''}`).join(' and ')}. You depart from the usual argument on ${departs.length ? `${words(departs.length)} step${departs.length > 1 ? 's' : ''} (<a href="#s3">section 3</a>)` : 'no step'}.</li>
+      <li>Your view rests on ${words(kept.length)} standard threat model${kept.length === 1 ? '' : 's'}: ${kept.map((t) => `<b>${esc(tname(t.id))}</b>${t.status === 'partly' ? ' (in part)' : ''}`).join(' and ')}. You depart from the usual argument on ${departs.length ? `${words(departs.length)} step${departs.length > 1 ? 's' : ''} (<a href="#s3">section 3</a>)` : 'no step'}.</li>
       ${r.fallback_used ? `<li class="warn-line"><b>No option that fits passed the quality gate.</b> The closest fits are profiled with a warning: possibly low quality, but the only close match.</li>` : ''}
       <li>${r.fallback_used ? 'The closest fits, none of which passed the gate' : 'The strongest fits that pass the gate'}: ${top.map((x, i) => `<a href="#${profileAnchor(x)}">${esc(x.opportunity.title)}</a>${i < top.length - 2 ? ', ' : i === top.length - 2 ? ' and ' : ''}`).join('')} (<a href="#s6">section 6</a>).</li>
       ${pf?.status === 'ok' ? `<li>One way to spend ${money(pf.budget)}: ${pf.items.length} grants totalling ${money(pf.allocated)}, leaving ${money(pf.remaining)} for what the shortlist does not cover. A starting point, not a recommendation (<a href="#s7">section 7</a>).</li>` : ''}
@@ -199,16 +199,18 @@ const GROUPS = [
   ['goal', 'What you want to change'], ['worry', 'How you think it goes wrong'], ['crux_reason', 'Your reasons, where you depart'],
   ['past_grants', 'A grant you would be glad of, and one you would regret'], ['grant_size', 'What you give'], ['budget', 'Your budget'], ['constraints', 'What you will not fund'], ['correction', 'Your corrections'],
 ];
+let lastTime = null;
 function s1(s) {
   shownInf = new Set();
+  lastTime = null;
   const intro = passage(`<p class="lede">Everything in this brief begins with what you said. Your statements are reproduced exactly as you gave them, without tidying. Where the tool has read something into them, it says so in the margin, labelled as a tool inference.</p>`);
   const blocks = GROUPS.map(([k, label]) => {
     const st = s.statements.filter((x) => x.kind === k);
     if (!st.length) return '';
     const inf = marginInferences(s, st);
-    return passage(`<h3 class="sub">${esc(label)}</h3>${st.map((x) => (x.ref?.choice && x.text.length < 40
+    return passage(`<h3 class="sub">${esc(label)}</h3>${st.map((x, xi) => (x.ref?.choice && x.text.length < 40
       ? `<p class="chosen sans"><span class="label">Chose</span> ${q(x.text)}${x.ref?.step && state.stepRefs?.[`${x.ref.template}:${x.ref.step}`] ? ` <span class="faint">on <a href="#${state.stepRefs[`${x.ref.template}:${x.ref.step}`].id}">${esc(state.stepRefs[`${x.ref.template}:${x.ref.step}`].label)}</a></span>` : x.ref?.template ? ` <span class="faint">on ${esc(tname(x.ref.template))}</span>` : ''} <span class="faint">· from the options offered, ${esc(fmtTime(x.at))}</span></p>`
-      : `<blockquote class="pull"><p>${q(x.text)}</p><footer>${esc(fmtTime(x.at))}${x.ref?.template ? ` · on ${esc(tname(x.ref.template))}` : ''}</footer></blockquote>`)).join('')}`, inf);
+      : `<blockquote class="pull"><p>${q(x.text)}</p>${(() => { const t = fmtTime(x.at); const shown = t !== lastTime; lastTime = t; const bits = [shown ? esc(t) : '', x.ref?.template ? `on ${esc(tname(x.ref.template))}` : ''].filter(Boolean); return bits.length ? `<footer>${bits.join(' · ')}</footer>` : ''; })()}</blockquote>`)).join('')}`, inf);
   }).join('');
   return intro + blocks;
 }
@@ -231,7 +233,7 @@ function s2(s) {
   const lib = state.library;
   const kept = s.funder.templates.filter((t) => t.status !== 'rejected');
   const rejected = s.funder.templates.filter((t) => t.status === 'rejected');
-  const intro = passage(`<p class="lede">Your account matches ${words(kept.length)} of the ${words(lib.templates.length)} threat models in the ThesisMap library. Each is set out below as its standard argument, step by step, with your position on each step you were asked about. The steps are what the options in this brief are matched against.</p>`,
+  const intro = passage(`<p class="lede">Your view matches ${words(kept.length)} of the ${words(lib.templates.length)} threat models in the ThesisMap library. Each is set out below as its standard argument, step by step, with your position on each step you were asked about. The steps are what the options in this brief are matched against.</p>`,
     rejected.length ? `<div class="inference"><span class="label">Set aside</span>You said ${rejected.map((t) => `<b>${esc(tname(t.id))}</b>`).join(', ')} does not fit, so it carries no weight.</div>` : '');
   buildStepRefs(s);
   const body = kept.map((ft, ti) => {

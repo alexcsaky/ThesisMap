@@ -219,7 +219,7 @@ function composer({ placeholder, button }) {
 
 function confirmHtml(t) {
   return `<div class="tm-confirm">
-    <div class="inference"><span class="label">Tool inference</span>Your account sounds closest to these standard threat models. Each shows the words of yours it rests on. Mark each one; you can reject any of them.</div>
+    <div class="inference"><span class="label">Tool inference</span>Your view sounds closest to these standard threat models. Each shows the words of yours it rests on. Mark each one; you can reject any of them.</div>
     ${t.card.options.map((o) => `<div class="tm-opt" data-id="${esc(o.id)}">
       <div class="tm-head"><h3>${esc(o.name)}</h3><span class="tm-score sans" title="Match score ${Math.round(o.score * 100)}%">${o.score >= 0.75 ? 'close match' : o.score >= 0.5 ? 'partial match' : 'loose match'} to your words</span></div>
       <p class="tm-line">${ty(o.one_line || '')}</p>
