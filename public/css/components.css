@@ -152,7 +152,7 @@ a.kpi:hover .go { opacity: 1; }
 .gate-dots i.fail { background: var(--fail); }
 .gate-dots i.unknown { background: var(--warn); }
 .fit-meter { display: inline-flex; align-items: center; gap: 8px; }
-.fit-meter .bar { width: 56px; height: 6px; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
+.fit-meter .bar { width: 72px; height: 6px; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
 .fit-meter .bar span { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
 .fit-meter .val { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 22px; text-align: right; }
 
