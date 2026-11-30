@@ -56,3 +56,4 @@
 - 02:53 Data freshness told the truth only approximately: "fetched 10 hours ago" was the time the data file was rebuilt from cached responses; the listings were fetched on 29 Nov at 01:24 UTC. Additive `data.listings_fetched_at` on /api/status (tested), used for every "fetched" on screen, in the report and in the sidebar.
 - 02:54 The Overview's freshness tiles and the Pipeline's "data fetched" (both tonight's endpoints) now count from the listing fetch time too.
 - 02:55 Option details: "Open this record as JSON" links to the exact API record the page is drawn from, for the integration-minded.
+- 02:57 Keyboard-only thesis (typed answers and chips, no persona): after a chip, focus no longer drops to the page; it goes to the text box, or to the first control of the new card where there is no text box (the threat-model step).

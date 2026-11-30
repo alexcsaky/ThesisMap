@@ -97,7 +97,17 @@ export async function send(input) {
   state.sending = true; emit('sending');
   try { await reply(input); const ta = $('#th-input'); if (ta) { ta.value = ''; ta.style.height = ''; } }
   catch (e) { toast(e.message || 'Could not send', { kind: 'error' }); }
-  finally { state.sending = false; emit('sending'); }
+  finally { state.sending = false; emit('sending'); if (!state.demo) restoreFocus(); }
+}
+// After a reply, keep keyboard focus in the conversation: the text box if there is one, else the first control
+// of the new card (the threat-model step has no text box). Leaves focus alone if it is still somewhere sensible.
+function restoreFocus() {
+  const a = document.activeElement;
+  if (a && a !== document.body && a.isConnected) return;
+  const ta = $('#th-input');
+  if (ta && ta.offsetParent && !ta.disabled) { ta.focus({ preventScroll: true }); return; }
+  const live = [...document.querySelectorAll('#th-turns .turn[data-live="1"]')].at(-1);
+  live?.querySelector('button:not([disabled]), input, select, textarea, [tabindex="0"]')?.focus({ preventScroll: true });
 }
 
 // ---------- drawing ----------
