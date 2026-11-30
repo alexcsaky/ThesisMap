@@ -164,7 +164,7 @@ const TALLY = [
   ['not found', 'notfound', 'not found'],
   ['could not check', 'unchecked', 'could not check'],
 ];
-const SHORT = { supported: 'supported', 'partly supported': 'partly', contradicted: 'contradicted', 'not found': 'not found', 'could not check': 'unchecked' };
+const SHORT = { supported: 'supported', 'partly supported': 'partly', contradicted: 'contradicted', 'not found': 'not found', 'could not check': 'could not check' };
 // Tool research as one segmented mini-bar (colour per verdict) and one line of words; the full breakdown is in the title.
 function tallyPills(t, citedOnly = 0) {
   if (!t) return '';
@@ -309,7 +309,7 @@ async function openCompare(ids) {
   };
   const multiLabel = (id) => new Set(cols.flatMap((x) => x.gate.checks).filter((c) => c.id === id).map((c) => c.label)).size > 1;
   const tally = (x) => x.research?.claims?.tally || null;
-  const T = [['supported', 'research', 'supported'], ['partly supported', 'partly', 'partly'], ['contradicted', 'contradicted', 'contradicted'], ['not found', 'notfound', 'not found'], ['could not check', 'unchecked', 'unchecked']];
+  const T = [['supported', 'research', 'supported'], ['partly supported', 'partly', 'partly'], ['contradicted', 'contradicted', 'contradicted'], ['not found', 'notfound', 'not found'], ['could not check', 'unchecked', 'could not check']];
   const verifiedN = (x) => { const s = x.opportunity.signals || {}; return [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].filter((v) => v.status === 'verified').length; };
   const row = (label, cells, cls = '') => `<tr class="${cls}"><th scope="row">${label}</th>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`;
   const ask = (x) => { const a = x.opportunity.amount || {}; return a.min == null ? '—' : a.ideal && a.ideal !== a.min ? `${money(a.min)}–${money(a.ideal)}` : money(a.min); };
@@ -403,7 +403,7 @@ export async function render(host, { query = {} } = {}) {
       <div class="pl-legend" aria-label="Legend">
         <span class="lg"><span class="gate-dots"><i class="pass"></i><i class="fail"></i><i class="unknown"></i><i class="na"></i></span>Gate checks: pass, fail, unknown or passed by exception, not applicable</span>
         <span class="lg"><i class="pl-dot research"></i>supported by tool research</span><span class="lg"><i class="pl-dot partly"></i>partly supported</span><span class="lg"><i class="pl-dot contradicted"></i>contradicted</span>
-        <span class="lg"><i class="pl-dot notfound"></i>not found, or unchecked (could not check)</span>
+        <span class="lg"><i class="pl-dot notfound"></i>not found, or could not check</span>
         <span class="lg muted">Verified means a platform record; tool research is weaker evidence.</span>
       </div>
     </div>
