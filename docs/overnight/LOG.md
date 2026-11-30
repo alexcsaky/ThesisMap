@@ -130,3 +130,4 @@
 - 06:00 The decision memo carries the same note on the proportion check (funding given to this same project); the page note no longer appears for pending offers or on the "small enough without a record" variant.
 - 06:06 Option page: for an option the map does not draw (shortlist #13 to #15, or not shortlisted), "Show on the map" becomes a quiet "Not on the map" with the reason, rather than a link to a map without it.
 - 06:08 Portfolio rows name the step each grant's fit rests on, like every other screen (option 3: "Training instils unintended, beyond-episode goals"); only the engine's "Spread across steps" groups by the unweighted path, as its subtitle says.
+- 06:12 Final regression of the demo persona: desktop pushback 21 s, lock 63 s, Overview 65 s; phone Overview 65 s with the reply box on screen throughout; no console errors on either. Code held stable from here for the hand-over screenshots and walkthrough.
