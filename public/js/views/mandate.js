@@ -80,6 +80,7 @@ function paintThread() {
   s.turns.forEach((t) => shownTurns.add(`${s.id}:${t.id}`));
   wireConfirm();
   $('#intro-demo')?.addEventListener('click', () => $('#btn-demo').click());
+  thread.style.scrollBehavior = firstPaint ? 'auto' : '';
   thread.scrollTop = thread.scrollHeight;
 }
 
