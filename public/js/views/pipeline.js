@@ -2,7 +2,7 @@
 // Gate and fit are always separate columns; the gate comes first.
 import { $, $$, esc, money, num, fmtDate, fmtShortDate, relTime, plural, emptyState, fitMeter, gateDots } from '../util.js';
 import { icon } from '../icons.js';
-import { getPipeline, onChange, decide } from '../api.js';
+import { getPipeline, onChange, decide, getOpportunity } from '../api.js';
 import { href, navigate, toast } from '../shell.js';
 
 const DAY = 86400000;
@@ -260,6 +260,55 @@ function openMenu(btn, def, current, onPick, root) {
 }
 
 // ---------- render ----------
+
+// ---------- compare drawer: gate, fit and evidence side by side (never merged) ----------
+async function openCompare(ids) {
+  if (ids.length < 2) return;
+  const scrim = document.createElement('div'); scrim.className = 'scrim';
+  const d = document.createElement('aside'); d.className = 'drawer pl-cmp'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Compare options');
+  d.innerHTML = `<div class="drawer-head"><h2>Compare ${ids.length} options</h2><span class="muted small">Gate first, then fit; never one number</span><span class="spacer"></span><button class="btn ghost sm icon" data-close aria-label="Close">${icon('x')}</button></div><div class="drawer-body">${'<div class="skel line"></div>'.repeat(8)}</div>`;
+  const prev = document.activeElement;
+  const close = () => { scrim.remove(); d.remove(); document.removeEventListener('keydown', onKey, true); prev?.focus?.(); };
+  const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  scrim.addEventListener('click', close);
+  document.addEventListener('keydown', onKey, true);
+  document.body.append(scrim, d);
+  $('[data-close]', d).addEventListener('click', close);
+  $('[data-close]', d).focus();
+  let items;
+  try { items = await Promise.all(ids.map((id) => getOpportunity(id))); }
+  catch (e) { $('.drawer-body', d).innerHTML = emptyState({ ic: 'warn', title: 'Could not load the comparison', body: esc(e.message) }); return; }
+  const cols = items.map((x) => x);
+  const exception = (x) => x.gate.passed && x.gate.little_public_record && x.gate.checks.some((c) => c.id === 'track' && c.result === 'pass');
+  const verdict = (x) => (exception(x) ? `<span class="badge warn">${icon('check')}By exception</span>` : x.gate.passed ? `<span class="badge pass">${icon('check')}Passes</span>` : `<span class="badge fail">${icon('x')}Fails</span>`);
+  const checkIc = (r) => ({ pass: 'check', fail: 'x', unknown: 'question', 'n/a': 'minus' }[r] || 'minus');
+  const checkIds = [...new Set(cols.flatMap((x) => x.gate.checks.map((c) => c.id)))];
+  const checkLabel = (id) => cols.flatMap((x) => x.gate.checks).find((c) => c.id === id)?.label || id;
+  const tally = (x) => x.research?.claims?.tally || null;
+  const T = [['supported', 'research', 'supported'], ['partly supported', 'partly', 'partly'], ['contradicted', 'contradicted', 'contradicted'], ['not found', 'notfound', 'not found'], ['could not check', 'unchecked', 'unchecked']];
+  const verifiedN = (x) => { const s = x.opportunity.signals || {}; return [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].filter((v) => v.status === 'verified').length; };
+  const row = (label, cells, cls = '') => `<tr class="${cls}"><th scope="row">${label}</th>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`;
+  const ask = (x) => { const a = x.opportunity.amount || {}; return a.min == null ? '—' : a.ideal && a.ideal !== a.min ? `${money(a.min)}–${money(a.ideal)}` : money(a.min); };
+  $('.drawer-body', d).innerHTML = `<div class="table-wrap"><table class="table pl-cmp-table">
+    <thead><tr><th></th>${cols.map((x) => `<th scope="col"><a href="${esc(href('pipeline', x.id))}" data-go>${esc(x.opportunity.title)}</a><div class="pl-sub">${esc(x.opportunity.who?.org?.name || x.opportunity.who?.name || '')} · ${esc(x.opportunity.source_label)}${x.shortlist_rank ? ` · #${x.shortlist_rank}` : ''}</div></th>`).join('')}</tr></thead>
+    <tbody>
+      <tr class="pl-cmp-sec"><th colspan="${cols.length + 1}">${icon('shieldCheck')}Quality gate</th></tr>
+      ${row('Verdict', cols.map(verdict))}
+      ${checkIds.map((id) => row(esc(checkLabel(id)), cols.map((x) => { const c = x.gate.checks.find((y) => y.id === id); if (!c) return '—'; const exc = id === 'track' && exception(x); return `<span class="pl-cmp-chk ${exc ? 'unknown' : c.result === 'n/a' ? 'na' : c.result}" title="${esc(c.reason)}">${icon(checkIc(c.result))}${esc(exc ? 'by exception' : c.result === 'n/a' ? 'not applicable' : c.result)}</span>`; }))).join('')}
+      <tr class="pl-cmp-sec"><th colspan="${cols.length + 1}">${icon('target')}Fit to your threat models</th></tr>
+      ${row('Fit', cols.map((x) => fitMeter(x.fit.score)))}
+      ${row('Addresses', cols.map((x) => { const p = x.fit.paths?.[0]; return p ? `${esc(p.step_label)}<div class="pl-sub">${esc(p.template_name)} · ${esc(p.intervention_name)}</div>` : '—'; }))}
+      ${row('Size', cols.map((x) => `<span class="pl-sub">${esc(x.fit.size_reason)}</span>`))}
+      <tr class="pl-cmp-sec"><th colspan="${cols.length + 1}">${icon('file')}Evidence</th></tr>
+      ${row('Ask', cols.map((x) => `<b class="tnum">${ask(x)}</b>`))}
+      ${row('Verified records', cols.map((x) => (verifiedN(x) ? `<span class="badge verified">${icon('check')}${num(verifiedN(x))} verified</span>` : '<span class="pl-sub">None</span>')))}
+      ${row('Tool research', cols.map((x) => { const t = tally(x); return t ? T.filter(([k]) => t[k]).map(([k, cls, l]) => `<span class="badge ${cls}">${num(t[k])} ${l}</span>`).join(' ') : '<span class="pl-sub">Not researched</span>'; }))}
+      ${row('Closes', cols.map((x) => (x.opportunity.closes_at ? esc(fmtDate(x.opportunity.closes_at)) : '<span class="pl-sub">No deadline</span>')))}
+    </tbody></table></div>
+    <p class="pl-sub" style="margin-top:12px">Hover a check for its reason. Tool research is never called verified; only platform records are.</p>`;
+  $$('[data-go]', d).forEach((a) => a.addEventListener('click', () => close()));
+}
+
 export async function render(host, { query = {} } = {}) {
   const p = await getPipeline();
   if (!p) { host.innerHTML = emptyState({ ic: 'lock', title: 'Record your first read first' }); return; }
@@ -311,6 +360,7 @@ export async function render(host, { query = {} } = {}) {
       <span class="pl-bulk-k">Mark as</span>
       <div class="btn-group"><button type="button" class="btn sm" data-bulk="fund">Fund</button><button type="button" class="btn sm" data-bulk="maybe">Maybe</button><button type="button" class="btn sm" data-bulk="pass">Pass</button></div>
       <span class="pl-bulk-note">Logged one by one, with the tool's rank, and no amount.</span>
+      <button type="button" class="btn sm" id="pl-compare" title="Compare 2 to 4 selected options side by side">${icon('layers')}Compare</button>
       <button type="button" class="btn ghost sm" id="pl-bulk-clear">Clear selection</button>
     </div>
     <div id="pl-panel" role="tabpanel" aria-labelledby="pl-tab-${viewId}">
@@ -407,6 +457,9 @@ export async function render(host, { query = {} } = {}) {
     all.checked = shown.length > 0 && shown.every((r) => selected.has(r.id));
     all.indeterminate = selected.size > 0 && !all.checked;
     host.querySelector('.pl-card')?.classList.toggle('is-selecting', selected.size > 0);
+    const cmp = $('#pl-compare', host);
+    cmp.disabled = selected.size < 2 || selected.size > 4;
+    cmp.title = selected.size < 2 ? 'Select 2 to 4 options to compare' : selected.size > 4 ? 'Compare up to 4 at a time' : 'Compare the selected options side by side';
   }
 
   function draw() {
@@ -544,6 +597,7 @@ export async function render(host, { query = {} } = {}) {
   });
 
   $('#pl-check-all', host).addEventListener('click', (e) => { e.stopPropagation(); const on = e.target.checked; shown.forEach((r) => (on ? selected.add(r.id) : selected.delete(r.id))); $$('.pl-check[data-sel]', body).forEach((c) => { c.checked = on; }); drawBulk(); });
+  $('#pl-compare', host).addEventListener('click', () => openCompare(shown.filter((r) => selected.has(r.id)).map((r) => r.id)));
   $('#pl-bulk-clear', host).addEventListener('click', () => { selected.clear(); $$('.pl-check[data-sel]', body).forEach((c) => { c.checked = false; }); drawBulk(); });
   $$('[data-bulk]', host).forEach((b) => b.addEventListener('click', async () => {
     const ids = shown.filter((r) => selected.has(r.id)).map((r) => r.id);
