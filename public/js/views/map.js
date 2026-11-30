@@ -300,7 +300,15 @@ export async function render(host, { query }) {
     if (n.kind === 'belief') {
       const tmpl = outgoing.filter((e) => e.kind === 'matched' || e.kind === 'own');
       const pos = outgoing.filter((e) => e.kind === 'position');
-      body = `<blockquote class="words quote mp-words">${esc(n.text)}</blockquote>
+      // The words the match rests on are marked inside the funder's sentence (the sentence itself is unchanged).
+      const hits = [...new Set(tmpl.flatMap((e) => e.phrases || []))].filter(Boolean).sort((a, b) => b.length - a.length);
+      let marked = esc(n.text);
+      for (const ph of hits) {
+        const re = new RegExp(esc(ph).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+        marked = marked.replace(re, (m) => (m.includes('<mark') ? m : `<mark class="mp-hit">${m}</mark>`));
+      }
+      body = `<blockquote class="words quote mp-words">${marked}</blockquote>
+        ${hits.length ? '<p class="mp-hitnote"><mark class="mp-hit">Marked</mark> words are what the threat-model match rests on.</p>' : ''}
         <div class="mp-meta">${icon('clock')}Said ${esc(fmtDateTime(n.at))}</div>
         ${tmpl.length ? `<div class="mp-sec"><h3>Matched to threat models</h3><div class="inference mp-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span><ul class="mp-list">${tmpl.map((e) => { const t = byId.get(e.to); return `<li><button class="link-btn" type="button" data-go="${esc(t.id)}">${esc(t.text)}</button>${e.phrases?.length ? `<div class="mp-sub mp-phrases">Matched on ${e.phrases.map((p) => `<span class="quote-inline">${esc(p)}</span>`).join('')}</div>` : ''}</li>`; }).join('')}</ul></div></div>` : ''}
         ${pos.length ? `<div class="mp-sec"><h3>Your answer on</h3><ul class="mp-list">${pos.map((e) => { const s = byId.get(e.to); return `<li class="mp-step">${stanceGlyph(s.state)}<span><button class="link-btn" type="button" data-go="${esc(s.id)}">${esc(s.text)}</button><span class="mp-sub">${esc(templateName(s.template))} · ${esc(stanceLabel(s.state))}</span></span></li>`; }).join('')}</ul></div>` : ''}`;
