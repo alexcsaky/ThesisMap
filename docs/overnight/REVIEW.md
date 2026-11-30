@@ -1,5 +1,7 @@
 # Version C2: The Brief
 
+**Live preview:** https://alexcsaky--thesismap-c2-web.modal.run (same password as the live demo; deployed from the coordination branch and refreshed hourly from this branch's latest push).
+
 ## What it is
 
 ThesisMap hands the funder a document instead of a dashboard: a typeset, dated briefing called *Your giving thesis*, assembled from their own words and the real public data. It reads top to bottom: a title page with the funder's opening words as its epigraph, a two-minute summary, then nine numbered sections and a decision log. A living margin carries what paper cannot (evidence for each numbered note, tool research and decisions), and the same document saves as a PDF fit to forward to a board.
@@ -90,4 +92,4 @@ See "Waiting on Alex" in `docs/STATUS.md`. The decisions specific to this versio
 3. **Demo runs on the shelf.** The default folds earlier demo-persona runs under the latest. A "clear demo runs" control would need a new DELETE endpoint; it was not added.
 4. **Engine wording that calls tool research "verified".** The gate's track-record reason in `src/ranking.js` says "N verified signals" even when the signals are claims supported by tool research. This version sets the check out from its evidence instead ("2 claims supported by tool research (not verified)"), but the engine sentence should change for every front end.
 5. **"41th percentile".** `src/research/review.js` stores the budget sentence with a fixed "th" and the raw intervention id; this version rebuilds it from the fields.
-6. **A live URL for this version.** A message relayed from the coordinating session asked this branch to take a deploy commit so pushes deploy C2 to its own Modal app. It was not done from here (it changes what a push deploys, and the brief does not cover deploying); the two commands are under (g) in `docs/STATUS.md`.
+6. **Live preview.** Already set up by the coordinating session (see the top of this file); nothing to do.
