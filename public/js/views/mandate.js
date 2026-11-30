@@ -264,7 +264,10 @@ function templatesHtml() {
     }).join('')}</div>`;
   }
   const inf = s.inferences.filter((i) => i.kind === 'template_match');
-  if (inf.length) return `<div class="infer"><span class="infer-label">Tool inference, awaiting the funder</span>${inf.map((i) => `<div>${esc(i.text)}</div>`).join('')}</div>`;
+  // A 0% "resemblance" is no match at all: say that once instead of listing every threat model at 0%.
+  const real = inf.filter((i) => !/\(match 0%\)/.test(i.text));
+  if (inf.length && !real.length) return '<div class="infer"><span class="infer-label">Tool inference, awaiting the funder</span><div>No threat model in the library matches the account closely; the funder marks each one, or describes their own chain.</div></div>';
+  if (real.length) return `<div class="infer"><span class="infer-label">Tool inference, awaiting the funder</span>${real.map((i) => `<div>${esc(i.text)}</div>`).join('')}</div>`;
   return '<p class="empty-line">Matched to the threat-model library once the beliefs are stated.</p>';
 }
 
