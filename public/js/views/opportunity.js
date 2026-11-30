@@ -370,6 +370,7 @@ function researchDone(x, R) {
   return `<div class="op-res-sum">
       <div class="op-tallies" aria-label="Claims checked, by verdict">${tallyBadges}</div>
       ${summaryBits.length ? `<div class="op-res-bits">${summaryBits.join('<span class="sep" aria-hidden="true"></span>')}</div>` : ''}
+      ${(() => { const n = cl.filter(citedWorkOnly).length; return n ? `<p class="op-note op-note-cited">${num(n)} of the ${num(t['partly supported'] || 0)} “partly supported” ${n === 1 ? 'is' : 'are'} public records of work the applicant cites, not of the applicant’s own part in it.</p>` : ''; })()}
       <p class="op-note">“Supported by tool research” means the tool found public evidence. It is weaker than a platform record: open the source before relying on it.</p>
     </div>
     <div class="tabs op-rtabs" role="tablist" aria-label="Research results">${tabs.map((tb, i) => `<button class="tab" role="tab" id="op-rt-${tb.id}" aria-controls="op-rp-${tb.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-rt="${tb.id}">${esc(tb.label)}${tb.n != null ? `<span class="count">${num(tb.n)}</span>` : ''}</button>`).join('')}</div>
@@ -379,13 +380,15 @@ function researchDone(x, R) {
     <div class="op-rpanel" role="tabpanel" id="op-rp-review" aria-labelledby="op-rt-review" hidden>${rReview(rv)}</div>`;
 }
 
+// A partly-supported verdict that rests on a record of cited work, not of the applicant (src/research/claims.js says so in its reason).
+function citedWorkOnly(c) { return c.verdict === 'partly supported' && /does not clearly name the applicant/i.test(c.reason || ''); }
 function rClaims(cl) {
   if (!cl.length) return '<p class="op-none muted">No checkable claims found: nothing in the listing names a paper, repository, grant or organisation that a public API could confirm.</p>';
   // Most telling first: contradicted, supported, partly supported, then not found and could not check.
   const ORDER = { contradicted: 0, supported: 1, 'partly supported': 2, 'not found': 3, 'could not check': 4 };
   const sorted = cl.map((c, i) => ({ c, i })).sort((a, b) => (ORDER[a.c.verdict] ?? 5) - (ORDER[b.c.verdict] ?? 5) || a.i - b.i).map((x) => x.c);
   return `<ol class="op-checked">${sorted.map((c) => `<li data-verdict="${esc(c.verdict)}">
-      <div class="op-ck-badges">${verdictBadge(c.verdict)}${claimedBadge()}${c.type ? `<span class="op-cktype">${esc(String(c.type).replace(/_/g, ' '))}</span>` : ''}</div>
+      <div class="op-ck-badges">${verdictBadge(c.verdict)}${claimedBadge()}${citedWorkOnly(c) ? '<span class="badge outline op-cited-only" title="The public record is of the work the applicant cites; it does not show the applicant did it">about cited work</span>' : ''}${c.type ? `<span class="op-cktype">${esc(String(c.type).replace(/_/g, ' '))}</span>` : ''}</div>
       ${aquote(c.span)}
       <div class="op-ck-why"><span>${esc(c.reason)}</span><span class="op-method">Method: ${esc(c.method || c.extracted_by || 'rules')}</span></div>
       ${c.evidence?.length ? `<details class="disclose op-evd-wrap"><summary>Evidence: ${c.evidence.length} lookup${c.evidence.length === 1 ? '' : 's'}${c.evidence.some((e) => safeUrl(e.url)) ? ', with sources' : ''}</summary><ul class="op-ev">${c.evidence.map((e) => `<li><span class="op-tool">${esc(e.tool)}</span><span class="op-evd">${esc(e.detail)}${e.ok === false && /could not be reached|HTTP (401|403|429|5\d\d)/i.test(e.detail || '') ? '<span class="op-evnote"> · our access failed, not a finding about the applicant</span>' : ''}</span>${srcLink(e.url)}</li>`).join('')}</ul></details>` : ''}
