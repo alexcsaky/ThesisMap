@@ -29,3 +29,8 @@
 .try { margin-top: 18px; padding: 16px 18px; border: 1px solid var(--rule); background: var(--sheet); }
 .try textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--field); border-radius: 3px; background: var(--paper); font: 400 15px/1.5 var(--serif); resize: vertical; }
 .try .kicker code { text-transform: none; letter-spacing: 0; }
+@media (max-width: 1180px) and (min-width: 901px) {
+  .custody { grid-template-columns: minmax(0, 1fr); }
+  .custody > section { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
+  .custody > section:first-child { border-top: 0; }
+}
