@@ -1,7 +1,7 @@
 // 05 Allocation: one way to spend the budget, built only from opportunities that passed diligence, with the limits
 // applied, exposure by threat model and step, others likely to fund, and scenario analysis for each belief.
 // Worded as a starting point for the committee, never as a recommendation to fund.
-import { $, $$, esc, money, pct, skeleton, plural, gateLabel , decisionName } from '../util.js';
+import { $, $$, esc, money, pct, skeleton, plural, gateLabel , decisionName , scenarioLabel } from '../util.js';
 import { state, loadResults, templateName, stepLabel, decisionFor } from '../state.js';
 
 let el = null;
@@ -95,8 +95,8 @@ function paint() {
     ['Scenario test', cfg.robustness_drop != null ? `a grant "holds" if its fit falls by less than ${pct(cfg.robustness_drop)}` : '—', `${pf.scenarios.length} scenarios`],
   ];
 
-  const matrix = `<div class="table-wrap" tabindex="0" role="region" aria-label="Stress-test grid"><table class="ledger matrix"><thead><tr><th>Grant</th>${pf.scenarios.map((s, k) => `<th class="c" title="${esc(s.label)}">S${k + 1}</th>`).join('')}</tr></thead>
-    <tbody>${items.map((i) => `<tr><td title="${esc(i.title)}"><span class="sub" style="margin:0;color:var(--ink)">${esc(i.title)}</span></td>${pf.scenarios.map((s, k) => { const d = s.drops.find((x) => x.id === i.id); const c = chg(s, i.id); const dl = delta(c); const txt = dl == null ? (d ? '↓' : '✓') : dl === 0 ? '0' : `${dl > 0 ? '+' : '−'}${Math.abs(dl)}`; return `<td class="c num${pick === k ? ' on' : ''}" title="${esc(s.label)}: ${d ? 'weakens' : 'holds'}${c ? `, fit ${Math.round(c.from * 100)} → ${Math.round(c.to * 100)}` : ''}"><span class="chg ${d ? 'down' : dl > 0 ? 'hold' : dl < 0 ? 'neg' : 'zero'}">${txt}</span></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const matrix = `<div class="table-wrap" tabindex="0" role="region" aria-label="Stress-test grid"><table class="ledger matrix"><thead><tr><th>Grant</th>${pf.scenarios.map((s, k) => `<th class="c" title="${esc(scenarioLabel(s.label))}">S${k + 1}</th>`).join('')}</tr></thead>
+    <tbody>${items.map((i) => `<tr><td title="${esc(i.title)}"><span class="sub" style="margin:0;color:var(--ink)">${esc(i.title)}</span></td>${pf.scenarios.map((s, k) => { const d = s.drops.find((x) => x.id === i.id); const c = chg(s, i.id); const dl = delta(c); const txt = dl == null ? (d ? '↓' : '✓') : dl === 0 ? '0' : `${dl > 0 ? '+' : '−'}${Math.abs(dl)}`; return `<td class="c num${pick === k ? ' on' : ''}" title="${esc(scenarioLabel(s.label))}: ${d ? 'weakens' : 'holds'}${c ? `, fit ${Math.round(c.from * 100)} → ${Math.round(c.to * 100)}` : ''}"><span class="chg ${d ? 'down' : dl > 0 ? 'hold' : dl < 0 ? 'neg' : 'zero'}">${txt}</span></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
 
   el.innerHTML = `${head}
   <div class="kpis">
@@ -123,7 +123,7 @@ function paint() {
   })()}
   <section class="sec" style="margin-top:32px"><div class="sec-head"><span class="no">1</span><h2>Scenario analysis</h2><span class="aside">If a belief in the mandate is wrong, which grants still hold?</span></div>
     <div class="two-col even">
-      <div><div class="scen-picker" role="group" aria-label="Scenarios">${pf.scenarios.map((s, k) => `<button type="button" data-k="${k}" aria-pressed="${pick === k}"><span><span class="muted num">S${k + 1}</span> ${esc(s.label)}</span><span class="h">${s.holds} of ${s.of} hold<span class="holds-bar" aria-hidden="true">${Array.from({ length: s.of }, (_, j) => `<i class="${j < s.holds ? '' : 'x'}"></i>`).join('')}</span></span></button>`).join('') || '<p class="empty-line">The mandate took no positions on the challenges, so there is nothing to stress-test.</p>'}</div>
+      <div><div class="scen-picker" role="group" aria-label="Scenarios">${pf.scenarios.map((s, k) => `<button type="button" data-k="${k}" aria-pressed="${pick === k}"><span><span class="muted num">S${k + 1}</span> ${esc(scenarioLabel(s.label))}</span><span class="h">${s.holds} of ${s.of} hold<span class="holds-bar" aria-hidden="true">${Array.from({ length: s.of }, (_, j) => `<i class="${j < s.holds ? '' : 'x'}"></i>`).join('')}</span></span></button>`).join('') || '<p class="empty-line">The mandate took no positions on the challenges, so there is nothing to stress-test.</p>'}</div>
         ${(() => {
           const quiet = pf.scenarios.map((s2, k) => ({ k, s2 })).filter(({ s2 }) => !s2.drops.length);
           if (!quiet.length || quiet.length === pf.scenarios.length) return '';
@@ -131,7 +131,7 @@ function paint() {
           return `<p class="small" style="margin-top:10px"><b>${quiet.map(({ k }) => `S${k + 1}`).join(', ')}:</b> every grant holds${worst < 0 ? `; the largest fall in fit is ${-worst} points` : ''}. Only ${pf.scenarios.length - quiet.length === 1 ? 'one belief carries' : `${pf.scenarios.length - quiet.length} beliefs carry`} real exposure.</p>`;
         })()}
         ${pick != null ? '<button class="quiet" type="button" id="clear-scen" style="margin-top:8px">Clear the scenario</button>' : '<p class="plain" style="margin-top:8px">Choose a scenario to see it on the allocation below.</p>'}</div>
-      <div>${sc ? `<div class="banner ${sc.drops.length ? 'fail' : 'info'}" style="margin-top:0"><b>${esc(sc.label)}:</b> ${sc.holds} of ${sc.of} grants hold. ${sc.drops.length ? `${money(exposed)} (${pct(exposed / Math.max(1, pf.allocated))} of the proposed allocation) sits in grants whose fit falls by ${pct(cfg.robustness_drop ?? 0.3)} or more.` : 'Nothing in the allocation depends on this belief.'}</div>` : ''}
+      <div>${sc ? `<div class="banner ${sc.drops.length ? 'fail' : 'info'}" style="margin-top:0"><b>${esc(scenarioLabel(sc.label))}:</b> ${sc.holds} of ${sc.of} grants hold. ${sc.drops.length ? `${money(exposed)} (${pct(exposed / Math.max(1, pf.allocated))} of the proposed allocation) sits in grants whose fit falls by ${pct(cfg.robustness_drop ?? 0.3)} or more.` : 'Nothing in the allocation depends on this belief.'}</div>` : ''}
         <div class="kicker" style="margin-bottom:8px">Stress-test grid</div>${matrix}<p class="plain" style="margin-top:6px">Change in mandate fit (out of 100) with that belief reversed. <b style="color:var(--fail)">Red</b>: falls by ${pct(cfg.robustness_drop ?? 0.3)} or more, so the grant weakens; anything smaller holds. A grant that also serves another threat model in the mandate barely moves when one is dropped; a reversed dissent can raise fit.</p></div>
     </div></section>
   <section class="sec"><div class="sec-head"><span class="no">2</span><h2>Positions</h2><span class="aside" style="margin-left:0">in the order the allocator chose them, highest value first</span><span class="aside">${money(pf.allocated)} across ${plural(items.length, 'grant')}${sc ? ` · scenario S${pick + 1} applied` : ''}</span></div>

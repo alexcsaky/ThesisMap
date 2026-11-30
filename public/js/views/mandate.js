@@ -32,7 +32,7 @@ export function render(root) {
           <textarea id="input" rows="3" placeholder="Answer in your own words…"></textarea>
           <button type="submit" class="btn primary" id="send">Send</button>
         </div>
-        <div class="compose-note" id="compose-note">Any question can be skipped. Your words are stored exactly as you write them.</div>
+        <div class="compose-note" id="compose-note">Any question but the ticket size can be skipped. Your words are stored exactly as you write them.</div>
       </form>
     </section>
     <section class="mandate-doc" aria-label="Mandate document"><article class="sheet" id="mdoc"></article></section>
@@ -164,7 +164,7 @@ function introHtml() {
   return `<div class="intro old turn">
     <p class="intro-lede">ThesisMap draws up your giving mandate in your own words, challenges it where it departs from the consensus view, and seals your first instinct before showing you anything. Only then does it run diligence on ${n ? `<b class="num">${n}</b> open funding opportunities` : 'the open funding opportunities'} from Manifund and grantmaking.ai.</p>
     <ol class="intro-steps">
-      <li><span><b>Mandate.</b> What you want to change, how AI goes wrong, ticket size, constraints. Any question can be skipped.</span></li>
+      <li><span><b>Mandate.</b> What you want to change, how AI goes wrong, ticket size, constraints. Most questions can be skipped.</span></li>
       <li><span><b>Challenge.</b> Where you depart from the standard argument, you see who argues it and record dissent.</span></li>
       <li><span><b>Pre-commitment.</b> What you would fund today, sealed and time-stamped.</span></li>
       <li><span><b>Diligence.</b> A pipeline, a committee paper per option, an allocation stress-tested.</span></li>
@@ -192,7 +192,8 @@ function paintComposer() {
   $('#input').placeholder = fr ? 'What would you fund today, and roughly how much?' : s.stage === 'summary' ? 'Correct anything that is wrong or missing…' : 'Answer in your own words…';
   $('#compose-note').innerHTML = fr
     ? '<b>This will be sealed.</b> Your answer is time-stamped before any recommendation is shown, and cannot be edited afterwards.'
-    : 'Any question can be skipped. Your words are stored exactly as you write them.';
+    : s.stage === 'grant_size' ? '<b>This one is needed:</b> diligence and the allocation are sized from it. A rough figure is fine.'
+      : 'Any question but the ticket size can be skipped. Your words are stored exactly as you write them.';
   $('#send').textContent = fr ? 'Seal and record' : 'Send';
   $('#send').disabled = state.busy;
   if (!firstPaint && !state.demo && !hideRow && window.matchMedia('(min-width: 1181px)').matches) $('#input').focus({ preventScroll: true });

@@ -1,6 +1,6 @@
 // 04 Committee paper: one page per opportunity, designed to print on A4. Diligence (the gate) and alignment
 // (fit) are separate sections and never combined. Every representation carries its status and a footnoted source.
-import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo, unmd, hasText, gateLabel, method , decisionName , errText } from '../util.js';
+import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo, unmd, hasText, gateLabel, method , decisionName , errText , scenarioLabel } from '../util.js';
 import { state, findItem, fetchItem, decisionFor, decide, parseAmount, rankOf, loadResults, emit } from '../state.js';
 import { verifiedCount, statedCount, picked } from './pipeline.js';
 
@@ -136,7 +136,7 @@ function changeHtml(x) {
   const table = scen?.changes?.length ? `<div class="table-wrap"><table class="ledger stack"><thead><tr><th>If this belief in the mandate is wrong</th><th class="r">Fit</th><th class="r">Change</th><th>Result</th></tr></thead><tbody>${scen.labels.map((label, k) => {
     const c = scen.changes[k];
     const a = Math.round(c.from * 100), b = Math.round(c.to * 100);
-    return `<tr${c.weakens ? ' class="weak"' : ''}><td data-l="Scenario">${esc(label.replace(/^If /, '').replace(/^you are wrong about /, 'Wrong about '))}</td><td data-l="Fit" class="r num nowrap">${a} → ${b}</td><td data-l="Change" class="r num">${b === a ? '0' : `${b > a ? '+' : '−'}${Math.abs(b - a)}`}</td><td data-l="Result">${c.weakens ? '<b style="color:var(--fail)">weakens</b>' : 'holds'}</td></tr>`;
+    return `<tr${c.weakens ? ' class="weak"' : ''}><td data-l="Scenario">${esc(scenarioLabel(label).replace(/^If /, '').replace(/^you are wrong about /, 'Wrong about '))}</td><td data-l="Fit" class="r num nowrap">${a} → ${b}</td><td data-l="Change" class="r num">${b === a ? '0' : `${b > a ? '+' : '−'}${Math.abs(b - a)}`}</td><td data-l="Result">${c.weakens ? '<b style="color:var(--fail)">weakens</b>' : 'holds'}</td></tr>`;
   }).join('')}</tbody></table></div>
     <p class="plain" style="margin-top:6px">Each belief reversed in turn and the fit re-scored; it weakens if fit falls by ${Math.round(drop * 100)}% or more. A rise means a step the mandate discounted counts for more once that belief is reversed.${inAlloc ? ' This opportunity is in the proposed allocation, so these are the same results as the stress-test grid in section 05.' : ''}</p>` : '<p class="empty-line">The mandate took no positions on the challenges, so there is nothing to reverse.</p>';
   const tmpl = new Set(x.fit.paths.map((p) => p.template));

@@ -1,7 +1,7 @@
 // 10 Board pack: the mandate, the pre-commitment, the pipeline, the proposed allocation with its scenario test,
 // a committee paper for every opportunity decided or allocated, and the minutes, as one document that prints on
 // A4 with a page break between parts. Everything is drawn from the same session and results as the other screens.
-import { $, esc, money, pct, dateTime, dateOnly, timeOnly, skeleton, checkSummary, jumpTo , decisionName } from '../util.js';
+import { $, esc, money, pct, dateTime, dateOnly, timeOnly, skeleton, checkSummary, jumpTo , decisionName , scenarioLabel } from '../util.js';
 import { state, loadResults, decisionFor, rankOf, templateName, stepLabel, fetchItem } from '../state.js';
 import { mandateDoc } from './mandate.js';
 import { paperDoc } from './paper.js';
@@ -85,7 +85,7 @@ export function render(el) {
     </tbody><tfoot><tr><td></td><td>Total proposed</td><td></td><td class="r num">${money(pf.allocated)}</td><td class="r num">${pct(pf.allocated / pf.budget)}</td><td colspan="2"></td></tr></tfoot></table></div>
     <h3 style="font-size:17px;margin:22px 0 8px">If a belief in the mandate is wrong</h3>
     <div class="table-wrap"><table class="ledger"><thead><tr><th>Scenario</th><th class="r">Grants that hold</th><th class="r">Allocation that weakens</th></tr></thead><tbody>
-      ${pf.scenarios.map((sc) => { const ex = pf.items.filter((i) => sc.drops.some((d) => d.id === i.id)).reduce((a, i) => a + i.amount, 0); return `<tr><td>${esc(sc.label)}</td><td class="r num">${sc.holds} of ${sc.of}</td><td class="r num">${ex ? `${money(ex)} (${pct(ex / Math.max(1, pf.allocated))})` : '—'}</td></tr>`; }).join('')}
+      ${pf.scenarios.map((sc) => { const ex = pf.items.filter((i) => sc.drops.some((d) => d.id === i.id)).reduce((a, i) => a + i.amount, 0); return `<tr><td>${esc(scenarioLabel(sc.label))}</td><td class="r num">${sc.holds} of ${sc.of}</td><td class="r num">${ex ? `${money(ex)} (${pct(ex / Math.max(1, pf.allocated))})` : '—'}</td></tr>`; }).join('')}
     </tbody></table></div>
     <p class="plain" style="margin-top:8px">${esc(pf.method)}</p></article>` : '';
 

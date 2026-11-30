@@ -96,3 +96,6 @@ export const decisionName = (d) => DECISION[d] || String(d || '');
 
 // Errors in plain language: a dropped connection is not the funder's fault and loses nothing.
 export const errText = (e) => (/fetch|network|load failed/i.test(String(e?.message || e)) ? 'The server could not be reached. Check the connection and try again; nothing you entered has been lost.' : String(e?.message || e));
+
+// Scenario labels come from the engine; "Your own chain" is a name, but mid-sentence it reads lower-case.
+export const scenarioLabel = (l) => String(l || '').replace(/\bIf Your own chain\b/g, 'If your own chain');
