@@ -86,7 +86,7 @@ function examplesHtml(b) {
     <div><h4 class="ev-ex-h fail">${icon('x')}Failed it</h4><ol class="ev-ex">${list(ex.fail || [])}</ol></div></div></details>`;
 }
 
-function backtestHtml(b) {
+function backtestHtml(b, smallAsk = 10000) {
   if (!b) return `<section class="card ev-sec" id="ev-backtest">${secHead('evaluation', 'Back-test of the quality gate', 'Not run yet')}<div class="card-body">${emptyState({ ic: 'evaluation', title: 'No back-test on this machine', body: 'Run <code>node scripts/backtest.js</code> to label historical Manifund grants and test the gate against them.' })}</div></section>`;
   const c = b.counts;
   const base = c.delivered / Math.max(1, c.delivered + c.no_report);
@@ -109,7 +109,7 @@ function backtestHtml(b) {
       ${(() => {
         const sf = b.by_gate_within_ask?.['<10k']?.fail;
         if (!sf?.n) return '';
-        return `<div class="callout warn ev-honest">${icon('warn')}<div><b>Scored without the small-ask exception.</b> The live gate lets first asks of $10k or less through without a record, labelled "passes by exception". Here such grants count as fails; those under $10k delivered ${num(sf.delivered)} of ${num(sf.n)} (${esc(rate(sf))}), close to the ${esc(pct(base))} base rate. So read an exception pass as the base rate, not the ${esc(rate(pg))} of a pass on a record.</div></div>`;
+        return `<div class="callout warn ev-honest">${icon('warn')}<div><b>Scored without the small-ask exception.</b> The live gate lets first asks of ${esc(money(smallAsk))} or less through without a record, labelled "passes by exception". Here such grants count as fails; those under $10k delivered ${num(sf.delivered)} of ${num(sf.n)} (${esc(rate(sf))}), close to the ${esc(pct(base))} base rate. So read an exception pass as the base rate, not the ${esc(rate(pg))} of a pass on a record.</div></div>`;
       })()}
       <h3 class="ev-h3">Delivery rate by group</h3>
       <p class="ev-cap">Share of funded grants that posted a final report or progress update, with 95% confidence intervals. The dashed line is the base rate.</p>
@@ -247,14 +247,14 @@ function wireTooltip(host) {
 }
 
 export async function render(host) {
-  const [e, sessions] = await Promise.all([api('/api/eval'), api('/api/sessions').catch(() => [])]);
+  const [e, sessions, cfg] = await Promise.all([api('/api/eval'), api('/api/sessions').catch(() => []), api('/api/config').catch(() => null)]);
   const canDownload = sessions.some((s) => s.stage === 'results');
   const b = e.backtest;
   host.innerHTML = `
   <div class="page-head"><div class="titles"><h1>Evaluation</h1><p class="desc">How far to trust the tool: the quality gate tested against what past grantees delivered, where funders overrule it, blind ratings by experienced grantmakers, and a plain chat model given the same words.</p></div></div>
   <nav class="ev-jump" aria-label="Sections"><a href="#ev-backtest" data-jump>${icon('evaluation')}Back-test</a><a href="#ev-overrides" data-jump>${icon('flag')}Overrides</a><a href="#ev-blind" data-jump>${icon('users')}Blind comparison</a><a href="#ev-ablation" data-jump>${icon('terminal')}Chat model</a></nav>
   <div class="ev-stack">
-    ${backtestHtml(b)}
+    ${backtestHtml(b, cfg?.gate?.small_ask_without_record_usd || 10000)}
     <div class="ev-two">${overridesHtml(e.overrides)}${blindHtml(e.blind_ratings, canDownload)}</div>
     ${ablationHtml(e.ablation)}
   </div>`;
