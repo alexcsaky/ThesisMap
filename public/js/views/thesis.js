@@ -118,7 +118,8 @@ function restoreFocus() {
   const ta = $('#th-input');
   if (ta && ta.offsetParent && !ta.disabled) { ta.focus({ preventScroll: true }); return; }
   const live = [...document.querySelectorAll('#th-turns .turn[data-live="1"]')].at(-1) || [...document.querySelectorAll('#th-turns .turn.tool')].at(-1);
-  live?.querySelector('button:not([disabled]), a[href], input, select, textarea, [tabindex="0"]')?.focus({ preventScroll: true });
+  const target = [...(live?.querySelectorAll('button:not([disabled]), a[href], input, select, textarea, [tabindex="0"]') || [])].find((el) => el.offsetParent !== null && !el.closest("details:not([open])"));
+  target?.focus({ preventScroll: true });
 }
 
 // ---------- drawing ----------
@@ -236,17 +237,27 @@ function pushbackHtml(t) {
 function confirmHtml(c, live) {
   const best = Math.max(0, ...c.options.map((o) => o.score || 0));
   // When nothing matches well, say so: the library covers loss of control only, and a weak match should not pass for a fit.
-  const weak = best < 0.4 ? `<div class="callout warn th-weak">${icon('warn')}<div><b>Your account may not be in the library.</b> The closest standard threat model matches only ${Math.round(best * 100)}% of your words. The library covers loss-of-control threat models (${esc((state.library?.templates || []).map((t) => t.name).join(', '))}). If none of these is what you mean, choose <b>None fit: use my own chain</b>, and your own sentences become the steps.</div></div>` : '';
-  return `${weak}<div class="th-card confirm-card">
-    <div class="inference-label">${icon('sparkle')}Tool inference</div>
-    ${c.options.map((o) => `<div class="tm-opt" data-id="${esc(o.id)}">
+  const weak = best < 0.4 ? `<div class="callout warn th-weak">${icon('warn')}<div><b>Your account may not be in the library.</b> ${best > 0 ? `The closest standard threat model matches only ${Math.round(best * 100)}% of your words.` : 'None of the standard threat models overlaps with your words.'} The library covers loss-of-control threat models (${esc((state.library?.templates || []).map((t) => t.name).join(', '))}). If none of these is what you mean, choose <b>None fit: use my own chain</b>, and your own sentences become the steps.</div></div>` : '';
+  // Threat models with no overlap at all with the funder's words are folded away (still markable), so a thesis outside
+  // the library does not face a wall of "0% match" cards.
+  const none = (o) => !(o.score > 0) && !(o.phrases || []).length;
+  const shown = c.options.filter((o) => !none(o));
+  const folded = c.options.filter(none);
+  const optHtml = (o) => `<div class="tm-opt" data-id="${esc(o.id)}">
       <div class="tm-row"><span class="tm-name">${esc(o.name)}</span><span class="tm-score" title="How closely your words match this threat model">${icon('target')}${Math.round(o.score * 100)}% match</span></div>
       <p class="tm-line">${esc(o.one_line || '')}</p>
       <div class="tm-words">${o.phrases.length ? `<span class="muted xs">Rests on your words</span> ${o.phrases.map((p) => `<span class="quote-inline">${esc(p)}</span>`).join(' ')}` : '<span class="muted xs">No direct overlap with your words.</span>'}</div>
       ${o.why ? `<p class="tm-why"><span class="muted">Why (model):</span> ${esc(o.why)}</p>` : ''}
       ${live ? `<div class="seg" role="group" aria-label="Does ${esc(o.name)} fit?">${['fits', 'partly', 'no'].map((v) => `<button type="button" data-v="${v}" aria-pressed="${state.statuses[o.id] === v}">${{ fits: 'Fits', partly: 'Partly', no: "Doesn't fit" }[v]}</button>`).join('')}</div>` : ''}
-    </div>`).join('')}
-    ${live ? `<div class="confirm-actions"><button type="button" class="btn primary" id="confirm-go">${icon('check')}Continue</button><button type="button" class="btn" id="confirm-own">None fit: use my own chain</button></div>` : ''}
+    </div>`;
+  const ownFirst = best < 0.4;
+  return `${weak}<div class="th-card confirm-card">
+    <div class="inference-label">${icon('sparkle')}Tool inference</div>
+    ${shown.map(optHtml).join('')}
+    ${folded.length ? `<details class="disclose tm-folded"><summary>${folded.length} other threat model${folded.length === 1 ? '' : 's'} with no overlap with your words</summary>${folded.map(optHtml).join('')}</details>` : ''}
+    ${live ? `<div class="confirm-actions">${ownFirst
+      ? `<button type="button" class="btn primary" id="confirm-own">None fit: use my own chain</button><button type="button" class="btn" id="confirm-go">${icon('check')}Continue with my marks</button>`
+      : `<button type="button" class="btn primary" id="confirm-go">${icon('check')}Continue</button><button type="button" class="btn" id="confirm-own">None fit: use my own chain</button>`}</div>` : ''}
   </div>`;
 }
 

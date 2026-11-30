@@ -187,3 +187,4 @@
 .th-weak { margin-bottom: 10px; font-size: 13px; line-height: 19px; }
 .th-scroll { position: relative; }
 .tp-how { margin-top: 6px; }
+.tm-folded { margin-top: 4px; } .tm-folded > summary { font-size: 13px; color: var(--muted); padding: 8px 0; }
