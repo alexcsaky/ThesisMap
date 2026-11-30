@@ -94,7 +94,7 @@ function paint() {
     ...(pf === state.results.portfolio_waiver_capped ? [['Small-ask waiver', `a grant that passed only by the waiver is sized at most ${money(state.config?.gate?.small_ask_without_record_usd)}`, (() => { const w = pf.items.filter((i) => { const it = state.results.shortlist.find((y) => y.id === i.id); return it && gateLabel(it.gate).cls === 'unknown'; }); return w.length ? `${plural(w.length, 'grant')}, largest ${money(Math.max(...w.map((i) => i.amount)))}` : 'none in the proposal'; })()]] : []),
     ['Maximum ask', fund.constraints?.max_ask_usd ? money(fund.constraints.max_ask_usd) : 'none set', 'applied before diligence'],
     ['Others likely to fund', cfg.others_fund_discount != null ? `value discounted by up to ${pct(cfg.others_fund_discount)}` : '—', `${items.filter((i) => i.others_likely.level !== 'low').length} of ${items.length} grants are medium or high`],
-    ['Scenario test', cfg.robustness_drop != null ? `a grant "holds" if its fit falls by less than ${pct(cfg.robustness_drop)}` : '—', `${pf.scenarios.length} scenarios`],
+    ['Scenario test', cfg.robustness_drop != null ? `a grant "holds" if its fit falls by less than ${pct(cfg.robustness_drop)}` : '—', plural(pf.scenarios.length, 'scenario')],
   ];
 
   const matrix = `<div class="table-wrap" tabindex="0" role="region" aria-label="Stress-test grid"><table class="ledger matrix"><thead><tr><th>Grant</th>${pf.scenarios.map((s, k) => `<th class="c" title="${esc(scenarioLabel(s.label))}">S${k + 1}</th>`).join('')}</tr></thead>

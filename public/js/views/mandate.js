@@ -257,7 +257,7 @@ function scenarioLink(label) {
 function templatesHtml() {
   const s = state.session;
   if (s.funder.templates.length) {
-    return `<div class="infer"><span class="infer-label">Tool inference, marked by the funder</span>${s.funder.templates.map((t) => {
+    return `<div class="infer"><span class="infer-label">${s.funder.templates.some((t) => t.id === 'own-chain') ? 'The funder\'s own chain, in their words (no library threat model fitted)' : 'Tool inference, marked by the funder'}</span>${s.funder.templates.map((t) => {
       const v = TSTATUS[t.status] || ['neutral', t.status];
       const lib = state.library?.templateById?.[t.id];
       return `<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--rule)"><span><b>${esc(templateName(t.id))}</b>${lib?.one_line ? `<br><span class="small">${esc(lib.one_line)}</span>` : ''}${t.status !== 'rejected' ? scenarioLink(`If ${templateName(t.id)} is not a real risk`) : ''}</span><span class="verdict ${v[0]}" style="align-self:start">${esc(v[1])}</span></div>`;
