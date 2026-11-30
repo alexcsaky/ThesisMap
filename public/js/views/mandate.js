@@ -168,7 +168,7 @@ function introHtml() {
     <p class="intro-lede">ThesisMap draws up your giving mandate in your own words, challenges it where it departs from the consensus view, and seals your first instinct before showing you anything. Only then does it run diligence on ${n ? `<b class="num">${n}</b> open funding opportunities` : 'the open funding opportunities'} from Manifund and grantmaking.ai.</p>
     <ol class="intro-steps">
       <li><span><b>Mandate.</b> What you want to change, how AI goes wrong, ticket size, constraints. Most questions can be skipped.</span></li>
-      <li><span><b>Challenge.</b> Where you depart from the standard argument, you see who argues it and record dissent.</span></li>
+      <li><span><b>Challenge.</b> Where you depart from the standard argument, you see who argues it and record dissent or an amendment.</span></li>
       <li><span><b>Pre-commitment.</b> What you would fund today, sealed and time-stamped.</span></li>
       <li><span><b>Diligence.</b> A pipeline, a committee paper per option, an allocation stress-tested.</span></li>
     </ol>
