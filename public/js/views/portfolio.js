@@ -1,15 +1,16 @@
 // Portfolio: a starting point for spreading the budget over gate-passing options. Not a recommendation to fund.
 import { $, $$, esc, money, moneyFull, pct, plural, emptyState, fitMeter, gateBadge, gateBadgeFor, isGateException, srcLink, fit100 } from '../util.js';
 import { icon } from '../icons.js';
-import { getResults, templateName, state } from '../api.js';
+import { api, getResults, templateName, state } from '../api.js';
 import { href } from '../shell.js';
 
 const LEVELS = ['low', 'medium', 'high'];
 const hostLabel = (u) => { try { return new URL(u).hostname.replace(/^www\.|^app\./, ''); } catch { return 'source'; } };
 
 export async function render(host) {
-  const r = await getResults();
+  const [r, cfg] = await Promise.all([getResults(), api('/api/config').catch(() => null)]);
   const pf = r?.portfolio;
+  const excLim = cfg?.gate?.small_ask_without_record_usd || 0;
   const head = `<div class="page-head">
       <div class="titles"><div class="pf-title"><h1>Portfolio</h1><span class="badge outline">Starting point</span></div>
       <p class="desc">One way your budget could be spread across options that pass the quality gate. It is a starting point for your own judgement, not a recommendation to fund: change, drop or add grants as you see fit.</p></div>
@@ -61,7 +62,7 @@ export async function render(host) {
       <div class="kpi"><div class="label">${icon('scale')}Budget</div><div class="figure">${esc(moneyFull(B))}</div><div class="foot">From ${esc(pf.budget_source)}</div></div>
       <div class="kpi"><div class="label"><i class="pf-sw"></i>Allocated</div><div class="figure">${esc(moneyFull(pf.allocated))}</div><div class="foot">${esc(plural(items.length, 'grant'))} · ${esc(pct(share(pf.allocated)))} of the budget</div></div>
       <div class="kpi"><div class="label"><i class="pf-sw rest"></i>Remaining</div><div class="figure">${esc(moneyFull(pf.remaining))}</div><div class="foot">${esc(pct(share(pf.remaining)))} left for your own picks</div></div>
-      ${weakest ? `<a class="kpi" href="#pf-stress" data-jump="pf-stress"><div class="label">${icon('shield')}If you are wrong</div><div class="figure">${weakest.holds}<small>of ${weakest.of} still hold</small></div><div class="foot">The worst case: ${esc(scenarioShort(weakest.label).replace(/^./, (c) => c.toLowerCase()))}</div>${icon('arrowRight', 'go')}</a>` : ''}
+      ${weakest ? `<a class="kpi" href="#pf-stress" data-jump="pf-stress"><div class="label">${icon('shield')}If you are wrong</div><div class="figure">${weakest.holds}<small>of ${weakest.of} still hold</small></div><div class="foot">Worst case: ${esc(worstText(weakest.label))}</div>${icon('arrowRight', 'go')}</a>` : ''}
     </div>
 
     <section class="card pf-alloc" aria-labelledby="pf-alloc-h">
@@ -87,7 +88,7 @@ export async function render(host) {
             <td class="pf-gate">${it.gate ? (isGateException(it.gate) ? gateBadgeFor(it.gate, true) : it.gate.passed ? '<span class="faint" title="Passes the quality gate">Passes</span>' : gateBadge(false)) : '<span class="badge neutral">Not in this ranking</span>'}</td>
             <td class="pf-fit">${fitMeter(it.fit)}</td>
             <td class="pf-others">${othersHtml(it.others_likely)}</td>
-            <td class="num pf-amt"><span class="pf-amt-v">${esc(moneyFull(it.amount))}</span>${it.co_funding_needed ? '<span class="badge outline pf-co" title="The minimum ask is above twice your typical grant, so this amount needs other funders alongside you">Co-funding needed</span>' : ''}<span class="pf-amt-s">${esc(pct(share(it.amount)))} of budget</span></td>
+            <td class="num pf-amt"><span class="pf-amt-v">${esc(moneyFull(it.amount))}</span>${it.co_funding_needed ? '<span class="badge outline pf-co" title="The minimum ask is above twice your typical grant, so this amount needs other funders alongside you">Co-funding needed</span>' : ''}${excLim && isGateException(it.gate) && it.amount > excLim ? `<span class="badge warn pf-co" title="This option passed the gate by exception, which covers first asks of up to ${esc(money(excLim))} from teams with little public record">Above the ${esc(money(excLim))} exception</span>` : ''}<span class="pf-amt-s">${esc(pct(share(it.amount)))} of budget</span></td>
           </tr>`).join('') : `<tr><td colspan="6">${emptyState({ ic: 'portfolio', title: 'No gate-passing option fits the budget', body: 'Every option that passes the quality gate asks for more than is left. See the pipeline for the closest matches.' })}</td></tr>`}</tbody>
           ${items.length ? `<tfoot><tr><td class="pf-blank"></td><td colspan="4" class="pf-total-l">Allocated across ${esc(plural(items.length, 'grant'))}<span class="pf-total-n">Ranks are shortlist ranks; a gap means that option was left out because another grant already covers its step or the budget ran out.</span></td><td class="num pf-total">${esc(moneyFull(pf.allocated))}<span class="pf-amt-s">of ${esc(moneyFull(B))}</span></td></tr></tfoot>` : ''}
         </table>
@@ -179,7 +180,12 @@ function scenarioParts(label) {
   if (m) return { lead: 'Not a real risk:', what: m[1], ctx: 'Whole threat model dropped' };
   return { lead: '', what: label, ctx: '' };
 }
-function scenarioShort(label) { const p = scenarioParts(label); return p.lead ? `${p.lead} ${p.what}` : p.what; }
+function worstText(label) {
+  const p = scenarioParts(label);
+  if (p.lead === 'Wrong about') return `you are wrong about “${p.what}”`;
+  if (p.lead) return `${p.what} turns out not to be a real risk`;
+  return p.what;
+}
 
 function scenarioHtml(s) {
   const p = scenarioParts(s.label);

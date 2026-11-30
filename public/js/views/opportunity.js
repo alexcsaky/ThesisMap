@@ -1,7 +1,7 @@
 // Opportunity detail: one option fully accounted for. Gate first (every check and reason), then fit (score and paths),
 // then every claim with its status and source, tool research, reliability. Decision controls and metadata on the side.
 import { $, $$, esc, safeUrl, link, srcLink, money, num, pct, fit100, fmtDate, fmtDateTime, relTime, plural, emptyState,
-  verdictBadge, claimedBadge, verifiedBadge, privateBadge, gateBadge, gateBadgeFor, CHECK_ICON, checkCls, stanceLabel, copyText, parseAmount } from '../util.js';
+  verdictBadge, claimedBadge, verifiedBadge, privateBadge, gateBadge, gateBadgeFor, isGateException, CHECK_ICON, checkCls, stanceLabel, copyText, parseAmount } from '../util.js';
 import { icon } from '../icons.js';
 import { api, state, getOpportunity, getPipeline, decide, latestDecision, templateName } from '../api.js';
 import { href, navigate, toast, setCrumbLeaf } from '../shell.js';
@@ -441,17 +441,26 @@ function reliabilityHtml(x) {
   </section>`;
 }
 
+let smallAskLimit = null;
+async function loadSmallAskLimit() {
+  if (smallAskLimit == null) { try { smallAskLimit = (await api('/api/config'))?.gate?.small_ask_without_record_usd || 0; } catch { smallAskLimit = 0; } }
+  return smallAskLimit;
+}
 function decideHtml(x) {
   const d = latestDecision(x.id);
   const all = (state.session?.decisions || []).filter((e) => e.opportunity_id === x.id).slice().reverse();
   const typical = state.session?.funder?.money?.typical_grant?.best;
+  const exc = isGateException(x.gate);
+  const minAsk = x.opportunity.amount?.min;
+  const ph = exc && minAsk ? minAsk : typical;
   return `<section class="card op-decide" aria-labelledby="op-dec-h">
     <div class="card-head"><h2 id="op-dec-h">Your decision</h2>${d ? `<span class="op-right op-dec ${esc(d.decision)}">${esc(DEC_LABEL[d.decision] || d.decision)}</span>` : '<span class="op-right faint">Undecided</span>'}</div>
     <form class="card-body op-decform" id="op-decform">
       <div class="op-seg" role="radiogroup" aria-label="Decision">
         ${['fund', 'maybe', 'pass'].map((k) => `<button type="button" role="radio" aria-checked="${d?.decision === k}" data-d="${k}" class="op-segbtn ${k}">${icon(k === 'fund' ? 'check' : k === 'maybe' ? 'question' : 'x')}${DEC_LABEL[k]}</button>`).join('')}
       </div>
-      <label class="field"><span>Amount <span class="faint">(optional)</span></span><span class="op-amt"><span class="cur">$</span><input class="input" name="amount" inputmode="decimal" autocomplete="off" placeholder="${typical ? esc(String(Math.round(typical / 1000)) + 'k') : 'e.g. 40k'}" value="${d?.amount ? esc(Number(d.amount).toLocaleString('en-GB')) : ''}"></span></label>
+      <label class="field"><span>Amount <span class="faint">(optional)</span></span><span class="op-amt"><span class="cur">$</span><input class="input" name="amount" inputmode="decimal" autocomplete="off" placeholder="${ph ? esc(ph >= 1000 ? String(Math.round(ph / 1000)) + 'k' : String(ph)) : 'e.g. 40k'}" value="${d?.amount ? esc(Number(d.amount).toLocaleString('en-GB')) : ''}"></span></label>
+      ${exc ? '<p class="op-excnote" id="op-excnote" role="status" hidden></p>' : ''}
       <label class="field"><span>Why <span class="faint">(optional, kept in the log)</span></span><textarea class="textarea" name="note" rows="2" placeholder="What tipped it"></textarea></label>
       <button type="submit" class="btn primary op-save" disabled>Record decision</button>
       <p class="op-small muted">Each decision is logged with the tool’s rank at the time. Ask ${esc(askText(x.opportunity.amount))}${typical ? ` · your typical grant ${esc(money(typical))}` : ''}.</p>
@@ -490,11 +499,11 @@ function tocHtml(x) {
   const t = R.claims?.tally || {};
   const claimsN = (x.opportunity.claims || []).filter((c) => c.text).length;
   const items = [
-    ['op-gate-h', 'Quality gate', x.gate.passed ? '<span class="op-toc-v pass">Pass</span>' : '<span class="op-toc-v fail">Fail</span>'],
+    ['op-gate-h', 'Quality gate', isGateException(x.gate) ? '<span class="op-toc-v exc">By exception</span>' : x.gate.passed ? '<span class="op-toc-v pass">Pass</span>' : '<span class="op-toc-v fail">Fail</span>'],
     ['op-fit-h', 'Fit', `<span class="op-toc-v">${fit100(x.fit.score)}</span>`],
     ['op-claims-h', 'Claims and records', `<span class="op-toc-v">${num(claimsN)}</span>`],
     ['op-res-h', 'Tool research', R.ran_at ? `<span class="op-toc-v">${num(Object.values(t).reduce((a, b) => a + b, 0))} checked</span>` : '<span class="op-toc-v faint">Not run</span>'],
-    ['op-rel-h', 'Reliability', `<span class="op-toc-v">${num((x.reliability || []).length)}</span>`],
+    ['op-rel-h', 'Reliability', state.status?.reliability?.configured ? `<span class="op-toc-v">${num((x.reliability || []).length)} checked</span>` : '<span class="op-toc-v faint">Not connected</span>'],
   ];
   return `<nav class="card op-toc" aria-label="On this page"><div class="overline">On this page</div><ol>${items.map(([id, l, v]) => `<li><button type="button" data-goto="${id}"><span>${esc(l)}</span>${v}</button></li>`).join('')}</ol></nav>`;
 }
@@ -646,6 +655,18 @@ export async function render(host, { id, query = {} } = {}) {
       });
     });
     sync();
+    // Passed by exception: the exception covers small first asks only, so say so when the amount goes above it.
+    const excNote = $('#op-excnote', form);
+    if (excNote) {
+      const check = () => {
+        const v = parseAmount(form.amount.value.trim() || '');
+        const lim = smallAskLimit;
+        excNote.hidden = !(lim && v && v > lim);
+        if (!excNote.hidden) excNote.innerHTML = `${icon('warn')}<span>This option passed the gate <b>by exception</b>: a first ask of up to ${esc(money(lim))} from a team with little public record. ${esc(money(v))} is above what the exception covers.</span>`;
+      };
+      form.amount.addEventListener('input', check);
+      loadSmallAskLimit().then(check);
+    }
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!choice) return;
