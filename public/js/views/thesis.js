@@ -59,7 +59,7 @@ export async function render(host) {
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => fitConvo()) : null;
   ['.th-head', '.th-steps', '.th-switch'].forEach((sel) => { const el = $(sel, host); if (el) ro?.observe(el); });
   fitConvo(); addEventListener('resize', fitConvo);
-  $('[data-new]', host).addEventListener('click', async () => { if (state.demo) (await import('../demo.js')).stopDemo(); seen = new Set(); await newSession(); toast('New thesis started'); });
+  $('[data-new]', host).addEventListener('click', async () => { if (state.demo) (await import('../demo.js')).stopDemo(); seen = new Set(); await newSession(); toast('New thesis started'); requestAnimationFrame(() => $('#th-input')?.focus()); });
   // The first read is irreversible: it needs a second, deliberate click (or Ctrl/Cmd+Enter) to lock.
   let armed = false;
   const disarm = () => { if (!armed) return; armed = false; const b = $('#th-send'); if (b) { b.classList.remove('is-armed'); b.innerHTML = `${icon('lock')}<span>Record and lock</span>`; } };
@@ -289,7 +289,7 @@ function confirmHtml(c, live) {
     ${folded.length ? `<details class="disclose tm-folded"${live && Object.keys(state.statuses || {}).some((id) => folded.some((o) => o.id === id)) ? ' open' : ''}><summary>${shown.length ? `Add one the tool did not offer: ${folded.length} more in the library` : `${folded.length} other threat model${folded.length === 1 ? '' : 's'} with no overlap with your words`}</summary>${folded.map(optHtml).join('')}</details>` : ''}
     ${live ? `<div class="confirm-actions">${ownFirst
       ? `<button type="button" class="btn primary" id="confirm-own">None fit: use my own chain</button><button type="button" class="btn" id="confirm-go">${icon('check')}Continue with my marks</button>`
-      : `<button type="button" class="btn primary" id="confirm-go">${icon('check')}Continue</button><button type="button" class="btn" id="confirm-own">None fit: use my own chain</button>`}</div>` : ''}
+      : `<button type="button" class="btn primary" id="confirm-go">${icon('check')}Continue</button><button type="button" class="btn" id="confirm-own">None fit: use my own chain</button>`}</div><p class="xs muted confirm-note">A threat model you leave unmarked is left out of the ranking.</p>` : ''}
   </div>`;
 }
 
@@ -447,7 +447,14 @@ function summaryHtml(s) {
   // Money is easy to misread from free text, so the figures read are shown first, with the words they were read from.
   const gsSt = moneyFrom(s, /typical grant/i) || s.statements.filter((x) => x.kind === 'grant_size').at(-1);
   const bdSt = moneyFrom(s, /budget/i) || s.statements.filter((x) => x.kind === 'budget').at(-1);
-  const moneyCheck = (m.typical_grant?.best || m.total_budget) ? `<div class="sum-money" role="note">${icon('info')}<div><b>Check these figures before going on.</b> I read a typical grant of <b>${money(m.typical_grant?.best)}</b> (range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)})${gsSt ? ` from <span class="quote-inline">${esc(gsSt.text)}</span>` : ''}, and a budget of <b>${money(m.total_budget)}</b>${bdSt ? ` from <span class="quote-inline">${esc(bdSt.text)}</span>` : ''}. If either is wrong, type the right figure, for example “typical grant 30k”.</div></div>` : '';
+  // Each figure on its own line with the words it was read from, so a quote's own full stop never runs into the sentence.
+  const tg = m.typical_grant || {};
+  const moneyCheck = (tg.best || m.total_budget) ? `<div class="sum-money" role="note">${icon('info')}<div><b>Check these figures before going on.</b> I read:
+    <ul class="sum-money-list">
+      <li>Typical grant ${tg.best ? `<b>${money(tg.best)}</b>${tg.low != null && tg.high != null ? ` (range ${money(tg.low)} to ${money(tg.high)})` : ''}${gsSt ? ` · from <span class="quote-inline">${esc(gsSt.text)}</span>` : ''}` : '<span class="muted">not given yet</span>'}</li>
+      <li>Budget ${m.total_budget ? `<b>${money(m.total_budget)}</b>${bdSt ? ` · from <span class="quote-inline">${esc(bdSt.text)}</span>` : ''}` : '<span class="muted">not given</span>'}</li>
+    </ul>
+    If either is wrong, type the right figure, for example “typical grant 30k”.</div></div>` : '';
   return `${moneyCheck}<div class="sum-grid">
     <div><div class="overline">You want to change</div>${q('goal')}</div>
     <div><div class="overline">How it goes wrong, in your words</div>${q('worry')}</div>

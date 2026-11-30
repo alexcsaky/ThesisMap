@@ -419,10 +419,11 @@ export async function render(host, { query = {} } = {}) {
   const loadSaved = () => { try { return JSON.parse(localStorage.getItem(SAVED_KEY) || '[]'); } catch { return []; } };
   const storeSaved = (list) => { try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch { /* storage unavailable */ } };
   let saved = loadSaved();
-  let activeCustom = null;
+  // A saved view named in the URL (cv) stays selected across a reload, as long as it still exists in this browser.
+  let activeCustom = q.cv && saved.some((x) => x.id === q.cv) ? q.cv : null;
 
   function syncUrl() {
-    const qs = { view: viewId, ...filters };
+    const qs = { view: viewId, ...filters, ...(activeCustom ? { cv: activeCustom } : {}) };
     const def = VIEW[viewId].sort;
     if (sortKey !== def[0] || sortDir !== def[1]) { qs.sort = sortKey; qs.dir = sortDir; }
     history.replaceState(null, '', href('pipeline', null, qs));

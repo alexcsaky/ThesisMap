@@ -441,6 +441,17 @@ export async function render(host, { query }) {
   const goal = nodes.find((n) => n.kind === 'belief' && n.statement_kind === 'goal')?.id;
   select(start && byId.has(start) ? start : goal && byId.has(goal) ? goal : null);
   if (start && byId.has(start)) requestAnimationFrame(() => focusNode(start, true));
+  // An option asked for by "Show on the map" that the map does not draw (it draws the top of the shortlist): say so,
+  // rather than quietly opening on the goal as if it were there.
+  else if (start && start.startsWith('o:')) {
+    const oid = start.slice(2);
+    const o = [...(r?.shortlist || []), ...(r?.gate_failed_close || [])].find((x) => x.id === oid);
+    const title = o?.opportunity?.title || 'This option';
+    const note = document.createElement('div');
+    note.className = 'callout info mp-missing'; note.setAttribute('role', 'status');
+    note.innerHTML = `${icon('info')}<div><b>${esc(title)} is not drawn on the map.</b> The map shows the top of your shortlist, so it stays readable. Its paths are listed on its own page under “How it connects”. <a href="${esc(href('pipeline', oid))}">Back to the option</a></div>`;
+    const head = host.querySelector('.page-head'); if (head) head.after(note); else host.prepend(note);
+  }
 
   host.insertAdjacentHTML("beforeend", "<p id=\"map-node-help\" class=\"sr-only\">Enter traces this node’s paths and shows them beside the map. Arrow keys move between nodes; Escape clears.</p>");
   return () => { ro.disconnect(); cancelAnimationFrame(raf); document.removeEventListener('keydown', onKey); };

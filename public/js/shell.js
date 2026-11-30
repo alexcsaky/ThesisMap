@@ -166,7 +166,8 @@ export function mountShell() {
   $('#collapse-btn').addEventListener('click', () => setCollapsed(!$('#app').classList.contains('is-collapsed')));
   setCollapsed(store.get('thesismap.sidebar') === 'collapsed', false);
   document.addEventListener('keydown', globalKeys);
-  window.addEventListener('hashchange', route);
+  // A route change (link, Back, Forward) closes any overlay first, so its scrim never covers the next screen.
+  window.addEventListener('hashchange', () => { closePalette(); closeHelp(); route(); });
   onChange(() => { renderSidebar(); renderTopbar(); });
   applyTheme();
   renderSidebar();
