@@ -199,3 +199,4 @@
 @media (max-width: 760px) { .done-row { flex-wrap: wrap; } .done-row .done-go { margin-left: 26px; } }
 .sum-money-list { margin: 4px 0 6px 18px; padding: 0; }
 .sum-money-list li { margin: 2px 0; }
+.confirm-note { margin-top: 10px; }
