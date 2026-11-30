@@ -42,3 +42,4 @@
 - 02:20 Welcome: a quiet link for grantmaking software ("the same engine as /api/v1 endpoints") to Data and connections, so the integration story is visible from the first screen.
 - 02:21 Data and connections: the optional services row fills its width (two columns) instead of leaving an empty third.
 - 02:22 Tool research: "partly supported" verdicts that rest on a record of work the applicant cites (not of the applicant) carry an "about cited work" badge, and the summary counts them ("5 of the 7 'partly supported' are public records of work the applicant cites").
+- 02:22 Compare drawer: a closing date and "No deadline" share one style, with the time left under the date.

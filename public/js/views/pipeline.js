@@ -316,7 +316,7 @@ async function openCompare(ids) {
       ${row('Ask', cols.map((x) => `<b class="tnum">${ask(x)}</b>`))}
       ${row('Verified records', cols.map((x) => (verifiedN(x) ? `<span class="badge verified">${icon('check')}${num(verifiedN(x))} verified</span>` : '<span class="pl-sub">None</span>')))}
       ${row('Tool research', cols.map((x) => { const t = tally(x); return t ? T.filter(([k]) => t[k]).map(([k, cls, l]) => `<span class="badge ${cls}">${num(t[k])} ${l}</span>`).join(' ') : '<span class="pl-sub">Not researched</span>'; }))}
-      ${row('Closes', cols.map((x) => (x.opportunity.closes_at ? esc(fmtDate(x.opportunity.closes_at)) : '<span class="pl-sub">No deadline</span>')))}
+      ${row('Closes', cols.map((x) => (x.opportunity.closes_at ? `${esc(fmtDate(x.opportunity.closes_at))}<div class="pl-sub">${esc(relTime(x.opportunity.closes_at))}</div>` : '<span class="muted">No deadline</span>')))}
     </tbody></table></div>
     <p class="pl-sub" style="margin-top:12px">Hover a check for its reason. Tool research is never called verified; only platform records are.</p>`;
   $$('[data-go]', d).forEach((a) => a.addEventListener('click', () => close()));

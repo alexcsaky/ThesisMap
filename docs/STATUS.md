@@ -118,7 +118,7 @@ Defaults were chosen so work could carry on.
   - The goal statement does not feed into fit, so a goal about audits and compute governance did not pull those options forward.
 - **A7. Engine findings from the overnight rehearsal** (a reviewer playing someone who builds automated grantmaking software). Not changed here, for the same reason:
   - Keyword matches decide "Addresses" (an animal-welfare purchase study sits on a scheming step). The Console now shows the keywords under each Pipeline row; Claude tagging would fix the cause.
-  - "Partly supported" is often earned by a public record of a paper the applicant cites that does not name the applicant.
+  - "Partly supported" is often earned by a public record of a paper the applicant cites that does not name the applicant. The Console now marks these "about cited work" and counts them.
   - A claim that is only a GitHub link is marked "No checkable reference in the claim".
   - The back-test scores the gate without the small-ask exception; the Console says so, and that those grants delivered at about the base rate (22 of 38). A back-test run with the exception would settle it.
   - `/api/v1/match` misses close paraphrases ("deceive their developers to avoid being shut down" scores 0) and gives no "no match" signal for worries outside the library.
