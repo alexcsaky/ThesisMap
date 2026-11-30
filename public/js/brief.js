@@ -45,6 +45,7 @@ export async function renderBrief(main, id) {
   if (stale()) return;
   ctx.persona = persona; ctx.config = cfg;
 
+  buildStepRefs(s);
   main.innerHTML = `<div class="brief view-in" id="brief">
     ${titlePage(s)}
     <div class="brief-grid">
@@ -201,7 +202,9 @@ function s1(s) {
     const st = s.statements.filter((x) => x.kind === k);
     if (!st.length) return '';
     const inf = marginInferences(s, st);
-    return passage(`<h3 class="sub">${esc(label)}</h3>${st.map((x) => `<blockquote class="pull"><p>${q(x.text)}</p><footer>${esc(fmtTime(x.at))}${x.ref?.choice && x.text.length < 40 ? ' · chosen from the options offered' : ''}${x.ref?.template ? ` · on ${esc(tname(x.ref.template))}` : ''}</footer></blockquote>`).join('')}`, inf);
+    return passage(`<h3 class="sub">${esc(label)}</h3>${st.map((x) => (x.ref?.choice && x.text.length < 40
+      ? `<p class="chosen sans"><span class="label">Chose</span> ${q(x.text)}${x.ref?.step && state.stepRefs?.[`${x.ref.template}:${x.ref.step}`] ? ` <span class="faint">on <a href="#${state.stepRefs[`${x.ref.template}:${x.ref.step}`].id}">${esc(state.stepRefs[`${x.ref.template}:${x.ref.step}`].label)}</a></span>` : x.ref?.template ? ` <span class="faint">on ${esc(tname(x.ref.template))}</span>` : ''} <span class="faint">· from the options offered, ${esc(fmtTime(x.at))}</span></p>`
+      : `<blockquote class="pull"><p>${q(x.text)}</p><footer>${esc(fmtTime(x.at))}${x.ref?.template ? ` · on ${esc(tname(x.ref.template))}` : ''}</footer></blockquote>`)).join('')}`, inf);
   }).join('');
   return intro + blocks;
 }
@@ -226,8 +229,7 @@ function s2(s) {
   const rejected = s.funder.templates.filter((t) => t.status === 'rejected');
   const intro = passage(`<p class="lede">Your account matches ${words(kept.length)} of the ${words(lib.templates.length)} threat models in the ThesisMap library. Each is set out below as its standard argument, step by step, with your position on each step you were asked about. The steps are what the options in this brief are matched against.</p>`,
     rejected.length ? `<div class="inference"><span class="label">Set aside</span>You said ${rejected.map((t) => `<b>${esc(tname(t.id))}</b>`).join(', ')} does not fit, so it carries no weight.</div>` : '');
-  state.stepRefs = {};
-  kept.forEach((ft, ti) => (lib.templateById[ft.id]?.steps || []).forEach((st, si) => { state.stepRefs[`${ft.id}:${st.id}`] = { id: stepAnchor(ft.id, st.id), label: `§2.${ti + 1}, step ${si + 1}` }; }));
+  buildStepRefs(s);
   const body = kept.map((ft, ti) => {
     const t = lib.templateById[ft.id];
     if (!t) return passage(`<h3 class="sub">${esc(tname(ft.id))}</h3><p>Your own chain of reasoning.</p>`);
@@ -247,6 +249,13 @@ function s2(s) {
       <ol class="argument">${steps}</ol>`, margin);
   }).join('');
   return intro + body;
+}
+
+// Step numbers for cross-references (§2.1, step 3), built before any section renders.
+function buildStepRefs(s) {
+  const lib = state.library;
+  state.stepRefs = {};
+  s.funder.templates.filter((t) => t.status !== 'rejected').forEach((ft, ti) => (lib.templateById[ft.id]?.steps || []).forEach((st, si) => { state.stepRefs[`${ft.id}:${st.id}`] = { id: stepAnchor(ft.id, st.id), label: `§2.${ti + 1}, step ${si + 1}` }; }));
 }
 
 // ---------- 3. Where you depart ----------

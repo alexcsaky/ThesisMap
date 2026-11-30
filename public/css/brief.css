@@ -532,3 +532,6 @@ a.inline-url { font-family: var(--sans); font-style: normal; font-size: .85em; }
 .pull p, .epigraph p, .sealed blockquote p, blockquote.applicant p, .ev-text, .cl-quote, .sd-open { overflow-wrap: anywhere; unicode-bidi: plaintext; }
 b.over, .over { color: var(--fail); }
 .dec-amt[aria-invalid="true"] { border-bottom-color: var(--fail); }
+
+.chosen { font-size: var(--fs-s); margin: .2rem 0 .8rem; color: var(--ink); }
+.chosen .label { margin-right: .4rem; }
