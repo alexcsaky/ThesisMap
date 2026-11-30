@@ -60,3 +60,4 @@
 - **Mon 30 Nov 05:11 PST** · Laptop size (1366×768) checked: on short screens the crux card clamps the standard view behind 'Read the whole argument' so its source stays in view; results map fits. Keyboard flows re-checked. Stray list bullets stripped from quoted applicant text.
 - **Mon 30 Nov 05:15 PST** · The camera follows answers only while they shape the argument (aims, story, cruxes); for money, limits and corrections it keeps the threat models and steps in view.
 - **Mon 30 Nov 05:19 PST** · The question dock fades its lower edge while there is more to scroll to (pushback sources on small screens).
+- **Mon 30 Nov 05:24 PST** · Gate headline says 'one check waived' or 'on tool research' beside 'Passed'. `npm run walkthrough` added. From here to 06:30: low-risk polish only; second comprehension test running.
