@@ -38,6 +38,8 @@ export async function render(host, { query }) {
   const map = r?.map || { nodes: [], edges: [] };
   const nodes = map.nodes;
   const edges = map.edges;
+  // Each option's strongest path (the one its fit rests on): drawn firmer than its other paths, so a trace reads clearly.
+  const bestStep = new Map([...(r?.shortlist || []), ...(r?.gate_failed_close || [])].map((x) => { const p = x.fit?.paths?.[0]; return [`o:${x.id}`, p ? `s:${p.template}:${p.step}` : null]; }));
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const items = new Map([...(r?.shortlist || []), ...(r?.gate_failed_close || [])].map((x) => [x.id, x]));
   const cols = COLS.map((c, i) => ({ ...c, nodes: nodes.filter((n) => n.col === i) }));
@@ -218,8 +220,9 @@ export async function render(host, { query }) {
       const x2 = b.x;
       const y2 = b.y + Math.min(b.h / 2, 28);
       const dx = Math.max(24, (x2 - x1) * 0.5);
-      const tip = e.kind === 'matched' ? `Matched on: ${(e.phrases || []).join(', ')}` : e.kind === 'addresses' ? `Via ${e.intervention || 'an intervention'}` : e.kind === 'position' ? 'Your answer on this step' : 'Step in this threat model';
-      paths += `<path class="edge e-${e.kind}" data-i="${i}" d="M${x1.toFixed(1)},${y1.toFixed(1)} C${(x1 + dx).toFixed(1)},${y1.toFixed(1)} ${(x2 - dx).toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}"><title>${esc(tip)}</title></path>`;
+      const tip = e.kind === 'matched' ? `Matched on: ${(e.phrases || []).join(', ')}` : e.kind === 'addresses' ? `Via ${e.intervention || 'an intervention'}${bestStep.get(e.to) === e.from ? ' (the path its fit rests on)' : ''}` : e.kind === 'position' ? 'Your answer on this step' : 'Step in this threat model';
+      const isBest = e.kind === 'addresses' && bestStep.get(e.to) === e.from;
+      paths += `<path class="edge e-${e.kind}${e.kind === 'addresses' ? (isBest ? ' best' : ' minor') : ''}" data-i="${i}" d="M${x1.toFixed(1)},${y1.toFixed(1)} C${(x1 + dx).toFixed(1)},${y1.toFixed(1)} ${(x2 - dx).toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}"><title>${esc(tip)}</title></path>`;
       ends += `<circle class="port" data-i="${i}" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="2.25"/>`;
     });
     svg.innerHTML = `<g class="edges">${paths}</g><g class="ports">${ends}</g>`;

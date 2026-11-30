@@ -174,3 +174,5 @@
 .mp-phrases .quote-inline:first-child { margin-left: 4px; }
 @media (max-width: 680px), (hover: none) { .mp-keys { display: none; } }
 @media (max-width: 680px) { .mp-empty-opts { display: none; } }
+.map-canvas.has-sel .edge.on.minor { stroke: var(--accent-line); stroke-width: 1; opacity: .7; }
+.map-canvas.has-sel .edge.on.best { stroke-width: 2; }
