@@ -27,11 +27,13 @@ const PUB = join(ROOT, 'public');
 const OPP_FILE = join(ROOT, 'data', 'opportunities.json');
 const PLANS = JSON.parse(readFileSync(join(ROOT, 'data', 'library', 'gap-plans.json'), 'utf8'));
 
-let oppCache = { mtime: 0, data: null };
+// Keyed on the file's modification time, but loaded whenever nothing is loaded yet: some hosts give every file an
+// mtime of 0, which must not read as "already loaded".
+let oppCache = { mtime: null, data: null };
 function publicOpportunities() {
   if (!existsSync(OPP_FILE)) return { generated_at: null, opportunities: [], sources: {} };
   const m = statSync(OPP_FILE).mtimeMs;
-  if (m !== oppCache.mtime) {
+  if (oppCache.data === null || m !== oppCache.mtime) {
     const d = JSON.parse(readFileSync(OPP_FILE, 'utf8'));
     for (const o of d.opportunities) o._ivs = classifyOpportunity(o);
     oppCache = { mtime: m, data: d };
