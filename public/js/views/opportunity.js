@@ -195,7 +195,7 @@ function gateHtml(x) {
   const g = x.gate;
   // When no earlier verified grant exists, the "largest verified funding" behind the proportion check is this project's own platform funding.
   const sgs = x.opportunity.signals || {};
-  const ownFundingOnly = !(sgs.prior_grants || []).some((v) => v.status === 'verified' && v.amount) && (sgs.platform_funding || []).some((v) => v.status === 'verified' && v.amount && v.kind !== 'origin');
+  const ownFundingOnly = !(sgs.prior_grants || []).some((v) => v.status === 'verified' && v.amount) && (sgs.platform_funding || []).some((v) => v.status === 'verified' && v.amount && !v.pending && v.kind !== 'origin');
   const checks = g.checks.map((c) => {
     // A pass granted by the small-ask rule (no record, small first ask) is shown as an exception, in amber.
     const exception = c.id === 'track' && c.result === 'pass' && !(c.evidence || []).length && /little public record/i.test(c.reason || '');
@@ -210,7 +210,7 @@ function gateHtml(x) {
     return `<li class="${checkCls(c.result)}"><span class="ic" aria-hidden="true">${icon(CHECK_ICON[c.result] || 'minus')}</span><div>
       <div class="op-checkhead"><span class="lbl">${esc(checkName(c))}</span><span class="op-checkres ${checkCls(c.result)}">${esc(STATUS_WORD[c.result] || c.result)}</span></div>
       <div class="why">${esc(c.reason)}${c.source_url ? ` ${srcLink(c.source_url)}` : ''}</div>
-      ${c.id === 'absorb' && ownFundingOnly ? `<div class="op-exc-note">${icon('info')}<span>The verified funding here is money already given to this same project on the platform, not an earlier grant the team has handled.</span></div>` : ''}
+      ${c.id === 'absorb' && ownFundingOnly && /largest verified funding/i.test(c.reason || '') ? `<div class="op-exc-note">${icon('info')}<span>The verified funding here is money already given to this same project on the platform, not an earlier grant the team has handled.</span></div>` : ''}
       ${ev ? `<ul class="op-evlist" aria-label="Evidence">${ev}</ul>` : ''}
     </div></li>`;
   }).join('');
