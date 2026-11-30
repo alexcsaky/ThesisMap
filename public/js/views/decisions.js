@@ -147,7 +147,7 @@ function summaryHtml(s) {
       <div class="foot">${budget ? `${esc(money(Math.max(0, budget - committed)))} left` : ''}${maybeAmt ? ` · ${esc(money(maybeAmt))} more marked maybe` : ''}</div>` : '<div class="foot">No budget stated in this thesis</div>'}</div>
     <div class="kpi"><div class="label">Shortlist reviewed</div>
       <div class="figure">${lastShown ? num(reviewed) : '—'}${lastShown ? `<small>of ${num(lastShown.ids?.length || 0)}</small>` : ''}</div>
-      <div class="foot">${lastShown ? `Of the options last shown, ${esc(relTime(lastShown.at))}` : 'Shown after your first read'}</div></div>
+      <div class="foot">${lastShown ? `Of the options last shown, ${esc(relTime(lastShown.at))}` : s.first_read ? '<a href="#/pipeline">Open the shortlist</a> to start' : 'Shown after your first read'}</div></div>
   </div>`;
 }
 
