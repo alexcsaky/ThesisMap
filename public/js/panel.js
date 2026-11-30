@@ -267,7 +267,7 @@ export function firstReadHtml(state) {
     <blockquote class="said big">${esc(c.first_read.text)}</blockquote>
     <p class="sec-note">Recorded before you saw any recommendation. It cannot be edited.</p>
     ${c.amount_note ? `<p>${esc(c.amount_note)}</p>` : ''}
-    <section class="sec"><h3>Where you and the tool agree</h3><p class="sec-note">Kinds of work in both your first read and the shortlist. Marked “in your first read” on the map.</p>${li(c.agree)}</section>
+    <section class="sec"><h3>Where you and the tool agree</h3><p class="sec-note">Kinds of work in both your first read and the shortlist. This comparison also sits at the head of the options on the map, so it stays in view against the tool's choices.</p>${li(c.agree)}</section>
     <section class="sec"><h3>The tool suggests, you did not mention</h3><p class="sec-note">Each addresses a step in your threat models.</p>${li(c.tool_only, false)}</section>
     <section class="sec"><h3>You mentioned, the tool does not shortlist</h3>${li(c.funder_only, true)}</section>
     <section class="sec"><h3>Specific projects you named</h3>${c.named.length ? `<ul class="claims">${c.named.map((x) => `<li><b>${esc(x.title)}</b> <span class="muted">(matched on ${esc(x.matched_on)})</span><br>${esc(x.why)}</li>`).join('')}</ul>` : '<p class="empty">No specific open listing matched the projects or organisations you named.</p>'}</section>

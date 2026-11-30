@@ -634,9 +634,22 @@ export function ensureVisible(id, { centre = false } = {}) {
   const sx = x + n.x * k, sy = y + n.y * k, sw = n.w * k, sh = n.h * k;
   const inView = sx >= I.left && sx + sw <= I.w - I.right && sy >= I.top && sy + sh <= I.h - I.bottom;
   if (inView && !centre) return;
-  const kk = Math.max(k, 0.7);
   const aw = I.w - I.left - I.right, ah = I.h - I.top - I.bottom;
-  animateView({ k: kk, x: I.left + aw / 2 - (n.x + n.w / 2) * kk, y: I.top + Math.min(ah / 2, Math.max(60, ah / 2)) - (n.y + n.h / 2) * kk });
+  if (centre || k < 0.5) {
+    const kk = Math.max(k, 0.7);
+    animateView({ k: kk, x: I.left + aw / 2 - (n.x + n.w / 2) * kk, y: I.top + ah / 2 - (n.y + n.h / 2) * kk });
+    return;
+  }
+  // the smallest move that brings the place into view, so the map does not lurch
+  const pad = 24;
+  let dx = 0, dy = 0;
+  if (sw + 2 * pad > aw) dx = I.left + pad - sx;
+  else if (sx < I.left + pad) dx = I.left + pad - sx;
+  else if (sx + sw > I.w - I.right - pad) dx = I.w - I.right - pad - (sx + sw);
+  if (sh + 2 * pad > ah) dy = I.top + pad - sy;
+  else if (sy < I.top + pad) dy = I.top + pad - sy;
+  else if (sy + sh > I.h - I.bottom - pad) dy = I.h - I.bottom - pad - (sy + sh);
+  animateView({ k, x: x + dx, y: y + dy });
 }
 
 // ---------------------------------------------------------------- minimap
