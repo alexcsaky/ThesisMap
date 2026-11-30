@@ -483,3 +483,4 @@ a.xref:hover { text-decoration: underline; }
 }
 @keyframes sheet { from { transform: translateY(30%); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (max-width: 760px) { body.sheet-open .brief-bar { display: none; } }
+@media (max-width: 640px) { table.data td > * { justify-self: start; } }
