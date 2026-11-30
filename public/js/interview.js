@@ -286,7 +286,11 @@ function inferencesHtml(s) {
 // ---------- events ----------
 function wireCurrent() {
   $('#iv-watch', root)?.addEventListener('click', () => playDemo());
-  $('#iv-resume', root)?.addEventListener('click', () => playDemo({ resume: true }));
+  $('#iv-resume', root)?.addEventListener('click', () => {
+    // Never throw away what the reader has started typing.
+    if ($('#iv-input', root)?.value.trim()) { const err = $('#iv-err', root); if (err) err.textContent = 'There is an answer in the box. Send it, or clear the box to let the fictional funder carry on.'; return; }
+    playDemo({ resume: true });
+  });
   const form = $('#iv-form', root);
   const input = $('#iv-input', root);
   // While the fictional funder is answering, the box is theirs: the reader's typing and clicks do nothing.
