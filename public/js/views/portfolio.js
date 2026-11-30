@@ -130,7 +130,7 @@ export async function render(host) {
   const highlight = (id, on) => { $$(`[data-id="${CSS.escape(id)}"]`, host).forEach((el) => el.classList.toggle('hl', on)); bar?.classList.toggle('has-hl', on); };
   function showTip(seg) {
     const it = seg.dataset.id ? itemById.get(seg.dataset.id) : null;
-    tip.innerHTML = it ? `<div class="pf-tip-t">${it.rank ? `<span class="pf-tip-r">#${it.rank}</span>` : ''}${esc(it.title)}</div><div class="pf-tip-m"><b>${esc(moneyFull(it.amount))}</b> · ${esc(pct(share(it.amount)))} of the budget · fit ${fit100(it.fit)}</div><div class="pf-tip-s">${esc(it.where.template)}: ${esc(it.where.step)}</div>`
+    tip.innerHTML = it ? `<div class="pf-tip-t">${it.rank ? `<span class="pf-tip-r">#${it.rank}</span>` : ''}${esc(it.title)}</div><div class="pf-tip-m"><b>${esc(moneyFull(it.amount))}</b> · ${esc(pct(share(it.amount)))} of the budget · fit ${fit100(it.fit)}</div><div class="pf-tip-s">${esc(it.rests?.template_name || it.where.template)}: ${esc(it.rests?.step_label || it.where.step)}</div>`
       : `<div class="pf-tip-t">Unallocated</div><div class="pf-tip-m"><b>${esc(moneyFull(pf.remaining))}</b> · ${esc(pct(share(pf.remaining)))} of the budget</div>`;
     tip.hidden = false;
     const w = wrap.getBoundingClientRect();
