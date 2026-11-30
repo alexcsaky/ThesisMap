@@ -75,9 +75,11 @@ function paintThread() {
   const s = state.session;
   const lt = lastTool();
   const thread = $('#thread');
-  thread.innerHTML = s.turns.map((t) => turnHtml(t, t === lt).replace('class="turn ', `class="${shownTurns.has(`${s.id}:${t.id}`) || firstPaint ? 'old ' : ''}turn `)).join('') + (s.stage === 'results' ? completeHtml() : '');
+  const intro = s.turns.some((t) => t.role === 'funder') ? '' : introHtml();
+  thread.innerHTML = intro + s.turns.map((t) => turnHtml(t, t === lt).replace('class="turn ', `class="${shownTurns.has(`${s.id}:${t.id}`) || firstPaint ? 'old ' : ''}turn `)).join('') + (s.stage === 'results' ? completeHtml() : '');
   s.turns.forEach((t) => shownTurns.add(`${s.id}:${t.id}`));
   wireConfirm();
+  $('#intro-demo')?.addEventListener('click', () => $('#btn-demo').click());
   thread.scrollTop = thread.scrollHeight;
 }
 
@@ -137,6 +139,21 @@ function summaryHtml() {
       ${s.funder.templates.map((t) => `${esc(templateName(t.id))}: <b>${esc(t.status.replace('_', ' '))}</b>`).join(' · ')}<br>
       Typical grant ${money(m.typical_grant?.best)} (range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)}); total budget ${money(m.total_budget)}<br>
       Filters: ${esc((c.applied || []).join('; ') || 'none')}</div></div></div>`;
+}
+
+function introHtml() {
+  const st = state.status;
+  const n = st?.data?.count;
+  return `<div class="intro old turn">
+    <p class="intro-lede">ThesisMap draws up your giving mandate in your own words, challenges it where it departs from the consensus view, and seals your first instinct before showing you anything. Only then does it run diligence on ${n ? `<b class="num">${n}</b> open funding opportunities` : 'the open funding opportunities'} from Manifund and grantmaking.ai.</p>
+    <ol class="intro-steps">
+      <li><span><b>Mandate.</b> What you want to change, how AI goes wrong, ticket size, constraints. Any question can be skipped.</span></li>
+      <li><span><b>Challenge.</b> Where you depart from the standard argument, you see who argues it and record dissent.</span></li>
+      <li><span><b>Pre-commitment.</b> What you would fund today, sealed and time-stamped.</span></li>
+      <li><span><b>Diligence.</b> A pipeline, a committee paper per option, an allocation stress-tested.</span></li>
+    </ol>
+    <div class="intro-foot"><button type="button" class="btn" id="intro-demo">Watch a fictional funder do it</button><span class="plain">About a minute, through the same API.</span></div>
+  </div>`;
 }
 
 function completeHtml() {
