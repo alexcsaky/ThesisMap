@@ -66,6 +66,13 @@ export async function render(host) {
       return;
     }
     armed = false;
+    // A typed "skip" (or "that's it", "idk", "n/a"...) where a Skip chip is on offer means the chip, not a statement to keep
+    // as the funder's words; likewise "looks right" at the summary. Anything longer is sent as typed.
+    const chips = ((state.session && lastTool(state.session))?.chips || []).map((c) => c.choice);
+    const stage = state.session?.stage;
+    const norm = t.toLowerCase().replace(/[’']/g, "'").replace(/[.!]+$/, '').trim();
+    if (stage !== 'first_read' && chips.includes('skip') && /^(skip|skip it|skip this|idk|i don't know|dunno|n\/a|na|none|nothing|nothing to add|nothing else|no more|that's it|thats it|nah,? that'?s it|nope,? that'?s it|no constraints|prefer not to say)$/.test(norm)) { send({ choice: 'skip' }); return; }
+    if (stage === 'summary' && chips.includes('ok') && /^(looks right|looks good|that's right|thats right|correct|yes|ok|okay|fine|all good|that's it|thats it)$/.test(norm)) { send({ choice: 'ok' }); return; }
     send({ text: t });
   });
   $('#th-input', host).addEventListener('input', disarm);
