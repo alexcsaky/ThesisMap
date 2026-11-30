@@ -31,7 +31,8 @@ Before the demo, consider clearing earlier runs from the shelf: they live in `da
 - `GET /api/sessions`: each row keeps its fields and gains `opening` (the funder's goal statement, verbatim), `first_read_at`, `templates` and `updated_at` (`src/shelf.js`, tested in `test/shelf.test.js`).
 - The static server serves `.woff2`, `.png`, `.txt` and `.md` with the right types.
 - Responses are gzipped when the client asks for it (`src/compress.js`, tested in `test/compress.test.js`): the results payload drops from about 450 KB to 75 KB, which matters on poor wifi. Bodies and shapes are unchanged; clients that do not send `Accept-Encoding: gzip` get exactly what they got before.
-- Nothing else in `src/`, `config/` or `data/` changed. `npm test`: 33 tests pass.
+- A malformed request path (for example `//` with a Host that has a port) used to throw outside the request handler and stop the server; the URL is now parsed with a fixed base inside a guard (`src/server.js`, tested in `test/server-robust.test.js`, which fails on the old code).
+- Nothing else in `src/`, `config/` or `data/` changed. `npm test`: 34 tests pass.
 
 ## Front end
 

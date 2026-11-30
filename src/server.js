@@ -256,7 +256,9 @@ createServer(async (req, res) => {
     res.writeHead(401, { 'www-authenticate': 'Basic realm="ThesisMap", charset="UTF-8"', 'content-type': 'text/plain' });
     return res.end('ThesisMap: sign in with the password you were given (any user name).');
   }
-  const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  // A malformed path (for example "//") or Host header must not take the server down.
+  let url;
+  try { url = new URL(req.url, 'http://localhost'); } catch { return send(res, 400, 'Bad request', 'text/plain'); }
   try {
     if (url.pathname.startsWith('/api/')) {
       for (const r of routes) {
