@@ -97,7 +97,7 @@ export async function render(host) {
 
     <div class="pf-grid">
       <section class="card pf-spread" aria-labelledby="pf-spread-h">
-        <div class="card-head"><h2 id="pf-spread-h">Spread across steps</h2><span class="sub">Amount on each step it mainly addresses</span></div>
+        <div class="card-head"><h2 id="pf-spread-h">Spread across steps</h2><span class="sub">Each grant counted at its strongest single match, before your threat-model weights (elsewhere an option sits at the step its fit rests on)</span></div>
         <div class="card-body">${spread.length ? groups.map((g) => `<div class="pf-group">
             <div class="pf-group-h"><span class="pf-group-t">${esc(g.template || 'Other')}</span><span class="pf-group-v">${esc(money(g.total))} · ${esc(pct(g.total / Math.max(1, pf.allocated)))}</span></div>
             ${g.rows.map((s) => `<div class="pf-row" tabindex="0" data-key="${esc(s.key)}" aria-label="${esc(`${s.step}: ${moneyFull(s.amount)}, ${pct(s.amount / Math.max(1, pf.allocated))} of the allocation${s.grants.length ? `, ${plural(s.grants.length, 'grant')}` : ''}`)}">
