@@ -28,7 +28,10 @@ function flipState(st) {
   return ['agree', 'emphasised', 'unanswered'].includes(st) ? 'depart' : 'agree';
 }
 
-export function buildPortfolio(ranked, funder, templates) {
+// opts.waiverCap (additive, default off): an opportunity that passed the track-record check only by the small-ask
+// waiver (no verified signal) is sized at no more than the waiver ceiling, so the allocation stays within what
+// diligence actually tested. Without the option the allocation is exactly as before.
+export function buildPortfolio(ranked, funder, templates, opts = {}) {
   const cfg = rankingConfig();
   const pc = cfg.portfolio;
   const G = funder.money?.typical_grant?.best || null;
@@ -43,8 +46,11 @@ export function buildPortfolio(ranked, funder, templates) {
       if (min <= G) amount = Math.min(ideal, Math.max(min, G));
       else { amount = Math.min(min, G * 2); co = amount < min; }
     } else amount = min || G;
+    let capped = false;
+    const lim = cfg.gate.small_ask_without_record_usd;
+    if (opts.waiverCap && lim && amount > lim && !(r.gate.verified_signals || []).length && r.gate.checks.some((c) => c.id === 'track' && c.result === 'pass')) { amount = Math.max(min || 0, lim); capped = true; }
     const key = r.fit.paths[0] ? `${r.fit.paths[0].template}:${r.fit.paths[0].step}` : 'none';
-    return { r, o, amount, co, key, others: othersLikely(o) };
+    return { r, o, amount, co, key, others: othersLikely(o), capped };
   }).filter((c) => c.amount);
 
   const chosen = [];
@@ -94,7 +100,7 @@ export function buildPortfolio(ranked, funder, templates) {
   return {
     status: 'ok', budget: B, budget_source: funder.money?.total_budget ? 'your stated budget' : '10 × your typical grant (no budget given)',
     allocated: B - remaining, remaining,
-    items: chosen.map((c) => ({ id: c.r.id, title: c.o.title, source_url: c.o.source_url, amount: c.amount, co_funding_needed: c.co, fit: c.r.fit.score, value: c.value, others_likely: c.others, step: c.key })),
+    items: chosen.map((c) => ({ id: c.r.id, title: c.o.title, source_url: c.o.source_url, amount: c.amount, ...(opts.waiverCap ? { capped_by_waiver: c.capped } : {}), co_funding_needed: c.co, fit: c.r.fit.score, value: c.value, others_likely: c.others, step: c.key })),
     spread, scenarios: scenarios.sort((a, b) => a.holds / Math.max(1, a.of) - b.holds / Math.max(1, b.of)),
     method: `Greedy allocation: value = fit × (1 − ${pc.others_fund_discount} × chance others fund it) × ${pc.diversity_decay}^(grants already on the same step). Robustness: a grant "holds" if its fit falls by less than ${Math.round(pc.robustness_drop * 100)}%.`,
   };

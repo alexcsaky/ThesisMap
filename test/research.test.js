@@ -99,3 +99,24 @@ test('sensitivity re-scores any ranked item under the same belief reversals as t
     for (const c of sc.changes) assert.equal(sens.items[c.id][k].to, c.to);
   }
 });
+
+test('waiver-capped portfolio keeps waived passes within the small-ask ceiling, and the default is unchanged', async () => {
+  const s = await runPersona();
+  const opps = JSON.parse(readFileSync('data/opportunities.json', 'utf8')).opportunities.map((o) => ({ ...o, _ivs: classifyOpportunity(o) }));
+  const tm = sessionTemplates(s);
+  const funder = { ...s.funder, _templateById: Object.fromEntries(tm.map((t) => [t.id, t])) };
+  const ranked = rank(opps, funder);
+  const base = buildPortfolio(ranked, funder, tm);
+  const again = buildPortfolio(ranked, funder, tm, {});
+  assert.deepEqual(again, base);
+  assert.ok(!('capped_by_waiver' in base.items[0]));
+  const capped = buildPortfolio(ranked, funder, tm, { waiverCap: true });
+  const lim = JSON.parse(readFileSync('config/ranking.json', 'utf8')).gate.small_ask_without_record_usd;
+  const byId = Object.fromEntries(ranked.shortlist.map((r) => [r.id, r]));
+  for (const it of capped.items) {
+    const g = byId[it.id].gate;
+    const waived = !(g.verified_signals || []).length && g.checks.some((c) => c.id === 'track' && c.result === 'pass');
+    if (waived) assert.ok(it.amount <= Math.max(lim, byId[it.id].opportunity.amount?.min || 0), `${it.title} capped`);
+  }
+  assert.ok(capped.allocated <= capped.budget);
+});

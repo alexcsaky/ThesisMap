@@ -6,11 +6,12 @@ import { state, loadResults, templateName, stepLabel, decisionFor } from '../sta
 
 let el = null;
 let pick = null; // index of the selected scenario
+let capWaived = false; // show the allocation with waived passes sized within the waiver ceiling
 let sid = null; // session the view state belongs to
 
 export function render(root, params = []) {
   el = root;
-  if (sid !== state.session?.id) { sid = state.session?.id; pick = null; }
+  if (sid !== state.session?.id) { sid = state.session?.id; pick = null; capWaived = false; }
   const m = /^s(\d+)$/i.exec(params[0] || '');
   if (m) pick = Number(m[1]) - 1;
   if (!state.results) {
@@ -30,7 +31,7 @@ const kmoney = money;
 const stepKeyLabel = (key) => { const [t, s] = key.split(':'); return { template: templateName(t), step: stepLabel(t, s) }; };
 
 function paint() {
-  const pf = state.results.portfolio;
+  const pf = capWaived && state.results.portfolio_waiver_capped?.status === 'ok' ? state.results.portfolio_waiver_capped : state.results.portfolio;
   el.className = 'view wide';
   const head = `<div class="page-head"><div><div class="kicker">Section 05 · Allocation</div><h1>Proposed allocation</h1>
     <p class="lede">One way to spend the budget, built only from opportunities that passed diligence. It spreads money across the steps the mandate cares about, discounts what others are likely to fund anyway, and is stress-tested against each belief. A starting point for the committee's judgement, not a recommendation to fund.</p></div>
@@ -111,7 +112,10 @@ function paint() {
     const waived = items.filter((i) => { const it = state.results.shortlist.find((y) => y.id === i.id); return it && gateLabel(it.gate).cls === 'unknown'; });
     const over = waived.filter((i) => limit && i.amount > limit);
     const sumW = waived.reduce((a, i) => a + i.amount, 0), sumO = over.reduce((a, i) => a + i.amount, 0);
-    return waived.length ? `<div class="banner" style="margin-top:14px"><b>${plural(waived.length, 'grant')} (${money(sumW)}) passed diligence only by the small-ask waiver; ${over.length} of them (${money(sumO)}) ${over.length === 1 ? 'is' : 'are'} sized above its ${money(limit)} ceiling.</b> Nothing about these teams has been verified, and above the ceiling the waiver would not apply. They are marked in the positions below. Treat them as the committee's call, not the tool's.</div>` : '';
+    const alt = state.results.portfolio_waiver_capped?.status === 'ok';
+    const toggle = alt ? `<div class="seg" role="group" aria-label="Sizing of waived passes" style="margin-top:10px"><button type="button" data-cap="0" aria-pressed="${!capWaived}">As the allocator proposes</button><button type="button" data-cap="1" aria-pressed="${capWaived}">Waived passes within the ${money(limit)} ceiling</button></div>` : '';
+    if (capWaived) return `<div class="banner info" style="margin-top:14px"><b>Waived passes sized within the ${money(limit)} ceiling.</b> ${plural(waived.length, 'grant')} passed diligence only by the small-ask waiver; here none is sized above what diligence tested. ${(() => { const base = state.results.portfolio; const d = base.allocated - pf.allocated; return d > 0 ? `That leaves ${money(d)} more outside the proposal${pf.items.length >= (state.config?.portfolio?.max_items ?? Infinity) ? `, because the allocator holds at most ${state.config.portfolio.max_items} grants` : ''}.` : ''; })()}<br>${toggle}</div>`;
+    return waived.length ? `<div class="banner" style="margin-top:14px"><b>${plural(waived.length, 'grant')} (${money(sumW)}) passed diligence only by the small-ask waiver; ${over.length} of them (${money(sumO)}) ${over.length === 1 ? 'is' : 'are'} sized above its ${money(limit)} ceiling.</b> Nothing about these teams has been verified, and above the ceiling the waiver would not apply. They are marked in the positions below.<br>${toggle}</div>` : '';
   })()}
   ${(() => {
     const latest = new Map();
@@ -146,4 +150,5 @@ function paint() {
   $$('.scen-picker button', el).forEach((b) => b.addEventListener('click', () => { const k = Number(b.dataset.k); pick = pick === k ? null : k; paint(); $(`.scen-picker button[data-k="${k}"]`, el)?.focus({ preventScroll: true }); }));
   $('#clear-scen')?.addEventListener('click', () => { pick = null; paint(); });
   $('#print-alloc').addEventListener('click', () => window.print());
+  $$('[data-cap]', el).forEach((b) => b.addEventListener('click', () => { capWaived = b.dataset.cap === '1'; pick = null; paint(); $(`[data-cap="${b.dataset.cap}"]`, el)?.focus({ preventScroll: true }); }));
 }

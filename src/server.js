@@ -95,6 +95,7 @@ function results(s) {
     gate_failed_close: ranked.gate_failed_close.map(slim),
     map, comparison, gaps,
     portfolio: buildPortfolio(ranked, funderFor(s), sessionTemplates(s)),
+    portfolio_waiver_capped: buildPortfolio(ranked, funderFor(s), sessionTemplates(s), { waiverCap: true }),
     sensitivity: sensitivity([...ranked.shortlist, ...ranked.gate_failed_close], funderFor(s), sessionTemplates(s)),
     templates: sessionTemplates(s),
     data_as_of: publicOpportunities().generated_at,
