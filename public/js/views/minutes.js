@@ -1,7 +1,7 @@
 // 07 Minutes: every decision with its time, the funder's reason (verbatim) and the state of the evidence
 // when it was taken; the session's audit trail; all sessions on this machine; exports.
 // Research is never called "verified": tool research keeps its own verdict labels.
-import { $, $$, esc, moneyFull, dateTime, dateOnly, timeOnly, plural, api, toast, skeleton, VERDICT_LABEL } from '../util.js';
+import { $, $$, esc, moneyFull, dateTime, dateOnly, timeOnly, plural, api, toast, skeleton, VERDICT_LABEL , decisionName } from '../util.js';
 import { state, resumeSession, templateName } from '../state.js';
 
 let el = null;
@@ -62,7 +62,7 @@ function decisionsTable(decs) {
     <td class="min-no"><span class="kicker">Minute ${i + 1}</span></td>
     <td data-l="Time" class="tnum nowrap">${esc(dateTime(d.at))}</td>
     <td data-l="Opportunity"><a class="t-title" href="#/paper/${encodeURIComponent(d.opportunity_id)}">${esc(d.title || d.opportunity_id)}</a>${d.in_shortlist === false ? '<span class="sub">Chosen from outside the shortlist</span>' : ''}</td>
-    <td data-l="Decision"><span class="decided-tag ${esc(d.decision)}">${esc(d.decision)}</span></td>
+    <td data-l="Decision"><span class="decided-tag ${esc(d.decision)}">${esc(decisionName(d.decision))}</span></td>
     <td data-l="Amount" class="r tnum">${d.amount ? esc(moneyFull(d.amount)) : '<span class="muted">—</span>'}</td>
     <td data-l="Reason" class="min-reason">${d.note ? `<span class="quote">“${esc(d.note)}”</span>` : '<span class="muted">No reason given</span>'}</td>
     <td data-l="Evidence" class="min-ev">${evidenceHtml(d)}</td>
@@ -128,7 +128,7 @@ function trailHtml(s) {
       what = `Threat models marked by the funder${marks.length ? `: ${marks.join('; ')}` : ''}${e.own_chain ? '. Own causal chain used' : ''}.`;
     } else if (e.type === 'first_read_locked') what = 'First read sealed. Recommendations unlocked.';
     else if (e.type === 'results_shown') what = `Pipeline shown to the funder: ${plural(e.n ?? 0, 'option')}.`;
-    else if (e.type === 'decision') return `<li><time class="tnum" datetime="${esc(e.at)}">${esc(timeOnly(e.at))}</time><span>Decision minuted: <span class="decided-tag ${esc(e.decision)}">${esc(e.decision)}</span> on <a href="#/paper/${encodeURIComponent(e.opportunity_id)}">${esc(titleOf(e.opportunity_id))}</a>.</span></li>`;
+    else if (e.type === 'decision') return `<li><time class="tnum" datetime="${esc(e.at)}">${esc(timeOnly(e.at))}</time><span>Decision minuted: <span class="decided-tag ${esc(e.decision)}">${esc(decisionName(e.decision))}</span> on <a href="#/paper/${encodeURIComponent(e.opportunity_id)}">${esc(titleOf(e.opportunity_id))}</a>.</span></li>`;
     if (!what) return '';
     return `<li><time class="tnum" datetime="${esc(e.at)}">${esc(timeOnly(e.at))}</time><span>${esc(what)}</span></li>`;
   }).join('');

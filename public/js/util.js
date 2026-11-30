@@ -89,3 +89,7 @@ export function gateLabel(gate) {
 // Research methods in plain language.
 export const METHOD = { rules: 'pattern rules', llm: 'Claude', 'llm+web': 'Claude with web search', 'llm+keywords': 'Claude and keywords', web: 'web search', none: 'not run' };
 export const method = (m) => METHOD[m] || String(m || '').replace(/_/g, ' ');
+
+// Decisions as the committee sees them (the stored values stay fund / maybe / pass).
+export const DECISION = { fund: 'Fund', maybe: 'Hold', pass: 'Decline' };
+export const decisionName = (d) => DECISION[d] || String(d || '');

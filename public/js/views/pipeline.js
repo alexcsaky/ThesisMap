@@ -1,6 +1,6 @@
 // 03 Pipeline: the funnel from every open opportunity to the shortlist, a dense sortable table, and the
 // alignment map from the funder's own words to options. Diligence (the gate) and alignment (fit) stay separate.
-import { $, $$, esc, link, money, dateOnly, dateTime, pips, plural, skeleton, checkSummary, api, gateLabel } from '../util.js';
+import { $, $$, esc, link, money, dateOnly, dateTime, pips, plural, skeleton, checkSummary, api, gateLabel , decisionName } from '../util.js';
 import { state, decisionFor, loadResults } from '../state.js';
 
 let el = null;
@@ -72,7 +72,7 @@ function tableHtml(list, failed = false) {
         <td data-l="Mandate fit" class="r"><span class="score">${Math.round(x.fit.score * 100)}</span><span class="meter" aria-hidden="true"><i style="width:${Math.min(100, Math.round(x.fit.score * 100))}%"></i></span>${top ? `<span class="sub">Step: ${esc(top.step_label)}</span>` : ''}</td>
         <td data-l="Representations"><span class="num">${verifiedCount(o)} verified · ${statedCount(o)} stated</span><span class="sub">${!t ? 'not researched' : [t.supported ? `${t.supported} supported by research` : '', t['partly supported'] ? `${t['partly supported']} partly` : '', t.contradicted ? `<b style="color:var(--fail)">${t.contradicted} contradicted</b>` : ''].filter(Boolean).join(', ') || 'research could not confirm any claim'}</span></td>
         <td data-l="Closes" class="num nowrap">${o.closes_at ? esc(dateOnly(o.closes_at)) : '<span class="muted">no deadline</span>'}</td>
-        <td data-l="Decision">${d ? `<span class="decided-tag ${esc(d.decision)}">${esc(d.decision)}</span>${d.amount ? `<span class="sub num">${money(d.amount)}</span>` : ''}` : '<span class="muted">—</span>'}</td>
+        <td data-l="Decision">${d ? `<span class="decided-tag ${esc(d.decision)}">${esc(decisionName(d.decision))}</span>${d.amount ? `<span class="sub num">${money(d.amount)}</span>` : ''}` : '<span class="muted">—</span>'}</td>
       </tr>`;
     }).join('')}</tbody></table></div>`;
 }

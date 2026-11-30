@@ -1,7 +1,7 @@
 // 10 Board pack: the mandate, the pre-commitment, the pipeline, the proposed allocation with its scenario test,
 // a committee paper for every opportunity decided or allocated, and the minutes, as one document that prints on
 // A4 with a page break between parts. Everything is drawn from the same session and results as the other screens.
-import { $, esc, money, pct, dateTime, dateOnly, timeOnly, skeleton, checkSummary, jumpTo } from '../util.js';
+import { $, esc, money, pct, dateTime, dateOnly, timeOnly, skeleton, checkSummary, jumpTo , decisionName } from '../util.js';
 import { state, loadResults, decisionFor, rankOf, templateName, stepLabel, fetchItem } from '../state.js';
 import { mandateDoc } from './mandate.js';
 import { paperDoc } from './paper.js';
@@ -55,7 +55,7 @@ export function render(el) {
     <h2 class="doc-title">Pipeline under diligence</h2>
     <p class="small">${cnt.total} open opportunities screened; ${cnt.close_matches} close to the mandate; ${cnt.passing_close} of those pass every diligence check; the ${R.shortlist.length} best fits form the pipeline.${R.fallback_used ? ' <b>No option that fits passed diligence: these are the closest fits, flagged as possibly low quality, but the only close matches.</b>' : ''}</p>
     <div class="table-wrap"><table class="ledger"><thead><tr><th>#</th><th>Opportunity</th><th class="r">Ask</th><th>Diligence</th><th class="r">Mandate fit</th><th>Decision</th></tr></thead><tbody>
-      ${R.shortlist.map((x, i) => { const d = decisionFor(x.id); return `<tr><td class="num">${i + 1}</td><td>${esc(x.opportunity.title)}<span class="sub">${esc(x.opportunity.source_label)}</span></td><td class="r num nowrap">${money(x.opportunity.amount?.min)}</td><td>${x.gate.passed ? 'Passed' : '<b>Failed</b>'}<span class="sub">${esc(checkSummary(x.gate))}</span></td><td class="r num">${Math.round(x.fit.score * 100)}</td><td>${d ? `<span class="decided-tag ${esc(d.decision)}">${esc(d.decision)}</span>${d.amount ? ` ${money(d.amount)}` : ''}` : '—'}</td></tr>`; }).join('')}
+      ${R.shortlist.map((x, i) => { const d = decisionFor(x.id); return `<tr><td class="num">${i + 1}</td><td>${esc(x.opportunity.title)}<span class="sub">${esc(x.opportunity.source_label)}</span></td><td class="r num nowrap">${money(x.opportunity.amount?.min)}</td><td>${x.gate.passed ? 'Passed' : '<b>Failed</b>'}<span class="sub">${esc(checkSummary(x.gate))}</span></td><td class="r num">${Math.round(x.fit.score * 100)}</td><td>${d ? `<span class="decided-tag ${esc(d.decision)}">${esc(decisionName(d.decision))}</span>${d.amount ? ` ${money(d.amount)}` : ''}` : '—'}</td></tr>`; }).join('')}
     </tbody></table></div></article>`;
 
   const alloc = pf ? `<article class="sheet pack-sheet" id="pk-alloc"><div class="doc-kicker"><span>Part 4</span><span>Allocation · a starting point, not a recommendation to fund</span></div>
@@ -74,7 +74,7 @@ export function render(el) {
   const minutes = `<article class="sheet pack-sheet" id="pk-minutes"><div class="doc-kicker"><span>Part 6</span><span>Minutes</span></div>
     <h2 class="doc-title">Minutes</h2>
     ${decs.length ? `<div class="table-wrap"><table class="ledger"><thead><tr><th>Minute</th><th>Time</th><th>Opportunity</th><th>Decision</th><th class="r">Amount</th><th>Reason, verbatim</th><th>Evidence at the time</th></tr></thead><tbody>
-      ${decs.map((d, i) => { const e = d.evidence; return `<tr><td class="num">${i + 1}</td><td class="num nowrap">${esc(dateTime(d.at))}</td><td>${esc(d.title)}</td><td><span class="decided-tag ${esc(d.decision)}">${esc(d.decision)}</span></td><td class="r num">${d.amount ? money(d.amount) : '—'}</td><td>${d.note ? `<span class="quote">“${esc(d.note)}”</span>` : '<span class="muted">none given</span>'}</td><td class="small">${e ? `Diligence ${e.gate_passed ? 'passed' : 'failed'} · fit ${e.fit != null ? Math.round(e.fit * 100) : '—'} · ${e.verified_records} verified, ${e.applicant_claims} claimed${e.research ? ' · researched' : ''}` : `Diligence ${d.gate_passed ? 'passed' : d.gate_passed === false ? 'failed' : '—'} · rank ${d.tool_rank ?? '—'}`}</td></tr>`; }).join('')}
+      ${decs.map((d, i) => { const e = d.evidence; return `<tr><td class="num">${i + 1}</td><td class="num nowrap">${esc(dateTime(d.at))}</td><td>${esc(d.title)}</td><td><span class="decided-tag ${esc(d.decision)}">${esc(decisionName(d.decision))}</span></td><td class="r num">${d.amount ? money(d.amount) : '—'}</td><td>${d.note ? `<span class="quote">“${esc(d.note)}”</span>` : '<span class="muted">none given</span>'}</td><td class="small">${e ? `Diligence ${e.gate_passed ? 'passed' : 'failed'} · fit ${e.fit != null ? Math.round(e.fit * 100) : '—'} · ${e.verified_records} verified, ${e.applicant_claims} claimed${e.research ? ' · researched' : ''}` : `Diligence ${d.gate_passed ? 'passed' : d.gate_passed === false ? 'failed' : '—'} · rank ${d.tool_rank ?? '—'}`}</td></tr>`; }).join('')}
     </tbody></table></div>` : '<p class="empty-line">No decisions minuted yet.</p>'}
     <div class="signoff"><div>Committee chair</div><div>Date</div></div></article>`;
 

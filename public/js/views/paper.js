@@ -1,6 +1,6 @@
 // 04 Committee paper: one page per opportunity, designed to print on A4. Diligence (the gate) and alignment
 // (fit) are separate sections and never combined. Every representation carries its status and a footnoted source.
-import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo, unmd, hasText, gateLabel, method } from '../util.js';
+import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo, unmd, hasText, gateLabel, method , decisionName } from '../util.js';
 import { state, findItem, fetchItem, decisionFor, decide, parseAmount, rankOf, loadResults, emit } from '../state.js';
 import { verifiedCount, statedCount } from './pipeline.js';
 
@@ -193,7 +193,7 @@ function decisionHtml(x, pack = false) {
     </div>
     <div class="fields no-print"><label class="sr" for="dec-amount">Amount</label><input id="dec-amount" inputmode="numeric" placeholder="Amount, e.g. 40k" value="${last?.amount ? esc(Math.round(last.amount).toLocaleString('en-GB')) : ''}">
       <label class="sr" for="dec-note">Reason</label><input id="dec-note" placeholder="Reason, in your words (recorded verbatim)"></div>`}
-    <div class="record">${all.length ? all.map((d) => `<div>Minuted ${esc(dateTime(d.at))}: <span class="decided-tag ${esc(d.decision)}">${esc(d.decision)}</span>${d.amount ? ` <b class="num">${money(d.amount)}</b>` : ''}${d.note ? ` · <span class="quote">“${esc(d.note)}”</span>` : ''}</div>`).join('') : 'No decision minuted yet. Each decision is minuted with the state of the evidence at that moment.'}</div>
+    <div class="record">${all.length ? all.map((d) => `<div>Minuted ${esc(dateTime(d.at))}: <span class="decided-tag ${esc(d.decision)}">${esc(decisionName(d.decision))}</span>${d.amount ? ` <b class="num">${money(d.amount)}</b>` : ''}${d.note ? ` · <span class="quote">“${esc(d.note)}”</span>` : ''}</div>`).join('') : 'No decision minuted yet. Each decision is minuted with the state of the evidence at that moment.'}</div>
   </div>`;
 }
 
@@ -244,7 +244,7 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
       <div><div class="k">Diligence</div><div class="v ${gateLabel(g).cls}">${gateLabel(g).text}</div><div class="s">${esc(checkSummary(g))}</div></div>
       <div><div class="k">Mandate fit</div><div class="v">${Math.round(x.fit.score * 100)}<span class="muted" style="font-weight:400;font-size:12px"> / 100</span></div><div class="s">Scored separately from diligence</div></div>
       <div><div class="k">Representations</div><div class="v">${verifiedCount(o)} verified</div><div class="s">against ${statedCount(o)} stated by the applicant</div></div>
-      <div><div class="k">Decision</div><div class="v">${last ? `<span class="decided-tag ${esc(last.decision)}" style="font-size:13px">${esc(last.decision)}</span>${last.amount ? ` ${money(last.amount)}` : ''}` : '<span class="muted" style="font-weight:500">Open</span>'}</div><div class="s">${last ? `Minuted ${esc(timeOnly(last.at))}` : 'Not yet decided'}</div></div>
+      <div><div class="k">Decision</div><div class="v">${last ? `<span class="decided-tag ${esc(last.decision)}" style="font-size:13px">${esc(decisionName(last.decision))}</span>${last.amount ? ` ${money(last.amount)}` : ''}` : '<span class="muted" style="font-weight:500">Open</span>'}</div><div class="s">${last ? `Minuted ${esc(timeOnly(last.at))}` : 'Not yet decided'}</div></div>
     </div>
     ${x.fallback ? '<div class="banner fail"><b>Possibly low quality, but the only close match.</b> This opportunity failed diligence; it is shown because nothing that fits the mandate passed.</div>' : ''}`;
   const body = `
@@ -276,7 +276,7 @@ function wire(x) {
     const note = $('#dec-note').value.trim();
     b.disabled = true;
     const which = b.dataset.decide;
-    try { await decide(x.id, which, amount, note); toast(`Minuted: ${which}${amount ? ` ${money(amount)}` : ''}.`); $(`[data-decide="${which}"]`)?.focus({ preventScroll: true }); }
+    try { await decide(x.id, which, amount, note); toast(`Minuted: ${decisionName(which)}${amount ? ` ${money(amount)}` : ''}.`); $(`[data-decide="${which}"]`)?.focus({ preventScroll: true }); }
     catch (e) { toast(e.message); b.disabled = false; }
   }));
   $('#run-research')?.addEventListener('click', () => startResearch(x.id));

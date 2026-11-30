@@ -1,7 +1,7 @@
 // 08 Track record: how well the tool has judged. Back-test of the quality gate on historical Manifund grants,
 // where funders overrode the tool, a blind comparison with experienced grantmakers, and a plain chat model.
 // Every number comes from GET /api/eval; nothing here is computed beyond simple ratios of those counts.
-import { $, esc, link, dateTime, plural, api, skeleton } from '../util.js';
+import { $, esc, link, dateTime, plural, api, skeleton , decisionName } from '../util.js';
 
 let el = null;
 let token = 0;
@@ -164,7 +164,7 @@ function overridesHtml(o) {
         ${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td class="r tnum">${v}</td></tr>`).join('')}
       </tbody></table></div>
       <div class="rec-notes"><div class="kicker">Funders' reasons, verbatim</div>
-        ${o.notes?.length ? o.notes.map((n) => `<blockquote class="words sm">${esc(n.note)}<cite><span class="decided-tag ${esc(n.decision)}">${esc(n.decision)}</span> on “${esc(n.title)}” · tool rank ${n.rank ?? '—'}</cite></blockquote>`).join('') : '<p class="empty-line">No reasons recorded yet.</p>'}
+        ${o.notes?.length ? o.notes.map((n) => `<blockquote class="words sm">${esc(n.note)}<cite><span class="decided-tag ${esc(n.decision)}">${esc(decisionName(n.decision))}</span> on “${esc(n.title)}” · tool rank ${n.rank ?? '—'}</cite></blockquote>`).join('') : '<p class="empty-line">No reasons recorded yet.</p>'}
       </div>
     </div>
   </section>`;

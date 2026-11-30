@@ -1,7 +1,7 @@
 // 05 Allocation: one way to spend the budget, built only from opportunities that passed diligence, with the limits
 // applied, exposure by threat model and step, others likely to fund, and scenario analysis for each belief.
 // Worded as a starting point for the committee, never as a recommendation to fund.
-import { $, $$, esc, money, pct, skeleton, plural, gateLabel } from '../util.js';
+import { $, $$, esc, money, pct, skeleton, plural, gateLabel , decisionName } from '../util.js';
 import { state, loadResults, templateName, stepLabel, decisionFor } from '../state.js';
 
 let el = null;
@@ -73,7 +73,7 @@ function paint() {
       <td data-l="Mandate fit" class="r num">${Math.round(i.fit * 100)}</td>
       <td data-l="Others likely to fund">${esc(i.others_likely.level)}${i.others_likely.reasons.length ? `<span class="sub">${esc(i.others_likely.reasons.join('; '))}</span>` : ''}</td>
       ${sc ? (() => { const c = chg(sc, i.id); const ft = c ? `${Math.round(c.from * 100)} → ${Math.round(c.to * 100)}` : ''; return `<td data-l="In this scenario">${d ? `<span class="chg down">weakens · fit ${ft}</span>` : `<span class="chg hold">holds</span>${ft ? ` <span class="muted num">· fit ${ft}</span>` : ''}`}</td>`; })() : ''}
-      <td data-l="Decision">${dec ? `<span class="decided-tag ${esc(dec.decision)}">${esc(dec.decision)}</span>` : '<span class="muted">—</span>'}</td>
+      <td data-l="Decision">${dec ? `<span class="decided-tag ${esc(dec.decision)}">${esc(decisionName(dec.decision))}</span>` : '<span class="muted">—</span>'}</td>
     </tr>`;
   }).join('');
 

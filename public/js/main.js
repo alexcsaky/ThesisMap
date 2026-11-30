@@ -82,7 +82,7 @@ function renderRail() {
       sub = `<div class="nav-sub">${state.results.shortlist.slice(0, 15).map((it, i) => {
         const d = decisionFor(it.id);
         const c = current.id === 'paper' && current.params[0] === it.id ? ' aria-current="page"' : '';
-        return `<a href="#/paper/${encodeURIComponent(it.id)}"${c} title="${esc(it.opportunity.title)}">${i + 1}. ${esc(it.opportunity.title)}${d ? ` · ${esc(d.decision)}` : ''}</a>`;
+        return `<a href="#/paper/${encodeURIComponent(it.id)}"${c} title="${esc(it.opportunity.title)}">${i + 1}. ${esc(it.opportunity.title)}${d ? ` · ${esc({ fund: 'Fund', maybe: 'Hold', pass: 'Decline' }[d.decision] || d.decision)}` : ''}</a>`;
       }).join('')}</div>`;
     }
     return `<a class="nav-item${locked ? ' locked' : ''}" href="#/${x.id}${x.id === 'paper' && state.results?.shortlist[0] ? `/${encodeURIComponent(state.results.shortlist[0].id)}` : ''}"${cur}>
