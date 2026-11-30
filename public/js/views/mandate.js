@@ -236,7 +236,7 @@ function positionsHtml() {
       <div class="tm">${esc(c.template_name)} · challenge ${c.n} of ${c.of}</div>
       <div class="cons"><b>Consensus view.</b> ${esc(c.standard_view)} ${c.source ? `<span class="muted">Source: ${link(c.source.url, c.source.author || c.source.title)}</span>` : ''}</div>
       ${stance && !(stance.ref?.choice === 'same' && /^it doesn.t differ\.?$/i.test(stance.text.trim())) ? `<blockquote class="words sm">${esc(stance.text)}<cite>The funder's position · verbatim</cite></blockquote>` : ''}
-      ${challenge ? `<div class="cons"><b>Counter-position put to the funder.</b> <span class="quote">“${esc(challenge.departure.view)}”</span> ${challenge.departure.source ? `<span class="muted">Source: ${link(challenge.departure.source, challenge.departure.source_title || 'link')}</span>` : ''}</div>` : ''}
+      ${challenge ? `<div class="cons"><b>Counter-position put to the funder.</b> <span class="quote">“${esc(challenge.departure.view)}”</span> ${challenge.departure.source ? `<span class="muted">Source: ${link(challenge.departure.source, challenge.departure.source_title || 'link')}</span>` : '<span class="muted">Source: none given; the threat-model library states this counter-position without a citation.</span>'}</div>` : ''}
       ${reason ? `<blockquote class="words sm ${fresh(reason.id)}">${esc(reason.text)}<cite>Reasoning, and what would change the funder's mind · verbatim</cite></blockquote>` : ''}
       ${amend ? `<blockquote class="words sm ${fresh(amend.id)}">${esc(amend.text)}<cite>Amendment: the funder adopted the consensus view after the challenge · verbatim</cite></blockquote>` : ''}
       ${scenarioLink(`If you are wrong about "${c.step_label}" (${c.template_name})`)}
