@@ -122,7 +122,8 @@ function entryHtml(t, answers, s) {
     if (a.stage === 'first_read') return sealedHtml(s);
     // A button choice or a skip is not the funder's words: record it plainly, never as a quotation.
     if (/^\(.+\)$/.test(a.text)) return `<p class="iv-record">${esc(cap(a.text.slice(1, -1)))} <span class="faint">· ${esc(fmtTime(a.at || s.created_at))}</span></p>`;
-    if ((t.chips || []).some((c) => c.label === a.text)) return `<p class="iv-record"><span class="label">Chose</span> ${esc(a.text)} <span class="faint">· from the options offered, ${esc(fmtTime(a.at || s.created_at))}</span></p>`;
+    const norm = (x) => String(x || '').toLowerCase().replace(/[.\s]+$/, '');
+    if ((t.chips || []).some((c) => norm(c.label) === norm(a.text) || norm(c.label).startsWith(`${norm(a.text)} `))) return `<p class="iv-record"><span class="label">Chose</span> ${esc(a.text)} <span class="faint">· from the options offered, ${esc(fmtTime(a.at || s.created_at))}</span></p>`;
     return `<blockquote class="pull"><p>${q(a.text)}</p><footer>You, ${esc(fmtTime(a.at || s.created_at))}</footer></blockquote>`;
   }).join('');
   let pre = '';

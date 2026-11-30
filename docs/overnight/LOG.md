@@ -68,3 +68,4 @@
   Left as known: every visit to `/` with no stored session creates an empty session (the shelf hides them).
   npm test 34/34, ui-check passed.
 - Cycle 37 (03:37 PST): consecutive quotes in the interview read-back ran into each other; spaced. Demo-script rehearsal subagent started (follows REVIEW.md's script step by step against the screen). Quick ui-check passed.
+- Cycle 38 (03:42 PST): "Looks right." (the engine's text for the read-back button) was still shown as a quotation of the funder, because it carries a full stop the button label lacks. Button labels are now compared ignoring case and trailing stops; it reads "Chose Looks right.". Quick ui-check passed.
