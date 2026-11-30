@@ -95,11 +95,12 @@ export async function render(host, { query }) {
       return `<button ${base} title="${esc(n.text)}"><span class="mn-k">${esc(BELIEF_KIND[n.statement_kind] || 'Your words')}</span><span class="words mn-w">${esc(n.text)}</span></button>`;
     }
     if (n.kind === 'template') {
+      if (n.id === 't:own-chain' || n.template === 'own-chain') return `<button ${base}><span class="mn-k">Your words</span><span class="mn-t">Your own chain</span><span class="mn-m">You chose your own account over the library</span></button>`;
       return `<button ${base}><span class="mn-k">${icon('sparkle')}Tool inference</span><span class="mn-t">${esc(n.text)}</span><span class="mn-m">${esc(TEMPLATE_STATUS[n.status] || n.status || '')}</span></button>`;
     }
     if (n.kind === 'step') {
       const s = n.state || 'unanswered';
-      return `<button ${base} title="${esc(n.description || n.text)}"><span class="mn-s">${stanceGlyph(s)}</span><span class="mn-b"><span class="mn-t">${esc(n.text)}</span>${s !== 'unanswered' ? `<span class="mn-m mvs-${esc(s)}">${esc(STANCE_SHORT[s] || s)}</span>` : ''}</span></button>`;
+      return `<button ${base} title="${esc(n.description || n.text)}"><span class="mn-s">${stanceGlyph(s)}</span><span class="mn-b"><span class="mn-t${n.template === 'own-chain' ? ' words' : ''}">${esc(n.template === 'own-chain' ? n.description || n.text : n.text)}</span>${s !== 'unanswered' ? `<span class="mn-m mvs-${esc(s)}">${esc(STANCE_SHORT[s] || s)}</span>` : ''}</span></button>`;
     }
     const flags = [];
     if (n.fallback) flags.push('<span class="badge warn mvsq">Fallback</span>');
@@ -308,7 +309,10 @@ export async function render(host, { query }) {
     if (n.kind === 'template') {
       const steps = outgoing.filter((e) => e.kind === 'chain').map((e) => byId.get(e.to)).filter(Boolean);
       const words = incoming.filter((e) => e.kind === 'matched' || e.kind === 'own').map((e) => byId.get(e.from)).filter(Boolean);
-      body = `<div class="inference mp-inf"><span class="inference-label">${icon('sparkle')}Tool inference · from the threat-model library</span><p class="mp-text">${esc(n.one_line || '')}</p></div>
+      body = n.template === 'own-chain'
+        ? `<div class="mp-sec"><p class="mp-text">You chose your own account of how things go wrong instead of a library threat model. Each step below is one of your sentences.</p></div>`
+        : `<div class="inference mp-inf"><span class="inference-label">${icon('sparkle')}Tool inference · from the threat-model library</span><p class="mp-text">${esc(n.one_line || '')}</p></div>`;
+      body += `
         <div class="mp-meta"><span class="badge outline">${esc(TEMPLATE_STATUS[n.status] || n.status || 'Status unknown')}</span></div>
         ${words.length ? `<div class="mp-sec"><h3>Matched from your words</h3><ul class="mp-list">${words.map((b) => `<li><button class="mp-wordlink" type="button" data-go="${esc(b.id)}"><span class="quote-inline">${esc(b.text)}</span></button></li>`).join('')}</ul></div>` : ''}
         ${steps.length ? `<div class="mp-sec"><h3>Steps <span class="pill-count">${steps.length}</span></h3><ul class="mp-list mp-steps">${steps.map((s) => `<li class="mp-step">${stanceGlyph(s.state)}<span><button class="link-btn" type="button" data-go="${esc(s.id)}">${esc(s.text)}</button><span class="mp-sub">${esc(stanceLabel(s.state))}</span></span></li>`).join('')}</ul></div>` : ''}`;
