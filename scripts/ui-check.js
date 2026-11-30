@@ -80,6 +80,14 @@ async function scrollTo(page, sel, offset = -70) {
   await page.evaluate(([s, o]) => { const el = document.querySelector(s); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + o); }, [sel, offset]);
   await page.waitForTimeout(250);
 }
+// Accessibility: axe-core (vendored in scripts/vendor, test tooling only) on the screen as it stands.
+const AXE = join(ROOT, 'scripts', 'vendor', 'axe.min.js');
+async function axeCheck(page, label) {
+  if (!existsSync(AXE)) return;
+  await page.addScriptTag({ path: AXE });
+  const v = await page.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] }, resultTypes: ['violations'] })).violations.map((x) => `${x.id} (${x.nodes.length}): ${x.nodes[0]?.target?.join(' ')}`));
+  for (const x of v) problems.push(`${label} axe: ${x}`);
+}
 async function noSideways(page, label) {
   const w = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
   if (w.sw > w.cw + 1) problems.push(`${label}: page scrolls sideways (${w.sw} > ${w.cw})`);
@@ -268,10 +276,10 @@ async function main() {
       const go = async (path) => { await p.goto(`${BASE}${path}`); await p.waitForLoadState('networkidle'); };
       const fresh = await api('/api/sessions', {});
       await go(`/interview/${fresh.id}`); await p.waitForSelector('.iv-qbig');
-      await shot(p, `01-interview-start-${tag}`); await noSideways(p, `interview ${tag}`);
+      await shot(p, `01-interview-start-${tag}`); await noSideways(p, `interview ${tag}`); await axeCheck(p, `interview ${tag}`);
       await go(`/interview/${confirm.id}`); await p.waitForSelector('.tm-confirm');
       await p.waitForTimeout(300);
-      await shot(p, `02a-interview-threat-models-${tag}`); await noSideways(p, `confirm ${tag}`);
+      await shot(p, `02a-interview-threat-models-${tag}`); await noSideways(p, `confirm ${tag}`); await axeCheck(p, `confirm ${tag}`);
       await go(`/interview/${crux.id}`); await p.waitForSelector('.crux.live');
       await p.waitForTimeout(300);
       await shot(p, `02b-interview-crux-${tag}`); await noSideways(p, `crux ${tag}`);
@@ -286,7 +294,7 @@ async function main() {
       await shot(p, `03-interview-sealed-note-${tag}`);
       await go(`/brief/${briefId}`); await p.waitForSelector('body[data-brief-ready="true"]');
       await p.waitForTimeout(300);
-      await shot(p, `04-brief-title-page-${tag}`); await noSideways(p, `brief ${tag}`);
+      await shot(p, `04-brief-title-page-${tag}`); await noSideways(p, `brief ${tag}`); await axeCheck(p, `brief ${tag}`);
       const secs = [['#twomin', '05-brief-two-minutes'], ['#s1', '06-brief-1-your-words'], ['#s2', '07-brief-2-threat-models'], ['#s3', '08-brief-3-departures'], ['#s4', '09-brief-4-map'], ['#s5', '10-brief-5-first-read'], ['#s6', '11-brief-6-shortlist'], ['.profile', '12-brief-6-profile'], ['#s7', '13-brief-7-allocation'], ['#fig-3', '14-brief-7-stress-test'], ['#s8', '15-brief-8-gaps'], ['#s9', '16-brief-9-method'], ['#appendix', '17-brief-appendix']];
       for (const [sel, name] of secs) { await scrollTo(p, sel); await shot(p, `${name}-${tag}`); }
       // The evidence moment: open the note on a verified record (the demo uses the first profile that has one).
@@ -299,7 +307,7 @@ async function main() {
       await shot(p, `18-brief-evidence-in-margin-${tag}`);
       for (const [path, name, wait] of [['/shelf', '19-shelf', '.shelf-list'], ['/data', '20-data-and-connections', '.endpoints'], ['/evaluation', '21-evaluation', '.doc-sec']]) {
         await go(path); await p.waitForSelector(wait); await p.waitForTimeout(200);
-        await shot(p, `${name}-${tag}`); await noSideways(p, `${name} ${tag}`);
+        await shot(p, `${name}-${tag}`); await noSideways(p, `${name} ${tag}`); await axeCheck(p, `${name} ${tag}`);
         if (path === '/data') {
           await p.fill('#try-text', 'Labs will deploy models that only pretend to be aligned, and nobody can check them.');
           await p.click('#try-form button');

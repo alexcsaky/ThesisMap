@@ -45,6 +45,7 @@ No build step and no framework. ES modules in `public/js/`: `app` (router), `sta
 - text squeezed into a narrow column in print;
 - focus not landing where it should (after a decision, and when Escape closes the evidence);
 - a contents link or Back rebuilding the brief;
+- an axe-core accessibility violation (WCAG 2.1 A and AA) on the interview, threat-model step, brief, shelf, Data or Evaluation, in every size and theme;
 - **hostile data**: every untrusted string in the results, session and persona replaced by an injection payload and every URL by `javascript:`. The check fails if anything is rendered as markup.
 
 It plays the persona from the first question to the exported decision log; covers every interview stage, the brief, the shelf, the Data page (including a live call to `POST /api/v1/match`) and Evaluation; and takes screenshots at 1440×900 and 390×844 in light and dark. It also saves a PDF of the brief and renders every page to an image.

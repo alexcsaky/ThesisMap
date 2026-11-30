@@ -502,7 +502,7 @@ a.xref:hover { text-decoration: underline; }
 
 .more-people summary { cursor: pointer; color: var(--ink-2); margin: -.4rem 0 .8rem; }
 
-.inference.rejected { opacity: .7; }
+.inference.rejected { opacity: 1; }
 .inference.rejected .inf-t, .inference.rejected .inf-t + .faint, .inference.rejected .inf-t ~ br + .faint { text-decoration: line-through; text-decoration-color: var(--ink-3); }
 .gl-gate.waived { color: var(--unknown); font-weight: 600; }
 a.inline-url { font-family: var(--sans); font-style: normal; font-size: .85em; }

@@ -133,7 +133,7 @@ body.demo-running .iv-cover .kicker::after { content: ' · playing'; color: var(
 .iv-or { font-size: var(--fs-s); color: var(--ink-2); margin: -.6rem 0 1.4rem; }
 .linkish { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
 
-.side-inf.rejected { color: var(--ink-3); }
+.side-inf.rejected { color: var(--ink-2); }
 .side-inf .rej { font-weight: 600; color: var(--ink-2); }
 
 .pull p, .iv-record { overflow-wrap: anywhere; unicode-bidi: plaintext; }
