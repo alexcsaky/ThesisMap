@@ -65,7 +65,7 @@ export async function renderEvaluation(main) {
     const f = $('#up-ratings').files[0]; if (!f) return;
     try {
       const r = await api('/api/eval/ratings', { method: 'POST', body: { content: await f.text(), rater: f.name } });
-      $('#ratings-msg').textContent = r.error || `Imported ${esc(r.n)} ratings.`;
+      $('#ratings-msg').textContent = r.error || `Imported ${r.n} ratings.`;
       setTimeout(() => renderEvaluation(main), 900);
     } catch (err) { $('#ratings-msg').textContent = err.message; }
   });

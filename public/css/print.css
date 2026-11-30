@@ -143,7 +143,9 @@ blockquote.applicant p { -webkit-line-clamp: 3; font-size: 9pt; }
 #s4 .figure figcaption { margin-top: 4pt; }
 .people li:nth-child(n+4) { display: none; }
 .notes { font-size: 7pt; }
-.cl-unchecked details > ul { display: none; }
+/* Claims that could not be checked are printed too, so every note in the list points at a claim on the page. */
+.cl-unchecked details::details-content { content-visibility: visible; display: block; }
+.cl-unchecked details summary::after, .cl-unchecked details[open] summary::after { content: none; }
 blockquote.applicant p { font-size: 9.5pt; }
 .more-people { display: none !important; }
 

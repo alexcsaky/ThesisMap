@@ -271,7 +271,8 @@ createServer(async (req, res) => {
       return send(res, 404, { error: 'no such endpoint' });
     }
     let path;
-    try { path = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, ''); } catch { return send(res, 400, 'Bad request', 'text/plain'); }
+    // An undecodable path: a page route (no extension) still gets the app, whose router says it is not found; a file gets 400.
+    try { path = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, ''); } catch { if (extname(url.pathname)) return send(res, 400, 'Bad request', 'text/plain'); path = '/'; }
     if (path === '/' || !extname(path)) path = '/index.html';
     const file = join(PUB, path);
     if (!file.startsWith(PUB) || !existsSync(file)) return send(res, 404, 'Not found', 'text/plain');

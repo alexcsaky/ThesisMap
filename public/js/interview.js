@@ -80,8 +80,8 @@ function draw({ initial = false } = {}) {
     ${p && p.step > p.of ? '<p class="iv-progress label">Interview complete</p>' : p ? `<p class="iv-progress label">Question ${esc(p.step)} of ${esc(p.of)}${lt.card?.type === 'crux' ? ` · crux ${esc(lt.card.n)} of ${esc(lt.card.of)}` : ''} · any question can be skipped</p>` : ''}`;
   $('#iv-pages', root).innerHTML = pagesHtml(s);
   // A demo left part-way: offer to let the fictional funder carry on, beside the question where the reader is looking.
-  const resume = started && s.persona && s.stage !== 'results' && !state.demo
-    ? '<p class="iv-or iv-resume-note sans">The fictional funder stopped here. <button type="button" class="linkish" id="iv-resume">Let them carry on</button>, or answer the rest yourself.</p>' : '';
+  const resume = started && s.persona && s.stage !== 'results' && !state.demo && !store.get(`thesismap.manual.${s.id}`)
+    ? '<p class="iv-or iv-resume-note sans">The fictional funder stopped here. <button type="button" class="linkish" id="iv-resume">Let them carry on</button>, or answer the rest yourself (then they cannot carry on).</p>' : '';
   $('#iv-current', root).innerHTML = resume + currentHtml(s);
   const narrow = matchMedia('(max-width: 1100px)').matches;
   const nInf = s.inferences.filter((i) => i.kind !== 'reasoning_check').length;
@@ -118,14 +118,21 @@ function pagesHtml(s) {
   return out.join('');
 }
 
+// The lines the engine writes for a skip or a button press (src/elicitation.js); never the funder's words.
+const ENGINE_LINES = new Set(['(skipped)', '(nothing to add)', '(no marks)', '(no constraints)', '(prefer not to say)', 'Looks right.']);
 function entryHtml(t, answers, s) {
   const ans = answers.map((a) => {
     if (a.stage === 'confirm') return `<p class="iv-record">${esc(a.text)}</p>`;
     if (a.stage === 'first_read') return sealedHtml(s);
-    // A button choice or a skip is not the funder's words: record it plainly, never as a quotation.
-    if (/^\(.+\)$/.test(a.text)) return `<p class="iv-record">${esc(cap(a.text.slice(1, -1)))} <span class="faint">· ${esc(fmtTime(a.at || s.created_at))}</span></p>`;
-    const norm = (x) => String(x || '').toLowerCase().replace(/[.\s]+$/, '');
-    if ((t.chips || []).some((c) => norm(c.label) === norm(a.text) || norm(c.label).startsWith(`${norm(a.text)} `))) return `<p class="iv-record"><span class="label">Chose</span> ${esc(a.text)} <span class="faint">· from the options offered, ${esc(fmtTime(a.at || s.created_at))}</span></p>`;
+    // A button choice or a skip is not the funder's words: record it plainly, never as a quotation. Decided from the
+    // session itself, not the text: typed words always become a statement; a crux button answer is a statement with
+    // ref.choice; the engine's fixed lines for skips and "Looks right" have no statement at all.
+    const st = s.statements.find((x) => x.turn_id === a.id);
+    const when = esc(fmtTime(a.at || s.created_at));
+    if (st?.ref?.choice) return `<p class="iv-record"><span class="label">Chose</span> ${esc(a.text)} <span class="faint">· from the options offered, ${when}</span></p>`;
+    if (!st && ENGINE_LINES.has(a.text)) return /^\(.+\)$/.test(a.text)
+      ? `<p class="iv-record">${esc(cap(a.text.slice(1, -1)))} <span class="faint">· ${when}</span></p>`
+      : `<p class="iv-record"><span class="label">Chose</span> ${esc(a.text)} <span class="faint">· from the options offered, ${when}</span></p>`;
     return `<blockquote class="pull"><p>${q(a.text)}</p><footer>You, ${esc(fmtTime(a.at || s.created_at))}</footer></blockquote>`;
   }).join('');
   let pre = '';
@@ -315,6 +322,8 @@ let sending = false;
 async function send(input) {
   if (!state.session || sending) return;
   sending = true;
+  // The persona's script follows its own answers; once the reader has answered by hand it can no longer resume safely.
+  if (!state.demo) store.set(`thesismap.manual.${state.session.id}`, '1');
   $$('#iv-current button, #iv-current textarea', root).forEach((b) => { b.disabled = true; });
   const live = root?.querySelector('.iv-live, .sealed.is-open');
   live?.classList.add('is-sending');
@@ -351,10 +360,15 @@ export async function playDemo({ resume = false } = {}) {
   state.demo = true;
   document.body.classList.add('demo-running');
   const pace = state.fast ? 0.05 : 1;
+  let done = false;
+  let sid = null;
+  // Whatever happens (a failed request included), the run ends by stopping the demo and redrawing, so the reader's
+  // own box and buttons never stay locked.
+  try {
   if (resume && state.session?.persona && location.pathname === `/interview/${state.session.id}`) draw();
   else await newInterview('demo');
   if (run !== demoRun) return;
-  const sid = state.session.id;
+  sid = state.session.id;
   // The run is alive only while it is the current run and the reader is still on its interview.
   const alive = () => run === demoRun && state.demo && state.session?.id === sid && location.pathname === `/interview/${sid}`;
   let guard = 0;
@@ -385,7 +399,15 @@ export async function playDemo({ resume = false } = {}) {
     if (!alive()) break;
     await send(inp);
   }
-  const done = alive() && state.session.stage === 'results';
-  if (run === demoRun) stopDemo();
+  done = alive() && state.session.stage === 'results';
+  } catch (e) {
+    console.warn(e);
+    toast(`The demo stopped: ${e.message}`);
+  } finally {
+    if (run === demoRun) {
+      stopDemo();
+      if (!done && sid && location.pathname === `/interview/${sid}`) draw();
+    }
+  }
   if (done) { await sleep(1200 * pace); if (location.pathname === `/interview/${sid}`) window.__navigate(`/brief/${sid}`); }
 }

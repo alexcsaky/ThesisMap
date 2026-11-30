@@ -113,3 +113,9 @@ export function renderColophon() {
   renderColophon();
   await route();
 })();
+
+// Printing: browsers without ::details-content print closed <details> bodies empty, so open those the print
+// edition shows (claims that could not be checked) for the print, and restore them afterwards.
+let openedForPrint = [];
+addEventListener('beforeprint', () => { openedForPrint = [...document.querySelectorAll('.cl-unchecked details:not([open])')]; openedForPrint.forEach((d) => { d.open = true; }); });
+addEventListener('afterprint', () => { openedForPrint.forEach((d) => { d.open = false; }); openedForPrint = []; });

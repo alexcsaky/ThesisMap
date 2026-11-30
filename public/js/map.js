@@ -96,7 +96,7 @@ export function renderMap(el, map, session) {
     const n = p.n;
     const failed = n.kind === 'option' && (!n.passed || n.fallback);
     const cls = esc(['node', n.kind, n.state ? `st-${n.state}` : '', failed ? 'failed' : '', n.private ? 'priv' : '', n.status ? `tm-${n.status}` : ''].join(' '));
-    const aria = n.kind === 'belief' ? `Your words: ${n.text}` : n.kind === 'template' ? `Threat model: ${n.text} (${n.status})` : n.kind === 'step' ? `Step: ${n.text}. Your position: ${n.state}` : `Option ${esc(n.rank)}: ${n.text}. ${failed ? 'Failed the quality gate.' : 'Passed the quality gate.'} Fit ${Math.round((n.fit || 0) * 100)}.`;
+    const aria = n.kind === 'belief' ? `Your words: ${n.text}` : n.kind === 'template' ? `Threat model: ${n.text} (${n.status})` : n.kind === 'step' ? `Step: ${n.text}. Your position: ${n.state}` : `Option ${n.rank}: ${n.text}. ${failed ? 'Failed the quality gate.' : 'Passed the quality gate.'} Fit ${Math.round((n.fit || 0) * 100)}.`;
     svg += `<g class="${cls}" data-id="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(aria)}">`;
     svg += `<rect class="hit" x="${p.x - 6}" y="${p.y - 4}" width="${p.w + 12}" height="${p.h + 4}" rx="3"/>`;
     if (n.kind === 'step') svg += `<rect class="box" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h - 4}" rx="2"/>`;
