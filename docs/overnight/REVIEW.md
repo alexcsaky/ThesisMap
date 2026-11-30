@@ -40,7 +40,11 @@ No key is needed. Press **Play demo** in the left rail to watch the fictional fu
 
 ## Known issues
 
-(Completed at hand-over.)
+- **Repository claims say "could not check"** while `GITHUB_TOKEN` is unset (GitHub refuses unauthenticated requests from the server). Papers say which lookups failed rather than citing them; set the token to check them (Waiting on Alex 4).
+- **The default allocation sizes waived passes like any other grant** (shared engine, unchanged). The screen flags it and offers the capped allocation; minuting above the ceiling asks for confirmation (Waiting on Alex 1).
+- **Claude-on paths were exercised only briefly.** Development ran with the key unset; the deterministic fallback is what the demo shows unless a key is set.
+- **The board pack is long** (about 60 A4 pages) because it includes every committee paper in the pipeline; print a single paper for the demo and the pack only to show it exists.
+- **The live preview is password-protected** and redeployed by the coordinating session, so it can lag this branch by up to an hour.
 
 ## Waiting on Alex
 
