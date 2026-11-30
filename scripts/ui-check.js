@@ -251,6 +251,9 @@ async function main() {
     const combos = QUICK ? [['desktop', 'light']] : [['desktop', 'light'], ['desktop', 'dark'], ['phone', 'light'], ['phone', 'dark']];
     for (const [dev, theme] of combos) {
       const c = await browser.newContext({ viewport: dev === 'desktop' ? { width: 1440, height: 900 } : { width: 390, height: 844 }, colorScheme: theme, deviceScaleFactor: 1, ...(dev === 'phone' ? { isMobile: true, hasTouch: true } : {}) });
+      // The interview stages are persona sessions driven through the API; in a real demo the "let them carry on"
+      // offer is never shown while the persona plays, so mark them as in hand for the screenshots.
+      await c.addInitScript((ids) => { try { ids.forEach((id) => localStorage.setItem(`thesismap.manual.${id}`, '1')); } catch { /* no storage */ } }, [confirm.id, crux.id, pushback.id, summary.id, sealed.id]);
       const p = await c.newPage();
       const tag = `${dev}-${theme}`;
       watch(p, tag);
