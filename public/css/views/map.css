@@ -172,3 +172,5 @@
 .map-canvas[data-mode="stack"] .map-group-label:first-child { margin-top: 0; }
 .mp-phrases .quote-inline { margin: 0 4px 2px 0; display: inline-block; }
 .mp-phrases .quote-inline:first-child { margin-left: 4px; }
+@media (max-width: 680px), (hover: none) { .mp-keys { display: none; } }
+@media (max-width: 680px) { .mp-empty-opts { display: none; } }

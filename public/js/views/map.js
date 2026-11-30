@@ -280,7 +280,7 @@ export async function render(host, { query }) {
       panel.innerHTML = `<div class="mp-head"><div class="mp-titles"><div class="overline">Nothing selected</div><h2>Options on the map</h2></div></div>
         <div class="mp-body">
           <p class="mp-hint">Select a statement, threat model, step or option to trace its paths. <span class="mp-keys"><kbd>Tab</kbd> to move, <kbd>↵</kbd> to select, <kbd>Esc</kbd> to clear; arrow keys move between nodes.</span></p>
-          ${optTable(opts, 'No options are on the map.')}
+          <div class="mp-empty-opts">${optTable(opts, 'No options are on the map.')}</div>
         </div>
         <div class="mp-foot"><a class="btn" href="${href('pipeline')}">${icon('pipeline')}Open all in Pipeline</a></div>`;
       wirePanel();
