@@ -574,3 +574,6 @@ table.pipe tbody tr { cursor: pointer; }
 
 .map-box .edge.minor { opacity: 0; }
 .map-box.filtering .edge.minor.hl { opacity: 1; }
+
+.stage-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 0 0 18px; }
+.stage-row .stages { margin: 0; }

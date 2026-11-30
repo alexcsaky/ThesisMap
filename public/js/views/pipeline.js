@@ -9,13 +9,14 @@ let sort = { key: 'rank', dir: 1 };
 let filter = null; // { id, optIds, label }
 let stage = 'all'; // committee stage filter
 let sid = null; // session the view state belongs to
+let fullOnly = false; // hide passes that rest only on the small-ask waiver
 const beyond = { q: '', researched: null, rows: null, timer: null, seq: 0 }; // search across every open opportunity
 const STAGES = [['all', 'All'], ['open', 'Under diligence'], ['maybe', 'Held for discussion'], ['fund', 'Approved'], ['pass', 'Declined']];
 const stageOf = (id) => decisionFor(id)?.decision || 'open';
 
 export function render(root, params) {
   el = root;
-  if (sid !== state.session?.id) { sid = state.session?.id; filter = null; stage = 'all'; }
+  if (sid !== state.session?.id) { sid = state.session?.id; filter = null; stage = 'all'; fullOnly = false; }
   if (params[0] === 'map') tab = 'map';
   const anchor = ['policy', 'beyond'].includes(params[0]) ? params[0] : null;
   if (!state.results) {
@@ -87,6 +88,8 @@ function paint() {
   const thr = state.config?.fit?.close_match_threshold;
   let list = R.shortlist;
   if (filter) list = list.filter((x) => filter.optIds.includes(x.id));
+  const waivedN = list.filter((x) => gateLabel(x.gate).cls === 'unknown').length;
+  if (fullOnly) list = list.filter((x) => gateLabel(x.gate).cls !== 'unknown');
   const stageCount = Object.fromEntries(STAGES.map(([k]) => [k, k === 'all' ? list.length : list.filter((x) => stageOf(x.id) === k).length]));
   if (stage !== 'all') list = list.filter((x) => stageOf(x.id) === stage);
   el.className = 'view wide';
@@ -110,8 +113,9 @@ function paint() {
   </div>
   ${filter ? `<div class="banner info" style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><span>Showing opportunities connected to ${esc(filter.label)}.</span><button class="btn sm" type="button" id="fclear">Show the whole pipeline</button></div>` : ''}
   ${tab === 'map' ? `<p class="plain" style="margin-bottom:10px">From the funder's own words, through the threat models and their steps, to the opportunities. The top ${state.results.map.nodes.filter((n) => n.kind === 'option').length} of the pipeline are drawn. Each opportunity is drawn on its strongest path; point at a box to trace all its paths, select it to filter the pipeline. <b>Dashed steps</b> are where the mandate departs from the consensus view${R.map.nodes.some((n) => n.kind === 'option' && (n.fallback || !n.passed)) ? '; <b>dashed red options</b> failed diligence' : ''}.</p><div class="map-box" id="map" tabindex="0" role="region" aria-label="Mandate map; scrolls sideways on small screens"></div><div style="height:24px"></div>` : ''}
-  <div class="stages" role="group" aria-label="Committee stage">${STAGES.map(([k, t]) => `<button type="button" data-stage="${k}" aria-pressed="${stage === k}"><span>${esc(t)}</span><b class="num">${stageCount[k]}</b></button>`).join('')}</div>
-  <div class="sec-head" style="margin-top:${tab === 'map' ? 8 : 0}px"><span class="no">1</span><h2>In the pipeline</h2><span class="aside">${plural(list.length, 'opportunity', 'opportunities')}${filter ? ' (filtered)' : ''} · sorted by ${esc({ rank: 'rank', title: 'name', ask: 'ask', dili: 'diligence', fit: 'mandate fit', reps: 'representations', closes: 'closing date' }[sort.key])}</span></div>
+  <div class="stage-row"><div class="stages" role="group" aria-label="Committee stage">${STAGES.map(([k, t]) => `<button type="button" data-stage="${k}" aria-pressed="${stage === k}"><span>${esc(t)}</span><b class="num">${stageCount[k]}</b></button>`).join('')}</div>
+    ${waivedN || fullOnly ? `<button type="button" class="btn sm" id="full-only" aria-pressed="${fullOnly}">Full diligence only${fullOnly ? '' : ` · hide ${waivedN} waived`}</button>` : ''}</div>
+  <div class="sec-head" style="margin-top:${tab === 'map' ? 8 : 0}px"><span class="no">1</span><h2>In the pipeline</h2><span class="aside">${plural(list.length, 'opportunity', 'opportunities')}${filter ? ' (filtered)' : ''}${fullOnly ? ', full diligence only' : ''} · sorted by ${esc({ rank: 'rank', title: 'name', ask: 'ask', dili: 'diligence', fit: 'mandate fit', reps: 'representations', closes: 'closing date' }[sort.key])}</span></div>
   ${tableHtml(list)}
   <section class="sec"><div class="sec-head"><span class="no">2</span><h2>Declined at diligence</h2><span class="aside">Close to the mandate, but at least one check failed</span></div>
     <p class="plain">Shown so the gate can be second-guessed. Open a paper to see which check failed and why.</p>
@@ -133,6 +137,7 @@ function paint() {
   $('#opp-q', el)?.addEventListener('input', (e) => { beyond.q = e.target.value; clearTimeout(beyond.timer); beyond.timer = setTimeout(searchBeyond, 220); });
   $('#opp-claude', el)?.addEventListener('click', (e) => { beyond.researched = beyond.researched === 'claude' ? null : 'claude'; e.currentTarget.setAttribute('aria-pressed', String(beyond.researched === 'claude')); searchBeyond(); });
   $('#pipe-csv', el)?.addEventListener('click', exportCsv);
+  $('#full-only', el)?.addEventListener('click', () => { fullOnly = !fullOnly; paint(); $('#full-only', el)?.focus({ preventScroll: true }); });
   $$('[data-stage]', el).forEach((b) => b.addEventListener('click', () => { stage = b.dataset.stage; paint(); $(`[data-stage="${stage}"]`, el)?.focus({ preventScroll: true }); }));
   $('#fclear')?.addEventListener('click', () => { filter = null; paint(); $('[data-tab="table"]', el)?.focus({ preventScroll: true }); });
   if (tab === 'map') drawMap(R.map);
