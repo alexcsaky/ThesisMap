@@ -1,5 +1,5 @@
 /* App shell: sidebar, top bar, content area, status foot. */
-.app { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 100vh; }
+.app { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 100vh; background: linear-gradient(90deg, var(--surface) calc(var(--sidebar-w) - 1px), var(--line) calc(var(--sidebar-w) - 1px) var(--sidebar-w), transparent var(--sidebar-w)); }
 
 .sidebar {
   position: sticky; top: 0; height: 100vh; overflow-y: auto;
@@ -21,7 +21,8 @@
 .thesis-switch:hover { border-color: var(--line-strong); }
 .thesis-avatar { width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); font-weight: 650; font-size: 12px; }
 .thesis-switch .t1 { font-size: 13px; font-weight: 600; line-height: 16px; }
-.thesis-switch .t2 { font-size: 11.5px; color: var(--muted); line-height: 15px; }
+.thesis-switch .t2 { font-size: 11.5px; color: var(--muted); line-height: 15px; white-space: nowrap; }
+.thesis-switch > span:nth-child(2) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .thesis-switch svg { color: var(--faint); }
 
 .nav-group + .nav-group { margin-top: 14px; }
@@ -83,7 +84,7 @@
   .search-btn .label, .search-btn .kbds { display: none; }
 }
 @media (max-width: 900px) {
-  .app { grid-template-columns: minmax(0, 1fr); }
+  .app { grid-template-columns: minmax(0, 1fr); background: none; }
   .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 280px; z-index: 50; transform: translateX(-100%); transition: transform .22s var(--ease); box-shadow: var(--shadow-3); }
   .app.nav-open .sidebar { transform: none; }
   .topbar .menu-btn { display: inline-flex; }

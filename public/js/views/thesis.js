@@ -1,3 +1,296 @@
-// thesis view (placeholder until built).
-import { emptyState } from '../util.js';
-export async function render(host) { host.innerHTML = '<div class="page-head"><div class="titles"><h1>thesis</h1></div></div><div class="card">' + emptyState({ title: 'Being rebuilt' }) + '</div>'; }
+// Thesis: the conversation on the left, the live thesis panel on the right (Rogo-style).
+// The server owns the conversation (src/elicitation.js); this view renders turns and posts replies.
+import { $, $$, esc, link, money, fmtTime, fmtDateTime, stanceLabel } from '../util.js';
+import { icon, brandMark } from '../icons.js';
+import { state, onChange, emit, reply, newSession, templateName } from '../api.js';
+import { toast } from '../shell.js';
+
+const PHASES = [
+  { id: 'goal', label: 'Goal', stages: ['goal'] },
+  { id: 'worry', label: 'How it goes wrong', stages: ['worry', 'worry_more'] },
+  { id: 'models', label: 'Threat models', stages: ['confirm'] },
+  { id: 'cruxes', label: 'Cruxes', stages: ['crux'] },
+  { id: 'money', label: 'Record and money', stages: ['past', 'grant_size', 'budget', 'constraints'] },
+  { id: 'summary', label: 'Summary', stages: ['summary'] },
+  { id: 'first', label: 'First read', stages: ['first_read', 'results'] },
+];
+const KIND = { goal: 'What you want to change', worry: 'How it goes wrong', crux: 'On a step', crux_reason: 'Your reasoning', past_grants: 'Glad and regretted grants', grant_size: 'Grant size', budget: 'Budget', constraints: 'Constraints', correction: 'Your correction', first_read: 'First read' };
+
+let seen = new Set();        // panel items already shown (for the arrival animation)
+let seenFor = null;
+let rendered = 0;            // turns rendered in the conversation
+let renderedFor = null;
+
+export async function render(host) {
+  if (!state.session) await newSession();
+  host.innerHTML = `
+  <div class="th-head">
+    <div class="titles"><h1>Thesis</h1><p class="desc">A short conversation about what you want to change, how you think AI goes wrong and what you give. Your words are kept verbatim on the right; anything the tool infers is labelled.</p></div>
+    <div class="actions"><button class="btn" data-new>${icon('plus')}New thesis</button></div>
+  </div>
+  <ol class="stepper th-stepper" id="th-stepper" aria-label="Progress"></ol>
+  <div class="th-grid">
+    <section class="card th-convo" aria-label="Conversation">
+      <div class="th-scroll" id="th-scroll"><div class="th-turns" id="th-turns" aria-live="polite" aria-relevant="additions"></div><div class="th-typing hidden" id="th-typing" aria-hidden="true"><span class="ava">${brandMark}</span><span class="dots"><i></i><i></i><i></i></span></div></div>
+      <form class="th-composer" id="th-composer" autocomplete="off">
+        <div class="th-chips" id="th-chips"></div>
+        <div class="th-inputrow" id="th-inputrow">
+          <label class="sr-only" for="th-input">Your reply</label>
+          <textarea id="th-input" class="textarea" rows="2" placeholder="Answer in your own words…"></textarea>
+          <button type="submit" class="btn primary" id="th-send">${icon('arrowRight')}<span>Send</span></button>
+        </div>
+        <div class="th-hint" id="th-hint"></div>
+      </form>
+    </section>
+    <aside class="th-panel" id="th-panel" aria-label="Your thesis so far"></aside>
+  </div>`;
+  $('[data-new]', host).addEventListener('click', async () => { if (state.demo) (await import('../demo.js')).stopDemo(); seen = new Set(); await newSession(); toast('New thesis started'); });
+  $('#th-composer', host).addEventListener('submit', (e) => { e.preventDefault(); const t = $('#th-input').value.trim(); if (t) send({ text: t }); });
+  $('#th-input', host).addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#th-composer').requestSubmit(); } });
+  rendered = 0; renderedFor = null;
+  draw(true);
+  const off = onChange((what) => { if (what === 'session' || what === 'sending' || what === 'decision') draw(what === 'session'); });
+  if (!state.demo) setTimeout(() => $('#th-input')?.focus({ preventScroll: true }), 50);
+  return () => off();
+}
+
+// ---------- sending ----------
+export async function send(input) {
+  if (!state.session || state.sending) return;
+  state.sending = true; emit('sending');
+  try { await reply(input); $('#th-input') && ($('#th-input').value = ''); }
+  catch (e) { toast(e.message || 'Could not send', { kind: 'error' }); }
+  finally { state.sending = false; emit('sending'); }
+}
+
+// ---------- drawing ----------
+function lastTool(s) { return [...s.turns].reverse().find((t) => t.role === 'tool'); }
+
+function draw(sessionChanged) {
+  const s = state.session;
+  if (!s || !$('#th-turns')) return;
+  if (renderedFor !== s.id) { rendered = 0; renderedFor = s.id; $('#th-turns').innerHTML = ''; }
+  if (seenFor !== s.id) { seen = new Set(); seenFor = s.id; }
+  drawStepper(s);
+  if (sessionChanged) drawTurns(s);
+  drawComposer(s);
+  drawPanel(s);
+  $('#th-typing').classList.toggle('hidden', !state.sending);
+  if (state.sending) scrollDown();
+}
+
+function phaseIndex(stage) { return Math.max(0, PHASES.findIndex((p) => p.stages.includes(stage))); }
+function drawStepper(s) {
+  const cur = phaseIndex(s.stage);
+  const done = s.stage === 'results';
+  $('#th-stepper').innerHTML = PHASES.map((p, i) => {
+    const cls = done || i < cur ? 'done' : i === cur ? 'current' : '';
+    const n = cls === 'done' ? icon(i === PHASES.length - 1 ? 'lock' : 'check') : i + 1;
+    return `<li class="${cls}"${i === cur && !done ? ' aria-current="step"' : ''}><span class="n">${n}</span><span>${esc(p.label)}</span></li>`;
+  }).join('');
+}
+
+function drawTurns(s) {
+  const box = $('#th-turns');
+  const live = lastTool(s);
+  // Previously-live interactive turns become static once the conversation moves on.
+  $$('.turn[data-live="1"]', box).forEach((el) => { const t = s.turns[Number(el.dataset.i)]; if (t !== live || s.turns.at(-1) !== live) el.outerHTML = turnHtml(t, Number(el.dataset.i), false); });
+  let html = '';
+  for (let i = rendered; i < s.turns.length; i++) html += turnHtml(s.turns[i], i, s.turns[i] === live && i === s.turns.length - 1, rendered > 0);
+  if (html) box.insertAdjacentHTML('beforeend', html);
+  rendered = s.turns.length;
+  wireLive(s);
+  scrollDown();
+}
+function scrollDown() { const sc = $('#th-scroll'); if (sc) requestAnimationFrame(() => { sc.scrollTop = sc.scrollHeight; }); }
+
+function turnHtml(t, i, live, animate = false) {
+  const anim = animate ? ' arrive' : '';
+  if (t.role === 'funder') {
+    const skipped = t.text === '(skipped)';
+    return `<div class="turn funder${anim}" data-i="${i}"><div class="bubble">${skipped ? '<span class="muted">Skipped</span>' : `<span class="words">${esc(t.text)}</span>`}</div><div class="turn-meta">You · ${fmtTime(t.at)}</div></div>`;
+  }
+  let body = '';
+  const c = t.card;
+  if (t.departure && t.sub === 'challenge') body = pushbackHtml(t);
+  else body = `<p class="tool-text">${esc(t.text)}</p>`;
+  if (c?.type === 'crux') body += cruxHtml(c, t);
+  if (c?.type === 'template_confirm') body += confirmHtml(c, live);
+  if (c?.type === 'summary') body += `<div class="th-card summary-card">${summaryHtml(state.session)}</div>`;
+  if (t.stage === 'first_read' && !t.card) body += firstReadPrompt(live);
+  if (t.stage === 'results') body += lockedHtml(state.session);
+  if (t.hint && t.stage !== 'first_read') body += `<p class="tool-hint">${esc(t.hint)}</p>`;
+  return `<div class="turn tool${anim}" data-i="${i}" data-live="${live ? 1 : 0}"><span class="ava">${brandMark}</span><div class="tool-body">${body}</div></div>`;
+}
+
+function cruxHtml(c, t) {
+  const src = c.source;
+  return `<div class="th-card crux-card">
+    <div class="crux-top"><span class="overline">Standard argument</span><span class="faint xs">Crux ${esc(c.n)} of ${esc(c.of)}</span></div>
+    <div class="crux-where">${esc(c.template_name)} <span class="faint">›</span> ${esc(c.step_label)}</div>
+    <p class="crux-view">${esc(c.standard_view)}</p>
+    <div class="crux-src">${icon('book')}<span><span class="muted">Who argues it:</span> ${src ? `${link(src.url, src.title)}${src.author ? ` <span class="muted">· ${esc(src.author)}</span>` : ''}` : '<span class="muted">ThesisMap library</span>'}</span></div>
+    <div class="crux-q"><span class="overline">The crux</span><p>${esc(c.question)}</p></div>
+  </div>${t.followup ? `<p class="tool-text follow">${esc(t.followup)}</p>` : ''}`;
+}
+
+function pushbackHtml(t) {
+  const d = t.departure;
+  const tail = t.text.match(/What is your reasoning[^]*$/)?.[0] || 'What is your reasoning, and what would change your mind about this step?';
+  return `<p class="tool-text">That differs from the usual argument.</p>
+  <div class="th-card pushback-card">
+    <div class="crux-top"><span class="pb-label">${icon('flag')}Pushback</span><span class="faint xs">A known version of your position</span></div>
+    <blockquote class="pb-view">${esc(d.view)}</blockquote>
+    ${d.implication ? `<p class="pb-impl"><span class="muted">If that is close to yours, it would mean:</span> ${esc(d.implication)}</p>` : ''}
+    ${d.source ? `<div class="crux-src">${icon('book')}<span><span class="muted">Who argues this:</span> ${link(d.source, d.source_title || d.source)}</span></div>` : ''}
+  </div>
+  <p class="tool-text follow">${esc(tail)}</p>`;
+}
+
+function confirmHtml(c, live) {
+  return `<div class="th-card confirm-card">
+    <div class="inference-label">${icon('sparkle')}Tool inference</div>
+    ${c.options.map((o) => `<div class="tm-opt" data-id="${esc(o.id)}">
+      <div class="tm-row"><span class="tm-name">${esc(o.name)}</span><span class="tm-score" title="How closely your words match this threat model">${icon('target')}${Math.round(o.score * 100)}% match</span></div>
+      <p class="tm-line">${esc(o.one_line || '')}</p>
+      <div class="tm-words">${o.phrases.length ? `<span class="muted xs">Rests on your words</span> ${o.phrases.map((p) => `<span class="quote-inline">${esc(p)}</span>`).join(' ')}` : '<span class="muted xs">No direct overlap with your words.</span>'}</div>
+      ${o.why ? `<p class="tm-why"><span class="muted">Why (model):</span> ${esc(o.why)}</p>` : ''}
+      ${live ? `<div class="seg" role="group" aria-label="Does ${esc(o.name)} fit?">${['fits', 'partly', 'no'].map((v) => `<button type="button" data-v="${v}" aria-pressed="${state.statuses[o.id] === v}">${{ fits: 'Fits', partly: 'Partly', no: "Doesn't fit" }[v]}</button>`).join('')}</div>` : ''}
+    </div>`).join('')}
+    ${live ? `<div class="confirm-actions"><button type="button" class="btn primary" id="confirm-go">${icon('check')}Continue</button><button type="button" class="btn" id="confirm-own">None fit: use my own chain</button></div>` : ''}
+  </div>`;
+}
+
+function firstReadPrompt(live) {
+  return `<div class="th-card firstread-card${live ? ' is-live' : ''}">
+    <div class="fr-ic">${icon('lock')}</div>
+    <div><div class="fr-title">Your first read is recorded before any recommendation</div>
+    <p class="muted small">Name projects, organisations or kinds of work, and roughly how much. Once you send it, it is locked: it cannot be edited, and the pipeline, map and portfolio unlock. Later the tool shows where it agrees and differs.</p></div>
+  </div>`;
+}
+
+function lockedHtml(s) {
+  const fr = s?.first_read;
+  if (!fr) return '';
+  return `<div class="th-card locked-card">
+    <div class="lk-head"><span class="lk-ic">${icon('lock')}</span><div><div class="lk-title">First read locked</div><div class="muted xs">Recorded ${esc(fmtDateTime(fr.at))}, before you saw any recommendation</div></div></div>
+    <div class="quote words">${esc(fr.text)}</div>
+    <div class="lk-actions"><a class="btn primary" href="#/overview">${icon('overview')}See your overview</a><a class="btn" href="#/pipeline">${icon('pipeline')}Open the pipeline</a><a class="btn ghost" href="#/map">${icon('map')}Map</a></div>
+  </div>`;
+}
+
+function wireLive(s) {
+  $$('.tm-opt').forEach((el) => $$('.seg button', el).forEach((b) => b.addEventListener('click', () => {
+    state.statuses[el.dataset.id] = b.dataset.v;
+    $$('.seg button', el).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  })));
+  $('#confirm-go')?.addEventListener('click', () => send({ statuses: state.statuses }));
+  $('#confirm-own')?.addEventListener('click', () => send({ choice: 'own_chain', statuses: state.statuses }));
+}
+
+function drawComposer(s) {
+  const lt = lastTool(s);
+  const stage = s.stage;
+  const chips = $('#th-chips');
+  const showText = !['confirm', 'results'].includes(stage);
+  $('#th-inputrow').classList.toggle('hidden', !showText);
+  chips.innerHTML = stage === 'results' ? '' : (lt?.chips || []).map((c) => `<button type="button" class="chip-btn" data-choice="${esc(c.choice)}">${esc(c.label)}</button>`).join('');
+  $$('[data-choice]', chips).forEach((b) => b.addEventListener('click', () => send({ choice: b.dataset.choice, text: $('#th-input').value.trim() })));
+  const fr = stage === 'first_read';
+  $('#th-composer').classList.toggle('is-firstread', fr);
+  $('#th-composer').classList.toggle('is-done', stage === 'results');
+  $('#th-send span').textContent = fr ? 'Record and lock' : 'Send';
+  $('#th-send').innerHTML = `${icon(fr ? 'lock' : 'arrowRight')}<span>${fr ? 'Record and lock' : 'Send'}</span>`;
+  $('#th-input').placeholder = fr ? 'What would you fund today, and roughly how much?' : 'Answer in your own words…';
+  const hint = fr ? (lt?.hint || '') : stage === 'crux' && !lt?.departure ? 'Choose an answer, or explain in your own words. Any question can be skipped.' : stage === 'results' ? '' : lt?.hint && lt?.stage !== 'first_read' ? '' : 'Enter to send · Shift+Enter for a new line';
+  $('#th-hint').textContent = hint;
+  const busy = !!state.sending;
+  $('#th-send').disabled = busy; $$('button', chips).forEach((b) => { b.disabled = busy; });
+  if (stage === 'results') { chips.innerHTML = `<div class="done-row">${icon('lock')}<span>Thesis complete. Your first read is locked, and the pipeline, map and portfolio are open.</span></div>`; }
+}
+
+// ---------- the live thesis panel ----------
+function item(key, html, cls = '') {
+  const isNew = !seen.has(key);
+  seen.add(key);
+  return `<div class="tp-item ${cls}${isNew && seen.size > 1 ? ' arrive' : ''}" data-key="${esc(key)}">${html}</div>`;
+}
+function statementsOf(s, kind) { return s.statements.filter((x) => x.kind === kind); }
+function wordsItem(st) { return item(`st:${st.id}`, `<div class="quote words">${esc(st.text)}</div><div class="tp-meta">${esc(fmtTime(st.at))}</div>`); }
+const pending = (text) => `<div class="tp-pending">${esc(text)}</div>`;
+
+function drawPanel(s) {
+  const lib = state.library;
+  const goals = statementsOf(s, 'goal');
+  const worries = statementsOf(s, 'worry');
+  const pasts = statementsOf(s, 'past_grants');
+  const corrections = statementsOf(s, 'correction');
+  const stageIdx = phaseIndex(s.stage);
+
+  // threat models: before confirmation show the matches (inference); after, the funder's marked status
+  const confirmed = s.funder.templates || [];
+  const STATUS = { confirmed: 'Fits', partly: 'Partly fits', rejected: "Doesn't fit", own: 'Your own chain' };
+  let tm = '';
+  if (confirmed.length) {
+    tm = confirmed.map((ft) => item(`tm:${ft.id}:${ft.status}`, `<div class="tm-mini${ft.status === 'rejected' ? ' is-rejected' : ''}"><span class="tm-name">${esc(templateName(ft.id))}</span><span class="badge outline">${esc(STATUS[ft.status] || ft.status)}</span></div>`)).join('');
+  } else if (s.matches?.length && stageIdx >= 2) {
+    tm = s.matches.slice(0, 4).map((m) => item(`m:${m.template}`, `<div class="tm-mini"><span class="tm-name">${esc(m.name || templateName(m.template))}</span><span class="tm-pct">${Math.round(m.score * 100)}%</span></div><div class="mbar"><span style="width:${Math.round(m.score * 100)}%"></span></div>`)).join('');
+  }
+
+  // cruxes: every step the funder took a position on, with their words and reasoning
+  const cruxes = statementsOf(s, 'crux').map((st) => {
+    const t = lib?.templateById?.[st.ref?.template];
+    const step = t?.steps?.find((x) => x.id === st.ref?.step);
+    const stance = s.funder.templates.find((x) => x.id === st.ref?.template)?.steps?.[st.ref?.step];
+    const reason = s.statements.find((x) => x.kind === 'crux_reason' && x.ref?.template === st.ref?.template && x.ref?.step === st.ref?.step);
+    const inf = s.inferences.find((x) => x.kind === 'reasoning_check' && x.template === st.ref?.template && x.step === st.ref?.step);
+    return item(`cx:${st.id}:${reason?.id || ''}`, `<div class="cx-head"><span class="cx-step">${esc(step?.label || st.ref?.step || '')}</span>${stance ? `<span class="stance stance-${esc(stance)}">${esc(stanceLabel(stance))}</span>` : ''}</div>
+      <div class="cx-tmpl faint xs">${esc(t?.name || '')}</div>
+      <div class="quote words">${esc(st.text)}</div>
+      ${reason ? `<div class="quote words cx-reason">${esc(reason.text)}</div>` : ''}
+      ${inf ? `<div class="cx-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span> ${esc(inf.text)}</div>` : ''}`);
+  }).join('');
+
+  // money and constraints
+  const m = s.funder.money || {};
+  const c = s.funder.constraints || {};
+  const gs = statementsOf(s, 'grant_size')[0];
+  const bd = statementsOf(s, 'budget')[0];
+  const cs = statementsOf(s, 'constraints')[0];
+  let money_ = '';
+  if (gs) money_ += item(`gs:${gs.id}`, `<div class="mo-row"><span class="mo-k">Per grant</span><span class="mo-v">${money(m.typical_grant?.best)}</span></div><div class="mo-sub muted xs">Range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)} · read from <span class="quote-inline">${esc(gs.text)}</span></div>`);
+  if (bd) money_ += item(`bd:${bd.id}`, `<div class="mo-row"><span class="mo-k">Budget this year</span><span class="mo-v">${money(m.total_budget)}</span></div><div class="mo-sub muted xs">Read from <span class="quote-inline">${esc(bd.text)}</span></div>`);
+  if (cs) money_ += item(`cs:${cs.id}`, `<div class="mo-row"><span class="mo-k">Constraints</span></div><div class="quote words">${esc(cs.text)}</div>${(c.applied || []).length ? `<div class="cx-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span> Applied as filters: ${esc(c.applied.join('; '))}</div>` : ''}${(c.not_applied || []).length ? `<div class="mo-sub muted xs">Noted but not machine-applied: ${c.not_applied.map((x) => `<span class="quote-inline">${esc(x)}</span>`).join(' ')}</div>` : ''}`);
+
+  const fr = s.first_read;
+  const frHtml = fr ? item('fr', `<div class="fr-locked"><span class="lk-ic sm">${icon('lock')}</span><span><b>Locked</b> <span class="muted xs">${esc(fmtDateTime(fr.at))}</span></span></div><div class="quote words">${esc(fr.text)}</div>`, 'is-locked') : pending(s.stage === 'first_read' ? 'Waiting for your first read. It locks once recorded.' : 'Asked last, before any recommendation.');
+
+  const sec = (id, title, ic, body, note = '') => `<section class="tp-sec" data-sec="${id}"><div class="tp-sec-head">${icon(ic)}<h3>${esc(title)}</h3>${note}</div>${body}</section>`;
+  $('#th-panel').innerHTML = `
+    <div class="tp-head"><div><div class="overline">Your thesis</div><div class="tp-title">${s.persona ? 'Demo persona' : 'In your words'}</div></div><span class="tp-legend"><span class="lg-words">Aa</span> your words · <span class="lg-inf">${icon('sparkle')}</span> tool inference</span></div>
+    ${sec('change', 'What you want to change', 'target', goals.map(wordsItem).join('') || pending('Your first answer appears here, word for word.'))}
+    ${sec('wrong', 'How it goes wrong', 'warn', worries.map(wordsItem).join('') || pending('Your account of how things go wrong.'))}
+    ${sec('models', 'Threat models', 'layers', tm || pending('Matched from your words once you have described how it goes wrong.'), `<span class="inference-label sec-inf">${icon('sparkle')}Tool inference</span>`)}
+    ${sec('cruxes', 'Cruxes', 'scale', cruxes || pending('Where you agree or differ with the standard argument, step by step.'))}
+    ${sec('record', 'Glad and regretted grants', 'book', pasts.map(wordsItem).join('') || pending('One grant you would be glad of, one you would regret.'))}
+    ${sec('money', 'Money and constraints', 'portfolio', money_ || pending('Typical grant, budget and anything you will not fund.'))}
+    ${corrections.length ? sec('corr', 'Your corrections', 'thesis', corrections.map(wordsItem).join('')) : ''}
+    ${sec('first', 'First read', 'lock', frHtml)}`;
+}
+
+function summaryHtml(s) {
+  const q = (k) => s.statements.filter((x) => x.kind === k).map((x) => `<div class="quote words">${esc(x.text)}</div>`).join('');
+  const m = s.funder.money || {};
+  const c = s.funder.constraints || {};
+  const STATUS = { confirmed: 'fits', partly: 'partly fits', rejected: "doesn't fit", own: 'your own chain' };
+  return `<div class="sum-grid">
+    <div><div class="overline">You want to change</div>${q('goal')}</div>
+    <div><div class="overline">How it goes wrong, in your words</div>${q('worry')}</div>
+  </div>
+  <div class="inference sum-inf"><div class="inference-label">${icon('sparkle')}Tool inferences</div><ul>
+    ${s.funder.templates.map((t) => `<li><b>${esc(templateName(t.id))}</b>: ${esc(STATUS[t.status] || t.status)}${Object.keys(t.steps).length ? ` · positions on ${Object.keys(t.steps).length} step${Object.keys(t.steps).length > 1 ? 's' : ''}` : ''}</li>`).join('')}
+    <li>Typical grant ${money(m.typical_grant?.best)} (range ${money(m.typical_grant?.low)} to ${money(m.typical_grant?.high)}); total budget ${money(m.total_budget)}</li>
+    <li>Filters applied: ${esc((c.applied || []).join('; ') || 'none')}</li>
+  </ul></div>`;
+}
+

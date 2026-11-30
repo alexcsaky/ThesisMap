@@ -1,0 +1,235 @@
+#!/usr/bin/env node
+// UI check: plays the demo persona end to end through the real UI, visits every screen, records a decision,
+// exports the decision log, and fails on any console error, page error or failed request.
+// Screenshots at 1440x900 and 390x844, light and dark, go to docs/overnight/shots/ (named in demo order).
+//
+//   node scripts/ui-check.js            # starts its own server on a spare port, Claude key unset
+//   BASE=http://localhost:3000 node scripts/ui-check.js   # use a running server instead
+//   node scripts/ui-check.js --quick    # desktop light only
+//   node scripts/ui-check.js --video    # also record docs/overnight/walkthrough.webm of the desktop run
+import { spawn } from 'node:child_process';
+import { mkdirSync, readdirSync, unlinkSync, renameSync, existsSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = join(ROOT, 'docs', 'overnight', 'shots');
+const args = new Set(process.argv.slice(2));
+const QUICK = args.has('--quick');
+const VIDEO = args.has('--video');
+const SPEED = Number(process.env.DEMO_SPEED || (VIDEO ? 0.55 : 0.12));
+
+const problems = [];
+const notes = [];
+const log = (...a) => console.log(...a);
+const fail = (msg) => { problems.push(msg); log(`  ✗ ${msg}`); };
+const ok = (msg) => log(`  ✓ ${msg}`);
+
+async function startServer() {
+  if (process.env.BASE) return { base: process.env.BASE.replace(/\/$/, ''), stop: () => {} };
+  const port = 3300 + Math.floor(Math.random() * 500);
+  const env = { ...process.env, PORT: String(port) };
+  delete env.THESISMAP_ANTHROPIC_API_KEY; delete env.ANTHROPIC_API_KEY;
+  const child = spawn(process.execPath, [join(ROOT, 'src', 'server.js')], { env, stdio: ['ignore', 'pipe', 'pipe'] });
+  let errBuf = '';
+  child.stderr.on('data', (d) => { errBuf += d; });
+  const base = `http://localhost:${port}`;
+  for (let i = 0; i < 60; i++) {
+    try { const r = await fetch(`${base}/api/status`); if (r.ok) return { base, stop: () => child.kill() }; } catch { /* not up yet */ }
+    await new Promise((r) => setTimeout(r, 150));
+  }
+  child.kill();
+  throw new Error(`server did not start: ${errBuf}`);
+}
+
+function watch(page, label) {
+  page.on('console', (m) => { if (m.type() === 'error') fail(`[${label}] console error: ${m.text()}`); });
+  page.on('pageerror', (e) => fail(`[${label}] page error: ${e.message}`));
+  page.on('requestfailed', (r) => { const u = r.url(); if (!/\/api\/log\/export|\/export$|download/.test(u)) fail(`[${label}] request failed: ${u} ${r.failure()?.errorText || ''}`); });
+  page.on('response', (r) => { if (r.status() >= 500) fail(`[${label}] HTTP ${r.status()} ${r.url()}`); });
+}
+
+let shotN = 0;
+const ORDER = {};
+async function shot(page, name, device, theme, { full = true } = {}) {
+  if (!(name in ORDER)) ORDER[name] = String(++shotN).padStart(2, '0');
+  const file = `${ORDER[name]}-${name}-${device}-${theme}.png`;
+  await page.screenshot({ path: join(OUT, file), fullPage: full, animations: 'disabled' });
+  return file;
+}
+async function settle(page, ms = 350) {
+  await page.waitForLoadState('networkidle').catch(() => {});
+  await page.waitForFunction(() => !document.querySelector('#view [aria-busy="true"]'), null, { timeout: 15000 }).catch(() => {});
+  await page.waitForTimeout(ms);
+}
+async function go(page, hash) { await page.evaluate((h) => { location.hash = h; }, hash); await settle(page); }
+async function noHorizontalScroll(page, label) {
+  const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  if (over > 1) fail(`[${label}] page scrolls sideways by ${over}px`);
+}
+
+const SCREENS = [
+  ['overview', '#/overview'], ['thesis', '#/thesis'], ['pipeline', '#/pipeline?view=shortlist'], ['opportunity', null], ['map', '#/map'],
+  ['portfolio', '#/portfolio'], ['gaps', '#/gaps'], ['decisions', '#/decisions'], ['evaluation', '#/evaluation'], ['data', '#/data'],
+];
+
+async function demoRun(browser, base) {
+  log('\nDesktop light: demo persona end to end');
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'light', ...(VIDEO ? { recordVideo: { dir: join(OUT, '..', 'video-tmp'), size: { width: 1440, height: 900 } } } : {}) });
+  await ctx.addInitScript((sp) => { try { if (!sessionStorage.getItem('uicheck')) { localStorage.clear(); sessionStorage.setItem('uicheck', '1'); } localStorage.setItem('thesismap.demoSpeed', String(sp)); } catch { /* storage unavailable */ } }, SPEED);
+  const page = await ctx.newPage();
+  watch(page, 'desktop-light');
+  await page.goto(`${base}/#/overview`);
+  await settle(page, 600);
+  if (await page.locator('.ov-hero').count()) ok('welcome screen shown before a thesis'); else fail('welcome screen missing');
+  await shot(page, 'welcome', 'desktop', 'light');
+
+  await page.click('#demo-btn');
+  await page.waitForURL(/#\/thesis/, { timeout: 10000 });
+  ok('demo persona started');
+  // Moment 1: the thesis panel filling in, and a crux card pushing back with its source.
+  await page.waitForSelector('.crux-card', { timeout: 60000 });
+  await page.waitForTimeout(500);
+  await shot(page, 'thesis-crux', 'desktop', 'light', { full: false });
+  await page.waitForSelector('.pushback-card', { timeout: 60000 });
+  await page.waitForTimeout(400);
+  const pb = await page.locator('.pushback-card').last().evaluate((el) => ({ src: !!el.querySelector('a[href^="http"]'), text: el.textContent.length }));
+  if (pb.src) ok('pushback card cites a source with a link'); else fail('pushback card has no source link');
+  await shot(page, 'thesis-pushback', 'desktop', 'light', { full: false });
+  await page.waitForSelector('.firstread-card.is-live', { timeout: 90000 });
+  await page.waitForTimeout(300);
+  await shot(page, 'thesis-first-read', 'desktop', 'light', { full: false });
+  await page.waitForSelector('.locked-card', { timeout: 60000 });
+  await page.waitForTimeout(700);
+  ok('first read recorded and locked');
+  await shot(page, 'thesis-locked', 'desktop', 'light', { full: false });
+  // Demo hands over to the Overview by itself.
+  await page.waitForURL(/#\/overview/, { timeout: 30000 });
+  await settle(page, 700);
+  if (await page.locator('.ov-funnel').count()) ok('overview shows the pipeline funnel'); else fail('overview funnel missing after first read');
+  const sid = await page.evaluate(() => localStorage.getItem('thesismap.session'));
+
+  for (const [name, hash] of SCREENS) {
+    if (name === 'opportunity') {
+      const first = page.locator('#view a[href^="#/pipeline/"]').first();
+      if (!(await first.count())) { fail('no opportunity link on the pipeline'); continue; }
+      await first.click();
+      await settle(page, 700);
+      await shot(page, 'opportunity', 'desktop', 'light');
+      // Moment 2: gate, fit and every claim with status and source.
+      const detail = await page.evaluate(() => {
+        const t = document.querySelector('#view').innerText;
+        return { gate: /gate/i.test(t), fit: /fit/i.test(t), claimed: /claimed by applicant/i.test(t), links: document.querySelectorAll('#view a[href^="http"]').length };
+      });
+      if (detail.gate && detail.fit && detail.claimed && detail.links) ok(`opportunity shows gate, fit, claims and ${detail.links} source links`); else fail(`opportunity detail incomplete ${JSON.stringify(detail)}`);
+      // Record a decision through the UI.
+      const fund = page.locator('#view button', { hasText: /^\s*Fund\s*$/ }).first();
+      if (await fund.count()) {
+        await fund.click();
+        await page.waitForTimeout(800);
+        const n = await page.evaluate(async (id) => (await (await fetch(`/api/sessions/${id}`)).json()).decisions.length, sid);
+        if (n > 0) ok('decision recorded from the opportunity page'); else fail('clicking Fund did not record a decision');
+      } else fail('no Fund button on the opportunity page');
+      continue;
+    }
+    await go(page, hash);
+    await noHorizontalScroll(page, `desktop ${name}`);
+    await shot(page, name, 'desktop', 'light');
+    if (name === 'thesis') {
+      const verbatim = await page.evaluate(async () => {
+        const id = localStorage.getItem('thesismap.session');
+        const s = await (await fetch(`/api/sessions/${id}`)).json();
+        const shown = [...document.querySelectorAll('#th-panel .words')].map((e) => e.textContent);
+        const missing = s.statements.filter((x) => ['goal', 'worry', 'first_read'].includes(x.kind)).filter((x) => !shown.includes(x.text)).map((x) => `${x.kind}: ${x.text.slice(0, 50)}`);
+        return missing.length ? missing : true;
+      });
+      if (verbatim !== true) log('   missing:', verbatim);
+      if (verbatim === true) ok('thesis panel shows the funder\'s words verbatim'); else fail('thesis panel does not show every goal, worry and first read verbatim');
+    }
+    if (name === 'map') {
+      const node = page.locator('#view [data-id^="b:"], #view .node').first();
+      if (await node.count()) { await node.click(); await page.waitForTimeout(500); await shot(page, 'map-selected', 'desktop', 'light'); ok('map node selects'); } else fail('map has no nodes');
+    }
+  }
+  // Export the decision log.
+  const exp = await page.evaluate(async (id) => { const r = await fetch('/api/log/export?format=csv'); const t = await r.text(); const j = await (await fetch(`/api/sessions/${id}/export`)).json(); return { ok: r.ok, hasSession: t.includes(id), decisions: j.session?.decisions?.length || 0 }; }, sid);
+  if (exp.ok && exp.hasSession && exp.decisions > 0) ok(`decision log exports (${exp.decisions} decision in this thesis)`); else fail(`decision log export failed ${JSON.stringify(exp)}`);
+  // Command palette.
+  await go(page, '#/overview');
+  await page.keyboard.press('Control+k');
+  await page.waitForSelector('.palette .pal-item', { timeout: 5000 });
+  await page.keyboard.type('interp');
+  await page.waitForTimeout(300);
+  await shot(page, 'palette', 'desktop', 'light', { full: false });
+  await page.keyboard.press('Escape');
+  ok('command palette opens and searches');
+  const video = page.video();
+  await ctx.close();
+  if (VIDEO && video) {
+    const src = await video.path();
+    const dest = join(OUT, '..', 'walkthrough.webm');
+    renameSync(src, dest);
+    notes.push(`video: ${dest} (${(statSync(dest).size / 1e6).toFixed(1)} MB)`);
+  }
+  return sid;
+}
+
+async function sweep(browser, base, sid, device, theme) {
+  log(`\n${device} ${theme}: every screen`);
+  const vp = device === 'phone' ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 900 } };
+  const ctx = await browser.newContext({ ...vp, colorScheme: theme });
+  await ctx.addInitScript((id) => { try { localStorage.setItem('thesismap.session', id); } catch { /* storage unavailable */ } }, sid);
+  const page = await ctx.newPage();
+  const label = `${device}-${theme}`;
+  watch(page, label);
+  await page.goto(`${base}/#/overview`);
+  await settle(page, 500);
+  let oppHash = null;
+  for (const [name, hash0] of SCREENS) {
+    let hash = hash0;
+    if (name === 'opportunity') { hash = oppHash; if (!hash) continue; }
+    await go(page, hash);
+    if (name === 'pipeline') oppHash = await page.evaluate(() => document.querySelector('#view a[href^="#/pipeline/"]')?.getAttribute('href'));
+    if (name === 'thesis') await page.waitForTimeout(300);
+    await noHorizontalScroll(page, `${label} ${name}`);
+    await shot(page, name, device, theme, { full: name !== 'thesis' });
+  }
+  if (device === 'phone') {
+    await go(page, '#/overview');
+    await page.click('#menu-btn');
+    await page.waitForTimeout(350);
+    await shot(page, 'nav', device, theme, { full: false });
+  }
+  await ctx.close();
+  ok(`${label}: ${SCREENS.length} screens`);
+}
+
+(async () => {
+  mkdirSync(OUT, { recursive: true });
+  for (const f of readdirSync(OUT)) if (f.endsWith('.png')) unlinkSync(join(OUT, f));
+  const t0 = Date.now();
+  const srv = await startServer();
+  const browser = await chromium.launch();
+  try {
+    const sid = await demoRun(browser, srv.base);
+    if (!QUICK) {
+      await sweep(browser, srv.base, sid, 'desktop', 'dark');
+      await sweep(browser, srv.base, sid, 'phone', 'light');
+      await sweep(browser, srv.base, sid, 'phone', 'dark');
+    }
+  } catch (e) {
+    fail(`run aborted: ${e.message}`);
+  } finally {
+    await browser.close();
+    srv.stop();
+    if (existsSync(join(OUT, '..', 'video-tmp'))) for (const f of readdirSync(join(OUT, '..', 'video-tmp'))) unlinkSync(join(OUT, '..', 'video-tmp', f));
+  }
+  const secs = ((Date.now() - t0) / 1000).toFixed(0);
+  notes.forEach((n) => log(n));
+  log(`\n${readdirSync(OUT).filter((f) => f.endsWith('.png')).length} screenshots in docs/overnight/shots/ · ${secs}s`);
+  if (problems.length) { log(`\nUI CHECK FAILED: ${problems.length} problem(s)`); process.exit(1); }
+  log('\nUI CHECK PASSED');
+})();

@@ -187,7 +187,7 @@ export function renderSidebar() {
   if (s) {
     $('#thesis-avatar').textContent = s.persona ? 'D' : 'T';
     $('#thesis-t1').textContent = s.persona ? 'Demo persona' : 'Your thesis';
-    $('#thesis-t2').textContent = `${unlocked ? 'First read locked' : STAGE_LABEL[s.stage] || s.stage} · ${fmtDate(s.created_at)}`;
+    $('#thesis-t2').textContent = `${unlocked ? 'First read locked' : STAGE_LABEL[s.stage] || s.stage} · ${new Date(s.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`;
   }
   // system status
   if (st) {
