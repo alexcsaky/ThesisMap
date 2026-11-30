@@ -26,7 +26,7 @@
 .ov-note { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .ov-note a svg { width: 12px; height: 12px; display: inline; vertical-align: -1px; }
 
-.ov-dec-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ov-dec-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 10px; }
 .ov-dec-fig { display: grid; gap: 6px; justify-items: start; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-1); background: var(--surface-2); color: inherit; text-decoration: none; }
 .ov-dec-fig .n { font-size: 24px; line-height: 28px; font-weight: 650; font-variant-numeric: tabular-nums; }
 a.ov-dec-fig:hover { border-color: var(--accent-line); text-decoration: none; }
