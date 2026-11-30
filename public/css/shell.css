@@ -105,3 +105,8 @@
 .pop-item .t2 { display: block; font-size: 11.5px; color: var(--muted); }
 .pop-sep { height: 1px; background: var(--line); margin: 6px 0; }
 .thesis-avatar.sm { width: 24px; height: 24px; font-size: 11px; flex: none; }
+@media (max-width: 700px) {
+  .crumbs > .faint, .crumbs > .faint + .sep { display: none; }
+  #demo-btn span { display: none; }
+  #demo-btn { width: 32px; padding: 0; }
+}

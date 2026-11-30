@@ -25,7 +25,7 @@ export async function render(host) {
   if (!state.session) await newSession();
   host.innerHTML = `
   <div class="th-head">
-    <div class="titles"><h1>Thesis</h1><p class="desc">A short conversation about what you want to change, how you think AI goes wrong and what you give. Your words are kept verbatim on the right; anything the tool infers is labelled.</p></div>
+    <div class="titles"><h1>Thesis</h1><p class="desc">A short conversation about what you want to change, how you think AI goes wrong and what you give. Your words are kept verbatim in the thesis panel; anything the tool infers is labelled.</p></div>
     <div class="actions"><button class="btn" data-new>${icon('plus')}New thesis</button></div>
   </div>
   <ol class="stepper th-stepper" id="th-stepper" aria-label="Progress"></ol>
@@ -46,6 +46,8 @@ export async function render(host) {
   </div>`;
   $('[data-new]', host).addEventListener('click', async () => { if (state.demo) (await import('../demo.js')).stopDemo(); seen = new Set(); await newSession(); toast('New thesis started'); });
   $('#th-composer', host).addEventListener('submit', (e) => { e.preventDefault(); const t = $('#th-input').value.trim(); if (t) send({ text: t }); });
+  const grow = () => { const ta = $('#th-input'); if (!ta) return; ta.style.height = 'auto'; ta.style.height = `${Math.min(160, ta.scrollHeight + 2)}px`; };
+  $('#th-input', host).addEventListener('input', grow);
   $('#th-input', host).addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#th-composer').requestSubmit(); } });
   rendered = 0; renderedFor = null;
   draw(true);
@@ -58,7 +60,7 @@ export async function render(host) {
 export async function send(input) {
   if (!state.session || state.sending) return;
   state.sending = true; emit('sending');
-  try { await reply(input); $('#th-input') && ($('#th-input').value = ''); }
+  try { await reply(input); const ta = $('#th-input'); if (ta) { ta.value = ''; ta.style.height = ''; } }
   catch (e) { toast(e.message || 'Could not send', { kind: 'error' }); }
   finally { state.sending = false; emit('sending'); }
 }
@@ -276,6 +278,15 @@ function drawPanel(s) {
     ${sec('money', 'Money and constraints', 'portfolio', money_ || pending('Typical grant, budget and anything you will not fund.'))}
     ${corrections.length ? sec('corr', 'Your corrections', 'thesis', corrections.map(wordsItem).join('')) : ''}
     ${sec('first', 'First read', 'lock', frHtml)}`;
+  // Bring the newest arrival into view inside the panel, so the panel visibly fills in as the funder answers.
+  const panel = $('#th-panel');
+  const fresh = [...panel.querySelectorAll('.tp-item.arrive')].pop();
+  if (fresh && panel.scrollHeight > panel.clientHeight) {
+    const head = panel.querySelector('.tp-head')?.offsetHeight || 0;
+    const top = fresh.offsetTop - head - 48;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    panel.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
+  }
 }
 
 function summaryHtml(s) {

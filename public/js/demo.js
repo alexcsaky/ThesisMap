@@ -12,11 +12,11 @@ async function typeInto(text) {
   if (!el) return;
   el.value = '';
   const step = speed() < 1 ? 12 : 3;
-  for (let i = 0; i < text.length; i += step) { if (!state.demo) return; el.value = text.slice(0, i + step); el.scrollTop = el.scrollHeight; await wait(26); }
+  for (let i = 0; i < text.length; i += step) { if (!state.demo) return; el.value = text.slice(0, i + step); el.dispatchEvent(new Event('input')); el.scrollTop = el.scrollHeight; await wait(26); }
 }
 async function sendDemo(input) {
   state.sending = true; emit('sending');
-  try { await reply(input); } finally { state.sending = false; emit('sending'); const el = $('#th-input'); if (el) el.value = ''; }
+  try { await reply(input); } finally { state.sending = false; emit('sending'); const el = $('#th-input'); if (el) { el.value = ''; el.style.height = ''; } }
 }
 
 export async function playDemo() {

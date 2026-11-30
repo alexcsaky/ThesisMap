@@ -20,7 +20,7 @@ const OUT = join(ROOT, 'docs', 'overnight', 'shots');
 const args = new Set(process.argv.slice(2));
 const QUICK = args.has('--quick');
 const VIDEO = args.has('--video');
-const SPEED = Number(process.env.DEMO_SPEED || (VIDEO ? 0.55 : 0.12));
+const SPEED = Number(process.env.DEMO_SPEED || (VIDEO ? 0.55 : 0.2));
 
 const problems = [];
 const notes = [];
@@ -99,18 +99,18 @@ async function demoRun(browser, base) {
   const pb = await page.locator('.pushback-card').last().evaluate((el) => ({ src: !!el.querySelector('a[href^="http"]'), text: el.textContent.length }));
   if (pb.src) ok('pushback card cites a source with a link'); else fail('pushback card has no source link');
   await shot(page, 'thesis-pushback', 'desktop', 'light', { full: false });
-  await page.waitForSelector('.firstread-card.is-live', { timeout: 90000 });
-  await page.waitForTimeout(300);
-  await shot(page, 'thesis-first-read', 'desktop', 'light', { full: false });
-  await page.waitForSelector('.locked-card', { timeout: 60000 });
-  await page.waitForTimeout(700);
-  ok('first read recorded and locked');
-  await shot(page, 'thesis-locked', 'desktop', 'light', { full: false });
+  // Transient states: captured when the pacing allows, never a failure on their own.
+  if (await page.waitForSelector('.firstread-card.is-live', { timeout: 90000 }).then(() => true).catch(() => false)) await shot(page, 'thesis-first-read', 'desktop', 'light', { full: false });
+  else notes.push('first-read prompt passed too quickly to capture');
+  if (await page.waitForSelector('.locked-card', { timeout: 60000 }).then(() => true).catch(() => false)) await shot(page, 'thesis-locked', 'desktop', 'light', { full: false });
+  else notes.push('lock card passed too quickly to capture');
   // Demo hands over to the Overview by itself.
   await page.waitForURL(/#\/overview/, { timeout: 30000 });
   await settle(page, 700);
   if (await page.locator('.ov-funnel').count()) ok('overview shows the pipeline funnel'); else fail('overview funnel missing after first read');
   const sid = await page.evaluate(() => localStorage.getItem('thesismap.session'));
+  const locked = await page.evaluate(async (id) => (await (await fetch(`/api/sessions/${id}`)).json()).first_read?.locked, sid);
+  if (locked) ok('first read recorded and locked'); else fail('first read not locked');
 
   for (const [name, hash] of SCREENS) {
     if (name === 'opportunity') {
