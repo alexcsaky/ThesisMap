@@ -104,3 +104,4 @@
 - Cycle 53 (04:46 PST): library source titles ("Who argues it", the challenge's source, the reference list) are set with typographic quotes (New report: “Scheming AIs…”); applicant titles are untouched.
 - Cycle 54 (04:46 PST): the Data page's live call to /api/v1/match showed "score 56" while the interview says "match 80%" for the same measure; now "match 56%" (the raw JSON response is unchanged).
 - Cycle 55 (04:49 PST): the persona took about 75 s of a two-minute demo; pauses are now three-quarters as long and typing a little quicker: measured 56 s at normal speed (first crux at 15 s), no errors. The invitation now says "about a minute"; REVIEW and STATUS timings updated.
+- 04:50 PST: the full ui-check passed five times in a row (two runs, then three with full logs) after the one unexplained failure at about 04:34; treated as a one-off.
