@@ -77,7 +77,7 @@ table.pipe tbody tr { cursor: auto; }
 .brief-note { display: none; }
 :is(body.print-brief, .pack-brief) .paper .sec-p-change, :is(body.print-brief, .pack-brief) .paper .sec-p-research, :is(body.print-brief, .pack-brief) .paper .sec-p-notes, :is(body.print-brief, .pack-brief) .paper .sec-p-risks { display: none !important; }
 :is(body.print-brief, .pack-brief) .paper .align-path ~ .align-path { display: none !important; }
-:is(body.print-brief, .pack-brief) .paper .align-path blockquote.words ~ blockquote.words { display: none !important; }
+:is(body.print-brief, .pack-brief) .paper .align-path blockquote.words:not(.amend) ~ blockquote.words:not(.amend) { display: none !important; }
 :is(body.print-brief, .pack-brief) .paper .align-path, :is(body.print-brief, .pack-brief) .paper .ledger tr { break-inside: auto; }
 :is(body.print-brief, .pack-brief) .paper .sec-p-reps .ledger.stack tbody tr:not(.brief-keep) { display: none !important; }
 :is(body.print-brief, .pack-brief) .paper .brief-only { display: block; margin: 0 0 4pt; }
@@ -102,7 +102,7 @@ table.pipe tbody tr { cursor: auto; }
 /* At A4 width the narrow-screen pane switch would apply: the printed mandate is always the document. */
 .mandate-grid .mandate-doc { display: block !important; }
 .pane-switch { display: none !important; }
-:is(body.print-brief, .pack-brief) .paper .align-path > .small { display: none; }
+:is(body.print-brief, .pack-brief) .paper .align-path > .small:not(.stance) { display: none; }
 
 /* Board pack tables run a little tighter on paper, so the pipeline and allocation each fit their pages. */
 .pack-sheet:not(.paper) .ledger td, .pack-sheet:not(.paper) .ledger th { font-size: 8.5pt; padding-top: 3pt; padding-bottom: 3pt; }

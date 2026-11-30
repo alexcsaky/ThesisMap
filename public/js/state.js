@@ -130,8 +130,11 @@ export function stanceOn(templateId, stepId) {
   const ft = state.session?.funder?.templates?.find((x) => x.id === templateId);
   const st = ft?.steps?.[stepId] || null;
   const said = (kind) => (state.session?.statements || []).filter((x) => x.kind === kind && x.ref?.template === templateId && x.ref?.step === stepId).at(-1);
-  if (said('crux_amendment')) return 'amended';
   const c = said('crux');
+  const a = said('crux_amendment');
+  // Amended only if the amendment is the funder's latest word on this step (a later challenge may reopen it).
+  const order = (x) => (state.session?.statements || []).indexOf(x);
+  if (a && st === 'agree' && (!c || order(a) > order(c))) return 'amended';
   if (st === 'agree' && c && !c.ref?.choice) return 'own_words';
   return st;
 }

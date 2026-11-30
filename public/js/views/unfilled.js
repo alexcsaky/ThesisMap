@@ -54,7 +54,7 @@ function paint() {
   <article class="tor" id="gap-a${i}" aria-labelledby="gap-${i}">
     <div>
       <div class="ref">Unfilled mandate ${i + 1} · ${esc(g.template_name)}</div>
-      ${excluded(g) ? `<div class="banner" style="margin:6px 0 10px"><b>Excluded by the mandate's constraints.</b> The funder ruled out this kind of work (“${esc(state.session.funder.constraints?.text || '')}”); it is listed because the step is still unfilled, not as something to commission.</div>` : ''}
+      ${excluded(g) ? `<div class="banner" style="margin:6px 0 10px"><b>Excluded by the mandate's constraints.</b> The funder ruled out this kind of work${state.session.funder.constraints?.text ? ` (“${esc(state.session.funder.constraints.text)}”)` : ''}; it is listed because the step is still unfilled, not as something to commission.</div>` : ''}
       <h2 id="gap-${i}">${esc(gapTitle(g))}</h2>
       <p class="doc-body" style="font-size:15px">${esc(g.what)}</p>
       <p class="small"><b>Why it is unfilled.</b> ${esc(whyGap(g))}${(() => { const n = state.results.shortlist.filter((x) => x.fit.paths.some((p) => p.template === g.template && p.step === g.step)).length; return n ? ` The pipeline does hold ${n} ${n === 1 ? 'opportunity' : 'opportunities'} on this step through other kinds of work; what is missing is ${esc(g.intervention_name.toLowerCase())}.` : ''; })()}</p>
@@ -120,7 +120,7 @@ export function summaryHtml(gaps, { links = true } = {}) {
       <td data-l="Elsewhere">${esc(g.gap_level || 'not checked')}<span class="sub">${esc(elsewhere(g))}</span></td>
       <td>${i === first ? '<b>Commission first</b>' : ''}${links ? `${i === first ? '<br>' : ''}<a class="nowrap" href="#/unfilled" data-gap="${i}">Terms of reference</a>` : ''}</td></tr>`).join('')}
     </tbody></table></div>
-    ${first >= 0 ? `<p class="small" style="margin-top:8px"><b>Why gap ${first + 1} first.</b> It is the only one with nothing in the open pipeline that passes diligence, on a step the mandate weights${gaps[first].step_state === 'agree' ? ' and the funder accepted' : ''}. Activity elsewhere (${esc(gaps[first].gap_level || 'not checked')}) is a reason to check what that work already covers before commissioning, not a reason to skip it.</p>` : ''}
+    ${first >= 0 ? `<p class="small" style="margin-top:8px"><b>Why gap ${first + 1} first.</b> ${gaps.filter((g) => !g.supply_passing && !excluded(g)).length === 1 ? 'It is the only one' : `It ranks first of the ${gaps.filter((g) => !g.supply_passing && !excluded(g)).length}`} with nothing in the open pipeline that passes diligence, on a step the mandate weights${gaps[first].step_state === 'agree' ? ' and the funder accepted' : ''}. Activity elsewhere (${esc(gaps[first].gap_level || 'not checked')}) is a reason to check what that work already covers before commissioning, not a reason to skip it.</p>` : ''}
     <p class="plain" style="margin-top:6px">“Unfilled” means no open application that passes diligence does this kind of work on this step; “elsewhere” is what public grants and papers show others doing nearby. Terms of reference are starting points, not recommendations to fund.</p></section>`;
 }
 
