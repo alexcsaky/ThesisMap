@@ -671,6 +671,10 @@ a.src::after { content: ' ↗'; }
   .pn-scroll { padding: 0 16px 32px; }
 }
 .mv-sec { margin-bottom: 26px; }
+.mv-dest { display: block; margin: -2px 0 6px 20px; border: 0; background: none; padding: 2px 0; font: 600 12px var(--sans); color: var(--ink-2); text-align: left; text-decoration: underline; text-decoration-color: var(--tm); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.mv-fold summary { cursor: pointer; font: 600 13px var(--sans); color: var(--ink-2); padding: 8px 12px; border: 1px dashed var(--line-2); border-radius: 10px; }
+.mv-fold[open] summary { margin-bottom: 8px; }
+.mv-term { scroll-margin-top: 110px; }
 .mv-head { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0 10px; }
 .mv-n { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--accent-ink); font: 700 12px/1 var(--sans); flex: none; margin-top: 2px; }
 .mv-head h2 { font: 500 19px/1.2 var(--serif); margin: 0; }

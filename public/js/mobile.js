@@ -13,6 +13,15 @@ export function renderMobile(state, L, actions) {
   const tms = L.nodes.filter((n) => n.kind === 'template');
   const opts = L.nodes.filter((n) => ['option', 'gap', 'firstread', 'sealed', 'terminal'].includes(n.kind)).sort((a, b) => (a.kind === 'firstread' ? -1 : b.kind === 'firstread' ? 1 : 0) || a.y - b.y);
   const sel = (id) => (state.selected === id ? ' sel' : '');
+  const anchor = (id) => `mv-${String(id).replace(/[^a-z0-9]/gi, '-')}`;
+  const dest = (sid) => {
+    const t = L.byId[`x:${sid}`];
+    if (!t) return '';
+    const bits = [];
+    if (t.count) bits.push(`${t.count} option${t.count === 1 ? '' : 's'}, ${t.passing} pass the gate`);
+    if (t.gapHere) bits.push('empty ground');
+    return `<button type="button" class="mv-dest" data-go="${anchor(t.id)}" style="--tm:${tmColour(t.template)}">→ ${esc(bits.join(' · '))}</button>`;
+  };
   const sec = (n, title, sub, body) => `<section class="mv-sec" aria-labelledby="mv-h${n}"><div class="mv-head"><span class="mv-n">${n}</span><div><h2 id="mv-h${n}">${esc(title)}</h2><p>${esc(sub)}</p></div></div>${body}</section>`;
   const wordsHtml = words.length ? words.map((n) => (n.kind === 'heading'
     ? `<h3 class="mv-group">${esc(n.text)}</h3>`
@@ -23,12 +32,12 @@ export function renderMobile(state, L, actions) {
     const status = { candidate: `Tool inference · match ${pct(d.score)}%`, confirmed: 'You said it fits', partly: 'You said it partly fits', rejected: 'You said it does not fit', inferred_unconfirmed: 'Tool inference · unmarked' }[d.status] || d.status;
     return `<div class="mv-tm st-${esc(d.status)}${d.status === 'candidate' ? ' inferred' : ''}" style="--tm:${tmColour(d.template)}">
       <button type="button" class="mv-tm-h${sel(t.id)}" data-id="${esc(t.id)}"><span class="mv-k">${esc(d.template === 'own-chain' ? 'Your own chain' : status)}</span><b>${esc(d.text)}</b></button>
-      ${t.steps?.length ? `<ol class="mv-stations">${t.steps.map((st) => `<li class="${st.disputed ? 'disputed' : ''}${st.focus ? ' focus' : ''}"><button type="button" class="mv-step${sel(st.id)}" data-id="${esc(st.id)}"><span class="mv-stn" aria-hidden="true"></span><span>${esc(st.data.text)}${st.focus ? '<span class="mv-state">On the table now</span>' : st.data.state && st.data.state !== 'unanswered' ? `<span class="mv-state">${esc(STANCE_SHORT[st.data.state] || st.data.state)}</span>` : ''}</span></button></li>`).join('')}</ol>` : ''}
+      ${t.steps?.length ? `<ol class="mv-stations">${t.steps.map((st) => `<li class="${st.disputed ? 'disputed' : ''}${st.focus ? ' focus' : ''}"><button type="button" class="mv-step${sel(st.id)}" data-id="${esc(st.id)}"><span class="mv-stn" aria-hidden="true"></span><span>${esc(st.data.text)}${st.focus ? '<span class="mv-state">On the table now</span>' : st.data.state && st.data.state !== 'unanswered' ? `<span class="mv-state">${esc(STANCE_SHORT[st.data.state] || st.data.state)}</span>` : ''}</span></button>${dest(st.id)}</li>`).join('')}</ol>` : ''}
     </div>`;
   }).join('') : '<p class="empty">Threat models appear once you have told the story of how it goes wrong.</p>';
   const optHtml = opts.map((n) => {
     if (n.kind === 'sealed') return `<div class="mv-sealed"><b>${n.stage === 'first_read' ? 'Seal your first read to open this ground' : 'Funding options arrive here'}</b><span>${n.stage === 'first_read' ? 'Write what you would fund today below. Once sealed, it cannot be edited.' : 'once you have sealed your first read.'}</span>${state.status?.data?.count ? `<span class="muted">${state.status.data.count} open asks wait behind it</span>` : ''}</div>`;
-    if (n.kind === 'terminal') return `<h3 class="mv-group mv-term" style="--tm:${n.template ? tmColour(n.template) : 'var(--fail)'}">${esc(n.lines.join(' '))}<span>${n.count} option${n.count === 1 ? '' : 's'}${n.failedGroup ? ' · shown for contrast' : ` · ${n.passing} pass the gate`}${n.gapHere ? ' · empty ground here' : ''}</span></h3>`;
+    if (n.kind === 'terminal') return `<h3 id="${anchor(n.id)}" tabindex="-1" class="mv-group mv-term" style="--tm:${n.template ? tmColour(n.template) : 'var(--fail)'}">${esc(n.lines.join(' '))}<span>${n.count} option${n.count === 1 ? '' : 's'}${n.failedGroup ? ' · shown for contrast' : ` · ${n.passing} pass the gate`}${n.gapHere ? ' · empty ground here' : ''}</span></h3>`;
     if (n.kind === 'firstread') return `<button type="button" class="mv-fr${sel(n.id)}" data-id="${esc(n.id)}"><span class="mv-k">Your first read · sealed ${esc(clock(n.cmp.first_read.at))}</span><span class="mv-said it">${esc(n.cmp.first_read.text)}</span></button>`;
     if (n.kind === 'gap') return `<button type="button" class="mv-gap${sel(n.id)}" data-id="${esc(n.id)}"><span class="mv-k">Empty ground · ${esc(n.g.step_label)}</span><b>${esc(n.g.title)}</b><span class="muted">A plan and people to check</span></button>`;
     const r = n.r;
@@ -40,9 +49,11 @@ export function renderMobile(state, L, actions) {
       <b>${esc(r.opportunity.title)}</b>
       <span class="mv-meta"><span class="fit-mini"><span class="fm-k">Fit</span><span class="fm-bar"><span style="width:${pct(Math.min(1, r.fit.score))}%;background:var(--tm)"></span></span><span class="fm-n">${pct(r.fit.score)}</span></span><span>${sm.verified} verified · ${sm.supported} supported · ${sm.claimed} claimed</span><span>${esc(sm.ask)}</span></span></span></button>`;
   }).join('');
-  host.innerHTML = sec(1, 'Your words', 'Verbatim, as you wrote them', wordsHtml)
+  const wordsBlock = state.view ? `<details class="mv-fold"><summary>Show all ${words.filter((n) => n.kind === 'word').length} of your answers, word for word</summary>${wordsHtml}</details>` : wordsHtml;
+  host.innerHTML = sec(1, 'Your words', 'Verbatim, as you wrote them', wordsBlock)
     + sec(2, 'Threat models and their steps', 'Tool inferences you confirm; forks where you depart', tmHtml)
     + sec(3, 'Funding options', state.view ? `${state.view.shortlist.length} shortlisted · gate first, then fit` : 'Sealed until your first read', optHtml);
   $$('[data-id]', host).forEach((b) => b.addEventListener('click', () => actions.node(b.dataset.id)));
+  $$('[data-go]', host).forEach((b) => b.addEventListener('click', () => { const el = document.getElementById(b.dataset.go); if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); } }));
   void GROUP_LABEL; void s;
 }
