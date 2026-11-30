@@ -72,4 +72,8 @@ Stop feature work at 06:30 and produce:
 4. `docs/STATUS.md` updated (current facts for this version, "Waiting on Alex", and an estimate of this session's spend), committed.
 5. A final check, printed as a checklist with the evidence: `npm test` exit code, `ui-check` result, `git status` clean, `git log origin/<branch> -1` matching `HEAD`.
 
-The goal is met only after 07:00 PST and only once that checklist has been printed with every item passing.
+The work is finished only after 07:00 PST and only once that checklist has been printed with every item passing.
+
+## How the session is kept running
+
+`.claude/settings.json` registers a Stop hook (`.claude/hooks/overnight-stop.sh`) that acts only on branches named `claude/overnight-*`: if you try to end a turn before 07:00 PST it sends you back to work, and after 07:00 it does nothing. Leave both files as they are. Alex may also set a `/goal` in the session with the same deadline. Neither is a reason to make busywork: every cycle should leave the product visibly better.
