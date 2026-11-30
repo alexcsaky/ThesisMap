@@ -203,7 +203,7 @@ async function stageShots(browser, resultsId) {
     { tag: 'phone-dark', viewport: { width: 390, height: 844 }, colorScheme: 'dark', isMobile: true, hasTouch: true },
   ].filter((c) => !ONLY || c.tag.includes(ONLY));
   for (const c of combos) {
-    const ctx = await browser.newContext({ viewport: c.viewport, colorScheme: c.colorScheme, isMobile: !!c.isMobile, hasTouch: !!c.hasTouch, deviceScaleFactor: 1 });
+    const ctx = await browser.newContext({ viewport: c.viewport, colorScheme: c.colorScheme, isMobile: !!c.isMobile, hasTouch: !!c.hasTouch, deviceScaleFactor: c.isMobile ? 2 : 1 });
     const page = await ctx.newPage();
     current = page;
     watch(page, c.tag);
