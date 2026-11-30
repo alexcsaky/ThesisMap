@@ -144,6 +144,7 @@ async function visit(page, cur, ctxName, n, view, hash) {
   mark(ctxName, view, placeholder ? 'PLACEHOLDER' : 'ok');
   await shoot(page, ctxName, n, view);
   await checkOverflow(page, ctxName, view);
+  if (ctxName.startsWith('desktop') && await page.locator('#rail-toggle').isVisible()) mark(ctxName, view, 'FAIL', 'phone menu toggle visible on desktop');
   return placeholder;
 }
 
@@ -158,6 +159,7 @@ async function optionalClick(page, cur, ctxName, n, view, selector, parentPlaceh
   mark(ctxName, view, 'ok');
   await shoot(page, ctxName, n, view);
   await checkOverflow(page, ctxName, view);
+  if (ctxName.startsWith('desktop') && await page.locator('#rail-toggle').isVisible()) mark(ctxName, view, 'FAIL', 'phone menu toggle visible on desktop');
 }
 
 async function runViews(page, cur, ctxName, first, sessionId) {

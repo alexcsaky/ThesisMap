@@ -159,6 +159,18 @@ function researchHtml(x, pack = false) {
     </dl>`;
 }
 
+// How this opportunity's main kind of work stands against the sealed first read (attribution, not a judgement).
+function preCommitLine(x) {
+  const c = state.results.comparison;
+  const p = x.fit.paths[0];
+  if (!c || !p) return '';
+  const kind = esc(p.intervention_name);
+  const where = c.agree.some((k) => k.id === p.intervention) ? `<b>${kind}</b> work, which the funder's sealed first read also named`
+    : c.tool_only.some((k) => k.id === p.intervention) ? `<b>${kind}</b> work, which the funder's sealed first read did not mention: the tool brings it in for the step “${esc(p.step_label)}”`
+      : `<b>${kind}</b> work, not among the kinds of work the funder's first read named`;
+  return `<p class="small precommit-line"><span class="kicker" style="margin-right:6px">Against the pre-commitment</span>This is ${where}. <a href="#/precommit">The sealed record</a>.</p>`;
+}
+
 function decisionHtml(x, pack = false) {
   const all = (state.session.decisions || []).filter((d) => d.opportunity_id === x.id);
   const last = all.at(-1);
@@ -222,6 +234,7 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
   const body = `
     ${sec('1', id('p-summary'), 'Summary', 'What is proposed, in the applicant\'s words', `<div class="doc-body"><p>${esc(o.what)} ${claimedMark()}</p></div>
       <p class="small">The tool does not recommend. It reports: this opportunity ${g.passed ? 'passes' : '<b>fails</b>'} diligence and ${rank ? `ranks ${rank} of ${list.length} on fit to the mandate among those that pass` : 'is shown only because it is close to the mandate'}. The decision is the committee's.</p>
+      ${preCommitLine(x)}
       ${(o.platform_tags || []).length ? `<p class="plain">Platform tags: ${o.platform_tags.map(esc).join(', ')}</p>` : ''}`)}
     ${sec('2', id('p-diligence'), 'Due diligence', 'The quality gate: pass or fail, check by check', `<ul class="checklist">${g.checks.map((c) => { const st = checkState(c, g); return `<li>${CHECK_MARK[st] || ''}<div><span class="lab">${esc(c.label)}.</span>${st === 'waived' ? '<span class="waived-tag">waived: small ask</span>' : ''} <span class="why">${esc(c.reason)}</span></div></li>`; }).join('')}</ul>
       <p class="plain" style="margin-top:8px">An opportunity passes only if no applicable check fails. A good idea from a team that cannot use the money well is not fundable, so diligence is a gate, not a weight. Thresholds are in <code>config/ranking.json</code>.</p>

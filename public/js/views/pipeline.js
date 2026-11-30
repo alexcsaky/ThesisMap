@@ -7,6 +7,9 @@ let el = null;
 let tab = 'table';
 let sort = { key: 'rank', dir: 1 };
 let filter = null; // { id, optIds, label }
+let stage = 'all'; // committee stage filter
+const STAGES = [['all', 'All'], ['open', 'Under diligence'], ['maybe', 'Held for discussion'], ['fund', 'Approved'], ['pass', 'Declined']];
+const stageOf = (id) => decisionFor(id)?.decision || 'open';
 
 export function render(root, params) {
   el = root;
@@ -79,6 +82,8 @@ function paint() {
   const thr = state.config?.fit?.close_match_threshold;
   let list = R.shortlist;
   if (filter) list = list.filter((x) => filter.optIds.includes(x.id));
+  const stageCount = Object.fromEntries(STAGES.map(([k]) => [k, k === 'all' ? list.length : list.filter((x) => stageOf(x.id) === k).length]));
+  if (stage !== 'all') list = list.filter((x) => stageOf(x.id) === stage);
   el.className = 'view wide';
   el.innerHTML = `
   <div class="page-head"><div><div class="kicker">Section 03 · Diligence</div><h1>Pipeline</h1>
@@ -100,6 +105,7 @@ function paint() {
   </div>
   ${filter ? `<div class="banner info" style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><span>Showing opportunities connected to ${esc(filter.label)}.</span><button class="btn sm" type="button" id="fclear">Show the whole pipeline</button></div>` : ''}
   ${tab === 'map' ? `<p class="plain" style="margin-bottom:10px">From the funder's own words, through the threat models and their steps, to the opportunities. The top ${state.results.map.nodes.filter((n) => n.kind === 'option').length} of the pipeline are drawn. Select any box to filter the pipeline. <b>Dashed steps</b> are where the mandate departs from the consensus view; <b>dashed red options</b> failed diligence.</p><div class="map-box" id="map" tabindex="0" role="region" aria-label="Mandate map; scrolls sideways on small screens"></div><div style="height:24px"></div>` : ''}
+  <div class="stages" role="group" aria-label="Committee stage">${STAGES.map(([k, t]) => `<button type="button" data-stage="${k}" aria-pressed="${stage === k}"><span>${esc(t)}</span><b class="num">${stageCount[k]}</b></button>`).join('')}</div>
   <div class="sec-head" style="margin-top:${tab === 'map' ? 8 : 0}px"><span class="no">A</span><h2>In the pipeline</h2><span class="aside">${plural(list.length, 'opportunity', 'opportunities')}${filter ? ' (filtered)' : ''} · sorted by ${esc({ rank: 'rank', title: 'name', ask: 'ask', dili: 'diligence', fit: 'mandate fit', reps: 'representations', closes: 'closing date' }[sort.key])}</span></div>
   ${tableHtml(list)}
   <section class="sec"><div class="sec-head"><span class="no">B</span><h2>Declined at diligence</h2><span class="aside">Close to the mandate, but at least one check failed</span></div>
@@ -107,6 +113,7 @@ function paint() {
     ${R.gate_failed_close.length ? tableHtml(R.gate_failed_close, true) : '<p class="empty-line">None: every close match passed diligence.</p>'}</section>`;
   $$('[data-sort]', el).forEach((b) => b.addEventListener('click', () => { const k = b.dataset.sort; const inFailed = !!b.closest('.sec'); sort = { key: k, dir: sort.key === k ? -sort.dir : 1 }; paint(); $$(`[data-sort="${k}"]`, el)[inFailed ? 1 : 0]?.focus({ preventScroll: true }); }));
   $$('[data-tab]', el).forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; paint(); $(`[data-tab="${tab}"]`, el)?.focus({ preventScroll: true }); }));
+  $$('[data-stage]', el).forEach((b) => b.addEventListener('click', () => { stage = b.dataset.stage; paint(); $(`[data-stage="${stage}"]`, el)?.focus({ preventScroll: true }); }));
   $('#fclear')?.addEventListener('click', () => { filter = null; paint(); $('[data-tab="table"]', el)?.focus({ preventScroll: true }); });
   if (tab === 'map') drawMap(R.map);
 }

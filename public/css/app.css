@@ -81,7 +81,7 @@ hr.rule { border: 0; border-top: 1px solid var(--rule); margin: var(--s5) 0; }
 .mark-glyph::after { top: 15px; right: 9px; }
 .mark-name { font: 600 19px/1 var(--serif); letter-spacing: -.01em; }
 .mark-sub { font: 600 10.5px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); border-left: 1px solid var(--rule-2); padding-left: 8px; }
-.rail-toggle { display: none; margin-left: auto; }
+.rail .rail-toggle { display: none; margin-left: auto; }
 .rail-body { display: flex; flex-direction: column; flex: 1; }
 .rail-session { margin: 0 20px 4px; padding: 8px 0 10px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 12px; color: var(--ink-2); }
 .rail-session .who { font: 500 14px/1.3 var(--serif); color: var(--ink); display: block; margin: 2px 0 2px; }
@@ -464,7 +464,7 @@ pre.rfp { white-space: pre-wrap; font: 400 14px/1.6 var(--serif); background: va
   .app { grid-template-columns: 1fr; background: none; }
   .rail { position: sticky; top: 0; height: auto; z-index: 20; border-right: 0; border-bottom: 1px solid var(--rule); }
   .rail-head { padding: 12px 16px; align-items: center; }
-  .rail-toggle { display: inline-flex; }
+  .rail .rail-toggle { display: inline-flex; }
   .rail-body { display: none; max-height: calc(100vh - 56px); overflow-y: auto; }
   .rail.open .rail-body { display: flex; }
   .view { padding: 24px 16px 64px; }
@@ -537,3 +537,12 @@ pre.rfp { white-space: pre-wrap; font: 400 14px/1.6 var(--serif); background: va
 .rail-toggle { min-height: 24px; }
 summary { min-height: 24px; }
 h1[tabindex="-1"]:focus, .doc-title:focus { outline: none; }
+
+/* ---------- committee stages (pipeline) ---------- */
+.stages { display: flex; flex-wrap: wrap; margin: 0 0 18px; border: 1px solid var(--rule-2); border-radius: 3px; width: max-content; max-width: 100%; }
+.stages button { display: inline-flex; gap: 8px; align-items: baseline; border: 0; border-right: 1px solid var(--rule-2); background: var(--sheet); padding: 7px 14px; font: 500 12.5px/1.2 var(--sans); color: var(--ink-2); cursor: pointer; min-height: 32px; }
+.stages button:last-child { border-right-width: 0; }
+.stages button b { font-weight: 600; color: var(--ink-3); }
+.stages button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.stages button[aria-pressed="true"] b { color: var(--paper); }
+@media (max-width: 600px) { .stages { width: 100%; } .stages button { flex: 1 1 45%; border-bottom: 1px solid var(--rule-2); } }
