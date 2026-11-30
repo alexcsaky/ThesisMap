@@ -36,6 +36,20 @@ Before the demo, consider clearing earlier runs from the shelf: they live in `da
 
 No build step and no framework. ES modules in `public/js/`: `app` (router), `state`, `util`, `interview`, `brief`, `profile`, `map`, `allocation`, `gaps`, `shelf`, `data`, `evaluation`. Stylesheets in `public/css/` (base, interview, brief, companion, print, fonts). Fonts are vendored in `public/vendor/` (Source Serif 4, IBM Plex Sans, IBM Plex Mono; all OFL). Every interpolation of applicant or funder text goes through `esc()`, and every link through `safeUrl()`.
 
+## How it was checked
+
+`node scripts/ui-check.js` (about 75 seconds, no key, its own server) runs on every commit and fails on any of these:
+- a console error, a failed request or an HTTP error;
+- sideways scrolling at 390 px;
+- text squeezed into a narrow column in print;
+- focus not landing where it should (after a decision, and when Escape closes the evidence);
+- a contents link or Back rebuilding the brief;
+- **hostile data**: every untrusted string in the results, session and persona replaced by an injection payload and every URL by `javascript:`. The check fails if anything is rendered as markup.
+
+It plays the persona from the first question to the exported decision log; covers every interview stage, the brief, the shelf, the Data page (including a live call to `POST /api/v1/match`) and Evaluation; and takes screenshots at 1440×900 and 390×844 in light and dark. It also saves a PDF of the brief and renders every page to an image.
+
+Independent subagents reviewed the screenshots three times, ran an accessibility audit (axe-core with no violations on any view, keyboard and focus), audited the code for injection, and did exploratory testing. Their findings are acted on in `docs/overnight/LOG.md`.
+
 ## Known issues
 
 - **The ranking is the engine's.** On the current data the persona's shortlist includes some options that are only loosely related (for example, safety benchmarks for particular languages or for clinical use), matched by keyword rules. The brief now says how each match was made ("keyword rules over the listing, not a reading of it") and quotes the sentence it rests on, but it does not change the ranking.
