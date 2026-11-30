@@ -38,7 +38,7 @@ a { color: inherit; text-decoration: none; }
 .page-head { border-bottom-width: 1.5pt; }
 .sec { margin-top: 16pt; }
 .funnel, .kpis { break-inside: avoid; }
-.signoff { margin-top: 28pt; break-inside: avoid; }
+.signoff { margin-top: 20pt; break-inside: avoid; break-before: avoid; grid-template-columns: 1fr 1fr !important; }
 /* A4 is narrower than the phone breakpoint: restore the desktop layouts for paper. */
 .ledger.stack { display: table !important; width: 100%; }
 .ledger.stack thead { display: table-header-group !important; }
