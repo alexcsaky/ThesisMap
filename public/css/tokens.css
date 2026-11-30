@@ -36,14 +36,15 @@
   --font-words: "Source Serif 4 Variable", "Iowan Old Style", Georgia, serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --fs-11: 11px; --fs-12: 12px; --fs-13: 13px; --fs-14: 14px; --fs-16: 16px; --fs-20: 20px; --fs-28: 28px; --fs-32: 32px;
+  --fs-11: 12px; --fs-12: 12px; --fs-13: 13px; --fs-14: 14px; --fs-16: 16px; --fs-20: 20px; --fs-28: 28px; --fs-32: 32px;
 
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-12: 48px;
   --r-1: 6px; --r-2: 10px; --r-3: 14px;
   --sidebar-w: 240px;
   --topbar-h: 56px;
   --gutter: 32px;
-  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --t-in: 150ms; --t-out: 120ms; --t-press: 90ms;
   color-scheme: light;
 }
 

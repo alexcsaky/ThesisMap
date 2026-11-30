@@ -62,12 +62,14 @@ export const CHECK_ICON = { pass: 'check', fail: 'x', unknown: 'question', 'n/a'
 export const checkCls = (r) => (r === 'n/a' ? 'na' : r);
 export const gateDots = (checks) => `<span class="gate-dots" aria-hidden="true">${checks.map((c) => `<i class="${checkCls(c.result)}"></i>`).join('')}</span>`;
 export const fitMeter = (score) => `<span class="fit-meter" title="Fit to your threat models (0 to 100)"><span class="bar"><span style="width:${Math.max(0, Math.min(100, Math.round((score || 0) * 100)))}%"></span></span><span class="val">${fit100(score)}</span></span>`;
-export const STANCE = { agree: 'Agrees with the standard argument', partly: 'Partly differs', depart: 'Differs', reject_framing: 'Rejects the framing', emphasised: 'Agrees, and stresses it', unanswered: 'Not asked', skipped: 'Skipped' };
+export const STANCE = { agree: 'Agrees', partly: 'Partly differs', depart: 'Differs', reject_framing: 'Rejects the framing', emphasised: 'Agrees, stresses it', unanswered: 'Not asked', skipped: 'Skipped' };
 export const stanceLabel = (s) => STANCE[s] || String(s || '').replace(/_/g, ' ');
 export const DECISION = { fund: { label: 'Fund', cls: 'accent' }, maybe: { label: 'Maybe', cls: 'outline' }, pass: { label: 'Pass', cls: 'neutral' } }; // decisions use the accent, never the gate's status colours
 
-export function emptyState({ ic = 'info', title, body = '', actions = '' }) {
-  return `<div class="empty"><div class="ill">${icon(ic)}</div><h3>${esc(title)}</h3>${body ? `<p>${body}</p>` : ''}${actions ? `<div class="actions">${actions}</div>` : ''}</div>`;
+/** Empty, loading-failed and locked states: an icon and one line saying what to do; an optional short detail and actions.
+ *  `title` is escaped unless `html` is true (trusted markup only). */
+export function emptyState({ ic = 'info', title, body = '', actions = '', html = false }) {
+  return `<div class="empty"><div class="empty-line"><span class="ill">${icon(ic)}</span><h3>${html ? title : esc(title)}</h3></div>${body ? `<p>${body}</p>` : ''}${actions ? `<div class="actions">${actions}</div>` : ''}</div>`;
 }
 export const skeletonRows = (n = 6) => Array.from({ length: n }, (_, i) => `<div class="skel line" style="width:${60 + ((i * 37) % 40)}%"></div>`).join('');
 
@@ -109,8 +111,8 @@ export function coverageNote(session) {
   if (!ft.some((t) => t.id === 'own-chain')) return '';
   const lib = ft.filter((t) => t.id !== 'own-chain' && ['confirmed', 'partly'].includes(t.status));
   const body = lib.length
-    ? 'Part of your thesis is your own chain of steps. On those steps there was no pushback (the library has no standard argument to compare with), and options are matched to your sentences by keyword rules only, so treat their fit as weak.'
-    : 'Your thesis is outside the threat-model library, which covers loss of control. You used your own chain, so there was no pushback at the cruxes (there is no standard argument to compare with), and options are matched to your sentences by keyword rules only. Treat fit scores as weak and read each option yourself.';
+    ? 'No pushback on your own steps, and fit to them is by keyword only: treat it as weak.'
+    : 'Your own chain: no pushback, and fit is by keyword only. Read each option yourself.';
   return `<div class="callout warn cov-note" role="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.3L2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17.2" r="0.6"/></svg><div><b>${lib.length ? 'Partly your own chain.' : 'Outside the library.'}</b> ${body}</div></div>`;
 }
 

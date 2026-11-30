@@ -30,9 +30,9 @@ function rateChart(b) {
     { title: 'Minimum ask', sub: 'Size of the ask', rows: Object.entries(b.by_ask || {}).filter(([, v]) => v?.n).map(([k, v]) => [ASK_LABEL[k] || k, v, 'acc']) },
   ];
   return `<div class="ev-chart" style="--base:${base * 100}%">
-    <div class="ev-legend"><span class="lg"><i class="lg-dot pass"></i>Passes gate</span><span class="lg"><i class="lg-dot fail"></i>Fails gate</span><span class="lg"><i class="lg-dot acc"></i>Other groups</span><span class="lg"><i class="lg-wh"></i>95% confidence interval</span><span class="lg"><i class="lg-base"></i>Base rate ${pct(base)}</span></div>
+    <div class="ev-legend"><span class="lg"><i class="lg-wh"></i>95% interval</span><span class="lg"><i class="lg-base"></i>Base rate ${pct(base)}</span></div>
     ${groups.map((gr) => `<div class="ev-group">
-      <div class="ev-ghead"><h4>${esc(gr.title)}</h4><span class="muted">${esc(gr.sub)}</span>${gr.p != null ? `<span class="ev-p">Fisher exact p = ${esc(pFmt(gr.p))} · ${esc(sig(gr.p))}</span>` : ''}</div>
+      <div class="ev-ghead"><h4 title="${esc(gr.sub)}">${esc(gr.title)}</h4>${gr.p != null ? `<span class="ev-p" title="${esc(`Two-sided Fisher exact test: ${sig(gr.p)}`)}">p = ${esc(pFmt(gr.p))}${gr.p < 0.05 ? '' : ' · n.s.'}</span>` : ''}</div>
       ${gr.rows.map(([label, g, kind]) => `<div class="ev-row" tabindex="0" role="img" aria-label="${esc(label)}: ${esc(rate(g))} delivered, ${num(g?.delivered)} of ${num(g?.n)}; 95% interval ${esc(ciText(g))}" data-tip="${tipData(`${gr.title}: ${label}`, g)}">
         <div class="ev-lab">${kind === 'pass' ? `<span class="ev-gi pass">${icon('check')}</span>` : kind === 'fail' ? `<span class="ev-gi fail">${icon('x')}</span>` : ''}${esc(label)}</div>
         <div class="ev-plot">${gridHtml()}<i class="ev-baseline"></i>${markHtml(g, kind)}</div>
@@ -69,66 +69,56 @@ function rateTable(b) {
 
 function sensitivityHtml(b) {
   if (!b.sensitivity?.length) return '';
-  return `<details class="disclose ev-disc"><summary>Sensitivity to the gate's settings</summary>
-    <p class="ev-dnote">The same back-test with the ask limit for applicants without a verified record changed, and with unknown checks counted as fails (the shipped default) or as passes.</p>
-    <div class="table-wrap ev-tw"><table class="table"><thead><tr><th>Ask limit without a verified record</th><th>Unknown counts as</th><th class="num">Passes: rate</th><th class="num">n</th><th class="num">Fails: rate</th><th class="num">n</th></tr></thead>
+  return `<details class="disclose ev-disc"><summary>Sensitivity</summary>
+    <div class="table-wrap ev-tw"><table class="table"><thead><tr><th title="Ask limit for applicants without a verified record">Ask limit, no record</th><th title="Unknown checks counted as fails (the shipped default) or as passes">Unknown as</th><th class="num">Passes: rate</th><th class="num">n</th><th class="num">Fails: rate</th><th class="num">n</th></tr></thead>
     <tbody>${b.sensitivity.map((r) => `<tr><td class="tnum">${esc(money(r.value))}</td><td>${esc(r.unknown_is)}</td><td class="num"><b>${esc(rate(r.pass))}</b></td><td class="num">${num(r.pass?.n)}</td><td class="num"><b>${esc(rate(r.fail))}</b></td><td class="num">${num(r.fail?.n)}</td></tr>`).join('')}</tbody></table></div></details>`;
 }
 
 function examplesHtml(b) {
   const ex = b.examples || {};
-  const list = (arr) => arr.map((x) => `<li><div class="ev-ex-top"><span class="ev-ex-t">${link(x.url, x.title)}</span><span class="ev-outcome ${x.label === 'delivered' ? 'yes' : 'no'}">${x.label === 'delivered' ? 'Delivered a report' : x.label === 'no_report' ? 'No report' : esc(x.label)}</span></div>
+  const list = (arr) => arr.map((x) => `<li><div class="ev-ex-top"><span class="ev-ex-t">${link(x.url, x.title)}</span><span class="ev-outcome ${x.label === 'delivered' ? 'yes' : 'no'}">${x.label === 'delivered' ? 'Delivered' : x.label === 'no_report' ? 'No report' : esc(x.label)}</span></div>
     <div class="ev-ex-meta">${esc(x.creator || '')}${x.creator ? ' · ' : ''}asked ${esc(money(x.ask))} · ${esc(fmtDate(x.created_at))}</div>
     ${x.reasons?.length ? `<ul class="ev-ex-r">${x.reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}</li>`).join('');
   if (!ex.pass?.length && !ex.fail?.length) return '';
-  return `<details class="disclose ev-disc"><summary>Examples from the back-test (${num((ex.pass || []).length)} passing, ${num((ex.fail || []).length)} failing)</summary>
-    <div class="ev-ex-cols"><div><h4 class="ev-ex-h">${icon('check')}Passed the reconstructed gate</h4><ol class="ev-ex">${list(ex.pass || [])}</ol></div>
-    <div><h4 class="ev-ex-h fail">${icon('x')}Failed it</h4><ol class="ev-ex">${list(ex.fail || [])}</ol></div></div></details>`;
+  return `<details class="disclose ev-disc"><summary>Examples <span class="ev-sumn">${num((ex.pass || []).length)} pass · ${num((ex.fail || []).length)} fail</span></summary>
+    <div class="ev-ex-cols"><div><h4 class="ev-ex-h">${icon('check')}Passed</h4><ol class="ev-ex">${list(ex.pass || [])}</ol></div>
+    <div><h4 class="ev-ex-h fail">${icon('x')}Failed</h4><ol class="ev-ex">${list(ex.fail || [])}</ol></div></div></details>`;
 }
 
 function backtestHtml(b, smallAsk = 10000) {
-  if (!b) return `<section class="card ev-sec" id="ev-backtest">${secHead('evaluation', 'Back-test of the quality gate', 'Not run yet')}<div class="card-body">${emptyState({ ic: 'evaluation', title: 'No back-test on this machine', body: 'Run <code>node scripts/backtest.js</code> to label historical Manifund grants and test the gate against them.' })}</div></section>`;
+  if (!b) return `<section class="card ev-sec" id="ev-backtest">${secHead('evaluation', 'Gate back-test')}<div class="card-body">${emptyState({ ic: 'evaluation', title: 'Run node scripts/backtest.js to fill this in.' })}</div></section>`;
   const c = b.counts;
   const base = c.delivered / Math.max(1, c.delivered + c.no_report);
   const pg = b.by_gate?.pass, fg = b.by_gate?.fail;
   const p = b.significance?.by_gate;
   const w = b.meta?.window;
+  const sf = b.by_gate_within_ask?.['<10k']?.fail;
+  const ci = (g) => (g?.ci?.[0] != null ? `<span class="ev-ci" title="95% interval">${esc(pct(g.ci[0]))}–${esc(pct(g.ci[1]))}</span>` : '');
+  const ex = (k, v) => `<div class="ex" title="Excluded from the rates"><dt>${esc(k)}</dt><dd>${num(v)}</dd></div>`;
   return `<section class="card ev-sec" id="ev-backtest">
-    ${secHead('evaluation', 'Back-test of the quality gate', `Historical Manifund AI safety grants${w ? `, created ${esc(fmtDate(w.from))} to ${esc(fmtDate(w.to))}` : ''} · run ${esc(fmtDateTime(b.generated_at))}`)}
+    ${secHead('evaluation', 'Gate back-test', `<span title="${esc(`Historical Manifund AI safety grants. Run ${fmtDateTime(b.generated_at)}`)}">Manifund${w ? ` · ${esc(fmtDate(w.from))} to ${esc(fmtDate(w.to))}` : ''}</span>`)}
     <div class="card-body">
       <div class="ev-stats">
-        <div class="ev-stat"><span class="k"><span class="ev-gi pass">${icon('check')}</span>Gate passes delivered</span><b>${esc(rate(pg))}</b><span class="s">${num(pg?.delivered)} of ${num(pg?.n)} grants</span></div>
-        <div class="ev-stat"><span class="k"><span class="ev-gi fail">${icon('x')}</span>Gate fails delivered</span><b>${esc(rate(fg))}</b><span class="s">${num(fg?.delivered)} of ${num(fg?.n)} grants</span></div>
-        <div class="ev-stat"><span class="k">Base rate</span><b>${esc(pct(base))}</b><span class="s">${num(c.delivered)} of ${num(c.delivered + c.no_report)} with a known outcome</span></div>
-        ${p != null ? `<div class="ev-stat"><span class="k">Difference</span><b>${pg?.rate != null && fg?.rate != null ? `${pg.rate >= fg.rate ? '+' : '−'}${Math.round(Math.abs(pg.rate - fg.rate) * 100)} pts` : '—'}</b><span class="s">p = ${esc(pFmt(p))}, two-sided Fisher exact test</span></div>` : ''}
+        <div class="ev-stat"><span class="k"><span class="ev-gi pass">${icon('check')}</span>Passes delivered</span><b>${esc(rate(pg))}</b><span class="s">${num(pg?.delivered)} of ${num(pg?.n)}${ci(pg)}</span></div>
+        <div class="ev-stat"><span class="k"><span class="ev-gi fail">${icon('x')}</span>Fails delivered</span><b>${esc(rate(fg))}</b><span class="s">${num(fg?.delivered)} of ${num(fg?.n)}${ci(fg)}</span></div>
+        <div class="ev-stat"><span class="k">Base rate</span><b>${esc(pct(base))}</b><span class="s" title="Grants with a known outcome">${num(c.delivered)} of ${num(c.delivered + c.no_report)}</span></div>
+        ${p != null ? `<div class="ev-stat"><span class="k">Difference</span><b>${pg?.rate != null && fg?.rate != null ? `${pg.rate >= fg.rate ? '+' : '−'}${Math.round(Math.abs(pg.rate - fg.rate) * 100)} pts` : '—'}</b><span class="s"><span class="ev-sig ${p < 0.05 ? 'yes' : 'no'}" title="Two-sided Fisher exact test${b.significance?._note ? `. ${esc(String(b.significance._note).replace(/delivered vs no_report/g, 'delivered against no report'))}` : ''}">${icon(p < 0.05 ? 'check' : 'question')}${p < 0.05 ? 'Significant' : 'Not significant'}</span> p = ${esc(pFmt(p))}</span></div>` : ''}
       </div>
-      ${p != null ? `<div class="callout info ev-honest">${icon('info')}<div>${p < 0.05
-        ? `<b>The difference is significant at the 5% level</b> (p = ${esc(pFmt(p))}), on small samples.`
-        : `<b>Not statistically significant.</b> Gate passes delivered a report more often than gate fails (${esc(rate(pg))} against ${esc(rate(fg))}), but with ${num(pg?.n)} and ${num(fg?.n)} grants the difference could be chance (p = ${esc(pFmt(p))}). Read it as indicative only.`}
-        ${b.significance?._note ? `<span class="ev-fine">${esc(String(b.significance._note).replace(/delivered vs no_report/g, 'delivered against no report'))}</span>` : ''}</div></div>` : ''}
-      ${(() => {
-        const sf = b.by_gate_within_ask?.['<10k']?.fail;
-        if (!sf?.n) return '';
-        return `<div class="callout warn ev-honest">${icon('warn')}<div><b>Scored without the small-ask exception.</b> The live gate lets first asks of ${esc(money(smallAsk))} or less through without a record, labelled "passes by exception". Here such grants count as fails; those under $10k delivered ${num(sf.delivered)} of ${num(sf.n)} (${esc(rate(sf))}), close to the ${esc(pct(base))} base rate. So read an exception pass as the base rate, not the ${esc(rate(pg))} of a pass on a record.</div></div>`;
-      })()}
-      <h3 class="ev-h3">Delivery rate by group</h3>
-      <p class="ev-cap">Share of funded grants that posted a final report or progress update, with 95% confidence intervals. The dashed line is the base rate.</p>
+      ${sf?.n ? `<div class="ev-line" title="${esc(`The live gate lets first asks of ${money(smallAsk)} or less through without a record, labelled “passes by exception”. Here such grants count as fails. Read an exception pass as the base rate, not the ${rate(pg)} of a pass on a record.`)}">${icon('warn')}<span>Exception passes score as fails here. Under $10k without a record: <b>${esc(rate(sf))}</b> delivered (${num(sf.delivered)} of ${num(sf.n)}), near the base rate.</span></div>` : ''}
+      <h3 class="ev-h3" title="Share of funded grants that posted a final report or progress update">Delivery rate by group</h3>
       ${rateChart(b)}
-      <h3 class="ev-h3">Gate result within each ask band</h3>
-      <p class="ev-cap">Delivery also varies with the size of the ask; comparing within each band separates the gate from ask size.</p>
+      <h3 class="ev-h3" title="Delivery also varies with the size of the ask; comparing within each band separates the gate from ask size">Gate within each ask band</h3>
       ${withinAskChart(b)}
       <dl class="ev-counts">
-        <div><dt>Funded AI safety grants</dt><dd>${num(c.funded_ai_safety_grants)}</dd></div>
+        <div><dt>Funded grants</dt><dd>${num(c.funded_ai_safety_grants)}</dd></div>
         <div><dt>Delivered</dt><dd>${num(c.delivered)}</dd></div>
         <div><dt>No report</dt><dd>${num(c.no_report)}</dd></div>
-        <div><dt>In progress (excluded)</dt><dd>${num(c.in_progress)}</dd></div>
-        <div><dt>Not funded (excluded)</dt><dd>${num(c.not_funded_excluded)}</dd></div>
-        <div><dt>Prizes and certificates (excluded)</dt><dd>${num(c.funded_non_grant_excluded)}</dd></div>
+        ${ex('In progress', c.in_progress)}${ex('Not funded', c.not_funded_excluded)}${ex('Prizes', c.funded_non_grant_excluded)}
       </dl>
       <div class="ev-discs">
-        <details class="disclose ev-disc"><summary>Show as a table</summary>${rateTable(b)}</details>
-        <details class="disclose ev-disc"><summary>How the outcome is labelled</summary><p class="ev-rule">${esc(b.label_rule)}</p></details>
-        <details class="disclose ev-disc"><summary>Limitations (${num((b.limitations || []).length)})</summary><ol class="ev-lim">${(b.limitations || []).map((l) => `<li>${esc(l)}</li>`).join('')}</ol></details>
+        <details class="disclose ev-disc"><summary>Table</summary>${rateTable(b)}</details>
+        <details class="disclose ev-disc"><summary>Labelling rule</summary><p class="ev-rule">${esc(b.label_rule)}</p></details>
+        <details class="disclose ev-disc"><summary>Limitations <span class="ev-sumn">${num((b.limitations || []).length)}</span></summary><ol class="ev-lim">${(b.limitations || []).map((l) => `<li>${esc(l)}</li>`).join('')}</ol></details>
         ${sensitivityHtml(b)}
         ${examplesHtml(b)}
       </div>
@@ -140,86 +130,77 @@ function secHead(ic, title, sub, right = '') {
 }
 
 function overridesHtml(o) {
+  const head = secHead('flag', 'Funder overrides', `<span title="Theses on this machine; demo persona runs are left out">${plural(o.sessions, 'thesis', 'theses')}${o.decisions ? ` · ${plural(o.decisions, 'decision')}` : ''} · demo excluded</span>`);
   if (!o.decisions) {
-    return `<section class="card ev-sec" id="ev-overrides">
-    ${secHead('flag', 'Where funders override the tool', `${plural(o.sessions, 'thesis', 'theses')} on this machine · demo persona excluded`)}
-    <div class="card-body"><div class="ev-notyet">${icon('flag')}<div><b>Not enough real use yet.</b> This fills in as funders record decisions in their own theses: how often they fund the tool's top picks, fund something that failed the gate, or pass on a top-three option, with their notes in their own words. Demo-persona runs are left out on purpose.</div></div></div></section>`;
+    return `<section class="card ev-sec" id="ev-overrides">${head}
+    <div class="card-body"><p class="ev-empty-line">${icon('flag')}Record decisions in a real thesis to fill this in.</p></div></section>`;
   }
-  const fig = (k, v, s = '') => `<div class="ev-mini"><span class="k">${esc(k)}</span><b>${v}</b>${s ? `<span class="s">${s}</span>` : ''}</div>`;
-  return `<section class="card ev-sec" id="ev-overrides">
-    ${secHead('flag', 'Where funders override the tool', `${plural(o.sessions, 'thesis', 'theses')} and ${plural(o.decisions, 'decision')} on this machine · demo persona excluded`)}
-    <div class="card-body">
-      ${o.caveat ? `<div class="callout info ev-caveat">${icon('info')}<div>${esc(o.caveat)}</div></div>` : ''}
+  const fig = (k, v, s = '', t = '') => `<div class="ev-mini"${t ? ` title="${esc(t)}"` : ''}><span class="k">${esc(k)}</span><b>${v}</b>${s ? `<span class="s">${s}</span>` : ''}</div>`;
+  return `<section class="card ev-sec" id="ev-overrides">${head}
+    <div class="card-body"${o.caveat ? ` title="${esc(o.caveat)}"` : ''}>
       <div class="ev-minis">
         ${fig('Decisions', num(o.decisions), `${num(o.fund)} fund · ${num(o.maybe)} maybe · ${num(o.pass)} pass`)}
-        ${fig('Funded from the top 5', num(o.fund_in_top5), o.fund ? `of ${num(o.fund)} funded` : '')}
-        ${fig('Funded despite failing the gate', num(o.fund_gate_failed))}
-        ${fig('Funded from outside the shortlist', num(o.fund_outside_shortlist))}
-        ${fig('Passed on a top 3 option', num(o.pass_in_top3))}
-        ${fig('Mean tool rank', o.mean_rank_funded != null || o.mean_rank_passed != null ? `${o.mean_rank_funded ?? '—'}<small> funded</small> · ${o.mean_rank_passed ?? '—'}<small> passed</small>` : '—')}
+        ${fig('Funded, top 5', num(o.fund_in_top5), o.fund ? `of ${num(o.fund)}` : '', 'Funded from the tool’s top 5')}
+        ${fig('Funded, failed gate', num(o.fund_gate_failed), '', 'Funded despite failing the gate')}
+        ${fig('Funded, off shortlist', num(o.fund_outside_shortlist), '', 'Funded from outside the shortlist')}
+        ${fig('Passed, top 3', num(o.pass_in_top3), '', 'Passed on a top 3 option')}
+        ${fig('Mean rank', o.mean_rank_funded != null || o.mean_rank_passed != null ? `${o.mean_rank_funded ?? '—'}<small> funded</small> · ${o.mean_rank_passed ?? '—'}<small> passed</small>` : '—', '', 'Mean tool rank of options funded and passed')}
       </div>
-      <h3 class="ev-h3">Funders' notes</h3>
-      ${o.notes?.length ? `<ul class="ev-notes">${o.notes.map((n) => { const d = DECISION[n.decision] || { label: n.decision, cls: 'neutral' }; return `<li><div class="ev-note-top"><span class="badge ${esc(d.cls)} square">${esc(d.label)}</span><span class="ev-note-t">${esc(n.title)}</span><span class="ev-note-r">${n.rank != null ? `Tool rank #${num(n.rank)}` : 'Not ranked'}</span></div><p class="words quote">${esc(n.note)}</p></li>`; }).join('')}</ul>`
-        : `<p class="ev-empty-line">${icon('quote')}No notes yet. When a funder records a decision with a note in their own thesis, it appears here in their words.</p>`}
+      <h3 class="ev-h3">Notes</h3>
+      ${o.notes?.length ? `<ul class="ev-notes">${o.notes.map((n) => { const d = DECISION[n.decision] || { label: n.decision, cls: 'neutral' }; return `<li><div class="ev-note-top"><span class="badge ${esc(d.cls)} square">${esc(d.label)}</span><span class="ev-note-t" data-content>${esc(n.title)}</span><span class="ev-note-r" title="Tool rank">${n.rank != null ? `#${num(n.rank)}` : '—'}</span></div><p class="words quote">${esc(n.note)}</p></li>`; }).join('')}</ul>`
+        : `<p class="ev-empty-line">${icon('quote')}No notes yet.</p>`}
     </div></section>`;
 }
 
 function blindHtml(ratings, canDownload) {
   return `<section class="card ev-sec" id="ev-blind">
-    ${secHead('users', 'Blind comparison with experienced grantmakers', 'Options without any tool score, rated by a person, then compared with the gate and the fit ranking')}
+    ${secHead('users', 'Blind comparison', '<span title="Options without any tool score, rated by a person, then compared with the gate and the fit ranking">No tool scores shown</span>')}
     <div class="card-body">
       <ol class="ev-steps">
-        <li><span class="n">1</span><div><h4>Download a blind set</h4><p>Twenty options close to the most recent finished thesis: what each applicant says and their ask, with no gate result or fit score. The answer key stays on this machine.</p>
-          <button class="btn ${canDownload ? 'primary' : ''}" id="ev-blind-dl" ${canDownload ? '' : 'disabled aria-describedby="ev-blind-why"'}>${icon('download')}Download a blind set of 20</button>
-          ${canDownload ? '<p class="ev-fine">Each download writes a new answer key; ratings are matched to the most recent one.</p>' : `<p class="ev-fine" id="ev-blind-why">${icon('lock', 'ev-fi')}Needs one finished thesis first (first read recorded), because the set is drawn from options close to that funder.</p>`}</div></li>
-        <li><span class="n">2</span><div><h4>Have a grantmaker rate it</h4><p>Two columns, 1 to 5: <code>would_fund_1_to_5</code> and <code>can_use_money_well_1_to_5</code>, plus an optional comment.</p></div></li>
-        <li><span class="n">3</span><div><h4>Upload the rated sheet</h4>
+        <li><span class="n">1</span><div>
+          <button class="btn ${canDownload ? 'primary' : ''}" id="ev-blind-dl" title="Twenty options close to the most recent finished thesis, with no gate result or fit score. The answer key stays on this machine; each download writes a new one." ${canDownload ? '' : 'disabled aria-describedby="ev-blind-why"'}>${icon('download')}Download blind set</button>
+          ${canDownload ? '' : `<p class="ev-fine" id="ev-blind-why">${icon('lock', 'ev-fi')}Record a first read in any thesis first.</p>`}</div></li>
+        <li><span class="n">2</span><div><h4>Rate 1 to 5</h4><p class="ev-cols"><code>would_fund_1_to_5</code> <code>can_use_money_well_1_to_5</code></p></div></li>
+        <li><span class="n">3</span><div>
           <div class="ev-drop" id="ev-drop"><input type="file" id="ev-file" accept=".csv,text/csv" class="sr-only">
-            <div class="ev-drop-in">${icon('upload')}<div><b>Drop the rated CSV here</b><span>or <label for="ev-file" class="ev-pick" tabindex="0" role="button">choose a file</label></span></div></div>
+            <div class="ev-drop-in">${icon('upload')}<div><b>Drop rated CSV</b><span>or <label for="ev-file" class="ev-pick" tabindex="0" role="button">choose file</label></span></div></div>
             <label class="field ev-rater"><span>Rater</span><input class="input" id="ev-rater" placeholder="Name or initials" autocomplete="off"></label></div>
           <p class="ev-fine" id="ev-up-msg" role="status"></p></div></li>
       </ol>
-      <h3 class="ev-h3">Results</h3>
+      <h3 class="ev-h3">Ratings</h3>
       <div id="ev-ratings">${ratingsHtml(ratings)}</div>
     </div></section>`;
 }
 function ratingsHtml(ratings) {
-  if (!ratings?.length) return `<p class="ev-empty-line">${icon('users')}No ratings yet. Agreement with the gate and the fit ranking appears here once a rated sheet is uploaded.</p>`;
-  return `<ul class="ev-raters">${ratings.map((r) => `<li><div class="ev-rater-who"><span class="thesis-avatar sm" aria-hidden="true">${esc(String(r.rater || '?').trim().charAt(0).toUpperCase())}</span><div><b>${esc(r.rater)}</b><span>${plural(r.n, 'item')} · ${esc(fmtDateTime(r.at))}</span></div></div>
-      <div class="ev-rater-fig"><span>Rank agreement with fit</span><b>${r.spearman_fit_vs_would_fund != null ? `ρ = ${esc(r.spearman_fit_vs_would_fund)}` : '—'}</b></div>
-      <div class="ev-rater-fig"><span>Agreement with the gate</span><b>${r.gate_agreement != null ? esc(pct(r.gate_agreement)) : '—'}</b></div></li>`).join('')}</ul>
-    <p class="ev-fine">Rank agreement is Spearman's ρ between the tool's fit score and "would fund". Gate agreement counts a rating of 3 or more on "can use the money well" as a pass.</p>`;
+  if (!ratings?.length) return `<p class="ev-empty-line">${icon('users')}None yet. Upload a rated sheet.</p>`;
+  return `<ul class="ev-raters">${ratings.map((r) => `<li><div class="ev-rater-who"><span class="thesis-avatar sm" aria-hidden="true">${esc(String(r.rater || '?').trim().charAt(0).toUpperCase())}</span><div><b data-content>${esc(r.rater)}</b><span>${plural(r.n, 'item')} · ${esc(fmtDateTime(r.at))}</span></div></div>
+      <div class="ev-rater-fig" title="Spearman's ρ between the tool's fit score and “would fund”"><span>Fit agreement</span><b>${r.spearman_fit_vs_would_fund != null ? `ρ = ${esc(r.spearman_fit_vs_would_fund)}` : '—'}</b></div>
+      <div class="ev-rater-fig" title="A rating of 3 or more on “can use the money well” counts as a pass"><span>Gate agreement</span><b>${r.gate_agreement != null ? esc(pct(r.gate_agreement)) : '—'}</b></div></li>`).join('')}</ul>`;
 }
 
 function ablationHtml(a) {
-  if (!a?.results?.length) return `<section class="card ev-sec" id="ev-ablation">${secHead('terminal', 'Against a plain chat model', 'Not run on this machine')}
-    <div class="card-body">${emptyState({ ic: 'terminal', title: 'Not run yet', body: 'Needs a Claude key in <code>THESISMAP_ANTHROPIC_API_KEY</code>, then <code>node scripts/ablation.js</code>. It gives a chat model only the funder\'s own words and checks its suggestions against the same open listings and the same quality gate.' })}</div></section>`;
-    return `<section class="card ev-sec" id="ev-ablation">
-    ${secHead('terminal', 'Against a plain chat model', `Claude as a chat model, given only the funder's words · run ${esc(fmtDateTime(a.generated_at))}`)}
+  if (!a?.results?.length) return `<section class="card ev-sec" id="ev-ablation">${secHead('terminal', 'Chat model comparison')}
+    <div class="card-body">${emptyState({ ic: 'terminal', title: 'Set a Claude key, then run node scripts/ablation.js.' })}</div></section>`;
+  return `<section class="card ev-sec" id="ev-ablation">
+    ${secHead('terminal', 'Chat model comparison', `<span title="${esc(`Claude as a chat model, given only the funder's words. Run ${fmtDateTime(a.generated_at)}`)}">Same funder words</span>`)}
     <div class="card-body">
-      <p class="ev-cap">${esc(a.note)}</p>
       ${a.results.map((r) => `<div class="ev-ab">
         <div class="ev-ab-h"><h4>${r.persona ? 'Demo persona' : 'Thesis'} <span class="ev-mono">${esc(r.session)}</span></h4></div>
-        <div class="ev-cmp">
-          <div class="ev-cmp-col"><div class="ev-cmp-t">${icon('shieldCheck')}Two different answers to the same words</div>
-            <div class="ev-cmp-r"><span>${icon('target')}ThesisMap: open asks you could act on now</span><b>${num(r.thesismap_shortlist)}<small> listed</small></b></div>
-            <div class="ev-cmp-r"><span>Of those, pass the quality gate (on a record or by exception)</span><b>${num(r.thesismap_shortlist_pass_gate)}<small> of ${num(r.thesismap_shortlist)}</small></b></div>
-            <div class="ev-cmp-r"><span>${icon('terminal')}Chat model: names it suggested</span><b>${num(r.suggestions)}<small> named</small></b></div>
-            <div class="ev-cmp-r"><span>Of those, asking for money on these platforms now</span><b>${num(r.matched_open_listing)}<small> of ${num(r.suggestions)}</small></b></div>
-            <p class="ev-fine"><b>Not a contest of quality.</b> The chat model is good at naming established groups and programmes, and its list is worth reading. It cannot say who is asking for money now, whether they can use it well, or which of their claims are verified. That is what ThesisMap adds: live asks, the gate before fit, and a status and a source on every claim. The gate figure is high by construction, since the shortlist is drawn from gate passes.</p>
-          </div>
-          <div class="ev-cmp-col"><div class="ev-cmp-t">${icon('terminal')}The chat model's suggestions</div>
-            <div class="ev-cmp-r"><span>Suggestions</span><b>${num(r.suggestions)}</b></div>
-            <div class="ev-cmp-r"><span>With a source link</span><b>${num(r.with_source_link)}<small> of ${num(r.suggestions)}</small></b></div>
-            <div class="ev-cmp-r"><span>Source link resolves</span><b>${num(r.source_link_resolves)}<small> of ${num(r.with_source_link)}</small></b></div>
-            <div class="ev-cmp-r"><span>Match an open listing</span><b>${num(r.matched_open_listing)}<small> of ${num(r.suggestions)}</small></b></div>
-            <div class="ev-cmp-r"><span>Overlap with ThesisMap's shortlist</span><b>${num(r.overlap_with_shortlist)}</b></div>
-          </div>
-        </div>
-        ${r.rows?.length ? `<details class="disclose ev-disc"><summary>Read the chat model's ${num(r.rows.length)} suggestions</summary><ol class="ev-sugg">${r.rows.map((x) => `<li><div class="ev-ex-top"><span class="ev-ex-t">${esc(x.name)}</span>${x.matched_listing ? '<span class="ev-outcome yes">Open listing</span>' : '<span class="ev-outcome no">No open listing</span>'}</div>
+        <div class="table-wrap"><table class="table ev-abt">
+          <thead><tr><th></th><th class="num">${icon('target')}ThesisMap</th><th class="num">${icon('terminal')}Chat model</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Suggested</th><td class="num"><b>${num(r.thesismap_shortlist)}</b></td><td class="num"><b>${num(r.suggestions)}</b></td></tr>
+            <tr><th scope="row" title="Asking for money on these platforms now">Open asks now</th><td class="num"><b>${num(r.thesismap_shortlist)}</b><small> / ${num(r.thesismap_shortlist)}</small></td><td class="num"><b>${num(r.matched_open_listing)}</b><small> / ${num(r.suggestions)}</small></td></tr>
+            <tr><th scope="row" title="On a record or by exception. High by construction: the shortlist is drawn from gate passes.">Pass gate</th><td class="num"><b>${num(r.thesismap_shortlist_pass_gate)}</b><small> / ${num(r.thesismap_shortlist)}</small></td><td class="num faint">—</td></tr>
+            <tr><th scope="row">Source link</th><td class="num faint" title="Every claim carries its own source">—</td><td class="num"><b>${num(r.with_source_link)}</b><small> / ${num(r.suggestions)}</small></td></tr>
+            <tr><th scope="row">Link resolves</th><td class="num faint">—</td><td class="num"><b>${num(r.source_link_resolves)}</b><small> / ${num(r.with_source_link)}</small></td></tr>
+            <tr><th scope="row" title="Chat model suggestions that are on ThesisMap's shortlist">Overlap</th><td class="num" colspan="2"><b>${num(r.overlap_with_shortlist)}</b></td></tr>
+          </tbody></table></div>
+        ${r.rows?.length ? `<details class="disclose ev-disc"><summary>Chat model's suggestions <span class="ev-sumn">${num(r.rows.length)}</span></summary><ol class="ev-sugg">${r.rows.map((x) => `<li><div class="ev-ex-top"><span class="ev-ex-t">${esc(x.name)}</span>${x.matched_listing ? '<span class="ev-outcome yes">Open listing</span>' : '<span class="ev-outcome no">No open listing</span>'}</div>
           <div class="ev-ex-meta">${esc(x.organisation || '')}${x.source_url ? ` · ${srcLink(x.source_url, 'Source it gave')}` : ''}${x.source_resolves === false ? ' · link did not resolve' : ''}</div>
           <p class="ev-why">${esc(x.why)}</p></li>`).join('')}</ol></details>` : ''}
       </div>`).join('')}
+      ${a.note ? `<details class="disclose ev-disc"><summary>Method</summary><p class="ev-rule">${esc(a.note)}</p></details>` : ''}
     </div></section>`;
 }
 
@@ -251,8 +232,8 @@ export async function render(host) {
   const canDownload = sessions.some((s) => s.stage === 'results');
   const b = e.backtest;
   host.innerHTML = `
-  <div class="page-head"><div class="titles"><h1>Evaluation</h1><p class="desc">How far to trust the tool: the quality gate tested against what past grantees delivered, where funders overrule it, blind ratings by experienced grantmakers, and a plain chat model given the same words.</p></div></div>
-  <nav class="ev-jump" aria-label="Sections"><a href="#ev-backtest" data-jump>${icon('evaluation')}Back-test</a><a href="#ev-overrides" data-jump>${icon('flag')}Overrides</a><a href="#ev-blind" data-jump>${icon('users')}Blind comparison</a><a href="#ev-ablation" data-jump>${icon('terminal')}Chat model</a></nav>
+  <div class="page-head"><div class="titles"><h1>Evaluation</h1></div></div>
+  <nav class="ev-jump" aria-label="Sections"><a href="#ev-backtest" data-jump>${icon('evaluation')}Back-test</a><a href="#ev-overrides" data-jump>${icon('flag')}Overrides</a><a href="#ev-blind" data-jump>${icon('users')}Blind set</a><a href="#ev-ablation" data-jump>${icon('terminal')}Chat model</a></nav>
   <div class="ev-stack">
     ${backtestHtml(b, cfg?.gate?.small_ask_without_record_usd || 10000)}
     <div class="ev-two">${overridesHtml(e.overrides)}${blindHtml(e.blind_ratings, canDownload)}</div>
@@ -273,7 +254,7 @@ export async function render(host) {
       const blob = await res.blob();
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `thesismap-blind-set-${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-      toast('Blind set downloaded. The answer key stays on this machine.');
+      toast('Blind set downloaded');
     } catch (err) { toast(`Could not make a blind set: ${err.message}`, { kind: 'error', ms: 5000 }); }
     btn.disabled = false;
   });
@@ -289,7 +270,7 @@ export async function render(host) {
       const rater = $('#ev-rater', host).value.trim() || f.name.replace(/\.csv$/i, '');
       const r = await api('/api/eval/ratings', { method: 'POST', body: { content: await f.text(), rater } });
       if (r.error) throw new Error(r.error);
-      msg.textContent = `Imported ${plural(r.n, 'rating')} from ${rater}.`;
+      msg.textContent = '';
       toast(`Imported ${plural(r.n, 'rating')}`);
       const fresh = await api('/api/eval');
       $('#ev-ratings', host).innerHTML = ratingsHtml(fresh.blind_ratings);

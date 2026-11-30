@@ -7,15 +7,15 @@ import { getResults, templateName, state } from '../api.js';
 import { href } from '../shell.js';
 
 const COLS = [
-  { kind: 'belief', title: 'Your words', sub: 'Verbatim' },
+  { kind: 'belief', title: 'Your words', sub: '' },
   { kind: 'template', title: 'Threat models', sub: 'Tool inference' },
-  { kind: 'step', title: 'Steps', sub: 'Your stance' },
-  { kind: 'option', title: 'Options', sub: 'Gate first, then fit' },
+  { kind: 'step', title: 'Steps', sub: '' },
+  { kind: 'option', title: 'Options', sub: '' },
 ];
-const BELIEF_KIND = { goal: 'Goal', worry: 'How it goes wrong', crux: 'Crux answer', crux_reason: 'Your reason', past_grants: 'Past grants' };
-const TEMPLATE_STATUS = { confirmed: 'You confirmed it fits', partly: 'You said it partly fits', inferred_unconfirmed: 'Suggested by the tool, not marked', own: 'Your own chain' };
+const BELIEF_KIND = { goal: 'Goal', worry: 'Worry', crux: 'Crux', crux_reason: 'Reason', past_grants: 'Past grants' };
+const TEMPLATE_STATUS = { confirmed: 'Confirmed', partly: 'Partly fits', inferred_unconfirmed: 'Not marked', own: 'Your own chain' };
+const TEMPLATE_STATUS_LONG = { confirmed: 'You confirmed it fits', partly: 'You said it partly fits', inferred_unconfirmed: 'Suggested by the tool from your words; you did not mark it', own: 'Your own chain' };
 const STANCE_SHORT = { agree: 'Agrees', emphasised: 'Agrees, stresses it', partly: 'Partly differs', depart: 'Differs', reject_framing: 'Rejects the framing', unanswered: 'Not asked', skipped: 'Skipped' };
-const STANCE_ORDER = ['agree', 'emphasised', 'partly', 'depart', 'reject_framing', 'unanswered'];
 const NARROW_CANVAS = 680;
 
 /** A small shape that carries the funder's stance on a step (shape, not colour, carries the meaning). */
@@ -50,31 +50,26 @@ export async function render(host, { query }) {
   const counts = `${allWords > cols[0].nodes.length ? `${cols[0].nodes.length} of your ${allWords} statements` : plural(cols[0].nodes.length, 'statement')} · ${plural(cols[1].nodes.length, 'threat model')} · ${plural(cols[2].nodes.length, 'step')} · ${cols[3].nodes.length < (r.shortlist || []).length ? `top ${cols[3].nodes.length} of ${(r.shortlist || []).length} shortlisted options` : plural(cols[3].nodes.length, 'option')}`;
   host.innerHTML = `
     <div class="page-head">
-      <div class="titles"><h1>Map</h1><p class="desc">From your own words to the open options that address them. Select any statement, threat model, step or option to trace its paths and see what it connects to.</p></div>
-      <div class="actions"><a class="btn" href="${href('pipeline')}">${icon('pipeline')}Open the pipeline</a></div>
+      <div class="titles"><h1>Map</h1></div>
+      <div class="actions"><a class="btn" href="${href('pipeline')}">${icon('pipeline')}Open pipeline</a></div>
     </div>
-    ${r?.fallback_used ? `<div class="callout warn map-fallback">${icon('warn')}<div><b>Nothing that fits passed the quality gate.</b> The options shown are the closest fits: possibly low quality, but the only close match.</div></div>` : ''}
+    ${r?.fallback_used ? `<div class="callout warn map-fallback">${icon('warn')}<div><b>Nothing that fits passed the gate.</b> Closest fits shown: possibly low quality, but the only close match.</div></div>` : ''}
     ${nodes.length ? `<div class="map-layout">
       <section class="card map-card" aria-label="Map from your words to options">
-        <div class="map-toolbar">
-          <div class="map-counts">${esc(counts)}</div>
-          <button class="btn sm ghost" type="button" data-words aria-pressed="false">${icon('quote')}<span>Show full words</span></button>
-        </div>
-        <div class="map-legend" aria-label="Legend">
-          <span class="lg-group"><span class="lg-title">Nodes</span>
-            <span class="lg-item"><i class="lg-sw sw-words"></i>Your words</span>
-            <span class="lg-item"><i class="lg-sw sw-inf"></i>Tool inference</span>
-            <span class="lg-item"><i class="lg-sw sw-step"></i>Step</span>
-            <span class="lg-item"><i class="lg-sw sw-opt"></i>Option</span></span>
-          <span class="lg-group"><span class="lg-title">Your stance</span>${STANCE_ORDER.map((s) => `<span class="lg-item">${stanceGlyph(s)}${esc(STANCE_SHORT[s])}</span>`).join('')}</span>
-          <span class="lg-group"><span class="lg-title">Flags</span><span class="lg-item"><span class="badge fail mvsq">${icon('x')}Fails gate</span></span><span class="lg-item"><span class="badge warn mvsq">Fallback</span></span><span class="lg-item"><span class="badge private mvsq">${icon('lock')}Private</span></span></span>
-          <span class="lg-group"><span class="lg-title">Paths</span><span class="lg-item"><svg class="lg-path" viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4h20" stroke="var(--accent)" stroke-width="2"/></svg>What the option's fit rests on</span><span class="lg-item"><svg class="lg-path" viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4h20" stroke="var(--accent-line)" stroke-width="1.2"/></svg>Its other paths</span></span>
+        <div class="map-toolbar" title="${esc(counts)}">
+          <div class="map-legend" aria-label="Key">
+            <span class="lg-item" title="Your stance: agrees with the standard argument">${stanceGlyph('agree')}Agrees</span>
+            <span class="lg-item" title="You were not asked about this step">${stanceGlyph('unanswered')}Not asked</span>
+            <span class="lg-item" title="The path an option's fit rests on"><svg class="lg-path" viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4h20" stroke="var(--accent)" stroke-width="2.4"/></svg>Fit rests on</span>
+            <span class="lg-item" title="An option's other paths"><svg class="lg-path" viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4h20" stroke="var(--accent-line)" stroke-width="1.2"/></svg>Other path</span>
+          </div>
+          <button class="btn sm ghost" type="button" data-words aria-pressed="false" title="Show the full text of your words">${icon('quote')}<span>Full words</span></button>
         </div>
         <div class="map-scroll">
           <div class="map-canvas" data-mode="cols">
             <svg class="map-edges" aria-hidden="true" focusable="false"></svg>
             ${cols.map((c, ci) => `<div class="map-col" data-col="${ci}" role="group" aria-label="${esc(c.title)}">
-              <div class="map-col-head"><span class="overline">${esc(c.title)}</span><span class="pill-count">${c.nodes.length}</span><span class="map-col-sub${ci === 1 ? ' inf' : ''}">${ci === 1 ? icon('sparkle') : ''}${esc(c.sub)}</span></div>
+              <div class="map-col-head"><h2 class="map-col-t">${esc(c.title)}</h2><span class="pill-count">${c.nodes.length}</span>${c.sub ? `<span class="map-col-sub inf">${icon('sparkle')}${esc(c.sub)}</span>` : ''}</div>
               <div class="map-col-body">${(ci === 2 ? stepListHtml(c.nodes) : c.nodes.map(nodeHtml).join('')) || '<p class="map-col-empty">None</p>'}</div>
             </div>`).join('')}
           </div>
@@ -100,18 +95,18 @@ export async function render(host, { query }) {
       return `<button ${base} title="${esc(n.text)}"><span class="mn-k">${esc(BELIEF_KIND[n.statement_kind] || 'Your words')}</span><span class="words mn-w">${esc(n.text)}</span></button>`;
     }
     if (n.kind === 'template') {
-      if (n.id === 't:own-chain' || n.template === 'own-chain') return `<button ${base}><span class="mn-k">Your words</span><span class="mn-t">Your own chain</span><span class="mn-m">You chose your own account over the library</span></button>`;
-      return `<button ${base}><span class="mn-k">${icon('sparkle')}Tool inference</span><span class="mn-t">${esc(n.text)}</span><span class="mn-m">${esc(TEMPLATE_STATUS[n.status] || n.status || '')}</span></button>`;
+      if (n.id === 't:own-chain' || n.template === 'own-chain') return `<button ${base} title="You chose your own account over the library"><span class="mn-k">Your words</span><span class="mn-t">Your own chain</span></button>`;
+      return `<button ${base} title="${esc(TEMPLATE_STATUS_LONG[n.status] || '')}"><span class="mn-k">${icon('sparkle')}Tool inference</span><span class="mn-t">${esc(n.text)}</span><span class="mn-m">${esc(TEMPLATE_STATUS[n.status] || n.status || '')}</span></button>`;
     }
     if (n.kind === 'step') {
       const s = n.state || 'unanswered';
-      return `<button ${base} title="${esc(n.description || n.text)}"><span class="mn-s">${stanceGlyph(s)}</span><span class="mn-b"><span class="mn-t${n.template === 'own-chain' ? ' words' : ''}">${esc(n.template === 'own-chain' ? n.description || n.text : n.text)}</span>${s !== 'unanswered' ? `<span class="mn-m mvs-${esc(s)}">${esc(STANCE_SHORT[s] || s)}</span>` : ''}</span></button>`;
+      return `<button ${base} title="${esc(`${STANCE_SHORT[s] || s}: ${n.description || n.text}`)}"><span class="mn-s">${stanceGlyph(s)}</span><span class="mn-b"><span class="mn-t${n.template === 'own-chain' ? ' words' : ''}">${esc(n.template === 'own-chain' ? n.description || n.text : n.text)}</span>${s !== 'unanswered' && s !== 'agree' ? `<span class="mn-m mvs-${esc(s)}">${esc(STANCE_SHORT[s] || s)}</span>` : ''}</span></button>`;
     }
     const flags = [];
     if (n.fallback) flags.push('<span class="badge warn mvsq">Fallback</span>');
     else if (!n.passed) flags.push(`<span class="badge fail mvsq">${icon('x')}Fails gate</span>`);
     if (n.private) flags.push(`<span class="badge private mvsq">${icon('lock')}Private</span>`);
-    return `<button ${base} title="${esc(n.text)}"><span class="mn-r">${esc(n.rank)}</span><span class="mn-b"><span class="mn-t">${esc(n.text)}</span>${flags.length ? `<span class="mn-f">${flags.join('')}</span>` : ''}</span></button>`;
+    return `<button ${base} title="${esc(n.text)}"><span class="mn-r">${esc(n.rank)}</span><span class="mn-b"><span class="mn-t" data-content>${esc(n.text)}</span>${flags.length ? `<span class="mn-f">${flags.join('')}</span>` : ''}</span></button>`;
   }
 
   // ---------- graph ----------
@@ -269,7 +264,7 @@ export async function render(host, { query }) {
   const optionsFor = (ids) => [...ids].map((id) => byId.get(id)).filter((n) => n?.kind === 'option').sort((a, b) => a.rank - b.rank);
   function optTable(opts, empty) {
     if (!opts.length) return `<p class="mp-empty">${esc(empty)}</p>`;
-    return `<div class="table-wrap"><table class="table mp-table"><thead><tr><th class="num" scope="col">#</th><th scope="col">Option · gate</th><th scope="col">Fit</th></tr></thead><tbody>
+    return `<div class="table-wrap"><table class="table mp-table"><thead><tr><th class="num" scope="col">#</th><th scope="col">Option</th><th scope="col">Fit</th></tr></thead><tbody>
       ${opts.map((n) => {
         const it = items.get(n.id.slice(2));
         const passed = it ? it.gate.passed : n.passed;
@@ -277,18 +272,18 @@ export async function render(host, { query }) {
       }).join('')}</tbody></table></div>`;
   }
   const panelHead = (overline, title, titleCls = '') => `<div class="mp-head"><div class="mp-titles"><div class="overline">${overline}</div>${title ? `<h2 class="${titleCls}">${title}</h2>` : ''}</div><button class="btn sm ghost icon" type="button" data-clear aria-label="Clear selection (Esc)" title="Clear selection (Esc)">${icon('x')}</button></div>`;
-  const backBtn = '<button class="btn sm mp-back" type="button" data-back>' + icon('arrowLeft') + 'Back to the map</button>';
+  const backBtn = '<button class="btn sm mp-back" type="button" data-back>' + icon('arrowLeft') + 'Back to map</button>';
 
   function renderPanel(c) {
     const n = selected ? byId.get(selected) : null;
     if (!n) {
       const opts = cols[3].nodes;
-      panel.innerHTML = `<div class="mp-head"><div class="mp-titles"><div class="overline">Nothing selected</div><h2>Options on the map</h2></div></div>
+      panel.innerHTML = `<div class="mp-head"><div class="mp-titles"><h2>Options</h2></div></div>
         <div class="mp-body">
-          <p class="mp-hint">Select a statement, threat model, step or option to trace its paths. <span class="mp-keys"><kbd>Tab</kbd> to move, <kbd>↵</kbd> to select, <kbd>Esc</kbd> to clear; arrow keys move between nodes.</span></p>
+          <p class="mp-hint" title="Tab to move, Enter to select, Escape to clear; arrow keys move between nodes">Select a node to trace its paths.</p>
           <div class="mp-empty-opts">${optTable(opts, 'No options are on the map.')}</div>
         </div>
-        <div class="mp-foot"><a class="btn" href="${href('pipeline')}">${icon('pipeline')}Open all in Pipeline</a></div>`;
+        <div class="mp-foot"><a class="btn" href="${href('pipeline')}">${icon('pipeline')}Open pipeline</a></div>`;
       wirePanel();
       return;
     }
@@ -310,13 +305,12 @@ export async function render(host, { query }) {
         marked = marked.replace(re, (m) => (m.includes('<mark') ? m : `<mark class="mp-hit">${m}</mark>`));
       }
       body = `<blockquote class="words quote mp-words">${marked}</blockquote>
-        ${hits.length ? '<p class="mp-hitnote"><mark class="mp-hit">Marked</mark> words are what the threat-model match rests on.</p>' : ''}
-        <div class="mp-meta">${icon('clock')}Said ${esc(fmtDateTime(n.at))}</div>
-        ${tmpl.length ? `<div class="mp-sec"><h3>Matched to threat models</h3><div class="inference mp-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span><ul class="mp-list">${tmpl.map((e) => { const t = byId.get(e.to); return `<li><button class="link-btn" type="button" data-go="${esc(t.id)}">${esc(t.text)}</button>${e.phrases?.length ? `<div class="mp-sub mp-phrases">Matched on ${e.phrases.map((p) => phraseChip(p, n.text)).join('')}</div>` : ''}</li>`; }).join('')}</ul></div></div>` : ''}
-        ${pos.length ? `<div class="mp-sec"><h3>Your answer on</h3><ul class="mp-list">${pos.map((e) => { const s = byId.get(e.to); return `<li class="mp-step">${stanceGlyph(s.state)}<span><button class="link-btn" type="button" data-go="${esc(s.id)}">${esc(s.text)}</button><span class="mp-sub">${esc(templateName(s.template))} · ${esc(stanceLabel(s.state))}</span></span></li>`; }).join('')}</ul></div>` : ''}`;
+        <div class="mp-meta">${hits.length ? '<span class="mp-hitnote" title="The words the threat-model match rests on"><mark class="mp-hit">Match</mark></span>' : ''}<span title="Said">${icon('clock')}${esc(fmtDateTime(n.at))}</span></div>
+        ${tmpl.length ? `<div class="mp-sec"><h3>Threat models</h3><div class="inference mp-inf"><span class="inference-label">${icon('sparkle')}Tool inference</span><ul class="mp-list">${tmpl.map((e) => { const t = byId.get(e.to); return `<li><button class="link-btn" type="button" data-go="${esc(t.id)}">${esc(t.text)}</button>${e.phrases?.length ? `<div class="mp-sub mp-phrases">Matched on ${e.phrases.map((p) => phraseChip(p, n.text)).join('')}</div>` : ''}</li>`; }).join('')}</ul></div></div>` : ''}
+        ${pos.length ? `<div class="mp-sec"><h3>Your stance</h3><ul class="mp-list">${pos.map((e) => { const s = byId.get(e.to); return `<li class="mp-step">${stanceGlyph(s.state)}<span><button class="link-btn" type="button" data-go="${esc(s.id)}">${esc(s.text)}</button><span class="mp-sub">${esc(templateName(s.template))} · ${esc(stanceLabel(s.state))}</span></span></li>`; }).join('')}</ul></div>` : ''}`;
       const ts = [...new Set(tmpl.map((e) => byId.get(e.to)?.template).concat(pos.map((e) => byId.get(e.to)?.template)).filter(Boolean))];
       if (ts.length === 1) pipeQuery = { template: ts[0] };
-      panel.innerHTML = `${panelHead(`Your words · ${esc(BELIEF_KIND[n.statement_kind] || 'Statement')}`, '')}<div class="mp-body">${body}${connectedSec(opts)}</div>${footHtml(pipeQuery, opts)}`;
+      panel.innerHTML = `${panelHead(`${esc(BELIEF_KIND[n.statement_kind] || 'Your words')}`, '')}<div class="mp-body">${body}${connectedSec(opts)}</div>${footHtml(pipeQuery, opts)}`;
       wirePanel();
       return;
     }
@@ -324,11 +318,11 @@ export async function render(host, { query }) {
       const steps = outgoing.filter((e) => e.kind === 'chain').map((e) => byId.get(e.to)).filter(Boolean);
       const words = incoming.filter((e) => e.kind === 'matched' || e.kind === 'own').map((e) => byId.get(e.from)).filter(Boolean);
       body = n.template === 'own-chain'
-        ? `<div class="mp-sec"><p class="mp-text">You chose your own account of how things go wrong instead of a library threat model. Each step below is one of your sentences.</p></div>`
-        : `<div class="inference mp-inf"><span class="inference-label">${icon('sparkle')}Tool inference · from the threat-model library</span><p class="mp-text">${esc(n.one_line || '')}</p></div>`;
+        ? ''
+        : `<div class="inference mp-inf"><span class="inference-label" title="From the threat-model library">${icon('sparkle')}Tool inference</span><p class="mp-text">${esc(n.one_line || '')}</p></div>`;
       body += `
-        <div class="mp-meta"><span class="badge outline">${esc(TEMPLATE_STATUS[n.status] || n.status || 'Status unknown')}</span></div>
-        ${words.length ? `<div class="mp-sec"><h3>Matched from your words</h3><ul class="mp-list">${words.map((b) => `<li><button class="mp-wordlink" type="button" data-go="${esc(b.id)}"><span class="quote-inline">${esc(b.text)}</span></button></li>`).join('')}</ul></div>` : ''}
+        <div class="mp-meta"><span class="badge outline" title="${esc(TEMPLATE_STATUS_LONG[n.status] || '')}">${esc(TEMPLATE_STATUS[n.status] || n.status || 'Status unknown')}</span></div>
+        ${words.length ? `<div class="mp-sec"><h3>Your words</h3><ul class="mp-list">${words.map((b) => `<li><button class="mp-wordlink" type="button" data-go="${esc(b.id)}"><span class="quote-inline">${esc(b.text)}</span></button></li>`).join('')}</ul></div>` : ''}
         ${steps.length ? `<div class="mp-sec"><h3>Steps <span class="pill-count">${steps.length}</span></h3><ul class="mp-list mp-steps">${steps.map((s) => `<li class="mp-step">${stanceGlyph(s.state)}<span><button class="link-btn" type="button" data-go="${esc(s.id)}">${esc(s.text)}</button><span class="mp-sub">${esc(stanceLabel(s.state))}</span></span></li>`).join('')}</ul></div>` : ''}`;
       pipeQuery = { template: n.template };
       panel.innerHTML = `${panelHead('Threat model', esc(n.text))}<div class="mp-body">${body}${connectedSec(opts)}</div>${footHtml(pipeQuery, opts)}`;
@@ -339,12 +333,12 @@ export async function render(host, { query }) {
       const words = incoming.filter((e) => e.kind === 'position').map((e) => byId.get(e.from)).filter(Boolean);
       const via = new Map();
       outgoing.filter((e) => e.kind === 'addresses').forEach((e) => { if (e.intervention) via.set(e.intervention, (via.get(e.intervention) || 0) + 1); });
-      body = `<div class="mp-stance">${stanceGlyph(n.state)}<div><div class="mp-stance-l">${esc(stanceLabel(n.state))}</div><div class="mp-sub">Your stance on this step</div></div></div>
-        ${n.description ? `<div class="mp-sec"><h3>The standard argument</h3><div class="inference mp-inf"><span class="inference-label">${icon('book')}From the threat-model library</span><p class="mp-text">${esc(n.description)}</p></div></div>` : ''}
-        ${words.length ? `<div class="mp-sec"><h3>Your reasoning, in your words</h3>${words.map((b) => `<blockquote class="words quote mp-words sm">${esc(b.text)}</blockquote>`).join('')}</div>` : n.state === 'unanswered' ? '<p class="mp-note">You were not asked about this step, so it carries the standard argument.</p>' : ''}
-        ${via.size ? `<div class="mp-sec"><h3>Addressed through</h3><div class="mp-chips">${[...via.entries()].map(([k, v]) => `<span class="badge outline">${esc(k)} <span class="mp-chip-n">${v}</span></span>`).join('')}</div></div>` : ''}`;
+      body = `<div class="mp-stance">${stanceGlyph(n.state)}<div class="mp-stance-l" title="Your stance on this step">${esc(stanceLabel(n.state))}</div></div>
+        ${n.description ? `<div class="mp-sec"><h3 title="From the threat-model library">${icon('book')}Standard argument</h3><div class="mp-inf"><p class="mp-text">${esc(n.description)}</p></div></div>` : ''}
+        ${words.length ? `<div class="mp-sec"><h3>Your reasoning</h3>${words.map((b) => `<blockquote class="words quote mp-words sm">${esc(b.text)}</blockquote>`).join('')}</div>` : n.state === 'unanswered' ? '<p class="mp-note">Not asked: the standard argument applies.</p>' : ''}
+        ${via.size ? `<div class="mp-sec"><h3>Via</h3><div class="mp-chips">${[...via.entries()].map(([k, v]) => `<span class="badge outline">${esc(k)} <span class="mp-chip-n">${v}</span></span>`).join('')}</div></div>` : ''}`;
       pipeQuery = { step: `${n.template}:${n.step}` };
-      panel.innerHTML = `${panelHead(`Step · ${esc(templateName(n.template))}`, esc(n.text))}<div class="mp-body">${body}${connectedSec(opts, 'No option on the map addresses this step. See Gaps for what could.')}</div>${footHtml(pipeQuery, opts, n.state)}`;
+      panel.innerHTML = `${panelHead(`Step · ${esc(templateName(n.template))}`, esc(n.text))}<div class="mp-body">${body}${connectedSec(opts, 'None on the map. Open Gaps for what could.')}</div>${footHtml(pipeQuery, opts, n.state)}`;
       wirePanel();
       return;
     }
@@ -356,22 +350,22 @@ export async function render(host, { query }) {
     const passing = checks.filter((x) => x.result === 'pass').length;
     const passed = it ? it.gate.passed : n.passed;
     const fit = it ? it.fit.score : n.fit;
-    body = `${n.fallback ? `<div class="callout warn">${icon('warn')}<div><b>Possibly low quality, but the only close match.</b> Nothing that fits passed the quality gate.</div></div>` : ''}
+    body = `${n.fallback ? `<div class="callout warn">${icon('warn')}<div><b>Possibly low quality, but the only close match.</b></div></div>` : ''}
       ${n.private ? `<div class="mp-meta">${privateBadge()}</div>` : ''}
-      <div class="mp-sec"><h3>Quality gate</h3><div class="mp-gate">${it ? gateBadgeFor(it.gate) : gateBadge(passed)}${checks.length ? `${gateDots(checks)}<span class="mp-sub">${esc((() => { const exc = it && isGateException(it.gate) ? 1 : 0; const n = (r) => checks.filter((x) => x.result === r).length; return [n('pass') - exc && `${n('pass') - exc} passed`, exc && `${exc} by exception`, n('fail') && `${n('fail')} failed`, n('unknown') && `${n('unknown')} unknown`, n('n/a') && `${n('n/a')} not applicable`].filter(Boolean).join(' · '); })())}</span>` : ''}</div>
+      <div class="mp-sec"><h3>Gate</h3><div class="mp-gate">${it ? gateBadgeFor(it.gate) : gateBadge(passed)}${checks.length ? `${gateDots(checks)}<span class="mp-sub">${esc((() => { const exc = it && isGateException(it.gate) ? 1 : 0; const n = (r) => checks.filter((x) => x.result === r).length; return [n('pass') - exc && `${n('pass') - exc} passed`, exc && `${exc} by exception`, n('fail') && `${n('fail')} failed`, n('unknown') && `${n('unknown')} unknown`, n('n/a') && `${n('n/a')} not applicable`].filter(Boolean).join(' · '); })())}</span>` : ''}</div>
         ${checks.filter((x) => x.result !== 'pass').slice(0, 3).map((x) => `<div class="mp-check">${icon(x.result === 'fail' ? 'x' : 'question')}<span><b>${esc(x.label)}</b> ${esc(x.reason || '')}</span></div>`).join('')}</div>
-      <div class="mp-sec"><h3>Fit to your threat models</h3><div class="mp-fit">${fitMeter(fit)}<span class="mp-sub">0 to 100, scored separately from the gate</span></div></div>
-      ${paths.length ? `<div class="mp-sec"><h3>Paths to this option</h3><ul class="mp-list">${paths.map(({ e, s }) => `<li class="mp-step">${stanceGlyph(s.state)}<span><button class="link-btn" type="button" data-go="${esc(s.id)}">${esc(s.text)}</button><span class="mp-sub">${esc(templateName(s.template))}${e.intervention ? ` · via ${esc(e.intervention)}` : ''}</span>${bestStep.get(n.id) === s.id ? '<span class="badge outline op-path-top">Fit rests on this</span>' : ''}</span></li>`).join('')}</ul></div>` : ''}
+      <div class="mp-sec"><h3 title="Fit to your threat models, 0 to 100, scored separately from the gate">Fit</h3><div class="mp-fit">${fitMeter(fit)}</div></div>
+      ${paths.length ? `<div class="mp-sec"><h3>Paths</h3><ul class="mp-list">${paths.map(({ e, s }) => `<li class="mp-step">${stanceGlyph(s.state)}<span><button class="link-btn" type="button" data-go="${esc(s.id)}">${esc(s.text)}</button><span class="mp-sub">${esc(templateName(s.template))}${e.intervention ? ` · via ${esc(e.intervention)}` : ''}</span>${bestStep.get(n.id) === s.id ? '<span class="badge outline op-path-top">Fit rests on</span>' : ''}</span></li>`).join('')}</ul></div>` : ''}
       ${it?.opportunity?.source_url ? `<div class="mp-meta">${srcLink(it.opportunity.source_url, `Listing on ${it.opportunity.source_label || it.opportunity.source || 'source'}`)}</div>` : ''}`;
-    foot = `<div class="mp-foot">${backBtn}<a class="btn primary" href="${href('pipeline', oid)}">${icon('arrowRight')}Open in Pipeline</a><a class="btn" href="${href('pipeline', null, { q: n.text })}">${icon('filter')}Find in Pipeline</a></div>`;
-    panel.innerHTML = `${panelHead(`Option · rank ${esc(n.rank)}`, esc(n.text))}<div class="mp-body">${body}</div>${foot}`;
+    foot = `<div class="mp-foot">${backBtn}<a class="btn primary" href="${href('pipeline', oid)}">${icon('arrowRight')}Open option</a></div>`;
+    panel.innerHTML = `${panelHead(`Rank ${esc(n.rank)}`, `<span data-content>${esc(n.text)}</span>`)}<div class="mp-body">${body}</div>${foot}`;
     wirePanel();
   }
-  function connectedSec(opts, empty = 'No option on the map connects to this node. See Gaps for what could.') {
-    return `<div class="mp-sec"><h3>Connected options <span class="pill-count">${opts.length}</span></h3>${optTable(opts, empty)}</div>`;
+  function connectedSec(opts, empty = 'None on the map. Open Gaps for what could.') {
+    return `<div class="mp-sec"><h3>Options <span class="pill-count">${opts.length}</span></h3>${optTable(opts, empty)}</div>`;
   }
   function footHtml(q, opts) {
-    return `<div class="mp-foot">${backBtn}${q ? `<a class="btn primary" href="${href('pipeline', null, q)}">${icon('pipeline')}Open these in Pipeline</a>` : opts.length ? `<a class="btn" href="${href('pipeline')}">${icon('pipeline')}Open the pipeline</a>` : ''}</div>`;
+    return `<div class="mp-foot">${backBtn}${q ? `<a class="btn primary" href="${href('pipeline', null, q)}">${icon('pipeline')}Open in pipeline</a>` : opts.length ? `<a class="btn" href="${href('pipeline')}">${icon('pipeline')}Open pipeline</a>` : ''}</div>`;
   }
   function wirePanel() {
     $('[data-clear]', panel)?.addEventListener('click', () => { const prev = selected; select(null); focusNode(prev); });
@@ -426,7 +420,7 @@ export async function render(host, { query }) {
     const on = !canvas.classList.contains('full-words');
     canvas.classList.toggle('full-words', on);
     wordsBtn.setAttribute('aria-pressed', String(on));
-    $('span', wordsBtn).textContent = on ? 'Clamp long words' : 'Show full words';
+    $('span', wordsBtn).textContent = on ? 'Short words' : 'Full words';
     layout();
   });
 
@@ -449,7 +443,7 @@ export async function render(host, { query }) {
     const title = o?.opportunity?.title || 'This option';
     const note = document.createElement('div');
     note.className = 'callout info mp-missing'; note.setAttribute('role', 'status');
-    note.innerHTML = `${icon('info')}<div><b>${esc(title)} is not drawn on the map.</b> The map shows the top of your shortlist, so it stays readable. Its paths are listed on its own page under “How it connects”. <a href="${esc(href('pipeline', oid))}">Back to the option</a></div>`;
+    note.innerHTML = `${icon('info')}<div title="The map draws the top of your shortlist; this option's paths are on its own page"><b data-content>${esc(title)}</b> is not on the map. <a href="${esc(href('pipeline', oid))}">Back to option</a></div>`;
     const head = host.querySelector('.page-head'); if (head) head.after(note); else host.prepend(note);
   }
 

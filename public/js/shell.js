@@ -1,5 +1,5 @@
 // App shell: router, sidebar, top bar, status foot, command palette, toasts, theme.
-import { $, $$, esc, store, money, num, fmtDate, fmtDateTime, relTime, emptyState, debounce } from './util.js';
+import { $, $$, esc, store, money, num, fmtDate, fmtShortDate, fmtDateTime, relTime, emptyState, debounce } from './util.js';
 import { icon, brandMark } from './icons.js';
 import { api, state, onChange, hasFirstRead, getPipeline, newSession, openSession, loadStatus } from './api.js';
 
@@ -17,11 +17,11 @@ export const NAV = [
     { id: 'evaluation', label: 'Evaluation', ic: 'evaluation' },
   ] },
   { group: 'Platform', items: [
-    { id: 'data', label: 'Data and connections', ic: 'data' },
+    { id: 'data', label: 'Data & connections', ic: 'data' },
   ] },
 ];
 const ALL = NAV.flatMap((g) => g.items);
-export const STAGE_LABEL = { goal: 'Goal', worry: 'How it goes wrong', worry_more: 'How it goes wrong', confirm: 'Threat models', crux: 'Cruxes', past: 'Past grants', grant_size: 'Grant size', budget: 'Budget', constraints: 'Constraints', summary: 'Summary', first_read: 'First read', results: 'First read locked' };
+export const STAGE_LABEL = { goal: 'Goal', worry: 'Worry', worry_more: 'Worry', confirm: 'Threat models', crux: 'Cruxes', past: 'Past grants', grant_size: 'Grant size', budget: 'Budget', constraints: 'Constraints', summary: 'Summary', first_read: 'First read', results: 'First read locked' };
 
 const VIEWS = {
   overview: () => import('./views/overview.js'),
@@ -94,7 +94,7 @@ export async function route() {
     console.error(e);
     if (seq !== routeSeq) return;
     const offline = e instanceof TypeError || /fetch|network/i.test(e.message || '');
-    el.innerHTML = `<div class="view"><div class="page-head"><div class="titles"><h1>${esc(meta?.label || 'ThesisMap')}</h1></div></div><div class="card">${emptyState({ ic: 'warn', title: offline ? 'The server could not be reached' : 'This screen could not load', body: offline ? 'Check the connection, or that <code>npm start</code> is still running, then try again. Nothing you recorded is lost: it is saved on the server.' : `The server said: ${esc(e.message || String(e))}`, actions: `<button class="btn primary" data-retry>${icon('refresh')}Try again</button>` })}</div></div>`;
+    el.innerHTML = `<div class="view"><div class="page-head"><div class="titles"><h1>${esc(meta?.label || 'ThesisMap')}</h1></div></div><div class="card">${emptyState({ ic: 'warn', title: offline ? 'Server unreachable: check <code>npm start</code>, then try again' : 'Screen failed to load: try again', html: true, body: offline ? '' : esc(e.message || String(e)), actions: `<button class="btn primary" data-retry>${icon('refresh')}Try again</button>` })}</div></div>`;
     $('[data-retry]', el)?.addEventListener('click', route);
   }
   document.title = `${meta?.label || 'ThesisMap'} · ThesisMap`;
@@ -105,10 +105,10 @@ export async function route() {
 function lockedState(meta) {
   const s = state.session;
   const stage = s ? STAGE_LABEL[s.stage] || s.stage : null;
-  return `<div class="page-head"><div class="titles"><h1>${esc(meta.label)}</h1><p class="desc">Recommendations stay hidden until you have recorded your first read, so your own judgement is on the record before the tool's.</p></div></div>
-  <div class="card">${emptyState({ ic: 'lock', title: `${meta.label} unlocks after your first read`,
-    body: s ? `Your thesis is at <b>${esc(stage)}</b>. Finish the conversation and say what you would fund today; it is locked once recorded, then this screen fills in.` : 'Start a thesis: a short conversation about what you want to change, how you think AI goes wrong and what you give per grant.',
-    actions: `<a class="btn primary" href="#/thesis">${icon('thesis')}${s ? 'Continue the thesis' : 'Start a thesis'}</a><button class="btn" data-demo>${icon('play')}Play the demo persona</button>` })}</div>`;
+  return `<div class="page-head"><div class="titles"><h1>${esc(meta.label)}</h1></div></div>
+  <div class="card">${emptyState({ ic: 'lock', title: 'Unlocks after your first read',
+    body: s ? `Thesis at ${esc(stage)}` : '',
+    actions: `<a class="btn primary" href="#/thesis">${icon('thesis')}${s ? 'Continue thesis' : 'Start thesis'}</a><button class="btn" data-demo>${icon('play')}Play demo</button>` })}</div>`;
 }
 function wireLocked(el) { $('[data-demo]', el)?.addEventListener('click', () => startDemo()); }
 
@@ -123,24 +123,27 @@ export function mountShell() {
   <a class="sr-only skip-link" href="#view" id="skip-link">Skip to content</a>
   <div class="app" id="app">
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-      <div class="brand-row"><a class="brand" href="#/overview">${brandMark}<span class="brand-name">ThesisMap</span><span class="brand-env">Console</span></a><button class="btn ghost sm icon collapse-btn" id="collapse-btn" aria-label="Collapse the sidebar" title="Collapse the sidebar">${icon('chevronLeft')}</button></div>
+      <div class="brand-row"><a class="brand" href="#/overview">${brandMark}<span class="brand-name">ThesisMap</span></a><button class="btn ghost sm icon collapse-btn" id="collapse-btn" aria-label="Collapse the sidebar" title="Collapse the sidebar">${icon('chevronLeft')}</button></div>
       <div class="thesis-wrap" style="position:relative">
-        <button class="thesis-switch" id="thesis-switch" aria-haspopup="true" aria-expanded="false"><span class="thesis-avatar" id="thesis-avatar">–</span><span><span class="t1" id="thesis-t1">No thesis yet</span><br><span class="t2" id="thesis-t2">Start one to begin</span></span>${icon('selector')}</button>
+        <button class="thesis-switch" id="thesis-switch" aria-haspopup="true" aria-expanded="false"><span class="thesis-avatar" id="thesis-avatar">–</span><span><span class="t1" id="thesis-t1">No thesis</span><br><span class="t2" id="thesis-t2"></span></span>${icon('selector')}</button>
         <div class="popover hidden" id="thesis-menu" role="menu"></div>
       </div>
-      <nav class="nav">${NAV.map((g) => `<div class="nav-group"><div class="nav-label">${esc(g.group)}</div>${g.items.map((it) => `<a href="#/${it.id}" data-id="${it.id}">${icon(it.ic)}<span>${esc(it.label)}</span><span class="count" data-count="${it.id}"></span></a>`).join('')}</div>`).join('')}</nav>
-      <section class="sys" aria-label="System status">
-        <div class="sys-title"><span class="overline">System</span><span class="spacer"></span><button class="btn ghost sm icon" id="help-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">${icon('command')}</button><button class="btn ghost sm icon" id="sys-refresh" title="Refresh status" aria-label="Refresh status">${icon('refresh')}</button></div>
-        <ul class="sys-list" id="sys-list"><li><span class="dot"></span><span>Checking…</span></li></ul>
-      </section>
+      <nav class="nav">${NAV.map((g) => `<div class="nav-group" role="group" aria-label="${esc(g.group)}">${g.items.map((it) => `<a href="#/${it.id}" data-id="${it.id}">${icon(it.ic)}<span>${esc(it.label)}</span><span class="count" data-count="${it.id}"></span></a>`).join('')}</div>`).join('')}</nav>
+      <div class="sys" id="sys">
+        <button class="sys-btn" id="sys-btn" aria-haspopup="true" aria-expanded="false" aria-controls="sys-pop" title="System status"><span class="dot" id="sys-dot"></span><span class="sys-sum" id="sys-sum">Status</span>${icon('chevronUp')}</button>
+        <div class="popover sys-pop hidden" id="sys-pop" role="dialog" aria-label="System status">
+          <ul class="sys-list" id="sys-list"></ul>
+          <div class="pop-sep"></div>
+          <div class="sys-acts"><button class="btn ghost sm" id="sys-refresh">${icon('refresh')}Refresh</button><button class="btn ghost sm" id="help-btn" aria-keyshortcuts="?">${icon('command')}Shortcuts</button></div>
+        </div>
+      </div>
     </aside>
     <div class="main">
       <header class="topbar">
         <button class="btn ghost icon menu-btn" id="menu-btn" aria-label="Open navigation">${icon('menu')}</button>
         <div class="crumbs" id="crumbs"></div>
-        <button class="search-btn" id="search-btn" aria-keyshortcuts="Control+K Meta+K">${icon('search')}<span class="label">Jump to a screen or opportunity</span><span class="kbds"><kbd>${navigator.platform?.includes('Mac') ? '⌘' : 'Ctrl'}</kbd><kbd>K</kbd></span></button>
-        <span class="thesis-chip" id="thesis-chip"></span>
-        <button class="btn" id="demo-btn" title="Plays a fictional funder through the real flow">${icon('play')}<span>Demo persona</span></button>
+        <button class="search-btn" id="search-btn" aria-keyshortcuts="Control+K Meta+K" aria-label="Search" title="Search screens, options and actions">${icon('search')}<span class="label">Search</span><span class="kbds"><kbd>${navigator.platform?.includes('Mac') ? '⌘' : 'Ctrl'}</kbd><kbd>K</kbd></span></button>
+        <button class="btn" id="demo-btn" title="Play a fictional funder through the real flow">${icon('play')}<span>Play demo</span></button>
         <button class="btn ghost icon" id="theme-btn" aria-label="Switch colour theme">${icon('moon')}</button>
       </header>
       <main class="content" id="content"><div id="view" tabindex="-1"></div></main>
@@ -153,8 +156,9 @@ export function mountShell() {
   $('#theme-btn').addEventListener('click', toggleTheme);
   $('#demo-btn').addEventListener('click', async () => { if (state.demo) { const { stopDemo } = await import('./demo.js'); stopDemo(); } else startDemo(); });
   $('#sys-refresh').addEventListener('click', async () => { await loadStatus(); toast('Status refreshed'); });
+  $('#sys-btn').addEventListener('click', toggleSys);
   $('#thesis-switch').addEventListener('click', toggleThesisMenu);
-  $('#help-btn').addEventListener('click', () => openHelp());
+  $('#help-btn').addEventListener('click', () => { closeSys(); openHelp(); });
   // The router owns the hash, so the skip link moves focus itself instead of navigating.
   $('#skip-link').addEventListener('click', (e) => {
     e.preventDefault();
@@ -196,8 +200,8 @@ function closeNav() { $('#app')?.classList.remove('nav-open'); $('#nav-scrim')?.
 function renderCrumbs(r) {
   const navId = r.name === 'opportunity' ? 'pipeline' : r.name;
   const meta = ALL.find((x) => x.id === navId);
-  let html = `<span class="faint">ThesisMap</span><span class="sep">/</span><b>${esc(meta?.label || '')}</b>`;
-  if (r.name === 'opportunity') html = `<span class="faint">ThesisMap</span><span class="sep">/</span><a href="#/pipeline">Pipeline</a><span class="sep">/</span><b class="truncate" id="crumb-leaf" style="max-width:40ch">Opportunity</b>`;
+  let html = `<b>${esc(meta?.label || '')}</b>`;
+  if (r.name === 'opportunity') html = `<a href="#/pipeline">Pipeline</a><span class="sep">/</span><b class="truncate" id="crumb-leaf" style="max-width:40ch">Opportunity</b>`;
   $('#crumbs').innerHTML = html;
 }
 export function setCrumbLeaf(text) { const el = $('#crumb-leaf'); if (el) el.textContent = text; if (text) document.title = `${text} · ThesisMap`; }
@@ -215,12 +219,11 @@ export function renderSidebar() {
   const closeN = state.pipeline ? state.pipeline.rows.filter((r) => r.close_match).length : state.overview?.counts?.close_matches ?? state.results?.counts?.close_matches;
   if (unlocked && closeN != null) $('[data-count="pipeline"]').textContent = num(closeN);
   if (s?.decisions?.length) $('[data-count="decisions"]').textContent = num(s.decisions.length);
-  if (s && !unlocked) $('[data-count="thesis"]').textContent = STAGE_LABEL[s.stage] || '';
   // thesis switcher
   if (s) {
     $('#thesis-avatar').textContent = s.persona ? 'D' : 'T';
     $('#thesis-t1').textContent = s.name || (s.persona ? 'Demo persona' : 'Your thesis');
-    $('#thesis-t2').textContent = `${unlocked ? 'First read locked' : STAGE_LABEL[s.stage] || s.stage} · ${new Date(s.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`;
+    $('#thesis-t2').innerHTML = unlocked ? `${icon('lock')}<span>Locked ${esc(fmtShortDate(s.first_read.at))}</span>` : `<span>${esc(STAGE_LABEL[s.stage] || s.stage)}</span>`;
   }
   // system status
   if (st) {
@@ -234,20 +237,33 @@ export function renderSidebar() {
       { on: priv > 0, k: 'Private stack', v: priv ? `${num(priv)} local` : 'Empty', title: `${num(st.private.applications)} applications, ${num(st.private.talent)} people, stored only on this machine` },
     ];
     $('#sys-list').innerHTML = items.map((x) => `<li title="${esc(x.title)}"><a href="#/data"><span class="dot ${x.on ? 'on' : 'off'}"></span><span class="k">${esc(x.k)}</span><span class="v">${esc(x.v)}</span></a></li>`).join('');
+    // One compact line in the sidebar foot: the listings count and age; the rest one click away.
+    const fresh = asOf && Date.now() - Date.parse(asOf) < 7 * 86400000;
+    $('#sys-dot').className = `dot ${st.data.count > 0 ? (fresh ? 'on' : 'warn') : 'off'}`;
+    $('#sys-sum').textContent = asOf ? `${num(st.data.count)} open · ${ago(asOf)}` : 'No listings';
+    $('#sys-btn').title = items.map((x) => `${x.k}: ${x.v}`).join('\n');
+    $('#sys-btn').setAttribute('aria-label', `System status: ${items.map((x) => `${x.k} ${x.v}`).join(', ')}`);
   }
 }
 
 function renderTopbar() {
-  const s = state.session;
-  const chip = $('#thesis-chip');
-  if (!s) { chip.innerHTML = '<span class="dot off"></span>No thesis'; }
-  else if (hasFirstRead()) chip.innerHTML = `${icon('lock')}<span>First read locked ${esc(fmtDate(s.first_read.at))}</span>`;
-  else chip.innerHTML = `<span class="dot warn"></span><span>Thesis in progress · ${esc(STAGE_LABEL[s.stage] || s.stage)}</span>`;
-  chip.querySelector('svg')?.setAttribute('style', 'width:13px;height:13px;color:var(--accent-ink)');
   const db = $('#demo-btn');
-  db.innerHTML = state.demo ? `${icon('stop')}<span>Stop demo</span>` : `${icon('play')}<span>Demo persona</span>`;
+  db.innerHTML = state.demo ? `${icon('stop')}<span>Stop demo</span>` : `${icon('play')}<span>Play demo</span>`;
+  db.setAttribute('aria-label', state.demo ? 'Stop demo' : 'Play demo');
   db.classList.toggle('is-selected', state.demo);
 }
+
+// ---------- system status popover ----------
+const sysOpen = () => !$('#sys-pop')?.classList.contains('hidden');
+function toggleSys(ev) {
+  ev?.stopPropagation();
+  if (sysOpen()) { closeSys(); return; }
+  $('#sys-pop').classList.remove('hidden'); $('#sys-btn').setAttribute('aria-expanded', 'true');
+  const off = (e) => { if (!e.target.closest('#sys')) closeSys(); else document.addEventListener('click', off, { once: true }); };
+  setTimeout(() => document.addEventListener('click', off, { once: true }), 0);
+  $('#sys-pop a, #sys-pop button')?.focus();
+}
+function closeSys() { $('#sys-pop')?.classList.add('hidden'); $('#sys-btn')?.setAttribute('aria-expanded', 'false'); }
 
 // ---------- thesis switcher menu ----------
 async function toggleThesisMenu(ev) {
@@ -259,8 +275,8 @@ async function toggleThesisMenu(ev) {
   menu.innerHTML = '<div class="skel line"></div><div class="skel line"></div>';
   let sessions = [];
   try { sessions = await api('/api/sessions'); } catch { sessions = []; }
-  menu.innerHTML = `<div class="pop-label">Recent theses</div>${sessions.slice(0, 6).map((x) => `<button role="menuitem" class="pop-item${x.id === state.session?.id ? ' current' : ''}" data-open="${esc(x.id)}"><span class="thesis-avatar sm">${x.persona ? 'D' : 'T'}</span><span><span class="t1">${esc(x.name || (x.persona ? 'Demo persona' : 'Thesis'))} <span class="faint">${esc(x.id.slice(0, 6))}</span></span><span class="t2">${esc(STAGE_LABEL[x.stage] || x.stage)} · ${esc(fmtDateTime(x.created_at))}${x.decisions ? ` · ${num(x.decisions)} ${x.decisions === 1 ? 'decision' : 'decisions'}` : ''}</span></span></button>`).join('') || '<div class="pop-label">None yet</div>'}
-    <div class="pop-sep"></div>${state.session ? `<button role="menuitem" class="pop-item" data-rename>${icon('thesis')}<span class="t1">Name this thesis</span></button>` : ''}<button role="menuitem" class="pop-item" data-new>${icon('plus')}<span class="t1">New thesis</span></button><a role="menuitem" class="pop-item" href="#/decisions">${icon('decisions')}<span class="t1">All theses and decisions</span></a>`;
+  menu.innerHTML = `<div class="pop-label">Recent</div>${sessions.slice(0, 6).map((x) => `<button role="menuitem" class="pop-item${x.id === state.session?.id ? ' current' : ''}" data-open="${esc(x.id)}"><span class="thesis-avatar sm">${x.persona ? 'D' : 'T'}</span><span><span class="t1">${esc(x.name || (x.persona ? 'Demo persona' : 'Thesis'))} <span class="faint">${esc(x.id.slice(0, 6))}</span></span><span class="t2">${esc(STAGE_LABEL[x.stage] || x.stage)} · ${esc(fmtDateTime(x.created_at))}${x.decisions ? ` · ${num(x.decisions)} ${x.decisions === 1 ? 'decision' : 'decisions'}` : ''}</span></span></button>`).join('') || '<div class="pop-label">None yet</div>'}
+    <div class="pop-sep"></div>${state.session ? `<button role="menuitem" class="pop-item" data-rename>${icon('thesis')}<span class="t1">Name this thesis</span></button>` : ''}<button role="menuitem" class="pop-item" data-new>${icon('plus')}<span class="t1">New thesis</span></button><a role="menuitem" class="pop-item" href="#/decisions">${icon('decisions')}<span class="t1">All theses</span></a>`;
   $$('[data-open]', menu).forEach((b) => b.addEventListener('click', async () => { closeThesisMenu(); await openSession(b.dataset.open); navigate(hasFirstRead() ? 'overview' : 'thesis'); }));
   $('[data-new]', menu).addEventListener('click', async () => { closeThesisMenu(); await newThesis(); });
   $('[data-rename]', menu)?.addEventListener('click', (e) => { e.stopPropagation(); renameThesis(menu); });
@@ -269,7 +285,7 @@ async function toggleThesisMenu(ev) {
 }
 function renameThesis(menu) {
   const cur = state.session?.name || '';
-  menu.innerHTML = `<form class="pop-rename"><label class="pop-label" for="thesis-name">Name this thesis</label><input class="input" id="thesis-name" maxlength="80" value="${esc(cur)}" placeholder="e.g. Q1 loss-of-control round" autocomplete="off"><div class="pop-rename-a"><button type="button" class="btn sm ghost" data-cancel>Cancel</button><button class="btn sm primary">Save</button></div><p class="pop-note">A label for you and your team. Your statements are not changed.</p></form>`;
+  menu.innerHTML = `<form class="pop-rename"><label class="pop-label" for="thesis-name">Name this thesis</label><input class="input" id="thesis-name" maxlength="80" value="${esc(cur)}" placeholder="e.g. Q1 loss-of-control round" autocomplete="off"><div class="pop-rename-a"><button type="button" class="btn sm ghost" data-cancel>Cancel</button><button class="btn sm primary">Save</button></div></form>`;
   const f = $('form', menu), inp = $('#thesis-name', menu);
   menu.addEventListener('click', (e) => e.stopPropagation(), { once: true });
   inp.focus(); inp.select();
@@ -281,7 +297,7 @@ function renameThesis(menu) {
       state.session.name = s.name;
       renderSidebar();
       closeThesisMenu();
-      toast(s.name ? `Thesis named “${s.name}”` : 'Thesis name cleared');
+      toast(s.name ? 'Thesis renamed' : 'Name cleared');
     } catch (err) { toast(err.message, { kind: 'error' }); }
   });
 }
@@ -325,7 +341,7 @@ const GO = { o: 'overview', t: 'thesis', p: 'pipeline', m: 'map', f: 'portfolio'
 let gPending = 0;
 function globalKeys(e) {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal ? closePalette() : openPalette(); return; }
-  if (e.key === 'Escape') { if (pal) closePalette(); closeNav(); closeThesisMenu(); closeHelp(); }
+  if (e.key === 'Escape') { if (pal) closePalette(); closeNav(); closeThesisMenu(); closeHelp(); if (sysOpen()) { closeSys(); $('#sys-btn')?.focus(); } }
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
   if (typing || pal || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === '/') { e.preventDefault(); openPalette(); return; }
@@ -362,7 +378,7 @@ async function paletteItems() {
   items.push({ group: 'Actions', label: state.demo ? 'Stop the demo persona' : 'Play the demo persona', ic: 'play', run: async () => { if (state.demo) (await import('./demo.js')).stopDemo(); else startDemo(); } });
   items.push({ group: 'Actions', label: 'Switch colour theme', ic: 'moon', run: toggleTheme });
   items.push({ group: 'Actions', label: 'Export the decision log (CSV)', ic: 'download', run: () => { location.href = '/api/log/export?format=csv'; } });
-  if (hasFirstRead()) items.push({ group: 'Actions', label: 'Download the thesis report (Markdown)', ic: 'file', run: async () => { const { downloadThesisReport } = await import('./report.js'); await downloadThesisReport(); toast('Thesis report downloaded (Markdown)'); } });
+  if (hasFirstRead()) items.push({ group: 'Actions', label: 'Download the thesis report (Markdown)', ic: 'file', run: async () => { const { downloadThesisReport } = await import('./report.js'); await downloadThesisReport(); toast('Report downloaded'); } });
   items.push({ group: 'Actions', label: 'Keyboard shortcuts', ic: 'command', hint: '?', run: openHelp });
   if (hasFirstRead()) {
     for (const t of (state.session.funder?.templates || []).filter((x) => x.status !== 'rejected')) {
@@ -382,7 +398,7 @@ export async function openPalette(initial = '') {
   if (pal) return;
   const scrim = document.createElement('div'); scrim.className = 'scrim'; scrim.addEventListener('click', closePalette);
   const box = document.createElement('div'); box.className = 'palette'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Jump to');
-  box.innerHTML = `<div class="pal-input">${icon('search')}<input type="text" placeholder="Jump to a screen, opportunity or action…" aria-label="Search" role="combobox" aria-expanded="true" aria-controls="pal-list" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="pal-list" id="pal-list" role="listbox"><div class="skel line"></div></div><div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span></div>`;
+  box.innerHTML = `<div class="pal-input">${icon('search')}<input type="text" placeholder="Search screens, options and actions" aria-label="Search" role="combobox" aria-expanded="true" aria-controls="pal-list" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="pal-list" id="pal-list" role="listbox"><div class="skel line"></div></div><div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span></div>`;
   document.body.append(scrim, box);
   const prevFocus = document.activeElement;
   pal = { scrim, box, prevFocus, sel: 0, items: [], shown: [] };

@@ -47,20 +47,20 @@ export async function render(host, { query }) {
   const gaps = r?.gaps || [];
   const templates = [...new Set(gaps.map((g) => g.template_name))];
   host.innerHTML = `<div class="page-head">
-      <div class="titles"><h1>Gaps</h1><p class="desc">Steps in your threat models where little open, gate-passing work exists. Each plan is a starting point for you to shape, not a recommendation to fund.</p></div>
-      <div class="actions"><a class="btn" href="${href('map')}">${icon('map')}See them on the map</a></div>
+      <div class="titles"><h1>Gaps</h1></div>
+      <div class="actions"><a class="btn" href="${href('map')}">${icon('map')}Open map</a></div>
     </div>
     ${gaps.length ? `<div class="gp-layout">
       <nav class="gp-list" aria-label="Gaps">
-        <div class="gp-list-head"><span class="overline">${esc(plural(gaps.length, 'gap'))}</span><span class="gp-list-sub">across ${esc(plural(templates.length, 'threat model'))}</span></div>
+        <div class="gp-list-head" title="${esc(`Across ${plural(templates.length, 'threat model')}`)}">${esc(plural(gaps.length, 'gap'))}</div>
         ${gaps.map((g, i) => `<button class="gp-item" type="button" data-i="${i}" aria-current="false">
           <span class="gp-item-k">${esc(g.template_name)}</span>
           <span class="gp-item-t">${esc(g.title)}</span>
-          <span class="gp-item-m">${levelBadge(g.gap_level)}<span class="gp-supply" title="Open options addressing it that pass the gate, of all that address it"><b>${num(g.supply_passing)}</b> pass the gate · ${num(g.supply_any)} in total</span></span>
+          <span class="gp-item-m">${levelBadge(g.gap_level)}<span class="gp-supply" title="${esc(`${num(g.supply_passing)} open options of this kind pass the gate, of ${num(g.supply_any)} in total`)}">${icon('shieldCheck')}<b>${num(g.supply_passing)}</b> / ${num(g.supply_any)}</span></span>
         </button>`).join('')}
       </nav>
       <article class="card gp-detail" id="gp-detail" tabindex="-1" aria-live="polite"></article>
-    </div>` : `<div class="card">${emptyState({ ic: 'gaps', title: 'No clear gaps', body: 'Every step you weighted has open work that passes the quality gate. Gaps appear here when a step you care about has too little.', actions: `<a class="btn" href="${href('pipeline')}">${icon('pipeline')}Open the pipeline</a>` })}</div>`}`;
+    </div>` : `<div class="card">${emptyState({ ic: 'gaps', title: 'No gaps: every step you weighted has gate-passing work.', actions: `<a class="btn" href="${href('pipeline')}">${icon('pipeline')}Open pipeline</a>` })}</div>`}`;
   if (!gaps.length) return undefined;
 
   const detail = $('#gp-detail', host);
@@ -83,66 +83,67 @@ export async function render(host, { query }) {
     const lit = g.literature;
     const rg = lit?.recent_grants;
     const draft = drafts.get(`${sid()}:${i}`);
+    const st = onStep(g);
+    const refList = (items, ic, meta) => `<ul class="gp-refs">${items.map((x) => `<li>${icon(ic)}<span>${link(x.url, x.title || x.name)}<span class="gp-ref-m">${meta(x)}</span></span></li>`).join('')}</ul>`;
+    const sugg = '<span class="badge outline gp-sugg-b" title="A suggestion for you to check: public, professional information only, with its source. No contact details.">' + icon('question') + 'Suggestion</span>';
     return `
       <header class="gp-head">
         <div class="gp-crumbs"><span>${esc(g.template_name)}</span>${icon('chevronRight')}<span>${esc(g.step_label)}</span></div>
         <h2>${esc(g.title)}</h2>
-        <div class="gp-head-meta">${levelBadge(g.gap_level)}<span class="badge outline">${esc(g.intervention_name)}</span><span class="gp-stance">${g.template === 'own-chain' ? 'A step in your own words' : `Your stance: ${esc(stanceLabel(g.step_state))}`}</span></div>
-        <div class="gp-head-actions"><button class="btn primary" type="button" data-rfp>${icon('file')}${draft ? 'Show the request for proposals' : 'Draft a request for proposals'}</button><a class="btn" href="${href('map', null, { node: `s:${g.template}:${g.step}` })}">${icon('map')}Show the step on the map</a></div>
+        <div class="gp-head-meta">${levelBadge(g.gap_level)}<span class="badge outline">${esc(g.intervention_name)}</span><span class="gp-stance" title="${g.template === 'own-chain' ? 'A step in your own words' : 'Your stance on this step'}">${g.template === 'own-chain' ? `${icon('quote')}Your step` : `${icon('target')}${esc(stanceLabel(g.step_state))}`}</span></div>
+        <div class="gp-head-actions"><button class="btn primary" type="button" data-rfp>${icon('file')}${draft ? 'Show RFP' : 'Draft RFP'}</button><a class="btn" href="${href('map', null, { node: `s:${g.template}:${g.step}` })}">${icon('map')}Show on map</a></div>
       </header>
 
-      <section class="gp-sec gp-why" aria-labelledby="gp-why-h">
-        <h3 id="gp-why-h">Why this kind of work is a gap</h3>
-        ${onStep(g)?.passing ? `<p class="gp-p gp-why-sub">The gap is ${esc(lc(g.intervention_name))} on this step. The step itself is covered by ${plural(onStep(g).passing, 'gate-passing option')} doing other kinds of work.</p>` : ''}
+      <section class="gp-sec gp-why" aria-labelledby="gp-why-h" title="${esc(g.why_gap || '')}">
+        <h3 id="gp-why-h" class="sr-only">Supply</h3>
         <div class="gp-figs">
-          <div class="gp-fig"><div class="gp-fig-v">${num(g.supply_passing)}</div><div class="gp-fig-l">open options for ${esc(lc(g.intervention_name))} that pass the gate</div></div>
-          <div class="gp-fig"><div class="gp-fig-v">${num(g.supply_any)}</div><div class="gp-fig-l">open options for ${esc(lc(g.intervention_name))}, of any quality</div></div>
-          ${onStep(g) ? `<div class="gp-fig"><div class="gp-fig-v">${num(onStep(g).passing)}</div><div class="gp-fig-l">gate-passing options on this step through other kinds of work</div></div>` : ''}
-          <div class="gp-fig" title="Threat-model weight × step weight, from your answers"><div class="gp-fig-v">${esc(Number(g.demand).toFixed(2).replace(/\.?0+$/, '') || '0')}</div><div class="gp-fig-l">how much this step weighs in your thesis (0 to 1)</div></div>
+          <div class="gp-fig" title="${esc(`Open options for ${lc(g.intervention_name)} that pass the gate`)}"><div class="gp-fig-v">${num(g.supply_passing)}</div><div class="gp-fig-l">pass gate</div></div>
+          <div class="gp-fig" title="${esc(`Open options for ${lc(g.intervention_name)}, of any quality`)}"><div class="gp-fig-v">${num(g.supply_any)}</div><div class="gp-fig-l">any quality</div></div>
+          ${st ? `<div class="gp-fig" title="Gate-passing options on this step through other kinds of work"><div class="gp-fig-v">${num(st.passing)}</div><div class="gp-fig-l">other work on step</div></div>` : ''}
+          <div class="gp-fig" title="Threat-model weight × step weight, from your answers (0 to 1)"><div class="gp-fig-v">${esc(Number(g.demand).toFixed(2).replace(/\.?0+$/, '') || '0')}</div><div class="gp-fig-l">your weight</div></div>
         </div>
-        <p class="gp-p">${esc(g.why_gap)}</p>
       </section>
 
-      <section class="gp-sec" id="gp-rfp-sec" aria-labelledby="gp-rfp-h" ${draft ? '' : 'hidden'}>
-        <h3 id="gp-rfp-h">Request for proposals</h3>
+      <details class="gp-sec gp-rfp-d" id="gp-rfp-sec" ${draft ? '' : 'hidden'}>
+        <summary><h3 id="gp-rfp-h">Request for proposals</h3>${icon('chevronDown', 'gp-chev')}</summary>
         <div class="gp-rfp" data-rfp-out>${draft ? rfpHtml(draft) : ''}</div>
-      </section>
+      </details>
 
       <section class="gp-sec" aria-labelledby="gp-plan-h">
-        <div class="gp-sec-h"><h3 id="gp-plan-h">A starting-point plan</h3><span class="inference-label">${icon('sparkle')}Drafted by the tool from its plan library</span></div>
+        <div class="gp-sec-h"><h3 id="gp-plan-h">Starting point</h3><span class="inference-label gp-inf" title="Drafted by the tool from its plan library">${icon('sparkle')}Tool inference</span></div>
         <p class="gp-p gp-what">${esc(g.what)}</p>
         <div class="gp-plan">
-          <div class="gp-plan-steps"><div class="gp-label">First steps</div><ol class="gp-steps">${g.first_steps.map((s) => `<li>${esc(british(s))}</li>`).join('')}</ol></div>
+          <ol class="gp-steps" aria-label="First steps">${g.first_steps.map((x) => `<li>${esc(british(x))}</li>`).join('')}</ol>
           <dl class="meta-list gp-plan-meta">
-            <div><dt>Rough cost</dt><dd>${esc(g.cost)}</dd></div>
-            <div><dt>Who could do it</dt><dd>${esc(british(g.profile))}</dd></div>
+            <div><dt>Cost</dt><dd>${esc(g.cost)}</dd></div>
+            <div><dt>Who</dt><dd>${esc(british(g.profile))}</dd></div>
           </dl>
         </div>
       </section>
 
       <section class="gp-sec" aria-labelledby="gp-real-h">
-        <div class="gp-sec-h"><h3 id="gp-real-h">Is it really a gap?</h3>${levelBadge(g.gap_level)}</div>
-        <p class="gp-p">${esc(g.evidence_note || '')}</p>
-        ${lit ? `<div class="gp-ev">
-          <div class="gp-ev-figs">
-            <div><span class="gp-ev-v">${num(lit.papers_total)}</span><span class="gp-ev-l">recent papers matching the search</span></div>
-            ${rg ? `<div><span class="gp-ev-v">${num(rg.n)}</span><span class="gp-ev-l">recent public grants of this kind${rg.total_usd ? `, ${esc(money(rg.total_usd))} in all` : ''}</span></div>` : ''}
-          </div>
-          ${lit.top_papers?.length ? `<div class="gp-ev-block"><div class="gp-label">Papers matching the search <span class="gp-check">check relevance</span></div><ul class="gp-refs">${lit.top_papers.map((p) => `<li>${icon('file')}<span>${link(p.url, p.title)}<span class="gp-ref-m">${esc(p.year || '')}${p.citations != null ? ` · ${plural(p.citations, 'citation')}` : ''}</span></span></li>`).join('')}</ul></div>` : ''}
-          ${rg?.examples?.length ? `<div class="gp-ev-block"><div class="gp-label">Recent public grants of this kind <span class="gp-check">check relevance</span></div><ul class="gp-refs">${rg.examples.map((x) => `<li>${icon('scale')}<span>${link(x.url, x.name)}<span class="gp-ref-m">${esc(x.funder || '')}${x.amount ? ` · ${esc(moneyFull(x.amount))}` : ''}</span></span></li>`).join('')}</ul></div>` : ''}
-          ${lit.search_url ? `<div class="gp-ev-foot">${srcLink(lit.search_url, 'See the full literature search on OpenAlex')}</div>` : ''}
-        </div>` : '<p class="gp-muted">Not yet checked against the literature and public grants.</p>'}
+        <div class="gp-sec-h"><h3 id="gp-real-h">Work elsewhere</h3>${levelBadge(g.gap_level)}${lit ? '<span class="gp-check" title="Matches come from a keyword search; check each is relevant">check relevance</span>' : ''}</div>
+        ${lit ? `<div class="gp-ev" title="${esc(g.evidence_note || '')}">
+          <details class="gp-evd"${lit.top_papers?.length ? '' : ' data-empty'}>
+            <summary>${icon('file')}<b class="gp-ev-v">${num(lit.papers_total)}</b><span class="gp-ev-l">recent papers</span>${lit.top_papers?.length ? icon('chevronDown', 'gp-chev') : ''}</summary>
+            ${lit.top_papers?.length ? refList(lit.top_papers, 'file', (x) => `${esc(x.year || '')}${x.citations != null ? ` · ${plural(x.citations, 'citation')}` : ''}`) : ''}
+          </details>
+          ${rg ? `<details class="gp-evd"${rg.examples?.length ? '' : ' data-empty'}>
+            <summary>${icon('scale')}<b class="gp-ev-v">${num(rg.n)}</b><span class="gp-ev-l">public grants${rg.total_usd ? ` · ${esc(money(rg.total_usd))}` : ''}</span>${rg.examples?.length ? icon('chevronDown', 'gp-chev') : ''}</summary>
+            ${rg.examples?.length ? refList(rg.examples, 'scale', (x) => `${esc(x.funder || '')}${x.amount ? ` · ${esc(moneyFull(x.amount))}` : ''}`) : ''}
+          </details>` : ''}
+          ${lit.search_url ? `<div class="gp-ev-foot">${srcLink(lit.search_url, 'OpenAlex search')}</div>` : ''}
+        </div>` : '<p class="gp-muted">Not checked yet.</p>'}
       </section>
 
       <section class="gp-sec" aria-labelledby="gp-people-h">
-        <div class="gp-sec-h"><h3 id="gp-people-h">People and groups to consider</h3></div>
-        <div class="gp-sugg">${icon('info')}<span><b>Suggestions for you to check.</b> Public, professional information only, each with its source. No contact details.</span></div>
+        <div class="gp-sec-h"><h3 id="gp-people-h">People to consider</h3></div>
         ${g.people?.length ? `<ul class="gp-people">${groupPeople(g.people).map((grp) => grp.people.length > 1 ? `<li class="gp-person gp-group">
             <span class="gp-av gp-av-group" aria-hidden="true" title="${esc(String(grp.people.length))} people">${icon('users')}</span>
-            <div class="gp-person-b"><div class="gp-person-n">${esc(grp.people.map((p) => p.name).join(' · ').replace(/\b(\d{1,3}) · (\d{3})\b/g, '$1,$2'))}${grp.kind ? `<span class="gp-person-k">${esc(grp.kind)}s</span>` : ''}</div><p class="gp-person-basis full">${esc(String(grp.basis || '').replace(/^Author of /, 'Authors of '))}</p>${srcLink(grp.source_url, 'Source')}</div>
+            <div class="gp-person-b"><div class="gp-person-n"><span data-content>${esc(grp.people.map((x) => x.name).join(' · ').replace(/\b(\d{1,3}) · (\d{3})\b/g, '$1,$2'))}</span>${sugg}</div><p class="gp-person-basis" data-content title="${esc(String(grp.basis || '').replace(/^Author of /, 'Authors of '))}">${esc(String(grp.basis || '').replace(/^Author of /, 'Authors of '))}</p>${srcLink(grp.source_url, 'Source')}</div>
           </li>` : `<li class="gp-person">
             <span class="gp-av" aria-hidden="true">${esc(initials(grp.people[0].name))}</span>
-            <div class="gp-person-b"><div class="gp-person-n">${esc(grp.people[0].name)}${grp.kind ? `<span class="gp-person-k">${esc(grp.kind)}</span>` : ''}</div><p class="gp-person-basis full">${esc(grp.basis)}</p>${srcLink(grp.source_url, 'Source')}</div>
+            <div class="gp-person-b"><div class="gp-person-n"><span data-content>${esc(grp.people[0].name)}</span>${sugg}</div><p class="gp-person-basis" data-content title="${esc(grp.basis)}">${esc(grp.basis)}</p>${srcLink(grp.source_url, 'Source')}</div>
           </li>`).join('')}</ul>` : '<p class="gp-muted">None found in public sources.</p>'}
       </section>
 
@@ -150,17 +151,17 @@ export async function render(host, { query }) {
         <div class="gp-sec-h"><h3 id="gp-priv-h">Your talent pool</h3>${privateBadge()}</div>
         ${g.private_talent?.connected
           ? (g.private_talent.matches?.length
-            ? `<ul class="gp-talent">${g.private_talent.matches.map((m) => `<li><span class="gp-av priv" aria-hidden="true">${esc(initials(m.name))}</span><div><div class="gp-person-n">${esc(m.name)}${m.role ? `<span class="gp-person-k">${esc(m.role)}</span>` : ''}</div>${m.evidence?.length ? `<div class="gp-ref-m">Matched on ${esc(m.evidence.join(', '))}</div>` : ''}</div></li>`).join('')}</ul>`
-            : '<p class="gp-muted">Your talent list is connected, but nobody in it matches this gap.</p>')
-          : `<div class="gp-priv-empty"><p>Not connected. Add your own talent list to see matches from it here; it stays on this machine.</p><a class="btn sm" href="${href('data')}">${icon('upload')}Add your talent list</a></div>`}
+            ? `<ul class="gp-talent">${g.private_talent.matches.map((m) => `<li><span class="gp-av priv" aria-hidden="true">${esc(initials(m.name))}</span><div><div class="gp-person-n"><span data-content>${esc(m.name)}</span>${m.role ? `<span class="gp-person-k" data-content>${esc(m.role)}</span>` : ''}</div>${m.evidence?.length ? `<div class="gp-ref-m" title="Matched on these words">${icon('search')}<span data-content>${esc(m.evidence.join(', '))}</span></div>` : ''}</div></li>`).join('')}</ul>`
+            : '<p class="gp-muted">No match in your talent list.</p>')
+          : `<div class="gp-priv-empty"><p>Upload a talent list to match people here.</p><a class="btn sm" href="${href('data')}">${icon('upload')}Add talent list</a></div>`}
       </section>`;
   }
 
   function rfpHtml(d) {
     return `<div class="gp-rfp-card">
-      <div class="gp-rfp-head"><div><div class="gp-label">Draft · a starting point to edit</div><h4>${esc(d.title)}</h4></div><button class="btn sm" type="button" data-copy>${icon('copy')}Copy</button></div>
+      <div class="gp-rfp-head"><div><div class="gp-label">Starting point</div><h4>${esc(d.title)}</h4></div><button class="btn sm" type="button" data-copy>${icon('copy')}Copy</button></div>
       <div class="gp-rfp-body">${rfpBody(d.body)}</div>
-      <div class="gp-rfp-foot">${icon('info')}<span>Method: ${esc(d.method)}</span></div>
+      <details class="gp-rfp-foot"><summary>${icon('info')}Method</summary><p>${esc(d.method)}</p></details>
     </div>`;
   }
 
@@ -173,13 +174,14 @@ export async function render(host, { query }) {
         btn.disabled = true;
         btn.innerHTML = `${icon('refresh')}Drafting…`;
         sec.hidden = false;
+        sec.open = true;
         $('[data-rfp-out]', detail).innerHTML = '<div class="gp-rfp-card"><div class="skel line" style="width:60%"></div><div class="skel line"></div><div class="skel line" style="width:85%"></div><div class="skel line" style="width:70%"></div></div>';
         try {
           drafts.set(key, await api(`/api/sessions/${sid()}/rfp`, { method: 'POST', body: { index: i } }));
         } catch (e) {
           sec.hidden = true;
           btn.disabled = false;
-          btn.innerHTML = `${icon('file')}Draft a request for proposals`;
+          btn.innerHTML = `${icon('file')}Draft RFP`;
           toast(`Could not draft the request: ${e.message}`, { kind: 'error' });
           return;
         }
@@ -187,10 +189,10 @@ export async function render(host, { query }) {
         $('[data-rfp-out]', detail).innerHTML = rfpHtml(drafts.get(key));
         wireCopy(drafts.get(key));
         btn.disabled = false;
-        btn.innerHTML = `${icon('file')}Show the request for proposals`;
-        toast('Request for proposals drafted');
+        btn.innerHTML = `${icon('file')}Show RFP`;
       }
       sec.hidden = false;
+      sec.open = true;
       sec.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
     const d = drafts.get(`${sid()}:${i}`);
@@ -199,7 +201,7 @@ export async function render(host, { query }) {
   function wireCopy(d) {
     $('[data-copy]', detail)?.addEventListener('click', async () => {
       const ok = await copyText(`${d.title}\n\n${d.body.replace(/\*\*([^*]+)\*\*/g, '$1')}`);
-      toast(ok ? 'Copied to the clipboard' : 'Could not copy', { kind: ok ? 'ok' : 'error' });
+      toast(ok ? 'Copied' : 'Could not copy', { kind: ok ? 'ok' : 'error' });
     });
   }
 

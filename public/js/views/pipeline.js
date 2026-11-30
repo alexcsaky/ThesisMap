@@ -12,11 +12,11 @@ const SOON_DAYS = 14;
 const VIEWS = [
   { id: 'shortlist', label: 'Shortlist', sort: ['rank', 'asc'], desc: 'The options the tool ranks highest for your thesis: they pass the quality gate, then fit best.' },
   { id: 'passing', label: 'Passes gate', sort: ['fit', 'desc'], desc: 'Close matches that pass the quality gate, on a record or by exception (a small first ask with little public record), ordered by fit.' },
-  { id: 'failed', label: 'Failed gate but close', sort: ['fit', 'desc'], desc: 'Close fits that failed at least one quality-gate check. Not fundable as they stand; worth knowing about.' },
+  { id: 'failed', label: 'Failed but close', sort: ['fit', 'desc'], desc: 'Close fits that failed at least one quality-gate check. Not fundable as they stand; worth knowing about.' },
   { id: 'look', label: 'Needs a look', sort: ['fit', 'desc'], desc: `Undecided close matches where something deserves a human check: tool research marked a claim contradicted or only partly supported (not counting records of work the applicant merely cites), the past-delivery record is poor, it closes within ${SOON_DAYS} days, or it is on your shortlist with little public record.` },
   { id: 'decided', label: 'Decided', sort: ['decision', 'desc'], desc: 'Options you have marked Fund, Maybe or Pass. Your latest decision on each is shown.' },
   { id: 'all', label: 'All close', sort: ['fit', 'desc'], desc: 'Every close match for your thesis, whether or not it passes the gate.' },
-  { id: 'open', label: 'All open listings', sort: ['fit', 'desc'], desc: 'Every open listing on Manifund and grantmaking.ai, including those below the close-match threshold or excluded by your constraints. Use it to search for something the ranking did not bring forward.' },
+  { id: 'open', label: 'All open', sort: ['fit', 'desc'], desc: 'Every open listing on Manifund and grantmaking.ai, including those below the close-match threshold or excluded by your constraints. Use it to search for something the ranking did not bring forward.' },
 ];
 const VIEW = Object.fromEntries(VIEWS.map((v) => [v.id, v]));
 
@@ -84,10 +84,10 @@ function filterDefs(p) {
     { key: 'gate', label: 'Gate', options: [{ id: 'pass', label: 'Passes gate' }, { id: 'record', label: 'Passes on a record' }, { id: 'exception', label: 'Passes by exception' }, { id: 'fail', label: 'Fails gate' }] },
     { key: 'template', label: 'Threat model', options: [...templates].map(([id, label]) => ({ id, label })) },
     { key: 'step', label: 'Step', options: [...steps].map(([id, s]) => ({ id, label: s.label, group: s.tname, template: s.template })) },
-    { key: 'iv', label: 'Kind of work', options: ivOptions(rows) },
+    { key: 'iv', label: 'Work', options: ivOptions(rows) },
     { key: 'source', label: 'Source', options: [...sources].map(([id, label]) => ({ id, label })) },
-    { key: 'ask', label: 'Ask size', options: ASK_BANDS.filter((b) => !b.needs || b.needs(p)).map((b) => ({ id: b.id, label: b.label(p) })) },
-    { key: 'claims', label: 'Claims and research', options: CLAIM_FILTERS.map((c) => ({ id: c.id, label: c.label })) },
+    { key: 'ask', label: 'Ask', options: ASK_BANDS.filter((b) => !b.needs || b.needs(p)).map((b) => ({ id: b.id, label: b.label(p) })) },
+    { key: 'claims', label: 'Evidence', options: CLAIM_FILTERS.map((c) => ({ id: c.id, label: c.label })) },
   ];
 }
 
@@ -147,11 +147,11 @@ const MSORT = [['rank:asc', 'Shortlist rank'], ['fit:desc', 'Fit, highest first'
 const COLS = [
   { key: 'rank', label: '#', title: 'Shortlist rank', cls: 'c-rank' },
   { key: 'title', label: 'Option', cls: 'c-title' },
-  { key: 'gate', label: 'Quality gate', cls: 'c-gate' },
+  { key: 'gate', label: 'Gate', cls: 'c-gate', title: 'Quality gate: pass or fail on each check. Comes before fit.' },
   { key: 'fit', label: 'Fit', cls: 'c-fit', title: 'Fit to your threat models, 0 to 100. Shown separately from the gate.' },
-  { key: null, label: 'Addresses', cls: 'c-addr' },
+  { key: null, label: 'Step', cls: 'c-addr', title: 'The step in your threat model this option addresses' },
   { key: 'ask', label: 'Ask', cls: 'c-ask num' },
-  { key: 'claims', label: 'Claims and research', cls: 'c-claims' },
+  { key: 'claims', label: 'Evidence', cls: 'c-claims', title: 'Verified platform records, then tool research on the applicant’s claims' },
   { key: 'closes', label: 'Closes', cls: 'c-closes' },
   { key: 'decision', label: 'Decision', cls: 'c-decision' },
 ];
@@ -182,11 +182,21 @@ function decisionBadge(d) {
   return `<span class="pl-dec ${esc(d.decision)}" title="${esc(`Decided ${fmtDate(d.at)}`)}">${esc(L)}${d.amount ? `<span class="amt">${money(d.amount)}</span>` : ''}</span>`;
 }
 function closesCell(r, now) {
-  if (!r.closes_at) return '<span class="faint">No deadline</span>';
+  if (!r.closes_at) return '<span class="faint" title="No deadline">—</span>';
   const c = Date.parse(r.closes_at);
   const soon = c >= now && c - now <= SOON_DAYS * DAY;
   const past = c < now;
-  return `<span class="pl-close${soon ? ' soon' : ''}${past ? ' past' : ''}" title="${esc(fmtDate(c))}">${soon ? icon('clock') : ''}<span>${esc(fmtShortDate(c))}</span></span><span class="pl-sub">${esc(past ? 'closed' : relTime(c, now))}</span>`;
+  return `<span class="pl-close${soon ? ' soon' : ''}${past ? ' past' : ''}" title="${esc(`${fmtDate(c)}, ${past ? 'closed' : relTime(c, now)}`)}">${soon ? icon('clock') : ''}<span>${esc(fmtShortDate(c))}</span></span>`;
+}
+
+// Three kinds of pass, each with its own shape, colour and word: on a verified record (solid), on tool research alone
+// (outlined, "Pass" with a research mark), and by exception (dashed amber, "Exception"). The reason is in the title.
+function verdictHtml(r) {
+  const g = r.gate;
+  if (!g.passed) return `<span class="pl-verdict fail" title="Fails at least one gate check">${icon('x')}Fail</span>`;
+  if (isGateException(g)) return `<span class="pl-verdict exc" title="Passes by exception: a small first ask with no verified record (little public record)">${icon('minus')}Exception</span>`;
+  if (!r.verified_signals) return `<span class="pl-verdict pass nvr" title="Passes without a verified platform record, on claims supported by tool research. Open the option for the evidence.">${icon('search')}Pass</span>`;
+  return `<span class="pl-verdict pass" title="Passes on a verified platform record">${icon('check')}Pass</span>`;
 }
 
 function rowHtml(r, view, from, now, sel = null) {
@@ -200,21 +210,21 @@ function rowHtml(r, view, from, now, sel = null) {
       <a class="pl-title" href="${esc(href('pipeline', r.id, { from }))}" tabindex="-1">${esc(r.title)}</a>
       <div class="pl-sub pl-who"><span class="truncate">${esc(r.who || 'Applicant not named')}</span><span class="dot-sep" aria-hidden="true">·</span>${r.private ? `<span class="badge private sm">${icon('lock')}your data · local</span>` : `<span class="pl-src">${esc(r.source_label || r.source)}</span>`}${r.also_listed?.length ? `<span class="pl-also" title="${esc(`Also listed on ${r.also_listed.join(', ')}`)}">+${r.also_listed.length}</span>` : ''}</div>
       ${reasons.length ? `<div class="pl-look">${icon('flag')}<span>${esc(reasons.join(' · '))}</span></div>` : ''}
-      ${r.excluded ? `<div class="pl-below">${icon('filter')}<span>Excluded by your constraints: ${esc(r.excluded)}</span></div>` : !r.close_match ? `<div class="pl-below">${icon('minus')}<span>Below the close-match threshold for your thesis</span></div>` : ''}
+      ${r.excluded ? `<div class="pl-below" title="${esc(`Excluded by your constraints: ${r.excluded}`)}">${icon('filter')}<span>Excluded</span></div>` : !r.close_match ? `<div class="pl-below" title="Below the close-match threshold for your thesis">${icon('minus')}<span>Not close</span></div>` : ''}
     </td>
-    <td class="c-gate" data-label="Quality gate">
+    <td class="c-gate" data-label="Gate">
       <div class="pl-gate" title="${esc(gateTitle)}">
-        ${(() => { const exc = g.passed && g.little_public_record && g.checks.some((c) => c.id === 'track' && c.result === 'pass'); return `<span class="pl-verdict ${exc ? 'exc' : g.passed ? 'pass' : 'fail'}" title="${exc ? 'Passes by exception: a small first ask with no verified record' : ''}">${icon(exc ? 'minus' : g.passed ? 'check' : 'x')}${exc ? 'Exception' : g.passed ? 'Pass' : 'Fail'}</span>`; })()}
+        ${verdictHtml(r)}
         ${gateDots(g.checks.map((c) => (c.id === 'track' && c.result === 'pass' && g.little_public_record ? { ...c, result: 'unknown' } : c)))}
       </div>
-      ${r.fallback ? '<span class="badge warn sm pl-fb" title="Possibly low quality, but the only close match">Fallback</span>' : g.little_public_record ? '<span class="pl-sub pl-lpr" title="No verified prior grants, platform funding or endorsements found">Little public record</span>' : g.passed && r.verified_signals === 0 ? '<span class="pl-sub pl-nvr" title="Passes the track-record check without a verified platform record (for example on claims supported by tool research); open the option for the evidence">No verified record</span>' : ''}
+      ${r.fallback ? '<span class="badge warn sm pl-fb" title="Possibly low quality, but the only close match">Fallback</span>' : g.little_public_record && !g.passed ? '<span class="pl-sub pl-lpr" title="No verified prior grants, platform funding or endorsements found">Little record</span>' : ''}
     </td>
     <td class="c-fit" data-label="Fit">${fitMeter(r.fit.score)}</td>
-    <td class="c-addr" data-label="Addresses">${r.best ? `<div class="pl-step clamp-2${r.best.template === 'own-chain' ? ' words' : ''}"${r.best.template === 'own-chain' ? ` title="${esc(r.best.step_label)}"` : ''}>${esc(r.best.step_label)}</div><div class="pl-sub truncate">${esc(r.best.template_name)}</div>${r.best.template !== 'own-chain' && r.best.evidence?.length ? `<div class="pl-kw truncate" title="${esc(`Keyword match: the listing's text contains ${r.best.evidence.join(', ')}`)}">Keywords “${esc(r.best.evidence[0].replace(/^platform tag: /, ''))}”${r.best.evidence.length > 1 ? ` +${r.best.evidence.length - 1}` : ''}</div>` : ''}` : '<span class="faint">No step matched</span>'}</td>
-    <td class="c-ask num" data-label="Ask"><span class="pl-ask" title="${esc(r.ask_ideal && r.ask_ideal !== r.ask_min ? `Minimum ${money(r.ask_min)}, ideal ${money(r.ask_ideal)}` : 'Ask')}">${askText(r)}</span><span class="pl-ask-close pl-sub">${r.closes_at ? `closes ${esc(fmtShortDate(r.closes_at))}` : 'no deadline'}</span></td>
-    <td class="c-claims" data-label="Claims and research">
-      <div class="pl-claims">${r.verified_signals ? `<span class="pl-ver" title="Verified platform records: prior grants, money moved, endorsements">${icon('check')}${num(r.verified_signals)} verified</span>` : '<span class="pl-sub" title="No verified prior grants, platform funding or endorsements">0 verified</span>'}</div>
-      <div class="pl-tally">${research ? tallyPills(research.tally, research.cited_only) || '<span class="pl-sub">No checkable claims</span>' : '<span class="pl-sub">Not researched</span>'}</div>
+    <td class="c-addr" data-label="Step">${r.best ? `<div class="pl-step clamp-2${r.best.template === 'own-chain' ? ' words' : ''}"${r.best.template === 'own-chain' ? ` title="${esc(r.best.step_label)}"` : ''}>${esc(r.best.step_label)}</div><div class="pl-sub truncate">${esc(r.best.template_name)}</div>${r.best.template !== 'own-chain' && r.best.evidence?.length ? `<div class="pl-kw" title="${esc(`Keyword match (tool inference): the listing's text contains ${r.best.evidence.join(', ')}`)}"><span class="pl-kwchip" data-content>${esc(r.best.evidence[0].replace(/^platform tag: /, ''))}</span>${r.best.evidence.length > 1 ? `<span class="pl-kwmore">+${r.best.evidence.length - 1}</span>` : ''}</div>` : ''}` : '<span class="faint" title="No step matched">—</span>'}</td>
+    <td class="c-ask num" data-label="Ask"><span class="pl-ask" title="${esc(r.ask_ideal && r.ask_ideal !== r.ask_min ? `Minimum ${money(r.ask_min)}, ideal ${money(r.ask_ideal)}` : 'Ask')}">${askText(r)}</span>${r.closes_at ? `<span class="pl-ask-close pl-sub">${icon('clock')}${esc(fmtShortDate(r.closes_at))}</span>` : ''}</td>
+    <td class="c-claims" data-label="Evidence">
+      ${r.verified_signals ? `<div class="pl-claims"><span class="pl-ver" title="Verified platform records: prior grants, money moved, endorsements">${icon('check')}${num(r.verified_signals)} verified</span></div>` : ''}
+      <div class="pl-tally">${research ? tallyPills(research.tally, research.cited_only) || '<span class="pl-sub" title="Tool research found no checkable claims">No claims</span>' : '<span class="pl-sub" title="Tool research has not run on this option">Not researched</span>'}</div>
     </td>
     <td class="c-closes" data-label="Closes">${closesCell(r, now)}</td>
     <td class="c-decision" data-label="Decision">${decisionBadge(r.decision)}</td>
@@ -284,7 +294,7 @@ async function openCompare(ids) {
   if (ids.length < 2) return;
   const scrim = document.createElement('div'); scrim.className = 'scrim';
   const d = document.createElement('aside'); d.className = 'drawer pl-cmp'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Compare options');
-  d.innerHTML = `<div class="drawer-head"><h2>Compare ${ids.length} options</h2><span class="muted small">Gate first, then fit; never one number</span><span class="spacer"></span><button class="btn ghost sm icon" data-close aria-label="Close">${icon('x')}</button></div><div class="drawer-body">${'<div class="skel line"></div>'.repeat(8)}</div>`;
+  d.innerHTML = `<div class="drawer-head"><h2>Compare ${ids.length} options</h2><span class="spacer"></span><button class="btn ghost sm icon" data-close aria-label="Close">${icon('x')}</button></div><div class="drawer-body">${'<div class="skel line"></div>'.repeat(8)}</div>`;
   const prev = document.activeElement;
   const close = (nav) => { scrim.remove(); d.remove(); document.removeEventListener('keydown', onKey, true); removeEventListener('hashchange', onNav); if (!nav) prev?.focus?.(); };
   const onNav = () => close(true); // a link inside the drawer, or the back button, leaves the comparison
@@ -321,17 +331,16 @@ async function openCompare(ids) {
       <tr class="pl-cmp-sec"><th colspan="${cols.length + 1}">${icon('shieldCheck')}Quality gate</th></tr>
       ${row('Verdict', cols.map(verdict))}
       ${checkIds.map((id) => row(esc(checkLabel(id)), cols.map((x) => { const c = x.gate.checks.find((y) => y.id === id); if (!c) return '—'; const exc = id === 'track' && exception(x); return `<span class="pl-cmp-chk ${exc ? 'unknown' : c.result === 'n/a' ? 'na' : c.result}" title="${esc(c.reason)}">${icon(checkIc(c.result))}${esc(exc ? 'by exception' : c.result === 'n/a' ? 'not applicable' : c.result)}</span>${multiLabel(id) ? `<div class="pl-sub">${esc(c.label)}</div>` : ''}${id === 'track' && !exc && c.result === 'pass' && verifiedN(x) === 0 ? '<div class="pl-sub">no verified record</div>' : ''}`; }))).join('')}
-      <tr class="pl-cmp-sec"><th colspan="${cols.length + 1}">${icon('target')}Fit to your threat models</th></tr>
+      <tr class="pl-cmp-sec"><th colspan="${cols.length + 1}">${icon('target')}Fit</th></tr>
       ${row('Fit', cols.map((x) => fitMeter(x.fit.score)))}
-      ${row('Addresses', cols.map((x) => { const p = fitBest(x.fit); return p ? `${esc(p.step_label)}<div class="pl-sub">${esc(p.template_name)} · ${esc(p.intervention_name)}</div>` : '—'; }))}
+      ${row('Step', cols.map((x) => { const p = fitBest(x.fit); return p ? `${esc(p.step_label)}<div class="pl-sub">${esc(p.template_name)} · ${esc(p.intervention_name)}</div>` : '—'; }))}
       ${row('Size', cols.map((x) => `<span class="pl-sub">${esc(x.fit.size_reason)}</span>`))}
       <tr class="pl-cmp-sec"><th colspan="${cols.length + 1}">${icon('file')}Evidence</th></tr>
       ${row('Ask', cols.map((x) => `<b class="tnum">${ask(x)}</b>`))}
-      ${row('Verified records', cols.map((x) => (verifiedN(x) ? `<span class="badge verified">${icon('check')}${num(verifiedN(x))} verified</span>` : '<span class="pl-sub">None</span>')))}
+      ${row('Verified', cols.map((x) => (verifiedN(x) ? `<span class="badge verified">${icon('check')}${num(verifiedN(x))} verified</span>` : '<span class="pl-sub">None</span>')))}
       ${row('Tool research', cols.map((x) => { const t = tally(x); return t ? T.filter(([k]) => t[k]).map(([k, cls, l]) => `<span class="badge ${cls}">${num(t[k])} ${l}</span>`).join(' ') : '<span class="pl-sub">Not researched</span>'; }))}
       ${row('Closes', cols.map((x) => (x.opportunity.closes_at ? `${esc(fmtDate(x.opportunity.closes_at))}<div class="pl-sub">${esc(relTime(x.opportunity.closes_at))}</div>` : '<span class="muted">No deadline</span>')))}
-    </tbody></table></div>
-    <p class="pl-sub" style="margin-top:12px">Hover a check for its reason. Verified means a platform record, such as money moved on Manifund; tool research shows whether public evidence supports a claim, and is weaker.</p>`;
+    </tbody></table></div>`;
   $$('[data-go]', d).forEach((a) => a.addEventListener('click', () => close()));
 }
 
@@ -354,15 +363,14 @@ export async function render(host, { query = {} } = {}) {
   <div class="page-head pl-head">
     <div class="titles">
       <h1>Pipeline</h1>
-      <p class="desc">Every open option close to your thesis. The quality gate comes first; fit is scored separately, and every claim keeps its status and source.</p>
       <div class="pl-counts" aria-label="Pipeline counts">
-        <span><b>${num(c.close_matches)}</b> close matches of ${num(c.total)} open</span>
+        <span title="${esc(`${num(c.close_matches)} close matches of ${num(c.total)} open listings`)}"><b>${num(c.close_matches)}</b> close <span class="faint">/ ${num(c.total)}</span></span>
         <span class="sep" aria-hidden="true"></span>
-        <span><b>${num(c.passing_close)}</b> pass the gate</span>
+        <span><b>${num(c.passing_close)}</b> pass gate</span>
         <span class="sep" aria-hidden="true"></span>
         <span><b>${num(shortlistN)}</b> shortlisted</span>
-        ${p.data_as_of ? `<span class="sep" aria-hidden="true"></span><span title="${esc(fmtDate(listingsFetchedAt(p.data_as_of)))}">Data fetched ${esc(relTime(listingsFetchedAt(p.data_as_of)))}</span>` : ''}
-        ${(() => { const n = p.rows.filter((r) => r.excluded).length; const f = filtersInForce(state.session); return n ? `<span class="sep" aria-hidden="true"></span><a href="${esc(href('pipeline', null, { view: 'open' }))}" class="pl-excl" title="${esc(`Your filters: ${f.join('; ') || 'see the thesis'}. Open “All open listings” to see each excluded option and why.`)}">${icon('filter')}${num(n)} excluded by your filters</a>` : ''; })()}
+        ${p.data_as_of ? `<span class="sep" aria-hidden="true"></span><span class="pl-fresh" title="${esc(`Listings fetched ${fmtDate(listingsFetchedAt(p.data_as_of))}`)}">${icon('refresh')}${esc(relTime(listingsFetchedAt(p.data_as_of)))}</span>` : ''}
+        ${(() => { const n = p.rows.filter((r) => r.excluded).length; const f = filtersInForce(state.session); return n ? `<span class="sep" aria-hidden="true"></span><a href="${esc(href('pipeline', null, { view: 'open' }))}" class="pl-excl" title="${esc(`Your filters: ${f.join('; ') || 'see the thesis'}. Open “All open listings” to see each excluded option and why.`)}">${icon('filter')}${num(n)} excluded</a>` : ''; })()}
       </div>
     </div>
     <div class="actions">
@@ -371,42 +379,40 @@ export async function render(host, { query = {} } = {}) {
     </div>
   </div>
   ${coverageNote(state.session)}
-  ${(() => { const na = state.session?.funder?.constraints?.not_applied || []; return na.length ? `<div class="callout info pl-unapplied" role="note">${icon('info')}<div><b>Not applied as a filter:</b> ${na.map((x) => `<span class="quote-inline">${esc(x)}</span>`).join(' ')}. The tool could not turn this into a rule, so the list below does not reflect it. Use <b>Kind of work</b> or <b>Source</b> to leave such options out.</div></div>` : ''; })()}
-  ${p.fallback_used ? `<div class="callout warn pl-fallback" role="alert">${icon('warn')}<div><b>No option that fits passed the quality gate.</b> These are the closest fits, flagged: possibly low quality, but the only close match. Read each gate check before acting on one.</div></div>` : ''}
+  ${(() => { const na = state.session?.funder?.constraints?.not_applied || []; return na.length ? `<div class="pl-line pl-unapplied" role="note" title="The tool could not turn this into a rule, so the list does not reflect it. Use the Work or Source filter to leave such options out.">${icon('info')}<span>Not applied: ${na.map((x) => `<span class="quote-inline">${esc(x)}</span>`).join(' ')}</span></div>` : ''; })()}
+  ${p.fallback_used ? `<div class="pl-line pl-fallback" role="alert">${icon('warn')}<span><b>Nothing that fits passes the gate.</b> Closest fits shown: possibly low quality, but the only close match.</span></div>` : ''}
   <div class="card pl-card">
     <div class="tabs pl-tabs" role="tablist" aria-label="Saved views" id="pl-tabs"></div>
     <div class="pl-viewdesc" id="pl-viewdesc"></div>
     <div class="pl-filters" role="toolbar" aria-label="Filters">
-      <label class="pl-search">${icon('search')}<span class="sr-only">Search options</span><input type="search" class="input" id="pl-q" placeholder="Search title, applicant, step…" value="${esc(filters.q || '')}" autocomplete="off" spellcheck="false"></label>
+      <label class="pl-search">${icon('search')}<span class="sr-only">Search options</span><input type="search" class="input" id="pl-q" placeholder="Search" title="Title, applicant, description, step or kind of work" value="${esc(filters.q || '')}" autocomplete="off" spellcheck="false"></label>
       <div class="pl-filter-btns">
         ${defs.map((d) => `<div class="pl-fwrap" data-wrap="${d.key}"><button type="button" class="chip pl-fbtn" data-filter="${d.key}" aria-haspopup="menu" aria-expanded="false"></button><button type="button" class="pl-fclear" data-clear="${d.key}" aria-label="${esc(`Clear ${d.label.toLowerCase()} filter`)}" title="Clear" hidden>${icon('x')}</button></div>`).join('')}
       </div>
       <button type="button" class="btn ghost sm" id="pl-clear" hidden>Clear filters</button>
-      <span class="pl-save" id="pl-save" hidden><button type="button" class="btn sm" id="pl-save-btn">${icon('plus')}Save as a view</button></span>
+      <span class="pl-save" id="pl-save" hidden><button type="button" class="btn sm" id="pl-save-btn" title="Saved in this browser">${icon('plus')}Save view</button></span>
     </div>
     <div class="pl-bulk" id="pl-bulk" hidden role="region" aria-label="Bulk actions">
       <span class="pl-bulk-n" id="pl-bulk-n"></span>
       <span class="pl-bulk-k">Mark as</span>
-      <div class="btn-group"><button type="button" class="btn sm" data-bulk="fund">Fund</button><button type="button" class="btn sm" data-bulk="maybe">Maybe</button><button type="button" class="btn sm" data-bulk="pass">Pass</button></div>
-      <span class="pl-bulk-note">Logged one by one, with the tool's rank, and no amount.</span>
+      <div class="btn-group" title="Logged one by one, with the tool’s rank, and no amount"><button type="button" class="btn sm" data-bulk="fund">Fund</button><button type="button" class="btn sm" data-bulk="maybe">Maybe</button><button type="button" class="btn sm" data-bulk="pass">Pass</button></div>
       <button type="button" class="btn sm" id="pl-compare" title="Compare 2 to 4 selected options side by side">${icon('layers')}Compare</button>
-      <button type="button" class="btn ghost sm" id="pl-bulk-clear">Clear selection</button>
+      <button type="button" class="btn ghost sm" id="pl-bulk-clear">Clear</button>
     </div>
     <div id="pl-panel" role="tabpanel" aria-labelledby="pl-tab-${viewId}">
       <div class="pl-resultline" id="pl-resultline" aria-live="polite"></div>
-      <label class="pl-msort">Sort by <select class="select" id="pl-msort">${MSORT.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
+      <label class="pl-msort">Sort <select class="select" id="pl-msort">${MSORT.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
       <div class="pl-tablewrap">
-        <table class="table pl-table" aria-describedby="pl-viewdesc">
+        <table class="table pl-table" aria-labelledby="pl-tab-${viewId}">
           <thead><tr>${COLS.map((col) => `<th class="${col.cls}${col.key ? ' sortable' : ''}" scope="col"${col.key ? ` data-sort="${col.key}"` : ''}${col.title ? ` title="${esc(col.title)}"` : ''}>${col.cls === 'c-rank' ? '<input type="checkbox" class="pl-check" id="pl-check-all" aria-label="Select every option shown">' : ''}${col.key ? `<button type="button" class="pl-sortbtn">${esc(col.label)}<span class="arrow" aria-hidden="true"></span></button>` : esc(col.label)}</th>`).join('')}</tr></thead>
           <tbody id="pl-body"></tbody>
         </table>
       </div>
       <div id="pl-empty"></div>
       <div class="pl-legend" aria-label="Legend">
-        <span class="lg"><span class="gate-dots"><i class="pass"></i><i class="fail"></i><i class="unknown"></i><i class="na"></i></span>Gate checks: pass, fail, unknown or passed by exception, not applicable</span>
-        <span class="lg"><i class="pl-dot research"></i>supported by tool research</span><span class="lg"><i class="pl-dot partly"></i>partly supported</span><span class="lg"><i class="pl-dot contradicted"></i>contradicted</span>
-        <span class="lg"><i class="pl-dot notfound"></i>not found, or could not check</span>
-        <span class="lg muted">Verified means a platform record; tool research is weaker evidence.</span>
+        <span class="lg" title="Gate checks"><span class="gate-dots"><i class="pass"></i></span>pass</span><span class="lg"><span class="gate-dots"><i class="fail"></i></span>fail</span><span class="lg" title="Unknown, or passed by exception"><span class="gate-dots"><i class="unknown"></i></span>unknown</span>
+        <span class="pl-legsep" aria-hidden="true"></span>
+        <span class="lg"><i class="pl-dot research"></i>supported by tool research</span><span class="lg"><i class="pl-dot partly"></i>partly supported</span><span class="lg"><i class="pl-dot contradicted"></i>contradicted</span><span class="lg" title="Not found, or could not check"><i class="pl-dot notfound"></i>not found</span>
       </div>
     </div>
   </div>`;
@@ -499,8 +505,8 @@ export async function render(host, { query = {} } = {}) {
     // On the shortlist, say how many pass on a record and how many by exception, with one-click ways to see them apart.
     const sl = viewId === 'shortlist' && !activeCustom ? p.rows.filter(inView.shortlist) : [];
     const excN = sl.filter((r) => isGateException(r.gate)).length;
-    const split = excN ? ` <span class="pl-split">${num(sl.length - excN)} pass on a record, ${num(excN)} by exception (small first asks with little public record): <a href="${esc(href('pipeline', null, { view: 'shortlist', sort: 'gate', dir: 'desc' }))}">record first</a> · <a href="${esc(href('pipeline', null, { view: 'shortlist', gate: 'record' }))}">only on a record</a></span>` : '';
-    $('#pl-viewdesc', host).innerHTML = `${icon('info')}<span>${esc(VIEW[viewId].desc)}${split}</span>`;
+    const split = excN ? `<a class="pl-split-a" href="${esc(href('pipeline', null, { view: 'shortlist', gate: 'record' }))}" title="Show only passes on a record"><span class="pl-verdict pass" aria-hidden="true">${icon('check')}</span>${num(sl.length - excN)} on a record</a><a class="pl-split-a" href="${esc(href('pipeline', null, { view: 'shortlist', gate: 'exception' }))}" title="Small first asks with little public record. Show only these."><span class="pl-verdict exc" aria-hidden="true">${icon('minus')}</span>${num(excN)} by exception</a>` : '';
+    $('#pl-viewdesc', host).innerHTML = split;
     drawTabs();
     $('#pl-panel', host).setAttribute('aria-labelledby', `pl-tab-${viewId}`);
     $$('th[data-sort]', host).forEach((th) => {
@@ -512,8 +518,8 @@ export async function render(host, { query = {} } = {}) {
     if (![...ms.options].some((o) => o.value === `${sortKey}:${sortDir}`)) ms.add(new Option('Custom (from table)', `${sortKey}:${sortDir}`));
     ms.value = `${sortKey}:${sortDir}`;
     const filteredOut = base.length - filtered.length;
-    $('#pl-resultline', host).innerHTML = shown.length
-      ? `Showing <b>${num(shown.length)}</b>${filteredOut ? ` of ${num(base.length)}` : ''} ${shown.length === 1 ? 'option' : 'options'}${activeCount() ? ' matching your filters' : ''}`
+    $('#pl-resultline', host).innerHTML = shown.length && filteredOut
+      ? `<b>${num(shown.length)}</b> of ${num(base.length)}`
       : '';
     for (const id of [...selected]) if (!shown.some((r) => r.id === id)) selected.delete(id);
     body.innerHTML = shown.map((r) => rowHtml(r, viewId, viewId, now, selected)).join('');
@@ -525,8 +531,8 @@ export async function render(host, { query = {} } = {}) {
       if (base.length && activeCount()) {
         const qOnly = activeCount() === 1 && (filters.q || '').trim();
         empty = qOnly
-          ? emptyState({ ic: 'search', title: `No options match “${esc(filters.q.trim())}”`, body: `${esc(plural(base.length, 'option'))} in ${esc(VIEW[viewId].label)}; the search looks at titles, applicants, descriptions, steps and kinds of work. Try another word, or “All open listings” for listings outside your thesis.`, actions: '<button class="btn" data-clear-all>Clear the search</button>' })
-          : emptyState({ ic: 'filter', title: 'No options match these filters', body: `${esc(plural(base.length, 'option'))} in ${esc(VIEW[viewId].label)}; none match. Loosen or clear the filters.`, actions: '<button class="btn" data-clear-all>Clear filters</button>' });
+          ? emptyState({ ic: 'search', title: `No match for “${filters.q.trim()}”. Try another word.`, actions: '<button class="btn" data-clear-all>Clear search</button>' })
+          : emptyState({ ic: 'filter', title: 'No match. Loosen or clear the filters.', actions: '<button class="btn" data-clear-all>Clear filters</button>' });
       }
       else empty = emptyFor(viewId);
     }
@@ -538,7 +544,7 @@ export async function render(host, { query = {} } = {}) {
     const ml = $('#pl-maplink', host);
     const node = filters.step ? `s:${filters.step}` : filters.template ? `t:${filters.template}` : null;
     ml.href = href('map', null, node ? { node } : null);
-    ml.lastChild.textContent = node ? 'Show on the map' : 'Open map';
+    ml.lastChild.textContent = node ? 'Show on map' : 'Open map';
     syncUrl();
     remember();
   }
@@ -546,12 +552,12 @@ export async function render(host, { query = {} } = {}) {
   function emptyFor(v) {
     const go = (id, label) => `<button class="btn" data-go-view="${id}">${esc(label)}</button>`;
     switch (v) {
-      case 'shortlist': return emptyState({ ic: 'pipeline', title: 'Nothing on the shortlist', body: 'No close match passes the quality gate and fits well enough to shortlist.', actions: go('all', 'See all close matches') });
-      case 'passing': return emptyState({ ic: 'shield', title: 'No close match passes the gate', body: 'Every option close to your thesis failed at least one quality check. The closest fits are flagged in the other views.', actions: go('failed', 'See failed but close') });
-      case 'failed': return emptyState({ ic: 'shieldCheck', title: 'Every close match passes the gate', body: 'There is nothing close to your thesis that failed a quality check.', actions: go('passing', 'See options that pass') });
-      case 'look': return emptyState({ ic: 'check', title: 'Nothing needs a look right now', body: esc(VIEW.look.desc), actions: go('shortlist', 'Back to the shortlist') });
-      case 'decided': return emptyState({ ic: 'decisions', title: 'No decisions yet', body: 'Open an option and choose Fund, Maybe or Pass. Each decision is logged with the tool’s rank at the time, so you can compare later.', actions: go('shortlist', 'Start with the shortlist') });
-      default: return emptyState({ ic: 'pipeline', title: 'No close matches', body: 'Nothing in the open data is close enough to your threat models. The gaps screen shows what is missing.', actions: `<a class="btn" href="${esc(href('gaps'))}">Open gaps</a>` });
+      case 'shortlist': return emptyState({ ic: 'pipeline', title: 'Nothing shortlisted. See all close matches.', actions: go('all', 'Show all close') });
+      case 'passing': return emptyState({ ic: 'shield', title: 'No close match passes the gate. See the failed ones.', actions: go('failed', 'Show failed') });
+      case 'failed': return emptyState({ ic: 'shieldCheck', title: 'Every close match passes the gate.', actions: go('passing', 'Show passing') });
+      case 'look': return emptyState({ ic: 'check', title: 'Nothing needs a look. Back to the shortlist.', actions: go('shortlist', 'Show shortlist') });
+      case 'decided': return emptyState({ ic: 'decisions', title: 'No decisions yet. Open an option to decide.', actions: go('shortlist', 'Show shortlist') });
+      default: return emptyState({ ic: 'pipeline', title: 'No close matches. Check the gaps.', actions: `<a class="btn" href="${esc(href('gaps'))}">Open gaps</a>` });
     }
   }
 
@@ -660,14 +666,14 @@ export async function render(host, { query = {} } = {}) {
     const inp = $('#pl-save-name', host);
     inp.value = filterSummary({ filters }).slice(0, 40);
     inp.focus(); inp.select();
-    const restore = () => { sv.innerHTML = `<button type="button" class="btn sm" id="pl-save-btn">${icon('plus')}Save as a view</button>`; $('#pl-save-btn', host).addEventListener('click', startSave); drawFilters(); };
+    const restore = () => { sv.innerHTML = `<button type="button" class="btn sm" id="pl-save-btn" title="Saved in this browser">${icon('plus')}Save view</button>`; $('#pl-save-btn', host).addEventListener('click', startSave); drawFilters(); };
     const ok = () => {
       const name = inp.value.trim();
       if (!name) { inp.focus(); return; }
       const v = { id: `c${Date.now().toString(36)}`, name, view: viewId, filters: Object.fromEntries(FILTER_KEYS.filter((k) => filters[k]).map((k) => [k, filters[k]])), sort: [sortKey, sortDir] };
       saved = [...saved, v]; storeSaved(saved); activeCustom = v.id;
       restore(); draw();
-      toast(`Saved the view “${name}”. It is kept in this browser.`);
+      toast(`Saved “${name}”`);
     };
     $('#pl-save-ok', host).addEventListener('click', ok);
     $('#pl-save-cancel', host).addEventListener('click', restore);
