@@ -107,3 +107,8 @@ table.pipe tbody tr { cursor: auto; }
 /* Board pack tables run a little tighter on paper, so the pipeline and allocation each fit their pages. */
 .pack-sheet:not(.paper) .ledger td, .pack-sheet:not(.paper) .ledger th { font-size: 8.5pt; padding-top: 3pt; padding-bottom: 3pt; }
 .pack-sheet:not(.paper) .ledger .sub { font-size: 7.5pt; }
+
+/* Unfilled mandates on paper: each gap may run across a page; collapsed lists stay off the page. */
+.tor { break-inside: auto !important; break-before: auto; }
+.tor h2 { break-after: avoid; }
+.tor details:not([open]) { display: none; }
