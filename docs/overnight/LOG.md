@@ -37,3 +37,4 @@
 - 02:11 API answers callers' mistakes as 400s (malformed JSON; `/api/v1/match` without a statements array), and error bodies no longer echo `_code`; tested. The Data screen's Send request shows the 400 and its reason. Next: a full demo-script run at phone width, then hand-over preparation of REVIEW.md.
 - 02:14 Pushback cards name who argues the position ("Counting arguments provide no evidence for AI doom · Nora Belrose, Quintin Pope"), from an additive `source_author` (tested). Next: independent screenshot review around 03:20; meanwhile the decision log and the map.
 - 02:15 Map side panel: the gate badge sits under each option's title, so titles no longer break mid-word ("Benchmar k…").
+- 02:15 Gaps: suggested people in one column, so a lone card no longer sits at half width after grouped co-authors. Decisions and Gaps reviewed fresh: no other changes needed.

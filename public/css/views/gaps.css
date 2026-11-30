@@ -69,7 +69,7 @@
 .gp-sugg { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px dashed var(--line-strong); border-radius: var(--r-1); background: var(--surface-2); font-size: 12.5px; line-height: 18px; color: var(--ink-2); margin-bottom: 14px; }
 .gp-sugg svg { width: 16px; height: 16px; flex: none; color: var(--muted); margin-top: 1px; }
 .gp-sugg b { color: var(--ink); }
-.gp-people { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.gp-people { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 @media (max-width: 760px) { .gp-people { grid-template-columns: minmax(0, 1fr); } }
 .gp-person { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-2); }
 .gp-av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-3); color: var(--ink-2); font-size: 11.5px; font-weight: 650; letter-spacing: .02em; }
