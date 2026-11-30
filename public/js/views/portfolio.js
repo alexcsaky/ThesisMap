@@ -110,7 +110,12 @@ export async function render(host) {
 
       <section class="card pf-stress" id="pf-stress" aria-labelledby="pf-stress-h">
         <div class="card-head"><h2 id="pf-stress-h">If you are wrong about…</h2><span class="sub">Each position you took, flipped</span></div>
-        <div class="card-body">${scen.length ? `<ul class="pf-scen">${scen.map(scenarioHtml).join('')}</ul>` : '<p class="muted small">You took no positions on cruxes, so there is nothing to stress-test.</p>'}</div>
+        <div class="card-body">${scen.length ? (() => {
+          // Scenarios where every grant still holds are summarised in one line; the ones that bite are shown in full.
+          const bite = scen.filter((x) => x.holds < x.of);
+          const robust = scen.filter((x) => x.holds === x.of);
+          return `${bite.length ? `<ul class="pf-scen">${bite.map(scenarioHtml).join('')}</ul>` : ''}${robust.length ? `<details class="disclose pf-robust"><summary>${robust.length === scen.length ? 'Every' : `${robust.length} other`} flipped position${robust.length === 1 ? '' : 's'} leave${robust.length === 1 ? 's' : ''} all ${robust[0].of} grants standing</summary><ul class="pf-scen">${robust.map(scenarioHtml).join('')}</ul></details>` : ''}`;
+        })() : '<p class="muted small">You took no positions on cruxes, so there is nothing to stress-test.</p>'}</div>
       </section>
     </div>
 

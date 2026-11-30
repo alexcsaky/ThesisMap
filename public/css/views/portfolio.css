@@ -139,3 +139,5 @@
 }
 .pf-total-n { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--muted); }
 .pf-decnote { margin-bottom: 16px; }
+.pf-robust { margin-top: 12px; }
+.pf-robust > summary { padding: 6px 0; }
