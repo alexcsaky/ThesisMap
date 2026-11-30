@@ -12,7 +12,7 @@ npm install
 npm start            # http://localhost:3000 (no key needed)
 ```
 
-Click **Demo persona** in the masthead. A fictional funder answers the interview through the real API (about 75 seconds), and the brief opens when the note is sealed. To check everything at once: `node scripts/ui-check.js` (about 95 seconds; screenshots in `docs/overnight/shots/`, a PDF in `docs/overnight/brief.pdf`).
+Click **Demo persona** in the masthead. A fictional funder answers the interview through the real API (about 75 seconds), and the brief opens when the note is sealed. To check everything at once: `node scripts/ui-check.js` (about 100 seconds; screenshots in `docs/overnight/shots/`, a PDF in `docs/overnight/brief.pdf`).
 
 Before the demo, consider clearing earlier runs from the shelf: they live in `data/local/sessions/` (git-ignored). The shelf already folds earlier demo-persona runs away under the latest one.
 
@@ -43,7 +43,7 @@ No build step and no framework. ES modules in `public/js/`: `app` (router), `sta
 
 ## How it was checked
 
-`node scripts/ui-check.js` (about 95 seconds, no key, its own server) runs on every commit and fails on any of these:
+`node scripts/ui-check.js` (about 100 seconds, no key, its own server on a fresh state directory, so screenshots show only what that run made; `UI_CHECK_KEEP_STATE=1` uses `data/local/` instead) runs on every commit and fails on any of these:
 - a console error, a failed request or an HTTP error;
 - sideways scrolling at 390 px;
 - text squeezed into a narrow column in print;
