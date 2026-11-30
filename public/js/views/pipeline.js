@@ -1,6 +1,6 @@
 // Pipeline: every close match as a resource list. Saved views, filters in the URL, sortable table, stacked cards on phones.
 // Gate and fit are always separate columns; the gate comes first.
-import { $, $$, esc, money, num, fmtDate, fmtShortDate, relTime, plural, emptyState, fitMeter, gateDots, isGateException, edgeFade, coverageNote } from '../util.js';
+import { $, $$, esc, money, num, fmtDate, fmtShortDate, relTime, plural, emptyState, fitMeter, gateDots, isGateException, edgeFade, coverageNote, checkName } from '../util.js';
 import { icon } from '../icons.js';
 import { getPipeline, onChange, decide, getOpportunity, state, listingsFetchedAt, filtersInForce } from '../api.js';
 import { href, navigate, toast } from '../shell.js';
@@ -190,7 +190,7 @@ function closesCell(r, now) {
 function rowHtml(r, view, from, now, sel = null) {
   const reasons = view === 'look' ? lookReasons(r, now) : [];
   const g = r.gate;
-  const gateTitle = g.checks.map((c) => `${c.label}: ${c.result}`).join('\n');
+  const gateTitle = g.checks.map((c) => `${checkName(c)}: ${c.result}`).join('\n');
   const research = r.research;
   return `<tr class="pl-row${r.fallback ? ' is-fallback' : ''}" tabindex="0" data-id="${esc(r.id)}" aria-label="${esc(r.title)}">
     <td class="c-rank" data-label="Rank"><input type="checkbox" class="pl-check" data-sel="${esc(r.id)}" aria-label="${esc(`Select ${r.title}`)}"${sel?.has(r.id) ? ' checked' : ''} tabindex="-1">${r.shortlist_rank ? `<span class="pl-rank">${r.shortlist_rank}</span>` : '<span class="faint">—</span>'}</td>
@@ -303,7 +303,7 @@ async function openCompare(ids) {
   // differently with and without a verified record), the row says so and each cell carries its own wording.
   const checkLabel = (id) => {
     const labels = [...new Set(cols.flatMap((x) => x.gate.checks).filter((c) => c.id === id).map((c) => c.label))];
-    return labels.length > 1 ? 'Ask size against the record' : labels[0] || id;
+    return labels.length > 1 ? 'Ask size against the record' : checkName(cols.flatMap((x) => x.gate.checks).find((c) => c.id === id)) || id;
   };
   const multiLabel = (id) => new Set(cols.flatMap((x) => x.gate.checks).filter((c) => c.id === id).map((c) => c.label)).size > 1;
   const tally = (x) => x.research?.claims?.tally || null;
@@ -327,7 +327,7 @@ async function openCompare(ids) {
       ${row('Tool research', cols.map((x) => { const t = tally(x); return t ? T.filter(([k]) => t[k]).map(([k, cls, l]) => `<span class="badge ${cls}">${num(t[k])} ${l}</span>`).join(' ') : '<span class="pl-sub">Not researched</span>'; }))}
       ${row('Closes', cols.map((x) => (x.opportunity.closes_at ? `${esc(fmtDate(x.opportunity.closes_at))}<div class="pl-sub">${esc(relTime(x.opportunity.closes_at))}</div>` : '<span class="muted">No deadline</span>')))}
     </tbody></table></div>
-    <p class="pl-sub" style="margin-top:12px">Hover a check for its reason. Tool research is never called verified; only platform records are.</p>`;
+    <p class="pl-sub" style="margin-top:12px">Hover a check for its reason. Verified means a platform record, such as money moved on Manifund; tool research shows whether public evidence supports a claim, and is weaker.</p>`;
   $$('[data-go]', d).forEach((a) => a.addEventListener('click', () => close()));
 }
 
@@ -401,7 +401,7 @@ export async function render(host, { query = {} } = {}) {
         <span class="lg"><span class="gate-dots"><i class="pass"></i><i class="fail"></i><i class="unknown"></i><i class="na"></i></span>Gate checks: pass, fail, unknown or passed by exception, not applicable</span>
         <span class="lg"><i class="pl-dot research"></i>supported by tool research</span><span class="lg"><i class="pl-dot partly"></i>partly supported</span><span class="lg"><i class="pl-dot contradicted"></i>contradicted</span>
         <span class="lg"><i class="pl-dot notfound"></i>not found, or unchecked (could not check)</span>
-        <span class="lg muted">Tool research is never called verified; only platform records are.</span>
+        <span class="lg muted">Verified means a platform record; tool research is weaker evidence.</span>
       </div>
     </div>
   </div>`;

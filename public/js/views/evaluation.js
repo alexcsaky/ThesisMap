@@ -105,7 +105,7 @@ function backtestHtml(b) {
       ${p != null ? `<div class="callout info ev-honest">${icon('info')}<div>${p < 0.05
         ? `<b>The difference is significant at the 5% level</b> (p = ${esc(pFmt(p))}), on small samples.`
         : `<b>Not statistically significant.</b> Gate passes delivered a report more often than gate fails (${esc(rate(pg))} against ${esc(rate(fg))}), but with ${num(pg?.n)} and ${num(fg?.n)} grants the difference could be chance (p = ${esc(pFmt(p))}). Read it as indicative only.`}
-        ${b.significance?._note ? `<span class="ev-fine">${esc(b.significance._note)}</span>` : ''}</div></div>` : ''}
+        ${b.significance?._note ? `<span class="ev-fine">${esc(String(b.significance._note).replace(/delivered vs no_report/g, 'delivered against no report'))}</span>` : ''}</div></div>` : ''}
       ${(() => {
         const sf = b.by_gate_within_ask?.['<10k']?.fail;
         if (!sf?.n) return '';

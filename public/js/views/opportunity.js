@@ -1,7 +1,7 @@
 // Opportunity detail: one option fully accounted for. Gate first (every check and reason), then fit (score and paths),
 // then every claim with its status and source, tool research, reliability. Decision controls and metadata on the side.
 import { $, $$, esc, safeUrl, link, srcLink, money, num, pct, fit100, fmtDate, fmtDateTime, relTime, plural, emptyState,
-  verdictBadge, claimedBadge, verifiedBadge, privateBadge, gateBadge, gateBadgeFor, isGateException, CHECK_ICON, checkCls, stanceLabel, copyText, parseAmount, edgeFade } from '../util.js';
+  verdictBadge, claimedBadge, verifiedBadge, privateBadge, gateBadge, gateBadgeFor, isGateException, CHECK_ICON, checkCls, stanceLabel, copyText, parseAmount, edgeFade, checkName } from '../util.js';
 import { icon } from '../icons.js';
 import { api, state, getOpportunity, getPipeline, decide, latestDecision, templateName } from '../api.js';
 import { href, navigate, toast, setCrumbLeaf } from '../shell.js';
@@ -48,7 +48,9 @@ function longText(text, lines = 3, min = 240) {
   if (t.length <= min) return `<span class="op-text">${esc(t)}</span>`;
   return `<span class="op-text op-clamp" style="--lines:${lines}">${esc(t)}</span><button type="button" class="link-btn op-more" aria-expanded="false">Show all</button>`;
 }
-function aquote(text) { return `<blockquote class="op-aquote">${esc(text)}</blockquote>`; }
+// Platforms escape Markdown ("2026\\."); show the applicant's text without those escape characters.
+const unescapeMd = (t) => String(t ?? '').replace(/\\([\\`*_{}\[\]()#+\-.!|>~])/g, '$1');
+function aquote(text) { return `<blockquote class="op-aquote">${esc(unescapeMd(text))}</blockquote>`; }
 function meter(v, label) {
   const w = Math.max(0, Math.min(100, Math.round((v || 0) * 100)));
   return `<span class="op-meter" role="img" aria-label="${esc(`${label}: ${w} of 100`)}"><span style="width:${w}%"></span></span>`;
@@ -128,7 +130,7 @@ function memoMarkdown(x) {
   L.push(`Decision memo from ThesisMap, ${fmtDateTime(new Date())}. Listing: ${o.source_url || o.source_label} (fetched ${fmtDate(o.fetched_at)}).`, '');
   L.push(`- Applicant: ${o.who?.org?.name || o.who?.name || 'not named'}`, `- Ask: ${askLine}`, `- Closes: ${o.closes_at ? fmtDate(o.closes_at) : 'no deadline'}`, `- Shortlist rank: ${x.shortlist_rank ? `#${x.shortlist_rank}` : 'not shortlisted'}`, '');
   L.push('## Quality gate (checked first)', '', `Verdict: **${isException(x) ? 'passes by exception' : g.passed ? 'passes' : 'fails'}**${x.fallback ? ' (shown only as the closest fit: possibly low quality, but the only close match)' : ''}${isException(x) ? '. The exception lets a small first ask through without a verified record; in the back-test such grants delivered at about the base rate, so read it as a chance, not a track record.' : ''}`, '');
-  for (const c of g.checks) L.push(`- ${c.label}: **${c.result === 'n/a' ? 'not applicable' : c.result}**. ${c.reason}`);
+  for (const c of g.checks) L.push(`- ${checkName(c)}: **${c.result === 'n/a' ? 'not applicable' : c.result}**. ${c.reason}`);
   L.push('', '## Fit to the thesis (scored separately)', '', `Fit ${fit100(f.score)} of 100 (threat fit ${fit100(f.threat_fit)}, size fit ${fit100(f.size_fit)}). ${f.size_reason}`, '');
   for (const p of (f.paths || []).slice(0, 4)) L.push(`- Addresses "${p.step_label}" in ${p.template_name} via ${String(p.intervention_name || '').toLowerCase()}; the funder's stance on this step: ${stanceLabel(p.step_state)}.`);
   L.push('', '## Claims and records', '', 'Listings are self-reported. Only platform records are verified; tool research is never called verified.', '');
@@ -175,14 +177,14 @@ function gateHtml(x) {
     const exception = c.id === 'track' && c.result === 'pass' && !(c.evidence || []).length && /little public record/i.test(c.reason || '');
     if (exception) {
       return `<li class="unknown op-exception"><span class="ic" aria-hidden="true">${icon('check')}</span><div>
-      <div class="op-checkhead"><span class="lbl">${esc(c.label)}</span><span class="op-checkres unknown">Passed by exception</span></div>
+      <div class="op-checkhead"><span class="lbl">${esc(checkName(c))}</span><span class="op-checkres unknown">Passed by exception</span></div>
       <div class="why">${esc(c.reason)}</div>
       <div class="op-exc-note">${icon('info')}<span>No record was found. A rule in the gate settings lets small first asks through, so treat this pass as a chance given, not a record checked.</span></div>
     </div></li>`;
     }
-    const ev = (c.evidence || []).map((e) => `<li><span class="op-evkind">${esc(e.kind)}</span><span class="op-evtext">${esc(e.text)}</span><span class="op-evsrc">${e.verified_by ? `<span class="faint">${esc(e.verified_by)}</span>` : ''}${srcLink(e.source_url)}</span></li>`).join('');
+    const ev = (c.evidence || []).map((e) => `<li><span class="op-evkind">${esc(e.kind)}</span><span class="op-evtext">${esc(unescapeMd(e.text))}</span><span class="op-evsrc">${e.verified_by ? `<span class="faint">${esc(e.verified_by)}</span>` : ''}${srcLink(e.source_url)}</span></li>`).join('');
     return `<li class="${checkCls(c.result)}"><span class="ic" aria-hidden="true">${icon(CHECK_ICON[c.result] || 'minus')}</span><div>
-      <div class="op-checkhead"><span class="lbl">${esc(c.label)}</span><span class="op-checkres ${checkCls(c.result)}">${esc(STATUS_WORD[c.result] || c.result)}</span></div>
+      <div class="op-checkhead"><span class="lbl">${esc(checkName(c))}</span><span class="op-checkres ${checkCls(c.result)}">${esc(STATUS_WORD[c.result] || c.result)}</span></div>
       <div class="why">${esc(c.reason)}${c.source_url ? ` ${srcLink(c.source_url)}` : ''}</div>
       ${ev ? `<ul class="op-evlist" aria-label="Evidence">${ev}</ul>` : ''}
     </div></li>`;
@@ -201,13 +203,14 @@ function gateHtml(x) {
 // The arithmetic behind the fit score, from the figures on this card (config/ranking.json holds the weights).
 function fitMath(f) {
   const per = f.per_template || [];
-  const parts = per.filter((t) => t.weight > 0).map((t) => ({ w: t.weight, v: t.weight * (t.tfit || 0) }));
+  const parts = per.filter((t) => t.weight > 0).map((t) => ({ id: t.id, w: t.weight, s: t.tfit || 0, v: t.weight * (t.tfit || 0) }));
   const maxPart = Math.max(0, ...parts.map((p) => p.v));
+  const top = parts.find((p) => p.v === maxPart);
   const sumW = per.reduce((a, t) => a + (t.weight || 0), 0) || 1;
   const avg = parts.reduce((a, p) => a + p.v, 0) / sumW;
   const factor = f.threat_fit ? f.score / f.threat_fit : null;
   const r = (v) => Math.round(v * 100);
-  return `<b>How the ${r(f.score)} is made.</b> Threat fit ${r(f.threat_fit)} = 0.8 × the strongest threat model (${r(maxPart)}, its score × its weight) + 0.2 × the weighted average across your threat models (${r(avg)}). Fit ${r(f.score)} = threat fit ${r(f.threat_fit)} × size factor ${factor != null ? factor.toFixed(2) : '—'}, where the size factor falls when the ask does not suit your grant size.`;
+  return `<b>How the ${r(f.score)} is made.</b> Threat fit ${r(f.threat_fit)} = 0.8 × the best weighted score (${top ? `${esc(templateName(top.id))}, ${r(top.s)} × ${top.w.toFixed(1)} = ${r(maxPart)}` : r(maxPart)}) + 0.2 × the weighted average across your threat models (${r(avg)}). Fit ${r(f.score)} = threat fit ${r(f.threat_fit)} × size factor ${factor != null ? factor.toFixed(2) : '—'}, where the size factor falls when the ask does not suit your grant size.`;
 }
 
 // Counterfactual: would others fund this anyway? Public signals only, the same rule the portfolio uses.

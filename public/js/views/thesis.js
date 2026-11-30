@@ -231,7 +231,7 @@ function cruxHtml(c, t) {
     <div class="crux-top"><span class="overline">Standard argument</span><span class="faint xs">Crux ${esc(c.n)} of ${esc(c.of)}</span></div>
     <div class="crux-where">${esc(c.template_name)} <span class="faint">›</span> ${esc(c.step_label)}</div>
     <p class="crux-view">${esc(c.standard_view)}</p>
-    <div class="crux-src">${icon('book')}<span><span class="muted">Who argues it:</span> ${src ? `${link(src.url, src.title)}${src.author ? ` <span class="muted">· ${esc(src.author)}</span>` : ''}` : '<span class="muted">ThesisMap library</span>'}</span></div>
+    <div class="crux-src">${icon('book')}<span><span class="muted">Who argues this:</span> ${src ? `${link(src.url, src.title)}${src.author ? ` <span class="muted">· ${esc(src.author)}</span>` : ''}` : '<span class="muted">ThesisMap library</span>'}</span></div>
     <div class="crux-q"><span class="overline">The crux</span><p>${esc(c.question)}</p></div>
   </div>${t.followup ? `<p class="tool-text follow">${esc(t.followup)}</p>` : ''}`;
 }
@@ -239,7 +239,7 @@ function cruxHtml(c, t) {
 function pushbackHtml(t) {
   const d = t.departure;
   const tail = t.text.match(/(What is your reasoning|How would you frame)[^]*$/)?.[0] || 'What is your reasoning, and what would change your mind about this step?';
-  const opener = /^Noted that you reject/.test(t.text) ? t.text.replace(/\s*How would you frame[^]*$/, '') : 'That differs from the usual argument.';
+  const opener = /^Noted that you reject/.test(t.text) ? t.text.replace(/\s*How would you frame[^]*$/, '') : 'That differs from the standard argument.';
   return `<p class="tool-text">${esc(opener)}</p>
   <div class="th-card pushback-card">
     <div class="crux-top"><span class="pb-label">${icon('flag')}Pushback</span><span class="faint xs">A known version of your position</span></div>

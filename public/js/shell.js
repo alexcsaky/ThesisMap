@@ -227,7 +227,7 @@ export function renderSidebar() {
     const ago = (v) => { const h = Math.round((Date.now() - Date.parse(v)) / 3600000); return h < 1 ? 'just now' : h < 48 ? `${h}h ago` : `${Math.round(h / 24)}d ago`; };
     const priv = st.private.applications + st.private.talent;
     const items = [
-      { on: st.data.count > 0, k: 'Listings', v: asOf ? `${num(st.data.count)} · ${ago(asOf)}` : 'Not fetched', title: asOf ? `${num(st.data.count)} open opportunities from Manifund (${num(st.data.sources?.manifund?.count ?? 0)}) and grantmaking.ai (${num(st.data.sources?.grantmaking_ai?.count ?? 0)}), fetched ${fmtDateTime(asOf)}` : '' },
+      { on: st.data.count > 0, k: 'Open asks', v: asOf ? `${num(st.data.count)} · ${ago(asOf)}` : 'Not fetched', title: asOf ? `${num(st.data.count)} open opportunities from Manifund (${num(st.data.sources?.manifund?.count ?? 0)}) and grantmaking.ai (${num(st.data.sources?.grantmaking_ai?.count ?? 0)}), fetched ${fmtDateTime(asOf)}` : '' },
       { on: st.llm.enabled, k: 'Claude', v: st.llm.enabled ? 'On' : 'Off', title: st.llm.enabled ? (st.llm.model || 'Model calls enabled') : 'Off: every step uses its deterministic path' },
       { on: st.reliability.configured, k: 'Reliability API', v: st.reliability.configured ? 'Connected' : 'Not connected', title: st.reliability.note },
       { on: priv > 0, k: 'Private stack', v: priv ? `${num(priv)} local` : 'Empty', title: `${num(st.private.applications)} applications, ${num(st.private.talent)} people, stored only on this machine` },

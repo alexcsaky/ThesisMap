@@ -55,7 +55,7 @@ export async function render(host, { query }) {
         ${gaps.map((g, i) => `<button class="gp-item" type="button" data-i="${i}" aria-current="false">
           <span class="gp-item-k">${esc(g.template_name)}</span>
           <span class="gp-item-t">${esc(g.title)}</span>
-          <span class="gp-item-m">${levelBadge(g.gap_level)}<span class="gp-supply" title="Open options addressing it that pass the gate, of all that address it"><b>${num(g.supply_passing)}</b> passing · ${num(g.supply_any)} any</span></span>
+          <span class="gp-item-m">${levelBadge(g.gap_level)}<span class="gp-supply" title="Open options addressing it that pass the gate, of all that address it"><b>${num(g.supply_passing)}</b> pass the gate · ${num(g.supply_any)} in total</span></span>
         </button>`).join('')}
       </nav>
       <article class="card gp-detail" id="gp-detail" tabindex="-1" aria-live="polite"></article>

@@ -81,7 +81,7 @@ function timelineHtml(events, s) {
 function eventHtml(e, s) {
   switch (e.kind) {
     case 'start': return `<li class="dl-ev">${evNode('start')}<div class="dl-body"><div class="dl-line"><div class="dl-head"><h3>Thesis started</h3>${s.persona ? '<span class="badge outline square">Demo persona</span>' : ''}</div>${when(e.at)}</div>
-      <p class="dl-sub">${s.persona ? 'A fictional funder played through the real flow.' : 'A new thesis on this machine.'}${e.started?.llm ? ` Claude ${e.started.llm.enabled ? 'on' : 'off'}${e.started.llm.enabled ? '' : ': deterministic rules'}.` : ''} <span class="dl-mono faint">${esc(s.id)}</span></p></div></li>`;
+      <p class="dl-sub">${s.persona ? 'A fictional funder played through the real flow.' : 'A new thesis on this machine.'}${e.started?.llm ? (e.started.llm.enabled ? ' Run with Claude.' : ' Run without Claude, using fixed rules.') : ''} <span class="dl-mono faint">${esc(s.id)}</span></p></div></li>`;
     case 'words': return `<li class="dl-ev">${evNode('words')}<div class="dl-body"><div class="dl-line"><div class="dl-head"><h3>${e.done ? 'Thesis described in your words' : 'Thesis in progress'}</h3></div>${when(e.at)}</div>
       <p class="dl-sub">${plural(e.statements.length, 'answer')} recorded verbatim.</p>
       <details class="disclose dl-more"><summary>Show your words</summary><ol class="dl-words">${e.statements.map((x) => `<li><span class="overline">${esc(STATEMENT_LABEL[x.kind] || x.kind.replace(/_/g, ' '))}</span><p class="words quote">${esc(x.text)}</p></li>`).join('')}</ol></details></div></li>`;
@@ -103,7 +103,7 @@ function eventHtml(e, s) {
     case 'shown': {
       const n = e.items.length, gp = e.items.filter((x) => x.gate_passed).length;
       return `<li class="dl-ev">${evNode('shown')}<div class="dl-body"><div class="dl-line"><div class="dl-head"><h3>Results shown</h3>${e.views > 1 ? `<span class="pill-count" title="Viewed ${e.views} times">×${num(e.views)}</span>` : ''}</div>${when(e.at)}</div>
-        <p class="dl-sub">${plural(n, 'option')} on the shortlist, ${num(gp)} passing the quality gate (including any small first asks passed by exception).${e.views > 1 ? ` Viewed ${num(e.views)} times, last ${esc(fmtTime(e.last))}.` : ''}</p>
+        <p class="dl-sub">${plural(n, 'option')} on the shortlist, ${num(gp)} passing the quality gate (small first asks can pass by exception).${e.views > 1 ? ` Viewed ${num(e.views)} times, last ${esc(fmtTime(e.last))}.` : ''}</p>
         ${e.fallback ? `<div class="callout warn dl-callout">${icon('warn')}<div><b>Fallback used.</b> Nothing that fits passed the gate, so the closest fits were shown: possibly low quality, but the only close match.</div></div>` : '<p class="dl-sub faint">Fallback not used: every option shown passed the gate first.</p>'}</div></li>`;
     }
     case 'filter_removed': {

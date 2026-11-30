@@ -25,7 +25,7 @@ function page(ov, res, pl) {
   const f = ov.freshness;
   const pctOf = (a, b) => (b ? Math.round((100 * a) / b) : 0);
   const funnel = [
-    { label: 'Open opportunities', value: c.total, foot: `Manifund and grantmaking.ai, duplicates merged · fetched ${relTime(listingsFetchedAt(ov.data_as_of))}`, title: dupNote(state.status), to: href('pipeline', null, { view: 'all' }), ic: 'layers', note: 'considered' },
+    { label: 'Open funding asks', value: c.total, foot: `Manifund and grantmaking.ai, duplicates merged · fetched ${relTime(listingsFetchedAt(ov.data_as_of))}`, title: dupNote(state.status), to: href('pipeline', null, { view: 'all' }), ic: 'layers', note: 'considered' },
     { label: 'Close matches', value: c.close_matches, foot: `${pctOf(c.close_matches, c.total)}% fit your threat models${c.excluded ? ` · ${c.excluded} excluded by your constraints` : ''}`, to: href('pipeline', null, { view: 'all' }), ic: 'target' },
     { label: 'Pass the quality gate', value: c.passing_close, foot: (() => { const e = pl ? (pl.rows || []).filter((r) => r.close_match && isExc(r)).length : null; return e != null ? `${num(c.passing_close - e)} on a record, ${num(e)} by exception (small first asks) · ${c.gate_failed_close} fail` : `${pctOf(c.passing_close, c.close_matches)}% of close matches · ${c.gate_failed_close} fail`; })(), to: href('pipeline', null, { view: 'passing' }), ic: 'shieldCheck', gate: true,
       split: (() => { const e = pl ? (pl.rows || []).filter((r) => r.close_match && isExc(r)).length : null; return e != null && c.close_matches ? { rec: c.passing_close - e, exc: e, fail: c.gate_failed_close } : null; })() },

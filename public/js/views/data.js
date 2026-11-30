@@ -27,7 +27,7 @@ function connectionsHtml(st) {
   const cards = [
     connCard({ mono: 'M', name: 'Manifund', kind: 'Public API · read only', pill: statusPill(mf.count ? 'on' : 'off', mf.count ? 'Connected' : 'No data'),
       body: 'Open AI safety proposals and their platform records: money already moved, earlier projects, reports.',
-      rows: [['Open proposals', `<b class="tnum">${num(mf.count ?? 0)}</b>`], ['Fetched', fetched], ['Endpoint', apiRow(mf.api)]],
+      rows: [['Open asks', `<b class="tnum">${num(mf.count ?? 0)}</b>`], ['Fetched', fetched], ['Endpoint', apiRow(mf.api)]],
       foot: `${mf.docs ? link(mf.docs, 'API docs') : ''}<span class="faint">Refresh with <code>npm run ingest</code></span>` }),
     connCard({ mono: 'g', name: 'grantmaking.ai', kind: 'Public API · read only', pill: statusPill(gm.count ? 'on' : 'off', gm.count ? 'Connected' : 'No data'),
       body: 'Open funding asks, with public grant records used as verified prior funding.',
