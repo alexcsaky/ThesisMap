@@ -2,6 +2,8 @@
 
 Branch `claude/overnight-c1-atlas`. Final, 30 Nov 2026, 07:00 PST.
 
+**Polished on 30 Nov (later the same morning) on `claude/polish-c1-atlas`:** far fewer words on every screen (marks instead of sentences), checked end to end by three typed funders, under hosted conditions and with Claude on. What changed and the before and after word counts: `docs/overnight/POLISH.md`. The demo script below uses the polished labels; the rest of this file describes the overnight build.
+
 **Live preview:** https://alexcsaky--thesismap-c1-web.modal.run (password-protected; it answered HTTP 401 without the password at 07:00 PST, so it is up). It was deployed by the coordinating session from its own branch, not by pushes to this one, so it may not include this branch's last commits; `npm start` on this branch is the reference.
 
 Screen sizes checked: 1440×900 and 390×844 on every run of `npm run ui-check`; laptop 1366×768 and tablet 1024 px by hand earlier in the night. 1280×720 was not checked separately (the coordinating session's request for it reached this session only after 07:00).
@@ -13,7 +15,7 @@ The map is the whole product. The funder's own sentences sit on the left of one 
 ## How to run it
 
 ```
-git checkout claude/overnight-c1-atlas
+git checkout claude/polish-c1-atlas      # the overnight build: claude/overnight-c1-atlas
 npm install
 npm start            # http://localhost:3000, no key needed
 ```
@@ -28,17 +30,19 @@ Checked at 06:27 PST on a fresh clone of the pushed branch: `npm test` 33 pass, 
 - `docs/overnight/shots/`: every stage and view, desktop and phone, light and dark, in demo order (index in `shots/README.md`).
 - `docs/overnight/DESIGN.md` (point of view, layout, type, colour, the three moments) and `docs/overnight/LOG.md` (every cycle, with the independent reviews and what was done about them).
 
-## Two-minute demo script
+## Two-minute demo script (polished labels)
 
-1. **Open the page** (desktop, 1440 px or wider is best). The title block explains the four numbered bands. Press **Watch a fictional funder go through it**. The persona's answers are scripted; everything else is real data (311 open asks from Manifund and grantmaking.ai). Press the rail's **Stop** at any point to take over.
-2. **Moment one: the first answer lands.** The typed answer flies from the question box into a card on the left, in the funder's own words, set in serif. After the second answer, threat models appear with dashed outlines marked "Tool inference". The exact phrases each one rests on are underlined in the funder's cards, in that model's line colour.
-3. **The funder marks the models.** The steps unfold as transit lines.
-4. **Moment two: the crux fork.** The step under discussion forks on the map: "Standard · Joe Carlsmith" against "Yours". The dock shows the standard route and its source beside "The question for you". When the funder differs, the pushback quotes a known version of their position and who argues it, and their lane turns solid. From then on the step reads "You differ · reason given" in red.
-5. **Moment three: the reveal.** Sealing the first read closes a lock. Only then do the routes draw themselves from the stations to groups of real, open options, each wearing its gate mark (a filled tick, or a dashed cross for failures shown for contrast). The sealed first read heads the options with "Both / Tool adds / Only you". Hatched "empty ground" and "gap here" mark where nothing fundable exists.
-6. **Read a pass honestly.** Several cards say "track record waived: small first ask" or "track record from tool research, not verified". This is the product separating verified from claimed. Open **Benchmark Reporting Census** (second in the shortlist). The sheet starts with "Your route here" (the funder's phrases, threat model, step), then the gate with every check and what it counted, then fit with its paths lit on the map, then each claim with its status and source. Fund it at $40k and type a short reason. A route strip along the foot of the map spells out the same chain.
-7. **Flip the crux.** Click the red "You differ" step and press **Flip this crux and re-flow the map**. The engine re-ranks every open option: cards wear "↑ 4 places", "↓ 2 places" or "new in preview", and nothing is saved. Press **Return to your view**.
-8. **Lenses** (the switcher above the map): Money (each ask on one scale, the portfolio flowing along the routes, the budget meter), Evidence (verified, supported, only claimed), Gaps (each gap with a plan and suggested people to check), Decisions.
-9. **Rail** (the column of buttons on the left edge, where Demo and Stop sit): Log (export the session's decision log), Data (connections, private uploads shown on the map with "your data · local"), Evaluate (the back-test, tied back to the map: how many shortlisted options pass only because their ask is small, with a button to show them).
+1. **Open the page** (desktop, 1440 px or wider is best). Four numbered bands head the map: *Your words*, *Threat models*, *Steps*, *Funding options*. The empty bands show the shape of what will land there; the options band is a hatched, locked block reading "Sealed · 311 open asks". Press **Demo** in the rail (left edge) to watch a fictional funder, or type into the question box on the right. Press the rail's **Stop** at any point to take over.
+2. **Moment one: the first answer lands.** The typed answer flies from the box into a card on the left, in serif, word for word. After the second answer, threat models appear as dashed cards marked "Tool inference · 80%"; the phrases each rests on are underlined in the funder's cards in that model's colour. The dock asks "Do these fit your view?" with **✓ Fits / Partly / ✕ No** for each, then **Continue** (or **None fit**).
+3. **The steps unfold** as transit lines, one per threat model kept. The band head counts departures in red ("≠ 2").
+4. **Moment two: the crux fork.** The step under discussion forks on the map: "Standard · Carlsmith" against "Yours". The dock shows **Standard view** (text, **More**, "— source") beside **You** (the crux question), with chips (It doesn't differ, Partly, It differs, I reject this framing). When the funder differs, **Pushback** quotes **Another view** with "If so:" and "— source". From then on the step reads "≠ You differ" in red.
+5. **Moment three: the reveal.** The first read is written under a lock and **Seal**ed. Only then do routes draw to groups of real, open options. Each route head reads like "9 options ✓ 9 ▨ 1" (how many, how many pass the gate, gaps). Each card leads with its gate mark: a filled green tick passes on a verified record; a **hollow dashed ochre tick with "record waived"** passes only because the ask is small; a **hollow blue tick with "tool research"** passes on tool research alone; a dashed red cross fails. Hover any mark for the reason. The sealed first read heads the options with "Both / Tool adds / Only you". Hatched "▨ Gap · ✓ 0 … Plan →" cards and "▨ GAP" on steps mark where nothing fundable exists.
+6. **Read a pass honestly.** Open **Benchmark Reporting Census** (second). The sheet: title, ask, "in your first read"; then **1 Quality gate** (each check a chip: ✓ Ask, ✓ Ask size, R Track record "tool research"; **Reasons** opens the full text), then **2 Fit** (one row per path, with its number; lit on the map), then **3 Claims**, each with "verified", "claimed by applicant" or a tool-research verdict and its source. Type 40k, press **Fund**. The strip along the foot of the map shows the chain: the funder's phrases → threat model → step → kind of work → Gate → Fit.
+7. **Flip the crux.** Click a red "≠ You differ" step; the sheet shows "12/12 grants hold" with **Flip and preview**. Cards wear "↑ 4", "↓ 2" or "New"; the bar at the foot reads "What if … +3 −3 ↕5" with **Back to your view**. Nothing is saved.
+8. **Lenses** (above the map): **Money** (a "Starting point" portfolio, "$277k across 12 grants · $123k left", each ask on one scale), **Evidence** (verified · researched · claimed), **Gaps** (each with a plan and suggested people, labelled "suggestion"), **Decisions**.
+9. **Rail:** **Log** (export the session's decision log; reopen any session), **Data** (sources, your uploads marked "your data · local", the API for other grantmaking software), **Evaluate** (the back-test: "8/15 pass on a small ask alone").
+
+Map controls: drag or two-finger scroll pans; mouse wheel, pinch or + − zoom; **Fit** (bottom-left, or 0) fits the width, press again for the whole map; double-click the background fits too. The map cannot be lost off screen.
 
 ## What changed in the engine (additive only)
 

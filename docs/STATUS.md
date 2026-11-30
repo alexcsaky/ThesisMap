@@ -1,10 +1,18 @@
 # Status
 
-Last updated: 30 Nov 2026, 06:31 PST, overnight session C1 "Atlas" (branch `claude/overnight-c1-atlas`, Claude Code cloud session). This branch is one of several overnight front-end versions; its review notes are in `docs/overnight/REVIEW.md`, its design in `docs/overnight/DESIGN.md` and its log in `docs/overnight/LOG.md`. Nothing here has been pushed to `main`.
+Last updated: 30 Nov 2026, 11:00 PST, polish session for C1 "Atlas" (branch `claude/polish-c1-atlas`, from `claude/overnight-c1-atlas`); before that 06:31 PST, overnight session C1 "Atlas" (branch `claude/overnight-c1-atlas`, Claude Code cloud session). This branch is one of several overnight front-end versions; its review notes are in `docs/overnight/REVIEW.md`, its design in `docs/overnight/DESIGN.md` and its log in `docs/overnight/LOG.md`. Nothing here has been pushed to `main`.
 
 - **Branches (30 Nov)**: `main` holds all work from before the overnight sessions (not this branch); `ccr-e2e99024-aueulw` and `ccr-claude-key-test` are fully contained in it and can be deleted. The deploy workflow runs on pushes to `main` (and still to `ccr-e2e99024-aueulw`).
 
-## This branch: C1 Atlas (overnight, 30 Nov 2026)
+## This branch: C1 Atlas polish (30 Nov 2026, morning)
+
+- **Show, not tell.** Interface words cut on every screen (start 260 → 52, results map 505 → 239, option sheet 991 → 335; the full table, the reasons where a screen is not halved, and before and after screenshots are in `docs/overnight/POLISH.md`). Marks instead of sentences: a pass on an exception or on tool research alone has its own hollow mark and one word, the reason on hover. Everything in "What the interface must keep" is still on screen.
+- **Taste skill** (`Leonxlnx/taste-skill` at `952435f`, loaded by hand, not committed): its copy rules, sentence case, field labels, focus, tap size and contrast applied; website-only rules judged not to apply. Notes and its checker's before and after in POLISH.md.
+- **End to end for a person**: `scripts/hand-test.js` (three typed funders through the UI; last step of `npm run ui-check`) and `scripts/hosted-check.js` (password, empty state directory, every data file at mtime 0, first visit, persona, a typed funder, then each API call failing in turn). Both pass, the hosted run with Claude off and on. Fixes: an empty results page for a skipper, New undone by a reload, typed text lost on Skip, unsent answers and the open option lost on reload, the page dying when the library or results call fails. Pan and zoom: wheel zooms, trackpad pans, drag from anywhere, Fit twice shows the whole map, the map cannot be lost off screen.
+- **Engine fix** (with a test): `src/server.js` never loaded the opportunities on hosts where every file has mtime 0, so `/api/status` answered 500 (`test/hosted.test.js`). `npm test`: 34 pass.
+- **Claude on, once, cap $5**: a typed funder to results (40 s) and one "Run research" (about 4½ minutes; the waiting state now says "a few minutes"), then the hosted run with Claude on (cap $1.50). App spend this session: at most about $3 (about $1.2 measured for the research run at list prices).
+
+## C1 Atlas (overnight, 30 Nov 2026)
 
 - **Front end rebuilt map-first.** `public/app.js` is replaced by ES modules in `public/js/`: one pannable SVG canvas with four bands (the funder's words, threat models, steps, funding options). The conversation is docked to it. Option, step, threat-model, gap and first-read sheets open beside it, with a synchronised shortlist, five lenses (routes, money, evidence, gaps, decisions), a what-if crux flip, and a guided vertical layout on phones. Fonts (Inter, Newsreader) are vendored under `public/vendor/`. There is still no framework and no build step.
 - **Engine changes, additive only:** `src/atlas.js` with `GET /api/sessions/:id/live-map` and `GET /api/sessions/:id/what-if`. Decisions may also carry `what_if`, and `/rfp` may name a gap by `template` and `step`. There are MIME types for fonts, and a cache header on `/vendor/`. `npm test`: 33 pass (4 new). No changes to `config/` or `data/`. Details are in `docs/integration.md`.
@@ -72,6 +80,8 @@ Last updated: 30 Nov 2026, 06:31 PST, overnight session C1 "Atlas" (branch `clau
 | Reliability API | $0 (not called) |
 | External data | $0 (free public APIs) |
 | Measured: this Claude Code session's usage report at 23:36 UTC on 29 Nov (sessions 1 and 2 ran in the same session) | **$40.25** |
+| Claude Code polish session (30 Nov morning; five Opus subagents for the taste skill, the sheets, the hand test, a blind screenshot read) | roughly $30 to $60, estimated from token volume (about 1.2M subagent tokens plus the main session); not measured |
+| Anthropic API calls made by the app in the polish session (one typed funder, one "Run research", one hosted run with Claude on) | at most about $3 (research run about $1.2, measured from token usage at list prices; the rest capped) |
 | Modal hosting | small continuous charge while `min_containers=1`; see `docs/deploy.md` |
 | Claude Code session 4 (branch tidy-up and context doc) | roughly $2 to $4, estimated; not measured |
 | Claude Code overnight session C1 Atlas (30 Nov, 00:00 to 07:00 PST: one long session plus about seven review and audit subagents of 85k to 220k tokens each) | roughly $40 to $80, estimated from token volume at Opus list prices; not measured |
@@ -90,6 +100,13 @@ Nothing half-done. Next steps, in priority order:
 6. Some gap-evidence queries still return loosely related papers; tighten them as they are spotted (the UI says "check relevance").
 
 ## Waiting on Alex
+
+**From the C1 Atlas polish session** (defaults chosen, work carried on):
+
+- P1. **Pushbacks without a source.** 16 of 48 known departures in `data/library/templates/*.json` have no `source`; a pushback quoting one shows "— threat-model library" with no link, which falls short of "pushback shows its source". Default: left as is (library content); add sources, or have `pickDeparture` prefer sourced departures.
+- P2. **No Skip on the story and grant-size questions** (`src/elicitation.js`). Default: left as is; a skipper has to type a word or two.
+- P3. **Typeface.** The taste skill bans Inter and weights above 500. Default: kept Inter (vendored, offline-safe, and the canvas measures text for layout), so a swap is not a demo-day change.
+- P4. **Results with nothing to show.** A funder whose story gives no steps (for example "Not sure.") reaches results with no options; the dock now says so and offers "Start again", but the brief's rule (show the best fits anyway) cannot apply when nothing matches at all. Default: the message; an engine fallback (rank by the aim alone) would need a decision.
 
 **From the C1 Atlas overnight session** (defaults chosen, work carried on):
 

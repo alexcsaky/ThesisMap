@@ -13,23 +13,23 @@ Measured by `scripts/word-count.js` (new): every rendered word on the screen at 
 | 01 start | 260 | 52 | 20% |
 | 02 first answer | 193 | 62 | 32% |
 | 03 threat models | 323 | 83 | 26% |
-| 04 crux | 342 | AFTER04 | PCT04 |
-| 05 pushback | 300 | 195 | 65% |
+| 04 crux | 342 | 223 | 65% |
+| 05 pushback | 300 | 197 | 66% |
 | 06 summary | 300 | 162 | 54% |
 | 07 first read | 293 | 145 | 49% |
-| 08 results map | 505 | 232 | 46% |
-| 09 option sheet | 991 | 328 | 33% |
-| 11 shortlist | 689 | 279 | 40% |
-| 12 money | 1003 | 343 | 34% |
-| 12b evidence | 730 | 258 | 35% |
-| 13 gaps | 656 | 286 | 44% |
-| 13b decisions | 566 | 249 | 44% |
-| 14 step (crux) | 739 | 335 | 45% |
-| 15 log | 735 | 332 | 45% |
-| 16 data | 798 | 325 | 41% |
-| 17 evaluate | 815 | 299 | 37% |
+| 08 results map | 505 | 239 | 47% |
+| 09 option sheet | 991 | 335 | 34% |
+| 11 shortlist | 689 | 294 | 43% |
+| 12 money | 1003 | 354 | 35% |
+| 12b evidence | 730 | 265 | 36% |
+| 13 gaps | 656 | 293 | 45% |
+| 13b decisions | 566 | 256 | 45% |
+| 14 step (crux) | 739 | 343 | 46% |
+| 15 log | 735 | 581 | 79% |
+| 16 data | 798 | 332 | 42% |
+| 17 evaluate | 815 | 306 | 38% |
 
-**Where it is not halved, and why.** The crux, pushback and summary screens are now mostly the product's content rather than interface: the names of the steps on the map, the standard view and its source, the crux question, the known departure and who argues it, and the summary's question from the engine. The brief keeps all of these (the pushback's source, the standard view). What was interface on those screens is gone: the question counter, "any question can be skipped", the "Enter to send" line, the fork card's headers and hint, the "One known position…" lead-in, the server's "On the step … this step is usually argued as follows" sentence (the map shows which step; the sentence stays for screen readers).
+**Where it is not halved, and why.** The log's count grows with the number of stored sessions, one row each (the after figure was taken with 352 sessions left by test runs in `data/local/sessions/`; with the overnight build's handful it was 332, 45%): its own words are a handful of labels. The crux, pushback and summary screens are now mostly the product's content rather than interface: the names of the steps on the map, the standard view and its source, the crux question, the known departure and who argues it, and the summary's question from the engine. The brief keeps all of these (the pushback's source, the standard view). What was interface on those screens is gone: the question counter, "any question can be skipped", the "Enter to send" line, the fork card's headers and hint, the "One known position…" lead-in, the server's "On the step … this step is usually argued as follows" sentence (the map shows which step; the sentence stays for screen readers).
 
 Before and after screenshots of the most changed screens: `docs/overnight/polish-shots/` (`before-*.png` from the overnight build, `after-*.png` from this one): start, threat models, pushback, first read, results map, option sheet, money.
 
@@ -96,14 +96,35 @@ What is left is the website-only set above (hero-screen, section-height, one-sec
 
 ## Hand tests
 
-HANDTEST
+Played through the real UI by `scripts/hand-test.js` (new; about 45 s, and now the last step of `npm run ui-check`), as three funders typing their own words: one squarely inside loss of control, one who skips most questions, one who departs at every crux and rejects a threat model. Each: finish the conversation, seal the first read, open the results, open three options, record a fund (with an amount), a maybe and a pass, export the log (checked for decisions and the locked first read), start a new session, then resume the old one from the log and by address. Funder 1 also: keyboard only for a step (Tab order, Enter sends, Escape closes, focus never lost to the page after a re-render), reload mid-conversation and on results, every control in the top bar, rail, dock, zoom and sheets, and Fit after panning far away.
+
+| Step | Loss of control | Skipper | Dissenter |
+|---|---|---|---|
+| Conversation, threat models, cruxes, pushback with a source | pass | pass | pass (one model rejected, four pushbacks) |
+| Seal the first read, results | pass | pass | pass |
+| Three options: fund, maybe, pass | pass | pass | pass |
+| Export the log, new session, resume (log and address) | pass | pass | pass |
+| Keyboard, reloads, every control, Fit | pass | | |
+
+Found and fixed on the way:
+- **A skipper reached an empty results page.** "Continue" with no threat model marked quietly fell back to an empty chain of their own, and ranking had nothing to match. Continue now asks for a mark (the cards are outlined, a one-line toast says "Mark at least one, or press None fit"); and a results page with nothing at all says "No open ask matches these answers" with "Start again".
+- **New was undone by a reload**: the address kept `?session=<old>`, which wins over local storage. The address now always names the session on screen.
+- **Typed text vanished when pressing Skip / Nothing to add.** Skip chips now hide while there is an answer in the box, so Send is the one action; an unsent answer survives a reload; the open option sheet reopens after a reload.
+- **Fit** fits a tall map to its width (readable); pressing it again now shows the whole map. Dragging from a node pans (a click still opens it); the map always keeps a place on screen.
+- A bad `?session=` id starts a new session with a one-line notice instead of silently.
+
+Still open (engine or library, not changed here): the story question and the grant-size question have no Skip chip (`src/elicitation.js`); 16 of 48 known departures in `data/library/templates/*.json` have no source, so a pushback quoting one shows "— threat-model library" without a link (none of the three funders hit one; listed for Alex).
+
+**Hosted conditions** (`scripts/hosted-check.js`, new): a server with `THESISMAP_PASSWORD` (Basic auth), an empty `THESISMAP_STATE_DIR`, every file under `data/` at mtime 0 (restored afterwards); a first visit with no sessions; the persona to results; one typed funder; then each API call made to fail in turn. Passes with Claude off and on (persona results in 73 s with Claude on). It found that the page died when `/api/library` failed and showed an empty canvas when `/results` failed; both now degrade with a one-line message and the map of the argument still drawn. The engine bug the coordinating session reported (mtime 0 meant opportunities were never loaded, so `/api/status` answered 500) is fixed in `src/server.js`, with `test/hosted.test.js`.
+
+**Sizes and themes**: 1280×720, 1366×768, 1440×900 and 390×844, light and dark: no sideways scroll, the dock never covers the zoom controls, Fit recovers after panning away (`docs/overnight/shots/` for 1440 and 390; the other two were checked by script).
 
 ## Claude on
 
 Run once with `THESISMAP_ANTHROPIC_API_KEY` set and `THESISMAP_SPEND_CAP_USD=5`, separate state directory, a typed funder (not the persona), through the UI at 1440×900:
 - The conversation reached results in 40 s of Claude time; the slowest step was matching threat models (6 s). The threat-model card showed Claude's matches with the funder's exact phrases and a folded "Why". No console errors.
 - One "Run research" on the top option: the waiting state showed "Researching · a few minutes · keep working", a four-part progress bar and a seconds counter; it finished after about 4½ minutes (the overnight copy said "up to 2 min"; changed). The claims came back with verdict badges ("partly supported", "not found", "could not check") beside "claimed by applicant", each with its source and a folded "Why". The toast says "Research done".
-- Estimated spend: about $1.2 for research (228,521 input and 11,055 output tokens at the app's list prices) plus well under $0.5 for the conversation.
+- Estimated spend: about $1.2 for research (228,521 input and 11,055 output tokens at the app's list prices) plus well under $0.5 for the conversation; the hosted-conditions run with Claude on was capped at $1.50. Session total: at most about $3.
 
 ## What is left
 

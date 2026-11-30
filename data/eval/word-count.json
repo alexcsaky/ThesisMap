@@ -46,26 +46,26 @@
     }
   },
   "after": {
-    "at": "2026-11-30T18:30:47.886Z",
+    "at": "2026-11-30T19:01:02.309Z",
     "words": {
       "01 start": 52,
       "02 first answer": 62,
       "03 threat models": 83,
-      "04 crux": 244,
-      "05 pushback": 195,
+      "04 crux": 223,
+      "05 pushback": 197,
       "06 summary": 162,
       "07 first read": 145,
-      "08 results map": 232,
-      "09 option sheet": 328,
-      "11 shortlist": 279,
-      "12 money": 343,
-      "12b evidence": 258,
-      "13 gaps": 286,
-      "13b decisions": 249,
-      "14 step (crux)": 335,
-      "15 log": 332,
-      "16 data": 325,
-      "17 evaluate": 299
+      "08 results map": 239,
+      "09 option sheet": 335,
+      "11 shortlist": 294,
+      "12 money": 354,
+      "12b evidence": 265,
+      "13 gaps": 293,
+      "13b decisions": 256,
+      "14 step (crux)": 343,
+      "15 log": 581,
+      "16 data": 332,
+      "17 evaluate": 306
     }
   }
 }
