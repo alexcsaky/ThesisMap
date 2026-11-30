@@ -160,8 +160,9 @@ function cruxHtml(c, t) {
 
 function pushbackHtml(t) {
   const d = t.departure;
-  const tail = t.text.match(/What is your reasoning[^]*$/)?.[0] || 'What is your reasoning, and what would change your mind about this step?';
-  return `<p class="tool-text">That differs from the usual argument.</p>
+  const tail = t.text.match(/(What is your reasoning|How would you frame)[^]*$/)?.[0] || 'What is your reasoning, and what would change your mind about this step?';
+  const opener = /^Noted that you reject/.test(t.text) ? t.text.replace(/\s*How would you frame[^]*$/, '') : 'That differs from the usual argument.';
+  return `<p class="tool-text">${esc(opener)}</p>
   <div class="th-card pushback-card">
     <div class="crux-top"><span class="pb-label">${icon('flag')}Pushback</span><span class="faint xs">A known version of your position</span></div>
     <blockquote class="pb-view">${esc(d.view)}</blockquote>
