@@ -59,6 +59,14 @@ Each needs a session whose first read is recorded (409 otherwise). They summaris
 - `GET /api/sessions/{id}/overview`: counts from open to shortlisted, asks against the budget, the split by threat model and step, freshness, decisions.
 - `GET /api/sessions/{id}/opportunities/{oid}`: one option in full, with `shortlist_rank`, `close_match` and `others_likely`.
 - `GET /api/research/{id}` now also carries `progress` (`stage`, `stages_done`) while a run is queued or running.
+- `GET /api/sessions/{id}/pipeline?scope=all`: every open listing, not only close matches (`close_match` false below the threshold; `excluded` gives the reason when a filter removes it).
+
+Two small writes on a session, both logged as events and neither touching the funder's statements:
+
+- `POST /api/sessions/{id}/name` with `{ "name": "Q1 loss-of-control round" }`: a label for the thesis (at most 80 characters).
+- `POST /api/sessions/{id}/filters/remove` with `{ "kind": "intervention" | "keyword" | "organisations_only" | "max_ask", "value": "..." }`: removes a filter the tool inferred from the funder's words; 400 if no such filter is in force.
+
+`GET /api/status` gives `data.listings_fetched_at` (when the listings were last fetched from the platforms) next to `data.generated_at` (when the data file was built).
 
 ## Reliability API (outbound)
 
