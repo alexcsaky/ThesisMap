@@ -1,6 +1,6 @@
 // Pipeline: every close match as a resource list. Saved views, filters in the URL, sortable table, stacked cards on phones.
 // Gate and fit are always separate columns; the gate comes first.
-import { $, $$, esc, money, num, fmtDate, fmtShortDate, relTime, plural, emptyState, fitMeter, gateDots, isGateException, edgeFade } from '../util.js';
+import { $, $$, esc, money, num, fmtDate, fmtShortDate, relTime, plural, emptyState, fitMeter, gateDots, isGateException, edgeFade, coverageNote } from '../util.js';
 import { icon } from '../icons.js';
 import { getPipeline, onChange, decide, getOpportunity, state, listingsFetchedAt } from '../api.js';
 import { href, navigate, toast } from '../shell.js';
@@ -365,6 +365,7 @@ export async function render(host, { query = {} } = {}) {
       <a class="btn" id="pl-maplink" href="${esc(href('map'))}">${icon('map')}Open map</a>
     </div>
   </div>
+  ${coverageNote(state.session)}
   ${p.fallback_used ? `<div class="callout warn pl-fallback" role="alert">${icon('warn')}<div><b>No option that fits passed the quality gate.</b> These are the closest fits, flagged: possibly low quality, but the only close match. Read each gate check before acting on one.</div></div>` : ''}
   <div class="card pl-card">
     <div class="tabs pl-tabs" role="tablist" aria-label="Saved views" id="pl-tabs"></div>

@@ -144,6 +144,8 @@ function draw(sessionChanged) {
 function phaseIndex(stage) { return Math.max(0, PHASES.findIndex((p) => p.stages.includes(stage))); }
 function drawStepper(s) {
   const cur = phaseIndex(s.stage);
+  const ft = s.funder?.templates || [];
+  const ownOnly = ft.some((t) => t.id === 'own-chain') && !ft.some((t) => t.id !== 'own-chain' && ['confirmed', 'partly'].includes(t.status)) && !s.turns.some((t) => t.card?.type === 'crux');
   const done = s.stage === 'results';
   const lbl = $('#th-steplabel');
   if (lbl) lbl.textContent = done ? 'All 7 steps done · first read locked' : `Step ${cur + 1} of ${PHASES.length} · ${PHASES[cur].label}`;
@@ -151,7 +153,9 @@ function drawStepper(s) {
     const cls = done || i < cur ? 'done' : i === cur ? 'current' : '';
     const n = cls === 'done' ? icon(i === PHASES.length - 1 ? 'lock' : 'check') : i + 1;
     const crux = p.id === 'cruxes' && cls === 'current' ? [...s.turns].reverse().find((t) => t.card?.type === 'crux')?.card : null;
-    return `<li class="${cls}"${i === cur && !done ? ' aria-current="step"' : ''}><span class="n">${n}</span><span>${esc(p.label)}${crux ? ` <span class="faint">${esc(crux.n)} of ${esc(crux.of)}</span>` : ''}</span></li>`;
+    // With only the funder's own chain there is no standard argument, so no cruxes were asked: say so rather than tick it silently.
+    const noCrux = p.id === 'cruxes' && cls === 'done' && ownOnly;
+    return `<li class="${cls}"${i === cur && !done ? ' aria-current="step"' : ''}${noCrux ? ' title="Your own chain has no standard argument to test, so no cruxes were asked"' : ''}><span class="n">${n}</span><span>${esc(p.label)}${crux ? ` <span class="faint">${esc(crux.n)} of ${esc(crux.of)}</span>` : ''}${noCrux ? ' <span class="faint">none asked</span>' : ''}</span></li>`;
   }).join('');
 }
 

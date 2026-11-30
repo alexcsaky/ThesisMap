@@ -101,3 +101,15 @@ export function edgeFade(el) {
   ro.observe(el);
   return () => { el.removeEventListener('scroll', update); ro.disconnect(); };
 }
+
+// How much of a thesis rests on the threat-model library. With the funder's own chain there is no standard argument to
+// push back against, and options are matched to the funder's sentences by keyword rules, so say so plainly.
+export function coverageNote(session) {
+  const ft = session?.funder?.templates || [];
+  if (!ft.some((t) => t.id === 'own-chain')) return '';
+  const lib = ft.filter((t) => t.id !== 'own-chain' && ['confirmed', 'partly'].includes(t.status));
+  const body = lib.length
+    ? 'Part of your thesis is your own chain of steps. On those steps there was no pushback (the library has no standard argument to compare with), and options are matched to your sentences by keyword rules only, so treat their fit as weak.'
+    : 'Your thesis is outside the threat-model library, which covers loss of control. You used your own chain, so there was no pushback at the cruxes (there is no standard argument to compare with), and options are matched to your sentences by keyword rules only. Treat fit scores as weak and read each option yourself.';
+  return `<div class="callout warn cov-note" role="note"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.3L2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17.2" r="0.6"/></svg><div><b>${lib.length ? 'Partly your own chain.' : 'Outside the library.'}</b> ${body}</div></div>`;
+}

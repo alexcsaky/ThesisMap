@@ -86,7 +86,7 @@ export async function render(host, { query }) {
       <header class="gp-head">
         <div class="gp-crumbs"><span>${esc(g.template_name)}</span>${icon('chevronRight')}<span>${esc(g.step_label)}</span></div>
         <h2>${esc(g.title)}</h2>
-        <div class="gp-head-meta">${levelBadge(g.gap_level)}<span class="badge outline">${esc(g.intervention_name)}</span><span class="gp-stance">Your stance: ${esc(stanceLabel(g.step_state))}</span></div>
+        <div class="gp-head-meta">${levelBadge(g.gap_level)}<span class="badge outline">${esc(g.intervention_name)}</span><span class="gp-stance">${g.template === 'own-chain' ? 'A step in your own words' : `Your stance: ${esc(stanceLabel(g.step_state))}`}</span></div>
         <div class="gp-head-actions"><button class="btn primary" type="button" data-rfp>${icon('file')}${draft ? 'Show the request for proposals' : 'Draft a request for proposals'}</button><a class="btn" href="${href('map', null, { node: `s:${g.template}:${g.step}` })}">${icon('map')}Show the step on the map</a></div>
       </header>
 

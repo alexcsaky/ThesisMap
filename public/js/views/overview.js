@@ -1,6 +1,6 @@
 // Overview: the home screen. Before a first read, an invitation; after, this funder's pipeline in figures.
 // Every figure comes from /api/sessions/:id/overview, /results or /api/status; each tile links to the list behind it.
-import { esc, money, num, plural, fmtDateTime, fmtDate, relTime, gateBadge, fitMeter, stanceLabel, DECISION, emptyState } from '../util.js';
+import { esc, money, num, plural, fmtDateTime, fmtDate, relTime, gateBadge, fitMeter, stanceLabel, DECISION, emptyState, coverageNote } from '../util.js';
 import { icon } from '../icons.js';
 import { state, hasFirstRead, getOverview, getResults, getPipeline, loadStatus, listingsFetchedAt } from '../api.js';
 import { href, startDemo, newThesis, STAGE_LABEL, toast } from '../shell.js';
@@ -39,6 +39,7 @@ function page(ov, res, pl) {
     <div class="actions"><button class="btn" data-report title="A Markdown report for a funding committee: the funder's words, cruxes, first read, shortlist with gate and fit, decisions">${icon('file')}Thesis report</button><a class="btn" href="/api/sessions/${esc(s.id)}/export" download="thesismap-${esc(s.id)}.json">${icon('download')}Export decision log</a><a class="btn primary" href="#/pipeline?view=shortlist">${icon('pipeline')}Open shortlist</a></div>
   </div>
 
+  ${coverageNote(s)}
   ${ov.fallback_used ? `<div class="callout warn ov-fallback">${icon('warn')}<div><b>No option that fits passed the quality gate.</b> The shortlist shows the closest fits, flagged: possibly low quality, but the only close match. Read each gate result before relying on any of them.</div></div>` : ''}
 
   <section class="ov-funnel" aria-label="From open opportunities to your shortlist">

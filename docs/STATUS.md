@@ -117,6 +117,16 @@ Defaults were chosen so work could carry on.
   - Size fit gives full marks to asks far below the typical grant (a $5k ask against a $40k typical grant scores 100), which helps tiny asks reach the top of the shortlist.
   - Together with the small-ask rule, this shapes the demo persona's shortlist: 8 of its 15 options pass the gate by exception (small first asks with little public record), including #1. The Console labels every one in amber and says what the exception covers, but you may want the shortlist to cap or interleave exception passes, or size fit to stop rewarding asks far below the typical grant.
   - The goal statement does not feed into fit, so a goal about audits and compute governance did not pull those options forward.
+- **A8. Engine findings from a live-typed thesis outside the library** (a terse tester with a misuse and weight-security thesis, Claude off). Not changed here. If the demo audience wants to try their own thesis, steer them to loss of control, or use these as the honest caveats:
+  - Amounts: "50-100k usd" was stored as low = high = best = $100k; "per grant is mostly 30k" typed at the budget step was ignored; a correction "typical grant is 30k not 100k" produced "$55k (range $30k to $100k)" citing the earlier statement. The latest amount stated should win.
+  - A summary correction "…and no policy advocacy" excluded 99 of 311 listings, while the thesis panel listed it as "Noted but not machine-applied". Exclusions from corrections should be shown as applied, with a count and an undo.
+  - Filler replies ("nah thats it", "skip") are stored as statements and appear on the Map as the funder's words.
+  - A misuse story ("models get good at finding + exploiting vulns") was tagged only as strategy and forecasting; every evaluations listing scored fit 0 on that own chain.
+  - With "None fit: use my own chain" no cruxes or pushback are possible. The Console now says so (Overview and Pipeline callouts; the stepper reads "Cruxes none asked"), but a misuse or weight-security template would fix the cause (see In progress, item 5).
+  - The max-ask constraint compares the minimum ask, so a $5k–$200k listing stays under "maximum ask $150k".
+  - A decision on an option opened from "All open listings" was logged with `gate_passed: null`.
+  - Gap text says "You did not discuss this step" about a step that is the funder's own sentence (`src/results.js`, `stateText`); plan text cuts the funder's sentence mid-word.
+  - 111 listing fields hold the literal text "null" (37 descriptions, 74 claim texts, all grantmaking.ai). The Console treats them as missing; the ingest could drop them.
 - **A7. Engine findings from the overnight rehearsal** (a reviewer playing someone who builds automated grantmaking software). Not changed here, for the same reason:
   - Keyword matches decide "Addresses" (an animal-welfare purchase study sits on a scheming step). The Console now shows the keywords under each Pipeline row; Claude tagging would fix the cause.
   - "Partly supported" is often earned by a public record of a paper the applicant cites that does not name the applicant. The Console now marks these "about cited work" and counts them.
