@@ -13,6 +13,7 @@ const LEVEL = {
   unchecked: { label: 'Outside not checked', cls: 'neutral', ic: 'question', tip: 'The literature and grant search has not been run for this gap.' },
 };
 const levelBadge = (l) => { const x = LEVEL[l] || { label: l || 'Unclear', cls: 'neutral', ic: 'question' }; return `<span class="badge ${x.cls}"${x.tip ? ` title="${esc(x.tip)}"` : ''}>${icon(x.ic)}${esc(x.label)}</span>`; };
+const YOU = { agree: 'You agree', partly: 'You partly differ', depart: 'You differ', reject_framing: 'You reject the framing', emphasised: 'You agree, strongly', unanswered: 'Not asked', skipped: 'You skipped' };
 const drafts = new Map(); // `${session}:${index}` -> rfp, kept while the app is open
 
 /** Escape first, then allow **bold**, numbered lists and paragraphs. */
@@ -90,7 +91,7 @@ export async function render(host, { query }) {
       <header class="gp-head">
         <div class="gp-crumbs"><span>${esc(g.template_name)}</span>${icon('chevronRight')}<span>${esc(g.step_label)}</span></div>
         <h2>${esc(g.title)}</h2>
-        <div class="gp-head-meta">${levelBadge(g.gap_level)}<span class="badge outline">${esc(g.intervention_name)}</span><span class="gp-stance" title="${g.template === 'own-chain' ? 'A step in your own words' : 'Your stance on this step'}">${g.template === 'own-chain' ? `${icon('quote')}Your step` : `${icon('target')}${esc(stanceLabel(g.step_state))}`}</span></div>
+        <div class="gp-head-meta">${levelBadge(g.gap_level)}<span class="badge outline">${esc(g.intervention_name)}</span><span class="gp-stance" title="${esc(g.template === 'own-chain' ? `A step in your own words: ${g.step_label}` : `Your stance on the standard argument for “${g.step_label}”`)}">${g.template === 'own-chain' ? `${icon('quote')}Your step` : `${icon('target')}${esc(YOU[g.step_state] || stanceLabel(g.step_state))}`}</span></div>
         <div class="gp-head-actions"><button class="btn primary" type="button" data-rfp>${icon('file')}${draft ? 'Show RFP' : 'Draft RFP'}</button><a class="btn" href="${href('map', null, { node: `s:${g.template}:${g.step}` })}">${icon('map')}Show on map</a></div>
       </header>
 
@@ -99,7 +100,7 @@ export async function render(host, { query }) {
         <div class="gp-figs">
           <div class="gp-fig" title="${esc(`Open options for ${lc(g.intervention_name)} that pass the gate`)}"><div class="gp-fig-v">${num(g.supply_passing)}</div><div class="gp-fig-l">this kind, pass gate</div></div>
           <div class="gp-fig" title="${esc(`Open options for ${lc(g.intervention_name)}, of any quality`)}"><div class="gp-fig-v">${num(g.supply_any)}</div><div class="gp-fig-l">this kind, any quality</div></div>
-          ${st ? `<div class="gp-fig" title="Gate-passing options on this step through other kinds of work"><div class="gp-fig-v">${num(st.passing)}</div><div class="gp-fig-l">other work on step</div></div>` : ''}
+          ${st ? `<div class="gp-fig" title="Gate-passing options on this step through other kinds of work"><div class="gp-fig-v">${num(st.passing)}</div><div class="gp-fig-l">other listings on step</div></div>` : ''}
           <div class="gp-fig" title="How much this step weighs in your thesis: threat-model weight × step weight, from your answers (0 to 1)"><div class="gp-fig-v">×${esc(Number(g.demand).toFixed(2).replace(/\.?0+$/, '') || '0')}</div><div class="gp-fig-l">your weight</div></div>
         </div>
       </section>

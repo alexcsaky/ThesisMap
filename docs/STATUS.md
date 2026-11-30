@@ -1,8 +1,10 @@
 # Status
 
+> **Branch `claude/polish-a-console` (Version A polished, 30 Nov 2026).** Version A with far fewer words: interface words per screen cut by about two thirds (8,009 → about 2,500 across 12 screens at 1440×900, measured by `npm run word-count`), the opportunity page turned into a one-screen summary with detail on demand, fixes from two blind screenshot tests, Alex's taste skill applied where it fits a product interface, and three typed-in funders (`npm run hand-test`) played end to end inside `npm run ui-check`. Front end only; no engine change. See `docs/overnight/POLISH.md`.
+
 > **Branch `claude/overnight-a-console` (Version A, "Console"), overnight 29–30 Nov 2026.** A rebuilt front end in the manner of a SaaS dashboard: left navigation, Overview, Thesis (conversation with a live thesis panel), Pipeline with a detail page per opportunity, Map, Portfolio, Gaps, Decisions, Evaluation, and Data and connections, plus a command palette. Plain ES modules in `public/js/`, CSS in `public/css/`, fonts vendored in `public/vendor/`; no build step, no framework. Engine changes are additive, apart from a few small wording and validation fixes listed under A2: `src/console.js` and three read-only endpoints (`GET /api/sessions/:id/pipeline`, `/overview`, `/opportunities/:oid`), thesis naming (`POST /api/sessions/:id/name`), research progress, a few added fields (`others_likely`, `best.evidence`, a pushback's `source_author`) and 400 answers for callers' mistakes, a way for the funder to remove an inferred filter (`POST /api/sessions/:id/filters/remove`, logged), a `by_exception` marker on gate passes by exception, and the path an option's fit rests on, all tested in `test/console.test.js` (41 tests in all). Run `node scripts/ui-check.js` to play the demo persona end to end and save screenshots to `docs/overnight/shots/`. See `docs/overnight/REVIEW.md` for the hand-over.
 
-Last updated: 30 Nov 2026, about 06:30 PST, overnight Version A session on `claude/overnight-a-console` (the banner above, "Version A" under Waiting on Alex, and the spend table). Before that, session 4 (Claude Code cloud session): `main` created as the trunk from the fully merged working branches, and `docs/CONTEXT.md` added as the hand-over for UI, UX and front-end work by another model. Session 3 was the first test of every Claude path with a real key; session 2 added the research agents, portfolio and evaluation.
+Last updated: 30 Nov 2026, about 11:00 PST, polish session on `claude/polish-a-console` (banner, spend table, "Version A polish" under Waiting on Alex). Before that, 06:30 PST, overnight Version A session on `claude/overnight-a-console` (the banner above, "Version A" under Waiting on Alex, and the spend table). Before that, session 4 (Claude Code cloud session): `main` created as the trunk from the fully merged working branches, and `docs/CONTEXT.md` added as the hand-over for UI, UX and front-end work by another model. Session 3 was the first test of every Claude path with a real key; session 2 added the research agents, portfolio and evaluation.
 
 - **Branches (30 Nov)**: `main` now holds everything; `ccr-e2e99024-aueulw` and `ccr-claude-key-test` are fully contained in it and can be deleted. The deploy workflow runs on pushes to `main` (and still to `ccr-e2e99024-aueulw`).
 
@@ -68,7 +70,8 @@ Last updated: 30 Nov 2026, about 06:30 PST, overnight Version A session on `clau
 | Modal hosting | small continuous charge while `min_containers=1`; see `docs/deploy.md` |
 | Claude Code session 4 (branch tidy-up and context doc) | roughly $2 to $4, estimated; not measured |
 | Overnight Version A session (30 Nov, Console front end; lead plus nineteen subagents: three builders, six design reviews, an accessibility audit, three hands-on usability tests, an audience rehearsal, a demo-script check, a credibility audit, a final regression hunt and two other checks) | roughly $120 to $250, estimated: about seven hours of the lead session (long context, mostly cached) plus nineteen subagents at Opus list prices; not measured. Anthropic API calls by the app: about $0.06, measured (developed with the key unset; one Claude-on check at 03:55 PST with `THESISMAP_SPEND_CAP_USD=3`: two demo-persona runs and one typed crux answer, no research runs) |
-| **Running total** | **about $182 to $324** (measured $40.25 + $9.10 + $0.06, plus the session 3 and 4 and overnight estimates), plus hosting |
+| Polish session for Version A (30 Nov, 10:08 to about 11:10 PST; lead plus four builder subagents, two blind screenshot reviews) | roughly $40 to $90, estimated from token volume (about 2.4 million subagent tokens plus the lead) at Opus list prices; not measured. Anthropic API calls by the app with Claude on (`THESISMAP_SPEND_CAP_USD=5`): one typed-in funder run three times (about $0.15) and one "Run research" ($0.85, measured from its `llm_usage`), about **$1.00** |
+| **Running total** | **about $223 to $415** (measured $40.25 + $9.10 + $0.06 + about $1.00, plus the session 3 and 4, overnight and polish estimates), plus hosting |
 
 ## In progress
 
@@ -100,6 +103,16 @@ Defaults were chosen for each of these so work could carry on.
 11. **Small-ask rule.** Decided 29 Nov: keep (asks of $10k or less pass the track-record check without a record, still labelled "little public record").
 12. **Optional keys**: `S2_API_KEY` (Semantic Scholar instead of OpenAlex) and `GITHUB_TOKEN`.
 13. **Applicants as delivery subjects.** The delivery agent links applicants to Manifund accounts by exact full-name match when the listing gives none (recorded on the card). Confirm this is acceptable.
+
+### Version A polish (`claude/polish-a-console`), added 30 Nov
+
+Defaults were chosen so work could carry on.
+
+- **P1. The tool's own questions are long.** About half of the remaining words on the Thesis screen are the questions and hints written by `src/elicitation.js` (for example the first-read question and the crux follow-ups). Shortening them changes engine output shared by every version, so the server text is unchanged; the Console hides the server's hints, replaces the crux and threat-model lead-ins on the client, and puts what to type in each placeholder. Decide whether to shorten the questions in the engine.
+- **P2. Library text counted as content.** The crux card's standard view, crux question and source title are library text and are marked as content (`data-content`), so the word count leaves them out like the funder's words. Counted as interface words instead, the finished Thesis screen would be about 100 words higher.
+- **P3. Violet for "your data · local".** The taste skill bans violet; the private-data badge keeps its violet because it is a status colour that must differ from the six others (accent, pass, fail, claimed, research, neutral). Change it if you prefer.
+- **P4. "Organisations only" leaves a loss-of-control funder with one shortlisted option.** In the hand test, a funder squarely inside loss of control with "Organisations only" and a $120k typical grant got one shortlisted option (148 close). Engine behaviour, not changed; the Pipeline's "All close" view still lists the rest.
+- **P5. Removing an inferred filter after the first read is locked** is allowed by the server (`POST /api/sessions/:id/filters/remove`), so the Console keeps the control after the lock. Decide whether the lock should freeze filters too.
 
 ### Version A (Console), added overnight 30 Nov
 

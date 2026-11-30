@@ -125,8 +125,8 @@ function gateVerdict(x) {
   const failed = x.gate.checks.filter((c) => c.result === 'fail').map(checkName);
   return {
     pass: { cls: 'pass', ic: 'shieldCheck', word: 'Passes gate', short: 'Passes gate', why: 'Every check passed on verified records' },
-    tool: { cls: 'research', ic: 'search', word: 'Passes on tool research', short: 'Tool research', why: 'Track record rests on tool research only, no verified record. Open the sources before relying on it.' },
-    exc: { cls: 'warn', ic: 'minus', word: 'Passes by exception', short: 'By exception', why: 'No verified record. A small first ask is let through by rule: a chance given, not a record checked.' },
+    tool: { cls: 'research', ic: 'search', word: 'Passes on tool research', short: 'Pass · tool research', why: 'Track record rests on tool research only, no verified record. Open the sources before relying on it.' },
+    exc: { cls: 'warn', ic: 'minus', word: 'Passes by exception', short: 'Pass · exception', why: 'No verified record. A small first ask is let through by rule: a chance given, not a record checked.' },
     fail: { cls: 'fail', ic: 'x', word: 'Fails gate', short: 'Fails gate', why: `Failed: ${failed.join(', ') || 'a check'}` },
   }[k];
 }
@@ -141,7 +141,7 @@ function gateMarks(x) {
     const tool = c.id === 'track' && c.result === 'pass' && trackToolOnly(x);
     const cls = exc ? 'exc' : tool ? 'tool' : checkCls(c.result);
     const word = exc ? 'Passed by exception' : tool ? 'Passed on tool research' : STATUS_WORD[c.result] || c.result;
-    return `<li><button type="button" class="op-mark ${cls}" data-open="op-det-gate" data-check="${esc(c.id)}" title="${esc(`${checkName(c)}: ${word}. ${c.reason || ''}`)}" aria-label="${esc(`${checkName(c)}: ${word}`)}"><span class="ic" aria-hidden="true">${icon(exc ? 'minus' : tool ? 'search' : CHECK_ICON[c.result] || 'minus')}</span>${esc(CHECK_SHORT[c.id] || checkName(c))}</button></li>`;
+    return `<li><button type="button" class="op-mark ${cls}" data-open="op-det-gate" data-check="${esc(c.id)}" title="${esc(`${checkName(c)}. ${word}: ${c.reason || ''}`)}" aria-label="${esc(`${checkName(c)}: ${word}`)}"><span class="ic" aria-hidden="true">${c.result === 'n/a' && !exc ? '' : icon(exc ? 'minus' : tool ? 'search' : CHECK_ICON[c.result] || 'minus')}</span>${esc(CHECK_SHORT[c.id] || checkName(c))}${c.result === 'n/a' ? '<span class="op-na">n/a</span>' : ''}</button></li>`;
   }).join('')}</ul>`;
 }
 
@@ -190,27 +190,35 @@ function blocksHtml(x, run = false) {
       ${fr ? `<div class="op-frm${fr.match ? ' is-match' : ''}" title="${esc(fr.title)}">${icon('lock')}${fr.match ? 'In your first read' : 'Not in your first read'}</div>` : ''}
     </section>
     <section class="op-blk op-blk-claims" aria-label="Claims">
-      <div class="op-blk-k">Claims</div>
       <div id="op-glance">${glanceHtml(x, run)}</div>
     </section>`;
+}
+// Every row of the "Claims and records" section, with whether it is a verified platform record.
+function claimRows(x) {
+  const o = x.opportunity;
+  const s = o.signals || {};
+  const a = o.amount || {};
+  const claims = (o.claims || []).filter((c) => c.text).map(() => ({ verified: false }));
+  const recs = [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].map((v) => ({ verified: v.status === 'verified' }));
+  const ask = a.min != null || a.ideal != null ? [{ verified: /verified/i.test(a.status || '') }] : [];
+  return [...claims, ...ask, ...recs];
 }
 // Claims at a glance: verified records, what the applicant claims, and tool-research verdicts, counted apart.
 const TALLY = ['supported', 'partly supported', 'contradicted', 'not found', 'could not check'];
 function glanceHtml(x, run) {
-  const o = x.opportunity;
-  const sg = o.signals || {};
-  const verified = [...(sg.prior_grants || []), ...(sg.platform_funding || []), ...(sg.endorsements || [])].filter((v) => v.status === 'verified' && v.kind !== 'origin').length;
-  const claimed = (o.claims || []).filter((c) => c.text).length;
+  // Row one counts the rows of the "Claims and records" section by status; row two the claims in "Tool research" by verdict.
+  const rows = claimRows(x);
+  const verified = rows.filter((r) => r.verified).length;
   const R = x.research || {};
   const t = R.claims?.tally || {};
   const cnt = (badge, n, attrs) => `<button type="button" class="op-cnt${n ? '' : ' zero'}" ${attrs}>${badge.replace(/<\/span>$/, `<b>${num(n)}</b></span>`)}</button>`;
   const tools = R.ran_at ? TALLY.filter((k) => t[k]).map((k) => cnt(verdictBadge(k), t[k], `data-vfilter="${esc(k)}" aria-pressed="false" title="Show these claims"`)).join('') : '';
-  return `<div class="op-glance">
+  return `<div class="op-row"><div class="op-blk-k">Claims and records</div><div class="op-glance">
       ${cnt(verifiedBadge(), verified, 'data-open="op-det-claims" title="Platform records"')}
-      ${cnt(claimedBadge(), claimed, 'data-open="op-det-claims" title="What the applicant wrote"')}
-      ${tools}
-    </div>
-    ${runHtml(x, run)}`;
+      ${cnt(claimedBadge(), rows.length - verified, 'data-open="op-det-claims" title="What the applicant wrote"')}
+    </div></div>
+    <div class="op-row"><div class="op-blk-k">Tool research</div>${tools ? `<div class="op-glance">${tools}</div>` : ''}
+    ${runHtml(x, run)}</div>`;
 }
 function runHtml(x, run) {
   const R = x.research || {};
@@ -268,8 +276,10 @@ function gateDet(x) {
       ${ev ? `<ul class="op-evlist" aria-label="Evidence">${ev}</ul>` : ''}
     </div></li>`;
   }).join('');
-  const passN = g.checks.filter((c) => c.result === 'pass').length;
-  return det('op-det-gate', g.passed ? 'shieldCheck' : 'shield', 'Gate checks', `${num(passN)} of ${num(g.checks.length)} passed`,
+  const by = (r) => g.checks.filter((c) => c.result === r).length;
+  const excN = g.checks.filter((c) => isExcCheck(x, c)).length;
+  const tally = [by('pass') - excN && `${num(by('pass') - excN)} passed`, excN && `${num(excN)} passed by exception`, by('fail') && `${num(by('fail'))} failed`, by('unknown') && `${num(by('unknown'))} unknown`, by('n/a') && `${num(by('n/a'))} n/a`].filter(Boolean).join(' · ');
+  return det('op-det-gate', g.passed ? 'shieldCheck' : 'shield', 'Gate checks', tally,
     `${g.little_public_record ? `<p class="op-line warn">${icon('warn')}Little public record: every claim is the applicant’s own.</p>` : ''}<ul class="gate-list op-gatelist">${checks}</ul>`);
 }
 

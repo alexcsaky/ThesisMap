@@ -195,13 +195,13 @@ function closesCell(r, now) {
 }
 
 // Three kinds of pass, each with its own shape, colour and word: on a verified record (solid), on tool research alone
-// (outlined, "Pass" with a research mark), and by exception (dashed amber, "Exception"). The reason is in the title.
+// (outlined, "Pass · research" with a magnifier), and by exception (dashed amber, "Pass · exception"). The reason is in the title.
 function verdictHtml(r, checks = '') {
   const g = r.gate;
   const t = (why) => esc(`${why}\n\n${checks}`);
   if (!g.passed) return `<span class="pl-verdict fail" title="${t('Fails at least one gate check')}">${icon('x')}Fail</span>`;
-  if (isGateException(g)) return `<span class="pl-verdict exc" title="${t('Passes by exception: a small first ask with no verified record (little public record)')}">${icon('minus')}Exception</span>`;
-  if (!r.verified_signals) return `<span class="pl-verdict pass nvr" title="${t('Passes without a verified platform record, on claims supported by tool research')}">${icon('search')}Pass</span>`;
+  if (isGateException(g)) return `<span class="pl-verdict exc" title="${t('Passes by exception: a small first ask with no verified record (little public record)')}">${icon('minus')}Pass<span class="pl-v2">· exception</span></span>`;
+  if (!r.verified_signals) return `<span class="pl-verdict pass nvr" title="${t('Passes without a verified platform record, on claims supported by tool research')}">${icon('search')}Pass<span class="pl-v2">· research</span></span>`;
   return `<span class="pl-verdict pass" title="${t('Passes on a verified platform record')}">${icon('check')}Pass</span>`;
 }
 
@@ -312,7 +312,8 @@ async function openCompare(ids) {
   catch (e) { $('.drawer-body', d).innerHTML = emptyState({ ic: 'warn', title: 'Could not load the comparison', body: esc(e.message) }); return; }
   const cols = items.map((x) => x);
   const exception = (x) => x.gate.passed && x.gate.little_public_record && x.gate.checks.some((c) => c.id === 'track' && c.result === 'pass');
-  const verdict = (x) => (exception(x) ? `<span class="badge warn">${icon('minus')}By exception</span>` : x.gate.passed ? `<span class="badge pass">${icon('check')}Passes</span>` : `<span class="badge fail">${icon('x')}Fails</span>`);
+  const verifiedN = (x) => { const s = x.opportunity.signals || {}; return [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].filter((v) => v.status === 'verified' && v.kind !== 'origin').length; };
+  const verdict = (x) => (exception(x) ? `<span class="badge warn pl-bexc" title="Passes by exception: a small first ask with no verified record">${icon('minus')}Pass · exception</span>` : x.gate.passed && verifiedN(x) === 0 ? `<span class="badge pass pl-bres" title="Passes without a verified platform record, on claims supported by tool research">${icon('search')}Pass · research</span>` : x.gate.passed ? `<span class="badge pass" title="Passes on a verified platform record">${icon('check')}Pass</span>` : `<span class="badge fail">${icon('x')}Fails</span>`);
   const checkIc = (r) => ({ pass: 'check', fail: 'x', unknown: 'question', 'n/a': 'minus' }[r] || 'minus');
   const checkIds = [...new Set(cols.flatMap((x) => x.gate.checks.map((c) => c.id)))];
   // One row per check id. Where options got different wordings of the same check (the ask-size check reads
@@ -324,8 +325,7 @@ async function openCompare(ids) {
   const multiLabel = (id) => new Set(cols.flatMap((x) => x.gate.checks).filter((c) => c.id === id).map((c) => c.label)).size > 1;
   const tally = (x) => x.research?.claims?.tally || null;
   const T = [['supported', 'research', 'supported'], ['partly supported', 'partly', 'partly'], ['contradicted', 'contradicted', 'contradicted'], ['not found', 'notfound', 'not found'], ['could not check', 'unchecked', 'could not check']];
-  const verifiedN = (x) => { const s = x.opportunity.signals || {}; return [...(s.prior_grants || []), ...(s.platform_funding || []), ...(s.endorsements || [])].filter((v) => v.status === 'verified' && v.kind !== 'origin').length; };
-  const row = (label, cells, cls = '') => `<tr class="${cls}"><th scope="row">${label}</th>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`;
+    const row = (label, cells, cls = '') => `<tr class="${cls}"><th scope="row">${label}</th>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`;
   const ask = (x) => { const a = x.opportunity.amount || {}; return a.min == null ? '—' : a.ideal && a.ideal !== a.min ? `${money(a.min)}–${money(a.ideal)}` : money(a.min); };
   $('.drawer-body', d).innerHTML = `<div class="table-wrap"><table class="table pl-cmp-table">
     <thead><tr><th></th>${cols.map((x) => `<th scope="col"><a href="${esc(href('pipeline', x.id))}" data-go>${esc(x.opportunity.title)}</a><div class="pl-sub">${esc(x.opportunity.who?.org?.name || x.opportunity.who?.name || '')} · ${esc(x.opportunity.source_label)}${x.shortlist_rank ? ` · #${x.shortlist_rank}` : ''}</div></th>`).join('')}</tr></thead>
@@ -454,7 +454,7 @@ export async function render(host, { query = {} } = {}) {
   function drawTabs() {
     const tl = $('#pl-tabs', host);
     const focused = document.activeElement?.closest?.('#pl-tabs [data-tab]')?.dataset.tab;
-    tl.innerHTML = VIEWS.map((v) => { const on = !activeCustom && v.id === viewId; return `<button class="tab" role="tab" id="pl-tab-${v.id}" data-tab="${v.id}" data-view="${v.id}" aria-selected="${on}" aria-controls="pl-panel" tabindex="${on ? 0 : -1}" title="${esc(v.desc)}">${esc(v.label)}<span class="count">${num(p.rows.filter(inView[v.id]).length)}</span></button>`; }).join('')
+    tl.innerHTML = VIEWS.map((v) => { const on = !activeCustom && v.id === viewId; return `<button class="tab" role="tab" id="pl-tab-${v.id}" data-tab="${v.id}" data-view="${v.id}" aria-selected="${on}" aria-controls="pl-panel" tabindex="${on ? 0 : -1}" title="${esc(v.desc)}">${esc(v.label)}${v.id === 'look' ? `<span class="pl-tabinfo" aria-hidden="true">${icon('info')}</span>` : ''}<span class="count">${num(p.rows.filter(inView[v.id]).length)}</span></button>`; }).join('')
       + (saved.length ? '<span class="pl-tabsep" aria-hidden="true"></span>' : '')
       + saved.map((v) => { const on = activeCustom === v.id; return `<span class="pl-ctab${on ? ' on' : ''}"><button class="tab" role="tab" id="pl-tab-${esc(v.id)}" data-tab="${esc(v.id)}" data-custom="${esc(v.id)}" aria-selected="${on}" aria-controls="pl-panel" tabindex="${on ? 0 : -1}" title="${esc(`${VIEW[v.view]?.label || ''} · ${filterSummary(v)}`)}">${icon('filter')}${esc(v.name)}<span class="count">${num(customCount(v))}</span></button><button type="button" class="pl-ctab-x" data-del="${esc(v.id)}" aria-label="${esc(`Delete the saved view ${v.name}`)}" title="Delete this saved view">${icon('x')}</button></span>`; }).join('');
     const tabs = $$('[data-tab]', tl);
@@ -502,7 +502,7 @@ export async function render(host, { query = {} } = {}) {
     // On the shortlist, say how many pass on a record and how many by exception, with one-click ways to see them apart.
     const sl = viewId === 'shortlist' && !activeCustom ? p.rows.filter(inView.shortlist) : [];
     const excN = sl.filter((r) => isGateException(r.gate)).length;
-    const split = excN ? `<a class="pl-split-a" href="${esc(href('pipeline', null, { view: 'shortlist', gate: 'record' }))}" title="Show only passes on a record"><span class="pl-verdict pass" aria-hidden="true">${icon('check')}</span>${num(sl.length - excN)} on a record</a><a class="pl-split-a" href="${esc(href('pipeline', null, { view: 'shortlist', gate: 'exception' }))}" title="Small first asks with little public record. Show only these."><span class="pl-verdict exc" aria-hidden="true">${icon('minus')}</span>${num(excN)} by exception</a>` : '';
+    const split = excN ? `<a class="pl-split-a" href="${esc(href('pipeline', null, { view: 'shortlist', gate: 'record' }))}" title="Show only passes on a record"><span class="pl-verdict pass" aria-hidden="true">${icon('check')}</span>${num(sl.length - excN)} pass on a record</a><a class="pl-split-a" href="${esc(href('pipeline', null, { view: 'shortlist', gate: 'exception' }))}" title="Small first asks with little public record. Show only these."><span class="pl-verdict exc" aria-hidden="true">${icon('minus')}</span>${num(excN)} pass by exception</a>` : '';
     $('#pl-viewdesc', host).innerHTML = split;
     drawTabs();
     $('#pl-panel', host).setAttribute('aria-labelledby', `pl-tab-${viewId}`);

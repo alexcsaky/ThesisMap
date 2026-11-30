@@ -40,7 +40,7 @@ function cruxImpact(s, cfg) {
   </div>`;
 }
 
-const gateKey = (sp) => `<span class="ov-gkey"><span class="rec">${icon('check')}${num(sp.rec)} on record</span><span class="exc">${icon('minus')}${num(sp.exc)} by exception</span></span>${sp.fail != null ? `<span class="ov-gfail">${icon('x')}${num(sp.fail)} fail</span>` : ''}`;
+const gateKey = (sp) => `<span class="ov-gkey"><span class="rec">${icon('check')}${num(sp.rec)} pass on record</span><span class="exc">${icon('minus')}${num(sp.exc)} pass by exception</span></span>${sp.fail != null ? `<span class="ov-gfail">${icon('x')}${num(sp.fail)} fail</span>` : ''}`;
 
 function page(ov, res, pl, cfg) {
   const c = ov.counts;
@@ -64,7 +64,7 @@ function page(ov, res, pl, cfg) {
 
   return `
   <div class="page-head">
-    <div class="titles ov-titles"><h1>Overview</h1><span class="ov-locked" title="${esc(`First read locked ${fmtDate(s.first_read.at)}`)}">${icon('lock')}Locked</span></div>
+    <div class="titles ov-titles"><h1>Overview</h1><span class="ov-locked" title="${esc(`First read locked ${fmtDate(s.first_read.at)}`)}">${icon('lock')}First read locked</span></div>
     <div class="actions"><button class="btn" data-report title="Markdown report for a funding committee">${icon('file')}Thesis report</button><a class="btn" href="/api/sessions/${esc(s.id)}/export" download="thesismap-${esc(s.id)}.json" title="Export the decision log (JSON)">${icon('download')}Export log</a><a class="btn primary" href="#/pipeline?view=shortlist">${icon('pipeline')}Open shortlist</a></div>
   </div>
 
@@ -86,9 +86,9 @@ function page(ov, res, pl, cfg) {
       <div class="card-head"><h2>Asks against budget</h2></div>
       <div class="card-body">
         ${budget ? budgetChart([
-          { k: 'Shortlist (min)', v: m.shortlist_min_ask, to: href('pipeline', null, { view: 'shortlist' }), t: `Minimum asks of the ${plural(c.shortlist, 'shortlisted option')}` },
-          { k: 'Shortlist (ideal)', v: m.shortlist_ideal_ask, to: href('pipeline', null, { view: 'shortlist' }), soft: true, t: 'Ideal asks of the shortlist' },
-          { k: 'All passing (min)', v: m.passing_min_ask, to: href('pipeline', null, { view: 'passing' }), soft: true, t: `Minimum asks of all ${plural(c.passing_close, 'gate-passing close match', 'gate-passing close matches')}` },
+          { k: 'Shortlist, min asks', v: m.shortlist_min_ask, to: href('pipeline', null, { view: 'shortlist' }), t: `Minimum asks of the ${plural(c.shortlist, 'shortlisted option')}` },
+          { k: 'Shortlist, ideal asks', v: m.shortlist_ideal_ask, to: href('pipeline', null, { view: 'shortlist' }), soft: true, t: 'Ideal asks of the shortlist' },
+          { k: 'All passing, min asks', v: m.passing_min_ask, to: href('pipeline', null, { view: 'passing' }), soft: true, t: `Minimum asks of all ${plural(c.passing_close, 'gate-passing close match', 'gate-passing close matches')}` },
           { k: 'Committed', v: m.committed, to: href('decisions'), committed: true, t: d.fund ? `Your fund decisions: ${plural(d.fund, 'grant')}` : 'No fund decisions yet' },
         ], budget, m.typical_grant) : `<p class="muted small">No budget given.</p>`}
       </div>
@@ -183,7 +183,7 @@ function nextUp(pl) {
   if (!rows.length) return pl ? `<p class="xs muted ov-next-done">${icon('check')}All decided</p>` : '';
   const t = (r) => (r.closes_at ? Date.parse(r.closes_at) : Infinity);
   const next = rows.sort((a, b) => t(a) - t(b) || a.shortlist_rank - b.shortlist_rank).slice(0, 6);
-  return `<div class="ov-next"><h3 class="ov-next-h" title="Undecided on the shortlist, closing soonest first">Next to decide</h3>
+  return `<div class="ov-next"><div class="ov-next-hd"><h3 class="ov-next-h" title="Undecided on the shortlist, closing soonest first">Next to decide</h3><span class="ov-next-cl" aria-hidden="true">Closes in</span></div>
     <ul>${next.map((r) => `<li><a href="${href('pipeline', r.id)}"><span class="ov-next-rank num" title="Shortlist rank ${r.shortlist_rank}">#${r.shortlist_rank}</span><span class="ov-next-t truncate" data-content>${esc(r.title)}</span><span class="ov-next-c xs ${r.closes_at && t(r) - Date.now() < 14 * 864e5 ? 'is-soon' : 'muted'}" title="${esc(r.closes_at ? `Closes ${fmtDate(r.closes_at)}` : 'No deadline')}">${icon('clock')}${r.closes_at ? esc(relTime(r.closes_at).replace(/^in /, '')) : '—'}</span>${icon('chevronRight')}</a></li>`).join('')}</ul></div>`;
 }
 

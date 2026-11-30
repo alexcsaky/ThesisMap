@@ -231,3 +231,10 @@ a.ov-dec-fig:hover { border-color: var(--accent-line); text-decoration: none; }
 .ov-how li svg { color: var(--muted); }
 .ov-how li + li { margin-left: 18px; }
 .ov-how li + li::before { width: 12px; margin-left: -15px; margin-right: 3px; }
+.ov-next-hd { display: grid; grid-template-columns: minmax(0, 1fr) auto 14px; gap: 10px; align-items: baseline; margin-bottom: 2px; }
+.ov-next-hd .ov-next-h { margin: 0; }
+.ov-next-cl { font-size: 12px; color: var(--muted); }
+.ov-gkey { gap: 4px 10px; }
+.ov-brow { grid-template-columns: minmax(0, 150px) minmax(0, 1fr) 92px; }
+.ov-chip { max-width: min(420px, 100%); min-width: 0; }
+.ov-chip .truncate { min-width: 0; }

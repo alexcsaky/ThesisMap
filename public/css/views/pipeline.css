@@ -317,3 +317,11 @@
 .pl-tally { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 0; }
 .pl-tally .badge { cursor: help; }
 .pl-gate { height: auto; }
+.pl-v2 { margin-left: 3px; font-weight: 500; }
+.pl-tabinfo { display: inline-grid; place-items: center; margin-left: 3px; color: var(--faint); }
+.pl-tabinfo svg { width: 12px; height: 12px; }
+.pl-cmp .pl-bexc { background: none; border-style: dashed; }
+.pl-cmp .pl-bres { background: none; }
+.pl-verdict { white-space: nowrap; }
+.pl-table th.c-gate { width: 156px; }
+@media (min-width: 1101px) and (max-width: 1359px) { .pl-table th.c-gate { width: 148px; } .pl-table th.c-addr { width: 16%; } }

@@ -12,7 +12,7 @@ export async function render(host) {
   const pf = r?.portfolio;
   const excLim = cfg?.gate?.small_ask_without_record_usd || 0;
   const head = `<div class="page-head">
-      <div class="titles"><div class="pf-title"><h1>Portfolio</h1><span class="badge outline" title="One way your budget could be spread across gate-passing options: a starting point for your own judgement, not a recommendation to fund">Starting point</span></div></div>
+      <div class="titles"><div class="pf-title"><h1>Portfolio</h1><span class="badge outline" title="A suggested split, not applied">Starting point</span></div></div>
       <div class="actions"><a class="btn" href="${href('pipeline')}">${icon('pipeline')}Open pipeline</a></div>
     </div>`;
 
@@ -86,7 +86,7 @@ export async function render(host) {
             <td class="pf-gate">${it.gate ? (isGateException(it.gate) ? gateBadgeFor(it.gate, true) : it.gate.passed ? `<span class="pf-pass" role="img" aria-label="Passes gate" title="Passes the quality gate on a record">${icon('check')}</span>` : gateBadge(false)) : '<span class="badge neutral">Not ranked</span>'}</td>
             <td class="pf-fit">${fitMeter(it.fit)}</td>
             <td class="pf-others">${othersHtml(it.others_likely)}</td>
-            <td class="num pf-amt"><span class="pf-amt-v">${esc(moneyFull(it.amount))}</span>${it.co_funding_needed ? '<span class="badge outline pf-co" title="The minimum ask is above twice your typical grant, so this amount needs other funders alongside you">Co-funding</span>' : ''}${excLim && isGateException(it.gate) && it.amount > excLim ? `<span class="badge warn pf-co" title="This option passed the gate by exception, which covers first asks of up to ${esc(money(excLim))} from teams with little public record">${icon('warn')}Over ${esc(money(excLim))} exception</span>` : ''}</td>
+            <td class="num pf-amt"><span class="pf-amt-v">${esc(moneyFull(it.amount))}</span>${it.co_funding_needed ? '<span class="badge outline pf-co" title="The minimum ask is above twice your typical grant, so this amount needs other funders alongside you">Co-funding</span>' : ''}${excLim && isGateException(it.gate) && it.amount > excLim ? `<span class="badge warn pf-co" title="This option passed the gate by exception, which covers first asks of up to ${esc(money(excLim))} from teams with little public record">${icon('warn')}Above ${esc(money(excLim))} exception cap</span>` : ''}</td>
           </tr>`).join('') : `<tr><td colspan="6">${emptyState({ ic: 'portfolio', title: 'No gate-passing option fits the budget', body: 'Open the pipeline for the closest matches.' })}</td></tr>`}</tbody>
           ${items.length ? `<tfoot><tr><td class="pf-blank"></td><td colspan="4" class="pf-total-l">Total</td><td class="num pf-total">${esc(moneyFull(pf.allocated))}<span class="pf-amt-s">of ${esc(moneyFull(B))}</span></td></tr></tfoot>` : ''}
         </table>

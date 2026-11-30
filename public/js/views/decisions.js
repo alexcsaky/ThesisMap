@@ -80,7 +80,7 @@ function timelineHtml(events, s) {
 
 const NOT_SHORTLISTED = '<span class="dl-fact muted">not shortlisted</span>';
 function gateBadgeAt(passed, byException) {
-  if (passed && byException) return `<span class="badge warn dl-gexc" title="Passed by exception: a small first ask with little public record">${icon('minus')}Exception</span>`;
+  if (passed && byException) return `<span class="badge warn dl-gexc" title="Passed by exception: a small first ask with little public record">${icon('minus')}Pass · exception</span>`;
   return passed ? `<span class="badge pass">${icon('check')}Passed gate</span>` : `<span class="badge fail">${icon('x')}Failed gate</span>`;
 }
 
@@ -107,7 +107,7 @@ function eventHtml(e, s) {
       const hasEx = e.items.some((x) => 'gate_by_exception' in x);
       const ex = e.items.filter((x) => x.gate_by_exception).length;
       return `<li class="dl-ev">${evNode('shown')}<div class="dl-body">${line('Results shown', e.views > 1 ? `<span class="pill-count" title="${esc(`Viewed ${e.views} times, last ${fmtTime(e.last)}`)}">×${num(e.views)}</span>` : '')}
-        <div class="dl-facts"><span class="dl-fact"><b class="tnum">${num(n)}</b><span class="k">shortlisted</span></span>${hasEx && ex ? `<span class="dl-fact" title="Shortlisted options that pass the gate on a record"><b class="tnum">${num(gp - ex)}</b><span class="k">on a record</span></span><span class="dl-fact" title="Shortlisted options that pass by exception: small first asks with little public record"><b class="tnum">${num(ex)}</b><span class="k">by exception</span></span>` : gp < n ? `<span class="dl-fact" title="Shortlisted options that pass the gate"><b class="tnum">${num(gp)}</b><span class="k">of them pass gate</span></span>` : ''}</div>
+        <div class="dl-facts"><span class="dl-fact"><b class="tnum">${num(n)}</b><span class="k">shortlisted</span></span>${hasEx && ex ? `<span class="dl-fact" title="Shortlisted options that pass the gate on a record"><b class="tnum">${num(gp - ex)}</b><span class="k">pass on a record</span></span><span class="dl-fact" title="Shortlisted options that pass by exception: small first asks with little public record"><b class="tnum">${num(ex)}</b><span class="k">pass by exception</span></span>` : gp < n ? `<span class="dl-fact" title="Shortlisted options that pass the gate"><b class="tnum">${num(gp)}</b><span class="k">of them pass gate</span></span>` : ''}</div>
         ${e.fallback ? `<div class="dl-fb">${icon('warn')}<span><b>Fallback.</b> Possibly low quality, but the only close match.</span></div>` : ''}</div></li>`;
     }
     case 'filter_removed': {
