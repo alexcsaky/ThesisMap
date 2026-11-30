@@ -16,6 +16,7 @@ export const FONT = {
   word: '400 16.5px "Newsreader Variable", Georgia, serif',
   label: '600 14px "Inter Variable", system-ui, sans-serif',
   step: '500 13px "Inter Variable", system-ui, sans-serif',
+  ownStep: '400 14.5px "Newsreader Variable", Georgia, serif',
   opt: '600 13.5px "Inter Variable", system-ui, sans-serif',
   read: 'italic 400 15px "Newsreader Variable", Georgia, serif',
   gap: '600 13px "Inter Variable", system-ui, sans-serif',
@@ -81,14 +82,16 @@ export function layout(p) {
     let sy = ty;
     for (const s of steps) {
       const isFocus = p.focus && p.focus.template === s.template && p.focus.step === s.step;
-      const lines = wrapText(s.text, FONT.step, B.steps.w - 48);
+      // the funder's own chain is their sentences: show them whole, in the face used for their words
+      const own = s.template === 'own-chain';
+      const lines = wrapText(own ? s.description || s.text : s.text, own ? FONT.ownStep : FONT.step, B.steps.w - 48);
       const disputed = DISPUTED.has(s.state);
       const hasState = (s.state && s.state !== 'unanswered') || (results?.gaps || []).some((g) => `s:${g.template}:${g.step}` === s.id);
       let h = 14 + lines.length * 17 + (hasState || isFocus ? 18 : 0) + 12;
       if (isFocus) h += 58; // room for the two routes of the fork
       h = Math.max(h, 44);
-      const labelW = Math.max(...lines.map((l) => textWidth(l, FONT.step)));
-      const sn = put({ id: s.id, kind: 'step', band: 'steps', x: B.steps.x, y: sy, w: B.steps.w, h, lines, labelW, data: s, template: s.template, disputed, focus: isFocus });
+      const labelW = Math.max(...lines.map((l) => textWidth(l, own ? FONT.ownStep : FONT.step)));
+      const sn = put({ id: s.id, kind: 'step', band: 'steps', x: B.steps.x, y: sy, w: B.steps.w, h, lines, labelW, own, data: s, template: s.template, disputed, focus: isFocus });
       stepNodes.push(sn);
       sy += h + 6;
     }

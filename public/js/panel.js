@@ -170,8 +170,8 @@ export function stepHtml(state, n) {
   const canFlip = !!state.results && s.state && s.state !== 'unanswered';
   return `<article class="sheet step-sheet" style="--tm:${tmColour(s.template)}">
     <div class="sh-k"><span class="mk-sw" style="background:${tmColour(s.template)}" aria-hidden="true"></span>Step in ${esc(t?.name || s.template)}</div>
-    <h2 class="sh-title">${esc(s.text)}</h2>
-    <p class="sh-sub">${esc(step?.description || s.description || '')}</p>
+    ${s.template === 'own-chain' ? `<blockquote class="said big">${esc(s.description || s.text)}</blockquote><p class="sec-note">A step in your own chain, in your own words.</p>` : `<h2 class="sh-title">${esc(s.text)}</h2>
+    <p class="sh-sub">${esc(step?.description || s.description || '')}</p>`}
     <section class="sec"><h3>Your position</h3>
       ${words.length ? words.map((w) => `<blockquote class="said"><span class="said-k">${esc(KIND_LABEL[w.kind] || w.kind)} · ${esc(clock(w.at))}</span>${esc(w.text)}</blockquote>`).join('') : '<p class="empty">You were not asked about this step.</p>'}
       ${inf.length ? `<div class="infer-k">Tool inference</div><ul class="sum-inf">${inf.map((i) => `<li>${esc(i.text)}${i.method ? ` <span class="muted">(${esc(i.method)})</span>` : ''}</li>`).join('')}</ul>` : ''}

@@ -213,6 +213,7 @@ body[data-demo="running"] #btn-demo { color: var(--pass); }
 .node.step .station-std { fill: var(--ground); stroke: var(--ink-3); stroke-width: 1.2; }
 .node.step .s-label { font: 500 13px var(--sans) !important; fill: var(--ink) !important; }
 .node.step.st-unanswered .s-label { fill: var(--ink-2) !important; }
+.node.step .s-label.own { font: 400 14.5px var(--serif) !important; fill: var(--ink) !important; }
 .node.step .s-state { font: 650 9.5px var(--sans) !important; letter-spacing: .08em; fill: var(--ink-3) !important; }
 .node.step.disputed .s-state { fill: var(--ink) !important; }
 .node.step.disputed .station { stroke-width: 4; }

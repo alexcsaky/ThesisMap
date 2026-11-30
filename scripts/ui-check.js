@@ -171,6 +171,24 @@ const STAGES = [
   ['06-summary', (s) => s.stage === 'summary'],
   ['07-first-read', (s) => s.stage === 'first_read'],
 ];
+// A funder who rejects every suggested threat model and keeps their own chain, through to results.
+async function ownChainSession() {
+  let s = await api('/api/sessions', {});
+  const say = async (b) => { s = await api(`/api/sessions/${s.id}/reply`, b); };
+  await say({ text: 'I want democratic institutions to keep real control over decisions as AI spreads through government.' });
+  await say({ text: 'First, agencies quietly automate decisions to save money. Then nobody inside understands the systems well enough to overrule them. Finally elections stop mattering because the real choices are made by software.' });
+  await say({ choice: 'skip' });
+  await say({ choice: 'own_chain', statuses: {} });
+  for (let i = 0; i < 10 && s.stage === 'crux'; i++) await say({ choice: 'skip' });
+  if (s.stage === 'past') await say({ choice: 'skip' });
+  await say({ text: '$20k to $80k, usually $30k' });
+  await say({ choice: 'skip' });
+  await say({ choice: 'skip' });
+  await say({ choice: 'ok' });
+  await say({ text: 'Policy research on public-sector AI procurement, about $30k.' });
+  if (s.stage !== 'results') throw new Error(`own-chain session stuck at ${s.stage}`);
+  return s.id;
+}
 async function stageShots(browser, resultsId) {
   const sessions = {};
   for (const [name, stop] of STAGES) sessions[name] = (await sessionAt(stop)).id;
@@ -244,6 +262,13 @@ async function stageShots(browser, resultsId) {
       await shot(page, `${name}-${c.tag}`);
       await noSideways(page, `${c.tag} ${name}`);
       await page.keyboard.press('Escape');
+    }
+    if (c.tag === 'desktop-light') {
+      await page.goto(`${BASE}/?session=${await ownChainSession()}`);
+      await ready(page);
+      await page.waitForTimeout(1600);
+      await shot(page, `18-own-chain-${c.tag}`);
+      if (!(await page.locator('.node.step .s-label.own').count())) problems.push('[own chain] steps not shown in the funder\'s words');
     }
     await ctx.close();
     log(`shots: ${c.tag} done`);

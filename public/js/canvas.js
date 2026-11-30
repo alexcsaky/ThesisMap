@@ -247,7 +247,7 @@ function nodeHtml(n, ctx) {
       return `<rect class="hit" x="0" y="0" width="${w}" height="${h}" rx="8"/>
         <circle class="station" cx="${sx}" cy="22" r="7" style="stroke:${tmColour(n.template)}"/>
         ${n.disputed ? `<circle class="station-std" cx="16" cy="22" r="3.2"/>` : ''}
-        <text class="s-label" x="44" y="${ly}">${tspans(n.lines, 44, 17)}</text>
+        <text class="s-label${n.own ? ' own' : ''}" x="44" y="${ly}">${tspans(n.lines, 44, 17)}</text>
         ${state || gapHere ? `<text class="s-state" x="44" y="${ly + n.lines.length * 17 + 4}">${state ? esc(state.toUpperCase()) : ''}${gapHere ? `<tspan class="s-gap">${state ? ' · ' : ''}GAP HERE</tspan>` : ''}</text>` : ''}
         ${fork}`;
     }
