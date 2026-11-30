@@ -28,6 +28,17 @@ function rfpBody(text) {
   }).join('');
 }
 
+// Co-authors of one paper share a basis and a source: show them together, once.
+function groupPeople(people) {
+  const groups = [];
+  for (const p of people) {
+    const key = `${p.basis}|${p.source_url}`;
+    const g = groups.find((x) => x.key === key);
+    if (g) g.people.push(p); else groups.push({ key, basis: p.basis, source_url: p.source_url, kind: p.kind, people: [p] });
+  }
+  return groups;
+}
+
 export async function render(host, { query }) {
   const r = await getResults();
   const ov = await getOverview().catch(() => null);
@@ -124,9 +135,12 @@ export async function render(host, { query }) {
       <section class="gp-sec" aria-labelledby="gp-people-h">
         <div class="gp-sec-h"><h3 id="gp-people-h">People and groups to consider</h3></div>
         <div class="gp-sugg">${icon('info')}<span><b>Suggestions for you to check.</b> Public, professional information only, each with its source. No contact details.</span></div>
-        ${g.people?.length ? `<ul class="gp-people">${g.people.map((p) => `<li class="gp-person">
-            <span class="gp-av" aria-hidden="true">${esc(initials(p.name))}</span>
-            <div class="gp-person-b"><div class="gp-person-n">${esc(p.name)}${p.kind ? `<span class="gp-person-k">${esc(p.kind)}</span>` : ''}</div><p class="gp-person-basis" title="${esc(p.basis)}">${esc(p.basis)}</p>${srcLink(p.source_url, 'Source')}</div>
+        ${g.people?.length ? `<ul class="gp-people">${groupPeople(g.people).map((grp) => grp.people.length > 1 ? `<li class="gp-person gp-group">
+            <span class="gp-av" aria-hidden="true">${esc(String(grp.people.length))}</span>
+            <div class="gp-person-b"><div class="gp-person-n">${grp.people.map((p) => esc(p.name)).join(', ')}${grp.kind ? `<span class="gp-person-k">${esc(grp.kind)}s</span>` : ''}</div><p class="gp-person-basis full">${esc(String(grp.basis || '').replace(/^Author of /, 'Authors of '))}</p>${srcLink(grp.source_url, 'Source')}</div>
+          </li>` : `<li class="gp-person">
+            <span class="gp-av" aria-hidden="true">${esc(initials(grp.people[0].name))}</span>
+            <div class="gp-person-b"><div class="gp-person-n">${esc(grp.people[0].name)}${grp.kind ? `<span class="gp-person-k">${esc(grp.kind)}</span>` : ''}</div><p class="gp-person-basis full">${esc(grp.basis)}</p>${srcLink(grp.source_url, 'Source')}</div>
           </li>`).join('')}</ul>` : '<p class="gp-muted">None found in public sources.</p>'}
       </section>
 

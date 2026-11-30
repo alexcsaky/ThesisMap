@@ -100,3 +100,6 @@
 .gp-rfp-foot svg { width: 13px; height: 13px; flex: none; }
 
 @media (max-width: 700px) { .gp-head, .gp-sec { padding-left: 16px; padding-right: 16px; } .gp-head h2 { font-size: 18px; line-height: 25px; } }
+.gp-person-basis.full { -webkit-line-clamp: unset; display: block; }
+.gp-group { grid-column: 1 / -1; }
+.gp-group .gp-av { background: var(--accent-soft); color: var(--accent-ink); }
