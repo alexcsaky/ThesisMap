@@ -12,10 +12,11 @@ The map is the whole product. The funder's own sentences sit on the left of one 
 git checkout claude/overnight-c1-atlas
 npm install
 npm start            # http://localhost:3000, no key needed
-npm run ui-check     # optional: plays the demo persona through the UI, saves screenshots (about 4 minutes)
 ```
 
-Checked at 06:27 PST on a fresh clone of the pushed branch: `npm test` 33 pass, `ui-check --quick` PASS.
+Optional check, in a second terminal while `npm start` runs with the Claude key unset: `npm run ui-check` plays the demo persona through the UI and saves the screenshots (about 4 minutes). It needs Playwright with Chromium installed (`npm install --no-save playwright && npx playwright install chromium`); Playwright is not a dependency of the app.
+
+Checked at 06:27 PST on a fresh clone of the pushed branch: `npm test` 33 pass, `npm run ui-check -- --quick` passed (stage screenshots only).
 
 ## What to look at first
 
@@ -30,10 +31,10 @@ Checked at 06:27 PST on a fresh clone of the pushed branch: `npm test` 33 pass, 
 3. **The funder marks the models.** The steps unfold as transit lines.
 4. **Moment two: the crux fork.** The step under discussion forks on the map: "Standard · Joe Carlsmith" against "Yours". The dock shows the standard route and its source beside "The question for you". When the funder differs, the pushback quotes a known version of their position and who argues it, and their lane turns solid. From then on the step reads "You differ · reason given" in red.
 5. **Moment three: the reveal.** Sealing the first read closes a lock. Only then do the routes draw themselves from the stations to groups of real, open options, each wearing its gate mark (a filled tick, or a dashed cross for failures shown for contrast). The sealed first read heads the options with "Both / Tool adds / Only you". Hatched "empty ground" and "gap here" mark where nothing fundable exists.
-6. **Read a pass honestly.** Several cards say "track record waived: small first ask" or "track record from tool research, not verified". This is the product separating verified from claimed. Open **Benchmark Reporting Census** (option 2). The sheet starts with "Your route here" (the funder's phrases, threat model, step), then the gate with every check and what it counted, then fit with its paths lit on the map, then each claim with its status and source. Fund it at 40k with a reason. A route strip along the foot of the map spells out the same chain.
+6. **Read a pass honestly.** Several cards say "track record waived: small first ask" or "track record from tool research, not verified". This is the product separating verified from claimed. Open **Benchmark Reporting Census** (second in the shortlist). The sheet starts with "Your route here" (the funder's phrases, threat model, step), then the gate with every check and what it counted, then fit with its paths lit on the map, then each claim with its status and source. Fund it at $40k and type a short reason. A route strip along the foot of the map spells out the same chain.
 7. **Flip the crux.** Click the red "You differ" step and press **Flip this crux and re-flow the map**. The engine re-ranks every open option: cards wear "↑ 4 places", "↓ 2 places" or "new in preview", and nothing is saved. Press **Return to your view**.
-8. **Lenses:** Money (each ask on one scale, the portfolio flowing along the routes, the budget meter), Evidence (verified, supported, only claimed), Gaps (each gap with a plan and suggested people to check), Decisions.
-9. **Rail:** Log (export the session's decision log), Data (connections, private uploads shown on the map with "your data · local"), Evaluate (the back-test, tied back to the map: how many shortlisted options pass only because their ask is small, with a button to show them).
+8. **Lenses** (the switcher above the map): Money (each ask on one scale, the portfolio flowing along the routes, the budget meter), Evidence (verified, supported, only claimed), Gaps (each gap with a plan and suggested people to check), Decisions.
+9. **Rail** (the column of buttons on the left edge, where Demo and Stop sit): Log (export the session's decision log), Data (connections, private uploads shown on the map with "your data · local"), Evaluate (the back-test, tied back to the map: how many shortlisted options pass only because their ask is small, with a button to show them).
 
 ## What changed in the engine (additive only)
 
@@ -51,7 +52,7 @@ Checked at 06:27 PST on a fresh clone of the pushed branch: `npm test` 33 pass, 
 
 ## Known issues (honest list)
 
-- **The engine's ranking shows through.** Fit is keyword-based, so the persona's shortlist clusters at fit 84 to 89. It also includes off-topic listings, such as an animal-welfare paper and a clinical-LLM benchmark, because their text mentions evaluations. About half of the shortlisted options (8 or 9 of 15 in the persona runs) pass the gate only through the small-ask rule. Ties are not broken on evidence, so the persona's top option (fit 89, nothing verified, track record waived for a small first ask) ranks above an equally fitting option with supported claims, and the portfolio proposes $40k for it, above the $10k that earned the waiver. The Atlas shows all of this plainly ("track record waived: small first ask"; Evaluate, "On your map"); it does not hide it. Fixing it is engine work (STATUS "In progress" 4).
+- **The engine's ranking shows through.** Fit is keyword-based, so the persona's shortlist clusters at fit 84 to 89. It also includes off-topic listings, such as an animal-welfare paper and a clinical-LLM benchmark, because their text mentions evaluations. About half of the shortlisted options (8 or 9 of 15 in the persona runs) pass the gate only through the small-ask rule. Ties are not broken on evidence, so the persona's top option (fit 89, nothing verified, track record waived for a small first ask) ranks above an equally fitting option with supported claims, and the portfolio proposes $40k for it, above the $10k that earned the waiver. The Atlas shows all of this plainly ("track record waived: small first ask"; Evaluate, "On your map"); it does not hide it. Fixing it is engine work (STATUS: "In progress" 4 for fit; "Waiting on Alex" F for ties and caps).
 - **Engine wording.** `src/ranking.js` calls claims supported by tool research "verified signals" in the track-record check's reason. The Atlas relabels them ("supported by tool research, not verified") and lists what was counted. Other front ends would show the engine's wording (STATUS, Waiting on Alex E).
 - **Disputed steps often have no options of their own.** Options are grouped by the step that contributes most to their fit, which is usually one the funder agrees with. A dispute shows as a red label and a forked station, and its effect appears through the what-if preview, not as its own group of options.
 - **Pushback can quote a position that points the other way.** The engine picks a "known departure" by keyword. For the persona, who differs by being *more* worried (scheming emerges gradually), it quotes a sceptical position (the counting argument). The dock now says the quoted position may not be the funder's. A better match is engine work in `src/elicitation.js` (`pickDeparture`).
