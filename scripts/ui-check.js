@@ -105,6 +105,12 @@ async function main() {
     const briefUrl = page.url().split('#')[0];
     const briefId = briefUrl.split('/brief/')[1];
     log('demo persona reached the brief', briefId);
+    // The walkthrough follows the demo script: title page, summary, the funder's words, departures.
+    const glide = async (sel, ms) => { if (!VIDEO) return; await page.evaluate((q) => document.querySelector(q)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), sel); await page.waitForTimeout(ms); };
+    if (VIDEO) await page.waitForTimeout(3500);
+    await glide('#twomin', 4000);
+    await glide('#s1', 2500);
+    await glide('#s3', 3500);
 
     // Interact as the demo script does: trace a disputed step on the map, then open the evidence and decide
     // on the first profile with a verified record.
@@ -146,6 +152,9 @@ async function main() {
     }
     await scrollTo(page, '#s7');
     if (VIDEO) await page.waitForTimeout(2500);
+    await glide('#fig-3', 3000);
+    await glide('#s8', 2500);
+    await glide('#appendix', 2500);
     const appendixRows = await page.$$eval('#appendix table.data tbody tr', (r) => r.length);
     if (appendixRows < 2) problems.push(`appendix shows ${appendixRows} decision rows, expected 2`);
     const railText = await page.textContent('#rail-decisions');
