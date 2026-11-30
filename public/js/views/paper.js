@@ -86,7 +86,7 @@ function repsHtml(x, fn) {
   // most telling research verdict), so the summary is a fair sample, not only the verified rows.
   const row = (a, b, c, keep = false) => `<tr${keep ? ' class="brief-keep"' : ''}><td data-l="Representation"><span class="rep-t">${a}</span></td><td data-l="Status">${b}</td><td data-l="Source">${c}</td></tr>`;
   let nRec = 0, nClaim = 0;
-  for (const v of rec) rows.push(row(`${esc(v.text)}${v.verified_by ? `<span class="sub">${esc(v.verified_by)}${v.kind === 'origin' ? ' · provenance, not counted as a track record' : ''}</span>` : ''}`, statusMark(v.status), o.private ? `Your records${fn.ref(v.source_url, 'Your records')}` : `Platform record${fn.ref(v.source_url, 'Platform record')}`, v.kind !== 'origin' && nRec++ < 2));
+  for (const v of rec) rows.push(row(`${esc(v.text)}${v.verified_by ? `<span class="sub">${esc(v.verified_by)}${v.kind === 'origin' ? ' · provenance, not counted as a track record' : ''}${sameProject(v, o) ? ' · funding to this same project' : ''}</span>` : ''}`, statusMark(v.status), o.private ? `Your records${fn.ref(v.source_url, 'Your records')}` : `Platform record${fn.ref(v.source_url, 'Platform record')}`, v.kind !== 'origin' && nRec++ < 2));
   for (const c of (o.claims || []).filter((c) => hasText(c.text))) rows.push(row(`<b>${esc(c.label)}.</b> ${esc(unmd(c.text))}`, claimedMark(), `Application${fn.ref(c.source_url, `Application on ${o.source_label}`)}`, nClaim++ < 1));
   const R = x.research;
   const RANK = { contradicted: 0, supported: 1, 'partly supported': 2, 'not found': 3, 'could not check': 4 };
@@ -123,6 +123,8 @@ function risksOf(x) {
     const big = Math.max(pfAmt || 0, decAmt || 0);
     if (min && big > min) out.push(`<b>Diligence tested the minimum ask (${money(min)}), not the amount on the table.</b> ${pfAmt ? `The proposed allocation is ${money(pfAmt)}` : ''}${pfAmt && decAmt ? ' and ' : ''}${decAmt ? `the minuted decision is ${money(decAmt)}` : ''}${limit && big > limit ? `; at that size the small-ask waiver (up to ${money(limit)}) would not apply` : ''}.`);
   }
+  const same = [...(o.signals?.prior_grants || []), ...(o.signals?.platform_funding || [])].filter((v) => v.status === 'verified' && sameProject(v, o));
+  if (same.length) out.push(`<b>Already funded for this same project.</b> ${same.map((v) => esc(v.text)).join('; ')}. It counts towards the track record and the ask ratio here; check what the new money adds, and whether that funder is likely to continue.`);
   if (x.fallback) out.push('<b>Possibly low quality, but the only close match.</b> Nothing that fits the mandate passed diligence.');
   if (g.little_public_record) out.push('<b>Little public record.</b> No organisation or cited bodies could be checked by an external reliability service.');
   const t = x.research?.claims?.tally;
@@ -158,10 +160,10 @@ function changeHtml(x) {
   const scen = R.sensitivity?.items?.[x.id] ? { labels: R.sensitivity.scenarios.map((v) => v.label), changes: R.sensitivity.items[x.id] }
     : x.sensitivity ? { labels: x.sensitivity.scenarios.map((v) => v.label), changes: x.sensitivity.changes } : null;
   const drop = state.config?.portfolio?.robustness_drop ?? 0.3;
-  const table = scen?.changes?.length ? `<div class="table-wrap"><table class="ledger stack"><thead><tr><th>If this belief in the mandate is wrong</th><th class="r">Fit</th><th class="r">Change</th><th>Result</th></tr></thead><tbody>${scen.labels.map((label, k) => {
+  const table = scen?.changes?.length ? `<div class="table-wrap"><table class="ledger stack"><thead><tr><th>If this belief in the mandate is wrong</th><th class="r">Fit</th><th class="r">Change</th><th>Result</th></tr></thead><tbody>${scen.labels.map((label, k) => ({ label, k, n: (portfolio()?.scenarios || []).findIndex((v) => v.label === label) })).sort((x, y) => (x.n < 0 ? 99 : x.n) - (y.n < 0 ? 99 : y.n)).map(({ label, k, n }) => {
     const c = scen.changes[k];
     const a = Math.round(c.from * 100), b = Math.round(c.to * 100);
-    return `<tr${c.weakens ? ' class="weak"' : ''}><td data-l="Scenario">${esc(scenarioLabel(label).replace(/^If you are wrong/, 'Wrong').replace(/^If /, '').replace(/^./, (ch) => ch.toUpperCase()))}</td><td data-l="Fit" class="r num nowrap">${a} → ${b}</td><td data-l="Change" class="r num">${b === a ? '0' : `${b > a ? '+' : '−'}${Math.abs(b - a)}`}</td><td data-l="Result">${c.weakens ? '<b style="color:var(--fail)">weakens</b>' : 'holds'}</td></tr>`;
+    return `<tr${c.weakens ? ' class="weak"' : ''}><td data-l="Scenario">${n >= 0 ? `<span class="muted num">S${n + 1}</span> ` : ''}${esc(scenarioLabel(label).replace(/^If you are wrong/, 'Wrong').replace(/^If /, '').replace(/^./, (ch) => ch.toUpperCase()))}</td><td data-l="Fit" class="r num nowrap">${a} → ${b}</td><td data-l="Change" class="r num">${b === a ? '0' : `${b > a ? '+' : '−'}${Math.abs(b - a)}`}</td><td data-l="Result">${c.weakens ? '<b style="color:var(--fail)">weakens</b>' : 'holds'}</td></tr>`;
   }).join('')}</tbody></table></div>
     <p class="plain" style="margin-top:6px">Each belief reversed in turn and the fit re-scored; it weakens if fit falls by ${Math.round(drop * 100)}% or more. A rise means a step the mandate discounted counts for more once that belief is reversed.${inAlloc ? ' This opportunity is in the proposed allocation, so these are the same results as the stress-test grid in section 05.' : ''}</p>` : '<p class="empty-line">The mandate took no positions on the challenges, so there is nothing to reverse.</p>';
   const tmpl = new Set(x.fit.paths.map((p) => p.template));
@@ -399,4 +401,12 @@ async function startResearch(id) {
       emit('research');
     }
   }, 4000);
+}
+
+// A verified grant whose record names this same project (by title): money already received for this work, not a
+// separate track record.
+function sameProject(v, o) {
+  const n = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const title = n(o.title);
+  return title.length > 12 && v.kind !== 'origin' && n(v.text).includes(title);
 }

@@ -1,7 +1,8 @@
 // 08 Track record: how well the tool has judged. Back-test of the quality gate on historical Manifund grants,
 // where funders overrode the tool, a blind comparison with experienced grantmakers, and a plain chat model.
 // Every number comes from GET /api/eval; nothing here is computed beyond simple ratios of those counts.
-import { $, esc, link, dateTime, plural, api, skeleton , decisionName } from '../util.js';
+import { $, esc, link, dateTime, plural, api, skeleton , decisionName, money, gateLabel } from '../util.js';
+import { state, portfolio } from '../state.js';
 
 let el = null;
 let token = 0;
@@ -127,6 +128,7 @@ function backtestHtml(b) {
       <div><div class="k">Labelled grants</div><div class="v">${known}</div><div class="s">of ${c.funded_ai_safety_grants ?? '—'} funded; ${c.in_progress ?? 0} still in progress</div></div>
     </div>
     ${sigSentence(b)}
+    ${untestedHtml(b, base)}
     <div class="tabs" role="tablist" aria-label="Back-test view">
       <button type="button" role="tab" id="rec-tab-chart" aria-selected="true" aria-controls="rec-pane-chart">Chart</button>
       <button type="button" role="tab" id="rec-tab-table" aria-selected="false" aria-controls="rec-pane-table" tabindex="-1">Table</button>
@@ -242,4 +244,15 @@ function wire() {
     msg.textContent = ratingsMsg;
     setTimeout(() => { if (location.hash.startsWith('#/record') && $('#ratings-msg')) render(el); }, 800);
   });
+}
+
+// What the back-test does not test: the gate in use also passes small asks without a verified record (the small-ask
+// waiver) and track records resting only on tool research. Say so, with the back-test's own figure for small asks
+// that had no record, and how much of this session's allocation rests on those routes.
+function untestedHtml(b, base) {
+  const small = b.by_gate_within_ask?.['<10k']?.fail;
+  const pf = state.results ? portfolio() : null;
+  const routes = pf?.items?.filter((i) => { const it = state.results.shortlist.find((y) => y.id === i.id); const g = it && gateLabel(it.gate); return g && (g.cls === 'unknown' || g.basis === 'research'); }) || [];
+  const amt = routes.reduce((a, i) => a + i.amount, 0);
+  return `<div class="banner" style="margin-top:12px"><b>What this back-test does not cover.</b> It rebuilds the gate from verified records only. The gate in use also passes small asks (up to ${money(state.config?.gate?.small_ask_without_record_usd)}) with no verified record, and track records that rest only on tool research.${small?.n ? ` In the same history, small asks that failed the record-based gate delivered ${small.delivered} of ${small.n} (${pc(small.rate)}), against a base rate of ${pc(base)}: no better than average, so those passes rest on the small stake, not on evidence.` : ''}${pf && routes.length ? ` In this session's proposed allocation, ${money(amt)} of ${money(pf.allocated)} (${pc(amt / Math.max(1, pf.allocated))}) goes to ${plural(routes.length, 'grant')} that passed by those routes.` : ''}</div>`;
 }
