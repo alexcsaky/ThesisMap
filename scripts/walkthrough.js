@@ -74,6 +74,19 @@ async function main() {
   await sleep(800);
   await page.click('[data-decide="fund"]');
   await sleep(2500);
+  // What "One-page summary (A4)" prints: the same paper in print layout, shown for a few seconds (a print dialog
+  // cannot be recorded).
+  await page.evaluate(() => {
+    document.body.classList.add('print-brief');
+    const st = document.createElement('style'); st.id = 'walk-sheet'; // an A4 sheet on a grey desk, for the video only
+    st.textContent = 'html{background:#6b6b6b!important} body{width:794px;min-height:1123px;margin:24px auto!important;padding:40px 48px!important;background:#fff!important;box-shadow:0 4px 30px rgba(0,0,0,.4);box-sizing:border-box}';
+    document.head.append(st); window.scrollTo(0, 0);
+  });
+  await page.emulateMedia({ media: 'print' });
+  await sleep(4000);
+  await scrollBy(500, 3000);
+  await page.emulateMedia({ media: null });
+  await page.evaluate(() => { document.body.classList.remove('print-brief'); document.getElementById('walk-sheet')?.remove(); });
   await go('#/allocation', 3000);
   await page.click('.scen-picker button');
   await sleep(4500);
