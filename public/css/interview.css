@@ -42,7 +42,7 @@
 
 /* Live question */
 .iv-pages:empty + .iv-current { border-top: 0; margin-top: 0; padding-top: .6rem; }
-.iv-current { margin-top: 2.4rem; padding-top: 2rem; border-top: 1px solid var(--rule); scroll-margin-bottom: 2rem; min-height: 40vh; }
+.iv-current { margin-top: 2.4rem; padding-top: 2rem; border-top: 1px solid var(--rule); scroll-margin-top: 7.5rem; min-height: calc(100vh - 9rem); }
 .iv-live, .iv-ready { animation: viewin .45s var(--ease) both; }
 .iv-live.is-sending, .sealed.is-sending { opacity: .6; transition: opacity .2s; }
 .iv-qbig { font-size: var(--fs-2xl); font-weight: 500; line-height: 1.22; letter-spacing: -.012em; margin: .4rem 0 1.2rem; max-width: 38rem; }

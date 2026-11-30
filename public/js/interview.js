@@ -77,7 +77,7 @@ function draw({ initial = false } = {}) {
   if (!initial || started) {
     const cur = $('#iv-current', root);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    requestAnimationFrame(() => cur.scrollIntoView({ behavior: reduce || initial ? 'auto' : 'smooth', block: 'end' }));
+    requestAnimationFrame(() => cur.scrollIntoView({ behavior: reduce || initial ? 'auto' : 'smooth', block: 'start' }));
   }
   if (!state.demo) $('#iv-input', root)?.focus({ preventScroll: true });
 }
@@ -240,7 +240,7 @@ function summaryHtml(s) {
 
 function inferencesHtml(s) {
   if (!s.inferences.length) return '<p class="faint small sans">None yet. They appear here as the tool reads your answers.</p>';
-  return s.inferences.map((i) => `<div class="inference"><span class="label">${esc(i.label)}</span>${esc(i.text)}${i.phrases?.length ? `<br><span class="faint">On your words: ${i.phrases.map((p) => q(p)).join(', ')}</span>` : ''}</div>`).join('');
+  return s.inferences.map((i) => `<div class="inference"><span class="label">${esc(i.label)}</span>${ty(i.text)}${i.phrases?.length ? `<br><span class="faint">On your words: ${i.phrases.map((p) => q(p)).join(', ')}</span>` : ''}</div>`).join('');
 }
 
 // ---------- events ----------

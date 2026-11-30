@@ -67,9 +67,12 @@ export async function renderBrief(main, id) {
         ${section('appendix', 'A', SECTIONS[9][1], '')}
       </article>
     </div>
-  </div>`;
+  </div>
+  <div class="brief-bar" role="region" aria-label="Brief tools"><a href="#contents" class="bb-link">Contents</a><span class="bb-dec" id="bb-dec">No decisions yet</span><button type="button" class="btn small" id="btn-print-2">Save as PDF</button></div>
+`;
   wireRail();
   $('#btn-print').addEventListener('click', () => window.print());
+  $('#btn-print-2').addEventListener('click', () => window.print());
   setRunningHead(s);
 
   // Results, config and evaluation arrive in parallel; each section fills as soon as it can.
@@ -144,7 +147,7 @@ function setRunningHead(s) {
 }
 
 function contentsBlock() {
-  return `<nav class="contents-block" aria-label="Contents of this brief"><p class="kicker">Contents</p><ol>${SECTIONS.map(([sid, t], i) => `<li><a href="#${sid}"><span class="n">${sid === 'appendix' ? 'A' : i + 1}</span><span class="t">${esc(t)}</span></a></li>`).join('')}</ol></nav>`;
+  return `<nav class="contents-block" id="contents" aria-label="Contents of this brief"><p class="kicker">Contents</p><ol>${SECTIONS.map(([sid, t], i) => `<li><a href="#${sid}"><span class="n">${sid === 'appendix' ? 'A' : i + 1}</span><span class="t">${esc(t)}</span></a></li>`).join('')}</ol></nav>`;
 }
 
 // ---------- in two minutes ----------
@@ -374,6 +377,7 @@ export function refreshDecisions() {
   let committed = 0;
   for (const d of latest.values()) { counts[d.decision] = (counts[d.decision] || 0) + 1; if (d.decision === 'fund' && d.amount) committed += d.amount; }
   const budget = s.funder.money.total_budget;
+  $('#bb-dec').innerHTML = latest.size ? `<b>${counts.fund}</b> fund · <b>${counts.maybe}</b> maybe · <b>${counts.pass}</b> pass${committed ? ` · ${money(committed)}` : ''} · <a href="#appendix">log</a>` : 'No decisions yet';
   $('#rail-decisions').innerHTML = `<p class="kicker">Decisions so far</p>${latest.size ? `<p class="rd-line"><b>${counts.fund}</b> fund · <b>${counts.maybe}</b> maybe · <b>${counts.pass}</b> pass</p>
     ${committed ? `<p class="rd-line">${money(committed)} committed${budget ? ` of ${money(budget)}` : ''}</p><div class="rd-bar" aria-hidden="true"><span style="width:${Math.min(100, Math.round((100 * committed) / (budget || committed)))}%"></span></div>` : ''}
     <a href="#appendix" class="small sans">The decision log</a>` : '<p class="rd-line faint">None yet. Decide in the margin of any profile.</p>'}`;

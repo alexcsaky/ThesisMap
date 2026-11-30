@@ -58,6 +58,19 @@ async function personaTo(stage) {
   return s;
 }
 
+// Advance until the latest tool turn satisfies a test (for the crux pushback, which has no stage of its own).
+async function personaUntil(test) {
+  let s = await api('/api/sessions', { persona: 'demo' });
+  for (let k = 0; k < 40 && s.stage !== 'results'; k++) {
+    const last = [...s.turns].reverse().find((t) => t.role === 'tool');
+    if (test(last, s)) break;
+    const inp = await api(`/api/sessions/${s.id}/persona-next`);
+    if (inp.done) break;
+    s = await api(`/api/sessions/${s.id}/reply`, inp);
+  }
+  return s;
+}
+
 async function shot(page, name, opts = {}) {
   const file = join(SHOTS, `${name}.png`);
   if (opts.el) { const el = await page.$(opts.el); if (el) { await el.scrollIntoViewIfNeeded(); await el.screenshot({ path: file }); return; } problems.push(`missing element for shot ${name}: ${opts.el}`); }
@@ -148,7 +161,10 @@ async function main() {
     }
 
     // ---------- 2. Screens in demo order, every size and theme ----------
+    const confirm = await personaTo('confirm');
     const crux = await personaTo('crux');
+    const pushback = await personaUntil((t) => t?.sub === 'challenge');
+    const summary = await personaTo('summary');
     const sealed = await personaTo('first_read');
     const combos = QUICK ? [['desktop', 'light']] : [['desktop', 'light'], ['desktop', 'dark'], ['phone', 'light'], ['phone', 'dark']];
     for (const [dev, theme] of combos) {
@@ -160,9 +176,18 @@ async function main() {
       const fresh = await api('/api/sessions', {});
       await go(`/interview/${fresh.id}`); await p.waitForSelector('.iv-qbig');
       await shot(p, `01-interview-start-${tag}`); await noSideways(p, `interview ${tag}`);
+      await go(`/interview/${confirm.id}`); await p.waitForSelector('.tm-confirm');
+      await p.waitForTimeout(300);
+      await shot(p, `02a-interview-threat-models-${tag}`); await noSideways(p, `confirm ${tag}`);
       await go(`/interview/${crux.id}`); await p.waitForSelector('.crux.live');
       await p.waitForTimeout(300);
-      await shot(p, `02-interview-crux-${tag}`); await noSideways(p, `crux ${tag}`);
+      await shot(p, `02b-interview-crux-${tag}`); await noSideways(p, `crux ${tag}`);
+      await go(`/interview/${pushback.id}`); await p.waitForSelector('.crux.depart');
+      await p.waitForTimeout(300);
+      await shot(p, `02c-interview-pushback-${tag}`); await noSideways(p, `pushback ${tag}`);
+      await go(`/interview/${summary.id}`); await p.waitForSelector('.readback');
+      await p.waitForTimeout(300);
+      await shot(p, `02d-interview-read-back-${tag}`);
       await go(`/interview/${sealed.id}`); await p.waitForSelector('.sealed.is-open');
       await p.waitForTimeout(300);
       await shot(p, `03-interview-sealed-note-${tag}`);

@@ -14,7 +14,7 @@
 }
 html { font-size: 10.5pt; }
 body { background: #fff; color: var(--ink); line-height: 1.5; }
-.masthead, .colophon, .skip, #toast, .rail, .rail-actions, .iv-side, .map-trace, .btn, .run-research, .dec-btns, .m-decide input, .ev-close,
+.masthead, .colophon, .skip, #toast, .rail, .brief-bar, .rail-actions, .iv-side, .map-trace, .btn, .run-research, .dec-btns, .m-decide input, .ev-close,
 .m-evidence, .m-research, .rfp, .export-links, .chips, .composer, .seg, .tm-actions, .legend-marks + .m-note { display: none !important; }
 .view-in, .sec-body.filled, .iv-live { animation: none !important; }
 main { min-height: 0; }
