@@ -44,6 +44,18 @@
   <main class="stage" id="stage">
     <div id="canvas" class="canvas" tabindex="0" aria-describedby="canvas-help"></div>
     <div id="mobile" class="mobile"></div>
+    <div id="intro" class="intro" hidden>
+      <div class="intro-k">ThesisMap · Atlas</div>
+      <h1 class="intro-t">A map from what you believe to what you could fund</h1>
+      <p class="intro-p">Answer a few questions in your own words. Your answers become the left edge of this map, and the rest grows out of them.</p>
+      <ol class="intro-bands">
+        <li><span class="ib-n">1</span><span><b>Your words</b>, kept exactly as you write them.</span></li>
+        <li><span class="ib-n">2</span><span><b>Threat models</b> that match them, each resting on your own phrases. You confirm or reject them.</span></li>
+        <li><span class="ib-n">3</span><span><b>The steps of each argument.</b> Where you depart from the standard view, the route forks and you are shown who argues otherwise.</span></li>
+        <li><span class="ib-n">4</span><span><b>Open funding options</b>, sealed until you record what you would fund today. Each is checked by a quality gate before fit.</span></li>
+      </ol>
+      <div class="intro-a"><button type="button" class="ghost" id="intro-demo"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> Watch a fictional funder go through it</button><span class="intro-or">or answer the first question on the right</span></div>
+    </div>
     <div id="whatif" class="whatif" role="status" hidden></div>
     <div id="legend" class="legend"></div>
     <section id="dock" class="dock" aria-label="The conversation" tabindex="-1" hidden></section>

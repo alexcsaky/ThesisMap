@@ -9,7 +9,7 @@ const S = {
   svg: null, vp: null, gLinks: null, gNodes: null, host: null,
   view: { x: 40, y: 80, k: 0.8 }, anim: null, camAnim: null,
   L: null, nodeEls: new Map(), linkEls: new Map(), pos: new Map(), ctx: {},
-  hover: null, userMoved: false,
+  hover: null, userMoved: false, stepState: new Map(),
 };
 
 export function initCanvas(host) {
@@ -85,7 +85,17 @@ export function render(L, ctx) {
       setTimeout(() => { g.classList.remove('enter', 'landing'); g.style.removeProperty('--enter-delay'); }, 1900 + delay);
     }
     if (rec.html !== html) { rec.el.innerHTML = html; rec.html = html; }
-    rec.el.setAttribute('class', nodeClass(n, ctx) + (rec.el.classList.contains('enter') ? ' enter' : '') + (rec.el.classList.contains('landing') ? ' landing' : ''));
+    // a step whose position the funder has just given: let the station answer visibly
+    if (n.kind === 'step') {
+      const prev = S.stepState.get(n.id);
+      const now = n.data.state;
+      if (prev !== undefined && prev !== now && now !== 'unanswered') {
+        rec.el.classList.add('just-set');
+        setTimeout(() => rec.el.classList.remove('just-set'), 2200);
+      }
+      S.stepState.set(n.id, now);
+    }
+    rec.el.setAttribute('class', nodeClass(n, ctx) + ['enter', 'landing', 'just-set'].filter((c) => rec.el.classList.contains(c)).map((c) => ` ${c}`).join(''));
     rec.el.setAttribute('aria-label', ariaFor(n, ctx));
     if (ctx.selected === n.id) rec.el.setAttribute('aria-pressed', 'true'); else rec.el.removeAttribute('aria-pressed');
   }
@@ -137,7 +147,7 @@ export function render(L, ctx) {
 }
 
 const EMPTY_HINT = {
-  words: 'Your answers land here, word for word.',
+  words: '',
   tm: 'Threat models appear here once you have told the story of how it goes wrong, each resting on your own phrases.',
   steps: 'The steps of each argument unfold here once you mark the threat models. Where you depart from the standard view, the route forks.',
 };
@@ -438,7 +448,7 @@ function applyView() {
     heads.innerHTML = BANDS.map((b) => {
       const left = x + b.x * k, width = b.w * k;
       const sub = S.ctx.bandCounts?.[b.id] || b.sub;
-      return width < 70 ? '' : `<div class="bh" style="left:${left.toFixed(1)}px;width:${width.toFixed(1)}px"><span class="bh-t">${esc(b.title)}</span>${width > 150 ? `<span class="bh-s">${esc(sub)}</span>` : ''}</div>`;
+      return width < 70 ? '' : `<div class="bh" style="left:${left.toFixed(1)}px;width:${width.toFixed(1)}px"><span class="bh-t"><span class="bh-n">${b.n}</span>${esc(b.title)}</span>${width > 150 ? `<span class="bh-s">${esc(sub)}</span>` : ''}</div>`;
     }).join('');
   }
   drawMini();

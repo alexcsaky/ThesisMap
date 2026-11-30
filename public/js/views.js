@@ -42,7 +42,14 @@ export async function openLog(state) {
   const el = $('#railpanel .rp-scroll');
   el.innerHTML = curHtml + all;
   $$('[data-open]', el).forEach((b) => b.addEventListener('click', () => { A.closeRail(); A.resume(b.dataset.open); }));
-  $$('[data-oid]', el).forEach((b) => b.addEventListener('click', () => { A.closeRail(); A.openOption(b.dataset.oid); }));
+  $$('[data-oid]', el).forEach((b) => {
+    b.addEventListener('click', () => { A.closeRail(); A.openOption(b.dataset.oid); });
+    // tie the log back to the map: hovering a decision lights its option and routes beside the panel
+    b.closest('tr')?.addEventListener('pointerenter', () => A.hover(`o:${b.dataset.oid}`));
+    b.closest('tr')?.addEventListener('pointerleave', () => A.hover(null));
+    b.addEventListener('focus', () => A.hover(`o:${b.dataset.oid}`));
+    b.addEventListener('blur', () => A.hover(null));
+  });
 }
 
 // ---------------------------------------------------------------- data and connections

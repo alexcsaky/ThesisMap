@@ -4,10 +4,10 @@
 import { wrapText, clampLines, DISPUTED, money, textWidth } from './util.js';
 
 export const BANDS = [
-  { id: 'words', x: 0, w: 316, title: 'Your words', sub: 'verbatim' },
-  { id: 'tm', x: 412, w: 214, title: 'Threat models', sub: 'matched to your words' },
-  { id: 'steps', x: 712, w: 280, title: 'Steps in each argument', sub: 'where you depart, the route forks' },
-  { id: 'options', x: 1176, w: 320, title: 'Funding options', sub: 'open asks, gate first, then fit' },
+  { id: 'words', x: 0, w: 316, n: 1, title: 'Your words', sub: 'verbatim' },
+  { id: 'tm', x: 412, w: 214, n: 2, title: 'Threat models', sub: 'matched to your words' },
+  { id: 'steps', x: 712, w: 280, n: 3, title: 'Steps in each argument', sub: 'where you depart, the route forks' },
+  { id: 'options', x: 1176, w: 320, n: 4, title: 'Funding options', sub: 'open asks, gate first, then fit' },
 ];
 const B = Object.fromEntries(BANDS.map((b) => [b.id, b]));
 export const WORLD_W = B.options.x + B.options.w;

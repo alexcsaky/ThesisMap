@@ -68,6 +68,8 @@ function draw({ frame = null } = {}) {
   state.landing = null;
   renderTop();
   renderLegend();
+  $('#intro').hidden = !(s.stage === 'goal' && !s.statements.length) || isPhone();
+  $('#legend').hidden = !$('#intro').hidden;
   renderWhatIf();
   if (isPhone()) renderMobile(state, L, actions);
   if (frame) requestAnimationFrame(() => autoFrame(frame));
@@ -459,6 +461,7 @@ function wire() {
   on('background', () => { if (state.selected) { state.selected = null; state.filter = null; draw(); if (state.panel?.mode === 'sheet') closePanel(); else refreshPanel(); } });
   $('#btn-new').addEventListener('click', () => { state.demo = false; startSession(); });
   $('#btn-demo').addEventListener('click', playDemo);
+  $('#intro-demo').addEventListener('click', playDemo);
   $$('.rail-btn').forEach((b) => b.addEventListener('click', () => (b.dataset.rail === 'map' ? closeRail() : openRail(b.dataset.rail))));
   $('#topstat').addEventListener('click', () => openRail('data'));
   $('#btn-shortlist').addEventListener('click', () => (state.panel?.mode === 'shortlist' ? closePanel() : openShortlist()));
