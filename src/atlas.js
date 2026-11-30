@@ -6,6 +6,7 @@
 import { loadLibrary } from './library.js';
 import { buildMap } from './results.js';
 import { flipState } from './portfolio.js';
+import { sessionTemplates } from './elicitation.js';
 
 export function liveMap(session) {
   const map = buildMap(session, { shortlist: [] });
@@ -31,10 +32,12 @@ export function liveMap(session) {
 export function whatIfSession(session, flips = []) {
   const s = JSON.parse(JSON.stringify(session));
   const applied = [];
-  for (const f of flips) {
-    const [tid, sid] = String(f).split(':');
+  const templates = sessionTemplates(session);
+  for (const f of [...new Set(flips.map(String))]) {
+    const [tid, sid] = f.split(':');
     const ft = s.funder.templates.find((t) => t.id === tid);
     if (!ft || ft.status === 'rejected' || !sid) continue;
+    if (!templates.find((t) => t.id === tid)?.steps?.some((st) => st.id === sid)) continue;
     const from = ft.steps?.[sid] || 'unanswered';
     const to = flipState(from);
     ft.steps = { ...(ft.steps || {}), [sid]: to };

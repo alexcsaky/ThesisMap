@@ -156,7 +156,8 @@ function renderLegend() {
       <li><span class="lg-gap" aria-hidden="true"></span>Empty ground (a gap)</li>
       <li><span class="lg-ev" aria-hidden="true"><i class="v"></i><i class="s"></i><i class="c"></i></span>Evidence: verified, supported by tool research, only claimed</li>`}
     </ul>${pre ? '' : `<p class="lg-lens">${esc(LEGENDS[state.lens])}</p>`}</details>`;
-  $('details', el).addEventListener('toggle', (e) => store.set(`thesismap.legend.${pre ? 'pre' : 'post'}`, e.target.open ? 'open' : 'closed'));
+  // remember only a person's choice (a details element also fires 'toggle' when it is created open)
+  $('summary', el).addEventListener('click', () => { const d = $('details', el); store.set(`thesismap.legend.${pre ? 'pre' : 'post'}`, d.open ? 'closed' : 'open'); });
 }
 
 function renderWhatIf() {
@@ -318,11 +319,11 @@ const actions = {
   clearFilter() { state.filter = null; state.selected = null; draw(); refreshPanel(); },
   async decide(id, decision, amount, note) {
     try {
-      state.session = await api(`/api/sessions/${state.session.id}/decision`, { method: 'POST', body: { opportunity_id: id, decision, amount, note } });
+      state.session = await api(`/api/sessions/${state.session.id}/decision`, { method: 'POST', body: { opportunity_id: id, decision, amount, note, ...(state.flips.length ? { what_if: state.flips } : {}) } });
       rebuildDecisions();
       const d = state.decisions[id];
       toast(`Recorded: ${decision}${d?.amount ? ` ${money(d.amount)}` : ''}. It is in your decision log.`, 'ok');
-      state.panel.keepScroll = true;
+      if (state.panel) state.panel.keepScroll = true;
       draw(); refreshPanel();
     } catch (e) { toast(e.message, 'error'); }
   },
@@ -384,7 +385,7 @@ function onNode(id) {
   if (!state.selected) { closePanel(); return; }
   if ((n.kind === 'step' || n.kind === 'template') && state.view) {
     const c = connected(state.lastL, id);
-    state.filter = { ids: new Set([...c.nodes].filter((x) => x.startsWith('o:'))), label: `${n.kind === 'step' ? 'the step' : 'the threat model'} “${n.data.text}”` };
+    state.filter = { ids: new Set([...c.nodes].filter((x) => x.startsWith('o:'))), label: `${n.kind === 'step' ? 'the step' : 'the threat model'} “${n.own ? n.data.description || n.data.text : n.data.text}”` };
   } else state.filter = null;
   const kind = { word: 'word', template: 'template', step: 'step', gap: 'gap', firstread: 'firstread' }[n.kind];
   if (kind) openSheet(kind, id);
@@ -392,7 +393,10 @@ function onNode(id) {
   if (!isPhone()) setTimeout(() => ensureVisible(id), 60);
 }
 
+const pollers = new Map();
+function stopPollers() { for (const p of pollers.values()) { clearInterval(p.poll); clearInterval(p.tick); } pollers.clear(); }
 async function runResearch(id) {
+  if (pollers.has(id)) return;
   const setState = (r) => { for (const V of [state.results, state.whatIf]) { if (!V) continue; for (const list of [V.shortlist, V.gate_failed_close]) { const it = list.find((x) => x.id === id); if (it) it.research = r; } } };
   try {
     await api(`/api/research/${encodeURIComponent(id)}`, { method: 'POST' });
@@ -400,18 +404,25 @@ async function runResearch(id) {
   setState({ ...(findItem(id)?.research || {}), state: 'queued' });
   if (state.panel?.id === id) { state.panel.keepScroll = true; refreshPanel(); }
   const t0 = Date.now();
+  let fails = 0;
+  const stop = () => { const p = pollers.get(id); if (p) { clearInterval(p.poll); clearInterval(p.tick); pollers.delete(id); } };
   const tick = setInterval(() => { const el = $('#rw-elapsed'); if (el) el.textContent = `Running for ${Math.round((Date.now() - t0) / 1000)} s.`; }, 1000);
   const poll = setInterval(async () => {
     let r;
-    try { r = await api(`/api/research/${encodeURIComponent(id)}`); } catch { return; }
+    try { r = await api(`/api/research/${encodeURIComponent(id)}`); fails = 0; } catch {
+      if (++fails >= 5) { stop(); toast('Lost touch with the research run. It may still finish: reopen the option later.', 'error'); }
+      return;
+    }
+    if (Date.now() - t0 > 15 * 60e3) { stop(); return; }
     if (r.state === 'done' || r.state === 'error') {
-      clearInterval(poll); clearInterval(tick);
+      stop();
       setState(r);
       toast(r.state === 'done' ? 'Research finished. The option’s evidence is updated on the map.' : `Research stopped: ${r.error || 'error'}`, r.state === 'done' ? 'ok' : 'error');
       draw();
       if (state.panel?.id === id) { state.panel.keepScroll = true; refreshPanel(); }
     }
   }, 4000);
+  pollers.set(id, { poll, tick });
 }
 
 async function toggleFlip(key) {
@@ -473,6 +484,7 @@ async function loadResults({ reveal = false, quiet = false } = {}) {
   }
 }
 async function startSession(persona = null) {
+  stopPollers();
   state.results = null; state.whatIf = null; state.flips = []; state.selected = null; state.filter = null; state.statuses = {}; state.live = null; state.lens = 'routes';
   closePanel(); closeRail(); closeTranscript();
   state.session = await api('/api/sessions', { method: 'POST', body: { persona } });
@@ -484,6 +496,7 @@ async function startSession(persona = null) {
   focusInput();
 }
 async function resume(id) {
+  stopPollers();
   try { state.session = await api(`/api/sessions/${id}`); } catch { return startSession(); }
   store.set('thesismap.session', id);
   state.results = null; state.whatIf = null; state.flips = []; state.selected = null; state.filter = null; state.statuses = {};

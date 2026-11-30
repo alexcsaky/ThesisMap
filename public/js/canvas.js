@@ -344,7 +344,7 @@ function ariaFor(n, ctx) {
   switch (n.kind) {
     case 'word': return `Your words (${KIND_LABEL[n.st.kind] || n.st.kind}): ${n.st.text}`;
     case 'template': return `Threat model: ${n.data.text}. ${n.data.status === 'candidate' ? `Tool inference, match ${pct(n.data.score)}%` : `Status: ${n.data.status}`}. Open details.`;
-    case 'step': return `Step: ${n.data.text}. ${n.focus ? 'The crux being asked now.' : `You ${STANCE_LABEL[n.data.state] || n.data.state}.`} Open details.`;
+    case 'step': return `Step: ${n.own ? n.data.description || n.data.text : n.data.text}. ${n.focus ? 'The crux being asked now.' : `You ${STANCE_LABEL[n.data.state] || n.data.state}.`} Open details.`;
     case 'option': {
       const sm = optionSummary(n.r);
       return `${n.rank ? `Option ${n.rank}` : 'Close fit outside the shortlist'}: ${n.r.opportunity.title}. Quality gate: ${n.passed ? 'passed' : 'failed'}. Fit ${pct(n.r.fit.score)}. Ask ${sm.ask}. ${sm.verified} verified records, ${sm.supported} claims supported by tool research, ${sm.claimed} only claimed. Open details.`;
@@ -399,9 +399,11 @@ function drawLinks(P) {
     if (!el) continue;
     const { d, std } = linkPath(l, P) || {};
     if (!d) continue;
-    if (!el.firstChild) {
+    {
       const title = l.kind === 'bundle' ? `${l.count} option${l.count === 1 ? '' : 's'} via this step, ${l.passing} pass the gate` : l.kind === 'matched' ? `Tool inference: matched on ${l.phrases.map((p) => `“${p}”`).join(', ')}` : l.kind === 'addresses' ? `${l.passed ? 'Gate passed' : 'Gate failed'} · via ${l.intervention || 'this step'} · fit contribution ${pct(l.weight)}` : l.kind === 'position' ? 'Your words on this step' : l.kind === 'gap' ? 'No gate-passing option here' : '';
-      el.innerHTML = `${l.kind === 'line' ? '<path class="std"/>' : ''}<path class="halo"/><path class="main"><title>${esc(title)}</title></path>`;
+      if (!el.firstChild) el.innerHTML = `${l.kind === 'line' ? '<path class="std"/>' : ''}<path class="halo"/><path class="main"><title></title></path>`;
+      const t = el.querySelector('title');
+      if (t && t.textContent !== title) t.textContent = title;
     }
     el.querySelectorAll('.main,.halo').forEach((p) => p.setAttribute('d', d));
     if (l.kind === 'line') el.querySelector('.std').setAttribute('d', std || '');

@@ -145,7 +145,7 @@ export function layout(p) {
   } else {
     const cmp = results.comparison;
     if (cmp) {
-      const lines = clampLines(wrapText(cmp.first_read.text, FONT.read, B.options.w - 40), 6);
+      const lines = wrapText(cmp.first_read.text, FONT.read, B.options.w - 40); // the funder's words: never cut
       const names = (arr) => arr.map((x) => x.name).join(', ');
       const rows = [
         ['Both', cmp.agree.length ? names(cmp.agree) : 'none in common', 'both'],
@@ -222,8 +222,8 @@ export function layout(p) {
       const step = byId[sid];
       // the group starts level with its station if there is room, otherwise right after the previous group
       const top = Math.max(cursor, step ? centre(sid) - 17 : cursor);
-      const label = sid === 'failed' ? 'Close fits that failed the quality gate' : step ? `Via “${step.data.text}”` : 'Other options';
-      const tlines = clampLines(wrapText(label, '650 12px "Inter Variable", sans-serif', B.options.w - 24), 2);
+      const label = sid === 'failed' ? 'Close fits that failed the quality gate' : step ? `Via “${step.own ? step.data.description || step.data.text : step.data.text}”` : 'Other options';
+      const tlines = step?.own ? wrapText(label, '650 12px "Inter Variable", sans-serif', B.options.w - 24) : clampLines(wrapText(label, '650 12px "Inter Variable", sans-serif', B.options.w - 24), 2);
       const th = 14 + tlines.length * 16 + 18;
       const tn = put({ id: `x:${sid}`, kind: 'terminal', band: 'options', x: B.options.x, y: top, w: B.options.w, h: th, lines: tlines, sid, template: step?.template, count: opts.length, passing, gapHere, failedGroup: sid === 'failed' });
       if (step) links.push({ id: `${sid}>${tn.id}`, kind: 'bundle', from: sid, to: tn.id, template: step.template, count: opts.length, passing, gapHere });

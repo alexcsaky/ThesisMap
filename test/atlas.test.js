@@ -41,3 +41,12 @@ test('what-if flips a copy and leaves the session unchanged', async () => {
   assert.equal(copy.funder.templates.find((t) => t.id === ft.id).steps[stepId], 'agree');
   assert.equal(copy.statements.length, s.statements.length, 'words unchanged in the copy');
 });
+
+test('what-if ignores steps that do not exist and repeated flips', async () => {
+  const s = await runPersona();
+  const ft = s.funder.templates.find((t) => Object.values(t.steps).includes('depart'));
+  const stepId = Object.entries(ft.steps).find(([, v]) => v === 'depart')[0];
+  const { session: copy, applied } = whatIfSession(s, [`${ft.id}:nonexistent`, `${ft.id}:${stepId}`, `${ft.id}:${stepId}`]);
+  assert.equal(applied.length, 1, 'only the real step, once');
+  assert.equal(copy.funder.templates.find((t) => t.id === ft.id).steps[stepId], 'agree', 'flipped, not flipped back');
+});

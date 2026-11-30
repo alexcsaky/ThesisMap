@@ -785,6 +785,7 @@ body[data-panel="open"] .toasts { left: calc((100% - min(470px, 100%) + var(--ra
 .mv-tm.st-rejected { opacity: .5; }
 .mv-stations { list-style: none; margin: 0; padding: 0 0 0 16px; position: relative; }
 .mv-stations::before { content: ''; position: absolute; left: 4px; top: 10px; bottom: 18px; width: 3px; background: var(--tm); border-radius: 2px; }
+.mv-own { font: 400 15.5px/1.45 var(--serif); }
 .mv-step { grid-template-columns: 18px 1fr; align-items: start; border: 0; background: none; padding: 6px 4px; margin: 0; font-size: 14px; }
 .mv-stn { width: 13px; height: 13px; border-radius: 50%; border: 3px solid var(--tm); background: var(--raise); margin: 3px 0 0 -16px; }
 .mv-stations li.disputed .mv-stn { margin-left: -10px; border-width: 4px; }

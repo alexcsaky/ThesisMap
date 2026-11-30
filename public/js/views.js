@@ -43,7 +43,8 @@ export async function openLog(state) {
     <table class="tbl"><thead><tr><th>Session</th><th>Started</th><th>Stage</th><th class="num">Decisions</th><th></th></tr></thead><tbody>
     ${listed.map((s) => `<tr${cur?.id === s.id ? ' class="cur"' : ''}><td><code>${esc(s.id)}</code>${s.persona ? ' <span class="badge quiet">demo</span>' : ''}${cur?.id === s.id ? ' <span class="badge verified">open now</span>' : ''}</td><td>${esc(when(s.created_at))}</td><td>${esc(s.stage.replace(/_/g, ' '))}</td><td class="num">${s.decisions}</td><td class="row-act">${cur?.id === s.id ? '' : `<button type="button" class="ghost sm" data-open="${esc(s.id)}">Open on the map</button>`} <a class="sm" href="/api/sessions/${esc(s.id)}/export" download="thesismap-${esc(s.id)}.json">Export</a></td></tr>`).join('')}
     </tbody></table></section>`;
-  const el = $('#railpanel .rp-scroll');
+  const el = $('#railpanel .rp-scroll[data-view="log"]');
+  if (!el) return; // closed or replaced while loading
   el.innerHTML = curHtml + all.replace('<!--hidden-->', hiddenNote);
   $$('[data-open]', el).forEach((b) => b.addEventListener('click', () => { A.closeRail(); A.resume(b.dataset.open); }));
   $$('[data-oid]', el).forEach((b) => {
@@ -115,11 +116,13 @@ function bar(g, base) {
 export async function openEval() {
   mount(shell('eval', 'Evaluation', 'How far to trust the gate and the ranking', '', '<p class="empty">Loading…</p>'));
   let e;
-  try { e = await api('/api/eval'); } catch (err) { $('#railpanel .rp-scroll').innerHTML = `<p class="empty">${esc(err.message)}</p>`; return; }
+  try { e = await api('/api/eval'); } catch (err) { const t = $('#railpanel .rp-scroll[data-view="eval"]'); if (t) t.innerHTML = `<p class="empty">${esc(err.message)}</p>`; return; }
+  const target = $('#railpanel .rp-scroll[data-view="eval"]');
+  if (!target) return;
   const b = e.backtest, o = e.overrides, a = e.ablation;
   const base = b?.counts?.delivered != null ? b.counts.delivered / Math.max(1, b.counts.delivered + b.counts.no_report) : null;
   const row = (label, g) => `<tr><td>${esc(label)}</td><td class="num">${rate(g)}</td><td class="barcell">${bar(g, base)}</td></tr>`;
-  $('#railpanel .rp-scroll').innerHTML = `
+  target.innerHTML = `
   <section class="rp-sec"><h3>Back-test of the quality gate</h3>
     ${b ? `<p>Would the gate have picked the grants that went on to deliver? Historical Manifund AI safety grants, with the gate run on the signals available when each project started.</p>
     <details class="rule"><summary>How delivery is measured</summary><p>${esc(b.label_rule)}</p></details>

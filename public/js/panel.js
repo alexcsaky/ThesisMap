@@ -204,14 +204,20 @@ export function templateHtml(state, n) {
   </article>`;
 }
 function markPhrases(text, phrases) {
-  let html = esc(text);
+  // find ranges in the raw text, then escape each piece, so marks never split an entity or a tag
+  const raw = String(text ?? '');
+  const low = raw.toLowerCase();
+  const ranges = [];
   for (const p of [...(phrases || [])].sort((a, b) => b.length - a.length)) {
-    const e = esc(p);
-    if (!e) continue;
-    const i = html.toLowerCase().indexOf(e.toLowerCase());
-    if (i >= 0) html = `${html.slice(0, i)}<mark>${html.slice(i, i + e.length)}</mark>${html.slice(i + e.length)}`;
+    const n = String(p || '').toLowerCase();
+    if (!n) continue;
+    const i = low.indexOf(n);
+    if (i >= 0 && !ranges.some(([a, b]) => i < b && i + n.length > a)) ranges.push([i, i + n.length]);
   }
-  return html;
+  ranges.sort((a, b) => a[0] - b[0]);
+  let out = '', at = 0;
+  for (const [a, b] of ranges) { out += `${esc(raw.slice(at, a))}<mark>${esc(raw.slice(a, b))}</mark>`; at = b; }
+  return out + esc(raw.slice(at));
 }
 
 // ------------------------------------------------------------------ word sheet
@@ -242,7 +248,7 @@ export function gapHtml(state, n) {
     <section class="sec"><h3>People and groups to consider</h3><p class="sec-note">Suggestions from public, professional sources for you to check. No contact details.</p>
       ${g.people.length ? `<ul class="claims">${g.people.map((p) => `<li><b>${esc(p.name)}</b> <span class="badge quiet">suggestion</span><br><span class="muted">${esc(p.basis)}</span> ${link(p.source_url, 'source', 'src')}</li>`).join('')}</ul>` : '<p class="empty">None found in public sources.</p>'}
       <div class="privslot"><b>Your talent pool</b> <span class="badge priv">your data · local</span><br>${talent?.connected ? (talent.matches.length ? talent.matches.map((m) => `${esc(m.name)}${m.role ? ` (${esc(m.role)})` : ''} <span class="muted">matched on ${esc(m.evidence.join(', '))}</span>`).join('; ') : 'No matches in your list.') : 'Not connected. <button type="button" class="linkish" id="go-data">Add your talent list</button> to see matches here.'}</div></section>
-    <section class="sec"><h3>Request for proposals</h3><button type="button" class="ghost" id="rfp-btn" data-i="${n.gapIndex}">Draft a request for proposals</button><div id="rfp-out"></div></section>
+    <section class="sec"><h3>Request for proposals</h3><button type="button" class="ghost" id="rfp-btn" data-template="${esc(g.template)}" data-step="${esc(g.step)}">Draft a request for proposals</button><div id="rfp-out"></div></section>
   </article>`;
 }
 export function wireGap(state) {
@@ -251,7 +257,7 @@ export function wireGap(state) {
     const b = e.currentTarget;
     b.disabled = true; b.textContent = 'Drafting…';
     try {
-      const r = await api(`/api/sessions/${state.session.id}/rfp`, { method: 'POST', body: { index: Number(b.dataset.i) } });
+      const r = await api(`/api/sessions/${state.session.id}/rfp`, { method: 'POST', body: { template: b.dataset.template, step: b.dataset.step } });
       $('#rfp-out').innerHTML = `<div class="rfp"><h4>${esc(r.title)}</h4><pre>${esc(r.body).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}</pre><p class="sec-note">${esc(r.method)}</p></div>`;
     } catch (err) { toast(err.message, 'error'); }
     b.disabled = false; b.textContent = 'Draft again';

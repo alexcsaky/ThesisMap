@@ -174,7 +174,7 @@ route('POST', '/api/sessions/:id/decision', async (req, p) => {
   const shown = s.shown.at(-1)?.items || [];
   const item = shown.find((x) => x.id === b.opportunity_id);
   const opp = allOpportunities().find((o) => o.id === b.opportunity_id);
-  s.decisions.push({ at: new Date().toISOString(), opportunity_id: b.opportunity_id, title: opp?.title || b.opportunity_id, decision: b.decision, amount: b.amount || null, note: b.note || '', tool_rank: item?.rank ?? null, gate_passed: item?.gate_passed ?? null, fallback: item?.fallback ?? null, in_shortlist: !!item });
+  s.decisions.push({ at: new Date().toISOString(), opportunity_id: b.opportunity_id, title: opp?.title || b.opportunity_id, decision: b.decision, amount: b.amount || null, note: b.note || '', tool_rank: item?.rank ?? null, gate_passed: item?.gate_passed ?? null, fallback: item?.fallback ?? null, in_shortlist: !!item, ...(Array.isArray(b.what_if) && b.what_if.length ? { what_if: b.what_if.map(String).slice(0, 8) } : {}) });
   s.events.push({ at: new Date().toISOString(), type: 'decision', decision: b.decision, opportunity_id: b.opportunity_id });
   return saveSession(s);
 });
@@ -215,7 +215,7 @@ route('POST', '/api/sessions/:id/rfp', async (req, p) => {
   if (!s) return { error: 'not found', _code: 404 };
   const b = await body(req);
   const r = results(s);
-  const gap = r.gaps[Number(b.index) || 0];
+  const gap = b.template && b.step ? r.gaps.find((g) => g.template === b.template && g.step === b.step) : r.gaps[Number(b.index) || 0];
   return gap ? draftRfp(gap, s.funder) : { error: 'no such gap', _code: 404 };
 });
 route('GET', '/api/eval', () => evaluationSummary());
