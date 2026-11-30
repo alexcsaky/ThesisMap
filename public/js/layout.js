@@ -184,7 +184,12 @@ export function layout(p) {
       const named = (results.comparison?.named || []).some((x) => x.id === it.r.id);
       const flags = [];
       if (it.r.fallback) flags.push(['fb', 'possibly low quality · only close match']);
-      else if (it.r.gate.passed && it.r.gate.little_public_record && !sm.verified) flags.push(['lpr', 'little public record · claims only']);
+      else if (it.r.gate.passed) {
+        // say why a pass is a pass when it is not on a verified record
+        const sig = it.r.gate.verified_signals || [];
+        if (!sig.length && it.r.gate.little_public_record) flags.push(['lpr', 'track record waived: small first ask']);
+        else if (sig.length && sig.every((v) => /tool research/i.test(v.kind || ''))) flags.push(['res', 'track record from tool research, not verified']);
+      }
       if (it.r.opportunity.private) flags.push(['priv', 'your data · local']);
       if (named) flags.push(['fr', 'you named this']);
       entries.push({ kind: 'option', it, paths, best, lines, flags, h: 16 + lines.length * 18 + 54 + (flags.length ? 18 : 0) });

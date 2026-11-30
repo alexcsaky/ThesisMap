@@ -261,6 +261,7 @@ body[data-demo="running"] #btn-demo { color: var(--pass); }
 .tag-fb { fill: var(--fail); font-weight: 650; }
 .tag-fr { fill: var(--research); font-weight: 650; }
 .tag-lpr { fill: var(--unknown); font-weight: 650; }
+.tag-res { fill: var(--research); font-weight: 650; }
 .node.terminal { cursor: pointer; }
 .node.terminal .x-hit { fill: transparent; }
 .node.terminal:hover .x-hit, .node.terminal:focus-visible .x-hit { fill: color-mix(in srgb, var(--surface) 70%, transparent); stroke: var(--line); }

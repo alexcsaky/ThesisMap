@@ -45,7 +45,7 @@ export function renderMobile(state, L, actions) {
     const d = state.decisions[r.id];
     return `<button type="button" class="mv-opt ${n.passed ? 'pass' : 'fail'}${sel(n.id)}" data-id="${esc(n.id)}" style="--tm:${tmColour(r.fit.paths[0]?.template)}">
       <span class="mv-gate ${n.passed ? 'pass' : 'fail'}" aria-hidden="true">${n.passed ? '✓' : '✕'}</span>
-      <span class="mv-o"><span class="mv-k">${n.rank ? `#${n.rank}` : 'Close fit'} · ${n.passed ? 'Passes gate' : 'Fails gate'}${n.fallback ? ' · possibly low quality, only close match' : ''}${r.opportunity.private ? ' · your data · local' : ''}${d ? ` · you: ${esc(d.decision)}` : ''}</span>
+      <span class="mv-o"><span class="mv-k">${n.rank ? `#${n.rank}` : 'Close fit'} · ${n.passed ? 'Passes gate' : 'Fails gate'}${(n.flags || []).filter(([c]) => c === 'lpr' || c === 'res').map(([, t]) => ` · ${esc(t)}`).join('')}${n.fallback ? ' · possibly low quality, only close match' : ''}${r.opportunity.private ? ' · your data · local' : ''}${d ? ` · you: ${esc(d.decision)}` : ''}</span>
       <b>${esc(r.opportunity.title)}</b>
       <span class="mv-meta"><span class="fit-mini"><span class="fm-k">Fit</span><span class="fm-bar"><span style="width:${pct(Math.min(1, r.fit.score))}%;background:var(--tm)"></span></span><span class="fm-n">${pct(r.fit.score)}</span></span><span>${sm.verified} verified · ${sm.supported} supported · ${sm.claimed} claimed</span><span>${esc(sm.ask)}</span></span></span></button>`;
   }).join('');
