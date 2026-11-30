@@ -120,6 +120,7 @@ a.cite:hover { text-decoration: underline; }
 .map-svg .colrule { stroke: var(--rule-2); stroke-width: 1; }
 .map-svg .edge { fill: none; stroke: var(--ink-3); opacity: .34; transition: opacity .2s, stroke .2s; }
 .map-svg .edge.position { stroke-dasharray: 2 3; }
+.map-svg .edge.minor { opacity: .1; }
 .map-svg .edge.matched { stroke: var(--accent); opacity: .55; }
 .map-svg .node { cursor: pointer; outline: none; }
 .map-svg .node .hit { fill: transparent; stroke: none; }

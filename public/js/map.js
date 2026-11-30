@@ -5,10 +5,10 @@ import { anchorOf } from './profile.js';
 
 const W = 1000;
 const COLS = [
-  { x: 0, w: 268, title: 'Your words', chars: 40, max: 7 },
-  { x: 318, w: 158, title: 'Threat models', chars: 21, max: 4 },
+  { x: 0, w: 268, title: 'Your words', chars: 40, max: 12 },
+  { x: 318, w: 150, title: 'Threat models', chars: 18, max: 4 },
   { x: 524, w: 196, title: 'Steps in the argument', chars: 29, max: 3 },
-  { x: 768, w: 232, title: 'Open options', chars: 29, max: 3 },
+  { x: 768, w: 232, title: 'Open options', chars: 26, max: 3 },
 ];
 const LINE = [17, 17, 15, 16];
 
@@ -61,13 +61,16 @@ export function renderMap(el, map, session) {
   svg += '<g class="cols" aria-hidden="true">';
   COLS.forEach((c, i) => { svg += `<text class="colhead" x="${c.x}" y="14">${String(i + 1).padStart(2, '0')}  ${c.title.toUpperCase()}</text><line class="colrule" x1="${c.x}" x2="${c.x + c.w}" y1="24" y2="24"/>`; });
   svg += '</g><g class="edges" aria-hidden="true">';
+  // Each option's strongest link is drawn firmly; the others stay faint until a node is traced.
+  const best = {};
+  for (const e of map.edges) if (e.kind === 'addresses' && (!best[e.to] || e.weight > best[e.to].weight)) best[e.to] = e;
   for (const [i, e] of map.edges.entries()) {
     const a = pos[e.from], b = pos[e.to];
     if (!a || !b) continue;
     const x1 = a.x + a.w + 6, y1 = a.y + Math.min(a.h / 2, 22), x2 = b.x - 6, y2 = b.y + Math.min(b.h / 2, 18);
     const mx = (x1 + x2) / 2;
     const sw = e.weight ? (0.6 + e.weight * 1.6).toFixed(2) : e.kind === 'matched' ? 1.6 : 1;
-    svg += `<path class="edge ${e.kind}" data-i="${i}" stroke-width="${sw}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`;
+    svg += `<path class="edge ${e.kind}${e.kind === 'addresses' && best[e.to] !== e ? ' minor' : ''}" data-i="${i}" stroke-width="${sw}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`;
   }
   svg += '</g><g class="nodes">';
   for (const p of Object.values(pos)) {
