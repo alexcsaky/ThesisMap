@@ -21,7 +21,7 @@ export function render(root) {
     </div>
     <div class="mandate-grid pane-${pane}">
     <section class="interview" aria-label="Mandate interview">
-      <div class="interview-head"><div><div class="kicker">Section 01 · Drawing up the mandate</div><h1>Interview</h1></div><span class="plain" id="stage-name"></span></div>
+      <div class="interview-head"><div><div class="kicker">Section 01 · Mandate</div><h1>Interview</h1></div><span class="plain" id="stage-name"></span></div>
       <div class="steps" id="steps" aria-hidden="true"></div>
       <div class="step-label" id="step-label"></div>
       <div class="thread" id="thread" aria-live="polite" aria-relevant="additions"></div>
@@ -40,7 +40,7 @@ export function render(root) {
   $$('[data-pane]', el).forEach((b) => b.addEventListener('click', () => {
     pane = b.dataset.pane;
     $$('[data-pane]', el).forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.pane === pane)));
-    $('.mandate-grid', el).className = `mandate-grid pane-${pane}`;
+    $('.mandate-grid', el).className = `mandate-grid pane-${pane}${state.session?.stage === 'results' ? ' signed' : ''}`;
     window.scrollTo(0, 0);
   }));
   $('#composer').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#input').value.trim(); if (t) send({ text: t }); });
@@ -75,9 +75,10 @@ function paint() {
   const lt = lastTool();
   const p = lt?.progress || { step: 11, of: 11 };
   const done = s.stage === 'results';
+  $('.mandate-grid', el)?.classList.toggle('signed', done);
   $('#steps').innerHTML = Array.from({ length: p.of }, (_, i) => `<i class="${i + 1 < p.step || done ? 'done' : i + 1 === p.step ? 'now' : ''}"></i>`).join('');
   $('#step-label').innerHTML = done ? '<span>Interview complete · mandate signed</span>' : `<span>Step ${p.step} of ${p.of}${lt.card?.type === 'crux' ? ` · challenge ${lt.card.n} of ${lt.card.of}` : ''}</span><span>${esc(STAGE_NAME[s.stage] || '')}</span>`;
-  $('#stage-name').textContent = s.persona ? 'Demo funder (fictional)' : '';
+  $('#stage-name').textContent = s.persona ? 'Demo funder' : '';
   if ($('#pane-count')) $('#pane-count').textContent = s.statements.length ? `· ${s.statements.length} ${s.statements.length === 1 ? 'entry' : 'entries'}` : '';
   paintThread();
   paintComposer();

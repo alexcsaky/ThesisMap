@@ -246,6 +246,7 @@ dl.facts dd { margin: 0; }
 
 /* ---------- mandate (interview + document) ---------- */
 .mandate-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: start; }
+.mandate-grid.signed { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); }
 .interview { position: sticky; top: 24px; display: flex; flex-direction: column; max-height: calc(100vh - 48px); min-height: 520px; }
 .interview-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--rule-strong); }
 .interview-head h1 { font-size: 26px; }
