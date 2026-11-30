@@ -1,0 +1,52 @@
+# Version C2: The Brief
+
+## What it is
+
+ThesisMap hands the funder a document instead of a dashboard: a typeset, dated briefing called *Your giving thesis*, assembled from their own words and the real public data. It reads top to bottom: a title page with the funder's opening words as its epigraph, a two-minute summary, then nine numbered sections and a decision log. A living margin carries what paper cannot (evidence for each numbered note, tool research and decisions), and the same document saves as a PDF fit to forward to a board.
+
+## How to run it
+
+```
+git checkout claude/overnight-c2-brief
+npm install
+npm start            # http://localhost:3000 (no key needed)
+```
+
+Click **Demo persona** in the masthead. A fictional funder answers the interview through the real API (about 70 seconds), and the brief opens when the note is sealed. To check everything at once: `node scripts/ui-check.js` (about 75 seconds; screenshots in `docs/overnight/shots/`, a PDF in `docs/overnight/brief.pdf`).
+
+Before the demo, consider clearing earlier runs from the shelf: they live in `data/local/sessions/` (git-ignored). The shelf already folds earlier demo-persona runs away under the latest one.
+
+## Two-minute demo script
+
+1. **The interview (20 s).** Press **Demo persona**. Point out that each answer becomes a pull-quote in the opening pages, not a chat bubble, and that the tool's inferences are kept apart in the right-hand column. At the crux, the standard argument is set as an aside: who argues it, with the link, and the question. When the persona departs from it, the reply names a known version of that position and its source.
+2. **The sealed note (10 s).** Before anything is ranked, the funder writes what they would fund today. It is sealed, timestamped and locked.
+3. **Moment one: the title page (15 s).** *Your giving thesis*, the funder's own words as the epigraph, the date, and what it is drawn from (311 open asks, with fetch date). Scroll to **In two minutes**: a funnel from 311 asks to 148 close matches to 117 that pass the gate to the 15 profiled.
+4. **The map (15 s).** Section 4. Select one of the funder's quotes: its paths light up and the profiles it leads to are listed; select an option to jump to its profile.
+5. **Moment two: a profile (30 s).** Section 6.1. The at-a-glance line gives the gate first, then fit. Below it, the gate check by check (one marked "waived for a small ask"), then fit with the applicant's own sentence the match rests on and a cross-reference to the step in section 2. Then the claims, each with a status mark and a numbered note. Click a note number: the evidence opens in the margin beside it and says what independent evidence exists. Record **Fund, 40k** with a reason: the decision appears in the margin, in the rail's "decisions so far", on the allocation figure in section 7, and in the appendix.
+6. **Moment three: Save as PDF (20 s).** Click **Save as PDF**. The PDF has a title page, contents, running heads, page numbers and full profiles for the top five. Options 6 onwards appear as a one-line table, and every profile's notes stay with it. The file name defaults to *Your giving thesis – [funder] – [date]*.
+7. **If there is time.** Section 7: the stress test leads with one computed sentence. Section 8: gaps, with people offered only as suggestions to check. **Data & connections**: the `/api/v1/*` integration points and the "your data · local" uploads.
+
+## What changed in the engine (additive only)
+
+- `GET /api/sessions`: each row keeps its fields and gains `opening` (the funder's goal statement, verbatim), `first_read_at`, `templates` and `updated_at` (`src/shelf.js`, tested in `test/shelf.test.js`).
+- The static server serves `.woff2`, `.png`, `.txt` and `.md` with the right types.
+- Nothing else in `src/`, `config/` or `data/` changed. `npm test`: 31 tests pass.
+
+## Front end
+
+No build step and no framework. ES modules in `public/js/`: `app` (router), `state`, `util`, `interview`, `brief`, `profile`, `map`, `allocation`, `gaps`, `shelf`, `data`, `evaluation`. Stylesheets in `public/css/` (base, interview, brief, companion, print, fonts). Fonts are vendored in `public/vendor/` (Source Serif 4, IBM Plex Sans, IBM Plex Mono; all OFL). Every interpolation of applicant or funder text goes through `esc()`, and every link through `safeUrl()`.
+
+## Known issues
+
+- **The ranking is the engine's.** On the current data the persona's shortlist includes some options that are only loosely related (for example, safety benchmarks for particular languages or for clinical use), matched by keyword rules. The brief now says how each match was made ("keyword rules over the listing, not a reading of it") and quotes the sentence it rests on, but it does not change the ranking.
+- **The contents page has no page numbers in the PDF.** Chrome does not support `target-counter()`.
+- **The map is dense** with 12 options and 11 steps. Only each option's strongest link is drawn firmly; selecting a node traces the rest. On phones the map is set as an outline instead.
+- **"Run research" without Claude takes two to three minutes**, because the public APIs are rate-limited. With Claude it costs about $1.80 per option. The waiting state shows elapsed time and what is being checked.
+- **No page numbers or running heads in browsers other than Chromium.** Page-margin boxes are a Chromium feature, and Firefox prints without them.
+
+## Waiting on Alex
+
+See "Waiting on Alex" in `docs/STATUS.md`. The decisions specific to this version are:
+
+1. **Print edition length.** The default is full profiles for the top five and a one-line table for options 6 onwards, which gives about 40 A4 pages. Say if you would rather have all fifteen in full (about 60 pages) or only the top three.
+2. **Demo runs on the shelf.** The default folds earlier demo-persona runs under the latest. A "clear demo runs" control would need a new DELETE endpoint; it was not added.
