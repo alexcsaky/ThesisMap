@@ -1,5 +1,5 @@
 // Portfolio: a starting point for spreading the budget over gate-passing options. Not a recommendation to fund.
-import { $, $$, esc, money, moneyFull, pct, plural, emptyState, fitMeter, gateBadge, gateBadgeFor, isGateException, srcLink, fit100 } from '../util.js';
+import { $, $$, esc, money, moneyFull, pct, plural, emptyState, fitMeter, gateBadge, gateBadgeFor, isGateException, srcLink, fit100, fitBest } from '../util.js';
 import { icon } from '../icons.js';
 import { api, getResults, templateName, state } from '../api.js';
 import { href } from '../shell.js';
@@ -30,7 +30,7 @@ export async function render(host) {
 
   const items = pf.items.map((it, i) => {
     const hit = byId.get(it.id);
-    return { ...it, order: i + 1, rank: hit?.rank ?? null, gate: hit?.item?.gate, sourceLabel: hit?.item?.opportunity?.source_label || hostLabel(it.source_url), where: stepLabel(it.step) };
+    return { ...it, order: i + 1, rank: hit?.rank ?? null, gate: hit?.item?.gate, sourceLabel: hit?.item?.opportunity?.source_label || hostLabel(it.source_url), where: stepLabel(it.step), rests: hit?.item?.fit ? fitBest(hit.item.fit) : null };
   }).sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9) || a.order - b.order);
 
   const B = pf.budget || 0;
@@ -84,7 +84,7 @@ export async function render(host) {
           <tbody>${items.length ? items.map((it) => `<tr data-id="${esc(it.id)}">
             <td class="num pf-rank">${it.rank ?? '—'}</td>
             <td class="pf-opt"><a class="title-cell" href="${href('pipeline', it.id)}">${esc(it.title)}</a>${latest.has(it.id) ? ` <span class="badge accent sm" title="You have recorded a decision on this option">You: ${esc({ fund: 'Fund', maybe: 'Maybe', pass: 'Pass' }[latest.get(it.id).decision] || latest.get(it.id).decision)}${latest.get(it.id).amount ? ` ${esc(money(latest.get(it.id).amount))}` : ''}</span>` : ''}
-              <div class="sub-cell pf-opt-sub"><span class="truncate" title="${esc(`${it.where.template}: ${it.where.step}`)}">${esc(it.where.step)}</span>${srcLink(it.source_url, it.sourceLabel)}</div></td>
+              <div class="sub-cell pf-opt-sub"><span class="truncate" title="${esc(it.rests ? `${it.rests.template_name}: ${it.rests.step_label} (the step its fit rests on)` : `${it.where.template}: ${it.where.step}`)}">${esc(it.rests?.step_label || it.where.step)}</span>${srcLink(it.source_url, it.sourceLabel)}</div></td>
             <td class="pf-gate">${it.gate ? (isGateException(it.gate) ? gateBadgeFor(it.gate, true) : it.gate.passed ? '<span class="faint" title="Passes the quality gate">Passes</span>' : gateBadge(false)) : '<span class="badge neutral">Not in this ranking</span>'}</td>
             <td class="pf-fit">${fitMeter(it.fit)}</td>
             <td class="pf-others">${othersHtml(it.others_likely)}</td>
