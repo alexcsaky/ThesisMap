@@ -120,7 +120,7 @@ export async function startDemo() {
 // ---------- shell markup ----------
 export function mountShell() {
   document.body.innerHTML = `
-  <a class="sr-only" href="#view">Skip to content</a>
+  <a class="sr-only skip-link" href="#view" id="skip-link">Skip to content</a>
   <div class="app" id="app">
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
       <div class="brand-row"><a class="brand" href="#/overview">${brandMark}<span class="brand-name">ThesisMap</span><span class="brand-env">Console</span></a><button class="btn ghost sm icon collapse-btn" id="collapse-btn" aria-label="Collapse the sidebar" title="Collapse the sidebar">${icon('chevronLeft')}</button></div>
@@ -155,6 +155,14 @@ export function mountShell() {
   $('#sys-refresh').addEventListener('click', async () => { await loadStatus(); toast('Status refreshed'); });
   $('#thesis-switch').addEventListener('click', toggleThesisMenu);
   $('#help-btn').addEventListener('click', () => openHelp());
+  // The router owns the hash, so the skip link moves focus itself instead of navigating.
+  $('#skip-link').addEventListener('click', (e) => {
+    e.preventDefault();
+    const v = $('#view');
+    const target = v.querySelector('h1') || v;
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus();
+  });
   $('#collapse-btn').addEventListener('click', () => setCollapsed(!$('#app').classList.contains('is-collapsed')));
   setCollapsed(store.get('thesismap.sidebar') === 'collapsed', false);
   document.addEventListener('keydown', globalKeys);

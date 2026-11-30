@@ -202,6 +202,14 @@ async function demoRun(browser, base) {
   await shot(page, 'palette', 'desktop', 'light', { full: false });
   await page.keyboard.press('Escape');
   ok('command palette opens and searches');
+  // The skip link moves focus to the page heading without changing the route.
+  const before = await page.evaluate(() => location.hash);
+  await page.focus('#skip-link');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(200);
+  const after = await page.evaluate(() => [location.hash, document.activeElement?.tagName]);
+  if (after[0] !== before || after[1] !== 'H1') fail(`skip link: route ${before} -> ${after[0]}, focus on ${after[1]}`);
+  else ok('skip link moves focus to the heading and keeps the route');
   const video = page.video();
   await ctx.close();
   if (VIDEO && video) {

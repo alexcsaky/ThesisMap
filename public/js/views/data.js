@@ -276,7 +276,7 @@ export async function render(host) {
   </section>
   ${settingsHtml(cfg)}`;
 
-  $$('[data-jump]', host).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); $(a.getAttribute('href'), host)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }));
+  $$('[data-jump]', host).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jumpTo($(a.getAttribute('href'), host)); }));
   eps.forEach((ep) => wireEndpoint($(`[data-ep="${ep.id}"]`, host), ep, origin));
   wireSlots(host);
 }
@@ -286,7 +286,7 @@ function wireSlots(host) {
     const st = await loadStatus();
     state.results = null; state.pipeline = null; state.overview = null; // re-rank with the private stack next time
     $('#dc-conns', host).innerHTML = connectionsHtml(st);
-    $$('#dc-conns [data-jump]', host).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); $('#dc-uploads', host)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    $$('#dc-conns [data-jump]', host).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jumpTo($('#dc-uploads', host)); }));
     for (const [id, n, one, many] of [['applications', st.private.applications, 'application', 'applications'], ['talent', st.private.talent, 'person', 'people']]) {
       const slot = $(`[data-slot="${id}"]`, host);
       $('[data-count]', slot).innerHTML = n ? `<b class="tnum">${num(n)}</b> ${n === 1 ? one : many} loaded` : 'Nothing loaded';
@@ -320,4 +320,12 @@ function wireSlots(host) {
       try { await api(url, { method: 'DELETE' }); await refresh(); toast(`Removed all ${noun[1]} from this machine`); } catch (err) { btn.disabled = false; toast(`Could not remove: ${err.message}`, { kind: 'error' }); }
     });
   });
+}
+
+// Scroll to a section and move keyboard focus there, respecting reduced motion.
+function jumpTo(t) {
+  if (!t) return;
+  t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+  t.focus({ preventScroll: true });
 }
