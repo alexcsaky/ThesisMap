@@ -29,7 +29,12 @@ async function route({ force = false } = {}) {
   lastPath = path;
   main.dataset.nav = String(++navSeq);
   if (state.demo && path !== `/interview/${state.session?.id}`) stopDemo();
-  const [, a, b] = path.split('/');
+  const [, a, rawB, ...extra] = path.split('/');
+  // The id is a path segment: decode it once here (the views encode it again for the API).
+  let b = rawB;
+  try { b = rawB && decodeURIComponent(rawB); } catch { b = null; }
+  const known = { interview: 2, brief: 2, shelf: 1, data: 1, evaluation: 1 };
+  const wellFormed = !a || (known[a] && (known[a] === 2 ? b && !extra.length : rawB === undefined));
   $$('.mast-nav [data-route]').forEach((el) => { if (el.dataset.route === a) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
   document.body.dataset.view = a || 'home';
   document.body.classList.remove('sheet-open');
@@ -37,16 +42,13 @@ async function route({ force = false } = {}) {
   document.title = { interview: 'Interview · ThesisMap', shelf: 'Your shelf · ThesisMap', data: 'Your data and connections · ThesisMap', evaluation: 'Evaluation · ThesisMap' }[a] || 'ThesisMap';
   window.scrollTo({ top: 0 });
   try {
+    if (a && !wellFormed) return notFoundPage();
     if (a === 'interview' && b) return await renderInterview(main, b);
     if (a === 'brief' && b) return await renderBrief(main, b);
     if (a === 'shelf') return await renderShelf(main);
     if (a === 'data') return await renderData(main);
     if (a === 'evaluation') return await renderEvaluation(main);
-    if (a) {
-      main.innerHTML = `<div class="companion view-in"><p class="kicker">Not found</p><h1 class="doc-title">There is no page here</h1><p>That address is not part of ThesisMap. <a href="/shelf" data-nav>See your shelf</a> or begin a new brief.</p></div>`;
-      document.title = 'Not found · ThesisMap';
-      return;
-    }
+    if (a) return notFoundPage();
     // Home: continue the last brief, or begin a new interview.
     const id = store.get('thesismap.session');
     if (id) {
@@ -60,6 +62,11 @@ async function route({ force = false } = {}) {
     console.warn(e);
     main.innerHTML = `<div class="companion view-in"><p class="kicker">Something went wrong</p><h1 class="doc-title">This page could not be opened</h1><p>${esc(e.message)}</p><p><a href="/shelf" data-nav>Back to the shelf</a></p></div>`;
   }
+}
+
+function notFoundPage() {
+  main.innerHTML = `<div class="companion view-in"><p class="kicker">Not found</p><h1 class="doc-title">There is no page here</h1><p>That address is not part of ThesisMap. <a href="/shelf" data-nav>See your shelf</a> or begin a new brief.</p></div>`;
+  document.title = 'Not found · ThesisMap';
 }
 
 // In-app links: <a data-nav href="/...">

@@ -270,7 +270,8 @@ createServer(async (req, res) => {
       }
       return send(res, 404, { error: 'no such endpoint' });
     }
-    let path = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, '');
+    let path;
+    try { path = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, ''); } catch { return send(res, 400, 'Bad request', 'text/plain'); }
     if (path === '/' || !extname(path)) path = '/index.html';
     const file = join(PUB, path);
     if (!file.startsWith(PUB) || !existsSync(file)) return send(res, 404, 'Not found', 'text/plain');

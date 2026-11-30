@@ -59,3 +59,11 @@
   - a "Nothing to add"/"Skip"/"Looks right" click dropped text in the box: it now refuses and says so; skips and button choices are recorded plainly ("Nothing to add", "Chose …"), not as quotations;
   - a demo left part-way can be carried on ("Let them carry on").
   Three of these are now regressions in ui-check 1c (the old code fails them). npm test 34/34, ui-check passed.
+- Cycle 36 (03:33 PST): the minor items from the second exploratory test:
+  - amounts: £ and € refused (the listings are in dollars), anything that rounds below $1 refused, more than $1bn refused, and Pass ignores the amount box;
+  - Escape with two evidence cards open closed both: the page-level handler now defers to the card's;
+  - the funder's line breaks are kept on screen (pull quotes, epigraph, sealed note);
+  - `/brief/<id>/extra` and `/shelf/x` say "Not found"; not-found pages set the tab title; an id in the path is decoded once (it was encoded twice);
+  - the server answers 400, not 500, to an undecodable path (`/%E0%A4%A`), added to test/server-robust.test.js.
+  Left as known: every visit to `/` with no stored session creates an empty session (the shelf hides them).
+  npm test 34/34, ui-check passed.

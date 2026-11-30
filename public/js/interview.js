@@ -58,6 +58,7 @@ export async function renderInterview(main, id) {
 }
 
 function notFound() {
+  document.title = 'Not found · ThesisMap';
   return `<div class="companion view-in"><p class="kicker">Not found</p><h1 class="doc-title">That interview is not on this machine</h1><p>It may have been started on another server. <a href="/shelf" data-nav>See your shelf</a> or start a new brief.</p></div>`;
 }
 

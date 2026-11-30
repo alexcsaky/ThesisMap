@@ -36,6 +36,8 @@ test('malformed paths and Host headers get an answer, and the server keeps servi
     assert.match(a, /^HTTP\/1\.1 (200|400|404)/);
     const b = await raw('GET //evil.example/x HTTP/1.1', `localhost:${PORT}`);
     assert.match(b, /^HTTP\/1\.1 (200|400|404)/);
+    const d = await raw('GET /%E0%A4%A HTTP/1.1', `localhost:${PORT}`);
+    assert.match(d, /^HTTP\/1\.1 400/);
     const c = await raw('GET /api/status HTTP/1.1', 'bad host[');
     assert.match(c, /^HTTP\/1\.1 200/);
     const r = await fetch(`http://127.0.0.1:${PORT}/api/status`);

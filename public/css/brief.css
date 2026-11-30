@@ -530,6 +530,8 @@ a.inline-url { font-family: var(--sans); font-style: normal; font-size: .85em; }
 @media (max-width: 400px) { .pr-title .nobr { white-space: normal; } }
 
 .pull p, .epigraph p, .sealed blockquote p, blockquote.applicant p, .ev-text, .cl-quote, .sd-open { overflow-wrap: anywhere; unicode-bidi: plaintext; }
+/* The funder's words keep their own line breaks (stored verbatim). */
+.pull p, .epigraph p, .sealed blockquote p { white-space: pre-line; }
 b.over, .over { color: var(--fail); }
 .dec-amt[aria-invalid="true"] { border-bottom-color: var(--fail); }
 

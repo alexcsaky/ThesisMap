@@ -119,7 +119,7 @@ export async function renderBrief(main, id) {
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
-function missing() { return `<div class="companion view-in"><p class="kicker">Not found</p><h1 class="doc-title">That brief is not on this machine</h1><p><a href="/shelf" data-nav>See your shelf</a> or start a new brief.</p></div>`; }
+function missing() { document.title = 'Not found · ThesisMap'; return `<div class="companion view-in"><p class="kicker">Not found</p><h1 class="doc-title">That brief is not on this machine</h1><p><a href="/shelf" data-nav>See your shelf</a> or start a new brief.</p></div>`; }
 function unsealed(s) {
   return `<div class="companion view-in"><p class="kicker">Not yet</p><h1 class="doc-title">The brief opens once your note is sealed</h1>
     <p>Before the tool shows you any recommendation, it asks what you would fund today and seals your answer. That interview is still open.</p>
