@@ -135,6 +135,11 @@ function secHead(ic, title, sub, right = '') {
 }
 
 function overridesHtml(o) {
+  if (!o.decisions) {
+    return `<section class="card ev-sec" id="ev-overrides">
+    ${secHead('flag', 'Where funders override the tool', `${plural(o.sessions, 'real thesis', 'real theses')} · demo persona excluded`)}
+    <div class="card-body"><div class="ev-notyet">${icon('flag')}<div><b>Not enough real use yet.</b> This fills in as funders record decisions in their own theses: how often they fund the tool's top picks, fund something that failed the gate, or pass on a top-three option, with their notes in their own words. Demo-persona runs are left out on purpose.</div></div></div></section>`;
+  }
   const fig = (k, v, s = '') => `<div class="ev-mini"><span class="k">${esc(k)}</span><b>${v}</b>${s ? `<span class="s">${s}</span>` : ''}</div>`;
   return `<section class="card ev-sec" id="ev-overrides">
     ${secHead('flag', 'Where funders override the tool', `${plural(o.sessions, 'real thesis', 'real theses')}, ${plural(o.decisions, 'decision')} · demo persona excluded`)}
