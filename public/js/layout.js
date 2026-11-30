@@ -61,14 +61,15 @@ export function layout(p) {
     const mark = p.statuses?.[n.template];
     let status = n.status;
     if (n.status === 'candidate' && mark) status = { fits: 'confirmed', partly: 'partly', no: 'rejected' }[mark] || status;
-    return { ...n, status, mark };
+    return { ...n, status, mark, baseStatus: n.status };
   });
   // Barycentre of the words each threat model rests on, to keep lines from crossing.
   const bary = (tid) => {
     const ys = base.edges.filter((e) => e.to === `t:${tid}` && byId[e.from]).map((e) => byId[e.from].y + byId[e.from].h / 2);
     return ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : 1e6;
   };
-  tms.sort((a, b) => (STATUS_ORDER[a.status] ?? 4) - (STATUS_ORDER[b.status] ?? 4) || bary(a.template) - bary(b.template) || a.template.localeCompare(b.template));
+  // order by the status the server holds, so marking a candidate in the dock does not make the cards swap places
+  tms.sort((a, b) => (STATUS_ORDER[a.baseStatus] ?? 4) - (STATUS_ORDER[b.baseStatus] ?? 4) || (b.score ?? 0) - (a.score ?? 0) || bary(a.template) - bary(b.template) || a.template.localeCompare(b.template));
   const stepsOf = (tid) => base.nodes.filter((n) => n.kind === 'step' && n.template === tid);
 
   let ty = 0;
