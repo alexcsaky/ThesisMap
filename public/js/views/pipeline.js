@@ -20,13 +20,14 @@ export function render(root, params) {
   if (sid !== state.session?.id) { if (sid !== null) picked.clear(); sid = state.session?.id; filter = null; stage = 'all'; fullOnly = false; }
   if (params[0] === 'map') tab = 'map';
   const anchor = ['policy', 'beyond'].includes(params[0]) ? params[0] : null;
+  if (params[0] === 'beyond' && params[1] != null && params[1] !== beyond.q) { beyond.q = params[1]; beyond.researched = null; setTimeout(searchBeyond, 0); }
   if (!state.results) {
     el.innerHTML = `<div class="page-head"><div><div class="kicker">Section 03 · Diligence</div><h1>Pipeline</h1></div></div>${state.resultsError ? `<div class="banner fail"><b>The pipeline could not be built.</b> ${esc(state.resultsError)}</div>` : skeleton(8)}`;
     if (!state.resultsError) loadResults();
     return;
   }
   paint();
-  if (anchor) requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ block: 'start' }));
+  if (anchor) setTimeout(() => document.getElementById(anchor)?.scrollIntoView({ block: 'start' }), 60);
 }
 export function update(what) {
   if (!el || !document.body.contains(el)) return false;
