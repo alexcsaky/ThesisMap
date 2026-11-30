@@ -8,7 +8,7 @@
   --fail: #8E2C2C; --fail-wash: #F5E3E0;
   --caution: #7D5300; --caution-wash: #F6ECD6;
   --research: #28466E; --research-wash: #E3E9F2;
-  --neutral-wash: #EDE8DC;
+  --neutral-wash: #EDE8DC; --field: #8A8172;
   --focus: #1E4D3B;
   --serif: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -28,7 +28,7 @@
     --fail: #E6968C; --fail-wash: #33201D;
     --caution: #DDB46C; --caution-wash: #2F2817;
     --research: #A4BEE3; --research-wash: #1E2633;
-    --neutral-wash: #26251F;
+    --neutral-wash: #26251F; --field: #77705F;
     --focus: #B5DBC6;
     --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 10px 28px -14px rgba(0, 0, 0, .7);
     color-scheme: dark;
@@ -43,7 +43,7 @@
   --fail: #E6968C; --fail-wash: #33201D;
   --caution: #DDB46C; --caution-wash: #2F2817;
   --research: #A4BEE3; --research-wash: #1E2633;
-  --neutral-wash: #26251F;
+  --neutral-wash: #26251F; --field: #77705F;
   --focus: #B5DBC6;
   --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 10px 28px -14px rgba(0, 0, 0, .7);
   color-scheme: dark;
@@ -146,7 +146,7 @@ nav#nav { padding: 4px 10px 8px; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--rule); margin-bottom: var(--s4); overflow-x: auto; }
 .tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px 9px; font: 500 13.5px/1 var(--sans); color: var(--ink-3); cursor: pointer; margin-bottom: -1px; white-space: nowrap; }
-.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tabs button[aria-selected="true"], .tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 
 /* ---------- status marks ---------- */
 .st { display: inline-flex; align-items: center; gap: 5px; font: 600 10.5px/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; padding: 4px 7px 3px; border-radius: 2px; white-space: nowrap; vertical-align: 1px; border: 1px solid transparent; }
@@ -219,7 +219,7 @@ table.ledger { width: 100%; border-collapse: collapse; font-size: 13px; line-hei
 .doc-body { font: 400 15.5px/1.6 var(--serif); color: var(--ink); }
 .doc-body p { margin-bottom: 10px; }
 .empty-line { color: var(--ink-3); font: italic 400 14px/1.5 var(--serif); }
-.fn { font: 600 10px/1 var(--sans); vertical-align: super; color: var(--accent); text-decoration: none; margin-left: 1px; }
+.fn { font: 600 10px/1 var(--sans); vertical-align: super; color: var(--accent); text-decoration: none; margin: -6px -2px -6px 0; padding: 6px 4px; }
 ol.notes { margin: 0; padding: 0 0 0 22px; font-size: 12px; line-height: 1.45; color: var(--ink-2); columns: 1; }
 ol.notes li { margin-bottom: 5px; word-break: break-word; }
 ol.notes li::marker { font-variant-numeric: tabular-nums; color: var(--ink-3); }
@@ -283,7 +283,7 @@ dl.facts dd { margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .chips:empty { display: none; }
 .compose-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
-.compose-row textarea { width: 100%; resize: vertical; min-height: 64px; max-height: 220px; padding: 10px 12px; border: 1px solid var(--rule-2); border-radius: 3px; background: var(--sheet); font: 400 15px/1.5 var(--serif); }
+.compose-row textarea { width: 100%; resize: vertical; min-height: 64px; max-height: 220px; padding: 10px 12px; border: 1px solid var(--field); border-radius: 3px; background: var(--sheet); font: 400 15px/1.5 var(--serif); }
 .compose-row textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
 .compose-note { font-size: 11.5px; color: var(--ink-3); margin-top: 6px; }
 
@@ -355,7 +355,7 @@ dl.facts dd { margin: 0; }
 .decision-block { border: 1.5px solid var(--ink); padding: 16px 18px; margin-top: 8px; }
 .decision-block .opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 10px; }
 .decision-block .fields { display: grid; grid-template-columns: 140px 1fr; gap: 8px; }
-.decision-block input { padding: 7px 10px; border: 1px solid var(--rule-2); border-radius: 3px; background: var(--sheet); min-height: 34px; }
+.decision-block input { padding: 7px 10px; border: 1px solid var(--field); border-radius: 3px; background: var(--sheet); min-height: 34px; }
 .decision-block .record { font-size: 12.5px; color: var(--ink-2); margin-top: 10px; }
 .research-wait { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--rule); background: var(--well); font-size: 13px; }
 .research-wait .ring { margin-top: 2px; width: 18px; height: 18px; border: 2px solid var(--rule-2); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; }
@@ -422,7 +422,7 @@ tr.weak td:first-child { box-shadow: inset 3px 0 0 var(--fail); }
 
 /* ---------- gaps ---------- */
 .tor { border-top: 1px solid var(--rule-strong); padding: 20px 0 8px; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; }
-.tor h3 { font-size: 21px; margin: 4px 0 6px; }
+.tor h2 { font-size: 21px; margin: 4px 0 6px; }
 .tor .ref { font: 600 10.5px/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
 .tor ol { padding-left: 20px; margin: 4px 0 10px; font-size: 13.5px; }
 .tor .people div { padding: 6px 0; border-top: 1px solid var(--rule); font-size: 12.5px; }
@@ -531,3 +531,9 @@ pre.rfp { white-space: pre-wrap; font: 400 14px/1.6 var(--serif); background: va
 .seal-lg { max-width: 760px; padding: 28px 120px 28px 32px; }
 @media (max-width: 600px) { .seal-lg { padding: 44px 18px 20px; } .pack-title { margin-top: 24px; } }
 .committed { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); }
+
+/* Tap targets of at least 24px. */
+.paper-side a[data-jump], .theme-switch button, button.quiet { min-height: 24px; display: inline-flex; align-items: center; }
+.rail-toggle { min-height: 24px; }
+summary { min-height: 24px; }
+h1[tabindex="-1"]:focus, .doc-title:focus { outline: none; }

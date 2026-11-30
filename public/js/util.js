@@ -66,3 +66,13 @@ export function checkSummary(gate) {
 export function pips(checks, gate) {
   return `<span class="pips" aria-hidden="true">${checks.filter((c) => c.result !== 'n/a').map((c) => `<i class="${{ pass: 'p', waived: 'w', fail: 'f', unknown: 'u' }[checkState(c, gate)] || 'n'}"></i>`).join('')}</span>`;
 }
+
+// Scroll to an in-page target and move focus there (respects reduced motion).
+export function jumpTo(id) {
+  const t = document.getElementById(id);
+  if (!t) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: t.tagName === 'LI' ? 'center' : 'start' });
+  if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+  t.focus({ preventScroll: true });
+}

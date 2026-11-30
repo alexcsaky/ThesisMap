@@ -1,7 +1,7 @@
 // 10 Board pack: the mandate, the pre-commitment, the pipeline, the proposed allocation with its scenario test,
 // a committee paper for every opportunity decided or allocated, and the minutes, as one document that prints on
 // A4 with a page break between parts. Everything is drawn from the same session and results as the other screens.
-import { $, esc, money, pct, dateTime, dateOnly, timeOnly, skeleton, checkSummary } from '../util.js';
+import { $, esc, money, pct, dateTime, dateOnly, timeOnly, skeleton, checkSummary, jumpTo } from '../util.js';
 import { state, loadResults, decisionFor, rankOf, templateName, stepLabel } from '../state.js';
 import { mandateDoc } from './mandate.js';
 import { paperDoc } from './paper.js';
@@ -82,7 +82,7 @@ export function render(el) {
     ${minutes}
   </div>`;
   $('#print-pack').addEventListener('click', () => window.print());
-  el.querySelectorAll('[data-jump]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
-  el.querySelectorAll('.pack .fn').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.getAttribute('href').slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+  el.querySelectorAll('[data-jump]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jumpTo(a.dataset.jump); }));
+  el.querySelectorAll('.pack .fn').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jumpTo(a.getAttribute('href').slice(1)); }));
   void rankOf;
 }

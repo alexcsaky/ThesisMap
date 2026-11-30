@@ -50,7 +50,7 @@ function th(key, label, cls = '') {
 function tableHtml(list, failed = false) {
   if (!list.length) return '<div class="empty"><h3>Nothing here</h3><p>No option in the pipeline connects to this part of the map. See the unfilled mandates for what the market does not offer.</p></div>';
   return `<div class="table-wrap"><table class="ledger stack pipe">
-    <thead><tr>${th('rank', '#')}${th('title', 'Opportunity')}${th('ask', 'Ask', 'r')}${th('dili', 'Diligence')}${th('fit', 'Mandate fit', 'r')}${th('reps', 'Representations')}${th('closes', 'Closes')}<th>Decision</th></tr></thead>
+    <thead><tr>${th('rank', '<span aria-hidden="true">#</span><span class="sr">Rank</span>')}${th('title', 'Opportunity')}${th('ask', 'Ask', 'r')}${th('dili', 'Diligence')}${th('fit', 'Mandate fit', 'r')}${th('reps', 'Representations')}${th('closes', 'Closes')}<th>Decision</th></tr></thead>
     <tbody>${rows(list).map(({ x, rank }) => {
       const o = x.opportunity;
       const g = x.gate;
@@ -94,20 +94,20 @@ function paint() {
     <div><div class="k">Decided</div><div class="v">${decidedIds.size}</div><div class="l">${decidedIds.size ? 'recorded in the minutes' : 'decisions are taken on each paper'}</div></div>
   </div>
   ${R.fallback_used ? '<div class="banner fail"><b>No option that fits passed diligence.</b> These are the closest fits, flagged: possibly low quality, but the only close matches. Read each diligence checklist before relying on any of them.</div>' : ''}
-  <div class="tabs" role="tablist" aria-label="Pipeline views">
-    <button role="tab" type="button" data-tab="table" aria-selected="${tab === 'table'}">Pipeline table</button>
-    <button role="tab" type="button" data-tab="map" aria-selected="${tab === 'map'}">Mandate map</button>
+  <div class="tabs" role="group" aria-label="Pipeline views">
+    <button type="button" data-tab="table" aria-pressed="${tab === 'table'}">Pipeline table</button>
+    <button type="button" data-tab="map" aria-pressed="${tab === 'map'}">Mandate map</button>
   </div>
   ${filter ? `<div class="banner info" style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><span>Showing opportunities connected to ${esc(filter.label)}.</span><button class="btn sm" type="button" id="fclear">Show the whole pipeline</button></div>` : ''}
-  ${tab === 'map' ? `<p class="plain" style="margin-bottom:10px">From the funder's own words, through the threat models and their steps, to the opportunities. The top ${state.results.map.nodes.filter((n) => n.kind === 'option').length} of the pipeline are drawn. Select any box to filter the pipeline. <b>Dashed steps</b> are where the mandate departs from the consensus view; <b>dashed red options</b> failed diligence.</p><div class="map-box" id="map"></div><div style="height:24px"></div>` : ''}
+  ${tab === 'map' ? `<p class="plain" style="margin-bottom:10px">From the funder's own words, through the threat models and their steps, to the opportunities. The top ${state.results.map.nodes.filter((n) => n.kind === 'option').length} of the pipeline are drawn. Select any box to filter the pipeline. <b>Dashed steps</b> are where the mandate departs from the consensus view; <b>dashed red options</b> failed diligence.</p><div class="map-box" id="map" tabindex="0" role="region" aria-label="Mandate map; scrolls sideways on small screens"></div><div style="height:24px"></div>` : ''}
   <div class="sec-head" style="margin-top:${tab === 'map' ? 8 : 0}px"><span class="no">A</span><h2>In the pipeline</h2><span class="aside">${plural(list.length, 'opportunity', 'opportunities')}${filter ? ' (filtered)' : ''} · sorted by ${esc({ rank: 'rank', title: 'name', ask: 'ask', dili: 'diligence', fit: 'mandate fit', reps: 'representations', closes: 'closing date' }[sort.key])}</span></div>
   ${tableHtml(list)}
   <section class="sec"><div class="sec-head"><span class="no">B</span><h2>Declined at diligence</h2><span class="aside">Close to the mandate, but at least one check failed</span></div>
     <p class="plain">Shown so the gate can be second-guessed. Open a paper to see which check failed and why.</p>
     ${R.gate_failed_close.length ? tableHtml(R.gate_failed_close, true) : '<p class="empty-line">None: every close match passed diligence.</p>'}</section>`;
-  $$('[data-sort]', el).forEach((b) => b.addEventListener('click', () => { const k = b.dataset.sort; sort = { key: k, dir: sort.key === k ? -sort.dir : 1 }; paint(); }));
-  $$('[data-tab]', el).forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; paint(); }));
-  $('#fclear')?.addEventListener('click', () => { filter = null; paint(); });
+  $$('[data-sort]', el).forEach((b) => b.addEventListener('click', () => { const k = b.dataset.sort; const inFailed = !!b.closest('.sec'); sort = { key: k, dir: sort.key === k ? -sort.dir : 1 }; paint(); $$(`[data-sort="${k}"]`, el)[inFailed ? 1 : 0]?.focus({ preventScroll: true }); }));
+  $$('[data-tab]', el).forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; paint(); $(`[data-tab="${tab}"]`, el)?.focus({ preventScroll: true }); }));
+  $('#fclear')?.addEventListener('click', () => { filter = null; paint(); $('[data-tab="table"]', el)?.focus({ preventScroll: true }); });
   if (tab === 'map') drawMap(R.map);
 }
 
@@ -135,7 +135,7 @@ function drawMap(map) {
     ys[c] += h + (n.kind === 'step' ? 6 : 12);
   }
   const H = Math.max(...ys) + 10, W = 1008;
-  let svg = `<svg width="100%" style="min-width:${W}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map from the funder's words to opportunities">`;
+  let svg = `<svg width="100%" style="min-width:${W}px" viewBox="0 0 ${W} ${H}" role="group" aria-label="Map from the funder's words to opportunities">`;
   COLS.forEach((c) => { svg += `<text class="colhead" x="${c.x}" y="18">${esc(c.title.toUpperCase())}</text>`; });
   map.edges.forEach((e, i) => {
     const a = pos[e.from], b = pos[e.to];
@@ -183,7 +183,7 @@ function highlight(id) {
   return c;
 }
 function select(id) {
-  if (filter?.id === id) { filter = null; paint(); return; }
+  if (filter?.id === id) { filter = null; paint(); $(`#map .node[data-id="${CSS.escape(id)}"]`)?.focus({ preventScroll: true }); return; }
   const c = connected(id);
   const node = state.results.map.nodes.find((n) => n.id === id);
   filter = { id, optIds: [...c.nodes].filter((n) => n.startsWith('o:')).map((n) => n.slice(2)), label: node.kind === 'belief' ? `the funder's words “${node.text.slice(0, 70)}${node.text.length > 70 ? '…' : ''}”` : `the ${node.kind} “${node.text}”` };

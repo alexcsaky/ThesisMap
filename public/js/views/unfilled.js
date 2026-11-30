@@ -47,13 +47,13 @@ function paint() {
   <article class="tor" aria-labelledby="gap-${i}">
     <div>
       <div class="ref">Unfilled mandate ${i + 1} · ${esc(g.template_name)} · ${esc(g.step_label)}</div>
-      <h3 id="gap-${i}">${esc(g.title)}</h3>
+      <h2 id="gap-${i}">${esc(g.title)}</h2>
       <p class="doc-body" style="font-size:15px">${esc(g.what)}</p>
       <p class="small"><b>Why it is unfilled.</b> ${esc(g.why_gap)}${(() => { const n = state.results.shortlist.filter((x) => x.fit.paths.some((p) => p.template === g.template && p.step === g.step)).length; return n ? ` The pipeline does hold ${n} ${n === 1 ? 'opportunity' : 'opportunities'} on this step through other kinds of work; what is missing is ${esc(g.intervention_name.toLowerCase())}.` : ''; })()}</p>
       <div class="kicker" style="margin:14px 0 4px">Draft terms of reference</div>
       <ol>${g.first_steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
       <dl class="facts"><dt>Indicative cost</dt><dd>${esc(g.cost)}</dd><dt>Who could do it</dt><dd>${esc(g.profile)}</dd><dt>Supply now</dt><dd class="num">${g.supply_passing} open options pass diligence (${g.supply_any} including those that fail)</dd></dl>
-      <div style="margin-top:14px" class="no-print"><button class="btn sm" type="button" data-rfp="${i}">${drafts[i] ? 'Redraft the request for proposals' : 'Draft a request for proposals'}</button></div>
+      <div style="margin-top:14px" class="no-print"><button class="btn sm" type="button" data-rfp="${i}" aria-describedby="gap-${i}">${drafts[i] ? 'Redraft the request for proposals' : 'Draft a request for proposals'}</button></div>
       ${drafts[i] ? `<pre class="rfp"><b>${esc(drafts[i].title)}</b>\n\n${esc(drafts[i].body).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}</pre><p class="plain" style="margin-top:4px">${esc(drafts[i].method)}. A draft for the committee to edit.</p>` : ''}
     </div>
     <div>

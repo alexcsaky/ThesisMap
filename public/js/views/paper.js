@@ -1,6 +1,6 @@
 // 04 Committee paper: one page per opportunity, designed to print on A4. Diligence (the gate) and alignment
 // (fit) are separate sections and never combined. Every representation carries its status and a footnoted source.
-import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary } from '../util.js';
+import { $, $$, esc, link, money, dateTime, dateOnly, timeOnly, host, safeUrl, api, toast, skeleton, claimedMark, verdictMark, statusMark, privMark, CHECK_MARK, VERDICT_LABEL, checkState, checkSummary, jumpTo } from '../util.js';
 import { state, findItem, decisionFor, decide, parseAmount, rankOf, loadResults, emit } from '../state.js';
 import { verifiedCount, statedCount } from './pipeline.js';
 
@@ -165,9 +165,9 @@ function decisionHtml(x, pack = false) {
   return `<div class="decision-block">
     <div class="kicker">Committee decision</div>
     ${pack ? '' : `<div class="opts no-print" role="group" aria-label="Decision">
-      <button class="btn${last?.decision === 'fund' ? ' sel' : ''}" type="button" data-decide="fund">Fund</button>
-      <button class="btn${last?.decision === 'maybe' ? ' sel' : ''}" type="button" data-decide="maybe">Hold for discussion</button>
-      <button class="btn${last?.decision === 'pass' ? ' sel' : ''}" type="button" data-decide="pass">Decline</button>
+      <button class="btn" type="button" data-decide="fund" aria-pressed="${last?.decision === 'fund'}">Fund</button>
+      <button class="btn" type="button" data-decide="maybe" aria-pressed="${last?.decision === 'maybe'}">Hold for discussion</button>
+      <button class="btn" type="button" data-decide="pass" aria-pressed="${last?.decision === 'pass'}">Decline</button>
     </div>
     <div class="fields no-print"><label class="sr" for="dec-amount">Amount</label><input id="dec-amount" inputmode="numeric" placeholder="Amount, e.g. 40k" value="${last?.amount ? esc(Math.round(last.amount).toLocaleString('en-GB')) : ''}">
       <label class="sr" for="dec-note">Reason</label><input id="dec-note" placeholder="Reason, in your words (recorded verbatim)"></div>`}
@@ -210,7 +210,7 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
   const reps = repsHtml(x, fn);
   const head = `
     <div class="doc-kicker"><span>Committee paper${rank ? ` · ${rank} of ${list.length} in the pipeline` : ' · declined at diligence'}</span><span>Prepared ${esc(dateOnly(new Date().toISOString()))} · data as of ${esc(dateOnly(R.data_as_of))}</span></div>
-    <h2 class="doc-title">${esc(o.title)}</h2>
+    <${pack ? 'h2' : 'h1'} class="doc-title" tabindex="-1">${esc(o.title)}</${pack ? 'h2' : 'h1'}>
     <div class="doc-meta"><span>${esc(o.who?.org?.name || o.who?.name || 'Applicant not named')}${o.who?.org ? '' : o.who?.kind ? ` (${esc(o.who.kind)})` : ''}</span><span>Listed on ${o.private ? privMark() : link(o.source_url, o.source_label)}${(o.also_listed || []).map((a) => `, also ${link(a.url, a.source)}`).join('')}</span><span class="num">Ask ${money(o.amount?.min)}${o.amount?.ideal && o.amount.ideal !== o.amount.min ? ` to ${money(o.amount.ideal)}` : ''}</span>${o.closes_at ? `<span>Closes ${esc(dateOnly(o.closes_at))}</span>` : ''}</div>
     <div class="status-strip">
       <div><div class="k">Diligence</div><div class="v ${g.passed ? 'pass' : 'fail'}">${g.passed ? 'Passed' : 'Failed'}</div><div class="s">${esc(checkSummary(g))}</div></div>
@@ -240,13 +240,14 @@ export function paperDoc(x, { pack = false, prefix = '' } = {}) {
 
 function wire(x) {
   $('#print-paper').addEventListener('click', () => window.print());
-  $$('[data-jump]', el).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
-  $$('.fn', el).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.getAttribute('href').slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+  $$('[data-jump]', el).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jumpTo(a.dataset.jump); }));
+  $$('.fn', el).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); jumpTo(a.getAttribute('href').slice(1)); }));
   $$('[data-decide]', el).forEach((b) => b.addEventListener('click', async () => {
     const amount = parseAmount($('#dec-amount').value);
     const note = $('#dec-note').value.trim();
     b.disabled = true;
-    try { await decide(x.id, b.dataset.decide, amount, note); toast(`Minuted: ${b.dataset.decide}${amount ? ` ${money(amount)}` : ''}.`); }
+    const which = b.dataset.decide;
+    try { await decide(x.id, which, amount, note); toast(`Minuted: ${which}${amount ? ` ${money(amount)}` : ''}.`); $(`[data-decide="${which}"]`)?.focus({ preventScroll: true }); }
     catch (e) { toast(e.message); b.disabled = false; }
   }));
   $('#run-research')?.addEventListener('click', () => startResearch(x.id));

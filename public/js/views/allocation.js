@@ -84,7 +84,7 @@ function paint() {
     ['Scenario test', cfg.robustness_drop != null ? `a grant "holds" if its fit falls by less than ${pct(cfg.robustness_drop)}` : '—', `${pf.scenarios.length} scenarios`],
   ];
 
-  const matrix = `<div class="table-wrap"><table class="ledger matrix"><thead><tr><th>Grant</th>${pf.scenarios.map((s, k) => `<th class="c" title="${esc(s.label)}">S${k + 1}</th>`).join('')}</tr></thead>
+  const matrix = `<div class="table-wrap" tabindex="0" role="region" aria-label="Stress-test grid"><table class="ledger matrix"><thead><tr><th>Grant</th>${pf.scenarios.map((s, k) => `<th class="c" title="${esc(s.label)}">S${k + 1}</th>`).join('')}</tr></thead>
     <tbody>${items.map((i) => `<tr><td title="${esc(i.title)}"><span class="sub" style="margin:0;color:var(--ink)">${esc(i.title)}</span></td>${pf.scenarios.map((s, k) => { const d = s.drops.find((x) => x.id === i.id); const c = chg(s, i.id); const dl = delta(c); const txt = dl == null ? (d ? '↓' : '✓') : dl === 0 ? '0' : `${dl > 0 ? '+' : '−'}${Math.abs(dl)}`; return `<td class="c num${pick === k ? ' on' : ''}" title="${esc(s.label)}: ${d ? 'weakens' : 'holds'}${c ? `, fit ${Math.round(c.from * 100)} → ${Math.round(c.to * 100)}` : ''}"><span class="chg ${d ? 'down' : dl > 0 ? 'hold' : dl < 0 ? 'neg' : 'zero'}">${txt}</span></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
 
   el.innerHTML = `${head}

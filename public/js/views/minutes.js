@@ -151,7 +151,7 @@ async function loadSessions(my) {
       <td data-l="Stage">${esc(stageName(x.stage))}</td>
       <td data-l="Decisions" class="r tnum">${Number(x.decisions) || 0}</td>
       <td data-l="Kind">${x.persona ? '<span class="st src">demo</span>' : '<span class="muted">funder</span>'}</td>
-      <td class="min-act"><button type="button" class="btn sm" data-open="${esc(x.id)}"${x.id === cur ? ' aria-label="Reopen this session"' : ''}>Open</button>
+      <td class="min-act"><button type="button" class="btn sm" data-open="${esc(x.id)}"${x.id === cur ? ' aria-label="Reopen this session"' : ` aria-label="Open session ${esc(x.id)}"`}>Open</button>
         <a class="btn sm" href="/api/sessions/${encodeURIComponent(x.id)}/export" download="thesismap-${esc(x.id)}.json">Export<span class="sr"> session ${esc(x.id)} as JSON</span></a></td>
     </tr>`).join('')}</tbody></table></div>
     <p class="small muted min-count">${hiddenN ? `Showing the ${LIMIT} most recent of ${list.length} sessions.` : `${plural(list.length, 'session')}, newest first.`}

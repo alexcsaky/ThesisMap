@@ -63,7 +63,11 @@ export function route() {
   if (meta.sealed && !hasFirstRead()) { el.innerHTML = lockedPage(meta); document.title = `${meta.t} · ThesisMap`; return; }
   document.title = `${meta.t} · ThesisMap`;
   VIEWS[id].render(el, params);
-  if (!same && document.activeElement === document.body) $('#main').focus({ preventScroll: true });
+  if (!same) {
+    // Announce the new page: focus its heading (screen readers read it; keyboard users start from the top).
+    const h = $('#view h1');
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } else $('#main').focus({ preventScroll: true });
+  }
 }
 
 function renderRail() {
@@ -118,7 +122,14 @@ $('#btn-demo').addEventListener('click', () => { if (state.demo) stopDemo(); els
 $('#btn-new').addEventListener('click', async () => { stopDemo(); await startSession(); go('#/mandate'); toast('New mandate opened.'); });
 $('#rail-toggle').addEventListener('click', () => { const r = $('#rail'); const open = !r.classList.contains('open'); r.classList.toggle('open', open); $('#rail-toggle').setAttribute('aria-expanded', String(open)); });
 $('#nav').addEventListener('click', (e) => { if (e.target.closest('a')) { $('#rail').classList.remove('open'); $('#rail-toggle').setAttribute('aria-expanded', 'false'); } });
-window.addEventListener('hashchange', route);
+function closeRail(focusToggle = false) {
+  if (!$('#rail').classList.contains('open')) return;
+  $('#rail').classList.remove('open');
+  $('#rail-toggle').setAttribute('aria-expanded', 'false');
+  if (focusToggle) $('#rail-toggle').focus();
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeRail(true); });
+window.addEventListener('hashchange', () => { closeRail(); route(); });
 // Read-only handle for scripts/ui-check.js (lets the check wait for results without guessing at timing).
 window.thesismap = { state };
 

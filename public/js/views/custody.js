@@ -82,7 +82,7 @@ function paint() {
         <p class="small">CSV or JSON. Columns: <code>title, applicant, organisation, website, summary, amount_min, amount_ideal, track_record, prior_funding, prior_funding_verified, tags</code>. Everything is treated as ${claimedMark()} except columns ending in <code>_verified</code>, which you vouch for. Stored in <code>data/local/private/</code>.</p>
         <div class="upload">
           <label class="btn sm cu-file" for="up-apps">Choose a file to upload<input type="file" id="up-apps" accept=".csv,.json,text/csv,application/json" class="sr"></label>
-          <button type="button" class="btn sm" id="clr-apps"${s.private?.applications ? '' : ' disabled'}>Remove all</button>
+          <button type="button" class="btn sm" id="clr-apps" aria-label="Remove all applications"${s.private?.applications ? '' : ' disabled'}>Remove all</button>
           <a class="small" href="/sample-applications.csv" download>Example CSV (made-up rows)</a>
         </div>
         <p class="small cu-msg" id="up-apps-msg" role="status">${esc(msgs.apps)}</p>
@@ -92,7 +92,7 @@ function paint() {
         <p class="small">CSV or JSON with <code>name, role, skills, notes</code>. Used only to match people to unfilled mandates on this machine. Stored in <code>data/local/private/</code>.</p>
         <div class="upload">
           <label class="btn sm cu-file" for="up-talent">Choose a file to upload<input type="file" id="up-talent" accept=".csv,.json,text/csv,application/json" class="sr"></label>
-          <button type="button" class="btn sm" id="clr-talent"${s.private?.talent ? '' : ' disabled'}>Remove all</button>
+          <button type="button" class="btn sm" id="clr-talent" aria-label="Remove all talent"${s.private?.talent ? '' : ' disabled'}>Remove all</button>
           <a class="small" href="/sample-talent.csv" download>Example CSV (made-up rows)</a>
         </div>
         <p class="small cu-msg" id="up-talent-msg" role="status">${esc(msgs.talent)}</p>
