@@ -1,6 +1,6 @@
 # C1 Atlas: review notes for Alex
 
-Branch `claude/overnight-c1-atlas`. Final, 30 Nov 2026, 06:20 PST.
+Branch `claude/overnight-c1-atlas`. Final, 30 Nov 2026, 06:28 PST.
 
 ## What this version is
 
@@ -14,6 +14,8 @@ npm install
 npm start            # http://localhost:3000, no key needed
 npm run ui-check     # optional: plays the demo persona through the UI, saves screenshots (about 4 minutes)
 ```
+
+Checked at 06:27 PST on a fresh clone of the pushed branch: `npm test` 33 pass, `ui-check --quick` PASS.
 
 ## What to look at first
 
