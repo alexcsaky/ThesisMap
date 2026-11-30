@@ -7,6 +7,7 @@ import { state, resumeSession, templateName } from '../state.js';
 let el = null;
 let token = 0;
 let showAll = false;
+let showDrafts = false; // sessions abandoned before the first read are hidden unless asked for
 
 const STAGE = {
   goal: 'Interview · objectives', worry: 'Interview · beliefs', worry_more: 'Interview · beliefs', confirm: 'Interview · threat models',
@@ -150,6 +151,10 @@ async function loadSessions(my) {
   if (my !== token || !box || !el.contains(box)) return;
   if (!list.length) { box.innerHTML = '<div class="empty"><p>No sessions stored yet.</p></div>'; return; }
   const cur = state.session?.id;
+  // Mandates signed (first read sealed, stage past it) are the record; drafts abandoned mid-interview are noise.
+  const signed = (x) => x.stage === 'results' || x.decisions > 0;
+  const drafts = list.filter((x) => !signed(x) && x.id !== cur).length;
+  if (!showDrafts) list = list.filter((x) => signed(x) || x.id === cur);
   const LIMIT = 10;
   const hiddenN = showAll ? 0 : Math.max(0, list.length - LIMIT);
   const shown = hiddenN ? list.slice(0, LIMIT) : list;
@@ -166,9 +171,11 @@ async function loadSessions(my) {
       <td class="min-act"><button type="button" class="btn sm" data-open="${esc(x.id)}"${x.id === cur ? ' aria-label="Reopen this session"' : ` aria-label="Open session ${esc(x.id)}"`}>Open</button>
         <a class="btn sm" href="/api/sessions/${encodeURIComponent(x.id)}/export" download="thesismap-${esc(x.id)}.json">Export<span class="sr"> session ${esc(x.id)} as JSON</span></a></td>
     </tr>`).join('')}</tbody></table></div>
-    <p class="small muted min-count">${hiddenN ? `Showing the ${LIMIT} most recent of ${list.length} sessions.` : `${plural(list.length, 'session')}, newest first.`}
-      ${hiddenN ? `<button type="button" class="quiet" id="min-showall">Show all ${list.length}</button>` : ''}</p>`;
+    <p class="small muted min-count">${hiddenN ? `Showing the ${LIMIT} most recent of ${list.length} ${showDrafts ? 'sessions' : 'signed mandates'}.` : `${plural(list.length, showDrafts ? 'session' : 'signed mandate')}, newest first.`}
+      ${hiddenN ? `<button type="button" class="quiet" id="min-showall">Show all ${list.length}</button>` : ''}
+      ${drafts ? `<button type="button" class="quiet" id="min-drafts">${showDrafts ? 'Hide' : 'Show'} ${plural(drafts, 'unfinished draft')}</button>` : ''}</p>`;
   $('#min-showall', box)?.addEventListener('click', () => { showAll = true; loadSessions(token); });
+  $('#min-drafts', box)?.addEventListener('click', () => { showDrafts = !showDrafts; loadSessions(token); });
   $$('[data-open]', box).forEach((b) => b.addEventListener('click', async () => {
     b.disabled = true;
     const s = await resumeSession(b.dataset.open);
