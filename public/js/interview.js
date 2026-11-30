@@ -77,7 +77,7 @@ function draw({ initial = false } = {}) {
     <p class="iv-dek">${started ? 'Notes towards your brief. Each answer is kept in your own words and becomes the opening pages of the document.' : 'A short interview of about eleven questions. Your answers, in your own words, become the opening pages of a brief: how you think AI goes wrong, where you depart from the standard argument, and the open funding asks most likely to produce the change you want.'}</p>
     ${!started && !state.demo ? '<p class="iv-or sans">Or <button type="button" class="linkish" id="iv-watch">watch a fictional funder answer</button> through the same interview, about seventy seconds.</p>' : ''}
     <ol class="iv-steps" aria-label="Progress">${STAGE_ORDER.map((k) => `<li class="${doneKeys.has(k) ? 'done' : ''}${stageKey(s.stage) === k ? ' now' : ''}"><span>${esc({ goal: 'Aim', worry: 'Story', confirm: 'Models', crux: 'Cruxes', past: 'Lessons', money: 'Money', summary: 'Read-back', first_read: 'Sealed note' }[k])}</span></li>`).join('')}</ol>
-    ${p && p.step > p.of ? '<p class="iv-progress label">Interview complete</p>' : p ? `<p class="iv-progress label">Question ${p.step} of ${p.of}${lt.card?.type === 'crux' ? ` · crux ${lt.card.n} of ${lt.card.of}` : ''} · any question can be skipped</p>` : ''}`;
+    ${p && p.step > p.of ? '<p class="iv-progress label">Interview complete</p>' : p ? `<p class="iv-progress label">Question ${esc(p.step)} of ${esc(p.of)}${lt.card?.type === 'crux' ? ` · crux ${esc(lt.card.n)} of ${esc(lt.card.of)}` : ''} · any question can be skipped</p>` : ''}`;
   $('#iv-pages', root).innerHTML = pagesHtml(s);
   // A demo left part-way: offer to let the fictional funder carry on, beside the question where the reader is looking.
   const resume = started && s.persona && s.stage !== 'results' && !state.demo
@@ -178,14 +178,14 @@ function currentHtml(s) {
     return `<div class="iv-ready">
       <p class="kicker acc">Complete</p>
       <h2 class="iv-qbig">Your brief is ready.</h2>
-      <p class="muted">It is assembled from your words and from ${state.status?.data?.count ?? 'the'} open funding asks, ranked by a quality gate first and fit second.</p>
+      <p class="muted">It is assembled from your words and from ${esc(state.status?.data?.count ?? 'the')} open funding asks, ranked by a quality gate first and fit second.</p>
       <p><a class="btn primary" href="/brief/${esc(s.id)}" data-nav id="read-brief">Read your brief <span aria-hidden="true">→</span></a></p>
     </div>`;
   }
   let body = '';
   const kick = { goal: 'To begin', worry: 'The story', worry_more: 'The story, continued', confirm: 'Your threat models', crux: 'A crux', past: 'A lesson', grant_size: 'Money', budget: 'Money', constraints: 'Limits', summary: 'Read back', first_read: 'Before you read the brief' }[s.stage] || '';
   if (t.card?.type === 'crux') {
-    body = `<p class="kicker acc">${esc(kick)} · ${t.card.n} of ${t.card.of}</p><p class="iv-lede">A step on which informed people disagree. Here is how it is usually argued.</p>${cruxAside(t, true)}`;
+    body = `<p class="kicker acc">${esc(kick)} · ${esc(t.card.n)} of ${esc(t.card.of)}</p><p class="iv-lede">A step on which informed people disagree. Here is how it is usually argued.</p>${cruxAside(t, true)}`;
   } else if (t.departure && t.sub === 'challenge') {
     body = `<p class="kicker acc">A considered reply</p><p class="iv-lede">You depart from the standard argument here. Others have challenged it too; their case is below, so you can say how yours differs.</p>${departureAside(t)}<h2 class="iv-qbig">${ty(challengeQuestion(t.text))}</h2>`;
   } else if (t.card?.type === 'template_confirm') {

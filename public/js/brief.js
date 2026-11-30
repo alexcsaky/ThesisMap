@@ -194,7 +194,7 @@ function twoMinutes(s, r) {
   const top = r.shortlist.slice(0, 3);
   return `<p class="kicker">In two minutes</p>
     <figure class="funnel" aria-label="From all open asks to this shortlist">
-      ${[[r.counts.total, 'open funding asks on Manifund and grantmaking.ai, read against your threat models'], [r.counts.close_matches, 'address a step in the way you think AI goes wrong'], [r.counts.passing_close, `of those pass the quality gate; ${r.counts.close_matches - r.counts.passing_close} do not, and the closest of those are listed with their reasons at the end of section 6`], [r.shortlist.length, 'are profiled in this brief, best fit first']].map(([n, cap], i) => `<div class="fn-row"><span class="fn-num num">${n}</span><span class="fn-body"><span class="fn-bar" style="--p:${(n / Math.max(1, r.counts.total)).toFixed(4)}"></span><span class="fn-cap">${esc(cap)}</span></span></div>`).join('')}
+      ${[[r.counts.total, 'open funding asks on Manifund and grantmaking.ai, read against your threat models'], [r.counts.close_matches, 'address a step in the way you think AI goes wrong'], [r.counts.passing_close, `of those pass the quality gate; ${r.counts.close_matches - r.counts.passing_close} do not, and the closest of those are listed with their reasons at the end of section 6`], [r.shortlist.length, 'are profiled in this brief, best fit first']].map(([n, cap], i) => `<div class="fn-row"><span class="fn-num num">${esc(n)}</span><span class="fn-body"><span class="fn-bar" style="--p:${(n / Math.max(1, r.counts.total)).toFixed(4)}"></span><span class="fn-cap">${esc(cap)}</span></span></div>`).join('')}
     </figure>
     <ul class="tm-points">
       <li>Your view rests on ${words(kept.length)} standard threat model${kept.length === 1 ? '' : 's'}: ${kept.map((t) => `<b>${esc(tname(t.id))}</b>${t.status === 'partly' ? ' (in part)' : ''}`).join(' and ')}. You depart from the usual argument on ${departs.length ? `${words(departs.length)} step${departs.length > 1 ? 's' : ''} (<a href="#s3">section 3</a>)` : 'no step'}.</li>
@@ -322,7 +322,7 @@ function s3(s) {
       ${optionsForStep(it.t.id, it.step?.id)}`,
       `<div class="m-note"><span class="label">Your position</span><span aria-hidden="true">${STATE_MARK[it.pos] || ''}</span> ${esc(cap(STATE_WORD[it.pos] || it.pos))}.</div>
        ${it.dep ? `<div class="m-note"><span class="label">A known challenge</span>${ty(it.dep.view)} ${depSrc ? refs.cite(depSrc) : '<span class="faint">(no source recorded in the library)</span>'}</div>` : ''}
-       <div class="inference"><span class="label">How the tool uses this</span>Options addressing this step are weighted ${weight != null ? `×${weight}` : 'down'} rather than ×1 when ranked for fit.</div>`);
+       <div class="inference"><span class="label">How the tool uses this</span>Options addressing this step are weighted ${weight != null ? `×${esc(weight)}` : 'down'} rather than ×1 when ranked for fit.</div>`);
   }).join('');
 }
 
@@ -371,7 +371,7 @@ function s5(s, r) {
     <figcaption>Written and sealed before the tool showed you any recommendation. It is locked; it cannot be edited.</figcaption></figure>`;
   if (!r) return passage(sealed) + placeholder('Setting your note against what the tool found');
   const c = r.comparison;
-  const li = (arr, why) => (arr.length ? `<ul class="cmp-list">${arr.map((x) => `<li><b>${esc(x.name)}</b>${x.tool_options ? ` <br><span class="faint">${x.tool_options} on the shortlist</span>` : ''}${why && x.why ? `<br><span class="muted small">${esc(x.why)}</span>` : ''}</li>`).join('')}</ul>` : '<p class="faint small sans">None.</p>');
+  const li = (arr, why) => (arr.length ? `<ul class="cmp-list">${arr.map((x) => `<li><b>${esc(x.name)}</b>${x.tool_options ? ` <br><span class="faint">${esc(x.tool_options)} on the shortlist</span>` : ''}${why && x.why ? `<br><span class="muted small">${esc(x.why)}</span>` : ''}</li>`).join('')}</ul>` : '<p class="faint small sans">None.</p>');
   return passage(sealed, `<div class="m-note"><span class="label">Why it is sealed</span>A first read written before seeing any ranking is the only honest baseline for judging what the tool adds. The evaluation pages use it to measure where funders and the tool part ways.</div>`) +
     passage(`<h3 class="sub">Set against what the tool found</h3>
       <div class="cmp">
@@ -387,7 +387,7 @@ function s5(s, r) {
 // ---------- 6. The shortlist ----------
 function s6(r) {
   const c = r.counts;
-  const intro = passage(`<p class="lede">Of ${c.total} open funding asks, ${c.close_matches} address a step in your threat models closely enough to consider. ${c.passing_close} of those pass the quality gate. The ${r.shortlist.length} below are the best fits among them${r.fallback_used ? ', with a warning: none of them passed the gate' : ''}.</p>
+  const intro = passage(`<p class="lede">Of ${esc(c.total)} open funding asks, ${esc(c.close_matches)} address a step in your threat models closely enough to consider. ${esc(c.passing_close)} of those pass the quality gate. The ${r.shortlist.length} below are the best fits among them${r.fallback_used ? ', with a warning: none of them passed the gate' : ''}.</p>
     <p>Each profile puts the <b>quality gate</b> first: a pass or a fail, check by check, because a good idea from a team that cannot use the money well is not fundable. <b>Fit</b> follows separately, with the path from the option back to your words. Then come the applicant’s claims, each with a status mark and a numbered note to its source.</p>
     <div class="legend-marks" role="group" aria-label="Key to status marks">
       <span class="label">Key</span>
@@ -404,7 +404,7 @@ function restTable(rest) {
     const o = x.opportunity, sig = o.signals || {};
     const ver = [...(sig.prior_grants || []), ...(sig.platform_funding || []), ...(sig.endorsements || [])].filter((v) => v.status === 'verified').length;
     const t = x.research?.claims?.tally || {};
-    return `<tr><td class="num">6.${i + 6}</td><td>${link(o.source_url, o.title)}<br><span class="faint small">${esc(o.source_label)}${x.fit.paths[0] ? ` · ${esc(x.fit.paths[0].step_label)}` : ''}</span></td><td class="num r">${money(o.amount?.min)}</td><td>${x.gate.passed ? '✓ passed' : '✗ failed'}</td><td class="num r">${Math.round(x.fit.score * 100)}</td><td>${ver} verified · ${(t.supported || 0) + (t['partly supported'] || 0)} supported by tool research</td></tr>`;
+    return `<tr><td class="num">6.${i + 6}</td><td>${link(o.source_url, o.title)}<br><span class="faint small">${esc(o.source_label)}${x.fit.paths[0] ? ` · ${esc(x.fit.paths[0].step_label)}` : ''}</span></td><td class="num r">${money(o.amount?.min)}</td><td>${x.gate.passed ? '✓ passed' : '✗ failed'}</td><td class="num r">${Math.round(x.fit.score * 100)}</td><td>${esc(ver)} verified · ${esc(Number(t.supported) || 0)} supported and ${esc(Number(t['partly supported']) || 0)} partly supported by tool research</td></tr>`;
   };
   return `<div class="print-only print-rest"><h3 class="sub">Options 6.6 to 6.${rest.length + 5}, in brief</h3>
     <p class="small">The full profiles, with every claim, status mark and source, are in the brief on screen.</p>
@@ -433,9 +433,9 @@ function s9(s, r, config, ev) {
   ];
   const dataCites = dataSrc.map((x) => refs.cite(x));
   const method = passage(`<h3 class="sub">The quality gate</h3>
-      <p>An option passes only if no applicable check fails. The checks: the ask is specified; an unproven team asks for no more than ${money(g.max_ask_without_verified_record_usd)}; an ask is at most ${g.max_ask_to_largest_verified_funding_ratio ?? '—'} times the largest verified funding; at least ${g.min_verified_track_record_signals ?? 1} track-record signal${(g.min_verified_track_record_signals ?? 1) > 1 ? 's' : ''} (${trackSignals(g)}). Asks of ${money(g.small_ask_without_record_usd)} or less pass the track-record check without a record, still labelled “little public record”. Unknown results count as ${esc(g.unknown_is || 'fail')}.</p>
+      <p>An option passes only if no applicable check fails. The checks: the ask is specified; an unproven team asks for no more than ${money(g.max_ask_without_verified_record_usd)}; an ask is at most ${esc(g.max_ask_to_largest_verified_funding_ratio ?? '—')} times the largest verified funding; at least ${esc(g.min_verified_track_record_signals ?? 1)} track-record signal${(g.min_verified_track_record_signals ?? 1) > 1 ? 's' : ''} (${trackSignals(g)}). Asks of ${money(g.small_ask_without_record_usd)} or less pass the track-record check without a record, still labelled “little public record”. Unknown results count as ${esc(g.unknown_is || 'fail')}.</p>
       <h3 class="sub">Fit</h3>
-      <p>Among options that pass, fit measures how directly an option addresses the steps of your threat models, weighted by your stance on each step (accept ×${f.step_weight?.agree ?? 1}, partly ×${f.step_weight?.partly ?? '—'}, depart ×${f.step_weight?.depart ?? '—'}) and by how well each model fits you (confirmed ×${f.template_weight?.confirmed ?? 1}, partly ×${f.template_weight?.partly ?? '—'}). It is then adjusted for size: how well your typical grant matches the ask (weight ${f.size_weight ?? '—'}). Gate and fit are never combined into one number.</p>
+      <p>Among options that pass, fit measures how directly an option addresses the steps of your threat models, weighted by your stance on each step (accept ×${esc(f.step_weight?.agree ?? 1)}, partly ×${esc(f.step_weight?.partly ?? '—')}, depart ×${esc(f.step_weight?.depart ?? '—')}) and by how well each model fits you (confirmed ×${esc(f.template_weight?.confirmed ?? 1)}, partly ×${esc(f.template_weight?.partly ?? '—')}). It is then adjusted for size: how well your typical grant matches the ask (weight ${esc(f.size_weight ?? '—')}). Gate and fit are never combined into one number.</p>
       ${r.portfolio?.method ? `<h3 class="sub">The allocation</h3><p>${formula(r.portfolio.method)}</p>` : ''}
       <h3 class="sub">Where the data came from</h3>
       <p>Listings come from the official, documented public APIs of Manifund ${dataCites[0]} and grantmaking.ai ${dataCites[1]}, fetched ${esc(fmtDateTime(st?.data?.generated_at))}. ${esc(st?.data?.count ?? '')} open asks after merging duplicates. Everything an applicant writes is treated as a claim; only platform records (money moved, third-party grants with a source, named public endorsements) are marked verified. Tool research uses public APIs first and is never called verified. Gap evidence searches OpenAlex ${dataCites[2]}.</p>`,
@@ -466,7 +466,7 @@ export function refreshDecisions() {
     ${committed ? `<p class="rd-line">${money(committed)} committed${budget ? ` of ${money(budget)}` : ''}${over ? ` <b class="over">· ${money(over)} over budget</b>` : ''}</p><div class="rd-bar" aria-hidden="true"><span style="width:${Math.min(100, Math.round((100 * committed) / (budget || committed)))}%"></span></div>` : ''}
     <a href="#appendix" class="small sans">The decision log</a>` : '<p class="rd-line faint">None yet. Decide in the margin of any profile.</p>'}`;
   // Appendix
-  const rows = ds.map((d) => `<tr><td class="num nowrap">${esc(fmtShort(d.at))}<br>${esc(fmtTime(d.at))}</td><td>${esc(d.title)}</td><td><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span></td><td class="num">${d.amount ? money(d.amount) : '—'}</td><td>${d.tool_rank ?? '—'}</td><td>${d.gate_passed == null ? '—' : d.gate_passed ? 'passed' : 'failed'}</td><td>${d.note ? `<span class="funder-words">${q(d.note)}</span>` : ''}</td></tr>`).join('');
+  const rows = ds.map((d) => `<tr><td class="num nowrap">${esc(fmtShort(d.at))}<br>${esc(fmtTime(d.at))}</td><td>${esc(d.title)}</td><td><span class="dec dec-${esc(d.decision)}">${esc(d.decision)}</span></td><td class="num">${d.amount ? money(d.amount) : '—'}</td><td>${esc(d.tool_rank ?? '—')}</td><td>${d.gate_passed == null ? '—' : d.gate_passed ? 'passed' : 'failed'}</td><td>${d.note ? `<span class="funder-words">${q(d.note)}</span>` : ''}</td></tr>`).join('');
   fillSec('appendix', passage(`<p class="lede">Every decision is recorded with the time, the tool’s rank and gate result at that moment, and your reason in your own words. Later decisions on the same option supersede earlier ones in the allocation; all are kept here.</p>
     <div class="table-wrap"><table class="data"><thead><tr><th>When</th><th>Option</th><th>Decision</th><th>Amount</th><th>Tool rank</th><th>Gate</th><th>Your reason</th></tr></thead><tbody>${rows || '<tr><td colspan="7" class="faint">No decisions yet.</td></tr>'}</tbody></table></div>
     <p class="export-links sans small"><a href="/api/sessions/${esc(s.id)}/export" download="thesismap-${esc(s.id)}.json" data-export="json">Export this brief’s decision log (JSON)</a> · <a href="/api/log/export?format=csv" download="thesismap-log.csv" data-export="csv">All decisions on this machine (CSV)</a></p>`,

@@ -96,14 +96,14 @@ export function renderMap(el, map, session) {
     const n = p.n;
     const failed = n.kind === 'option' && (!n.passed || n.fallback);
     const cls = esc(['node', n.kind, n.state ? `st-${n.state}` : '', failed ? 'failed' : '', n.private ? 'priv' : '', n.status ? `tm-${n.status}` : ''].join(' '));
-    const aria = n.kind === 'belief' ? `Your words: ${n.text}` : n.kind === 'template' ? `Threat model: ${n.text} (${n.status})` : n.kind === 'step' ? `Step: ${n.text}. Your position: ${n.state}` : `Option ${n.rank}: ${n.text}. ${failed ? 'Failed the quality gate.' : 'Passed the quality gate.'} Fit ${Math.round((n.fit || 0) * 100)}.`;
+    const aria = n.kind === 'belief' ? `Your words: ${n.text}` : n.kind === 'template' ? `Threat model: ${n.text} (${n.status})` : n.kind === 'step' ? `Step: ${n.text}. Your position: ${n.state}` : `Option ${esc(n.rank)}: ${n.text}. ${failed ? 'Failed the quality gate.' : 'Passed the quality gate.'} Fit ${Math.round((n.fit || 0) * 100)}.`;
     svg += `<g class="${cls}" data-id="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(aria)}">`;
     svg += `<rect class="hit" x="${p.x - 6}" y="${p.y - 4}" width="${p.w + 12}" height="${p.h + 4}" rx="3"/>`;
     if (n.kind === 'step') svg += `<rect class="box" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h - 4}" rx="2"/>`;
     if (n.kind === 'template') svg += `<line class="tbar" x1="${p.x}" x2="${p.x}" y1="${p.y + 2}" y2="${p.y + p.h - 6}"/>`;
     if (n.kind === 'option') svg += `<circle class="dot" cx="${p.x + 6}" cy="${p.y + 12}" r="4.5"/>`;
     const tx = n.kind === 'option' ? p.x + 18 : n.kind === 'template' ? p.x + 10 : n.kind === 'step' ? p.x + 8 : p.x;
-    p.lines.forEach((l, k) => { svg += `<text x="${tx}" y="${p.y + 16 + k * LINE[n.col]}">${k === 0 && n.kind === 'option' ? `<tspan class="rk">${n.rank}</tspan> ` : ''}${esc(l)}</text>`; });
+    p.lines.forEach((l, k) => { svg += `<text x="${tx}" y="${p.y + 16 + k * LINE[n.col]}">${k === 0 && n.kind === 'option' ? `<tspan class="rk">${esc(n.rank)}</tspan> ` : ''}${esc(l)}</text>`; });
     if (n.kind === 'step') svg += `<text class="ranks${p.ranks.length ? '' : ' none'}" x="${tx}" y="${p.y + 16 + p.lines.length * LINE[2] + 1}">${p.ranks.length ? `→ ${runs(p.ranks)}` : 'no option on the shortlist'}</text>`;
     if (n.kind === 'belief') svg += `<text class="meta" x="${p.x}" y="${p.y + 16 + p.lines.length * LINE[0] + 2}">${esc((n.statement_kind || '').replace('_', ' '))}${chosen.has(n.statement_id) ? ' · chosen option' : ''}</text>`;
     svg += '</g>';
@@ -131,7 +131,7 @@ function outlineHtml(map) {
       <ol class="mo-steps">${steps.map((s) => {
         const opts = map.edges.filter((e) => e.from === s.id && e.kind === 'addresses').map((e) => nodes[e.to]).filter(Boolean).sort((a, b) => a.rank - b.rank);
         return `<li class="mo-step st-${esc(s.state || '')}"><span class="mo-sl">${esc(s.text)}</span>${POS[s.state] ? ` <span class="mo-pos">${esc(POS[s.state])}</span>` : ''}
-          ${opts.length ? `<ul class="mo-opts">${opts.map((o) => `<li class="${!o.passed || o.fallback ? 'failed' : ''}"><a href="#${anchorOf(o.id.slice(2))}"><span class="rk">6.${o.rank}</span><span class="mo-t"> ${esc(o.text)}</span></a></li>`).join('')}</ul>` : '<p class="mo-none">No shortlisted option.</p>'}</li>`;
+          ${opts.length ? `<ul class="mo-opts">${opts.map((o) => `<li class="${!o.passed || o.fallback ? 'failed' : ''}"><a href="#${anchorOf(o.id.slice(2))}"><span class="rk">6.${esc(o.rank)}</span><span class="mo-t"> ${esc(o.text)}</span></a></li>`).join('')}</ul>` : '<p class="mo-none">No shortlisted option.</p>'}</li>`;
       }).join('')}</ol>
     </section>`;
   }).join('')}</div>`;
@@ -169,10 +169,10 @@ function select(id) {
   const node = map.nodes.find((n) => n.id === id);
   const opts = map.nodes.filter((n) => n.kind === 'option' && c.nodes.has(n.id)).sort((a, b) => a.rank - b.rank);
   const trace = $('#map-trace');
-  const what = node.kind === 'belief' ? `your words ${q(node.text.length > 90 ? `${node.text.slice(0, 88)}…` : node.text)}` : node.kind === 'option' ? `option ${node.rank}` : `${node.kind === 'template' ? 'the threat model' : 'the step'} “${esc(node.text)}”`;
+  const what = node.kind === 'belief' ? `your words ${q(node.text.length > 90 ? `${node.text.slice(0, 88)}…` : node.text)}` : node.kind === 'option' ? `option ${esc(node.rank)}` : `${node.kind === 'template' ? 'the threat model' : 'the step'} “${esc(node.text)}”`;
   trace.innerHTML = `<p class="label">Tracing ${node.kind === 'belief' ? 'your words' : esc(node.kind)}</p>
     <p class="small">${opts.length ? `From ${what}, ${opts.length === 1 ? 'one profile follows' : `${opts.length} profiles follow`}:` : `No shortlisted option connects to ${what}. See <a href="#s8">what is missing</a>.`}</p>
-    ${opts.length ? `<ol class="trace-list">${opts.map((o) => `<li><a href="#${anchorOf(o.id.slice(2))}" data-goto="${esc(o.id.slice(2))}"><span class="rk num">6.${o.rank}</span> ${esc(o.text)}</a>${!o.passed || o.fallback ? ' <span class="tag accent">failed the gate</span>' : ''}</li>`).join('')}</ol>` : ''}
+    ${opts.length ? `<ol class="trace-list">${opts.map((o) => `<li><a href="#${anchorOf(o.id.slice(2))}" data-goto="${esc(o.id.slice(2))}"><span class="rk num">6.${esc(o.rank)}</span> ${esc(o.text)}</a>${!o.passed || o.fallback ? ' <span class="tag accent">failed the gate</span>' : ''}</li>`).join('')}</ol>` : ''}
     <button type="button" class="btn quiet small" id="map-clear">Clear the trace</button>`;
   $('#map-clear').addEventListener('click', clear);
   $$('[data-goto]', trace).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); goTo(a.dataset.goto); }));

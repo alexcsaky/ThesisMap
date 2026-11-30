@@ -54,7 +54,7 @@ export function allocationHtml(pf, s, r) {
   const fig3 = exposed.length ? `<figure class="figure fig-stress" id="fig-3">
     <div class="fig-grid stress" role="table" aria-label="Stress test: grants that still hold if each view is wrong">
       <div class="fg-row fg-head" role="row"><span role="columnheader"></span><span role="columnheader">If this view is wrong</span><span role="columnheader" class="fg-scale"><span>0</span><span>${exposed[0]?.of ?? ''}</span></span><span role="columnheader" class="r">Hold</span></div>
-      ${exposed.map((x) => `<div class="fg-row" role="row"><span role="cell"></span><span class="fg-t" role="rowheader">${ty(x.label)}${x.drops.length ? `<span class="st-drops small sans faint">Weaker: ${x.drops.slice(0, 3).map((d) => esc(d.title)).join('; ')}${x.drops.length > 3 ? `; and ${x.drops.length - 3} more` : ''}</span>` : ''}</span><span class="fg-bar" role="cell" aria-hidden="true"><span class="bar" style="--p:${(x.holds / Math.max(1, x.of)).toFixed(4)}"></span></span><span class="fg-v num" role="cell">${x.holds} of ${x.of}</span></div>`).join('')}
+      ${exposed.map((x) => `<div class="fg-row" role="row"><span role="cell"></span><span class="fg-t" role="rowheader">${ty(x.label)}${x.drops.length ? `<span class="st-drops small sans faint">Weaker: ${x.drops.slice(0, 3).map((d) => esc(d.title)).join('; ')}${x.drops.length > 3 ? `; and ${x.drops.length - 3} more` : ''}</span>` : ''}</span><span class="fg-bar" role="cell" aria-hidden="true"><span class="bar" style="--p:${(x.holds / Math.max(1, x.of)).toFixed(4)}"></span></span><span class="fg-v num" role="cell">${esc(x.holds)} of ${esc(x.of)}</span></div>`).join('')}
     </div>
     <figcaption><span class="fig-n">Figure 3.</span> If you are wrong. The views on which this allocation depends: for each, how many of the ${pf.items.length} grants keep their fit if that view turns out to be mistaken.${steady.length ? ` Every grant keeps its fit if you are wrong about any of the other ${words(steady.length)}: ${steady.map((x) => ty(x.label.replace(/^If (you are wrong about )?/, '').replace(/ is not a real risk$/, ' being a real risk'))).join('; ')}.` : ''}</figcaption>
   </figure>` : sc.length ? `<p>Every grant keeps its fit whichever single view turns out to be wrong.</p>` : '<p class="muted">You took no positions on cruxes, so there is nothing to stress-test.</p>';
@@ -77,7 +77,7 @@ function stressSentence(sc) {
   const worst = [...sc].sort((a, b) => a.holds / a.of - b.holds / b.of)[0];
   const lower = (t) => t.replace(/^If /, 'if ');
   if (full.length === sc.length) return `In all ${words(sc.length)} ways tested that you might be wrong, every grant keeps its fit.`;
-  return `${full.length ? `In ${words(full.length)} of the ${words(sc.length)} ways tested that you might be wrong, every grant keeps its fit. ` : ''}The most exposed case is ${esc(lower(worst.label))}: then only ${worst.holds} of ${worst.of} grants still fit.`;
+  return `${full.length ? `In ${words(full.length)} of the ${words(sc.length)} ways tested that you might be wrong, every grant keeps its fit. ` : ''}The most exposed case is ${esc(lower(worst.label))}: then only ${esc(worst.holds)} of ${esc(worst.of)} grants still fit.`;
 }
 
 export function wireAllocation(root) { void root; void $; void $$; void q; }

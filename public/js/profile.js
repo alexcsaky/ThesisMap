@@ -115,7 +115,7 @@ function profileHtml(x, i, s, opts = {}) {
       ${checked ? `<p class="label">Checked by tool research <span class="faint">(${R.llm ? `with ${esc(R.llm)}` : 'public records and rules, without Claude'}, ${esc(fmtDate(R.ran_at))})</span></p><ul class="claim-list">${checked}</ul>` : ''}
       ${researchExtras(R)}
     </div>
-    ${lastNote >= firstNote ? `<ol class="notes" start="${firstNote}" aria-label="Notes">${notes.slice(firstNote - 1, lastNote).map((nt) => `<li id="note-${nt.n}">${noteLine(nt)}</li>`).join('')}</ol>` : ''}
+    ${lastNote >= firstNote ? `<ol class="notes" start="${firstNote}" aria-label="Notes">${notes.slice(firstNote - 1, lastNote).map((nt) => `<li id="note-${esc(nt.n)}">${noteLine(nt)}</li>`).join('')}</ol>` : ''}
     ${opts.prev || opts.next ? `<nav class="pr-nav screen-only" aria-label="Profiles">${opts.prev ? `<a href="#${anchorOf(opts.prev.id)}" class="pr-prev"><span class="label">Previous · 6.${i}</span>${esc(opts.prev.opportunity.title)}</a>` : '<span></span>'}${opts.next ? `<a href="#${anchorOf(opts.next.id)}" class="pr-next"><span class="label">Next · 6.${i + 2}</span>${esc(opts.next.opportunity.title)}</a>` : `<a href="#s7" class="pr-next"><span class="label">Next</span>7 · A possible allocation</a>`}</nav>` : ''}`;
 
   const margin = opts.noMargin ? '' : `<div class="m-sticky">
@@ -165,8 +165,8 @@ function researchExtras(R) {
     const say = B.ask != null && B.n ? `Minimum ask ${money(B.ask)} sits at the ${ordinal(B.percentile)} percentile of ${B.n} public ${(state.library?.interventionById?.[B.intervention]?.name || B.intervention || 'comparable').toLowerCase()} grants${B.median != null ? ` (median ${money(B.median)}${B.p90 != null ? `, 90th percentile ${money(B.p90)}` : ''})` : ''}.` : `${ordinal(B.percentile)} percentile of comparable grants.`;
     bits.push(`<li><b>Budget:</b> ${esc(say)}</li>`);
   }
-  if (rv?.overall_median != null) bits.push(`<li><b>Reviewer panel (tool):</b> median ${rv.overall_median} of 5</li>`);
-  if (rv?.specificity) bits.push(`<li><b>Plan specificity (rules):</b> ${rv.specificity.score} of 5; ${rv.specificity.milestones} milestone mentions, ${rv.specificity.success_criteria ? 'states success criteria' : 'no success criteria'}</li>`);
+  if (rv?.overall_median != null) bits.push(`<li><b>Reviewer panel (tool):</b> median ${esc(rv.overall_median)} of 5</li>`);
+  if (rv?.specificity) bits.push(`<li><b>Plan specificity (rules):</b> ${esc(rv.specificity.score)} of 5; ${esc(rv.specificity.milestones)} milestone mentions, ${rv.specificity.success_criteria ? 'states success criteria' : 'no success criteria'}</li>`);
   return bits.length ? `<p class="label">Other evidence from tool research</p><ul class="extras small sans">${bits.join('')}</ul>` : '';
 }
 
@@ -293,7 +293,7 @@ function evidenceHtml(nt) {
   const ev = (nt.evidence || []).map((e) => `<li><b>${esc(e.tool)}</b>: ${esc(e.detail)}${safeUrl(e.url) ? ` · ${link(e.url, sourceName(e.url))}` : ''}</li>`).join('');
   const quote = nt.text.length > 200 ? `${nt.text.slice(0, 197).replace(/\s+\S*$/, '')}…` : nt.text;
   return `<div class="evidence-card" tabindex="-1">
-    <p class="label">Note ${nt.n}</p>
+    <p class="label">Note ${esc(nt.n)}</p>
     <p class="ev-status">${mark(nt.status)}</p>
     <p class="ev-lead">${esc(VERDICT_LEAD[nt.status] || '')}</p>
     ${nt.kind === 'research' && nt.reason ? `<p class="small sans"><b>What was checked.</b> ${esc(nt.reason)} <span class="faint">(${esc(nt.method || 'rules')})</span></p>` : ''}
@@ -337,7 +337,7 @@ function checkText(c) {
   if (ev.length && ev.some((e) => signalStatus(e) !== 'verified')) {
     const groups = new Map();
     for (const e of ev) { const k = `${e.kind}|${signalStatus(e)}`; groups.set(k, { kind: e.kind, status: signalStatus(e), n: (groups.get(k)?.n || 0) + 1 }); }
-    const parts = [...groups.values()].map((g) => `${esc(g.n > 1 ? `${g.n} ${SIGNAL_PLURAL[g.kind] || g.kind}` : g.kind)} (${esc(g.status)})`);
+    const parts = [...groups.values()].map((g) => `${esc(g.n > 1 ? `${esc(g.n)} ${SIGNAL_PLURAL[g.kind] || g.kind}` : g.kind)} (${esc(g.status)})`);
     return `<b>Track record.</b> ${ev.length} signal${ev.length > 1 ? 's' : ''}: ${parts.join('; ')}.`;
   }
   return `<b>${esc(c.label)}.</b>${waived ? ' <span class="ck-waived">waived for a small ask</span>' : ''} ${esc(c.reason)}`;

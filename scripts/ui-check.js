@@ -212,17 +212,17 @@ async function main() {
         if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([kk, vv]) => [kk, poison(vv, kk)]));
         return v;
       };
-      await hp.route('**/results', async (route) => { const res = await route.fetch(); route.fulfill({ response: res, json: poison(await res.json()) }); });
+      // Numbers are interpolated too, so outside a few computed fields they are poisoned as well as strings.
+      const poisonAll = (v, k) => (typeof v === 'number' && !/^(score|mean|step|of|n|col|weight|fit)$/.test(k || '') ? `${v}${PAY}` : Array.isArray(v) ? v.map((x) => poisonAll(x, k)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, vv]) => [kk, poisonAll(vv, kk)])) : poison(v, k));
+      await hp.route('**/results', async (route) => { const res = await route.fetch(); route.fulfill({ response: res, json: poisonAll(await res.json()) }); });
       await hp.route(/\/api\/sessions\/[^/?#]+$/, async (route) => { if (route.request().method() !== 'GET') return route.continue(); const res = await route.fetch(); route.fulfill({ response: res, json: poison(await res.json()) }); });
       await hp.route('**/api/persona', async (route) => { const res = await route.fetch(); route.fulfill({ response: res, json: poison(await res.json()) }); });
-      // The status and the shelf list: counts are interpolated too, so poison numbers as well as strings there.
-      const poisonAll = (v, k) => (typeof v === 'number' && !/^(score|mean|step|of|n)$/.test(k || '') ? `${v}${PAY}` : Array.isArray(v) ? v.map((x) => poisonAll(x, k)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, vv]) => [kk, poisonAll(vv, kk)])) : poison(v, k));
-      await hp.route(/\/api\/(status|sessions|eval(\/[a-z-]+)?)(\?.*)?$/, async (route) => { if (route.request().method() !== 'GET') return route.continue(); const res = await route.fetch(); route.fulfill({ response: res, json: poisonAll(await res.json()) }); });
+      await hp.route(/\/api\/(status|sessions|config|library|eval(\/[a-z-]+)?)(\?.*)?$/, async (route) => { if (route.request().method() !== 'GET') return route.continue(); const res = await route.fetch(); route.fulfill({ response: res, json: poisonAll(await res.json()) }); });
       hp.on('pageerror', (e) => problems.push(`hostile data: page error ${e.message.slice(0, 200)}`));
       await hp.goto(`${BASE}/brief/${briefId}`);
       await hp.waitForSelector('body[data-brief-ready="true"]', { timeout: 30000 });
-      await hp.click('.profile .fn-ref').catch(() => {});
-      await hp.click('.map-svg .node.step').catch(() => {});
+      await hp.click('.profile .fn-ref', { timeout: 5000 }).catch(() => log('hostile: no note to click'));
+      await hp.click('.map-svg .node.step', { timeout: 5000 }).catch(() => log('hostile: no map step to click'));
       await hp.waitForTimeout(800);
       const injected = () => hp.evaluate(() => ({ xss: !!window.__xss, img: document.querySelectorAll('img[src="x"]').length, svg: document.querySelectorAll('svg[onload]').length, js: [...document.querySelectorAll('a[href]')].filter((a) => /^javascript:/i.test(a.getAttribute('href'))).length }));
       const isBad = (b) => b.xss || b.img || b.svg || b.js;

@@ -11,8 +11,8 @@ const STANCE = { agree: 'you accept this step', depart: 'you depart from the sta
 function whyGap(g) {
   const kind = esc(g.intervention_name.toLowerCase());
   const lead = g.supply_passing === 0
-    ? (g.supply_any === 0 ? `No open funding ask works on this step through ${kind}, whether or not it would pass the gate.` : `No open ask that passes the quality gate works on this step through ${kind}; ${g.supply_any === 1 ? 'one does' : `${g.supply_any} do`}, but ${g.supply_any === 1 ? 'it fails' : 'they fail'} the gate.`)
-    : `Only ${g.supply_passing === 1 ? 'one open ask' : `${g.supply_passing} open asks`} that ${g.supply_passing === 1 ? 'passes' : 'pass'} the gate ${g.supply_passing === 1 ? 'works' : 'work'} on this step through ${kind}.`;
+    ? (g.supply_any === 0 ? `No open funding ask works on this step through ${kind}, whether or not it would pass the gate.` : `No open ask that passes the quality gate works on this step through ${kind}; ${g.supply_any === 1 ? 'one does' : `${esc(g.supply_any)} do`}, but ${g.supply_any === 1 ? 'it fails' : 'they fail'} the gate.`)
+    : `Only ${g.supply_passing === 1 ? 'one open ask' : `${esc(g.supply_passing)} open asks`} that ${g.supply_passing === 1 ? 'passes' : 'pass'} the gate ${g.supply_passing === 1 ? 'works' : 'work'} on this step through ${kind}.`;
   return `<span title="${esc(g.why_gap)}">${lead}</span>`;
 }
 
