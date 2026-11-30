@@ -1,4 +1,4 @@
-// Section 8: what is missing. Kinds of work a step in the funder’s threat models calls for, with little or no open work that passes the
+// Section 8: what is missing. (The library's plan templates lower-case the step name inside quotation marks; it is shown as the step's title.) Kinds of work a step in the funder’s threat models calls for, with little or no open work that passes the
 // gate, each with a plan written by the tool (a starting point) and people from public sources (suggestions to
 // check, professional information only, never contact details).
 import { $$, esc, ty, link, api, cap, toast, glyph } from './util.js';
@@ -28,7 +28,7 @@ export function gapsHtml(gaps, s, status) {
     const people = g.people.slice(0, 6);
     return passage(`<h3 class="sub"><span class="subn">8.${i + 1}</span> ${esc(g.step_label)}</h3>
       <p class="gap-kicker sans"><span class="label">Missing</span> ${esc(g.intervention_name)} <span class="faint">on this step · ${esc(g.template_name)}${g.step_state && g.step_state !== 'unanswered' ? ` · ${esc(STANCE[g.step_state] || g.step_state)}` : ''}</span></p>
-      <p>${ty(g.what)}</p>
+      <p>${ty(String(g.what || '').split(`“${String(g.step_label || '').toLowerCase()}”`).join(`“${g.step_label || ''}”`))}</p>
       <p class="muted">${whyGap(g)}</p>
       <div class="gap-plan">
         <p class="label">A starting plan <span class="faint">(written by the tool)</span></p>
