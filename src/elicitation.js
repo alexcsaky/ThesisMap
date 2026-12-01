@@ -278,8 +278,9 @@ export async function advance(s, input = {}) {
         s.crux_pos++;
         return nextCrux(s);
       }
-      // First reply to the crux question.
-      if (choice === 'skip') {
+      // First reply to the crux question. No words and no recognised answer (an API caller's typo) counts as a skip,
+      // rather than recording an undefined stance.
+      if (choice === 'skip' || (!text && !['same', 'partly', 'differs', 'reject'].includes(choice))) {
         s.turns.push({ id: `t${s.turns.length + 1}`, role: 'funder', at: now(), text: '(skipped)', stage: s.stage });
         s.crux_pos++;
         return nextCrux(s);
@@ -300,7 +301,8 @@ export async function advance(s, input = {}) {
       if (['depart', 'partly', 'reject_framing'].includes(stance)) {
         s.pending_challenge = { template: t.id, crux: crux.id };
         const dep0 = pickDeparture(crux, text, departPhrases);
-        const dep = dep0 ? { ...dep0, source_title: dep0.source ? (t.sources.find((x) => x.url === dep0.source)?.title || null) : null } : null;
+        const depSrc = dep0?.source ? t.sources.find((x) => x.url === dep0.source) : null;
+        const dep = dep0 ? { ...dep0, source_title: depSrc?.title || null, source_author: depSrc?.author || null } : null;
         const body = stance === 'reject_framing'
           ? 'Noted that you reject the framing. How would you frame this step instead, and why?'
           : `That differs from the usual argument. ${dep ? `A known version of that position is: "${dep.view}" If that is close to yours, it would mean: ${dep.implication}${dep.source ? '' : ''} ` : ''}What is your reasoning, and what would change your mind about this step?`;

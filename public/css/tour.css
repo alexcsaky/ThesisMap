@@ -1,0 +1,77 @@
+/* Guided demo: spotlight, caption and controls. Only present while the demo runs (html.touring). */
+.tour { position: fixed; inset: 0; z-index: 900; pointer-events: none; }
+.tour-scrim { display: none; }
+.tour-hole {
+  position: fixed; top: 0; left: 0; width: 0; height: 0;
+  border-radius: var(--r-2);
+  box-shadow: 0 0 0 2px var(--accent), 0 0 0 200vmax rgba(10, 12, 18, .58);
+  opacity: 0;
+  /* Only the light fades; its edges track the region every frame (a lagging edge reads as a jump while scrolling). */
+  transition: opacity 200ms cubic-bezier(.2, .8, .2, 1);
+}
+.tour.is-lit .tour-hole { opacity: 1; }
+:root[data-theme="dark"] .tour-hole { box-shadow: 0 0 0 2px var(--accent), 0 0 0 200vmax rgba(0, 0, 0, .66); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tour-hole { box-shadow: 0 0 0 2px var(--accent), 0 0 0 200vmax rgba(0, 0, 0, .66); } }
+
+.tour-cap {
+  position: fixed; top: 0; left: 0; width: 360px;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: var(--r-2); box-shadow: var(--shadow-3);
+  padding: 14px 16px 12px;
+  pointer-events: auto;
+  transition: opacity 160ms cubic-bezier(.2, .8, .2, 1);
+}
+.tour-cap[hidden] { display: none; }
+.tour-cap-t { margin: 0; font-size: 19px; line-height: 1.35; font-weight: 550; letter-spacing: -.005em; text-wrap: pretty; }
+.tour-cap-n { display: block; margin-top: 8px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tour:not(.is-lit):not(.is-end) .tour-cap { opacity: .72; }
+.tour-cap.is-end { border-left-color: var(--accent); }
+.tour-cap.is-end .tour-cap-t { font-size: 22px; }
+.tour-end-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+.tour-bar {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 8px; max-width: calc(100vw - 16px);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow-3);
+  pointer-events: auto;
+}
+.tour-btn {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 999px;
+  border: 0; background: transparent; color: var(--ink); cursor: pointer;
+  transition: background 150ms cubic-bezier(.2, .8, .2, 1), transform 90ms cubic-bezier(.2, .8, .2, 1);
+}
+.tour-btn:hover { background: var(--surface-2, rgba(0, 0, 0, .05)); }
+.tour-btn:active { transform: translateY(1px); }
+.tour-btn:focus-visible, .tour-mode button:focus-visible, .tour-end-actions .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tour-btn svg { width: 18px; height: 18px; }
+.tour-play { background: var(--accent); color: #fff; }
+.tour-play:hover { background: var(--accent-hover); }
+.tour-dots { display: flex; gap: 6px; list-style: none; margin: 0 6px; padding: 0; }
+.tour-dots li { width: 8px; height: 8px; border-radius: 999px; background: var(--line); transition: background 150ms, transform 150ms; }
+.tour-dots li.done { background: var(--accent-line); }
+.tour-dots li.on { background: var(--accent); transform: scale(1.25); }
+.tour-wait { display: inline-grid; place-items: center; color: var(--muted); }
+.tour-wait[hidden] { display: none; }
+.tour-wait svg { width: 16px; height: 16px; animation: tour-spin 1s linear infinite; }
+@keyframes tour-spin { to { transform: rotate(360deg); } }
+.tour-mode { margin-left: 4px; }
+.tour-mode button { font-size: 13px; padding: 4px 10px; }
+
+@media (max-width: 699px) {
+  .tour-bar { bottom: 8px; gap: 2px; padding: 4px 6px; }
+  .tour-dots { margin: 0 2px; gap: 4px; }
+  .tour-dots li { width: 6px; height: 6px; }
+  .tour-cap-t { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-hole, .tour-cap, .tour-btn, .tour-dots li { transition: none; }
+  .tour-wait svg { animation: none; }
+}
+/* While touring, scrolled regions clear the sticky top bar and the control bar. */
+html.touring * { scroll-margin-top: 76px; scroll-margin-bottom: 96px; }
+/* A Next pressed while a reply is coming: the waiting mark answers. */
+.tour-wait.nudge { animation: tour-nudge 600ms cubic-bezier(.2, .8, .2, 1); color: var(--accent); }
+@keyframes tour-nudge { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .tour-wait.nudge { animation: none; } }

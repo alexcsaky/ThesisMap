@@ -40,6 +40,7 @@ Use **Demo persona** for a fictional funder that plays through the real flow in 
 - `AGENTS.md`: project brief and rules
 - `docs/CONTEXT.md`: hand-over for a new agent, written for UI, UX and front-end work
 - `docs/STATUS.md`: current state, work in progress, decisions waiting on Alex
+- `docs/overnight/REVIEW.md`: on the `claude/overnight-a-console` branch, the hand-over for Version A (the Console front end): how to run it, the demo script, engine changes and known issues
 - `docs/data-access.md`: what Manifund and grantmaking.ai expose, and how we use it
 - `docs/elicitation-research.md`: methods reviewed and the conversation rules adopted
 - `docs/ranking.md`: gate and fit, and every config value
